@@ -375,6 +375,43 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
 .btn.c-primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .btn:disabled { opacity: .55; cursor: default; }
 @media (max-width: 560px) { .c-form { grid-template-columns: minmax(0, 1fr); } }
+/* ---------- Range of outcomes and questions to settle first ---------- */
+.c-stale { opacity: .55; transition: opacity .2s; }
+.c-mc-kn { margin-bottom: 8px; }
+.c-mc-legend { margin: 2px 0 2px; font-size: 12px; }
+.sw-ok { background: var(--gain); }
+.sw-no { background: var(--loss); opacity: .6; }
+.sw-band { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-fill); }
+.f-mc-ok { fill: var(--gain); }
+.f-mc-no { fill: var(--loss); opacity: .6; }
+.f-track { fill: var(--surface-2); }
+.t-halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.c-bid { display: grid; gap: 12px; margin-top: 10px; padding: 12px; border-radius: 9px; background: var(--surface-2); }
+.c-bid-r { display: grid; grid-template-columns: 168px minmax(0, 1fr); align-items: center; gap: 4px 12px; }
+.c-bid-k { font-size: 13px; font-weight: 700; }
+.c-bid-in { display: grid; grid-template-columns: minmax(0, 150px) auto; align-items: center; gap: 8px; }
+.c-bid-in input { width: 100%; min-width: 0; min-height: 34px; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 14px; }
+.c-bid-out { grid-column: 2; font-size: 13.5px; line-height: 1.4; }
+.c-bid-out b { font-variant-numeric: tabular-nums; }
+.c-mc-note { margin-top: 10px; }
+.c-drv li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, 36%) 40px; align-items: center; }
+.c-drv li b { text-align: right; }
+.c-bar { display: block; width: 100%; height: 8px; }
+.c-mc-set { margin-top: 10px; }
+.c-mc-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin-bottom: 6px; }
+ol.c-q { margin: 6px 0 0; padding: 0 0 0 22px; display: grid; gap: 9px; }
+ol.c-q li { font-size: 13.5px; line-height: 1.4; padding-left: 2px; }
+ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric: tabular-nums; }
+.c-q-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.c-q-t { font-weight: 650; min-width: 0; }
+.c-q-v { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.c-q-s { margin-top: 2px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.c-q-s .link-btn { font-size: 12px; }
+@media (max-width: 560px) {
+  .c-bid-r { grid-template-columns: minmax(0, 1fr); }
+  .c-bid-out { grid-column: 1; }
+  .c-mc-in { grid-template-columns: minmax(0, 1fr); }
+}
 .c-tip { position: absolute; z-index: 70; max-width: 260px; padding: 6px 9px; border-radius: 7px; background: var(--ink); color: var(--surface); font-size: 12.5px; line-height: 1.35; pointer-events: none; box-shadow: var(--shadow); }
 </style>
 </head>
@@ -653,6 +690,15 @@ function cutLife(rows, frac) {
   return out.filter((r) => r.ore > 1e-9);
 }
 
+// Add a share of scheduled tonnes at the end, at the last year's grade and the full rate (more of the resource mined).
+function extendLife(rows, frac) {
+  if (!(frac > 0) || !rows.length) return rows;
+  const out = rows.map((r) => ({ ...r })); const rate = Math.max(...out.map((r) => r.ore)); const last = out[out.length - 1];
+  let add = sum(out, (r) => r.ore) * frac; const top = Math.min(add, Math.max(0, rate - last.ore)); last.ore += top; add -= top;
+  for (let y = last.year + 1; add > 1e-9 && out.length < 80; y++) { const ore = Math.min(rate, add); out.push({ year: y, ore, grade: last.grade }); add -= ore; }
+  return out;
+}
+
 // Push production later by d years (fractional). Used for deposits only.
 function shiftSchedule(rows, d) {
   if (!(d > 0) || !rows.length) return rows;
@@ -745,14 +791,15 @@ const commodityOf = (a) => (a && a.commodity) || 'gold';
 const royaltyRate = (q, price) => (q.bands ? q.bands.find((b) => b.upTo == null || price <= b.upTo).rate : q.rate);
 
 function runCore(asset, o) {
-  const P = dialParams(asset, o.levels, o.enabled);
+  const M = o.mc || null;   // one run of the range of outcomes: its own risk draws, price path, stoppages and rule changes
+  const P = M ? M.P : dialParams(asset, o.levels, o.enabled);
   const tw = o.tweak || {};
   const K = COMMODITY[commodityOf(asset)];
   const c = asset.resolved; const f = asset.fiscal; const pr = asset.processing;
   const stream = tw.stream === false ? null : asset.stream;
   let rows = buildSchedule(asset, o.ext, o.trimYears || 0);
   if (P.delay > 0) rows = shiftSchedule(rows, P.delay);
-  rows = cutLife(rows, -P.life);
+  rows = P.life > 0 ? extendLife(rows, P.life) : cutLife(rows, -P.life);
   // Closing early: the rest of the ore stays in the ground and closure falls due at the stop.
   if (o.closeFrom != null) {
     rows = rows.filter((r) => r.year < o.closeFrom);
@@ -777,8 +824,8 @@ function runCore(asset, o) {
   let lastProd = -1; rows.forEach((r, i) => { if (r.ore > 0) lastProd = i; });
   let firstProdYear = null; for (const r of rows) { if (r.ore > 0) { firstProdYear = r.year; break; } }
   const endYear = lastProd >= 0 ? rows[lastProd].year : (rows.find((r) => r.closeHere) || { year: -Infinity }).year;   // head-office costs run until here
-  const stop = sum(P.events, (e) => e.p * e.months / 12);
-  const recovery = Math.max(0, pr.recovery + P.recPts / 100);
+  const stopAll = sum(P.events, (e) => e.p * e.months / 12);
+  const recovery = Math.max(0, Math.min(1, pr.recovery + P.recPts / 100));
   const sp = c.split;
   const unitSite = (sp.mining * (1 + P.mining) + sp.processing * (1 + P.procGa) + sp.transport + sp.ga * (1 + P.procGa) + c.haulagePerT * (1 + P.mining)) * (1 + P.site) * (tw.site || 1) + (tw.haul || 0);
   const closureCost = f.closure * (tw.closure || 1);
@@ -788,13 +835,17 @@ function runCore(asset, o) {
   let remOre = sum(rows, (r) => r.ore); let taxBase = f.taxBase; let cumOz = 0; let wcPrev = null;
   let losses = f.lossCarryForward ? (f.openingLosses || 0) : 0;
   const bc = { cum: -losses, credit: 0 };   // British Columbia: the cumulative expenditure account, opened by any opening tax pools, and the 2% paid, credited against the 13% later
+  // A rule change "within three years": a run knows whether and from when; the main case takes the expected share each year.
+  const fiscalOn = (year, from, prob) => (M ? (from != null && year >= from ? 1 : 0) : prob * ramp(year, MODEL.fiscalWithinYears));
   const years = [];
   rows.forEach((r, i) => {
     const last = i === lastProd || !!r.closeHere;
     const deck = o.deck;
     const basePrice = o.flatPrice != null ? o.flatPrice
       : (deck.byProdYear && firstProdYear != null && r.year >= firstProdYear ? (deck.byProdYear[r.year - firstProdYear] != null ? deck.byProdYear[r.year - firstProdYear] : deck.flat) : deckPrice(deck, r.year));
-    const price = basePrice * (tw.gold || 1);
+    const yi = r.year - MODEL.firstYear;
+    const price = basePrice * (tw.gold || 1) * (M && M.priceF[yi] != null ? M.priceF[yi] : 1);
+    const stop = M ? Math.min(1, M.stopBy[yi] || 0) : stopAll;
     const milled = r.ore * (1 - stop);
     const grade = r.grade * (1 + P.grade) * (tw.grade || 1);
     const oz = r.ore > 0 ? K.units(milled, grade, recovery, pr) : 0;   // payable units: ounces of gold, or tonnes of concentrate
@@ -806,7 +857,7 @@ function runCore(asset, o) {
     const logistics = oz * (c.logisticsPerUnit || 0);
     const streamCost = stream ? sOz * price * (1 - stream.holderPayment) : 0;
     const gross = revenue + byproduct;
-    const extraPts = (tw.royaltyPts || 0) / 100 + (P.royaltyPts / 100) * P.royaltyProb * ramp(r.year, MODEL.fiscalWithinYears);
+    const extraPts = (tw.royaltyPts || 0) / 100 + (P.royaltyPts / 100) * fiscalOn(r.year, M && M.royaltyFrom, P.royaltyProb);
     const royalties = sum(f.royalties, (q) => royaltyRate(q, price) * (q.base === 'fob' ? gross - freight : gross)) + extraPts * gross;
     const royaltyShare = gross > 0 ? royalties / gross : 0;
     const site = unitSite * 1e6 * (r.ore * MODEL.fixedShare + milled * (1 - MODEL.fixedShare)) + (r.cmOre ? unitSite * 1e6 * r.cmOre * MODEL.fixedShare : 0);
@@ -846,7 +897,7 @@ function runCore(asset, o) {
     const dWC = wcPrev == null ? 0 : wc - wcPrev; wcPrev = wc;
     const closure = last ? closureCost : 0;
     const fcf = ebitda - capex - tax - miningTax - dWC - closure;
-    const ownerShare = asset.ownerShare * (1 - P.stateProb * ramp(r.year, MODEL.fiscalWithinYears) * dil);
+    const ownerShare = asset.ownerShare * (1 - fiscalOn(r.year, M && M.stateFrom, P.stateProb) * dil);
     years.push({ year: r.year, ore: r.ore, milled, grade, recovery, oz, price, revenue, byproduct, streamOz: sOz, stream: streamCost, royaltyRate: royaltyShare, royalties,
       site, corporate, exploration, other, logistics, freight, ebitda, sustaining, growth, development, capex, depreciation, tax, miningTax, wc, dWC, closure, fcf, ownerShare });
   });
@@ -880,7 +931,7 @@ function runCore(asset, o) {
     aisc1: y1 && y1.oz > 0 ? (y1.site + y1.royalties + y1.sustaining + y1.corporate + y1.exploration + y1.logistics + y1.other - y1.byproduct) / y1.oz : NaN,
     tx: null, flex: null
   };
-  res.irr = irr(years.map((y) => ({ t: y.t, cf: y.attrFcf })));
+  res.irr = M ? null : irr(years.map((y) => ({ t: y.t, cf: y.attrFcf })));   // a run needs its value only
   res.pvAt = (h) => sum(years, (y) => y.attrFcf / Math.pow(1 + h, y.t));   // the most a buyer could pay today for a return of h
   if (asset.transaction) res.tx = transactionMetrics(asset, years, rate);
   return res;
@@ -893,6 +944,11 @@ function runModel(asset, o) {
   const r0 = runCore(asset, o);
   if (o.flex === false || o.closeFrom != null || o.pause) return r0;
   const margin = (y) => y.ebitda - y.sustaining;
+  if (o.flex === 'year') {   // a run of the range cannot see ahead: it pauses any year that would lose more than its fixed costs, and mines that ore at the end
+    const pause = new Set(r0.years.filter((y) => !y.release && y.ore > 0 && margin(y) + y.site * MODEL.fixedShare < 0).map((y) => y.year));
+    if (!pause.size) return r0;
+    const r1 = runCore(asset, { ...o, pause }); r1.flex = { closedFrom: null, paused: [...pause] }; return r1;
+  }
   const prod = r0.years.filter((y) => !y.release && y.ore > 0);
   const loss = prod.filter((y) => margin(y) < 0);
   if (!loss.length) return r0;
@@ -975,6 +1031,185 @@ function analyse(asset, ctl) {
     prev = cur;
   }
   return { base, risk, bridge };
+}
+
+/* ---------- Range of outcomes: a Monte Carlo around today's risk settings ---------- */
+// Each run draws every risk around its setting now and a price path around the deck, and values the project the way the
+// main case does (the owner can still pause or close). A risk's draws average its setting, so the runs centre on the value
+// after risks. Its spread is one setting either side: the middle four runs in five (10th to 90th percentile) span as wide
+// a gap as from one setting below to one above, at Medium from Low to High. The parts of one risk move together (a capex overrun comes with its delay); the risks
+// are independent of each other and of the price. Stoppages, a royalty rise and a bigger state stake happen or do not, at
+// their stated chances. Political risk stays in the discount rate, as the country premium.
+const MC = { runs: 10000, seed: 20260101, years: 80 };
+// Price paths: the log price wanders around the deck and is pulled back to it, so each year's price averages the deck.
+// vol: volatility of the log price, % a year; half: years for a deviation to halve. Gold from the World Gold Council
+// (10-18% a year since 1971) and Carpantier (2020, half-life 77-104 months); copper and spodumene are assumptions.
+const PRICE_RISK = {
+  gold: { vol: 15, half: 7, src: 'World Gold Council: gold’s annualised volatility mostly 10–18% since 1971 (Apr 2026); Carpantier (2020, UCLouvain IRES 2020036): gold deviations halve in 77–104 months' },
+  copper: { vol: 20, half: 5, src: 'Assumption, until the World Bank price history in the data pack is in' },
+  spodumene: { vol: 40, half: 3, src: 'Assumption, until the price history in the data pack is in; spodumene went from about US$8,000/t (late 2022) to US$817/t (2025 average, REQ Sep 2026)' }
+};
+// For each number a risk moves: [the direction that hurts (+1 higher, -1 lower), n = normal or ln = lognormal (never below zero), limits]
+const MC_KEYS = { grade: [-1, 'n', -0.9, 1], life: [-1, 'n', -0.9, 1], recPts: [-1, 'n', -100, 100], mining: [1, 'n', -0.5, 5], procGa: [1, 'n', -0.5, 5],
+  site: [1, 'n', -0.5, 5], capex: [1, 'n', -0.6, 5], finCost: [1, 'ln'], depositDelay: [1, 'ln'] };
+const Z90 = 1.2815515655;   // a standard normal's 90th percentile
+// Random numbers: a small fast generator, seeded afresh for each run and each risk, so moving one risk leaves the others' draws alone.
+function mulberry32(a) { return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function seedOf(...k) { let h = 0x811C9DC5; for (const x of k) { h = Math.imul(h ^ (x >>> 0), 0x01000193); h ^= h >>> 15; h = Math.imul(h, 0x2C1B3C6D); h ^= h >>> 12; } return h >>> 0; }
+// The standard normal's inverse (Acklam's approximation, good to about 1e-9).
+const NI_A = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.3577518672690, -30.66479806614716, 2.506628277459239];
+const NI_B = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+const NI_C = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+const NI_D = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+function normInv(p) {
+  p = Math.min(1 - 1e-12, Math.max(1e-12, p));
+  if (p < 0.02425 || p > 0.97575) {
+    const q = Math.sqrt(-2 * Math.log(p < 0.5 ? p : 1 - p)); const c = NI_C; const d = NI_D;
+    const x = (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    return p < 0.5 ? x : -x;
+  }
+  const q = p - 0.5; const r = q * q; const a = NI_A; const b = NI_B;
+  return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+}
+// A risk setting's number at any point on its scale: the Low-Medium and Medium-High lines, carried on past the ends.
+function dialNum(dial, key, x) { const v = LEVELS.map((L) => dial.levels[L].fx[key] || 0); return x <= 1 ? v[0] + (v[1] - v[0]) * x : v[1] + (v[2] - v[1]) * (x - 1); }
+// What each risk draws from, at today's settings.
+function mcPlan(asset, levels) {
+  const isDeposit = asset.stage === 'deposit';
+  return DIALS.map((d, i) => {
+    if (d.depositsOnly && !isDeposit) return null;
+    const x = levelNum(levels[d.id]); const fx = fxAt(d, x); const keys = [];
+    for (const [k, [dir, dist, lo, hi]] of Object.entries(MC_KEYS)) {
+      if (!LEVELS.some((L) => d.levels[L].fx[k]) || (k === 'depositDelay' && !isDeposit)) continue;
+      const mean = dialNum(d, k, x); const sd = Math.abs(dialNum(d, k, x + 1) - dialNum(d, k, x - 1)) / 2 / Z90;
+      const q = { k, mean, sd, dir, dist, lo, hi };
+      if (dist === 'ln' && mean > 0 && sd > 0) { const s2 = Math.log(1 + (sd / mean) ** 2); q.m = Math.log(mean) - s2 / 2; q.s = Math.sqrt(s2); }
+      keys.push(q);
+    }
+    return { d, i, x, keys, events: (fx.events || []).filter((e) => e.p > 0),
+      royalty: fx.royaltyProb > 0 ? { p: fx.royaltyProb, pts: fx.royaltyPts } : null,
+      state: fx.stateProb > 0 && fx.stateTo != null ? { p: fx.stateProb, to: fx.stateTo } : null, crpMult: fx.crpMult || 0 };
+  }).filter(Boolean);
+}
+// One number a risk moves, at its normal score z (higher is worse).
+const mcValue = (q, z) => (q.dist === 'ln' ? (q.s != null ? Math.exp(q.m + q.s * z) : Math.max(0, q.mean)) : Math.max(q.lo, Math.min(q.hi, q.mean + q.dir * q.sd * z)));
+// The price path's settings: each year's step, and how much is carried into the next.
+function mcPrice(c, o = {}) {
+  const pr = { ...PRICE_RISK[c] || PRICE_RISK.gold, ...o }; const vol = Math.max(0, pr.vol) / 100; const half = pr.half > 0 ? pr.half : Infinity;
+  const k = Math.LN2 / half; const phi = Math.exp(-k); const s = k > 0 ? vol * Math.sqrt((1 - phi * phi) / (2 * k)) : vol;
+  return { vol: pr.vol, half: pr.half, phi, s, src: pr.src };
+}
+// A price path from one normal draw a year: each year's factor is exp(X − variance ÷ 2), so it averages 1.
+function mcPricePath(pp, draw) {
+  const out = new Float64Array(MC.years); let X = 0; let v = 0;
+  for (let t = 0; t < MC.years; t++) { X = pp.phi * X + pp.s * draw(); v = pp.phi * pp.phi * v + pp.s * pp.s; out[t] = Math.exp(X - v / 2); }
+  return out;
+}
+// Each year's price at the same percentile of its own spread (z = −1.28: the 10th percentile every year).
+function mcPriceAt(pp, z) {
+  const out = new Float64Array(MC.years); let v = 0;
+  for (let t = 0; t < MC.years; t++) { v = pp.phi * pp.phi * v + pp.s * pp.s; out[t] = Math.exp(z * Math.sqrt(v) - v / 2); }
+  return out;
+}
+const MC_P0 = () => ({ grade: 0, life: 0, recPts: 0, mining: 0, procGa: 0, site: 0, events: [], capex: 0, finCost: 0, delay: 0, royaltyPts: 0, royaltyProb: 0, stateTo: null, stateProb: 0, crpMult: 0 });
+// One run: its draws, its value and the numbers the share of the spread is fitted on.
+function mcRun(asset, ctl, plan, pp, run, seed) {
+  const T = MC.years; const P = MC_P0(); const stopBy = new Float64Array(T); let royaltyFrom = null; let stateFrom = null;
+  const rp = mulberry32(seedOf(seed, run, 0)); const priceF = mcPricePath(pp, () => normInv(rp()));
+  const first = asset.schedule.rows && asset.schedule.rows.length ? asset.schedule.rows[0].year : MODEL.firstYear; const n = asset.schedule.rows ? asset.schedule.rows.length : 20;
+  const drawn = [];   // [driver index, what it drew]
+  const evRuns = [];
+  for (const it of plan) {
+    const r = mulberry32(seedOf(seed, run, it.i + 1)); const u = r(); const z = normInv(u);
+    for (const q of it.keys) { const v = mcValue(q, z); if (q.k === 'depositDelay') P.delay += v; else P[q.k] += v; }
+    P.crpMult += it.crpMult;
+    if (it.keys.length) drawn.push([it.i, z]);
+    if (it.royalty || it.state) {
+      const from = MODEL.firstYear + Math.min(MODEL.fiscalWithinYears - 1, Math.floor(r() * MODEL.fiscalWithinYears));
+      const pMax = Math.max(it.royalty ? it.royalty.p : 0, it.state ? it.state.p : 0);
+      if (it.royalty) { P.royaltyPts = it.royalty.pts; if (u > 1 - it.royalty.p) royaltyFrom = from; }
+      if (it.state) { P.stateTo = it.state.to; if (u > 1 - it.state.p) stateFrom = from; }
+      drawn.push([it.i, Math.max(u, 1 - pMax)]);
+    }
+    if (it.events.length) { const hits = new Float64Array(T); for (let t = 0; t < T; t++) for (const e of it.events) if (r() < e.p) { stopBy[t] += e.months / 12; hits[t] += e.months; } evRuns.push([it.i, hits]); }
+  }
+  // the years it produces in this run, for the price and stoppages it actually met
+  const y0 = Math.max(0, Math.floor(first + P.delay) - MODEL.firstYear); const y1 = Math.min(T, y0 + n);
+  let pf = 0; for (let t = y0; t < y1; t++) pf += priceF[t]; drawn.push([-1, pf / Math.max(1, y1 - y0)]);
+  for (const [i, hits] of evRuns) { let m = 0; for (let t = y0; t < y1; t++) m += hits[t]; drawn.push([i, m]); }
+  const res = runModel(asset, { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year', mc: { P, stopBy, priceF, royaltyFrom, stateFrom } });
+  return { v: res.npvAttr, drawn };
+}
+// Every risk and the price at its 1-in-10 bad case at once: the case people get when they stack cautious assumptions.
+function mcStacked(asset, ctl, plan, pp) {
+  const T = MC.years; const P = MC_P0(); const stopBy = new Float64Array(T); let royaltyFrom = null; let stateFrom = null;
+  for (const it of plan) {
+    for (const q of it.keys) { const v = mcValue(q, Z90); if (q.k === 'depositDelay') P.delay += v; else P[q.k] += v; }
+    P.crpMult += it.crpMult;
+    if (it.royalty) { P.royaltyPts = it.royalty.pts; if (it.royalty.p > 0.1) royaltyFrom = MODEL.firstYear; }
+    if (it.state) { P.stateTo = it.state.to; if (it.state.p > 0.1) stateFrom = MODEL.firstYear; }
+  }
+  const first = asset.schedule.rows && asset.schedule.rows.length ? asset.schedule.rows[0].year : MODEL.firstYear; const n = asset.schedule.rows ? asset.schedule.rows.length : 20;
+  const y0 = Math.max(0, Math.floor(first + P.delay) - MODEL.firstYear); const y1 = Math.min(T, y0 + n);
+  for (const it of plan) for (const e of it.events) {   // the 90th percentile of the number of stoppage years, spread over the years it produces
+    const k = binomQ(y1 - y0, e.p, 0.9); for (let t = y0; t < y1; t++) stopBy[t] += k * e.months / 12 / Math.max(1, y1 - y0);
+  }
+  const priceF = mcPriceAt(pp, -Z90);
+  return runModel(asset, { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year', mc: { P, stopBy, priceF, royaltyFrom, stateFrom } }).npvAttr;
+}
+// The smallest k with P(K ≤ k) ≥ q for K ~ Binomial(n, p).
+function binomQ(n, p, q) { let c = 0; let pk = Math.pow(1 - p, n); for (let k = 0; k <= n; k++) { c += pk; if (c >= q - 1e-12) return k; pk *= (n - k) / (k + 1) * p / (1 - p); } return n; }
+// A sampler that runs in slices: step(n) adds n runs; result() sums them up.
+function mcStart(asset, ctl, o = {}) {
+  const runs = o.runs || MC.runs; const seed = o.seed ?? MC.seed; const plan = mcPlan(asset, ctl.levels); const pp = mcPrice(commodityOf(asset), o.price);
+  const vals = new Float64Array(runs); const X = []; let done = 0;
+  return {
+    runs, seed, plan, pp, get done() { return done; },
+    step(k) { const end = Math.min(runs, done + k); for (; done < end; done++) { const r = mcRun(asset, ctl, plan, pp, done, seed); vals[done] = r.v; X.push(r.drawn); } return done >= runs; },
+    result() { return mcSummary(vals.slice(0, done), X, plan, mcStacked(asset, ctl, plan, pp), pp, seed); }
+  };
+}
+function mcRunAll(asset, ctl, o) { const s = mcStart(asset, ctl, o); s.step(s.runs); return s.result(); }
+// Percentiles, the chance of a loss, a histogram, and each driver's share of the spread from a straight-line fit of the runs.
+function mcSummary(vals, X, plan, stacked, pp, seed) {
+  const n = vals.length; const s = Float64Array.from(vals).sort();
+  const at = (p) => { const i = (n - 1) * p; const lo = Math.floor(i); return s[lo] + (s[Math.min(lo + 1, n - 1)] - s[lo]) * (i - lo); };
+  const mean = sum(Array.from(vals)) / n; const sd = Math.sqrt(sum(Array.from(vals), (v) => (v - mean) ** 2) / Math.max(1, n - 1));
+  let below = 0; let neg = 0; for (const v of vals) { if (v <= stacked) below++; if (v < 0) neg++; }
+  return { n, seed, mean, sd, sorted: s, at, p: { 5: at(0.05), 10: at(0.10), 25: at(0.25), 50: at(0.5), 75: at(0.75), 90: at(0.9), 95: at(0.95) },
+    pNeg: neg / n, stacked, stackedShare: below / n, drivers: mcShares(vals, X, plan), price: pp };
+}
+// chance(v): the share of runs worth at least v. quantile: the value a share of runs falls below.
+const mcChance = (R, v) => { const s = R.sorted; let lo = 0; let hi = s.length; while (lo < hi) { const m = (lo + hi) >> 1; if (s[m] < v) lo = m + 1; else hi = m; } return (s.length - lo) / s.length; };
+// Each driver's share of the spread: the squared standardised slopes of a least-squares fit, summed by driver.
+function mcShares(vals, X, plan) {
+  const n = vals.length; if (n < 50) return { list: [], r2: null };
+  const cols = (X[0] || []).map(([i]) => i);   // every run draws the same things in the same order
+  const xs = cols.map((_, j) => Float64Array.from(X, (row) => row[j][1]));
+  const mu = xs.map((c) => sum(Array.from(c)) / n); const sx = xs.map((c, j) => Math.sqrt(sum(Array.from(c), (v) => (v - mu[j]) ** 2) / (n - 1)));
+  const my = sum(Array.from(vals)) / n; const sy = Math.sqrt(sum(Array.from(vals), (v) => (v - my) ** 2) / (n - 1));
+  const use = cols.map((_, j) => sx[j] > 1e-12); const idx = cols.map((_, j) => j).filter((j) => use[j]);
+  if (!idx.length || !(sy > 0)) return { list: [], r2: null };
+  // normal equations on standardised data
+  const m = idx.length; const A = Array.from({ length: m }, () => new Float64Array(m + 1));
+  for (let r = 0; r < n; r++) {
+    const z = idx.map((j) => (xs[j][r] - mu[j]) / sx[j]); const zy = (vals[r] - my) / sy;
+    for (let a = 0; a < m; a++) { for (let b = a; b < m; b++) A[a][b] += z[a] * z[b]; A[a][m] += z[a] * zy; }
+  }
+  for (let a = 0; a < m; a++) for (let b = 0; b < a; b++) A[a][b] = A[b][a];
+  const rxy = A.map((row) => row[m] / (n - 1));   // each driver's correlation with the value
+  for (let c = 0; c < m; c++) {   // Gaussian elimination with partial pivoting
+    let piv = c; for (let r = c + 1; r < m; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+    [A[c], A[piv]] = [A[piv], A[c]]; if (Math.abs(A[c][c]) < 1e-9) continue;
+    for (let r = 0; r < m; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let q = c; q <= m; q++) A[r][q] -= f * A[c][q]; }
+  }
+  const beta = idx.map((j, a) => (Math.abs(A[a][a]) < 1e-9 ? 0 : A[a][m] / A[a][a]));
+  const by = new Map(); beta.forEach((b, a) => { const d = cols[idx[a]]; by.set(d, (by.get(d) || 0) + b * b); });
+  const tot = sum([...by.values()]); if (!(tot > 0)) return { list: [], r2: null };
+  const name = (d) => (d === -1 ? 'Price' : DIALS[d].name);
+  const list = [...by.entries()].map(([d, b2]) => ({ id: d === -1 ? 'price' : DIALS[d].id, name: name(d), share: b2 / tot })).sort((a, b) => b.share - a.share);
+  let r2 = 0; beta.forEach((b, a) => { r2 += b * rxy[a]; });
+  return { list, r2: Math.max(0, Math.min(1, r2)) };
 }
 
 // Generated from data/lithium_typicals.json (tools/compile_typicals.py). Points are [study, value, page, working].
@@ -1128,7 +1363,10 @@ function liAssumptions() {
     { label: 'Tax depreciation', value: 'Units of production', note: 'Whatever is left is deducted in the final year.' },
     { label: 'Mining taxes on profit', value: 'Charged each year on mining profit (EBITDA less tax depreciation) and deducted for income tax', note: 'Flat (Ontario 10%, Nevada 5%), by profit-margin slice (Quebec 16/22/28%) or BC’s 2% then 13% once capital is recovered. No loss carry-forward for the mining tax; exemptions and minimum taxes are not modelled.' },
     { label: 'Discounting', value: 'Cash flows dated 31 December and discounted from 1 January 2026 by actual days', note: 'As Excel’s XNPV and XIRR do.' },
-    { label: 'Scenarios', value: 'Each slider moves one driver on top of your inputs; your inputs stay as entered', note: 'The sensitivities are centred on the scenario case, so they show what moves the value from there.' }
+    { label: 'Scenarios', value: 'Each slider moves one driver on top of your inputs; your inputs stay as entered', note: 'The sensitivities are centred on the scenario case, so they show what moves the value from there.' },
+    { label: 'Range of outcomes', value: `${num1(MC.runs, 0)} runs, each risk drawn around its setting and the price around the deck`, note: 'A risk’s draws average its setting; its middle four runs in five span one setting either side (Low to High at Medium). Risks are independent of each other and of the price; costs do not follow the price. A run pauses a year that loses more than its fixed costs.' },
+    { label: 'Price spread', value: Object.entries(PRICE_RISK).map(([k, p]) => `${CP[k].name.replace(/ \(.*\)$/, '')} ${p.vol}% a year, halving in ${p.half} years`).join('; '), note: 'Gold from the World Gold Council (10–18% a year since 1971) and Carpantier (2020, 77–104 months); copper and spodumene are assumptions until the price history in the data pack is in.' },
+    { label: 'Questions to settle first', value: 'Ranked by value at stake: value after risks with the risk at Low, less with it at High', note: 'The other risks stay as set.' }
   ];
 }
 
@@ -1450,7 +1688,8 @@ const state = {
   whatIf: { price: 0, capex: 0, opex: 0, recovery: 0, grade: 0, delay: 0, rate: 0 },   // what-if moves on top of your inputs (your project only)
   sheet: { view: 'all', move: 10, item: 'wi:price' },   // the full-size sensitivity view
   undo: null,                             // the inputs before a study was loaded, for one step back
-  lt: { gold: null, spodumene: null, copper: null, custom: null }    // long-term price override (null = the deck's own)
+  lt: { gold: null, spodumene: null, copper: null, custom: null },   // long-term price override (null = the deck's own)
+  mc: { conf: 80, offer: null, price: {} }   // range of outcomes: how sure you want to be (%), the price you test (US$M, null = the default) and your own price spread by commodity
 };
 const assetById = (id) => ASSETS.find((a) => a.id === id);
 // A long-term price, if set, replaces the deck's flat tail (the near-term forecast years stay as they are).
@@ -2405,7 +2644,7 @@ function renderMarket() {
   clearTimeout(marketTimer);
   marketTimer = setTimeout(() => {
     const a = assetById('custom'); const an = ANALYSIS.custom; if (!a || !an) return;
-    if (!an.pending) morph($('#overview'), `<div class="c-col">${dealHTML(a, an)}</div><div class="c-col">${keyNumbersHTML(a, an)}${moversHTML(a, an)}</div>`);
+    if (!an.pending) morph($('#overview'), overviewHTML(a, an));
     morph($('#comps'), compsHTML(a, an)); syncExport(); drawCharts();
   }, 30);
 }
@@ -2590,6 +2829,158 @@ async function addCompImport() {
   closeSheet(); compImport = null; showToast(`${n} comparable${n === 1 ? '' : 's'} added or updated.`);
 }
 
+/* ---------- Range of outcomes: the runs, the spread, and the most to pay ---------- */
+// The runs go in short slices after each redraw, so the page stays responsive; the same random numbers every time.
+let mcJob = null;   // { key, s: the sampler, res: the result, prev: the last result, shown while these run }
+const mcPriceSet = () => state.mc.price[comOf(state.dep)] || {};
+const netCash = () => { const k = dealInputs(state.dep); return (k.cash - k.debt + k.other) * 1e6 * k.fx; };   // as the deal price adds it
+function mcEnsure() {
+  const a = assetById('custom'); const an = ANALYSIS.custom;
+  if (!an || an.pending) { mcJob = null; return; }
+  const key = JSON.stringify([state.dep, state.levels.custom, state.whatIf, state.deckBy.custom, state.lt.custom, state.rateBy.custom, mcPriceSet()]);
+  if (mcJob && mcJob.key === key) return;
+  const job = { key, s: mcStart(a, ctlFor(a), { price: mcPriceSet() }), res: null, prev: mcJob ? mcJob.res || mcJob.prev : null };
+  mcJob = job;
+  const tick = () => {
+    if (mcJob !== job || job.res) return;   // replaced by newer inputs, or finished for an export
+    const t0 = performance.now(); let end = false;
+    while (!end && performance.now() - t0 < 12) end = job.s.step(100);
+    if (end) { job.res = job.s.result(); renderRange(); return; }
+    const el = document.getElementById('mc-prog'); if (el) el.textContent = `${Math.round(job.s.done / job.s.runs * 100)}%`;
+    setTimeout(tick, 0);
+  };
+  setTimeout(tick, 0);
+}
+// The result for the inputs on screen, finishing the runs at once if need be (for a download).
+function mcNow() { mcEnsure(); const j = mcJob; if (!j) return null; if (!j.res) { j.s.step(j.s.runs); j.res = j.s.result(); renderRange(); } return j.res; }
+// The default price to test: the market cap when the company is listed, otherwise the equity value after risks.
+function mcOffer(an) {
+  if (state.mc.offer != null) return { v: state.mc.offer * 1e6, own: true };
+  const k = dealInputs(state.dep);
+  if (k.price > 0 && k.shares > 0) return { v: k.price * k.shares * 1e6 * k.fx, own: false, what: 'the market cap' };
+  return { v: an.risk.npvAttr + netCash(), own: false, what: 'the equity value after risks' };
+}
+// What the range says for a price and a confidence: the chance the price earns the rate, and the most to pay.
+function mcBid(R, an) {
+  const net = netCash(); const offer = mcOffer(an); const conf = state.mc.conf / 100;
+  return { net, offer, conf, chance: mcChance(R, offer.v - net), walk: R.at(1 - conf) + net };
+}
+const RANGE_TIP = (pp) => `<p>${num1(MC.runs, 0)} runs. Each draws every risk around its setting now and a price path around the deck, and values the project the way the main case does. A risk’s draws average its setting, so the runs centre close to the value after risks. Its middle four runs in five span one setting either side: at Medium, as wide as the gap from Low to High. The parts of one risk move together (a capex overrun comes with its delay); the risks are independent of each other and of the price.</p>
+  <p>Stoppages, a royalty rise and a bigger state stake happen or not, at their stated chances. Political risk stays in the discount rate, as the country premium. Prices wander around the deck and are pulled back to it: ${num1(pp.vol, 1)}% a year volatility, with a swing halving in ${num1(pp.half, 1)} years. A run cannot see ahead, so it pauses any year that would lose more than its fixed costs and mines that ore at the end.</p>
+  <p>The average can differ from the value after risks where the model is not a straight line: a royalty that slides with the price, tax, pausing in bad years and delays. Costs do not rise and fall with the price here, and exchange rates do not move.</p>
+  <p>Every run uses the same random numbers (seed ${MC.seed}), so changing an input changes the result through that input only. Equity value is NPV after risks plus cash, less debt, plus other assets. A price earns the rate when the run is worth at least that much.</p>`;
+function rangeHTML(a, an) { return `<section class="panel c-panel" id="range" aria-labelledby="range-t">${rangeInner(a, an)}</section>`; }
+function rangeInner(a, an) {
+  const job = mcJob; const R = job && (job.res || job.prev); const busy = !job || !job.res;
+  const pp = mcPrice(commodityOf(a), mcPriceSet());
+  const status = busy ? `${R ? 'Updating' : 'Running'}: <span id="mc-prog">${job ? Math.round(job.s.done / job.s.runs * 100) : 0}%</span>` : `${num1(R.n, 0)} runs`;
+  const head = `<div class="c-ph"><h2 id="range-t">Range of outcomes${info('i-range', RANGE_TIP(pp), 'About the range of outcomes')}</h2><span class="small muted" id="mc-status">${status}</span></div>`;
+  if (!R) return `${head}<p class="small muted">Running ${num1(MC.runs, 0)} cases around your risk settings and the price deck…</p>`;
+  const b = mcBid(R, an); const net = b.net; const rate = pct(an.risk.rate, 1);
+  const k = dealInputs(state.dep); const mcap = k.price > 0 && k.shares > 0 ? k.price * k.shares * 1e6 * k.fx : null;
+  const kv = [
+    ['10th percentile', money(R.p[10] + net), 'one run in ten is lower'],
+    ['Median', money(R.p[50] + net), 'half the runs are lower'],
+    ['90th percentile', money(R.p[90] + net), 'one run in ten is higher'],
+    ['Average', money(R.mean + net), `value after risks ${money(an.risk.npvAttr + net)}`]
+  ].map(([t, v, s]) => `<div><dt>${t}</dt><dd><b>${v}</b><small>${s}</small></dd></div>`).join('');
+  const vsCap = (x) => (mcap > 0 ? ` <span class="muted">(${pct(Math.abs(x / mcap - 1), 0)} ${x >= mcap ? 'above' : 'below'} the market cap)</span>` : '');
+  const walk = b.walk > 0 ? `To be <b>${state.mc.conf}%</b> sure of earning ${rate}, pay no more than <b>${money(b.walk)}</b>${vsCap(b.walk)}.`
+    : `To be <b>${state.mc.conf}%</b> sure of earning ${rate}, no price works: ${pct(1 - b.conf, 0)} of runs are worth ${money(b.walk)} or less.`;
+  const drv = R.drivers.list.filter((d) => d.share >= 0.005).slice(0, 6);
+  const bar = (s) => `<svg class="c-bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="8" rx="2" class="f-track"/><rect width="${Math.max(1, s * 100).toFixed(1)}" height="8" rx="2" class="f-after"/></svg>`;
+  const set = mcPriceSet(); const changed = set.vol != null || set.half != null;
+  return `${head}<div class="${busy ? 'c-stale' : ''}">
+    <dl class="c-kn c-mc-kn">${kv}</dl>
+    <div class="legend c-mc-legend"><span><i class="sw sw-ok"></i>Earns ${rate} at your price</span><span><i class="sw sw-no"></i>Falls short</span><span><i class="sw sw-band"></i>10th to 90th percentile</span></div>
+    <div class="chart" id="range-chart"></div>
+    <div class="c-bid">
+      <div class="c-bid-r"><label for="mc-offer" class="c-bid-k">Price you pay</label><span class="c-bid-in"><input type="number" id="mc-offer" inputmode="decimal" step="any" data-role="mc-offer" value="${state.mc.offer == null ? '' : state.mc.offer}" placeholder="${(b.offer.v / 1e6).toFixed(1)}" aria-describedby="mc-chance"><span class="u">US$M for the equity</span></span>
+        <p class="c-bid-out" id="mc-chance"><b>${pct(b.chance, 0)}</b> of runs earn ${rate} or more at ${money(b.offer.v)}${b.offer.own ? '' : `, ${b.offer.what}`}.</p></div>
+      <div class="c-bid-r"><label for="mc-conf" class="c-bid-k">How sure you want to be</label><input type="range" class="c-range" id="mc-conf" min="50" max="95" step="5" value="${state.mc.conf}" data-role="mc-conf" aria-valuetext="${state.mc.conf}% sure" aria-describedby="mc-walk">
+        <p class="c-bid-out" id="mc-walk">${walk}</p></div>
+    </div>
+    <p class="small c-mc-note"><b>Stacking cautious cases.</b> Every risk and the price at its 1-in-10 bad case at once gives ${money(R.stacked + net)}; ${R.stackedShare < 1 / R.n ? `none of the ${num1(R.n, 0)} runs came out that low` : `${pct(R.stackedShare, R.stackedShare < 0.01 ? 2 : 1)} of runs came out that low`}. Pricing on it would count the downside many times over.</p>
+    ${drv.length ? `<h3 class="c-mv-h">What drives the spread</h3><ul class="c-mv c-drv">${drv.map((d) => `<li><span>${esc(d.name)}</span>${bar(d.share)}<b>${pct(d.share, 0)}</b></li>`).join('')}</ul>
+      <p class="small muted">Each driver’s share of the spread, from a straight-line fit of the runs that explains ${pct(R.drivers.r2 || 0, 0)} of it.</p>` : ''}
+    <details class="more c-mc-set" data-open-id="sec-mc" ${state.open.has('sec-mc') ? 'open' : ''}><summary>Price spread</summary>
+      <div class="c-mc-in"><label class="c-ff">Volatility, % a year<input type="number" id="mc-vol" min="0" max="150" step="1" data-role="mc-vol" value="${num1(pp.vol, 1).replace(/,/g, '')}"></label>
+        <label class="c-ff">Years for a swing to halve<input type="number" id="mc-half" min="0.5" max="50" step="0.5" data-role="mc-half" value="${num1(pp.half, 1).replace(/,/g, '')}"></label></div>
+      <p class="small muted">${changed ? 'Your own settings. <button type="button" class="link-btn" data-mc-price-reset>Back to the defaults</button>' : esc(pp.src)}. Set the volatility to 0 to see the risks alone, at the deck price.</p>
+    </details></div>`;
+}
+function renderRange() {
+  const a = assetById('custom'); const an = ANALYSIS.custom; if (!an || an.pending) return;
+  INFO.delete('i-range'); INFO.delete('i-dil');
+  const el = document.getElementById('range'); if (el) morph(el, rangeInner(a, an));
+  const q = document.getElementById('dil'); if (q) morph(q, dilInner(a, an));   // the share of the spread joins the questions
+  drawRange();
+}
+// Histogram of equity value across the runs: blue where the price you pay earns the rate, red where it falls short.
+function rangeSVG(R, b, width) {
+  const W = Math.max(300, width); const narrow = W < 520; const H = narrow ? 178 : 196; const m = { l: 10, r: 10, t: 38, b: 24 };
+  const net = b.net; const lo = R.at(0.005) + net; const hi = R.at(0.995) + net; const nb = narrow ? 28 : 44; const bw = (hi - lo) / nb || 1;
+  const counts = new Array(nb).fill(0); for (const v0 of R.sorted) counts[Math.max(0, Math.min(nb - 1, Math.floor((v0 + net - lo) / bw)))]++;
+  const cmax = Math.max(1, ...counts); const base = H - m.b;
+  const sx = (v) => m.l + (Math.max(lo, Math.min(hi, v)) - lo) / ((hi - lo) || 1) * (W - m.l - m.r); const sy = (c) => base - c / cmax * (base - m.t);
+  let g = `<rect x="${sx(R.p[10] + net).toFixed(1)}" y="${m.t - 4}" width="${Math.max(1, sx(R.p[90] + net) - sx(R.p[10] + net)).toFixed(1)}" height="${base - m.t + 4}" class="f-band"/>`;
+  for (const t of niceTicks(lo, hi, narrow ? 5 : 7)) g += `<line x1="${sx(t).toFixed(1)}" x2="${sx(t).toFixed(1)}" y1="${m.t - 4}" y2="${base}" class="${t === 0 ? 's-axis' : 's-grid'}"/><text x="${sx(t).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="11" class="t-muted">${esc(axisMoney(t))}</text>`;
+  const cut = b.offer.v;
+  counts.forEach((c, i) => {
+    if (!c) return; const a0 = lo + i * bw; const a1 = a0 + bw; const x0 = sx(a0) + 0.5; const x1 = sx(a1) - 0.5; const y = sy(c); const h = base - y;
+    const xc = cut <= a0 ? x0 : cut >= a1 ? x1 : sx(cut);   // a bar the price cuts is split at it
+    if (xc > x0) g += `<rect x="${x0.toFixed(1)}" y="${y.toFixed(1)}" width="${(xc - x0).toFixed(1)}" height="${h.toFixed(1)}" class="f-mc-no"/>`;
+    if (x1 > xc) g += `<rect x="${xc.toFixed(1)}" y="${y.toFixed(1)}" width="${(x1 - xc).toFixed(1)}" height="${h.toFixed(1)}" class="f-mc-ok"/>`;
+  });
+  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${base}" y2="${base}" class="s-axis"/>`;
+  // The price you pay is labelled on the top row; the most to pay on the row below, on the side away from your price's line.
+  const mark = (v, row, label, cls, dash, away) => {
+    const x = sx(v); const w = label.length * 6.4; const yT = row ? 27 : 12;
+    let right = away == null ? x + 5 + w <= W - m.r : x >= away;
+    if (right && x + 5 + w > W - m.r) right = false; else if (!right && x - 5 - w < m.l) right = true;
+    return `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${yT + 3}" y2="${base}" class="${cls}" stroke-width="2"${dash ? ' stroke-dasharray="5 4"' : ''}/><text x="${(right ? x + 5 : x - 5).toFixed(1)}" y="${yT}" text-anchor="${right ? 'start' : 'end'}" font-size="11.5" class="t-ink t-halo">${esc(label)}</text>`;
+  };
+  g += mark(cut, 0, `You pay ${money(cut)}${cut < lo || cut > hi ? ' (off the chart)' : ''}`, 's-after', false, null);
+  g += mark(b.walk, 1, `Most to pay, ${state.mc.conf}% sure: ${money(b.walk)}`, 's-gold', true, sx(cut));
+  const desc = `Equity value after risks across ${num1(R.n, 0)} runs: 10th percentile ${money(R.p[10] + net)}, median ${money(R.p[50] + net)}, 90th percentile ${money(R.p[90] + net)}. At ${money(cut)}, ${pct(b.chance, 0)} of runs earn the rate; to be ${state.mc.conf}% sure, pay no more than ${money(b.walk)}.`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
+}
+function drawRange() {
+  const el = document.getElementById('range-chart'); const R = mcJob && (mcJob.res || mcJob.prev); const an = ANALYSIS.custom;
+  if (!el || !R || !an || an.pending || !el.getClientRects().length) return;
+  el.innerHTML = rangeSVG(R, mcBid(R, an), el.clientWidth || 600);
+}
+
+/* ---------- Questions to settle first: each risk's question, ranked by the value riding on its answer ---------- */
+// At stake: the value after risks if the answer puts the risk at Low, less the value if it puts it at High, the others as set.
+function diligence(a, an) {
+  const ctl = ctlFor(a); const lv = state.levels.custom; const v = an.risk.npvAttr;
+  return DIALS.filter((d) => !(d.depositsOnly && a.stage !== 'deposit')).map((d) => {
+    const x = levelNum(lv[d.id]); const at = (y) => (y === x ? v : runModel(a, { ...ctl, levels: { ...lv, [d.id]: y }, enabled: ALL_DIALS() }).npvAttr);
+    const lo = at(0); const hi = at(2); const def = a.dialDefaults[d.id] || {}; const b = an.bridge.find((r) => r.dial.id === d.id);
+    return { d, x, q: def.question || d.question, reason: def.reason || '', now: b ? b.delta : 0, gain: lo - v, loss: hi - v, stake: lo - hi };
+  }).sort((p, q) => q.stake - p.stake);
+}
+function dilHTML(a, an) { return `<section class="panel c-panel" id="dil" aria-labelledby="dil-t">${dilInner(a, an)}</section>`; }
+function dilInner(a, an) {
+  const L = diligence(a, an); const R = mcJob && mcJob.res;
+  const share = (id) => { const x = R && R.drivers.list.find((d) => d.id === id); return x ? x.share : null; };
+  const item = (r) => {
+    const s = share(r.d.id);
+    const bits = [`${esc(r.d.short)}, ${levelName(r.x).toLowerCase()} now`, Math.abs(r.now) >= 0.05e6 ? `takes ${money(r.now)}` : 'takes nothing now',
+      r.gain >= 0.05e6 ? `${money(r.gain, { plus: true })} if it proves Low` : '', r.loss <= -0.05e6 ? `${money(r.loss)} if High` : '', s != null && s >= 0.005 ? `${pct(s, 0)} of the spread` : ''].filter(Boolean);
+    return `<li><div class="c-q-h"><span class="c-q-t">${esc(r.q)}</span><b class="c-q-v">${money(r.stake)}</b></div>
+      <p class="c-q-s">${bits.join(' · ')} · <button type="button" class="link-btn" data-go="dcf#lvl-${r.d.id}">Set it</button></p></li>`;
+  };
+  const tip = '<p>The question behind each risk, ranked by the value riding on its answer: the value after risks if diligence puts the risk at Low, less the value if it puts it at High, with the other risks as set. Settle the top ones first.</p><p><b>Takes</b> is what the risk takes from the value now. <b>Of the spread</b> is its share of the range of outcomes. The questions follow your inputs: a study’s testwork, permits and capex basis change them.</p>';
+  const sens = panelSens ? panelSens.rows.slice(0, 3) : [];
+  const swing = (r) => (r.dlo == null ? money(r.dhi, { plus: true }) : `${money(Math.min(r.dlo, r.dhi), { plus: true })} to ${money(Math.max(r.dlo, r.dhi), { plus: true })}`);
+  return `<div class="c-ph"><h2 id="dil-t">Questions to settle first${info('i-dil', tip, 'About the questions')}</h2><button type="button" class="link-btn" data-go="dcf">Risks and sensitivities</button></div>
+    <p class="small muted">Value at stake on each answer: Low against High.</p>
+    <ol class="c-q">${L.slice(0, 5).map(item).join('')}</ol>
+    ${L.length > 5 ? `<details class="more" data-open-id="sec-dil" ${state.open.has('sec-dil') ? 'open' : ''}><summary>The other ${L.length - 5}</summary><ol class="c-q" start="6">${L.slice(5).map(item).join('')}</ol></details>` : ''}
+    ${sens.length ? `<h3 class="c-mv-h">Inputs that swing it most, each ±10%</h3><ul class="c-mv">${sens.map((r) => `<li><span>${esc(r.label)}</span><b>${esc(swing(r))}</b></li>`).join('')}</ul>` : ''}`;
+}
 function drawDeal() {
   const el = document.getElementById('deal-chart'); if (!el || !el.getClientRects().length || !dealChart) return;
   el.innerHTML = fieldSVG(dealChart, el.clientWidth || 600);
@@ -2603,7 +2994,7 @@ function sensHTML() {
     <p class="small muted">Each input ±10%, biggest first${more > 0 ? `; ${more} more in the full view` : ''}.</p><div class="chart" id="sens-chart"></div></section>`;
 }
 function drawCharts() {
-  drawDeal(); drawComps();
+  drawDeal(); drawRange(); drawComps();
   const el = document.getElementById('sens-chart'); if (!el || !el.getClientRects().length || !panelSens) return;
   el.innerHTML = tornadoSVG({ base: panelSens.base, cases: panelSens.rows.slice(0, 8) }, el.clientWidth || 600);
 }
@@ -2680,6 +3071,24 @@ const CASH_LINES = [
   ['Head office', (y) => -(y.corporate + y.exploration) / 1e6, 'm'], ['Haulage, refining and port', (y) => -(y.logistics || 0) / 1e6, 'm'], ['Ocean freight', (y) => -(y.freight || 0) / 1e6, 'm'],
   ['Other costs', (y) => -(y.other || 0) / 1e6, 'm']
 ];
+// The range of outcomes and the questions, as rows for the downloads: [label, value, unit]; % values are shares.
+function rangeRows(a, an) {
+  const R = mcNow(); if (!R) return null;
+  const b = mcBid(R, an); const net = b.net; const pp = R.price;
+  return { R, b, rows: [
+    ['Runs', R.n, `the same random numbers every time (seed ${R.seed})`],
+    ['10th percentile', (R.p[10] + net) / 1e6, 'US$M, equity value after risks'], ['Median', (R.p[50] + net) / 1e6, 'US$M'], ['90th percentile', (R.p[90] + net) / 1e6, 'US$M'],
+    ['Average', (R.mean + net) / 1e6, 'US$M'], ['Equity value after risks, the main case', (an.risk.npvAttr + net) / 1e6, 'US$M'],
+    ['Runs worth less than nothing', R.pNeg, '%'], ['Discount rate a price must earn', an.risk.rate, '% real, with country risk'],
+    [`Price tested${b.offer.own ? ', your price' : `, ${b.offer.what}`}`, b.offer.v / 1e6, 'US$M for the equity'], ['Runs in which that price earns the rate', b.chance, '%'],
+    [`Most to pay to be ${state.mc.conf}% sure of earning the rate`, b.walk / 1e6, 'US$M'],
+    ['Every risk and the price at its 1-in-10 bad case at once', (R.stacked + net) / 1e6, 'US$M'], ['Runs that came out that low', R.stackedShare, '%'],
+    ['Price volatility', pp.vol, '% a year'], ['Years for a price swing to halve', pp.half, 'years']
+  ], drivers: R.drivers.list };
+}
+const questionRows = (a, an) => diligence(a, an).map((r, i) => { const d = mcJob && mcJob.res && mcJob.res.drivers.list.find((x) => x.id === r.d.id);
+  return [i + 1, r.q, r.d.name, levelName(r.x), r.stake, r.now, r.gain, r.loss, d ? d.share : null]; });
+
 function buildCSV() {
   const a = assetById('custom'); const an = ANALYSIS.custom; const D = a.derived; const d = state.dep;
   const q = (v) => { const t = v == null ? '' : String(v); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
@@ -2698,6 +3107,13 @@ function buildCSV() {
     line('Price ÷ value before risks', n2(dv.pnavBase, 2), '×'), line('Price ÷ value after risks', n2(dv.pnavRisk, 2), '×'), line(`EV per ${CP[D.commodity].resUnit} of resource (owner’s share)`, n2(dv.evPerUnit, D.commodity === 'copper' ? 4 : 0), 'US$'),
     ...dv.methods.map((m) => line(`Method: ${m.label}`, `${m2(m.lo)} to ${m2(m.hi)}`, `US$M; mid ${m2(m.mid)}; ${m.note}`)), '');
   out.push(line('Comparable', 'Kind', 'Multiple', 'Unit', 'Used', 'Note', 'Origin'), ...compRows(D.commodity).map((r) => line(...r)), '');
+  const rr = rangeRows(a, an);
+  if (rr) {
+    out.push(line('Range of outcomes', 'Value', 'Unit'), ...rr.rows.map(([t, v, u]) => line(t, u === '%' ? (v * 100).toFixed(2) : typeof v === 'number' && !Number.isInteger(v) ? v.toFixed(2) : v, u)), '');
+    out.push(line('Driver', 'Share of the spread (%)'), ...rr.drivers.map((x) => line(x.name, (x.share * 100).toFixed(1))), '');
+  }
+  out.push(line('Question to settle', 'Rank', 'Risk', 'Setting', 'Value at stake, Low against High (US$M)', 'Takes now (US$M)', 'If it proves Low (US$M)', 'If it proves High (US$M)', 'Share of the spread (%)'),
+    ...questionRows(a, an).map((r) => line(r[1], r[0], r[2], r[3], m2(r[4]), m2(r[5]), m2(r[6]), m2(r[7]), r[8] == null ? '' : (r[8] * 100).toFixed(1))), '');
   out.push(line('Setting', 'Value', 'Note'), line('Price deck', deck.label, deck.desc), line('Long-term price you set', state.lt.custom ?? '', `${myCP().price}; blank uses the deck`),
     line('Discount rate before country risk', (curRateFor(a) * 100).toFixed(2), '% real'), line('Country risk premium', (D.crp * 100).toFixed(2), `% (${D.crpBasis})`), '');
   out.push(line('Risk', 'Setting', 'Figure', 'Value taken (US$M)'), ...riskRows(a, an).map((r) => line(r[0], r[1], r[2], m2(r[3]))), '');
@@ -2795,7 +3211,7 @@ function cashSheet(name, r, rateCell) {
 }
 function buildXLSX() {
   const a = assetById('custom'); const an = ANALYSIS.custom; const D = a.derived; const dv = dealValues(a, an); const k = dv.k;
-  const risk = cashSheet('Cash flow after risks', an.risk, 'Summary!$B$4'); const base = cashSheet('Cash flow before risks', an.base, 'Summary!$B$5');
+  const risk = cashSheet('Cash flow after risks', an.risk, 'Summary!$B$4'); const base = cashSheet('Cash flow before risks', an.base, 'Summary!$B$5'); const rr = rangeRows(a, an);
   const S = [
     [{ v: `Mining Risk Explorer: ${state.dep.name || 'Project'}`, s: 1 }],
     ['Valuation date 1 January 2026; real US$; owner’s share unless stated. The rates below drive both cash-flow sheets.'],
@@ -2825,6 +3241,12 @@ function buildXLSX() {
     { name: 'Summary', widths: [48, 16, 34], rows: S },
     risk.sheet, base.sheet,
     { name: 'Risks', widths: [30, 18, 44, 18], rows: [[{ v: 'Risk', s: 1 }, { v: 'Setting', s: 1 }, { v: 'Figure', s: 1 }, { v: 'Value taken (US$M)', s: 1 }], ...riskRows(a, an).map((r) => [r[0], r[1], r[2], { v: r[3] / 1e6, s: 9 }])] },
+    ...(rr ? [{ name: 'Range', widths: [52, 16, 40], rows: [[{ v: 'Range of outcomes', s: 1 }, { v: 'Value', s: 1 }, { v: 'Unit', s: 1 }],
+      ...rr.rows.map(([t, v, u]) => [t, { v, s: u === '%' || u.startsWith('% real') ? 3 : u.startsWith('US$M') ? 9 : 0 }, u.startsWith('% real') ? 'real, with country risk' : u === '%' ? '' : u]),
+      [], [{ v: 'Driver', s: 1 }, { v: 'Share of the spread', s: 1 }], ...rr.drivers.map((x) => [x.name, { v: x.share, s: 3 }]),
+      [], ['Each run draws every risk around its setting and a price path around the deck; see the app for the method.']] }] : []),
+    { name: 'Questions', widths: [6, 70, 26, 14, 16, 14, 14, 14, 12], rows: [[{ v: 'Rank', s: 1 }, { v: 'Question to settle', s: 1 }, { v: 'Risk', s: 1 }, { v: 'Setting', s: 1 }, { v: 'At stake (US$M)', s: 1 }, { v: 'Takes now', s: 1 }, { v: 'If Low', s: 1 }, { v: 'If High', s: 1 }, { v: 'Of the spread', s: 1 }],
+      ...questionRows(a, an).map((r) => [{ v: r[0], s: 0 }, r[1], r[2], r[3], { v: r[4] / 1e6, s: 9 }, { v: r[5] / 1e6, s: 9 }, { v: r[6] / 1e6, s: 9 }, { v: r[7] / 1e6, s: 9 }, r[8] == null ? '' : { v: r[8], s: 3 }])] },
     { name: 'Inputs', widths: [44, 18, 24], rows: [[{ v: 'Input used (with the scenarios)', s: 1 }, { v: 'Value', s: 1 }, { v: 'Unit', s: 1 }], ...inputsUsed(a).map((u) => [u[0], isFinite(Number(u[1])) && u[1] !== '' ? { v: Number(u[1]), s: 0 } : String(u[1]), u[2]]),
       [], [{ v: 'Scenario', s: 1 }, { v: 'Move', s: 1 }, { v: 'Figure', s: 1 }], ...WHATIF.map((w) => [w.label, wiText(w, state.whatIf[w.k] || 0), wiFigure(w.k, state.whatIf, a).fig])] },
     { name: 'Comps', widths: [36, 18, 12, 16, 8, 60, 30], rows: [[{ v: 'Comparable', s: 1 }, { v: 'Kind', s: 1 }, { v: 'Multiple', s: 1 }, { v: 'Unit', s: 1 }, { v: 'Used', s: 1 }, { v: 'Note', s: 1 }, { v: 'Origin', s: 1 }],
@@ -2855,12 +3277,13 @@ function pdfStr(t) {
 }
 function buildPDF() {
   const a = assetById('custom'); const an = ANALYSIS.custom; const dv = dealValues(a, an); const k = dv.k;
-  const Wp = 595.28; const Hp = 841.89; const M = 42; let y = Hp - M; const ops = [];
+  const Wp = 595.28; const Hp = 841.89; const M = 42; let y = Hp - M; let ops = []; const pages = [];
+  const newPage = () => { pages.push(ops); ops = []; y = Hp - M; };
   const gray = (g) => `${g} ${g} ${g}`;
   const text = (x, yy, t, size = 9, bold = false, align = 'left', g = 0.1) => { const w = pdfWidth(t, size, bold); const xx = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
     ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${gray(g)} rg ${xx.toFixed(2)} ${yy.toFixed(2)} Td ${pdfStr(t)} Tj ET`); };
   const fit = (t, size, bold, maxW) => { let s = String(t); while (s.length > 3 && pdfWidth(s, size, bold) > maxW) s = s.slice(0, -2); return s === String(t) ? s : s.trimEnd() + '…'; };
-  const wrap = (t, size, maxW) => { const out = []; let cur = ''; for (const w of String(t).split(' ')) { const next = cur ? `${cur} ${w}` : w; if (cur && pdfWidth(next, size, false) > maxW) { out.push(cur); cur = w; } else cur = next; } if (cur) out.push(cur); return out; };
+  const wrap = (t, size, maxW, bold = false) => { const out = []; let cur = ''; for (const w of String(t).split(' ')) { const next = cur ? `${cur} ${w}` : w; if (cur && pdfWidth(next, size, bold) > maxW) { out.push(cur); cur = w; } else cur = next; } if (cur) out.push(cur); return out; };
   const para = (t, size, g = 0.1) => { for (const l of wrap(t, size, Wp - 2 * M)) { text(M, y, l, size, false, 'left', g); y -= size + 3.4; } };
   const perSh = (x) => `${x < 0 ? '-' : ''}US$${num1(Math.abs(x), 3)}`;
   const rule = (yy, g = 0.82) => ops.push(`${gray(g)} RG 0.6 w ${M} ${yy.toFixed(2)} m ${(Wp - M).toFixed(2)} ${yy.toFixed(2)} l S`);
@@ -2888,6 +3311,34 @@ function buildPDF() {
   heading('Key numbers');
   const kn = keyNumbers(a, an); const half = Math.ceil(kn.length / 2); const cw = (Wp - 2 * M) / 2;
   for (let i = 0; i < half; i++) { [kn[i], kn[i + half]].forEach((q, j) => { if (!q) return; text(M + j * cw, y, q.label, 8.2, false, 'left', 0.4); text(M + j * cw + 92, y, q.value, 8.6, true); text(M + j * cw + 92 + pdfWidth(q.value, 8.6, true) + 5, y, fit(q.sub, 7.4, false, cw - 100 - pdfWidth(q.value, 8.6, true)), 7.4, false, 'left', 0.45); }); y -= 12; }
+  const rr = rangeRows(a, an);
+  if (rr) {
+    const { R, b } = rr; const net = b.net;
+    heading(`Range of outcomes: ${num1(R.n, 0)} runs around the risk settings and the price deck`);
+    para(`10th percentile ${usd(R.p[10] + net)}; median ${usd(R.p[50] + net)}; 90th percentile ${usd(R.p[90] + net)}; average ${usd(R.mean + net)} against ${usd(an.risk.npvAttr + net)} after risks. Equity value, at ${pct(an.risk.rate, 1)} real after country risk.`, 8.4);
+    // a small histogram: dark where the price tested earns the rate, light where it falls short
+    const lo = R.at(0.005) + net; const hi = R.at(0.995) + net; const nb = 44; const bw = (hi - lo) / nb || 1; const cnt = new Array(nb).fill(0);
+    for (const v of R.sorted) cnt[Math.max(0, Math.min(nb - 1, Math.floor((v + net - lo) / bw)))]++;
+    const cm = Math.max(1, ...cnt); const hx0 = M; const hx1 = Wp - M; const hsx = (v) => hx0 + (Math.max(lo, Math.min(hi, v)) - lo) / ((hi - lo) || 1) * (hx1 - hx0); const hH = 44; y -= 4; const hb = y - hH;
+    cnt.forEach((c, i) => { if (!c) return; const a0 = lo + i * bw; const x0 = hsx(a0) + 0.4; const w = hsx(a0 + bw) - hsx(a0) - 0.8; box(x0, hb, Math.max(0.5, w), c / cm * hH, a0 + bw / 2 >= b.offer.v ? 0.3 : 0.78); });
+    ops.push(`${gray(0.45)} RG 0.6 w ${M} ${hb.toFixed(2)} m ${(Wp - M).toFixed(2)} ${hb.toFixed(2)} l S`);
+    const xo = hsx(b.offer.v); ops.push(`0.1 0.1 0.1 RG 1.2 w ${xo.toFixed(2)} ${hb.toFixed(2)} m ${xo.toFixed(2)} ${(hb + hH + 4).toFixed(2)} l S`);
+    const xw = hsx(b.walk); ops.push(`0.7 0.5 0.1 RG 1 w [3 2] 0 d ${xw.toFixed(2)} ${hb.toFixed(2)} m ${xw.toFixed(2)} ${(hb + hH + 4).toFixed(2)} l S [] 0 d`);
+    text(hx0, hb - 9, usd(lo), 7, false, 'left', 0.4); text(hx1, hb - 9, usd(hi), 7, false, 'right', 0.4);
+    y = hb - 22;
+    para(`At ${usd(b.offer.v)}${b.offer.own ? '' : ` (${b.offer.what})`}, ${pct(b.chance, 0)} of runs earn the rate (solid line; dark bars). ${b.walk > 0 ? `To be ${state.mc.conf}% sure of earning it, pay no more than ${usd(b.walk)} (dashed line).` : `To be ${state.mc.conf}% sure of earning it, no price works: ${pct(1 - b.conf, 0)} of runs are worth ${usd(b.walk)} or less (dashed line).`}`, 8.4);
+    para(`Every risk and the price at its 1-in-10 bad case at once gives ${usd(R.stacked + net)}; ${R.stackedShare < 1 / R.n ? 'no run' : `${pct(R.stackedShare, R.stackedShare < 0.01 ? 2 : 1)} of runs`} came out that low. What drives the spread: ${rr.drivers.filter((x) => x.share >= 0.005).slice(0, 5).map((x) => `${x.name} ${pct(x.share, 0)}`).join(', ')}.`, 8.4);
+  }
+  text(Wp - M, M + 2, 'Page 1 of 2', 7, false, 'right', 0.45);
+  newPage();
+  text(M, y, `Mining Risk Explorer: ${name}, continued`, 9.5, true, 'left', 0.35); y -= 6;
+  heading('Questions to settle first, by the value riding on the answer (Low against High)');
+  for (const r of questionRows(a, an).slice(0, 6)) {
+    const lines = wrap(`${r[0]}. ${r[1]}`, 8.6, Wp - 2 * M - 92, true);
+    lines.forEach((l, i) => { text(M, y, l, 8.6, true, 'left', 0.1); if (i === 0) text(Wp - M, y, `${money(r[4])} at stake`, 8.6, true, 'right'); y -= 11.4; });
+    const bits = [`${r[2]}, ${r[3].toLowerCase()} now`, Math.abs(r[5]) >= 0.05e6 ? `takes ${money(r[5])}` : 'takes nothing now', r[6] >= 0.05e6 ? `${money(r[6], { plus: true })} if it proves Low` : '', r[7] <= -0.05e6 ? `${money(r[7])} if High` : '', r[8] != null && r[8] >= 0.005 ? `${pct(r[8], 0)} of the spread` : ''].filter(Boolean);
+    text(M + 10, y, fit(bits.join(' · '), 7.6, false, Wp - 2 * M - 10), 7.6, false, 'left', 0.42); y -= 13;
+  }
   heading('Risks: settings and the value each takes');
   const rc = [{ x: M, w: 150 }, { x: M + 150, w: 80 }, { x: M + 230, w: 190 }, { x: M + 420, w: Wp - 2 * M - 420, align: 'right' }];
   table(rc, [[{ t: 'Risk', b: true }, { t: 'Setting', b: true }, { t: 'Figure', b: true }, { t: 'Value taken', b: true }], ...riskRows(a, an).map((r) => [r[0], r[1], r[2], Math.abs(r[3]) < 0.05e6 ? '–' : money(r[3], { plus: true })])]);
@@ -2899,16 +3350,19 @@ function buildPDF() {
   y = Math.max(y, M + 36); rule(M + 30, 0.75);
   wrap('A screening tool, not investment advice. Blank inputs use medians of published studies (page references in the app’s Data sheet); risk settings are estimates. Market multiples are from public data.', 7, Wp - 2 * M).slice(0, 2).forEach((l, i) => text(M, M + 20 - i * 9, l, 7, false, 'left', 0.45));
   text(M, M + 2,`Generated ${new Date().toISOString().slice(0, 10)} by Mining Risk Explorer.`, 7, false, 'left', 0.45);
-  const content = ops.join('\n');
-  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${Wp} ${Hp}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>`,
+  text(Wp - M, M + 2, 'Page 2 of 2', 7, false, 'right', 0.45);
+  pages.push(ops);
+  // 1 catalog, 2 page tree, 3 and 4 the fonts, 5 the document's details, then each page and its contents
+  const pageObj = (i) => 6 + i * 2;
+  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', `<< /Type /Pages /Kids [${pages.map((_, i) => `${pageObj(i)} 0 R`).join(' ')}] /Count ${pages.length} >>`,
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
-    `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
     `<< /Title ${pdfStr(`${name}: valuation memo`)} /Producer (Mining Risk Explorer) >>`];
+  pages.forEach((p, i) => { const content = p.join('\n');
+    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${Wp} ${Hp}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${pageObj(i) + 1} 0 R >>`, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`); });
   let pdf = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const offs = [];
   objs.forEach((o, i) => { offs.push(pdf.length); pdf += `${i + 1} 0 obj\n${o}\nendobj\n`; });
   const xref = pdf.length;
-  pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offs.map((o) => `${String(o).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info 7 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offs.map((o) => `${String(o).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
   return Uint8Array.from(pdf, (ch) => ch.charCodeAt(0) & 255);   // every character is one byte by construction
 }
 
@@ -2954,21 +3408,13 @@ function pendingHTML(an) {
   const typ = m.length ? `The studies give no typical value for these ${esc(myCP().name.toLowerCase())} inputs, so enter them from your study: <b>${esc(m.join(', '))}</b>.` : '';
   return `<section class="panel c-panel"><p class="muted">${[res, typ].filter(Boolean).join(' ')}</p><p><button type="button" class="btn" data-go="inputs">Go to Inputs</button></p></section>`;
 }
-// The few things that move this project's value most: the risks that take most, and the inputs that swing it most at ±10%.
-function moversHTML(a, an) {
-  const risks = [...an.bridge].filter((b) => b.delta < -0.05e6).sort((x, y) => x.delta - y.delta).slice(0, 3);
-  const sens = panelSens ? panelSens.rows.slice(0, 3) : [];
-  const li = (name, val, cls = '') => `<li><span>${esc(name)}</span><b class="${cls}">${esc(val)}</b></li>`;
-  const swing = (r) => (r.dlo == null ? money(r.dhi, { plus: true }) : `${money(Math.min(r.dlo, r.dhi), { plus: true })} to ${money(Math.max(r.dlo, r.dhi), { plus: true })}`);
-  return `<section class="panel c-panel" aria-labelledby="mv-t"><div class="c-ph"><h2 id="mv-t">What moves the value</h2><button type="button" class="link-btn" data-go="dcf">Risks and sensitivities</button></div>
-    ${risks.length ? `<h3 class="c-mv-h">Risks that take most</h3><ul class="c-mv">${risks.map((b) => li(b.dial.name, money(b.delta), 'neg')).join('')}</ul>` : ''}
-    ${sens.length ? `<h3 class="c-mv-h">Inputs that swing it most, each ±10%</h3><ul class="c-mv">${sens.map((r) => li(r.label, swing(r))).join('')}</ul>` : ''}</section>`;
-}
+// The Overview: the deal price and the questions to settle first; the key numbers and the range of outcomes.
+const overviewHTML = (a, an) => `<div class="c-col">${dealHTML(a, an)}${dilHTML(a, an)}</div><div class="c-col">${keyNumbersHTML(a, an)}${rangeHTML(a, an)}</div>`;
 function renderTinker() {
   const a = assetById('custom'); const an = ANALYSIS.custom;
   if (an.pending) { const p = pendingHTML(an); morph($('#tinker'), p); morph($('#overview'), p); dealChart = null; morph($('#comps'), compsHTML(a, an)); return; }
   morph($('#tinker'), `<div class="c-dcf2">${risksHTML(a, an)}${whatIfHTML(a, an)}</div>${sensHTML()}${cashHTML(a, an)}`);
-  morph($('#overview'), `<div class="c-col">${dealHTML(a, an)}</div><div class="c-col">${keyNumbersHTML(a, an)}${moversHTML(a, an)}</div>`);
+  morph($('#overview'), overviewHTML(a, an));
   morph($('#comps'), compsHTML(a, an));
 }
 
@@ -3167,7 +3613,7 @@ function rebuildCustom() {
 // Risk levels, what-ifs, deck and rate are kept in this browser with the inputs.
 const SET_STORE = 'mre-settings-v1';
 function saveSettings() {
-  try { localStorage.setItem(SET_STORE, JSON.stringify({ levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, tableMode: state.tableMode, comps: state.comps, tab: state.tab })); } catch (e) { /* storage unavailable */ }
+  try { localStorage.setItem(SET_STORE, JSON.stringify({ levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, tableMode: state.tableMode, comps: state.comps, tab: state.tab, mc: state.mc })); } catch (e) { /* storage unavailable */ }
 }
 function loadSettings() {
   let o = null; try { o = JSON.parse(localStorage.getItem(SET_STORE)); } catch (e) { /* storage unavailable */ }
@@ -3185,6 +3631,12 @@ function loadSettings() {
     if (COMP_DRV[o.comps.drv]) state.comps.drv = o.comps.drv;
   }
   if (TABS.includes(o.tab)) state.tab = o.tab;
+  if (o.mc && typeof o.mc === 'object') {
+    const c = Number(o.mc.conf); if (c >= 50 && c <= 95 && c % 5 === 0) state.mc.conf = c;
+    if (o.mc.offer == null || isFinite(o.mc.offer)) state.mc.offer = o.mc.offer ?? null;
+    for (const k of Object.keys(PRICE_RISK)) { const p = o.mc.price && o.mc.price[k]; if (!p || typeof p !== 'object') continue; const q = {};
+      if (isFinite(p.vol) && p.vol >= 0 && p.vol <= 150) q.vol = p.vol; if (isFinite(p.half) && p.half >= 0.5 && p.half <= 50) q.half = p.half; if (Object.keys(q).length) state.mc.price[k] = q; }
+  }
 }
 
 /* ---------- Kept helpers: value ladder (used by the checks), charts, cash-flow table ---------- */
@@ -3537,6 +3989,50 @@ function runChecks() {
     add('Every comps chart draws for every commodity and driver', bad === 0, `${3 * COMP_KINDS.length * Object.keys(COMP_DRV).length} charts${bad ? `, ${bad} with a bad number` : ''}`);
     state.comps.pick = savedPick; state.comps.basis = savedBasis;
   }
+  group = 'Range of outcomes and questions to settle first';
+  {
+    const A = assetById('custom'); const anC = ANALYSIS.custom;
+    // A risk's draws: stratified so the check is exact, not lucky.
+    const N = 20000; const zs = Array.from({ length: N }, (_, i) => normInv((i + 0.5) / N));
+    const capexDial = DIALS.find((d) => d.id === 'capex'); const fundDial = DIALS.find((d) => d.id === 'funding');
+    const planM = mcPlan({ stage: 'deposit' }, { ...state.levels.custom, capex: 1, funding: 1 });
+    const qc = planM.find((p) => p.d === capexDial).keys.find((q) => q.k === 'capex'); const qf = planM.find((p) => p.d === fundDial).keys.find((q) => q.k === 'finCost');
+    const vc = zs.map((z) => mcValue(qc, z)); const vf = zs.map((z) => mcValue(qf, z));
+    const meanC = sum(vc) / N; const sc = [...vc].sort((x, y) => x - y); const w80 = sc[Math.floor(0.9 * N)] - sc[Math.floor(0.1 * N)]; const meanF = sum(vf) / N;
+    add('A risk’s draws average its setting, and at Medium its middle four in five span the gap from Low to High', Math.abs(meanC - 0.15) < 0.002 && Math.abs(w80 - 0.35) < 0.004 && Math.abs(meanF - 0.10) < 0.002 && Math.min(...vf) >= 0,
+      `capex at Medium: average ${pct(meanC, 2, true)}; 10th to 90th percentile ${pct(sc[Math.floor(0.1 * N)], 1, true)} to ${pct(sc[Math.floor(0.9 * N)], 1, true)}, as wide as Low (no change) to High (+35%); financing costs average ${pct(meanF, 2)} of capex, never below zero`);
+    const r = mulberry32(seedOf(MC.seed, 1, 2)); let hit = 0; const M2 = 200000; for (let i = 0; i < M2; i++) if (r() < 0.05) hit++;
+    add('A 5% yearly chance of a stoppage happens in 5% of years', Math.abs(hit / M2 - 0.05) < 0.002, `${pct(hit / M2, 2)} of ${num1(M2, 0)} years`);
+    const pp = mcPrice('gold'); const P = 4000; const t1 = 4; const t2 = 30; let s1 = 0; let s2 = 0; let l2 = 0; let q2 = 0;
+    const rp = mulberry32(seedOf(MC.seed, 7)); for (let i = 0; i < P; i++) { const f = mcPricePath(pp, () => normInv(rp())); s1 += f[t1]; s2 += f[t2]; const lg = Math.log(f[t2]); l2 += lg; q2 += lg * lg; }
+    const sdLog = Math.sqrt(q2 / P - (l2 / P) ** 2); const vT = pp.s * pp.s * (1 - Math.pow(pp.phi, 2 * (t2 + 1))) / (1 - pp.phi * pp.phi);
+    add('Price paths average the deck in every year, with the spread stated', Math.abs(s1 / P - 1) < 0.02 && Math.abs(s2 / P - 1) < 0.03 && Math.abs(sdLog / Math.sqrt(vT) - 1) < 0.05,
+      `gold: average factor ${num1(s1 / P, 3)} in ${MODEL.firstYear + t1} and ${num1(s2 / P, 3)} in ${MODEL.firstYear + t2}; spread of the log price ${num1(sdLog, 3)} against ${num1(Math.sqrt(vT), 3)}`);
+    // The runs centre on the main case and stacking is rare, for every study example.
+    const keepDep = state.dep; let worstGap = 0; let worstStack = 0; let gapTxt = ''; let stackTxt = '';
+    for (const ex of EXAMPLES) {
+      const a = depositAsset(toMyDeposit(ex, ex.name || ex.id), 'custom'); if (!(a.derived.resMt > 0) || a.derived.missing.length) continue;
+      const c = commodityOf(a); const lv = Object.fromEntries(DIALS.map((x) => [x.id, a.dialDefaults[x.id].level]));
+      const ctl = { deck: DECKS[c][CP[c].deck] || firstDeck(c), rate: CP[c].rate, levels: lv, ext: 0 };
+      const det = runModel(a, { ...ctl, enabled: ALL_DIALS() }).npvAttr; const R = mcRunAll(a, ctl, { runs: 1000 });
+      const gap = Math.abs(R.mean - det) / R.sd; if (gap > worstGap) { worstGap = gap; gapTxt = `${ex.id.replace('ex-', '')}: average ${money(R.mean)} against ${money(det)}, spread ${money(R.sd)}`; }
+      if (R.stackedShare >= worstStack) { worstStack = R.stackedShare; stackTxt = `${ex.id.replace('ex-', '')}: ${pct(R.stackedShare, 2)} of runs at or below ${money(R.stacked)}`; }
+    }
+    state.dep = keepDep;
+    add('The runs centre on the value after risks: within 0.2 standard deviations for every study example', worstGap < 0.2, `worst ${gapTxt}`);
+    add('Every risk and the price at its 1-in-10 bad case at once: fewer than 1 run in 20 comes out that low, for every study example', worstStack < 0.05, `worst ${stackTxt}`);
+    if (!anC.pending) {
+      const ctl = ctlFor(A); const R1 = mcRunAll(A, ctl, { runs: 300 }); const R2 = mcRunAll(A, ctl, { runs: 300 });
+      add('The same inputs give the same runs: the seed fixes every draw', R1.sorted.every((v, i) => v === R2.sorted[i]), `${R1.n} runs twice, median ${money(R1.p[50])}`);
+      const off = [0.5, 0.8, 0.95].map((cf) => Math.abs(mcChance(R1, R1.at(1 - cf)) - cf));
+      add('At the most to pay, the share of runs that earn the rate is the confidence asked for', off.every((x) => x <= 2 / R1.n), `largest gap ${pct(Math.max(...off), 2)} at 50%, 80% and 95%`);
+      const R0 = mcRunAll(A, ctl, { runs: 300, price: { vol: 0 } }); const pr0 = R0.drivers.list.find((d) => d.id === 'price');
+      add('With no price spread, the price drives none of the spread', !pr0 || pr0.share < 0.001, pr0 ? `price ${pct(pr0.share, 2)}` : 'price not among the drivers');
+      const L = diligence(A, anC); const lv = state.levels.custom;
+      const okD = L.every((q, i) => Math.abs(q.stake - (q.gain - q.loss)) < 1 && q.stake > -1 && (i === 0 || L[i - 1].stake >= q.stake) && (levelNum(lv[q.d.id]) > 0 || Math.abs(q.gain) < 1) && (levelNum(lv[q.d.id]) < 2 || Math.abs(q.loss) < 1));
+      add('Each question’s value at stake is its value at Low less its value at High, and the list runs from most to least', okD, `${L.length} questions; first: ${L[0].d.name} ${money(L[0].stake)}`);
+    }
+  }
   group = 'Risk amounts, value ladder and robustness';
   for (const a of ASSETS) {
     const an = ANALYSIS[a.id]; if (an.pending) continue;
@@ -3615,7 +4111,8 @@ function setTab(id, o = {}) {
 function showTabFor(el) { const p = el && el.closest ? el.closest('[role="tabpanel"]') : null; if (p && p.hidden) setTab(p.id.slice(6), { keepScroll: true }); }
 function go(target) {
   const [tab, anchor] = target.split('#'); setTab(tab);
-  const el = anchor && document.getElementById(anchor); if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({ block: 'start' }); }
+  const el = anchor && document.getElementById(anchor);
+  if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({ block: el.matches('input, select') ? 'center' : 'start' }); if (el.matches('input, select')) el.focus({ preventScroll: true }); }
 }
 // Chart dots show a tooltip on hover or tap; the table under each chart holds the same figures for the keyboard and screen readers.
 function showTip(g, x, y) {
@@ -3636,6 +4133,7 @@ function renderAll(silent) {
   if (!ANALYSIS.custom.pending) ANALYSIS.custom.be = breakevenPrice(a, ctlFor(a));
   inputsValue = null;
   hidePop(); INFO.clear();
+  mcEnsure();   // the range of outcomes for these inputs: the runs finish after the redraw
   renderTop(); renderInputs(); renderTinker(); drawCharts();
   syncBar(); saveSettings();
   if (active && !silent) { const el = document.getElementById(active); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); }
@@ -3695,6 +4193,10 @@ document.addEventListener('input', (e) => {
     const w = WHATIF.find((x) => x.k === ds.k); const v = Number(t.value); state.whatIf[ds.k] = v;
     const n = document.getElementById(`wi-${ds.k}-n`); if (n) n.textContent = v ? wiText(w, v) : '';
     quickUpdate(); t.setAttribute('aria-valuetext', `${wiText(w, v)}: ${wiFigure(w.k, state.whatIf, assetById('custom')).fig}`);
+  } else if (ds.role === 'mc-conf') {   // the most to pay follows the slider; the runs stay as they are
+    state.mc.conf = Number(t.value); renderRange(); saveSettings();
+  } else if (ds.role === 'mc-offer') {
+    const v = t.value === '' ? null : Number(t.value); if (v == null || isFinite(v)) { state.mc.offer = v; renderRange(); saveSettings(); }
   } else if (t.tagName === 'INPUT' && (ds.dep || ds.depRate || ds.depLt)) {
     clearTimeout(typeTimer); typeTimer = setTimeout(() => applyField(t), 450);
   }
@@ -3707,6 +4209,11 @@ document.addEventListener('change', (e) => {
   if (role === 'sheet-item') { openSensSheet('one', state.sheet.move, t.value); return; }
   if (role === 'wi') { state.whatIf[ds.k] = Number(t.value); rebuildCustom(); renderAll(); return; }
   if (role === 'tablemode') { state.tableMode = t.value; renderAll(); return; }
+  if (role === 'mc-vol' || role === 'mc-half') {   // your own price spread: the runs start again
+    const v = Number(t.value); const [lo, hi] = role === 'mc-vol' ? [0, 150] : [0.5, 50]; const c = comOf(state.dep);
+    if (t.value !== '' && isFinite(v) && v >= lo && v <= hi) { state.mc.price[c] = { ...(state.mc.price[c] || {}), [role === 'mc-vol' ? 'vol' : 'half']: v }; saveSettings(); mcEnsure(); renderRange(); }
+    return;
+  }
   if (role === 'preset') { if (t.value) loadPreset(t.value); return; }
   if (role === 'cf-kind' || (t.closest && t.closest('#cf-form'))) { syncCompForm(); return; }
   if (t.id === 'ci-file' && t.files && t.files[0]) {   // read the chosen file as text and check it; nothing in it runs
@@ -3748,6 +4255,7 @@ document.addEventListener('click', (e) => {
   if (el.hasAttribute('data-cmp-template')) { saveFile('comparables-template.csv', '\ufeff' + COMP_TEMPLATE, 'text/csv;charset=utf-8'); return; }
   if (el.dataset.cmpReset) { for (const r of COMPS) if (r.kind === el.dataset.cmpReset) delete state.comps.pick[r.id]; renderAll(true); return; }
   if (el.dataset.info) { if (popBtn === el) hidePop(); else showPop(el); return; }
+  if (el.hasAttribute('data-mc-price-reset')) { delete state.mc.price[comOf(state.dep)]; saveSettings(); mcEnsure(); renderRange(); $('#mc-vol') && $('#mc-vol').focus(); return; }
   if (el.hasAttribute('data-wi-reset')) { for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0; rebuildCustom(); renderAll(true); return; }
   if (el.hasAttribute('data-undo-load')) { undoLoad(); return; }
   if (el.hasAttribute('data-sens-sheet')) { openSensSheet(); return; }

@@ -18,6 +18,15 @@ These are the gaps hit while building the app, with why each matters and where t
 | Funding assumptions | Debt 50% of the funding gap and new shares 10% below the price, when blank | Recent developer financings: debt share, equity discounts, streams and offtake prepayments |
 | Exchange rates | A$ (RBA, 26 Nov 2026), C$ (Bank of Canada, 10 Nov 2026), £ (market, 25 Nov 2026) | Update with the deal date |
 
+## Range of outcomes
+
+| Gap | Effect in the app | Where to look |
+|---|---|---|
+| Price spread | Gold's volatility (15% a year) and half-life (7 years) rest on the World Gold Council and Carpantier (2020); copper's (20%, 5 years) and spodumene's (40%, 3 years) are assumptions. They set most of the spread: price drives 80–95% of it for most projects | World Bank Pink Sheet monthly prices (data pack A, P01) and the REQ data workbooks (P02): fit the volatility and mean reversion of real prices |
+| Risk spreads | Each risk's spread is one setting either side (Low to High at Medium): a rule, not a measured distribution | The data pack's build outcomes (O01–O11) and Bertisen and Davis (2008) for capex and schedule by study stage; reconciliation and ramp-up records for grade and recovery |
+| Links between drivers | None: the risks are independent of each other and of the price, and costs do not move with the price. In practice input costs rise in booms, which narrows the spread of margins | Cost indices against commodity prices (for example mining cost inflation in 2021–2023) |
+| Pausing and closing | A run pauses a year that loses more than its fixed costs and mines that ore at the end; it never closes for good | Care-and-maintenance decisions at paused operations (Finniss, Mt Cattlin, Bald Hill) |
+
 ## Gold and copper
 
 | Gap | Effect in the app | Where to look |
