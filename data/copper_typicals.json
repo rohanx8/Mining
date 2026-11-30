@@ -1,5 +1,5 @@
 {
- "about": "Compile gold and copper typical values from the study research in data/research (gold_studies.json, copper_studies.json,\nunit_costs.json). Every value below is copied from those files, which record the page each came from as returned by web search\nin November 2026 (not checked page by page against the filings), or derived from them with the working shown.\nOnly figures stated in US$ (or without currency, such as recoveries and grades) are used: the A$ and C$ figures came without\nthe study's exchange rate. Costs from studies dated 2024 or earlier are brought to November 2025 prices with US CPI-U,\nas the lithium values are. Run: python3 -I tools/compile_typicals_au_cu.py",
+ "about": "Compile gold and copper typical values. Two kinds of source:\n- the four uploaded study reports, extracted page by page into data/studies/G02.json, G03.json, G07.json and C07.json:\n  each point gives the report's own page;\n- the November 2026 web-search research in data/research (gold_studies.json, copper_studies.json, unit_costs.json):\n  points without a page, taken from the company's announcement as search returned it (page not checked).\nOnly figures in US$ (or without currency, such as recoveries and grades) are used, except Cariboo's C$, converted at the\nstudy's own 1.35 per US$ (p600); the other A$ and C$ figures came without the study's exchange rate. Costs from studies\ndated 2024 or earlier are brought to November 2025 prices with US CPI-U, as the lithium values are.\nScale-sensitive copper costs (processing, site G&A, closure) are left out: the only page-cited figures come from Cascabel,\na 24 Mtpa block cave, and would understate them for a smaller mine. Run: python3 -I tools/compile_typicals_au_cu.py",
  "studies": {
   "C01": "Hot Chili, Costa Fuego PFS (Mar 2025), Chile",
   "C02": "Los Andes Copper, Vizcachitas PFS (Feb 2023), Chile",
@@ -7,18 +7,25 @@
   "C04": "Western Copper and Gold, Casino FS (Jun 2022), Yukon",
   "C05": "New World Resources, Antler PFS (Jul 2024), Arizona",
   "C06": "Caravel Minerals, Caravel PFS (2022-23), Western Australia",
-  "C07": "SolGold, Cascabel PFS (Feb 2024), Ecuador"
+  "C07": "SolGold, Cascabel PFS (Mar 2024), Ecuador"
  },
  "typicals": {
   "recovery_cu": {
    "label": "Copper recovery to concentrate",
    "unit": "%",
-   "median": 86.0,
+   "median": 87.2,
    "low": 86.0,
    "high": 91.1,
-   "n": 3,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "n": 4,
+   "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
+    {
+     "study": "C07",
+     "name": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
+     "value": 88.4,
+     "page": 221,
+     "working": "LOM average"
+    },
     {
      "study": "C01",
      "name": "Hot Chili, Costa Fuego PFS (Mar 2025), Chile",
@@ -45,12 +52,19 @@
   "conc_grade_cu_pct": {
    "label": "Concentrate grade",
    "unit": "% Cu",
-   "median": 25.0,
-   "low": 24.5,
+   "median": 24.75,
+   "low": 22.0,
    "high": 25.0,
-   "n": 3,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "n": 4,
+   "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
+    {
+     "study": "C07",
+     "name": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
+     "value": 22.0,
+     "page": 220,
+     "working": "fixed target"
+    },
     {
      "study": "C02",
      "name": "Los Andes Copper, Vizcachitas PFS (Feb 2023), Chile",
@@ -77,12 +91,19 @@
   "payability_cu_pct": {
    "label": "Copper payability",
    "unit": "%",
-   "median": 96.5,
-   "low": 96.5,
+   "median": 95.882,
+   "low": 95.264,
    "high": 96.5,
-   "n": 1,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "n": 2,
+   "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
+    {
+     "study": "C07",
+     "name": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
+     "value": 95.264,
+     "page": 311,
+     "working": "payable / recovered copper; the 1-unit minimum deduction governs at 22% Cu"
+    },
     {
      "study": "C03",
      "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
@@ -92,15 +113,76 @@
     }
    ]
   },
+  "tc_per_dmt": {
+   "label": "Treatment charge",
+   "unit": "US$/dmt",
+   "median": 79.0,
+   "low": 79.0,
+   "high": 79.0,
+   "n": 1,
+   "note": "A study's long-term assumption: short-term smelter terms in 2025-26 were far lower.",
+   "points": [
+    {
+     "study": "C07",
+     "name": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
+     "value": 79.0,
+     "page": 302,
+     "working": "long-term terms, Europe and Asia"
+    }
+   ]
+  },
+  "rc_per_lb": {
+   "label": "Refining charge",
+   "unit": "US$/lb",
+   "median": 0.079,
+   "low": 0.079,
+   "high": 0.079,
+   "n": 1,
+   "note": "A study's long-term assumption: short-term smelter terms in 2025-26 were far lower.",
+   "points": [
+    {
+     "study": "C07",
+     "name": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
+     "value": 0.079,
+     "page": 302,
+     "working": "long-term terms"
+    }
+   ]
+  },
+  "moisture_pct": {
+   "label": "Concentrate moisture, as shipped",
+   "unit": "%",
+   "median": 8.0,
+   "low": 8.0,
+   "high": 8.0,
+   "n": 1,
+   "note": "",
+   "points": [
+    {
+     "study": "C07",
+     "name": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
+     "value": 8.0,
+     "page": 175,
+     "working": "shipping moisture (filter cake 11%, p225)"
+    }
+   ]
+  },
   "capex_per_annual_t_ore": {
    "label": "Initial capex per tonne of annual ore capacity",
    "unit": "US$ per t/yr",
-   "median": 61.353,
+   "median": 65.115,
    "low": 52.308,
    "high": 167.575,
-   "n": 3,
-   "note": "From the company's announcement as web search returned it; page not checked. Big open pits sit at the bottom; small underground mines at the top.",
+   "n": 4,
+   "note": "Big mines sit at the bottom; small underground mines at the top. Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
+    {
+     "study": "C07",
+     "name": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
+     "value": 68.877,
+     "page": 290,
+     "working": "US$1,554M / 24 Mtpa; block cave, four-year build; x CPI 1.064 (2023 to Nov 2025 prices)"
+    },
     {
      "study": "C01",
      "name": "Hot Chili, Costa Fuego PFS (Mar 2025), Chile",
@@ -127,12 +209,19 @@
   "mining_cost_ug_per_t_ore": {
    "label": "Underground mining cost per tonne of ore",
    "unit": "US$/t",
-   "median": 25.551,
-   "low": 25.551,
+   "median": 16.046,
+   "low": 6.542,
    "high": 25.551,
-   "n": 1,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "n": 2,
+   "note": "Block caving costs far less per tonne than room-and-pillar or stoping. Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
+    {
+     "study": "C07",
+     "name": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
+     "value": 6.542,
+     "page": 299,
+     "working": "block cave, including underground crushing, conveying and dewatering; x CPI 1.064 (2023 to Nov 2025 prices)"
+    },
     {
      "study": "C03",
      "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
@@ -145,12 +234,19 @@
   "sustaining_capex_per_lb": {
    "label": "Sustaining capex per pound of copper",
    "unit": "US$/lb",
-   "median": 0.182,
+   "median": 0.319,
    "low": 0.182,
-   "high": 0.182,
-   "n": 1,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "high": 0.455,
+   "n": 2,
+   "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
+    {
+     "study": "C07",
+     "name": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
+     "value": 0.455,
+     "page": 291,
+     "working": "US$2,573M sustaining and expansion / 6,015 Mlb payable (p291, p311); x CPI 1.064 (2023 to Nov 2025 prices)"
+    },
     {
      "study": "C02",
      "name": "Los Andes Copper, Vizcachitas PFS (Feb 2023), Chile",
@@ -167,7 +263,7 @@
    "low": 1.3,
    "high": 1.3,
    "n": 1,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
     {
      "study": "C06",
@@ -185,8 +281,15 @@
    "low": 7.0,
    "high": 8.0,
    "n": 7,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
+    {
+     "study": "C07",
+     "name": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
+     "value": 8.0,
+     "page": 309,
+     "working": ""
+    },
     {
      "study": "C01",
      "name": "Hot Chili, Costa Fuego PFS (Mar 2025), Chile",
@@ -228,13 +331,6 @@
      "value": 7.0,
      "page": null,
      "working": "real"
-    },
-    {
-     "study": "C07",
-     "name": "SolGold, Cascabel PFS (Feb 2024), Ecuador",
-     "value": 8.0,
-     "page": null,
-     "working": ""
     }
    ]
   }

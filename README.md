@@ -49,6 +49,7 @@ Each typical value is the median of the study points in `data/lithium_typicals.j
 
 ```
 mine plan        = resource × plan share × (1 + dilution), at resource grade ÷ (1 + dilution)   [or the study's plan]
+grade by year    = the plan grade; or an early grade for the first years, then the grade that keeps the plan's metal
 concentrate t    = ore × grade % × recovery ÷ concentrate grade %
 price            = SC6 price × concentrate grade ÷ 6 × (1 − price received below the benchmark)
 revenue          = concentrate × price + by-product credit
@@ -60,14 +61,15 @@ head office      = overhead per year, from 2026 until the mine stops
 working capital  = receivables (days of revenue) + inventory 30 − payables 45 (days of site costs), released at the end
 capex            = input, or typical intensity × ore per year (× 41% for an existing plant), + infrastructure you must build;
                    the Funding risk adds financing costs
-tax              = max(0, taxable income after losses carried forward) × rate; capex depreciated by units of production
+tax              = max(0, taxable income after losses carried forward) × rate; capex depreciated by units of production;
+                   opening tax losses (an input) are used first
 owner's FCF      = FCF × ownership × (1 − free carry) × (1 − withholding tax) when positive; FCF × ownership when negative
 pause or close   = if the cash margin (EBITDA − sustaining capex) turns negative and the price never recovers, the mine
                    closes and the rest of the ore stays in the ground; if it recovers, loss years are paused (care and
                    maintenance at the fixed 40% of site costs) and that ore is mined later. The owner takes the better path.
 ```
 
-The build is spread over calendar years (`BUILD_PHASING`: 1 year 100%; 1.5 years 67/33; 2 years 40/60; 2.5 years 40/40/20; 3 years 25/45/30). Production starts when the build ends; a half-year build starts production mid-year. A slow ramp-up runs at 50% then 75% of nameplate.
+The build is spread over calendar years (`BUILD_PHASING`: 1 year 100%; 1.5 years 67/33; 2 years 40/60; 2.5 years 40/40/20; 3 years 25/45/30; 4 years 10/17/39/34, as the Cascabel PFS spends). Production starts when the build ends; a half-year build starts production mid-year. A slow ramp-up runs at 50% then 75% of nameplate.
 
 Outputs: owner's NPV before and after risks, IRR, capex, first production and the annual cash flow. **NPV after risks** is the most you could pay for the project at your rate: the cash flows you expect with the risks applied, discounted at your real rate plus the country premium. It is not combined with a hurdle rate, which would count the risks twice.
 
@@ -80,8 +82,12 @@ Each study runs with its own price deck and discount rate, no risks, at 100%:
 | Ewoyaa DFS (Jun 2023), Ghana | US$1,540M | US$1,498M (p4) | +2.8% | 124% vs 105% |
 | Finniss DFS (Jul 2021), Northern Territory | US$133M | US$119M (A$170M × 0.70, p2) | +11.6% | 61% vs 47% |
 | Manna DFS (Dec 2025), Western Australia | US$265M | US$317M (A$472.4M × 0.67, p84) | −16.2% | 22% vs 26% |
+| Diamba Sud FS (Jun 2026), Senegal | US$1,004M | US$1,009M (p259) | −0.4% | 44% vs 60% |
+| Bankan DFS (Jun 2025), Guinea | US$1,434M | US$1,445M (p53) | −0.8% | 47% vs 46% |
+| Cariboo FS (Jun 2025), British Columbia | US$672M | US$699M (C$943.5M ÷ 1.35, p604) | −3.8% | 24% vs 22% |
+| Cascabel PFS (Mar 2024), Ecuador | US$2,929M | US$3,221M (p309) | −9.1% | 24% vs 24% |
 
-**Checks** passes each study within ±20%. The band is deliberate. The calculator uses one grade and one set of unit costs for every year. Real studies schedule higher grade early and costlier mining late (Manna mines 0.93% Li₂O early against a 0.88% average and leaves its underground ore until later), and that timing moves NPV. IRR is more sensitive still to how capex is phased. Treat the calculator as a first pass to decide whether a deposit deserves a study, not a substitute for one.
+**Checks** passes each study within ±20%. The band is deliberate. The calculator uses one set of unit costs for every year, and one grade unless you enter an early grade (the four gold and copper studies do: their first years run 6–37% above the average). Real studies schedule higher grade early and costlier mining late (Manna mines 0.93% Li₂O early against a 0.88% average and leaves its underground ore until later), and that timing moves NPV. IRR is more sensitive still to how capex is phased. Treat the calculator as a first pass to decide whether a deposit deserves a study, not a substitute for one.
 
 Loading a study under **Start from** makes it your project: it is priced on the deck you choose rather than the study's own, the owner-level costs its NPV leaves out (head office, working capital, price received below the benchmark) return to their typical values, and the risks apply. That is why a loaded study shows a different value from its published NPV.
 
@@ -178,18 +184,28 @@ The risk settings were tested against these prices. As the listed owner stands (
 
 The same engine values gold (payable ounces from grade, recovery and payability, less refining and transport per ounce) and copper concentrate (payable pounds priced net of the treatment charge per dry tonne and the refining charge per pound; haulage and freight per wet tonne). Key numbers, the deal price, the exports and the sensitivities follow the commodity's units.
 
-Typical values are thin. They come from public study announcements, gathered through web search (`data/research/`, compiled by `tools/compile_typicals_au_cu.py` into `data/gold_typicals.json` and `data/copper_typicals.json`): gold recovery 90.9% (4 studies), mill processing US$13.4/t (2), site G&A US$5.6/t (2), capex US$138 per tonne of yearly capacity (2), strip 2.4 (3); copper recovery 86% (3), concentrate grade 25% Cu (3), payability 96.5% (1), capex US$61 per tonne of yearly capacity (3). Figures stated only in A$ or C$ were left out, because the studies' exchange rates were not found.
+**Studies to start from.** Four technical reports, uploaded as PDFs, were read page by page into `data/studies/`: G02 Bankan DFS (Predictive Discovery, Guinea), G03 Diamba Sud FS (Fortuna, Senegal), G07 Cariboo FS (Osisko Development, British Columbia) and C07 Cascabel PFS (SolGold, Ecuador). Every figure carries its page and quote. Each is a **Start from** example and a check (table above). How each was entered:
 
-Gold fiscal presets: Western Australia (2.5% of royalty value, tax 30%), New South Wales (4% of ex-mine value, tax 30%), Ghana (L.I. 2517: 5% up to US$1,900/oz rising to 12% above US$4,500, the 1% Growth and Sustainability Levy, tax 35%, state free carry 10%) and Côte d'Ivoire (ad valorem 5–8% by gold price, 0.5% local development contribution; tax is Damodaran's rate and the free carry must be entered). **Mining taxes on profit.** The engine also charges taxes on mining profit (EBITDA less tax depreciation), each year, deducted for income tax: flat, in slices of the profit margin, or British Columbia's two-stage tax. Presets for gold and copper: Ontario (10% of mining profit, income tax 26.5%), Quebec (16% of profit up to a 35% margin, 22% to 50%, 28% above; income tax 26.5%), British Columbia (2% of net current proceeds until capital is recovered, then 13% of net revenue, with the 2% credited; income tax 27%) and Nevada (net proceeds tax 5% once net proceeds pass US$4M a year, NRS 362.140, plus the 1.1% gold and silver excise tax on gold; federal tax 21%). Exemptions, minimum taxes and loss carry-forward for the mining tax are not modelled. Anywhere else, enter a flat rate under Fiscal. Chile and Peru (margin-banded royalties) and WA and NSW copper wait for the official rate tables. All of these came through web search and have not been checked against the legislation. Inputs with no typical value (gold: mining costs, payability, refining, sustaining; copper: mining and processing costs, G&A, moisture, TC/RC, freight, closure) say *enter*, and the page lists them until you do.
+- Diamba Sud: resources are reported outside the reserves, so Indicated is the Probable reserve plus the Indicated resource outside it. The 40% investment tax credit (p263) is entered as US$530M of opening tax losses (0.40 × US$397.5M ÷ 30%), without its five-year limit and cap at half of taxable income. Early grade 2.30 g/t for four years (p261).
+- Bankan: processing includes tailings handling; US$142M of sunk costs as opening tax losses (p494). The DFS models no state stake, so as your project it takes Guinea's 15% free carry. Early grade 1.89 g/t for six years (p498).
+- Cariboo: C$ at the study's 1.35 per US$. It sells doré and a flotation concentrate, so payability is the blend (98.8%) and refining and transport (US$56/oz) carries the concentrate's trucking, freight, treatment and refining. Osisko Gold Royalties' 5% NSR is a 4.88% private royalty. Opening tax pools of US$396M are inferred: the report says they include C$38.6M of sunk costs (p603), and its C$385.4M of income tax implies about C$534M in all (DATA_GAPS). Without them the calculator sits 21% below the study. Early grade 3.84 g/t for five years (p605).
+- Cascabel: a block cave at 12 Mtpa for five years, then 24 Mtpa (the ramp), built over four years. Gold and silver are a by-product credit of US$1.95 per pound of copper at the study's prices (p306); as your project the gold is repriced to the gold Forecast deck's long-term US$3,760/oz (US$4.14/lb). Royalties at the study's prices are 6.76% of gross; as your project, Ecuador's sliding royalty plus the two private royalties. Profit sharing (15%) is a mining tax on profit; income tax 20% assumes its pending investment protection agreement. Early grade 0.82% Cu for ten years (p311).
+
+**Early grade** (Mine plan): many mines start on richer ore. The first years run at the early grade and the rest at the grade that keeps the plan's metal, so the total is unchanged. **Opening tax losses** (Fiscal): past losses and pools, deducted before tax is charged; in British Columbia they also open the mineral-tax account, so the 13% stage starts later.
+
+Typical values combine those reports (with pages) and the web-search research in `data/research/` (without), compiled by `tools/compile_typicals_au_cu.py` into `data/gold_typicals.json` and `data/copper_typicals.json`. Gold: recovery 91.2% in a CIL mill (4 studies) and 92.6% with gravity and flotation (1), mill processing US$16.1/t (3), site G&A US$5.9/t (4), open-pit mining US$4.88/t moved (2), underground US$51.8/t ore (2), sustaining US$61/oz (3), refining and transport US$2.85/oz (3), payability 100% (3), capex US$140 per tonne of yearly capacity (4), closure US$40M (4), strip 2.7 (4), dilution 6.9% (2), plan share 51% of the resource (3). Copper: recovery 87.2% (4), concentrate grade 24.75% Cu (4), payability 95.9% (2), TC US$79/dmt and RC US$0.079/lb (1: a long-term study assumption; 2025–26 smelter terms were far lower), moisture 8% (1), capex US$65 per tonne of yearly capacity (4), underground mining US$16.0/t (2: block caving US$6.5, room-and-pillar US$25.6), sustaining US$0.32/lb (2). Copper processing, site G&A and closure have no typical value: Cascabel is the only page-cited source and, at 24 Mtpa, would understate them for a smaller mine. Other A$ and C$ figures were left out, because the studies' exchange rates were not found.
+
+Gold fiscal presets: Western Australia (2.5% of royalty value, tax 30%), New South Wales (4% of ex-mine value, tax 30%), Ghana (L.I. 2517: 5% up to US$1,900/oz rising to 12% above US$4,500, the 1% Growth and Sustainability Levy, tax 35%, state free carry 10%) and Côte d'Ivoire (ad valorem 5–8% by gold price, 0.5% local development contribution; tax is Damodaran's rate and the free carry must be entered), Senegal under the 2016 Mining Code (5% gold royalty, 3.5% if refined in Senegal, and a 10% free carry, via web search) and under the 2003-code convention Diamba Sud reports (3% plus a 0.5% local development fund, tax 30%, free carry 10%), and Guinea (5% plus a 1% local development contribution, tax 30%, from Bankan; free carry 15%, via law-firm summaries of the mining code). For gold and copper, Ecuador as agreed for Cascabel: a government royalty of 3% to 8% as the price rises, profit sharing of 15% charged as a mining tax on profit, income tax 25%. **Mining taxes on profit.** The engine also charges taxes on mining profit (EBITDA less tax depreciation), each year, deducted for income tax: flat, in slices of the profit margin, or British Columbia's two-stage tax. Presets for gold and copper: Ontario (10% of mining profit, income tax 26.5%), Quebec (16% of profit up to a 35% margin, 22% to 50%, 28% above; income tax 26.5%), British Columbia (2% of net current proceeds until capital is recovered, then 13% of net revenue, with the 2% credited; income tax 27%) and Nevada (net proceeds tax 5% once net proceeds pass US$4M a year, NRS 362.140, plus the 1.1% gold and silver excise tax on gold; federal tax 21%). Exemptions, minimum taxes and loss carry-forward for the mining tax are not modelled. Anywhere else, enter a flat rate under Fiscal. Chile and Peru (margin-banded royalties) and WA and NSW copper wait for the official rate tables. The Canadian and Nevada presets came through web search and have not been checked against the legislation. Inputs with no typical value (gold: heap-leach processing; copper: open-pit mining, processing, site G&A, ocean freight, closure, and plan share and dilution when there is no plan) say *enter*, and the page lists them until you do.
 
 ## Data behind this round
 
 - `data/research/`: the raw research, one JSON file per question (lithium, gold and copper developers' market data; gold and copper studies and unit costs; fiscal terms; discount-rate norms, deals and decks). Every value carries the URL and quote a web search returned, marked `"via": "search"`.
-- `data/gold_typicals.json`, `data/copper_typicals.json`: built from it by `tools/compile_typicals_au_cu.py` and embedded in the page by `tools/embed_typicals_au_cu.py`.
+- `data/studies/G02.json`, `G03.json`, `G07.json`, `C07.json`: the four uploaded reports, extracted page by page (value, unit, page and quote; derived figures show their working; a flags list records each report's own inconsistencies).
+- `data/gold_typicals.json`, `data/copper_typicals.json`: built from both by `tools/compile_typicals_au_cu.py` and embedded in the page by `tools/embed_typicals_au_cu.py`.
 
 ## Valuation engine
 
-The engine is a set of pure functions in section 2 of the script: `buildSchedule`, `cutLife`, `shiftSchedule`, `tierOz`, `dialParams`, `runModel`, `transactionMetrics`, `irr` and `analyse`. A product adapter (`COMMODITY`) handles gold (payable ounces) and spodumene (tonnes of concentrate), so the same engine and risks serve both. It runs annually, in real US$. Cash flows are dated 31 December and discounted from the valuation date, 1 Jan 2026, by actual days ÷ 365, the way Excel's XNPV does in the Tongon spreadsheet: NPV = Σ FCFₜ / (1+r)^tₜ, with t = 364/365 for 2026. IRR uses the same dates, like XIRR.
+The engine is a set of pure functions in section 2 of the script: `buildSchedule`, `cutLife`, `shiftSchedule`, `tierOz`, `dialParams`, `runModel`, `transactionMetrics`, `irr` and `analyse`. A product adapter (`COMMODITY`) handles gold (payable ounces), spodumene (tonnes of concentrate) and copper (payable pounds), so the same engine and risks serve all three. It runs annually, in real US$. Cash flows are dated 31 December and discounted from the valuation date, 1 Jan 2026, by actual days ÷ 365, the way Excel's XNPV does in the Tongon spreadsheet: NPV = Σ FCFₜ / (1+r)^tₜ, with t = 364/365 for 2026. IRR uses the same dates, like XIRR.
 
 The deposit layer (`depositDerived`, `depositDialDefaults`, `depositEvidence`, `depositAsset`) turns the inputs, plus any what-ifs, into an asset object the engine runs like any other. Gold is no longer on the page, but the gold assets stay in the engine as references the checks run against.
 
@@ -245,16 +261,16 @@ Tropicana checks: year-1 production is 420 koz (target 400–430). Year-1 AISC i
 
 ### Running the checks
 
-- In the app: **Checks** in the footer. The two gold mines are test cases only: the engine must rebuild their spreadsheet and published figures before it values a project. There are 72 checks:
+- In the app: **Checks** in the footer. The two gold mines are test cases only: the engine must rebuild their spreadsheet and published figures before it values a project. There are 89 checks:
   - the Tongon spreadsheet match: 15 cases, the 20-cell grid, FCF by year and AISC
   - the brief's Tongon targets
-  - the three lithium studies, each within ±20% of its published NPV
+  - the seven studies (three lithium, three gold, one copper), each within ±20% of its published NPV
   - the Tropicana calibration
   - your project: value after risks uses the rate that includes country risk; Funding takes value from deposits only; a loss-making mine closes rather than mining at a loss; value after risks is no more than before; value rises with the price; each year of delay costs value; each what-if moves value the right way; the price what-if matches the engine's own price lever; each risk takes more value as its slider moves from Low to High; a whole step gives exactly the stated setting; a step between settings blends them in a straight line; every input in the full-size view moves value the right way; typical capex excludes the existing-plant case and is escalated to the valuation date
-  - gold ounces and copper pounds from tonnes, grade, recovery and payability; copper priced net of TC/RC; a funded buyer's DCF at least the DCF as set; the quartiles behind the market multiples; Quebec's margin slices; a mining tax on profit lowering value and income tax; British Columbia's 2% until capital is recovered
+  - gold ounces and copper pounds from tonnes, grade, recovery and payability; copper priced net of TC/RC; a funded buyer's DCF at least the DCF as set; the quartiles behind the market multiples; Quebec's margin slices; a mining tax on profit lowering value and income tax; British Columbia's 2% until capital is recovered; an early grade keeping the plan's metal, and ignored when it holds more than the plan; every build phasing spending all the capex, with four years for Cascabel; British Columbia's opening tax pools delaying the 13% stage; Ecuador's royalty sliding with the copper price
   - risk amounts summing to the change (within US$0.1M) for every asset
   - each asset's value ladder adding up from in-situ value to risk-adjusted value
-  - 312 model runs with no NaN and no negative production
+  - 672 model runs with no NaN and no negative production
   - a risk change and a what-if move each updating the value and the sensitivities
   - a horizontal-overflow check at the current width
 - Headless: `node tools/run-checks.js 375` (or `1280`). This needs Playwright and Chromium, and exits non-zero if any check fails.
@@ -397,7 +413,7 @@ The lithium ones also appear in the app under **Data**.
 - The data pack behind the typical values: more studies per input, and benchmarks for rail, conveyor and barge rates, separate port charges and infrastructure capex per kilometre.
 - Calibration against outcomes (grade reconciliation, recovery shortfalls, overruns), beyond the market check above.
 - Market data checked against the filings, more of it (gold trading multiples especially), and dated snapshots.
-- Gold and copper unit costs from the technical reports, and fiscal presets for the main gold and copper jurisdictions.
-- Grade and cost profiles by year.
+- More gold and copper technical reports read page by page (Copperwood and the other studies in `data/research/` are web-search figures only), and fiscal presets for Chile, Peru, and WA and NSW copper.
+- Grade profiles beyond an early-years grade, cost profiles by year, and by-product credits that follow their own metal's price.
 - Other commodities (iron ore is the natural next one: haulage already takes rail legs).
 - P10/P50/P90 ranges, several projects side by side, and a one-page PDF.

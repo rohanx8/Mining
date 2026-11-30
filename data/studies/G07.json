@@ -1,0 +1,2566 @@
+{
+ "id": "G07",
+ "project": "Cariboo Gold Project, District of Wells, British Columbia, Canada (underground)",
+ "company": "Osisko Development Corp. (ODV), via 100%-owned Barkerville Gold Mines Ltd.",
+ "study": "NI 43-101 Technical Report - Feasibility Study (2025 updated/optimised FS, supersedes 2023 FS; BBA lead; signed 2025-06-11)",
+ "effective_date": {
+  "v": "2025-04-25",
+  "unit": "",
+  "currency": "",
+  "page": 2,
+  "quote": "This technical report is effective as of the 25th day of April 2025.",
+  "resource_effective": "2025-04-22",
+  "reserve_effective": "2025-04-10",
+  "signature_date": "2025-06-11"
+ },
+ "currency": {
+  "v": "CAD",
+  "unit": "",
+  "currency": "CAD",
+  "page": 62,
+  "quote": "All monetary units in the Report are in Canadian dollars (“CAD” or “$”), unless otherwise specified.",
+  "note": "Gold price, AISC/TCC and sales terms in USD; capex, opex, taxes and cash flow in C$ (Q2 2025)"
+ },
+ "fx": {
+  "v": 1.35,
+  "unit": "C$ per US$",
+  "currency": "",
+  "page": 600,
+  "quote": "USD 0.74: CAD 1.00 over the life of mine (CAD:USD exchange rate of 1.35)",
+  "stated_as": "USD 0.74 per CAD 1.00",
+  "note": "1/0.74 = 1.3514; cash-flow table applies 1.35 every year"
+ },
+ "basis": {
+  "v": "100% project basis; unlevered, 100% equity; real constant Q2 2025 C$, no inflation/escalation; pre- and after-tax; 5% discount rate; cash flows discounted to the middle of Year -3 (start of construction)",
+  "unit": "",
+  "currency": "",
+  "page": 600,
+  "quote": "All cost estimates are in constant Q2 2025 Canadian dollars with no inflation or escalation factors taken into account"
+ },
+ "resource": {
+  "category_basis": {
+   "v": "Measured (Bonanza Ledge only), Indicated and Inferred; reported exclusive of Mineral Reserves",
+   "unit": "",
+   "currency": "",
+   "page": 72,
+   "quote": "Table 1-3 displays the results from the 2025 FS MRE, exclusive of the reserves"
+  },
+  "inclusive_of_reserves": {
+   "v": false,
+   "unit": "",
+   "currency": "",
+   "page": 72,
+   "quote": "Table 1-3 displays the results from the 2025 FS MRE, exclusive of the reserves",
+   "note": "Also p364: 'Measured and Indicated Mineral Resources are exclusive of proven and probable reserves.'"
+  },
+  "measured_mt": {
+   "v": 0.047,
+   "unit": "Mt",
+   "currency": "",
+   "page": 72,
+   "quote": "Measured Bonanza Ledge 47 5.06 8",
+   "derived": "47 kt ('000 t) = 0.047 Mt",
+   "note": "Bonanza Ledge only; not converted to reserve"
+  },
+  "measured_gpt": {
+   "v": 5.06,
+   "unit": "g/t Au",
+   "currency": "",
+   "page": 72,
+   "quote": "Measured Bonanza Ledge 47 5.06 8"
+  },
+  "measured_koz": {
+   "v": 8,
+   "unit": "koz Au",
+   "currency": "",
+   "page": 72,
+   "quote": "Measured Bonanza Ledge 47 5.06 8"
+  },
+  "indicated_mt": {
+   "v": 17.332,
+   "unit": "Mt",
+   "currency": "",
+   "page": 72,
+   "quote": "Total Indicated Mineral Resources 17,332 2.88 1,604",
+   "derived": "17,332 kt = 17.332 Mt"
+  },
+  "indicated_gpt": {
+   "v": 2.88,
+   "unit": "g/t Au",
+   "currency": "",
+   "page": 72,
+   "quote": "Total Indicated Mineral Resources 17,332 2.88 1,604"
+  },
+  "indicated_koz": {
+   "v": 1604,
+   "unit": "koz Au",
+   "currency": "",
+   "page": 72,
+   "quote": "Total Indicated Mineral Resources 17,332 2.88 1,604"
+  },
+  "mi_mt": {
+   "v": 17.38,
+   "unit": "Mt",
+   "currency": "",
+   "page": 64,
+   "quote": "17.38 million tonnes (“Mt”) at 2.88 grams per tonne (“g/t”) gold (“Au”) (Measured and Indicated)"
+  },
+  "mi_gpt": {
+   "v": 2.88,
+   "unit": "g/t Au",
+   "currency": "",
+   "page": 72,
+   "quote": "Total Measured & Indicated 17,380 2.88 1,612"
+  },
+  "mi_koz": {
+   "v": 1612,
+   "unit": "koz Au",
+   "currency": "",
+   "page": 72,
+   "quote": "Total Measured & Indicated 17,380 2.88 1,612"
+  },
+  "inferred_mt": {
+   "v": 18.774,
+   "unit": "Mt",
+   "currency": "",
+   "page": 72,
+   "quote": "Total Inferred Mineral Resources 18,774 3.09 1,864",
+   "derived": "18,774 kt = 18.774 Mt"
+  },
+  "inferred_gpt": {
+   "v": 3.09,
+   "unit": "g/t Au",
+   "currency": "",
+   "page": 72,
+   "quote": "Total Inferred Mineral Resources 18,774 3.09 1,864"
+  },
+  "inferred_koz": {
+   "v": 1864,
+   "unit": "koz Au",
+   "currency": "",
+   "page": 72,
+   "quote": "Total Inferred Mineral Resources 18,774 3.09 1,864"
+  },
+  "cutoff": {
+   "v": "1.8 g/t Au (3.5 g/t Au at Bonanza Ledge)",
+   "unit": "g/t Au",
+   "currency": "",
+   "page": 72,
+   "quote": "Cariboo Gold Project 2025 FS MRE reported at a 1.8 g/t Au cut-off grade"
+  },
+  "resource_gold_price": {
+   "v": 2400,
+   "unit": "US$/oz (FX 1.35)",
+   "currency": "USD",
+   "page": 73,
+   "quote": "a gold price of USD 2,400/oz; a USD:CAD exchange rate of 1.35",
+   "note": "Bonanza Ledge: USD 1,700/oz at 1.27"
+  },
+  "resource_effective_date": {
+   "v": "2025-04-22",
+   "unit": "",
+   "currency": "",
+   "page": 72,
+   "quote": "The effective date of the 2025 FS MRE is April 22, 2025."
+  },
+  "proven_mt": {
+   "v": 0,
+   "unit": "Mt",
+   "currency": "",
+   "page": 74,
+   "quote": "Proven - - - - Probable",
+   "note": "No Proven reserve"
+  },
+  "proven_gpt": {
+   "v": null,
+   "unit": "g/t Au",
+   "currency": "",
+   "page": 74,
+   "quote": "Proven - - - - Probable",
+   "reason": "No Proven reserve"
+  },
+  "proven_moz": {
+   "v": 0,
+   "unit": "Moz Au",
+   "currency": "",
+   "page": 74,
+   "quote": "Proven - - - - Probable"
+  },
+  "probable_mt": {
+   "v": 17.815,
+   "unit": "Mt",
+   "currency": "",
+   "page": 74,
+   "quote": "Total Proven & Probable 17,815,435 3.62 2,070,798",
+   "derived": "17,815,435 t = 17.815 Mt"
+  },
+  "probable_gpt": {
+   "v": 3.62,
+   "unit": "g/t Au",
+   "currency": "",
+   "page": 74,
+   "quote": "Total Proven & Probable 17,815,435 3.62 2,070,798"
+  },
+  "probable_moz": {
+   "v": 2.071,
+   "unit": "Moz Au",
+   "currency": "",
+   "page": 65,
+   "quote": "increasing slightly to 2.071 Moz Au (17.8 Mt grading 3.62 g/t Au)",
+   "exact_oz": 2070798
+  },
+  "reserve_by_zone": {
+   "v": {
+    "Cow": [
+     3.999971,
+     3.35,
+     430548
+    ],
+    "Valley": [
+     3.238636,
+     3.59,
+     374058
+    ],
+    "Shaft": [
+     8.548295,
+     3.72,
+     1021599
+    ],
+    "Mosquito": [
+     1.10537,
+     3.94,
+     140102
+    ],
+    "Lowhee": [
+     0.923162,
+     3.52,
+     104491
+    ]
+   },
+   "unit": "[Mt, g/t Au, oz] Probable",
+   "currency": "",
+   "page": 74,
+   "quote": "Shaft 8,548,295 3.72 1,021,599"
+  },
+  "reserve_gold_price": {
+   "v": 1915,
+   "unit": "US$/oz (FX 1.32 C$/US$)",
+   "currency": "USD",
+   "page": 74,
+   "quote": "Estimated at USD 1,915/oz Au using an exchange rate of USD 1.32:CAD 1.00, variable cut-off value from 1.70 g/t to 2.0 g/t Au.",
+   "note": "Cut-off 2.0 g/t stopes, 1.7 g/t mineralized development; 'USD 1.32:CAD 1.00' is written inverted"
+  },
+  "reserve_effective_date": {
+   "v": "2025-04-10",
+   "unit": "",
+   "currency": "",
+   "page": 74,
+   "quote": "The Mineral Reserve Estimate has an effective date of April 10, 2025."
+  },
+  "reserve_point_of_reference": {
+   "v": "Diluted, recovered ore mined = mill feed (reserve equals mine plan)",
+   "unit": "",
+   "currency": "",
+   "page": 441,
+   "quote": "All scheduled physicals and summary data presented in this section represent the mined and recovered values."
+  }
+ },
+ "plan": {
+  "ore_processed_mt": {
+   "v": 17.815,
+   "unit": "Mt",
+   "currency": "",
+   "page": 605,
+   "quote": "Total Tonnes Processed kt ... 17,815.4",
+   "derived": "17,815.4 kt; includes 464.7 kt mined in Years -3 to -1"
+  },
+  "grade_processed_gpt": {
+   "v": 3.62,
+   "unit": "g/t Au",
+   "currency": "",
+   "page": 600,
+   "quote": "Average Gold Grade g/t 3.62"
+  },
+  "contained_koz": {
+   "v": 2070.8,
+   "unit": "koz Au",
+   "currency": "",
+   "page": 446,
+   "quote": "Ounces oz. 2,070,799"
+  },
+  "recovered_koz": {
+   "v": 1917.5,
+   "unit": "koz Au",
+   "currency": "",
+   "page": 600,
+   "quote": "Gold Recovered in Doré koz 884.0",
+   "derived": "884.0 koz doré + 1,033.5 koz flotation concentrate (Table 22-1)"
+  },
+  "inferred_share_pct": {
+   "v": 0,
+   "unit": "%",
+   "currency": "",
+   "page": 64,
+   "quote": "Only Measured and Indicated Mineral Resources are used as the basis for estimating Proven and Probable Reserves, and have been used in the economic analysis"
+  },
+  "strip_ratio": {
+   "v": null,
+   "unit": "t:t",
+   "currency": "",
+   "page": 78,
+   "quote": "The mine will produce 8.0 Mt of waste from the development over LOM.",
+   "reason": "Underground mine; no strip ratio (8.0 Mt development waste = 0.45 t waste per t ore, derived)"
+  },
+  "waste_mt": {
+   "v": 8.0,
+   "unit": "Mt",
+   "currency": "",
+   "page": 78,
+   "quote": "The mine will produce 8.0 Mt of waste from the development over LOM."
+  },
+  "dilution_pct": {
+   "v": 10.1,
+   "unit": "% by weight",
+   "currency": "",
+   "page": 367,
+   "quote": "When considering the backfill dilution, the average dilution of the Project is estimated to be 10.1% by weight.",
+   "note": "9.0% external waste dilution plus 0 g/t backfill dilution; reserve note labels 10.1% 'external dilution'; cut-off calc assumed 5%"
+  },
+  "mining_recovery_pct": {
+   "v": 91.3,
+   "unit": "%",
+   "currency": "",
+   "page": 367,
+   "quote": "The average mining recovery for the Project is 91.3%.",
+   "note": "Two-pass (Doyon) Class 4 stopes limited to 85%; cut-off calc assumed 94%"
+  },
+  "mining_method": {
+   "v": "Long-hole stoping with paste backfill: longitudinal longhole retreat 88% of stope tonnage, two-pass 'Doyon' variant of longitudinal longhole in Class 4 ground 7%, transverse longhole in very wide zones 5%; 30 m sublevels, 3.7 m minimum width; 10 t LHDs (part teleoperated), 51 t trucks; UG crusher + conveyor to surface",
+   "unit": "",
+   "currency": "",
+   "page": 386,
+   "quote": "The primary mining method selected is longitudinal longhole stoping with paste backfill, representing 88% of the total stopes tonnage.",
+   "supporting": [
+    {
+     "page": 387,
+     "quote": "Transverse longhole stoping will be applied to stopes located in very wide mineralized zones (5% of the total stopes tonnage)"
+    },
+    {
+     "page": 389,
+     "quote": "this modified approach is applied to 7% of the total tonnage for stoping"
+    }
+   ]
+  },
+  "methods_by_zone": {
+   "v": {
+    "Shaft": "longitudinal longhole; two-pass variant in Class 4 ground; 8.55 Mt @ 3.72 g/t",
+    "Valley (Upper/Lower)": "longitudinal longhole; 3.24 Mt @ 3.59 g/t",
+    "Cow": "longitudinal longhole; two-pass variant in Class 4 ground; 4.00 Mt @ 3.35 g/t",
+    "Lowhee": "longitudinal longhole; 0.92 Mt @ 3.52 g/t",
+    "Mosquito": "longitudinal longhole; two-pass variant in Class 4 ground; 1.11 Mt @ 3.94 g/t",
+    "transverse": "very wide stopes (5% of stope tonnage); zones not specified"
+   },
+   "unit": "",
+   "currency": "",
+   "page": 388,
+   "quote": "These stopes are primarily found in the Shaft, Cow, and Mosquito zones.",
+   "note": "Three sectors each ~1/3 of production: South (Valley Upper, Cow, Lowhee), North (Mosquito, Upper Shaft), Deep (Lower Shaft, Valley) (p78)"
+  },
+  "underground_share_pct": {
+   "v": 100,
+   "unit": "%",
+   "currency": "",
+   "page": 60,
+   "quote": "developing the Cariboo Gold deposit as an underground mine"
+  },
+  "ore_source_split": {
+   "v": {
+    "stoping_mt": 15.6,
+    "development_ore_mt": 2.2
+   },
+   "unit": "Mt",
+   "currency": "",
+   "page": 444,
+   "quote": "Approximately 15.6 Mt of ore is derived from the stoping activity, with the remaining 2.2 Mt is derived from the development activity (12% of material generated)."
+  },
+  "pre_production_ore_t": {
+   "v": 464676,
+   "unit": "t",
+   "currency": "",
+   "page": 446,
+   "quote": "Tonnes t 17,815,435 1,662 43,216 419,798",
+   "derived": "1,662 + 43,216 + 419,798 (Years -3 to -1)"
+  },
+  "peak_mining_rate": {
+   "v": "4,900 tpd ore (~1.79 Mt/a); lateral development 1,230 m/month LOM average, peak 1,790 m/month in Year -1",
+   "unit": "",
+   "currency": "",
+   "page": 444,
+   "quote": "Lateral development averages 1,230 m per month mine wide for the LOM with peak development in Year -1 with an average of 1,790 m."
+  },
+  "annual_mining": {
+   "years": [
+    "Y-3",
+    "Y-2",
+    "Y-1",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y4",
+    "Y5",
+    "Y6",
+    "Y7",
+    "Y8",
+    "Y9",
+    "Y10",
+    "Y11"
+   ],
+   "ore_mined_t": {
+    "v": [
+     1662,
+     43216,
+     419798,
+     1695065,
+     1788605,
+     1788999,
+     1786926,
+     1793375,
+     1783128,
+     1788480,
+     1788572,
+     1793387,
+     1272706,
+     71515
+    ],
+    "unit": "t",
+    "currency": "",
+    "page": 446,
+    "quote": "Tonnes t 17,815,435 1,662 43,216 419,798 1,695,065",
+    "lom": 17815435
+   },
+   "grade_gpt": {
+    "v": [
+     1.86,
+     3.92,
+     3.9,
+     3.8,
+     4.16,
+     3.91,
+     3.96,
+     3.36,
+     3.52,
+     3.5,
+     3.4,
+     3.29,
+     3.0,
+     3.55
+    ],
+    "unit": "g/t Au",
+    "currency": "",
+    "page": 446,
+    "quote": "Grade g/tm 3.62 1.86 3.92 3.90 3.80",
+    "lom": 3.62
+   },
+   "stope_ore_t": {
+    "v": [
+     0,
+     0,
+     207600,
+     1408953,
+     1506844,
+     1509190,
+     1553767,
+     1651736,
+     1609602,
+     1589302,
+     1654238,
+     1626981,
+     1243206,
+     71515
+    ],
+    "unit": "t",
+    "currency": "",
+    "page": 446,
+    "quote": "Tonnes Stopes t 15,632,933 0 0 207,600 1,408,953",
+    "lom": 15632933
+   },
+   "development_ore_t": {
+    "v": [
+     1662,
+     43216,
+     212198,
+     286112,
+     281761,
+     279809,
+     233160,
+     141639,
+     173527,
+     199178,
+     134334,
+     166406,
+     29500,
+     0
+    ],
+    "unit": "t",
+    "currency": "",
+    "page": 446,
+    "quote": "Tonnes t 2,182,502 1,662 43,216 212,198 286,112",
+    "lom": 2182502
+   },
+   "development_waste_t": {
+    "v": [
+     397782,
+     1296073,
+     1164112,
+     796662,
+     791454,
+     776233,
+     631938,
+     594020,
+     483929,
+     432940,
+     344753,
+     278810,
+     25903,
+     0
+    ],
+    "unit": "t",
+    "currency": "",
+    "page": 446,
+    "quote": "Tonnes t 8,014,607 397,782 1,296,073 1,164,112",
+    "lom": 8014607,
+    "note": "Source row values sum to 8,014,609 (2 t rounding in the table)"
+   },
+   "total_development_m": {
+    "v": [
+     4507,
+     15937,
+     21966,
+     20325,
+     19858,
+     19650,
+     16615,
+     13137,
+     13411,
+     13281,
+     9842,
+     9640,
+     1259,
+     0
+    ],
+    "unit": "m",
+    "currency": "",
+    "page": 446,
+    "quote": "Total Development m 179,428 4,507 15,937 21,966",
+    "lom": 179428
+   },
+   "contained_oz": {
+    "v": [
+     100,
+     5443,
+     52701,
+     207330,
+     239492,
+     224644,
+     227605,
+     193788,
+     201846,
+     201481,
+     195680,
+     189754,
+     122773,
+     8163
+    ],
+    "unit": "oz Au",
+    "currency": "",
+    "page": 446,
+    "quote": "Ounces oz. 2,070,799 100 5,443 52,701 207,330",
+    "lom": 2070799
+   }
+  }
+ },
+ "plant": {
+  "throughput_nameplate_tpd": {
+   "v": 4900,
+   "unit": "tpd",
+   "currency": "",
+   "page": 81,
+   "quote": "The Project will ramp up to a processing capacity of 4,900 tpd."
+  },
+  "throughput_nameplate_mtpa": {
+   "v": 1.79,
+   "unit": "Mt/a",
+   "currency": "",
+   "page": 605,
+   "quote": "Total Tonnes Processed kt ... 1,788.6 1,789.0 1,786.9",
+   "derived": "4,900 tpd x 365 = 1.79 Mt/a; Years 2-9 process 1,783-1,793 kt/a"
+  },
+  "process_route": {
+   "v": "Underground jaw-jaw crushing, conveyor to surface, screening (30% fines bypass), XRT/laser ore sorting of the coarse 70%, tertiary crushing, ball mill to P80 190 um with primary + secondary gravity (doré poured on site), rougher flotation, regrind to 25 um, two-stage cleaner flotation giving ~133 g/t Au concentrate (~66 tpd) trucked to Port of Vancouver and shipped to an Asian smelter; flotation tailings and sorter rejects returned underground (paste backfill/WRSF); no leaching",
+   "unit": "",
+   "currency": "",
+   "page": 81,
+   "quote": "The process includes underground crushing and conveyance to surface for ore sorting, grinding, gravity concentration, flotation, and tailings dewatering, with all mill tailings returned underground as paste backfill.",
+   "supporting": [
+    {
+     "page": 65,
+     "quote": "averaging ~133 grams per tonne"
+    },
+    {
+     "page": 81,
+     "quote": "Gravity concentrate is refined on-site into doré bars, while flotation concentrate is shipped offsite."
+    }
+   ]
+  },
+  "recovery_lom_pct": {
+   "v": 92.6,
+   "unit": "%",
+   "currency": "",
+   "page": 81,
+   "quote": "Overall gold recovery over the LOM is expected to be 92.6%.",
+   "note": "Split: gravity/doré 42.7%, flotation concentrate 49.9% (Table 25-3, p631); design criteria 93.0% (p467); reserve cut-off used 92.1%; annual 90.7-97.0% with zone mix"
+  },
+  "recovery_split_pct": {
+   "v": {
+    "gravity_dore": 42.7,
+    "flotation_concentrate": 49.9
+   },
+   "unit": "% of contained Au",
+   "currency": "",
+   "page": 631,
+   "quote": "Gravity Au Recovery - LOM 42.7"
+  },
+  "recovery_by_zone_pct": {
+   "v": {
+    "Lowhee": {
+     "ore_sorting": 99.0,
+     "gravity": 55.0,
+     "flotation": 90.7
+    },
+    "Shaft": {
+     "ore_sorting": 90.1,
+     "gravity": 45.0,
+     "flotation": 92.6
+    },
+    "Mosquito": {
+     "ore_sorting": 90.1,
+     "gravity": 45.0,
+     "flotation": 92.6
+    },
+    "Cow": {
+     "ore_sorting": 84.5,
+     "gravity": 50.0,
+     "flotation": 88.1
+    },
+    "Valley": {
+     "ore_sorting": 95.9,
+     "gravity": 35.0,
+     "flotation": 92.9
+    }
+   },
+   "unit": "% (unit-operation model inputs; ore sorting = 'intermediate' setting)",
+   "currency": "",
+   "page": 329,
+   "quote": "Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%",
+   "note": "Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft"
+  },
+  "products": {
+   "v": {
+    "dore_koz": 884.0,
+    "concentrate_koz": 1033.5,
+    "concentrate_kt": 240.8,
+    "concentrate_grade_gpt": "~133 (110-150)"
+   },
+   "unit": "koz / kt",
+   "currency": "",
+   "page": 600,
+   "quote": "Flotation Concentrate Produced kt 240.8"
+  },
+  "ramp_up": {
+   "v": "Direct single-phase ramp-up to 4,900 tpd: first ore/plant C3 at month 24 (H2 Year -1, avg 1,150 tpd), commercial production month 30, full production month 34 (Q2 Year 1); Year 1 averages 4,631 tpd, 4,900 tpd from Year 2",
+   "unit": "",
+   "currency": "",
+   "page": 446,
+   "quote": "Daily Tonnage tpd 9 118 1,150 4,631 4,900",
+   "profile_tpd": {
+    "Y-3": 9,
+    "Y-2": 118,
+    "Y-1": 1150,
+    "Y1": 4631,
+    "Y2": 4900,
+    "Y3": 4901,
+    "Y4": 4896,
+    "Y5": 4900,
+    "Y6": 4885,
+    "Y7": 4900,
+    "Y8": 4900,
+    "Y9": 4900,
+    "Y10": 3487,
+    "Y11": 795
+   },
+   "supporting": [
+    {
+     "page": 75,
+     "quote": "progressively ramp up until full production of 4,900 tpd is achieved in Q2 Year 1"
+    },
+    {
+     "page": 616,
+     "quote": "with a 10-month ramp up period to follow completion of construction to achieve full production rates"
+    },
+    {
+     "page": 64,
+     "quote": "30 consecutive days of operations during which the mill operated at an average of 60% of nameplate throughput of 4,900 tpd"
+    }
+   ]
+  },
+  "availability": {
+   "v": "UG crushing 65%; crushed ore reclaim and ore sorting 73%; grinding to paste plant 92%",
+   "unit": "%",
+   "currency": "",
+   "page": 466,
+   "quote": "Grinding to paste plant % 92.0"
+  },
+  "grind_p80_um": {
+   "v": 190,
+   "unit": "um",
+   "currency": "",
+   "page": 82,
+   "quote": "Grinding is performed in a ball mill, reducing the ore to a P80 of 190 microns"
+  },
+  "power_cost": {
+   "v": 0.067,
+   "unit": "C$/kWh (BC Hydro grid)",
+   "currency": "CAD",
+   "page": 583,
+   "quote": "BC Hydro Grid Power Unit Cost (MSC) $/kWh 0.067"
+  },
+  "power_demand_mw": {
+   "v": 8.2,
+   "unit": "MW (concentrator)",
+   "currency": "",
+   "page": 82,
+   "quote": "the plant’s power demand is 8.2 megawatts"
+  }
+ },
+ "opex": {
+  "base_date": {
+   "v": "Q2 2025 C$; no contingency or escalation; unit costs per tonne processed in commercial production (17.35 Mt)",
+   "unit": "",
+   "currency": "CAD",
+   "page": 583,
+   "quote": "The operating unit costs were calculated over the total ore mined from development and from production"
+  },
+  "op_mining_per_t_moved": {
+   "v": null,
+   "unit": "C$/t",
+   "currency": "",
+   "page": null,
+   "quote": "",
+   "reason": "No open pit; underground mine"
+  },
+  "op_mining_per_t_ore": {
+   "v": null,
+   "unit": "C$/t",
+   "currency": "",
+   "page": null,
+   "quote": "",
+   "reason": "No open pit; underground mine"
+  },
+  "ug_mining_per_t_ore": {
+   "v": 62.25,
+   "unit": "C$/t ore processed",
+   "currency": "CAD",
+   "page": 600,
+   "quote": "Underground Mining Operating Cost $/t 62.25",
+   "note": "Includes definition drilling $4.99/t, stope-access development, paste-fill binder, UG materials handling/crushing $2.29/t; 1,080.2/17.35 Mt"
+  },
+  "ug_mining_lom": {
+   "v": 1080.2,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 605,
+   "quote": "Mining $M ... 1,080.2"
+  },
+  "processing_per_t": {
+   "v": 23.21,
+   "unit": "C$/t processed",
+   "currency": "CAD",
+   "page": 601,
+   "quote": "Processing Operating Cost $/t 23.21",
+   "note": "Mill $13.53/t + surface paste plant $9.63/t; Table 21-26 total shows $23.16/t (p590)"
+  },
+  "processing_lom": {
+   "v": 402.8,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 605,
+   "quote": "Processing $M ... 402.8"
+  },
+  "ga_per_t": {
+   "v": 15.36,
+   "unit": "C$/t processed",
+   "currency": "CAD",
+   "page": 601,
+   "quote": "General and Administrative Operating Cost $/t 15.36"
+  },
+  "ga_per_year": {
+   "v": 24,
+   "unit": "C$M/yr",
+   "currency": "CAD",
+   "page": 581,
+   "quote": "General and Administration 15.4 266 24 141 14",
+   "note": "Text p596 says '$23M/year'; C$328.9M gross less C$62.5M capitalized"
+  },
+  "ga_lom": {
+   "v": 266.5,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 596,
+   "quote": "Total 266.5 15.4",
+   "note": "Includes property taxes, mineral lease rental, closure bonding, permitting, IBA payments, camp, transport"
+  },
+  "water_and_waste_mgmt_per_t": {
+   "v": 4.97,
+   "unit": "C$/t processed",
+   "currency": "CAD",
+   "page": 601,
+   "quote": "Waste and Water Management Operating Cost $/t 4.97",
+   "lom_c_m": 86.3,
+   "per_year_c_m": 8
+  },
+  "water_treatment": {
+   "v": {
+    "bonanza_ledge_wtp_c_m_per_yr": 5.14,
+    "msc_wtp_c_m_per_yr": 6.35,
+    "other_waste_water_mgmt_c_m_per_yr": 2.28
+   },
+   "unit": "C$M/yr",
+   "currency": "CAD",
+   "page": 593,
+   "quote": "Total 6.35 100",
+   "note": "Bonanza Ledge WTP during construction/early development; MSC WTP from Stage 2 through closure; inside the $4.97/t category"
+  },
+  "electrical_transmission_line_per_t": {
+   "v": 4.93,
+   "unit": "C$/t processed",
+   "currency": "CAD",
+   "page": 601,
+   "quote": "Electrical Transmission Line Operating Cost $/t 4.93",
+   "lom_c_m": 85.6,
+   "note": "Third-party line usage fee C$9.4M/yr for 10 years then C$1M/yr (p589)"
+  },
+  "concentrate_transport": {
+   "v": {
+    "truck_to_port_c_per_t": 93.1,
+    "port_and_ocean_us_per_t": 125.0,
+    "lom_c_m": 61.5
+   },
+   "unit": "per t concentrate",
+   "currency": "CAD/USD",
+   "page": 526,
+   "quote": "A local transport provider has provided a transport cost of $93.10/t.",
+   "note": "Offsite charge deducted in NSR revenue, not in site opex; 750 km truck to Vancouver, ocean to Qingdao"
+  },
+  "ore_transport_between_sites": {
+   "v": 0,
+   "unit": "C$/t",
+   "currency": "CAD",
+   "page": 65,
+   "quote": "A single milling facility at the Mine Site reduces the need (as had been previously contemplated) to transport flotation concentrate 116 kilometres",
+   "note": "No inter-site ore haulage; ore conveyed from UG crusher to MSC plant; waste hauled UG to Bonanza Ledge WRSF within mining cost"
+  },
+  "other_site_costs": {
+   "v": "Water & waste management C$4.97/t (C$86.3M LOM; WTPs C$5.14M/yr Bonanza Ledge, C$6.35M/yr MSC); electrical transmission line fee C$4.93/t (C$85.6M LOM)",
+   "unit": "C$/t processed",
+   "currency": "CAD",
+   "page": 601,
+   "quote": "Waste and Water Management Operating Cost $/t 4.97"
+  },
+  "lom_total_opex": {
+   "v": 1921.3,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 605,
+   "quote": "Total Operating Expenses $M ... 1,921.3",
+   "note": "Excl. royalties, offsite charges and C$211.8M capitalized pre-production opex"
+  },
+  "lom_total_opex_per_t": {
+   "v": 110.73,
+   "unit": "C$/t processed",
+   "currency": "CAD",
+   "page": 601,
+   "quote": "Total Operating Cost $/t 110.73",
+   "per_oz_c": 1014,
+   "annual_avg_c_m": 175
+  },
+  "lom_total_opex_incl_royalties": {
+   "v": 2213.0,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 605,
+   "quote": "Royalty Payments $M ... 291.7",
+   "derived": "1,921.3 opex + 291.7 royalties"
+  },
+  "capitalized_preproduction_opex": {
+   "v": 211.8,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 575,
+   "quote": "Total 211.80",
+   "note": "Mining 99.81, G&A 62.49, W&W 25.05, processing 15.06, transmission line 9.40; inside initial capex"
+  },
+  "fuel_prices": {
+   "v": "Diesel C$1.37/L; propane C$0.65/L (excl. carbon tax); generator power C$0.32/kWh",
+   "unit": "C$",
+   "currency": "CAD",
+   "page": 583,
+   "quote": "Diesel Unit Cost $/litre 1.37"
+  }
+ },
+ "sales": {
+  "payability_pct": {
+   "v": 98.77,
+   "unit": "% of recovered Au (blended)",
+   "currency": "",
+   "page": 605,
+   "quote": "Payable Gold koz ... 1,894.0",
+   "derived": "884.0 x 99.97% + 1,033.5 x 97.75% = 1,894.0 koz; / 1,917.5 koz recovered"
+  },
+  "dore_payable_pct": {
+   "v": 99.97,
+   "unit": "%",
+   "currency": "",
+   "page": 526,
+   "quote": "Payable Gold: 99.97% of contained gold;"
+  },
+  "refining_transport_per_oz": {
+   "v": 2.56,
+   "unit": "US$/oz doré",
+   "currency": "USD",
+   "page": 526,
+   "quote": "Transport and Refining Charges: USD 2.56 per ounce of gold;"
+  },
+  "concentrate_payable_pct": {
+   "v": 97.75,
+   "unit": "%",
+   "currency": "",
+   "page": 527,
+   "quote": "Gold payable is equal to the lower of 97.75% or a 2 g/t deduction;"
+  },
+  "concentrate_tc": {
+   "v": 195.0,
+   "unit": "US$/dmt concentrate",
+   "currency": "USD",
+   "page": 527,
+   "quote": "Treatment Charges (TCs): USD 195.00 per dry tonne of concentrate;"
+  },
+  "concentrate_rc": {
+   "v": 10.0,
+   "unit": "US$/payable oz",
+   "currency": "USD",
+   "page": 527,
+   "quote": "Refining Charges (RCs): USD 10.00 per payable ounce;"
+  },
+  "concentrate_freight": {
+   "v": {
+    "truck_to_port_c_per_t": 93.1,
+    "port_and_ocean_us_per_t": 125.0
+   },
+   "unit": "per t concentrate",
+   "currency": "CAD/USD",
+   "page": 526,
+   "quote": "Storage, handling, loading and ocean shipping costs from the port of Vancouver to Qingdao, China, have been estimated to total USD 125.00/t."
+  },
+  "concentrate_penalties": {
+   "v": "Arsenic US$2.00 per 0.1% over 0.2%; not expected to apply",
+   "unit": "",
+   "currency": "USD",
+   "page": 527,
+   "quote": "Penalty Elements: Arsenic USD 2.00 for each 0.1% over 0.2%."
+  },
+  "offsite_charges_lom": {
+   "v": {
+    "dore_refining": 3.0,
+    "concentrate_transport": 61.5,
+    "concentrate_tc": 61.8,
+    "concentrate_rc": 13.3,
+    "total": 139.6
+   },
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 605,
+   "quote": "Flotation Concentrate Refining Charge $M ... 13.3",
+   "derived": "total 139.6 = C$75.7/oz payable (US$56/oz) on 1,843.9 koz"
+  },
+  "byproduct_credits": {
+   "v": null,
+   "unit": "",
+   "currency": "",
+   "page": 70,
+   "quote": "The silver (“Ag”) has been removed from the 2025 MRE due to limited supporting data and the estimated ounces were not material.",
+   "reason": "None modelled: silver removed from the MRE and no silver revenue in the cash flow"
+  },
+  "product_and_contracts": {
+   "v": "Two products: doré (~46% of recovered Au; no contract, North American refinery) and high-grade flotation concentrate (preliminary purchase offer from an international trader; Asian smelter); no hedging, streaming or fixed pricing",
+   "unit": "",
+   "currency": "",
+   "page": 524,
+   "quote": "No material long-term contracts (e.g., hedging, streaming, or fixed pricing) are currently in place for either doré or concentrate sales."
+  }
+ },
+ "fiscal": {
+  "royalties": [
+   {
+    "v": 5.0,
+    "unit": "% of NSR",
+    "currency": "",
+    "page": 601,
+    "quote": "Royalties % NSR 5.0",
+    "name": "Osisko Gold Royalties Ltd. (OGR) NSR royalty",
+    "base": "NSR revenue (gross revenue less doré refining, concentrate transport, TC and RC)",
+    "lom_c_m": 291.7,
+    "note": "Only royalty on the resource area (p68); Table 22-3 royalty = 5% x NSR revenue"
+   }
+  ],
+  "royalty_total": {
+   "v": 291.7,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 602,
+   "quote": "It is estimated that approximately $291.7M in royalties is to be paid"
+  },
+  "streams": {
+   "v": null,
+   "unit": "",
+   "currency": "",
+   "page": 524,
+   "quote": "No material long-term contracts (e.g., hedging, streaming, or fixed pricing) are currently in place",
+   "reason": "No stream in place; OGR holds a right of first refusal on any gold stream offer (p118)"
+  },
+  "mineral_tax": {
+   "v": "BC Mineral Tax: 2% net current proceeds tax + 13% net revenue tax; NSR royalties added back (not deductible) for mineral tax; carbon tax deductible; mineral tax deductible for income tax",
+   "unit": "",
+   "currency": "",
+   "page": 603,
+   "quote": "The British Columbia Mineral Tax, which was modelled using a net current proceeds rate of 2% and a net revenue tax rate of 13%.",
+   "supporting": [
+    {
+     "page": 603,
+     "quote": "Payments projected relating to NSR royalties are allowed as a deduction for federal and provincial income tax purposes, but are added back for BC mineral tax purposes;"
+    },
+    {
+     "page": 603,
+     "quote": "The BC mineral and carbon taxes are deductible for federal and provincial income tax purposes;"
+    }
+   ]
+  },
+  "mineral_tax_ncp_rate_pct": {
+   "v": 2,
+   "unit": "% of net current proceeds",
+   "currency": "",
+   "page": 603,
+   "quote": "a net current proceeds rate of 2%"
+  },
+  "mineral_tax_net_revenue_rate_pct": {
+   "v": 13,
+   "unit": "% of net revenue",
+   "currency": "",
+   "page": 603,
+   "quote": "a net revenue tax rate of 13%"
+  },
+  "mineral_tax_lom": {
+   "v": 233.3,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 603,
+   "quote": "$233.3M in British Columbia mineral tax over the life of the Project"
+  },
+  "income_tax_pct": {
+   "v": 27,
+   "unit": "% (federal 15% + BC 12%)",
+   "currency": "",
+   "page": 603,
+   "quote": "the federal income tax (modelled at a rate of 15%) and the provincial (British Columbia) income tax (modelled at a rate of 12%);",
+   "derived": "15 + 12"
+  },
+  "federal_income_tax_pct": {
+   "v": 15,
+   "unit": "%",
+   "currency": "",
+   "page": 603,
+   "quote": "the federal income tax (modelled at a rate of 15%)",
+   "lom_c_m": 213.3,
+   "note": "Table 22-3 total 214.1"
+  },
+  "provincial_income_tax_pct": {
+   "v": 12,
+   "unit": "%",
+   "currency": "",
+   "page": 603,
+   "quote": "the provincial (British Columbia) income tax (modelled at a rate of 12%);",
+   "lom_c_m": 170.7,
+   "note": "Table 22-3 total 171.3"
+  },
+  "effective_tax_rate_pct": {
+   "v": 29,
+   "unit": "% of EBIT (mining + income taxes)",
+   "currency": "",
+   "page": 603,
+   "quote": "an approximate cumulative effective tax rate of 29%"
+  },
+  "carbon_tax": {
+   "v": "C$95/t CO2e in 2025, +C$15/yr to C$170/t max, on Scope 1 fuel emissions; deductible for mineral and income tax; LOM C$21.4M",
+   "unit": "C$/t CO2e",
+   "currency": "CAD",
+   "page": 603,
+   "quote": "The carbon tax rate is $95/t CO2eq in 2025",
+   "lom_c_m": 21.4
+  },
+  "total_taxes_and_duties": {
+   "v": 640.1,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 65,
+   "quote": "LOM taxes and duties of $640.1M and royalties of $292M;"
+  },
+  "depreciation": {
+   "v": "Class-specific Capital Cost Allowance rates; opening tax pools include C$38.6M sunk and pre-permit costs",
+   "unit": "",
+   "currency": "",
+   "page": 600,
+   "quote": "Class specific Capital Cost Allowance rates are used for the purpose of determining the allowable taxable income;"
+  },
+  "tax_holiday": {
+   "v": null,
+   "unit": "",
+   "currency": "",
+   "page": 603,
+   "quote": "Calculations are based on the tax regimes valid at the date of the FS.",
+   "reason": "None (Canadian federal/BC regimes at FS date)"
+  },
+  "state_free_carried_interest": {
+   "v": null,
+   "unit": "",
+   "currency": "",
+   "page": 603,
+   "quote": "The Project is held 100% by a corporate entity",
+   "reason": "Not applicable (Canada); project held 100% by a corporate entity"
+  },
+  "other_levies": {
+   "v": "Property taxes, mineral lease rental, closure bonding, permitting and IBA payments carried in G&A opex; BC carbon tax separate",
+   "unit": "",
+   "currency": "",
+   "page": 594,
+   "quote": "Property taxes;"
+  },
+  "stability_terms": {
+   "v": null,
+   "unit": "",
+   "currency": "",
+   "page": null,
+   "quote": "",
+   "reason": "No fiscal stability agreement mentioned"
+  }
+ },
+ "capital": {
+  "initial_capex": {
+   "v": 880.8,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 601,
+   "quote": "Initial Capital Cost $M 880.8",
+   "note": "= 652 direct + 95 indirect + 72 contingency (819) + 212 capitalized pre-production opex - 150 capitalized pre-production revenue; by year Y-3 168.2, Y-2 487.3, Y-1 225.3"
+  },
+  "contingency": {
+   "v": 72,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 575,
+   "quote": "ODV selected a contingency of $72M, which is the P50 of the Monte Carlo simulation. This represents approximately 16.5% of the initial capital costs.",
+   "note": "Mining capex excluded from the contingency calculation because it already carries its own contingency"
+  },
+  "initial_capex_ex_contingency": {
+   "v": 808.8,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 561,
+   "quote": "Contingency (16.5%) 72 4 76",
+   "derived": "880.8 - 72"
+  },
+  "direct_capital": {
+   "v": 652,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 567,
+   "quote": "Subtotal – Direct Costs 652 79",
+   "note": "UG mine 313, water & waste 98, electrical & comms 19, surface infrastructure 42, process plant 180"
+  },
+  "indirect_capital": {
+   "v": 95,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 567,
+   "quote": "700 Construction Indirects(1) 95 12"
+  },
+  "capitalized_preproduction_opex": {
+   "v": 211.8,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 575,
+   "quote": "Total 211.80"
+  },
+  "capitalized_preproduction_revenue": {
+   "v": -150,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 561,
+   "quote": "Capitalized Revenue -150 0 -150"
+  },
+  "pre_fid_costs": {
+   "v": 38.6,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 561,
+   "quote": "Does not include pre-final investment decision capital costs total $38.6M.",
+   "note": "Excluded from capex and NPV; included in opening tax pools"
+  },
+  "sustaining_capex_lom": {
+   "v": 426.1,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 601,
+   "quote": "Sustaining Capital Cost $M 426.1",
+   "note": "Includes C$4.14M contingency; headline C$525M adds closure 134.8 less salvage 36.0 (p576)"
+  },
+  "sustaining_by_production_year": {
+   "v": [
+    91.19,
+    64.34,
+    65.49,
+    54.06,
+    50.75,
+    36.65,
+    26.41,
+    18.38,
+    17.59,
+    1.23
+   ],
+   "unit": "C$M, Years 1-10",
+   "currency": "CAD",
+   "page": 577,
+   "quote": "Subtotal 91.19 64.34 65.49 54.06 50.75"
+  },
+  "closure_cost": {
+   "v": 134.81,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 580,
+   "quote": "Total rehabilitation and closure costs over the LOM amount to $134.81M.",
+   "note": "C$123M over the 6 years after production, rest is 30 years of monitoring (to Year 44); starts Year 11"
+  },
+  "salvage": {
+   "v": 36.0,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 600,
+   "quote": "An overall salvage value of $36.0M"
+  },
+  "working_capital": {
+   "v": "No stated assumptions; Table 22-3 builds C$41.4M in Year 1, small changes after, fully released by Year 12 (net zero)",
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 605,
+   "quote": "Changes in Working Capital $M - - - 41.4 3.5 -2.0"
+  },
+  "transmission_line_off_balance_sheet": {
+   "v": 61.85,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 589,
+   "quote": "A contingency of 15% has been added to the costs, giving a total of $61.85M.",
+   "note": "Built and operated by a third party; paid via opex usage fee; not in capex"
+  },
+  "lom_capex_total": {
+   "v": 1406,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 560,
+   "quote": "including initial and sustaining capital is estimated to be $1,406M"
+  },
+  "estimate_basis": {
+   "v": "AACE Class 3, -20%/+30%; constant Q2 2025 C$; USD items at 0.74 USD/CAD",
+   "unit": "",
+   "currency": "",
+   "page": 562,
+   "quote": "International Class 3 requirements and has an accuracy range of between -20% and +30%."
+  }
+ },
+ "schedule": {
+  "construction_start": {
+   "v": "Q3 2025, subject to financing (month 0 = Q3 Year -3)",
+   "unit": "",
+   "currency": "",
+   "page": 616,
+   "quote": "engineering and construction activities set to commence Q3 2025, subject to available financing.",
+   "supporting": [
+    {
+     "page": 92,
+     "quote": "commencing Q3 Year -3 with completion expected to be achieved Q2 Year -1"
+    }
+   ]
+  },
+  "construction_period": {
+   "v": 24,
+   "unit": "months",
+   "currency": "",
+   "page": 64,
+   "quote": "Improved single-phase build over 24 months",
+   "note": "Construction + pre-production = 30 months (p92)"
+  },
+  "pre_production_mining_start": {
+   "v": "Year -3 (development from existing Cow portal; 1.7 kt ore)",
+   "unit": "",
+   "currency": "",
+   "page": 78,
+   "quote": "Project development will begin in Year -3"
+  },
+  "first_gold": {
+   "v": "H2 Year -1 (first ore at month 24)",
+   "unit": "",
+   "currency": "",
+   "page": 64,
+   "quote": "First gold anticipated in the second half of Year -1"
+  },
+  "commercial_production": {
+   "v": "Month 30",
+   "unit": "",
+   "currency": "",
+   "page": 599,
+   "quote": "Commercial production is scheduled to be achieved 30 months after the start of construction"
+  },
+  "full_production": {
+   "v": "Month 34 (Q2 Year 1)",
+   "unit": "",
+   "currency": "",
+   "page": 92,
+   "quote": "Full Production Reached 34 months"
+  },
+  "mine_life_years": {
+   "v": 10,
+   "unit": "years",
+   "currency": "",
+   "page": 600,
+   "quote": "Mine Life year 10",
+   "note": "Ore processed Y-1 (H2) to Y11 (71.5 kt tail)"
+  },
+  "last_production_year": {
+   "v": "Y11",
+   "unit": "",
+   "currency": "",
+   "page": 605,
+   "quote": "Total Tonnes Processed kt ... 1,272.7 71.5 -"
+  },
+  "lom_payable_koz": {
+   "v": 1894.0,
+   "unit": "koz Au",
+   "currency": "",
+   "page": 605,
+   "quote": "Payable Gold koz ... 1,894.0",
+   "commercial_basis_koz": 1843.9,
+   "note": "Includes 50.0 koz in Year -1 (revenue capitalized); AISC/TCC use 1,843.9 koz (p608)"
+  },
+  "lom_recovered_koz": {
+   "v": 1918,
+   "unit": "koz Au",
+   "currency": "",
+   "page": 64,
+   "quote": "totalling 1.918 million ounces (“Moz”) of gold over life of mine"
+  },
+  "avg_annual_koz": {
+   "v": 190,
+   "unit": "koz Au/yr (recovered)",
+   "currency": "",
+   "page": 64,
+   "quote": "Average annual production of ~190,000 ounces (“oz”) of gold over a 10-year mine life (202,000 oz in the first 5 years)",
+   "payable_avg_y1_y10_koz": 183.7
+  },
+  "avg_annual_koz_first5": {
+   "v": 202,
+   "unit": "koz Au/yr",
+   "currency": "",
+   "page": 64,
+   "quote": "(202,000 oz in the first 5 years)"
+  }
+ },
+ "economics": {
+  "gold_price": {
+   "v": 2400,
+   "unit": "US$/oz flat (real)",
+   "currency": "USD",
+   "page": 599,
+   "quote": "The base case gold price is USD 2,400/oz;"
+  },
+  "price_deck_type": {
+   "v": "flat",
+   "unit": "",
+   "currency": "",
+   "page": 600,
+   "quote": "No price inflation or escalation factors were taken into account."
+  },
+  "spot_case": {
+   "v": "US$3,300/oz: after-tax NPV5 C$2,066M, IRR 38.0%, payback 1.6 years",
+   "unit": "",
+   "currency": "",
+   "page": 64,
+   "quote": "Using spot gold price of $3,300/oz, NPV5% improves to $2,066M, IRR 38.0%, and payback1 of 1.6 years;"
+  },
+  "fx": {
+   "v": 1.35,
+   "unit": "C$ per US$",
+   "currency": "",
+   "page": 600,
+   "quote": "CAD:USD exchange rate of 1.35",
+   "stated_as": "USD 0.74 per CAD 1.00"
+  },
+  "currency": {
+   "v": "CAD",
+   "unit": "",
+   "currency": "CAD",
+   "page": 600,
+   "quote": "All cost estimates are in constant Q2 2025 Canadian dollars"
+  },
+  "discount_rate": {
+   "v": 5.0,
+   "unit": "%",
+   "currency": "",
+   "page": 600,
+   "quote": "Discount Rate % 5.0"
+  },
+  "real_or_nominal": {
+   "v": "real (constant Q2 2025 C$)",
+   "unit": "",
+   "currency": "",
+   "page": 600,
+   "quote": "All cost estimates are in constant Q2 2025 Canadian dollars with no inflation or escalation factors taken into account"
+  },
+  "valuation_date": {
+   "v": "Middle of Year -3 (start of construction)",
+   "unit": "",
+   "currency": "",
+   "page": 604,
+   "quote": "Cash flows have been discounted to the middle of Year -3"
+  },
+  "npv_post_tax": {
+   "v": 943.5,
+   "unit": "C$M, NPV5, 100%",
+   "currency": "CAD",
+   "page": 604,
+   "quote": "Net Present Value (5% discount rate) $M 943.5"
+  },
+  "irr_post_tax": {
+   "v": 22.1,
+   "unit": "%",
+   "currency": "",
+   "page": 604,
+   "quote": "After-tax Internal Rate of Return % 22.1"
+  },
+  "npv0_post_tax": {
+   "v": 1577.4,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 604,
+   "quote": "Net Present Value (0% discount rate) $M 1,577.4"
+  },
+  "npv_pre_tax": {
+   "v": 1371.4,
+   "unit": "C$M, NPV5, 100%",
+   "currency": "CAD",
+   "page": 604,
+   "quote": "Net Present Value (5% discount rate) $M 1,371.4"
+  },
+  "irr_pre_tax": {
+   "v": 26.5,
+   "unit": "%",
+   "currency": "",
+   "page": 604,
+   "quote": "Pre-tax Internal Rate of Return % 26.5"
+  },
+  "npv0_pre_tax": {
+   "v": 2216.1,
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 604,
+   "quote": "Net Present Value (0% discount rate) $M 2,216.1"
+  },
+  "aisc_per_oz": {
+   "v": 1157,
+   "unit": "US$/oz payable",
+   "currency": "USD",
+   "page": 608,
+   "quote": "AISC USD/oz 1,157.4",
+   "note": "WGC definition less corporate G&A; includes royalties, offsite charges, sustaining capex and closure net of salvage"
+  },
+  "cash_cost_per_oz": {
+   "v": 947,
+   "unit": "US$/oz payable",
+   "currency": "USD",
+   "page": 607,
+   "quote": "The LOM operating cash cost per ounce is USD 947/oz gold.",
+   "note": "946.5 in Table 22-4; includes offsite charges and royalties"
+  },
+  "payback": {
+   "v": 2.8,
+   "unit": "years after start of operations (after-tax)",
+   "currency": "",
+   "page": 604,
+   "quote": "Payback Period (after start of operations) year 2.8",
+   "note": "Pre-tax 2.6 years; simple payback 5.8 (after-tax) / 5.6 (pre-tax) years from construction start; measured from commercial production"
+  },
+  "avg_annual_fcf": {
+   "v": 158,
+   "unit": "C$M/yr",
+   "currency": "CAD",
+   "page": 64,
+   "quote": "Average base case LOM annual Free Cash Flow (“FCF”) of $158M ($296M per year in the first 5 years);"
+  },
+  "operating_margin_per_oz": {
+   "v": 1242.6,
+   "unit": "US$/oz",
+   "currency": "USD",
+   "page": 608,
+   "quote": "Operating Margin USD/oz 1,242.6"
+  },
+  "funding": {
+   "v": "100% equity (unlevered); no financing costs",
+   "unit": "",
+   "currency": "",
+   "page": 599,
+   "quote": "The IRR on total investment was calculated based on 100% equity financing"
+  },
+  "npv5_post_tax_by_gold_price": {
+   "v": {
+    "1800": 251.0,
+    "2000": 498.2,
+    "2200": 721.8,
+    "2400": 943.5,
+    "2600": 1164.6,
+    "2800": 1384.3,
+    "3000": 1604.1
+   },
+   "unit": "C$M by US$/oz at 0.74 USD/CAD",
+   "currency": "CAD",
+   "page": 610,
+   "quote": "0.74 251.0 498.2 721.8 943.5 1,164.6 1,384.3 1,604.1"
+  },
+  "irr_post_tax_by_gold_price_pct": {
+   "v": {
+    "1800": 9.9,
+    "2000": 14.5,
+    "2200": 18.4,
+    "2400": 22.1,
+    "2600": 25.6,
+    "2800": 28.8,
+    "3000": 31.9
+   },
+   "unit": "% by US$/oz at 0.74 USD/CAD",
+   "currency": "",
+   "page": 610,
+   "quote": "0.74 9.9% 14.5% 18.4% 22.1% 25.6% 28.8% 31.9%"
+  },
+  "npv_post_tax_by_discount_rate": {
+   "v": {
+    "0.0": 1577.4,
+    "2.5": 1226.3,
+    "5.0": 943.5,
+    "7.5": 714.7,
+    "10.0": 528.6
+   },
+   "unit": "C$M",
+   "currency": "CAD",
+   "page": 611,
+   "quote": "NPV (M$) 1,577.4 1,226.3 943.5 714.7 528.6"
+  }
+ },
+ "cashflow": {
+  "table": {
+   "v": "Table 22-3: Summary of the Project cash flow financial model",
+   "unit": "",
+   "currency": "",
+   "page": 605,
+   "quote": "Table 22-3: Summary of the Project cash flow financial model"
+  },
+  "pages": [
+   605,
+   606
+  ],
+  "supplementary_pages": {
+   "mine_plan_by_year_table_16_26": 446,
+   "ore_by_zone_by_year_table_16_24": 443,
+   "sustaining_capex_by_year_table_21_16": 577,
+   "financial_summary_table_22_2": 604,
+   "production_cost_table_22_4": 608
+  },
+  "years": [
+   "Y-3",
+   "Y-2",
+   "Y-1",
+   "Y1",
+   "Y2",
+   "Y3",
+   "Y4",
+   "Y5",
+   "Y6",
+   "Y7",
+   "Y8",
+   "Y9",
+   "Y10",
+   "Y11",
+   "Y12"
+  ],
+  "unit_note": "Money rows in C$M (Q2 2025 real); TCC/AISC in US$/oz; '-' recorded as 0 (null for grade and unit costs). 'lom' = table 'Total (to Year 12)'. Year 1 = first year after commercial production; no calendar years assigned.",
+  "rows": {
+   "ore_processed_kt": {
+    "v": [
+     1.7,
+     43.2,
+     419.8,
+     1695.1,
+     1788.6,
+     1789.0,
+     1786.9,
+     1793.4,
+     1783.1,
+     1788.5,
+     1788.6,
+     1793.4,
+     1272.7,
+     71.5,
+     0
+    ],
+    "lom": 17815.4,
+    "unit": "kt",
+    "currency": "",
+    "page": 605,
+    "quote": "Total Tonnes Processed kt 1.7 43.2 419.8 1,695.1"
+   },
+   "grade_gpt": {
+    "v": [
+     1.86,
+     3.92,
+     3.9,
+     3.8,
+     4.16,
+     3.91,
+     3.96,
+     3.36,
+     3.52,
+     3.5,
+     3.4,
+     3.29,
+     3.0,
+     3.55,
+     null
+    ],
+    "lom": 3.62,
+    "unit": "g/t Au",
+    "currency": "",
+    "page": 605,
+    "quote": "Head Grade Au g/t 1.86 3.92 3.90 3.80 4.16"
+   },
+   "contained_koz": {
+    "v": [
+     0.1,
+     5.443,
+     52.701,
+     207.33,
+     239.492,
+     224.644,
+     227.605,
+     193.788,
+     201.846,
+     201.481,
+     195.68,
+     189.754,
+     122.773,
+     8.163,
+     0
+    ],
+    "lom": 2070.8,
+    "unit": "koz Au",
+    "currency": "",
+    "page": 446,
+    "quote": "Ounces oz. 2,070,799 100 5,443 52,701 207,330",
+    "note": "From Table 16-26 (mine plan), Y-3..Y11"
+   },
+   "recovery_pct": {
+    "v": [
+     null,
+     null,
+     96.0,
+     97.0,
+     94.2,
+     93.1,
+     92.3,
+     92.1,
+     91.0,
+     92.1,
+     91.6,
+     91.3,
+     92.3,
+     90.7,
+     null
+    ],
+    "lom": 92.6,
+    "unit": "%",
+    "currency": "",
+    "page": 605,
+    "quote": "Gold Recovered in Doré koz - - 25.01 99.66 106.61",
+    "derived": "(doré + concentrate koz) / contained koz (Table 16-26)"
+   },
+   "recovered_koz": {
+    "v": [
+     0,
+     0,
+     50.6,
+     201.16,
+     225.68,
+     209.16,
+     210.13,
+     178.4,
+     183.63,
+     185.59,
+     179.17,
+     173.22,
+     113.36,
+     7.4,
+     0
+    ],
+    "lom": 1917.5,
+    "unit": "koz Au",
+    "currency": "",
+    "page": 605,
+    "quote": "Gold Recovered in Doré koz - - 25.01 99.66 106.61",
+    "derived": "doré + flotation concentrate rows"
+   },
+   "recovered_dore_koz": {
+    "v": [
+     0,
+     0,
+     25.01,
+     99.66,
+     106.61,
+     96.1,
+     93.51,
+     79.85,
+     79.64,
+     84.1,
+     83.92,
+     77.99,
+     54.02,
+     3.59,
+     0
+    ],
+    "lom": 884.0,
+    "unit": "koz Au",
+    "currency": "",
+    "page": 605,
+    "quote": "Gold Recovered in Doré koz - - 25.01 99.66 106.61"
+   },
+   "recovered_concentrate_koz": {
+    "v": [
+     0,
+     0,
+     25.59,
+     101.5,
+     119.07,
+     113.06,
+     116.62,
+     98.55,
+     103.99,
+     101.49,
+     95.25,
+     95.23,
+     59.34,
+     3.81,
+     0
+    ],
+    "lom": 1033.5,
+    "unit": "koz Au",
+    "currency": "",
+    "page": 605,
+    "quote": "Gold Recovered in Flotation koz - - 25.59 101.50 119.07"
+   },
+   "concentrate_kt": {
+    "v": [
+     0,
+     0,
+     6.17,
+     25.04,
+     24.72,
+     24.31,
+     23.82,
+     24.14,
+     23.58,
+     23.68,
+     23.85,
+     23.81,
+     16.78,
+     0.91,
+     0
+    ],
+    "lom": 240.8,
+    "unit": "kt",
+    "currency": "",
+    "page": 605,
+    "quote": "Flotation Concentrate Tonnage kt - - 6.17 25.04 24.72"
+   },
+   "payable_koz": {
+    "v": [
+     0,
+     0,
+     50.0,
+     198.8,
+     223.0,
+     206.6,
+     207.5,
+     176.2,
+     181.3,
+     183.3,
+     177.0,
+     171.1,
+     112.0,
+     7.3,
+     0
+    ],
+    "lom": 1894.0,
+    "unit": "koz Au",
+    "currency": "",
+    "page": 605,
+    "quote": "Payable Gold koz - - 50.0 198.8 223.0",
+    "note": "Year -1 ounces sold but revenue capitalized"
+   },
+   "gold_price": {
+    "v": [
+     2400,
+     2400,
+     2400,
+     2400,
+     2400,
+     2400,
+     2400,
+     2400,
+     2400,
+     2400,
+     2400,
+     2400,
+     2400,
+     2400,
+     2400
+    ],
+    "lom": 2400,
+    "unit": "US$/oz",
+    "currency": "USD",
+    "page": 600,
+    "quote": "Long Term Gold Price USD/oz 2,400"
+   },
+   "fx": {
+    "v": [
+     1.35,
+     1.35,
+     1.35,
+     1.35,
+     1.35,
+     1.35,
+     1.35,
+     1.35,
+     1.35,
+     1.35,
+     1.35,
+     1.35,
+     1.35,
+     1.35,
+     1.35
+    ],
+    "lom": 1.35,
+    "unit": "C$ per US$",
+    "currency": "",
+    "page": 605,
+    "quote": "Exchange Rate USD:CAD 1.35 1.35 1.35"
+   },
+   "revenue": {
+    "v": [
+     0,
+     0,
+     0,
+     644.2,
+     722.4,
+     669.3,
+     672.2,
+     570.7,
+     587.3,
+     593.8,
+     573.5,
+     554.2,
+     362.9,
+     23.7,
+     0
+    ],
+    "lom": 5974.4,
+    "unit": "C$M gross",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Gross Revenue $M - - - 644.2 722.4"
+   },
+   "offsite_charges": {
+    "v": [
+     0,
+     0,
+     0,
+     14.8,
+     15.0,
+     14.6,
+     14.3,
+     14.3,
+     14.1,
+     14.0,
+     14.1,
+     14.1,
+     9.8,
+     0.5,
+     0
+    ],
+    "lom": 139.6,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Flotation Concentrate Refining Charge $M - - - 1.3 1.6",
+    "derived": "doré refining + concentrate transport + TC + RC rows"
+   },
+   "nsr_revenue": {
+    "v": [
+     0,
+     0,
+     0,
+     629.4,
+     707.5,
+     654.7,
+     657.9,
+     556.5,
+     573.3,
+     579.8,
+     559.4,
+     540.2,
+     353.1,
+     23.2,
+     0
+    ],
+    "lom": 5834.9,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Net Smelter Return (NSR) Revenue $M - - - 629.4 707.5"
+   },
+   "opex_mining": {
+    "v": [
+     0,
+     0,
+     0,
+     113.3,
+     118.9,
+     119.6,
+     114.1,
+     106.8,
+     111.1,
+     111.8,
+     104.1,
+     106.8,
+     68.8,
+     4.9,
+     0
+    ],
+    "lom": 1080.2,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Mining $M - - - 113.3 118.9"
+   },
+   "opex_processing": {
+    "v": [
+     0,
+     0,
+     0,
+     40.1,
+     42.0,
+     41.2,
+     39.9,
+     39.9,
+     38.8,
+     40.2,
+     40.3,
+     39.1,
+     35.4,
+     6.0,
+     0
+    ],
+    "lom": 402.8,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Processing $M - - - 40.1 42.0"
+   },
+   "opex_water_waste": {
+    "v": [
+     0,
+     0,
+     0,
+     8.5,
+     8.1,
+     8.6,
+     8.6,
+     8.6,
+     8.6,
+     8.6,
+     8.6,
+     8.6,
+     8.5,
+     0.7,
+     0
+    ],
+    "lom": 86.3,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Waste and Water Management $M - - - 8.5 8.1"
+   },
+   "opex_transmission_line": {
+    "v": [
+     0,
+     0,
+     0,
+     9.4,
+     9.4,
+     9.4,
+     9.4,
+     9.4,
+     9.4,
+     9.4,
+     9.4,
+     9.4,
+     0.5,
+     0.5,
+     0
+    ],
+    "lom": 85.6,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Electrical Transmission Line $M - - - 9.4 9.4"
+   },
+   "opex_ga": {
+    "v": [
+     0,
+     0,
+     0,
+     28.2,
+     25.6,
+     26.8,
+     26.6,
+     26.4,
+     26.4,
+     26.3,
+     26.1,
+     26.1,
+     24.7,
+     3.3,
+     0
+    ],
+    "lom": 266.5,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "General and Administration $M - - - 28.2 25.6"
+   },
+   "opex_total": {
+    "v": [
+     0,
+     0,
+     0,
+     199.4,
+     204.1,
+     205.6,
+     198.6,
+     191.2,
+     194.3,
+     196.3,
+     188.5,
+     189.9,
+     137.9,
+     15.3,
+     0
+    ],
+    "lom": 1921.3,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Total Operating Expenses $M - - - 199.4 204.1"
+   },
+   "royalties": {
+    "v": [
+     0,
+     0,
+     0,
+     31.5,
+     35.4,
+     32.7,
+     32.9,
+     27.8,
+     28.7,
+     29.0,
+     28.0,
+     27.0,
+     17.7,
+     1.2,
+     0
+    ],
+    "lom": 291.7,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Royalty Payments $M - - - 31.5 35.4"
+   },
+   "tcc_per_oz": {
+    "v": [
+     null,
+     null,
+     null,
+     1070,
+     857,
+     900,
+     876,
+     961,
+     972,
+     969,
+     959,
+     997,
+     1016,
+     -621,
+     null
+    ],
+    "lom": 947,
+    "unit": "US$/oz",
+    "currency": "USD",
+    "page": 605,
+    "quote": "Total Cash Costs USD/oz - - - 1,070 857"
+   },
+   "aisc_per_oz": {
+    "v": [
+     null,
+     null,
+     null,
+     1409,
+     1071,
+     1135,
+     1069,
+     1175,
+     1122,
+     1076,
+     1036,
+     1073,
+     1024,
+     5840,
+     null
+    ],
+    "lom": 1157,
+    "unit": "US$/oz",
+    "currency": "USD",
+    "page": 605,
+    "quote": "All-in Sustaining Costs USD/oz - - - 1,409 1,071"
+   },
+   "capex_initial": {
+    "v": [
+     168.2,
+     487.3,
+     225.3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lom": 880.8,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Initial $M 168.2 487.3 225.3"
+   },
+   "capex_sustaining": {
+    "v": [
+     0,
+     0,
+     0,
+     91.2,
+     64.3,
+     65.5,
+     54.1,
+     50.8,
+     36.6,
+     26.4,
+     18.4,
+     17.6,
+     1.2,
+     0,
+     0
+    ],
+    "lom": 426.1,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Sustaining $M - - - 91.2 64.3"
+   },
+   "capex_closure": {
+    "v": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     99.8,
+     5.7
+    ],
+    "lom": 105.5,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Reclamation $M ... 99.8 5.7 105.5",
+    "note": "C$29.3M of the C$134.8M closure falls after Year 12 and is not shown"
+   },
+   "salvage": {
+    "v": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -36.0,
+     0
+    ],
+    "lom": -36.0,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Salvage Value $M ... -36.0 - -36.0"
+   },
+   "capex_total": {
+    "v": [
+     168.2,
+     487.3,
+     225.3,
+     91.2,
+     64.3,
+     65.5,
+     54.1,
+     50.8,
+     36.6,
+     26.4,
+     18.4,
+     17.6,
+     1.2,
+     63.9,
+     5.7
+    ],
+    "lom": 1376.5,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Total Capital Expenditures $M 168.2 487.3 225.3 91.2"
+   },
+   "working_capital": {
+    "v": [
+     0,
+     0,
+     0,
+     41.4,
+     3.5,
+     -2.0,
+     -0.5,
+     -4.6,
+     0.9,
+     0.4,
+     -1.5,
+     -0.6,
+     -11.7,
+     -23.2,
+     -2.2
+    ],
+    "lom": 0,
+    "unit": "C$M (positive = cash outflow)",
+    "currency": "CAD",
+    "page": 605,
+    "quote": "Changes in Working Capital $M - - - 41.4 3.5"
+   },
+   "pre_tax_cf": {
+    "v": [
+     -168.2,
+     -487.3,
+     -225.3,
+     265.9,
+     400.1,
+     352.9,
+     372.8,
+     291.4,
+     312.7,
+     327.6,
+     326.0,
+     306.3,
+     208.0,
+     -34.0,
+     -3.5
+    ],
+    "lom": 2245.4,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 606,
+    "quote": "Pre-Tax Cash Flow $M -168.2 -487.3 -225.3 265.9"
+   },
+   "mining_tax": {
+    "v": [
+     0,
+     0,
+     0.4,
+     8.6,
+     10.0,
+     8.9,
+     9.2,
+     7.3,
+     26.6,
+     46.1,
+     45.6,
+     43.0,
+     27.6,
+     0,
+     0
+    ],
+    "lom": 233.3,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 606,
+    "quote": "British Columbia Mining Duties $M - - 0.4 8.6 10.0"
+   },
+   "income_tax_federal": {
+    "v": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     15.2,
+     39.6,
+     30.3,
+     32.7,
+     33.3,
+     34.1,
+     33.6,
+     19.1,
+     -18.6,
+     -5.2
+    ],
+    "lom": 214.1,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 606,
+    "quote": "Federal Corporate Income Tax $M - - - - - 15.2 39.6"
+   },
+   "income_tax_provincial": {
+    "v": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     12.2,
+     31.7,
+     24.3,
+     26.1,
+     26.7,
+     27.3,
+     26.9,
+     15.2,
+     -14.9,
+     -4.2
+    ],
+    "lom": 171.3,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 606,
+    "quote": "Provincial (BC) Corporate Income Tax $M - - - - - 12.2 31.7"
+   },
+   "income_tax": {
+    "v": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     27.4,
+     71.3,
+     54.6,
+     58.8,
+     60.0,
+     61.4,
+     60.5,
+     34.3,
+     -33.5,
+     -9.4
+    ],
+    "lom": 385.4,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 606,
+    "quote": "Federal Corporate Income Tax $M - - - - - 15.2 39.6",
+    "derived": "federal + provincial rows"
+   },
+   "carbon_tax": {
+    "v": [
+     0.5,
+     1.6,
+     1.9,
+     1.1,
+     1.4,
+     1.7,
+     1.5,
+     2.0,
+     2.0,
+     1.9,
+     1.8,
+     1.9,
+     1.5,
+     0.3,
+     0
+    ],
+    "lom": 21.4,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 606,
+    "quote": "Carbon Tax $M 0.5 1.6 1.9 1.1 1.4"
+   },
+   "tax_total": {
+    "v": [
+     0.5,
+     1.6,
+     2.3,
+     9.7,
+     11.4,
+     38.1,
+     81.9,
+     63.9,
+     87.5,
+     108.0,
+     108.8,
+     105.4,
+     63.4,
+     -33.1,
+     -9.4
+    ],
+    "lom": 640.1,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 606,
+    "quote": "Total Taxes and Duties $M 0.5 1.6 2.3 9.7 11.4"
+   },
+   "after_tax_cf": {
+    "v": [
+     -168.8,
+     -488.9,
+     -227.7,
+     256.2,
+     388.7,
+     314.8,
+     290.8,
+     227.5,
+     225.3,
+     219.6,
+     217.1,
+     200.9,
+     144.6,
+     -0.9,
+     6.0
+    ],
+    "lom": 1605.3,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 606,
+    "quote": "After-Tax Cash Flow $M -168.8 -488.9 -227.7 256.2"
+   },
+   "cumulative_after_tax_cf": {
+    "v": [
+     -168.8,
+     -657.7,
+     -885.3,
+     -629.1,
+     -240.4,
+     74.4,
+     365.2,
+     592.7,
+     818.0,
+     1037.6,
+     1254.7,
+     1455.6,
+     1600.2,
+     1599.3,
+     1605.3
+    ],
+    "lom": 1605.3,
+    "unit": "C$M",
+    "currency": "CAD",
+    "page": 606,
+    "quote": "Cumulative After-Tax Cash Flow $M -168.8 -657.7 -885.3"
+   }
+  },
+  "check": {
+   "v": "Recomputed from Table 22-3 rows with t=0 at mid-Year -3: after-tax NPV5 C$953.3M, IRR 22.1%; pre-tax NPV5 C$1382.1M, IRR 26.6% (stated 943.5 / 22.1% and 1,371.4 / 26.5%). The ~C$10M NPV gap matches the PV of the ~C$29.3M closure spend after Year 12 that the table omits. After-tax payback from start of Year 1 = 2 + 240.4/314.8 = 2.8 years.",
+   "unit": "",
+   "currency": "",
+   "page": 606,
+   "quote": "After-Tax Cash Flow $M ... 1,605.3",
+   "derived": "recomputed from Table 22-3 rows"
+  }
+ },
+ "flags": [
+  "FX is quoted as 'USD 0.74 per CAD 1.00' (1/0.74 = 1.351) but the model and Table 22-3 use 1.35, labelled 'USD:CAD 1.35'. The reserve note writes 'USD 1.32:CAD 1.00', which is inverted and means C$1.32 per US$.",
+  "Table 22-3 payable gold of 1,894.0 koz includes 50.0 koz from Year -1. Their net revenue (C$150M) is credited to initial capex. AISC and TCC use 1,843.9 koz. Table 21-22 calls 1,894 koz 'recovered', but recovered gold is 1,917.5 koz.",
+  "Unit opex labelled '$/t mined' is per tonne processed in commercial production (17.35 Mt, excluding 464.7 kt of pre-production ore). C$1,014/oz is divided by 1,894 koz.",
+  "The headline 'sustaining capital C$525M' is 426.1 sustaining + 134.8 closure - 36.0 salvage. Table 22-1 shows sustaining capital as C$426.1M.",
+  "Table 22-3 stops at Year 12 and shows only C$105.5M of the C$134.8M closure cost. The remainder, through Year 44, is in the stated NPV. Rebuilding from the table rows gives an after-tax NPV5 of ~C$953M vs 943.5 stated; the IRRs reproduce.",
+  "Small internal mismatches: income tax is C$213.3M federal / C$170.7M BC in the text vs 214.1 / 171.3 in Table 22-3; processing is C$23.21/t (Table 22-1) vs 23.16/t (Table 21-26); G&A is C$24M/yr (Table 21-20) vs '$23M/year' in the text.",
+  "Ramp-up timing is stated three ways: 4,900 tpd in the 'first half of Year 1', in 'Q2 Year 1', and by the 'second half of Year 1'. Year 1 averages 4,631 tpd. '30 months commencing Q3 Year -3 with completion Q2 Year -1' does not add up arithmetically.",
+  "Pre-production ore of 1.7 kt (Y-3) and 43.2 kt (Y-2) is shown as 'processed' even though the plant first receives ore at month 24. No gold is recovered before Y-1.",
+  "The 69 kV transmission line (C$61.85M including 15% contingency) is third-party owned and excluded from capex. It is paid through a C$9.4M/yr opex fee for 10 years, then C$1M/yr.",
+  "The explicit contingency (C$72M, 16.5%) excludes mining capex, which carries its own embedded contingency. Capitalized G&A (C$62.5M) is described as sitting within sustaining capital (p595) but is part of initial capex (Table 21-14).",
+  "Resource and reserve use different pricing: the resource uses US$2,400/oz at 1.35, the reserve US$1,915/oz at 1.32. The reserve cut-off assumed 5% dilution and 94% mining recovery vs 10.1% and 91.3% in the final reserve.",
+  "The Measured resource (47 kt @ 5.06 g/t) is only at Bonanza Ledge and is not in the reserve. There is no Proven reserve and no Inferred material in the plan.",
+  "Year 11 shows TCC of -621 and AISC of 5,840 US$/oz. These are tail-year artifacts of the working-capital release and closure."
+ ]
+}

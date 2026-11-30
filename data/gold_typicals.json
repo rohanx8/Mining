@@ -1,5 +1,5 @@
 {
- "about": "Compile gold and copper typical values from the study research in data/research (gold_studies.json, copper_studies.json,\nunit_costs.json). Every value below is copied from those files, which record the page each came from as returned by web search\nin November 2026 (not checked page by page against the filings), or derived from them with the working shown.\nOnly figures stated in US$ (or without currency, such as recoveries and grades) are used: the A$ and C$ figures came without\nthe study's exchange rate. Costs from studies dated 2024 or earlier are brought to November 2025 prices with US CPI-U,\nas the lithium values are. Run: python3 -I tools/compile_typicals_au_cu.py",
+ "about": "Compile gold and copper typical values. Two kinds of source:\n- the four uploaded study reports, extracted page by page into data/studies/G02.json, G03.json, G07.json and C07.json:\n  each point gives the report's own page;\n- the November 2026 web-search research in data/research (gold_studies.json, copper_studies.json, unit_costs.json):\n  points without a page, taken from the company's announcement as search returned it (page not checked).\nOnly figures in US$ (or without currency, such as recoveries and grades) are used, except Cariboo's C$, converted at the\nstudy's own 1.35 per US$ (p600); the other A$ and C$ figures came without the study's exchange rate. Costs from studies\ndated 2024 or earlier are brought to November 2025 prices with US CPI-U, as the lithium values are.\nScale-sensitive copper costs (processing, site G&A, closure) are left out: the only page-cited figures come from Cascabel,\na 24 Mtpa block cave, and would understate them for a smaller mine. Run: python3 -I tools/compile_typicals_au_cu.py",
  "studies": {
   "G01": "Montage Gold, Koné Updated FS (Feb 2024), Côte d'Ivoire",
   "G02": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
@@ -7,32 +7,32 @@
   "G04": "Saturn Metals, Apollo Hill PFS (Dec 2025), Western Australia",
   "G05": "Rox Resources, Youanmi DFS (Nov 2025), Western Australia",
   "G06": "Ausgold, Katanning updated DFS (Dec 2025), Western Australia",
-  "G07": "Osisko Development, Cariboo optimised FS (Apr 2025), British Columbia",
+  "G07": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
   "G08": "First Mining Gold, Springpole updated PFS (Nov 2025), Ontario"
  },
  "typicals": {
   "recovery_cil": {
    "label": "Gold recovery, mill (CIL/CIP)",
    "unit": "%",
-   "median": 90.9,
+   "median": 91.15,
    "low": 90.4,
    "high": 92.8,
    "n": 4,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
     {
      "study": "G02",
      "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
      "value": 92.8,
-     "page": null,
+     "page": 52,
      "working": "LOM average"
     },
     {
      "study": "G03",
      "name": "Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal",
-     "value": 91.0,
-     "page": null,
-     "working": "CIL"
+     "value": 91.5,
+     "page": 141,
+     "working": "LOM: 1,053 koz recovered of 1,151 koz (the economic model rounds to 91%, p258)"
     },
     {
      "study": "G05",
@@ -50,6 +50,24 @@
     }
    ]
   },
+  "recovery_flot": {
+   "label": "Gold recovery, mill with gravity and flotation",
+   "unit": "%",
+   "median": 92.6,
+   "low": 92.6,
+   "high": 92.6,
+   "n": 1,
+   "note": "",
+   "points": [
+    {
+     "study": "G07",
+     "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
+     "value": 92.6,
+     "page": 81,
+     "working": "gravity to doré 42.7% plus flotation concentrate 49.9% (p631)"
+    }
+   ]
+  },
   "recovery_heap": {
    "label": "Gold recovery, heap leach",
    "unit": "%",
@@ -57,7 +75,7 @@
    "low": 73.7,
    "high": 73.7,
    "n": 1,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
     {
      "study": "G04",
@@ -71,18 +89,25 @@
   "processing_cost_cil": {
    "label": "Processing cost, mill (CIL/CIP), per tonne of ore",
    "unit": "US$/t",
-   "median": 13.405,
+   "median": 16.09,
    "low": 10.72,
-   "high": 16.09,
-   "n": 2,
-   "note": "From the company's announcement as web search returned it; page not checked. Scale matters: the larger plant is cheaper per tonne.",
+   "high": 20.399,
+   "n": 3,
+   "note": "Scale matters: larger plants cost less per tonne. Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
+    {
+     "study": "G02",
+     "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
+     "value": 20.399,
+     "page": 51,
+     "working": "US$873.7M processing + US$174.6M tailings handling / 51.39 Mt (p51, p498), 4.5 Mtpa"
+    },
     {
      "study": "G03",
      "name": "Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal",
      "value": 16.09,
-     "page": null,
-     "working": "US$/t processed, 2.26 Mtpa"
+     "page": 251,
+     "working": "LOM, 2.25 Mtpa"
     },
     {
      "study": "G08",
@@ -93,21 +118,53 @@
     }
    ]
   },
+  "processing_cost_flot": {
+   "label": "Processing cost, mill with gravity and flotation, per tonne of ore",
+   "unit": "US$/t",
+   "median": 17.193,
+   "low": 17.193,
+   "high": 17.193,
+   "n": 1,
+   "note": "",
+   "points": [
+    {
+     "study": "G07",
+     "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
+     "value": 17.193,
+     "page": 601,
+     "working": "C$23.21/t (mill C$13.53 + paste plant C$9.63) at C$1.35 per US$, 1.79 Mtpa"
+    }
+   ]
+  },
   "site_ga_per_t_ore": {
    "label": "Site G&A per tonne of ore",
    "unit": "US$/t",
-   "median": 5.605,
+   "median": 5.93,
    "low": 2.56,
-   "high": 8.65,
-   "n": 2,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "high": 11.378,
+   "n": 4,
+   "note": "Mostly fixed: higher per tonne at smaller mines. Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
+    {
+     "study": "G02",
+     "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
+     "value": 3.21,
+     "page": 51,
+     "working": "US$14.3M a year at 4.5 Mtpa"
+    },
     {
      "study": "G03",
      "name": "Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal",
      "value": 8.65,
-     "page": null,
-     "working": "US$/t processed"
+     "page": 262,
+     "working": "US$177M LOM / 20.5 Mt"
+    },
+    {
+     "study": "G07",
+     "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
+     "value": 11.378,
+     "page": 601,
+     "working": "C$15.36/t at 1.35"
     },
     {
      "study": "G08",
@@ -118,21 +175,181 @@
     }
    ]
   },
-  "capex_per_annual_t_ore": {
-   "label": "Initial capex per tonne of annual ore capacity",
-   "unit": "US$ per t/yr",
-   "median": 138.353,
-   "low": 100.822,
-   "high": 175.885,
+  "mining_cost_op_per_t_material": {
+   "label": "Open-pit mining cost per tonne of material moved (ore + waste)",
+   "unit": "US$/t",
+   "median": 4.88,
+   "low": 4.79,
+   "high": 4.97,
    "n": 2,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "note": "",
    "points": [
+    {
+     "study": "G02",
+     "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
+     "value": 4.97,
+     "page": 51,
+     "working": "operating period; pre-production stripping capitalised"
+    },
     {
      "study": "G03",
      "name": "Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal",
-     "value": 175.885,
-     "page": null,
-     "working": "US$397.5M / 2.26 Mtpa"
+     "value": 4.79,
+     "page": 255,
+     "working": "operating; mobilisation and pre-strip capitalised"
+    }
+   ]
+  },
+  "mining_cost_ug_per_t_ore": {
+   "label": "Underground mining cost per tonne of ore",
+   "unit": "US$/t",
+   "median": 51.751,
+   "low": 46.111,
+   "high": 57.39,
+   "n": 2,
+   "note": "",
+   "points": [
+    {
+     "study": "G02",
+     "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
+     "value": 57.39,
+     "page": 51,
+     "working": "long-hole stoping with paste fill; development in sustaining capital"
+    },
+    {
+     "study": "G07",
+     "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
+     "value": 46.111,
+     "page": 600,
+     "working": "C$62.25/t at 1.35, including definition drilling and underground ore handling"
+    }
+   ]
+  },
+  "sustaining_capex_per_oz": {
+   "label": "Sustaining capex per ounce",
+   "unit": "US$/oz",
+   "median": 60.779,
+   "low": 60.578,
+   "high": 171.175,
+   "n": 3,
+   "note": "Underground mines carry their development in sustaining capital.",
+   "points": [
+    {
+     "study": "G02",
+     "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
+     "value": 60.578,
+     "page": 51,
+     "working": "US$164.3M / 2,712 koz (p51, p498)"
+    },
+    {
+     "study": "G03",
+     "name": "Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal",
+     "value": 60.779,
+     "page": 256,
+     "working": "US$64.0M / 1,053 koz (p256, p265)"
+    },
+    {
+     "study": "G07",
+     "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
+     "value": 171.175,
+     "page": 601,
+     "working": "C$426.1M / 1.35 / 1,844 koz; mostly underground development"
+    }
+   ]
+  },
+  "refining_per_oz": {
+   "label": "Refining and transport of doré",
+   "unit": "US$/oz",
+   "median": 2.849,
+   "low": 2.56,
+   "high": 8.45,
+   "n": 3,
+   "note": "",
+   "points": [
+    {
+     "study": "G02",
+     "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
+     "value": 8.45,
+     "page": 400,
+     "working": "transport US$4.60 + refining 2.50 + financing 1.35"
+    },
+    {
+     "study": "G03",
+     "name": "Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal",
+     "value": 2.849,
+     "page": 251,
+     "working": "US$3M LOM / 1,053 koz"
+    },
+    {
+     "study": "G07",
+     "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
+     "value": 2.56,
+     "page": 526,
+     "working": "doré"
+    }
+   ]
+  },
+  "payability_pct": {
+   "label": "Gold payability, doré",
+   "unit": "%",
+   "median": 100.0,
+   "low": 99.97,
+   "high": 100.0,
+   "n": 3,
+   "note": "",
+   "points": [
+    {
+     "study": "G02",
+     "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
+     "value": 100.0,
+     "page": 400,
+     "working": ""
+    },
+    {
+     "study": "G03",
+     "name": "Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal",
+     "value": 100.0,
+     "page": 265,
+     "working": ""
+    },
+    {
+     "study": "G07",
+     "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
+     "value": 99.97,
+     "page": 526,
+     "working": "doré"
+    }
+   ]
+  },
+  "capex_per_annual_t_ore": {
+   "label": "Initial capex per tonne of annual ore capacity",
+   "unit": "US$ per t/yr",
+   "median": 139.778,
+   "low": 100.822,
+   "high": 364.494,
+   "n": 4,
+   "note": "Points without a page came from the company's announcement via web search; page not checked.",
+   "points": [
+    {
+     "study": "G02",
+     "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
+     "value": 102.889,
+     "page": 50,
+     "working": "US$463.0M / 4.5 Mtpa"
+    },
+    {
+     "study": "G03",
+     "name": "Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal",
+     "value": 176.667,
+     "page": 246,
+     "working": "US$397.5M / 2.25 Mtpa average (p246, p274)"
+    },
+    {
+     "study": "G07",
+     "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
+     "value": 364.494,
+     "page": 601,
+     "working": "C$880.8M / 1.35 / 1.79 Mtpa; underground"
     },
     {
      "study": "G08",
@@ -146,12 +363,33 @@
   "closure_usd_m": {
    "label": "Closure cost",
    "unit": "US$M",
-   "median": 40.0,
-   "low": 40.0,
-   "high": 40.0,
-   "n": 1,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "median": 39.8,
+   "low": 14.5,
+   "high": 99.859,
+   "n": 4,
+   "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
+    {
+     "study": "G02",
+     "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
+     "value": 39.6,
+     "page": 52,
+     "working": "including US$3.2M of monitoring; US$28M salvage not netted"
+    },
+    {
+     "study": "G03",
+     "name": "Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal",
+     "value": 14.5,
+     "page": 261,
+     "working": ""
+    },
+    {
+     "study": "G07",
+     "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
+     "value": 99.859,
+     "page": 580,
+     "working": "C$134.8M at 1.35, including 30 years of monitoring"
+    },
     {
      "study": "G08",
      "name": "First Mining Gold, Springpole updated PFS (Nov 2025), Ontario",
@@ -164,17 +402,24 @@
   "strip_ratio_op": {
    "label": "Open-pit strip ratio (waste : ore)",
    "unit": "x",
-   "median": 2.4,
+   "median": 2.7,
    "low": 1.9,
-   "high": 3.0,
-   "n": 3,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "high": 6.3,
+   "n": 4,
+   "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
     {
      "study": "G02",
      "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
      "value": 1.9,
-     "page": null,
+     "page": 52,
+     "working": ""
+    },
+    {
+     "study": "G03",
+     "name": "Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal",
+     "value": 6.3,
+     "page": 32,
      "working": ""
     },
     {
@@ -193,6 +438,63 @@
     }
    ]
   },
+  "dilution_pct": {
+   "label": "Mining dilution",
+   "unit": "%",
+   "median": 6.85,
+   "low": 3.6,
+   "high": 10.1,
+   "n": 2,
+   "note": "",
+   "points": [
+    {
+     "study": "G02",
+     "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
+     "value": 3.6,
+     "page": 255,
+     "working": "open pit"
+    },
+    {
+     "study": "G07",
+     "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
+     "value": 10.1,
+     "page": 367,
+     "working": "underground stoping"
+    }
+   ]
+  },
+  "plan_share_of_resource": {
+   "label": "Share of resource tonnes in the mine plan",
+   "unit": "%",
+   "median": 51.134,
+   "low": 33.01,
+   "high": 80.405,
+   "n": 3,
+   "note": "",
+   "points": [
+    {
+     "study": "G02",
+     "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
+     "value": 51.134,
+     "page": 36,
+     "working": "51.39 Mt plan / 100.5 Mt resource, inclusive of reserves (p36, p498)"
+    },
+    {
+     "study": "G03",
+     "name": "Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal",
+     "value": 80.405,
+     "page": 164,
+     "working": "20.5 Mt reserve / 25.5 Mt: the reserve plus the resource outside it"
+    },
+    {
+     "study": "G07",
+     "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
+     "value": 33.01,
+     "page": 74,
+     "working": "17.8 Mt reserve / 54.0 Mt: the reserve plus the resource outside it"
+    }
+   ]
+  },
   "discount_rate": {
    "label": "Discount rate used by the study",
    "unit": "%",
@@ -200,20 +502,27 @@
    "low": 5.0,
    "high": 8.0,
    "n": 6,
-   "note": "From the company's announcement as web search returned it; page not checked.",
+   "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
     {
      "study": "G02",
      "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
      "value": 5.0,
-     "page": null,
+     "page": 493,
      "working": ""
     },
     {
      "study": "G03",
      "name": "Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal",
      "value": 5.0,
-     "page": null,
+     "page": 258,
+     "working": ""
+    },
+    {
+     "study": "G07",
+     "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
+     "value": 5.0,
+     "page": 600,
      "working": ""
     },
     {
@@ -226,13 +535,6 @@
     {
      "study": "G06",
      "name": "Ausgold, Katanning updated DFS (Dec 2025), Western Australia",
-     "value": 5.0,
-     "page": null,
-     "working": ""
-    },
-    {
-     "study": "G07",
-     "name": "Osisko Development, Cariboo optimised FS (Apr 2025), British Columbia",
      "value": 5.0,
      "page": null,
      "working": ""

@@ -701,7 +701,7 @@ function runCore(asset, o) {
   const carry = asset.freeCarry || 0;
   let remOre = sum(rows, (r) => r.ore); let taxBase = f.taxBase; let cumOz = 0; let wcPrev = null;
   let losses = f.lossCarryForward ? (f.openingLosses || 0) : 0;
-  const bc = { cum: 0, credit: 0 };   // British Columbia: the cumulative account and the 2% paid, credited against the 13% later
+  const bc = { cum: -losses, credit: 0 };   // British Columbia: the cumulative expenditure account, opened by any opening tax pools, and the 2% paid, credited against the 13% later
   const years = [];
   rows.forEach((r, i) => {
     const last = i === lastProd || !!r.closeHere;
@@ -914,9 +914,9 @@ const LI_STUDIES = {
   LTR: { source: 'Liontown, Quarterly Activities Report to 30 Sep 2026 (29 Oct 2026)', url: '' },
   TAYLOR: { source: 'Taylor’s rule (H.K. Taylor, 1977): mine life in years ≈ 0.2 × (ore tonnes)^0.25', url: '' }
 };
-const AU_TYPICALS = {"recovery_cil":{"label":"Gold recovery, mill (CIL/CIP)","unit":"%","median":90.9,"low":90.4,"high":92.8,"n":4,"note":"From the company's announcement as web search returned it; page not checked.","points":[["G02",92.8,null,"LOM average"],["G03",91.0,null,"CIL"],["G05",90.8,null,"plant metallurgical recovery"],["G06",90.4,null,""]]},"recovery_heap":{"label":"Gold recovery, heap leach","unit":"%","median":73.7,"low":73.7,"high":73.7,"n":1,"note":"From the company's announcement as web search returned it; page not checked.","points":[["G04",73.7,null,"heap leach"]]},"processing_cost_cil":{"label":"Processing cost, mill (CIL/CIP), per tonne of ore","unit":"US$/t","median":13.405,"low":10.72,"high":16.09,"n":2,"note":"From the company's announcement as web search returned it; page not checked. Scale matters: the larger plant is cheaper per tonne.","points":[["G03",16.09,null,"US$/t processed, 2.26 Mtpa"],["G08",10.72,null,"US$/t processed, 30,000 t/d"]]},"site_ga_per_t_ore":{"label":"Site G&A per tonne of ore","unit":"US$/t","median":5.605,"low":2.56,"high":8.65,"n":2,"note":"From the company's announcement as web search returned it; page not checked.","points":[["G03",8.65,null,"US$/t processed"],["G08",2.56,null,"US$/t (basis not stated; likely per tonne processed)"]]},"capex_per_annual_t_ore":{"label":"Initial capex per tonne of annual ore capacity","unit":"US$ per t/yr","median":138.353,"low":100.822,"high":175.885,"n":2,"note":"From the company's announcement as web search returned it; page not checked.","points":[["G03",175.885,null,"US$397.5M / 2.26 Mtpa"],["G08",100.822,null,"US$1,104M / 10.95 Mtpa (30,000 t/d)"]]},"closure_usd_m":{"label":"Closure cost","unit":"US$M","median":40.0,"low":40.0,"high":40.0,"n":1,"note":"From the company's announcement as web search returned it; page not checked.","points":[["G08",40.0,null,""]]},"strip_ratio_op":{"label":"Open-pit strip ratio (waste : ore)","unit":"x","median":2.4,"low":1.9,"high":3.0,"n":3,"note":"From the company's announcement as web search returned it; page not checked.","points":[["G02",1.9,null,""],["G04",2.4,null,""],["G08",3.0,null,"overall"]]},"discount_rate":{"label":"Discount rate used by the study","unit":"%","median":5.0,"low":5.0,"high":8.0,"n":6,"note":"From the company's announcement as web search returned it; page not checked.","points":[["G02",5.0,null,""],["G03",5.0,null,""],["G04",8.0,null,""],["G06",5.0,null,""],["G07",5.0,null,""],["G08",5.0,null,""]]}};   // gold: generated from data/gold_typicals.json
-const CU_TYPICALS = {"recovery_cu":{"label":"Copper recovery to concentrate","unit":"%","median":86.0,"low":86.0,"high":91.1,"n":3,"note":"From the company's announcement as web search returned it; page not checked.","points":[["C01",86.0,null,"sulphide concentrator"],["C02",91.1,null,""],["C03",86.0,null,""]]},"conc_grade_cu_pct":{"label":"Concentrate grade","unit":"% Cu","median":25.0,"low":24.5,"high":25.0,"n":3,"note":"From the company's announcement as web search returned it; page not checked.","points":[["C02",24.5,null,""],["C03",25.0,null,""],["C06",25.0,null,"approximately 25%"]]},"payability_cu_pct":{"label":"Copper payability","unit":"%","median":96.5,"low":96.5,"high":96.5,"n":1,"note":"From the company's announcement as web search returned it; page not checked.","points":[["C03",96.5,null,""]]},"capex_per_annual_t_ore":{"label":"Initial capex per tonne of annual ore capacity","unit":"US$ per t/yr","median":61.353,"low":52.308,"high":167.575,"n":3,"note":"From the company's announcement as web search returned it; page not checked. Big open pits sit at the bottom; small underground mines at the top.","points":[["C01",61.353,null,"US$1,270M / 20.7 Mtpa"],["C02",52.308,null,"US$2,441M / 49.64 Mtpa (136,000 t/d); x CPI 1.064 (2023 to Nov 2025 prices)"],["C03",167.575,null,"US$391M / 2.48 Mtpa (6,800 t/d), underground; x CPI 1.064 (2023 to Nov 2025 prices)"]]},"mining_cost_ug_per_t_ore":{"label":"Underground mining cost per tonne of ore","unit":"US$/t","median":25.551,"low":25.551,"high":25.551,"n":1,"note":"From the company's announcement as web search returned it; page not checked.","points":[["C03",25.551,null,"LOM average; x CPI 1.064 (2023 to Nov 2025 prices)"]]},"sustaining_capex_per_lb":{"label":"Sustaining capex per pound of copper","unit":"US$/lb","median":0.182,"low":0.182,"high":0.182,"n":1,"note":"From the company's announcement as web search returned it; page not checked.","points":[["C02",0.182,null,"US$1,500M / (152.9 kt a year x 26 years x 2,204.6 lb/t); copper produced, payable share not stated; x CPI 1.064 (2023 to Nov 2025 prices)"]]},"strip_ratio_op":{"label":"Open-pit strip ratio (waste : ore)","unit":"x","median":1.3,"low":1.3,"high":1.3,"n":1,"note":"From the company's announcement as web search returned it; page not checked.","points":[["C06",1.3,null,"including pre-strip"]]},"discount_rate":{"label":"Discount rate used by the study","unit":"%","median":8.0,"low":7.0,"high":8.0,"n":7,"note":"From the company's announcement as web search returned it; page not checked.","points":[["C01",8.0,null,""],["C02",8.0,null,""],["C03",8.0,null,""],["C04",8.0,null,""],["C05",7.0,null,""],["C06",7.0,null,"real"],["C07",8.0,null,""]]}};   // copper: generated from data/copper_typicals.json
-const STUDY_NAMES = {"G01":{"source":"Montage Gold, Koné Updated FS (Feb 2024), Côte d'Ivoire","url":""},"G02":{"source":"Predictive Discovery, Bankan DFS (Jun 2025), Guinea","url":""},"G03":{"source":"Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal","url":""},"G04":{"source":"Saturn Metals, Apollo Hill PFS (Dec 2025), Western Australia","url":""},"G05":{"source":"Rox Resources, Youanmi DFS (Nov 2025), Western Australia","url":""},"G06":{"source":"Ausgold, Katanning updated DFS (Dec 2025), Western Australia","url":""},"G07":{"source":"Osisko Development, Cariboo optimised FS (Apr 2025), British Columbia","url":""},"G08":{"source":"First Mining Gold, Springpole updated PFS (Nov 2025), Ontario","url":""},"C01":{"source":"Hot Chili, Costa Fuego PFS (Mar 2025), Chile","url":""},"C02":{"source":"Los Andes Copper, Vizcachitas PFS (Feb 2023), Chile","url":""},"C03":{"source":"Highland Copper, Copperwood FS update (Mar 2023), Michigan","url":""},"C04":{"source":"Western Copper and Gold, Casino FS (Jun 2022), Yukon","url":""},"C05":{"source":"New World Resources, Antler PFS (Jul 2024), Arizona","url":""},"C06":{"source":"Caravel Minerals, Caravel PFS (2022-23), Western Australia","url":""},"C07":{"source":"SolGold, Cascabel PFS (Feb 2024), Ecuador","url":""}};   // gold and copper study keys, as LI_STUDIES does for lithium
+const AU_TYPICALS = {"recovery_cil":{"label":"Gold recovery, mill (CIL/CIP)","unit":"%","median":91.15,"low":90.4,"high":92.8,"n":4,"note":"Points without a page came from the company's announcement via web search; page not checked.","points":[["G02",92.8,52,"LOM average"],["G03",91.5,141,"LOM: 1,053 koz recovered of 1,151 koz (the economic model rounds to 91%, p258)"],["G05",90.8,null,"plant metallurgical recovery"],["G06",90.4,null,""]]},"recovery_flot":{"label":"Gold recovery, mill with gravity and flotation","unit":"%","median":92.6,"low":92.6,"high":92.6,"n":1,"note":"","points":[["G07",92.6,81,"gravity to doré 42.7% plus flotation concentrate 49.9% (p631)"]]},"recovery_heap":{"label":"Gold recovery, heap leach","unit":"%","median":73.7,"low":73.7,"high":73.7,"n":1,"note":"Points without a page came from the company's announcement via web search; page not checked.","points":[["G04",73.7,null,"heap leach"]]},"processing_cost_cil":{"label":"Processing cost, mill (CIL/CIP), per tonne of ore","unit":"US$/t","median":16.09,"low":10.72,"high":20.399,"n":3,"note":"Scale matters: larger plants cost less per tonne. Points without a page came from the company's announcement via web search; page not checked.","points":[["G02",20.399,51,"US$873.7M processing + US$174.6M tailings handling / 51.39 Mt (p51, p498), 4.5 Mtpa"],["G03",16.09,251,"LOM, 2.25 Mtpa"],["G08",10.72,null,"US$/t processed, 30,000 t/d"]]},"processing_cost_flot":{"label":"Processing cost, mill with gravity and flotation, per tonne of ore","unit":"US$/t","median":17.193,"low":17.193,"high":17.193,"n":1,"note":"","points":[["G07",17.193,601,"C$23.21/t (mill C$13.53 + paste plant C$9.63) at C$1.35 per US$, 1.79 Mtpa"]]},"site_ga_per_t_ore":{"label":"Site G&A per tonne of ore","unit":"US$/t","median":5.93,"low":2.56,"high":11.378,"n":4,"note":"Mostly fixed: higher per tonne at smaller mines. Points without a page came from the company's announcement via web search; page not checked.","points":[["G02",3.21,51,"US$14.3M a year at 4.5 Mtpa"],["G03",8.65,262,"US$177M LOM / 20.5 Mt"],["G07",11.378,601,"C$15.36/t at 1.35"],["G08",2.56,null,"US$/t (basis not stated; likely per tonne processed)"]]},"mining_cost_op_per_t_material":{"label":"Open-pit mining cost per tonne of material moved (ore + waste)","unit":"US$/t","median":4.88,"low":4.79,"high":4.97,"n":2,"note":"","points":[["G02",4.97,51,"operating period; pre-production stripping capitalised"],["G03",4.79,255,"operating; mobilisation and pre-strip capitalised"]]},"mining_cost_ug_per_t_ore":{"label":"Underground mining cost per tonne of ore","unit":"US$/t","median":51.751,"low":46.111,"high":57.39,"n":2,"note":"","points":[["G02",57.39,51,"long-hole stoping with paste fill; development in sustaining capital"],["G07",46.111,600,"C$62.25/t at 1.35, including definition drilling and underground ore handling"]]},"sustaining_capex_per_oz":{"label":"Sustaining capex per ounce","unit":"US$/oz","median":60.779,"low":60.578,"high":171.175,"n":3,"note":"Underground mines carry their development in sustaining capital.","points":[["G02",60.578,51,"US$164.3M / 2,712 koz (p51, p498)"],["G03",60.779,256,"US$64.0M / 1,053 koz (p256, p265)"],["G07",171.175,601,"C$426.1M / 1.35 / 1,844 koz; mostly underground development"]]},"refining_per_oz":{"label":"Refining and transport of doré","unit":"US$/oz","median":2.849,"low":2.56,"high":8.45,"n":3,"note":"","points":[["G02",8.45,400,"transport US$4.60 + refining 2.50 + financing 1.35"],["G03",2.849,251,"US$3M LOM / 1,053 koz"],["G07",2.56,526,"doré"]]},"payability_pct":{"label":"Gold payability, doré","unit":"%","median":100.0,"low":99.97,"high":100.0,"n":3,"note":"","points":[["G02",100.0,400,""],["G03",100.0,265,""],["G07",99.97,526,"doré"]]},"capex_per_annual_t_ore":{"label":"Initial capex per tonne of annual ore capacity","unit":"US$ per t/yr","median":139.778,"low":100.822,"high":364.494,"n":4,"note":"Points without a page came from the company's announcement via web search; page not checked.","points":[["G02",102.889,50,"US$463.0M / 4.5 Mtpa"],["G03",176.667,246,"US$397.5M / 2.25 Mtpa average (p246, p274)"],["G07",364.494,601,"C$880.8M / 1.35 / 1.79 Mtpa; underground"],["G08",100.822,null,"US$1,104M / 10.95 Mtpa (30,000 t/d)"]]},"closure_usd_m":{"label":"Closure cost","unit":"US$M","median":39.8,"low":14.5,"high":99.859,"n":4,"note":"Points without a page came from the company's announcement via web search; page not checked.","points":[["G02",39.6,52,"including US$3.2M of monitoring; US$28M salvage not netted"],["G03",14.5,261,""],["G07",99.859,580,"C$134.8M at 1.35, including 30 years of monitoring"],["G08",40.0,null,""]]},"strip_ratio_op":{"label":"Open-pit strip ratio (waste : ore)","unit":"x","median":2.7,"low":1.9,"high":6.3,"n":4,"note":"Points without a page came from the company's announcement via web search; page not checked.","points":[["G02",1.9,52,""],["G03",6.3,32,""],["G04",2.4,null,""],["G08",3.0,null,"overall"]]},"dilution_pct":{"label":"Mining dilution","unit":"%","median":6.85,"low":3.6,"high":10.1,"n":2,"note":"","points":[["G02",3.6,255,"open pit"],["G07",10.1,367,"underground stoping"]]},"plan_share_of_resource":{"label":"Share of resource tonnes in the mine plan","unit":"%","median":51.134,"low":33.01,"high":80.405,"n":3,"note":"","points":[["G02",51.134,36,"51.39 Mt plan / 100.5 Mt resource, inclusive of reserves (p36, p498)"],["G03",80.405,164,"20.5 Mt reserve / 25.5 Mt: the reserve plus the resource outside it"],["G07",33.01,74,"17.8 Mt reserve / 54.0 Mt: the reserve plus the resource outside it"]]},"discount_rate":{"label":"Discount rate used by the study","unit":"%","median":5.0,"low":5.0,"high":8.0,"n":6,"note":"Points without a page came from the company's announcement via web search; page not checked.","points":[["G02",5.0,493,""],["G03",5.0,258,""],["G07",5.0,600,""],["G04",8.0,null,""],["G06",5.0,null,""],["G08",5.0,null,""]]}};   // gold: generated from data/gold_typicals.json
+const CU_TYPICALS = {"recovery_cu":{"label":"Copper recovery to concentrate","unit":"%","median":87.2,"low":86.0,"high":91.1,"n":4,"note":"Points without a page came from the company's announcement via web search; page not checked.","points":[["C07",88.4,221,"LOM average"],["C01",86.0,null,"sulphide concentrator"],["C02",91.1,null,""],["C03",86.0,null,""]]},"conc_grade_cu_pct":{"label":"Concentrate grade","unit":"% Cu","median":24.75,"low":22.0,"high":25.0,"n":4,"note":"Points without a page came from the company's announcement via web search; page not checked.","points":[["C07",22.0,220,"fixed target"],["C02",24.5,null,""],["C03",25.0,null,""],["C06",25.0,null,"approximately 25%"]]},"payability_cu_pct":{"label":"Copper payability","unit":"%","median":95.882,"low":95.264,"high":96.5,"n":2,"note":"Points without a page came from the company's announcement via web search; page not checked.","points":[["C07",95.264,311,"payable / recovered copper; the 1-unit minimum deduction governs at 22% Cu"],["C03",96.5,null,""]]},"tc_per_dmt":{"label":"Treatment charge","unit":"US$/dmt","median":79.0,"low":79.0,"high":79.0,"n":1,"note":"A study's long-term assumption: short-term smelter terms in 2025-26 were far lower.","points":[["C07",79.0,302,"long-term terms, Europe and Asia"]]},"rc_per_lb":{"label":"Refining charge","unit":"US$/lb","median":0.079,"low":0.079,"high":0.079,"n":1,"note":"A study's long-term assumption: short-term smelter terms in 2025-26 were far lower.","points":[["C07",0.079,302,"long-term terms"]]},"moisture_pct":{"label":"Concentrate moisture, as shipped","unit":"%","median":8.0,"low":8.0,"high":8.0,"n":1,"note":"","points":[["C07",8.0,175,"shipping moisture (filter cake 11%, p225)"]]},"capex_per_annual_t_ore":{"label":"Initial capex per tonne of annual ore capacity","unit":"US$ per t/yr","median":65.115,"low":52.308,"high":167.575,"n":4,"note":"Big mines sit at the bottom; small underground mines at the top. Points without a page came from the company's announcement via web search; page not checked.","points":[["C07",68.877,290,"US$1,554M / 24 Mtpa; block cave, four-year build; x CPI 1.064 (2023 to Nov 2025 prices)"],["C01",61.353,null,"US$1,270M / 20.7 Mtpa"],["C02",52.308,null,"US$2,441M / 49.64 Mtpa (136,000 t/d); x CPI 1.064 (2023 to Nov 2025 prices)"],["C03",167.575,null,"US$391M / 2.48 Mtpa (6,800 t/d), underground; x CPI 1.064 (2023 to Nov 2025 prices)"]]},"mining_cost_ug_per_t_ore":{"label":"Underground mining cost per tonne of ore","unit":"US$/t","median":16.046,"low":6.542,"high":25.551,"n":2,"note":"Block caving costs far less per tonne than room-and-pillar or stoping. Points without a page came from the company's announcement via web search; page not checked.","points":[["C07",6.542,299,"block cave, including underground crushing, conveying and dewatering; x CPI 1.064 (2023 to Nov 2025 prices)"],["C03",25.551,null,"LOM average; x CPI 1.064 (2023 to Nov 2025 prices)"]]},"sustaining_capex_per_lb":{"label":"Sustaining capex per pound of copper","unit":"US$/lb","median":0.319,"low":0.182,"high":0.455,"n":2,"note":"Points without a page came from the company's announcement via web search; page not checked.","points":[["C07",0.455,291,"US$2,573M sustaining and expansion / 6,015 Mlb payable (p291, p311); x CPI 1.064 (2023 to Nov 2025 prices)"],["C02",0.182,null,"US$1,500M / (152.9 kt a year x 26 years x 2,204.6 lb/t); copper produced, payable share not stated; x CPI 1.064 (2023 to Nov 2025 prices)"]]},"strip_ratio_op":{"label":"Open-pit strip ratio (waste : ore)","unit":"x","median":1.3,"low":1.3,"high":1.3,"n":1,"note":"Points without a page came from the company's announcement via web search; page not checked.","points":[["C06",1.3,null,"including pre-strip"]]},"discount_rate":{"label":"Discount rate used by the study","unit":"%","median":8.0,"low":7.0,"high":8.0,"n":7,"note":"Points without a page came from the company's announcement via web search; page not checked.","points":[["C07",8.0,309,""],["C01",8.0,null,""],["C02",8.0,null,""],["C03",8.0,null,""],["C04",8.0,null,""],["C05",7.0,null,""],["C06",7.0,null,"real"]]}};   // copper: generated from data/copper_typicals.json
+const STUDY_NAMES = {"G01":{"source":"Montage Gold, Koné Updated FS (Feb 2024), Côte d'Ivoire","url":""},"G02":{"source":"Predictive Discovery, Bankan DFS (Jun 2025), Guinea","url":""},"G03":{"source":"Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal","url":""},"G04":{"source":"Saturn Metals, Apollo Hill PFS (Dec 2025), Western Australia","url":""},"G05":{"source":"Rox Resources, Youanmi DFS (Nov 2025), Western Australia","url":""},"G06":{"source":"Ausgold, Katanning updated DFS (Dec 2025), Western Australia","url":""},"G07":{"source":"Osisko Development, Cariboo FS (Jun 2025), British Columbia","url":""},"G08":{"source":"First Mining Gold, Springpole updated PFS (Nov 2025), Ontario","url":""},"C01":{"source":"Hot Chili, Costa Fuego PFS (Mar 2025), Chile","url":""},"C02":{"source":"Los Andes Copper, Vizcachitas PFS (Feb 2023), Chile","url":""},"C03":{"source":"Highland Copper, Copperwood FS update (Mar 2023), Michigan","url":""},"C04":{"source":"Western Copper and Gold, Casino FS (Jun 2022), Yukon","url":""},"C05":{"source":"New World Resources, Antler PFS (Jul 2024), Arizona","url":""},"C06":{"source":"Caravel Minerals, Caravel PFS (2022-23), Western Australia","url":""},"C07":{"source":"SolGold, Cascabel PFS (Mar 2024), Ecuador","url":""}};   // gold and copper study keys, as LI_STUDIES does for lithium
 const TYPICALS = { spodumene: LI_TYPICALS, gold: AU_TYPICALS, copper: CU_TYPICALS };
 // What differs by commodity: units, process routes and the typical values behind them, the default deck and rate.
 const CP = {
@@ -924,7 +924,7 @@ const CP = {
     routes: [['dms', 'DMS only'], ['flot', 'DMS + flotation']], recKey: { dms: 'recovery_dms', flot: 'recovery_flotation' }, procKey: { dms: 'processing_cost_dms', flot: 'processing_cost_flotation' },
     sustKey: 'sustaining_capex_per_t_conc', deck: 'req', rate: 0.08, resUnit: 't LCE', beMax: 10000 },
   gold: { name: 'Gold', grade: 'g/t Au', gradeEnd: ' g/t', unit: 'oz', unitLong: 'ounce', per: 'US$/oz', price: 'US$/oz', priceDp: 0, priceSuffix: '/oz',
-    routes: [['cil', 'Mill and CIL'], ['heap', 'Heap leach']], recKey: { cil: 'recovery_cil', heap: 'recovery_heap' }, procKey: { cil: 'processing_cost_cil', heap: 'processing_cost_heap' },
+    routes: [['cil', 'Mill and CIL'], ['flot', 'Mill, gravity and flotation'], ['heap', 'Heap leach']], recKey: { cil: 'recovery_cil', flot: 'recovery_flot', heap: 'recovery_heap' }, procKey: { cil: 'processing_cost_cil', flot: 'processing_cost_flot', heap: 'processing_cost_heap' },
     sustKey: 'sustaining_capex_per_oz', deck: 'req', rate: 0.05, resUnit: 'oz', beMax: 20000 },
   copper: { name: 'Copper (concentrate)', grade: '% Cu', gradeEnd: '%', unit: 'lb', unitLong: 'pound of payable copper', per: 'US$/lb', price: 'US$/lb', priceDp: 2, priceSuffix: '/lb',
     routes: [['flot', 'Flotation to concentrate']], recKey: { flot: 'recovery_cu' }, procKey: { flot: 'processing_cost_cu' },
@@ -970,7 +970,13 @@ const AU_JURIS = [
     note: 'L.I. 2517 (in force 10 Mar 2026): 5% up to US$1,900/oz rising to 12% above US$4,500. Growth and Sustainability Levy 1% (Act 1166, Mar 2026). State free carry 10% (Act 703, s.43). Tax 35%.' },
   { id: 'CI', label: 'Côte d’Ivoire', country: 'Côte d\'Ivoire', royalties: [{ name: 'Gold ad valorem tax, sliding with the gold price', rate: 0.05, base: 'gross', bands: [{ upTo: 1000, rate: 0.05 }, { upTo: 1300, rate: 0.055 }, { upTo: 1600, rate: 0.06 }, { upTo: 2000, rate: 0.07 }, { upTo: null, rate: 0.08 }] },
     { name: 'Local development contribution', rate: 0.005, base: 'gross' }], tax: 0.25, carry: 0, src: null, page: null,
-    note: 'Ad valorem tax 5% to 8% by gold price (2025 finance law annex, each band up 2 points from 10 Jan 2025); 0.5% local development contribution. Tax is Damodaran’s rate. The state’s free carry was not researched: enter it. Increases for 2027 were pending in Nov 2026.' }
+    note: 'Ad valorem tax 5% to 8% by gold price (2025 finance law annex, each band up 2 points from 10 Jan 2025); 0.5% local development contribution. Tax is Damodaran’s rate. The state’s free carry was not researched: enter it. Increases for 2027 were pending in Nov 2026.' },
+  { id: 'SN', label: 'Senegal (2016 Mining Code)', country: 'Senegal', royalties: [{ name: 'Gold royalty on the mine-gate value (3.5% if refined in Senegal)', rate: 0.05, base: 'gross' }, { name: 'Local development fund, 0.5% of turnover', rate: 0.005, base: 'gross' }], tax: 0.30, carry: 0.10, src: null, page: null,
+    note: '2016 Mining Code, via web search (law-firm summaries, not checked against the code): gold royalty 5% (3.5% if refined in Senegal); State free carry 10%, with an option to buy up to 25% more. The 0.5% local development fund, 30% income tax and 10% withholding tax on dividends are as the Diamba Sud FS reports them (p55, p263); enter the withholding tax under Fiscal.' },
+  { id: 'SN-2003', label: 'Senegal (2003 code convention, as Diamba Sud)', country: 'Senegal', royalties: [{ name: 'State royalty on the mine-gate value', rate: 0.03, base: 'gross' }, { name: 'Local development fund, 0.5% of turnover', rate: 0.005, base: 'gross' }], tax: 0.30, carry: 0.10, src: 'G03', page: 263,
+    note: 'Diamba Sud FS (Fortuna, 2026), under its 2015 mining convention (2003 Mining Code): royalty 3% of the mine-gate value and 0.5% local development fund (p54-55); income tax 30%; State free carry 10%, with an option to buy 25% more; withholding tax 10% on dividends (p263). Its 40% investment tax credit is not in the preset: the Diamba Sud example enters it as opening tax losses.' },
+  { id: 'GN', label: 'Guinea', country: 'Guinea', royalties: [{ name: 'Government royalty on gold', rate: 0.05, base: 'gross' }, { name: 'Local development contribution', rate: 0.01, base: 'gross' }], tax: 0.30, carry: 0.15, src: 'G02', page: 493,
+    note: 'Bankan DFS (2025): government royalty 5% and local development contribution 1% of revenue, income tax 30% (p493); final terms are set in a mining convention (p494). State free carry 15%, which cannot be diluted, with an option to buy up to 35% in all (2011 Mining Code as amended in 2013, via law-firm summaries; the DFS leaves it out).' }
 ];
 // Profit-based regimes, for gold and copper (data/research/gold_market_fiscal.json; NRS 362.140; Revenu Québec; via web search).
 const PROFIT_JURIS = (c) => [
@@ -983,13 +989,19 @@ const PROFIT_JURIS = (c) => [
   { id: 'US-NV', label: 'USA: Nevada', country: 'United States', royalties: c === 'gold' ? [{ name: 'Gold and silver excise tax (revenue over US$150M)', rate: 0.011, base: 'gross' }] : [], miningTaxes: [{ name: 'Net proceeds of minerals tax', rate: 0.05 }], tax: 0.21, carry: 0, src: null, page: null,
     note: `Net proceeds of minerals tax 5% once net proceeds pass US$4M a year (NRS 362.140), on net proceeds, here mining profit.${c === 'gold' ? ' Gold and silver excise tax 1.1% of gross revenue above US$150M (0.75% from US$20M to 150M).' : ''} Federal income tax 21%; Nevada has none.` }
 ];
-const JURIS_BY = { spodumene: LI_JURIS, gold: [...AU_JURIS, ...PROFIT_JURIS('gold')], copper: PROFIT_JURIS('copper') };
+// Ecuador, as agreed for Cascabel (PFS, 2024): the government royalty slides with the price of each metal (p304).
+const EC_BANDS = { copper: [[3.00, 0.03], [3.50, 0.04], [4.00, 0.05], [4.50, 0.06], [5.00, 0.07], [null, 0.08]], gold: [[1400, 0.03], [1600, 0.04], [1800, 0.05], [2000, 0.06], [2200, 0.07], [null, 0.08]] };
+const EC_JURIS = (c) => ({ id: 'EC', label: 'Ecuador', country: 'Ecuador',
+  royalties: [{ name: `Government royalty, sliding with the ${c} price`, rate: 0.05, base: 'gross', bands: EC_BANDS[c].map(([upTo, rate]) => ({ upTo, rate })) }],
+  miningTaxes: [{ name: 'Profit sharing: 12% to the State, 3% to employees', rate: 0.15 }], tax: 0.25, carry: 0, src: 'C07', page: 304,
+  note: `As agreed for Cascabel (PFS, 2024): government royalty 3% to 8% of net smelter revenue as the price rises (${c === 'gold' ? 'US$1,400 to 2,200/oz' : 'US$3.00 to 5.00/lb'}, p304), charged here on gross revenue, a little more than on net smelter revenue; profit sharing 15% of pre-tax profit, deductible for income tax (p307); income tax 25%, or 20% under an investment protection agreement, as Cascabel assumes (p306). The State's floor of 50% of the project's benefits (the sovereign adjustment, p307) is not modelled.` });
+const JURIS_BY = { spodumene: LI_JURIS, gold: [...AU_JURIS, ...PROFIT_JURIS('gold'), EC_JURIS('gold')], copper: [...PROFIT_JURIS('copper'), EC_JURIS('copper')] };
 const jurisList = (c) => JURIS_BY[c] || [];
 const jurisOf = (id, c = 'spodumene') => jurisList(c).find((j) => j.id === id) || (() => {
   const r = countryRow(id); return { id, label: id, country: id, royalties: null, tax: r ? r[4] : null, carry: 0, src: null, page: null, note: 'No study covers this country yet: enter its royalty. Tax is Damodaran’s corporate rate.' };
 })();
 
-const BUILD_PHASING = { 1: [1], 1.5: [0.67, 0.33], 2: [0.4, 0.6], 2.5: [0.4, 0.4, 0.2], 3: [0.25, 0.45, 0.30] };   // assumption: share of initial capex spent in each construction calendar year
+const BUILD_PHASING = { 1: [1], 1.5: [0.67, 0.33], 2: [0.4, 0.6], 2.5: [0.4, 0.4, 0.2], 3: [0.25, 0.45, 0.30], 4: [0.10, 0.17, 0.39, 0.34] };   // assumption: share of initial capex spent in each construction calendar year (4 years: as the Cascabel PFS spends, p312)
 const RAMPS = { study: [], slow: [0.5, 0.75] };                           // slow = 50% then 75% of nameplate (What Drives Mining Project Value, interaction 8)
 
 // The calculator's own assumptions, listed in the Data sheet (and in the README). A function, so it reads the typical values at render time.
@@ -1096,6 +1108,14 @@ function depositDerived(d, wi = {}) {
   const ramp = Array.isArray(d.ramp) ? d.ramp : (RAMPS[d.ramp] || []);
   let rows = []; let left = planMt; let y = firstProd; let i = 0;
   while (left > 1e-9 && rows.length < 60) { const f = i < ramp.length ? ramp[i] : 1; const ore = Math.min(left, rate * f); rows.push({ year: y, ore, grade: planGrade }); left -= ore; y++; i++; }
+  // Higher-grade ore first: the first years run at the early grade and the rest at the grade that keeps the plan's metal.
+  const early = { on: false, ok: true, grade: planGrade, later: planGrade, years: 0 };
+  if (d.earlyGrade > 0 && d.earlyYears > 0) {
+    const w = rows.map((r, k) => Math.max(0, Math.min(1, d.earlyYears - k)));   // share of each year mined at the early grade
+    const eMt = rows.reduce((t, r, k) => t + r.ore * w[k], 0); const lateMt = planMt - eMt;
+    const eg = d.earlyGrade * (1 + (wi.grade || 0) / 100) * sc('grade'); const lg = lateMt > 1e-9 ? (planMt * planGrade - eMt * eg) / lateMt : -1;
+    if (lg >= 0) { rows.forEach((r, k) => { r.grade = w[k] * eg + (1 - w[k]) * lg; }); Object.assign(early, { on: true, grade: eg, later: lg, years: d.earlyYears }); } else early.ok = false;
+  }
   if (build % 1) rows = shiftSchedule(rows, build % 1);   // a half-year build starts production mid-year
   let royalties = d.royalty != null ? [{ name: d.royaltyName || 'Royalty (your input)', rate: d.royalty / 100, base: d.royaltyBase || 'gross' }] : (juris.royalties || []);
   if (d.privateRoyalty) royalties = royalties.concat([{ name: 'Private royalty on the tenement', rate: d.privateRoyalty / 100, base: 'gross' }]);
@@ -1116,7 +1136,7 @@ function depositDerived(d, wi = {}) {
   const perYear = isLi ? rate * 1e6 * planGrade / 100 * (recovery / 100) / (concGrade / 100) : rate * 1e6 * unitsPerTOre(c, planGrade, recovery, concGrade, payability);
   const priceSC6 = isLi ? (d.deckOverride && d.deckOverride.flat) || LITHIUM_DECKS[d.deck || 'req'].flat : NaN;   // lithium only: for the haulage share
   return { commodity: c, route, juris, resMt, resGrade, infMt, planMt, planGrade, inferredShare, taylorLife, rate, life: rate > 0 ? planMt / rate : 0, strip, ug, miningPerTOre, miningOp: mOp, miningUg: mUg,
-    recovery, processing, ga, sustaining, freight, concGrade, payability, moisture, tc, rc, refining, perUnit, closureM, otherPerT, byproduct, logisticsPerT, oreHaulPerT, missingRates, capexTypical, capexM, decision, build, firstProd, devCapex, rows, royalties, miningTaxes, tax, carry, realisation, corporateM, wcDays,
+    recovery, processing, ga, sustaining, freight, concGrade, payability, moisture, tc, rc, refining, perUnit, closureM, otherPerT, byproduct, logisticsPerT, oreHaulPerT, missingRates, capexTypical, capexM, decision, build, firstProd, devCapex, rows, early, royalties, miningTaxes, tax, carry, realisation, corporateM, wcDays,
     crp: cr ? cr[2] : 0, crpBasis: cr ? cr[1] : 'not in Damodaran’s table', concLom: conc, concPerYear: perYear, missing: [...new Set(missing)],
     logisticsShare: isLi && priceSC6 > 0 ? (logisticsPerT + freight) / (priceSC6 * concGrade / 6) : NaN };
 }
@@ -1142,9 +1162,10 @@ function depositDialDefaults(d, D) {
   out.ground = pick(d.method !== 'op' || D.strip > 12 ? 'M' : 'L', d.method === 'op' ? `Open pit, strip ratio ${D.strip.toFixed(1)}:1 (Medium above 12:1).` : 'Underground mining planned.',
     'What do geotechnical drilling and slope or ground-support designs show, and how much water must be handled?');
   const longHaul = sum(d.legs || [], (l) => (l && l.km) || 0) > 800;
-  out.infra = pick(longHaul ? 'H' : !d.power || d.power === 'diesel' ? 'M' : 'L', longHaul ? 'Port more than 800 km away.' : !d.power ? STD : d.power === 'diesel' ? 'Diesel power on site.' : `${cap1(d.power)} power; port under 800 km away.`,
+  const ownPower = { diesel: 'Diesel power on site.', hybrid: 'Fuel oil and solar hybrid power on site.' };
+  out.infra = pick(longHaul ? 'H' : !d.power || ownPower[d.power] ? 'M' : 'L', longHaul ? 'Port more than 800 km away.' : !d.power ? STD : ownPower[d.power] || `${cap1(d.power)} power${comOf(d) === 'gold' ? '' : '; port under 800 km away'}.`,
     'Who supplies power and water, on what terms, and what happens to the plant if the haul route or power is cut?');
-  out.people = pick(!d.operator ? 'M' : d.operator === 'similar' ? 'L' : d.operator === 'other' ? 'M' : 'H', !d.operator ? STD : { similar: 'The team has built and run a similar mine.', other: 'The team has built a mine, but not a spodumene operation.', none: 'The team has not built a mine before.' }[d.operator],
+  out.people = pick(!d.operator ? 'M' : d.operator === 'similar' ? 'L' : d.operator === 'other' ? 'M' : 'H', !d.operator ? STD : { similar: 'The team has built and run a similar mine.', other: `The team has built a mine, but not a ${{ spodumene: 'spodumene operation', gold: 'gold mine', copper: 'copper mine' }[comOf(d)]}.`, none: 'The team has not built a mine before.' }[d.operator],
     'Who will build and run the mine, and what is their record on similar projects?');
   const basis = d.capexBasis && (d.capexStudy == null || d.capex === d.capexStudy) ? d.capexBasis : null;   // a capex you changed no longer comes from the study
   out.capex = pick(!basis ? (d.capex == null ? 'H' : 'M') : basis === 'fs' ? 'L' : basis === 'pfs' ? 'M' : 'H',
@@ -1223,9 +1244,72 @@ const LI_EXAMPLES = [
     study: { label: 'Finniss DFS (Jul 2021)', npv: 170e6 * 0.70, irr: 0.471, rate: 0.08, npvText: 'post-tax NPV8 A$170M = US$119M at 0.70, IRR 47.1% (p2)' } }
 ];
 
-// Gold and copper studies, built from the uploaded reports (data/studies/G*.json, C*.json): filled in below.
-const AU_EXAMPLES = [];
-const CU_EXAMPLES = [];
+// Gold and copper studies, from the uploaded reports (data/studies/G02.json, G03.json, G07.json and C07.json; pages are the report's own).
+// In US$; Cariboo's C$ at the study's 1.35 per US$ (p600). Early grade: the study's own first years, from its production table.
+const AU_EXAMPLES = [
+  { id: 'ex-diamba', year: 2026, label: 'Diamba Sud FS (Senegal)', stage: 'fs',
+    // Fortuna Mining, NI 43-101 FS effective 30 Jun 2026, US$ real 2026, valued at the start of construction, 100% basis (the State's 10% not deducted, p259).
+    // Indicated: the 20.5 Mt Probable reserve plus 3.36 Mt of Indicated resource outside it (resources are reported exclusive of reserves, p163-164).
+    // Early grade: the first four production years, 9.17 Mt at 2.30 g/t (p261). Refining US$3M / 1,053 koz (p251). Sustaining US$64.0M / 1,053 koz (p256).
+    // Investment tax credit of 40% of upfront capital (p263), entered as tax losses of the same value: 0.40 x US$397.5M / 30% = US$530M
+    // (its five-year limit and cap at half of taxable income are not modelled).
+    d: { name: 'Diamba Sud (Senegal): FS inputs', commodity: 'gold', juris: 'SN-2003', mea: { mt: 0, g: 0 }, ind: { mt: 23.86, g: 1.66 }, inf: { mt: 1.632, g: 1.30 }, includeInferred: true,
+      method: 'op', strip: 6.3, planMt: 20.5, planGrade: 1.75, inferredShare: 0, earlyGrade: 2.30, earlyYears: 4, rate: 2.25, miningOp: 4.79, miningUg: null,
+      route: 'cil', testwork: 'pilot', recovery: 91.5, payability: 100, refining: 2.85, processing: 16.09, ga: 8.65, byproduct: 0,
+      royalty: null, tax: null, freeCarry: null, openingLosses: 530, wht: 10,
+      power: 'hybrid', permits: 'progress', operator: 'similar', capex: 397.5, capexBasis: 'fs', sustaining: 60.8, closure: 14.5, decisionYears: 0, buildYears: 2.5, ramp: 'study',
+      deck: 'req', deckOverride: { flat: 3500, desc: 'US$3,500/oz flat (study)', source: 'Diamba Sud FS, p258' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
+    study: { label: 'Diamba Sud FS (Jun 2026)', npv: 1009e6, irr: 0.60, rate: 0.05, npvText: 'post-tax NPV5 US$1,009M on a 100% basis, IRR 60% (p259)' } },
+  { id: 'ex-bankan', year: 2025, label: 'Bankan DFS (Guinea)', stage: 'fs', mine: { freeCarry: null },
+    // Predictive Discovery DFS (Jun 2025), US$ real Q1 2025, valued at the investment decision (Q2 2026), 100% basis with no state stake (p493);
+    // your project takes Guinea's 15% free carry. Early grade: the first six years, 26.7 Mt at 1.89 g/t (p498).
+    // Processing includes tailings handling: (US$873.7M + 174.6M) / 51.39 Mt (p51, p498). Sustaining US$164.3M / 2,712 koz (p51, p498).
+    // Closure US$39.6M, leaving out the US$28M salvage (p52, p498). Opening tax losses: the US$142.0M of sunk costs the study deducts (p494; it spreads them over the life).
+    d: { name: 'Bankan (Guinea): DFS inputs', commodity: 'gold', juris: 'GN', mea: { mt: 0, g: 0 }, ind: { mt: 83.7, g: 1.54 }, inf: { mt: 16.8, g: 2.28 }, includeInferred: true,
+      method: 'opug', ugShare: 15, strip: 1.9, planMt: 51.39, planGrade: 1.77, inferredShare: 0, earlyGrade: 1.89, earlyYears: 6, rate: 4.5, miningOp: 4.97, miningUg: 57.39,
+      route: 'cil', testwork: 'pilot', recovery: 92.8, payability: 100, refining: 8.45, processing: 20.4, ga: 3.21, byproduct: 0,
+      royalty: null, tax: null, freeCarry: 0, openingLosses: 142,
+      power: 'hybrid', permits: 'progress', capex: 463, capexBasis: 'fs', sustaining: 60.58, closure: 39.6, decisionYears: 0, buildYears: 2, ramp: [0.94],
+      deck: 'req', deckOverride: { flat: 2400, desc: 'US$2,400/oz flat (study: consensus long-term price)', source: 'Bankan DFS, p493' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
+    study: { label: 'Bankan DFS (Jun 2025)', npv: 1445e6, irr: 0.46, rate: 0.05, npvText: 'post-tax NPV5 US$1,445M on a 100% basis, IRR 46% (p53)' } },
+  { id: 'ex-cariboo', year: 2025, label: 'Cariboo FS (British Columbia)', stage: 'fs',
+    // Osisko Development FS (effective 25 Apr 2025), C$ real Q2 2025, valued at the start of construction, 100% basis.
+    // Commercial production only, 17.35 Mt at 3.61 g/t (p605): the pre-production ore's cost, less its revenue, is in the C$880.8M capex (p561).
+    // Indicated: the 17.8 Mt Probable reserve plus 17.3 Mt of Indicated resource outside it (resources exclusive of reserves, p72-74). Early grade: first five years, 8.85 Mt at 3.84 g/t (p605).
+    // Payability 98.8% of recovered gold: doré 99.97%, concentrate 97.75% (p526-527, p605). Refining and transport US$56/oz: doré refining and the
+    // concentrate's trucking, freight, treatment and refining, C$139.6M / 1.35 / 1,844 koz (p605). Site G&A includes water and waste (C$4.97/t) and the
+    // power-line fee (C$4.93/t, p601). Osisko Gold Royalties' 5% NSR = 4.88% of gross revenue (C$291.7M of C$5,974M, p605).
+    // Opening tax pools: the report says they include C$38.6M of sunk costs (p603); its C$385.4M of income tax implies about C$534M in all
+    // (C$3,622M operating profit, less C$1,660M of capital, closure, mineral and carbon tax deductions, less C$385.4M / 27%), here US$396M.
+    d: { name: 'Cariboo (BC): FS inputs', commodity: 'gold', juris: 'CA-BC', mea: { mt: 0.047, g: 5.06 }, ind: { mt: 35.15, g: 3.25 }, inf: { mt: 18.77, g: 3.09 }, includeInferred: true,
+      method: 'ug', planMt: 17.35, planGrade: 3.61, inferredShare: 0, earlyGrade: 3.84, earlyYears: 5, rate: 1.79, miningOp: null, miningUg: 46.11,
+      route: 'flot', testwork: 'pilot', recovery: 92.6, payability: 98.8, refining: 56.1, processing: 17.19, ga: 18.71, byproduct: 0,
+      royalty: null, privateRoyalty: 4.88, tax: null, freeCarry: 0, openingLosses: 396,
+      power: 'grid', permits: 'granted', capex: 652.4, capexBasis: 'fs', sustaining: 171.2, closure: 99.9, decisionYears: 0, buildYears: 2.5, ramp: [0.95],
+      deck: 'req', deckOverride: { flat: 2400, desc: 'US$2,400/oz flat (study)', source: 'Cariboo FS, p599' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
+    study: { label: 'Cariboo FS (Jun 2025)', npv: 943.5e6 / 1.35, irr: 0.221, rate: 0.05, npvText: 'post-tax NPV5 C$943.5M = US$698.9M at 1.35, IRR 22.1% (p604)' } }
+];
+const CU_EXAMPLES = [
+  { id: 'ex-cascabel', year: 2023, label: 'Cascabel PFS (Ecuador)', stage: 'pfs',
+    mine: { royalty: null, privateRoyalty: 2.14, byproduct: +(1.905 * PRICE_DECKS.req.flat / 1750 + 0.042).toFixed(2) },
+    mineNote: `Ecuador’s sliding royalty and the gold credit at the gold Forecast deck’s long-term US$${PRICE_DECKS.req.flat.toLocaleString('en-US')}/oz`,
+    // SolGold PFS (report 8 Mar 2024, effective 31 Dec 2023), US$ real Q4 2023, valued at the start of construction, 100% basis with no state stake (p25, p309).
+    // Block cave: about five years at 12 Mtpa, then 24 Mtpa (ramp from the production table, p311, Year 1 including 1.15 Mt of development ore).
+    // Early grade: the first ten years, 170 Mt at 0.82% Cu (p311). Gold and silver: US$1.91 and US$0.04 per lb of payable copper at US$1,750/oz and US$22.50/oz (p306).
+    // Site G&A includes tailings, port and surface infrastructure (US$0.15, 0.19 and 0.34/t, p299). Trucking US$75/wmt over 208 km to Esmeraldas (p301); sold FOB.
+    // Royalties at the study's prices: government 5% of NSR, Franco-Nevada 1.71% and Osisko 0.6% = 6.76% of gross revenue (US$2,357M of US$34,874M, p312).
+    // Your project takes Ecuador's sliding royalty at your prices, plus the two private royalties as 2.14% of gross (2.31% of NSR, which is 92.6% of gross),
+    // and the gold credit repriced from US$1,750/oz to the gold Forecast deck's long-term price (silver stays at the study's price).
+    // Income tax 20% assumes the investment protection agreement (p306). Sustaining and expansion US$2,573M / 6,015 Mlb payable (p291, p311).
+    d: { name: 'Cascabel (Ecuador): PFS inputs', commodity: 'copper', juris: 'EC', mea: { mt: 1576, g: 0.43 }, ind: { mt: 1437, g: 0.28 }, inf: { mt: 607, g: 0.26 }, includeInferred: true,
+      method: 'ug', planMt: 539.7, planGrade: 0.60, inferredShare: 0, earlyGrade: 0.82, earlyYears: 10, rate: 24, miningOp: null, miningUg: 6.15,
+      route: 'flot', testwork: 'pilot', recovery: 88.4, concGradeCu: 22, payability: 95.3, moisture: 8, tc: 79, rc: 0.079, processing: 7.40, ga: 1.70, byproduct: 1.95,
+      plantMode: 'own', legs: [{ mode: 'truck', km: 208, rate: 0.3606 }], port: 0, freight: 0, infraCapex: 0,
+      royalty: 6.76, royaltyName: 'Government 5% of NSR + Franco-Nevada 1.71% + Osisko 0.6% (at the study’s prices)', royaltyBase: 'gross', tax: 20, freeCarry: 0,
+      power: 'grid', permits: 'progress', capex: 1554, capexBasis: 'pfs', sustaining: 0.428, closure: 82, decisionYears: 0, buildYears: 4, ramp: [0.19, 0.39, 0.52, 0.505, 0.505],
+      deck: 'req', deckOverride: { flat: 3.85, desc: 'US$3.85/lb flat (study; gold US$1,750/oz)', source: 'Cascabel PFS, p301' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
+    study: { label: 'Cascabel PFS (Mar 2024)', npv: 3221e6, irr: 0.24, rate: 0.08, npvText: 'post-tax NPV8 US$3,221M on a 100% basis, IRR 24% (p309)' } }
+];
 const EXAMPLES = [...LI_EXAMPLES, ...AU_EXAMPLES, ...CU_EXAMPLES];
 // The deposit being priced. It starts as a copy of the Manna study until the user changes it.
 const DEP_STORE = 'mre-deposit-v1';
@@ -1271,8 +1355,8 @@ for (const a of ASSETS) if (!a.resolved) a.resolved = resolveCosts(a, ASSETS);
 
 const state = {
   dep: INITIAL_DEP,
-  deckBy: { gold: 'spot', spodumene: 'req', custom: 'req' },   // custom: your project's deck, in its commodity's decks
-  rateBy: { gold: MODEL.defaultRate, spodumene: 0.08, custom: 0.08 },
+  deckBy: { gold: 'spot', spodumene: 'req', copper: 'req', custom: 'req' },   // custom: your project's deck, in its commodity's decks
+  rateBy: { gold: MODEL.defaultRate, spodumene: 0.08, copper: 0.08, custom: 0.08 },
   levels: Object.fromEntries(ASSETS.map((a) => [a.id, Object.fromEntries(DIALS.map((d) => [d.id, a.dialDefaults[d.id].level]))])),
   ext: Object.fromEntries(ASSETS.map((a) => [a.id, 0])),
   tableMode: 'risk',
@@ -1280,7 +1364,7 @@ const state = {
   whatIf: { price: 0, capex: 0, opex: 0, recovery: 0, grade: 0, delay: 0, rate: 0 },   // what-if moves on top of your inputs (your project only)
   sheet: { view: 'all', move: 10, item: 'wi:price' },   // the full-size sensitivity view
   undo: null,                             // the inputs before a study was loaded, for one step back
-  lt: { gold: null, spodumene: null, custom: null }    // long-term price override (null = the deck's own)
+  lt: { gold: null, spodumene: null, copper: null, custom: null }    // long-term price override (null = the deck's own)
 };
 const assetById = (id) => ASSETS.find((a) => a.id === id);
 // A long-term price, if set, replaces the deck's flat tail (the near-term forecast years stay as they are).
@@ -1436,7 +1520,7 @@ const OPT = {
   plant: [['own', 'Own plant on site'], ['existing', 'Existing plant']],
   mode: [['truck', 'Truck'], ['rail', 'Rail'], ['conveyor', 'Conveyor'], ['barge', 'Barge']],
   base: [['gross', 'Gross revenue'], ['fob', 'FOB value']],
-  build: [['1', '1 year'], ['1.5', '18 months'], ['2', '2 years'], ['2.5', '30 months'], ['3', '3 years']],
+  build: [['1', '1 year'], ['1.5', '18 months'], ['2', '2 years'], ['2.5', '30 months'], ['3', '3 years'], ['4', '4 years']],
   ramp: [['study', 'Full rate in year 1'], ['slow', 'Slow: 50%, 75%, then full']],
   ccy: [['USD', 'US$'], ['AUD', 'A$'], ['CAD', 'C$'], ['GBP', '£ sterling']],
   commodity: [['spodumene', 'Lithium (spodumene)'], ['gold', 'Gold'], ['copper', 'Copper (concentrate)']]
@@ -1454,6 +1538,8 @@ const F = {
   strip: { label: 'Strip ratio', unit: 'x', type: 'num', typical: T('strip_ratio_op'), show: (d) => d.method !== 'ug', help: 'Tonnes of waste per tonne of ore.' },
   planShare: { label: 'Share of resource mined', unit: '%', type: 'num', typical: T('plan_share_of_resource'), show: (d) => d.planMt == null },
   dilution: { label: 'Dilution', unit: '%', type: 'num', typical: T('dilution_pct'), show: (d) => d.planMt == null, help: 'Waste mined with the ore, at zero grade.' },
+  earlyGrade: { label: 'Early grade', unit: (d) => CP[comOf(d)].grade, type: 'num', help: 'Many mines start on higher-grade ore. The first years run at this grade and the later years at the grade that keeps the plan’s metal, so the total is unchanged. Blank: one grade for the whole life.' },
+  earlyYears: { label: 'Years at early grade', unit: 'yrs', type: 'num', show: (d) => d.earlyGrade != null, help: 'Production years at the early grade, counted from first production.' },
   planMt: { label: 'Plan tonnes', unit: 'Mt', type: 'num', help: 'From a study, if there is one. Blank: worked out from the resource.' },
   planGrade: { label: 'Plan grade', unit: (d) => CP[comOf(d)].grade, type: 'num', show: (d) => d.planMt != null },
   inferredShare: { label: 'Inferred share of plan', unit: '%', type: 'num', show: (d) => d.planMt != null },
@@ -1487,6 +1573,7 @@ const F = {
   freeCarry: { label: 'State free carry', unit: '%', type: 'num', help: 'Share the state holds without paying for it.' },
   privateRoyalty: { label: 'Private royalty', unit: '%', type: 'num', help: 'On top of the state royalty, on gross revenue.' },
   wht: { label: 'Dividend withholding tax', unit: '%', type: 'num', help: 'For a foreign owner; depends on tax treaties.' },
+  openingLosses: { label: 'Opening tax losses', unit: 'US$M', type: 'num', help: 'Past losses and spending you can deduct from future taxable profit, such as unused exploration and development pools or a tax credit entered at its value in deductions. In British Columbia they also open the mineral-tax account.' },
   capex: { label: 'Initial capex', unit: 'US$M', type: 'num' },
   sustaining: { label: 'Sustaining capex', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].sustKey) },
   closure: { label: 'Closure', unit: 'US$M', type: 'num', typical: T('closure_usd_m') },
@@ -1515,11 +1602,12 @@ const F = {
 };
 const SECTIONS = [
   { id: 'deposit', title: 'Deposit', keys: ['name', 'commodity', 'RESOURCE', 'includeInferred', 'method', 'ugShare', 'strip'], sum: (d, D) => `${num1(D.resMt, 1)} Mt at ${num1(D.resGrade)}${CP[comOf(d)].gradeEnd}${isLiD(d) ? ' Li₂O' : isAuD(d) ? ' Au' : ' Cu'}` },
-  { id: 'plan', title: 'Mine plan', keys: ['planMt', 'planGrade', 'inferredShare', 'planShare', 'dilution', 'rate', 'miningOp', 'miningUg'], sum: (d, D) => `${num1(D.planMt, 1)} Mt · ${num1(D.rate)} Mtpa · ${num1(D.life, 1)} yrs` },
+  { id: 'plan', title: 'Mine plan', keys: ['planMt', 'planGrade', 'inferredShare', 'planShare', 'dilution', 'earlyGrade', 'earlyYears', 'rate', 'miningOp', 'miningUg'],
+    sum: (d, D) => `${num1(D.planMt, 1)} Mt · ${num1(D.rate)} Mtpa · ${num1(D.life, 1)} yrs${D.early.ok ? '' : ' · early grade ignored: more metal than the plan holds'}` },
   { id: 'process', title: 'Processing', keys: ['route', 'recovery', 'concGrade', 'concGradeCu', 'payability', 'processing', 'ga', 'byproduct'], sum: (d, D) => `${(CP[comOf(d)].routes.find(([k]) => k === D.route) || ['', ''])[1]} · ${num1(D.recovery, 1)}%${isLiD(d) ? ` · SC${D.concGrade}` : ''}` },
   { id: 'logistics', title: 'Haulage and sales', keys: ['plantMode', 'oreHaulKm', 'oreHaulRate', 'LEGS', 'port', 'freight', 'moisture', 'tc', 'rc', 'refining', 'otherPerT', 'infraCapex'],
     sum: (d, D) => (isAuD(d) ? `US$${num1(D.refining, 1)}/oz to refine` : isCuD(d) ? `US$${num1(D.logisticsPerT + D.freight, 0)}/wmt to buyer · TC US$${num1(D.tc, 0)}` : `US$${num1(D.logisticsPerT + D.freight, 0)}/t to buyer`) },
-  { id: 'fiscal', title: 'Fiscal', keys: ['juris', 'royalty', 'royaltyBase', 'tax', 'miningTax', 'freeCarry', 'privateRoyalty', 'wht'], sum: (d, D) => `${D.juris.label} · tax ${pct(D.tax, 0)}${D.miningTaxes.length ? ' + mining tax' : ''}` },
+  { id: 'fiscal', title: 'Fiscal', keys: ['juris', 'royalty', 'royaltyBase', 'tax', 'miningTax', 'freeCarry', 'privateRoyalty', 'wht', 'openingLosses'], sum: (d, D) => `${D.juris.label} · tax ${pct(D.tax, 0)}${D.miningTaxes.length ? ' + mining tax' : ''}` },
   { id: 'capital', title: 'Capital', keys: ['capex', 'sustaining', 'closure', 'corporate', 'wcDays', 'decisionYears', 'buildYears', 'ramp'], sum: (d, D) => `US$${num1(D.capexM, 0)}M · first production ${D.firstProd}` },
   { id: 'price', title: 'Price and rate', keys: ['deck', 'lt', 'realisation', 'rateIn', 'ownership'], sum: () => `${myDeck().label} · ${pct(state.rateBy.custom, 1)} real` },
   { id: 'deal', title: 'Company and deal', keys: ['buyer', 'stage', 'studyNpv', 'dealCcy', 'dealFx', 'sharePrice', 'sharesM', 'cashM', 'debtM', 'otherM', 'fundDebtPct', 'raiseDiscPct'],
@@ -1527,7 +1615,7 @@ const SECTIONS = [
 ];
 
 // A new commodity clears the inputs that mean something different for it, and takes that commodity's deck and rate.
-const COMMODITY_KEYS = ['mea', 'ind', 'inf', 'planGrade', 'planMt', 'route', 'recovery', 'processing', 'ga', 'miningOp', 'miningUg', 'strip', 'concGrade', 'concGradeCu', 'payability', 'moisture', 'tc', 'rc', 'refining',
+const COMMODITY_KEYS = ['mea', 'ind', 'inf', 'planGrade', 'earlyGrade', 'earlyYears', 'planMt', 'route', 'recovery', 'processing', 'ga', 'miningOp', 'miningUg', 'strip', 'concGrade', 'concGradeCu', 'payability', 'moisture', 'tc', 'rc', 'refining',
   'byproduct', 'port', 'freight', 'otherPerT', 'sustaining', 'closure', 'capex', 'capexBasis', 'capexStudy', 'royalty', 'royaltyName', 'tax', 'freeCarry', 'juris', 'realisation', 'plantMode', 'oreHaulKm', 'oreHaulRate', 'legs', 'deckOverride', 'testwork'];
 // The country a new project of a commodity starts in: its first fiscal preset, else Australia (no country premium).
 const defaultJuris = (c) => (jurisList(c)[0] || { id: 'Australia' }).id;
@@ -1986,17 +2074,18 @@ function exportFile(kind) {
 // The inputs the model used, with the scenarios applied: [label, value, unit].
 function inputsUsed(a) {
   const D = a.derived; const d = state.dep; const pick = (list, k) => (list.find((o) => o[0] === k) || [k, k])[1];
-  const royalty = (r) => (r.bands ? r.bands.map((b) => `${(b.rate * 100).toFixed(1)}% ${b.upTo ? `to US$${b.upTo}/t` : 'above'}`).join('; ') : (r.rate * 100).toFixed(2));
+  const royalty = (r) => (r.bands ? r.bands.map((b) => `${(b.rate * 100).toFixed(1)}% ${b.upTo ? `to US$${b.upTo}${CP[D.commodity].priceSuffix}` : 'above'}`).join('; ') : (r.rate * 100).toFixed(2));
   return [
     ['Jurisdiction', D.juris.label || D.juris.country, ''], ['Mining method', pick(OPT.method, d.method), ''], ['Process route', pick(OPT.route, d.route), ''],
     ['Commodity', CP[D.commodity].name, ''],
     ['Resource', D.resMt.toFixed(2), 'Mt'], ['Resource grade', D.resGrade.toFixed(3), pdfText(CP[D.commodity].grade)], ['Inferred share of the plan', (D.inferredShare * 100).toFixed(1), '%'],
-    ['Plan tonnes', D.planMt.toFixed(2), 'Mt'], ['Plan grade', D.planGrade.toFixed(3), pdfText(CP[D.commodity].grade)], ['Ore per year', D.rate.toFixed(3), 'Mtpa'], ['Strip ratio', D.strip.toFixed(2), 'waste : ore'],
+    ['Plan tonnes', D.planMt.toFixed(2), 'Mt'], ['Plan grade', D.planGrade.toFixed(3), pdfText(CP[D.commodity].grade)],
+    ...(D.early.on ? [['Early grade', D.early.grade.toFixed(3), pdfText(CP[D.commodity].grade)], ['Years at early grade', D.early.years, 'years'], ['Grade after', D.early.later.toFixed(3), pdfText(CP[D.commodity].grade)]] : []), ['Ore per year', D.rate.toFixed(3), 'Mtpa'], ['Strip ratio', D.strip.toFixed(2), 'waste : ore'],
     ['Mining cost', D.miningPerTOre.toFixed(2), 'US$/t ore'], ['Recovery', D.recovery.toFixed(1), '%'], ...(D.commodity === 'gold' ? [['Payability', (D.payability * 100).toFixed(2), '%'], ['Refining and transport', D.refining.toFixed(2), 'US$/oz']] : D.commodity === 'copper' ? [['Concentrate grade', D.concGrade, '% Cu'], ['Payability', (D.payability * 100).toFixed(2), '%'], ['Moisture', (D.moisture * 100).toFixed(1), '%'], ['Treatment charge', D.tc.toFixed(1), 'US$/dmt'], ['Refining charge', D.rc.toFixed(3), 'US$/lb']] : [['Concentrate grade', D.concGrade, '% Li2O']]),
     ['Processing cost', D.processing.toFixed(2), 'US$/t ore'], ['Site G&A', D.ga.toFixed(2), 'US$/t ore'], ...(D.commodity === 'gold' ? [] : [['Haulage to port', D.logisticsPerT.toFixed(2), UNIT_CONC[D.commodity]], ['Ocean freight', D.freight.toFixed(2), UNIT_CONC[D.commodity]]]),
     ['Other costs', D.otherPerT.toFixed(2), UNIT_SOLD[D.commodity]], ['By-product credit', D.byproduct.toFixed(2), UNIT_SOLD[D.commodity]],
     ...(D.commodity === 'spodumene' ? [['Discount to benchmark', (D.realisation * 100).toFixed(2), '%']] : []), ...D.royalties.map((r) => [r.name, royalty(r), r.bands ? 'by price' : `% of ${r.base === 'fob' ? 'FOB value' : 'revenue'}`]),
-    ['Income tax', (D.tax * 100).toFixed(1), '%'], ...D.miningTaxes.map((m) => [m.name, m.kind === 'bc' ? '2% then 13%' : m.segments ? m.segments.map((g) => `${(g.rate * 100).toFixed(0)}%`).join('/') : (m.rate * 100).toFixed(1), m.kind === 'bc' ? 'of net current proceeds, then net revenue' : m.segments ? 'by profit-margin slice' : '% of mining profit']), ['State free carry', (D.carry * 100).toFixed(1), '%'], ['Initial capex', D.capexM.toFixed(1), 'US$M, 100%'],
+    ['Income tax', (D.tax * 100).toFixed(1), '%'], ['Opening tax losses', (d.openingLosses || 0).toFixed(1), 'US$M'], ...D.miningTaxes.map((m) => [m.name, m.kind === 'bc' ? '2% then 13%' : m.segments ? m.segments.map((g) => `${(g.rate * 100).toFixed(0)}%`).join('/') : (m.rate * 100).toFixed(1), m.kind === 'bc' ? 'of net current proceeds, then net revenue' : m.segments ? 'by profit-margin slice' : '% of mining profit']), ['State free carry', (D.carry * 100).toFixed(1), '%'], ['Initial capex', D.capexM.toFixed(1), 'US$M, 100%'],
     ['Sustaining capex', D.sustaining.toFixed(2), UNIT_SOLD[D.commodity]], ['Closure', D.closureM.toFixed(1), 'US$M'], ['Head office', D.corporateM.toFixed(1), 'US$M a year'],
     ['Receivables', D.wcDays.toFixed(0), 'days of revenue'], ['Construction starts', MODEL.firstYear + D.decision, 'year'], ['Build time', D.build, 'years'], ['First production', D.firstProd, 'year'], ['Ownership', (d.ownership * 100).toFixed(1), '%']
   ];
@@ -2439,10 +2528,10 @@ const PRESETS = [['ex-manna', 'Manna DFS (WA)'], ['ex-ewoyaa', 'Ewoyaa DFS (Ghan
   ['blank', 'New lithium deposit'], ['blank-gold', 'New gold project'], ['blank-copper', 'New copper project']];
 function blankDeposit() {
   return { name: 'New deposit', juris: 'AU-WA', mea: { mt: null, g: null }, ind: { mt: null, g: null }, inf: { mt: null, g: null }, includeInferred: true,
-    method: 'op', ugShare: null, strip: null, planMt: null, planGrade: null, inferredShare: null, planShare: null, dilution: null, rate: null, miningOp: null, miningUg: null,
+    method: 'op', ugShare: null, strip: null, planMt: null, planGrade: null, inferredShare: null, planShare: null, dilution: null, earlyGrade: null, earlyYears: null, rate: null, miningOp: null, miningUg: null,
     route: 'dms', recovery: null, concGrade: 6, processing: null, ga: null, byproduct: 0,
     plantMode: 'own', oreHaulKm: 0, oreHaulRate: null, legs: [{ mode: 'truck', km: 0, rate: null }], port: 0, freight: null, otherPerT: 0, infraCapex: 0,
-    royalty: null, royaltyBase: 'gross', tax: null, freeCarry: null, privateRoyalty: 0, wht: 0,
+    royalty: null, royaltyBase: 'gross', tax: null, freeCarry: null, privateRoyalty: 0, wht: 0, openingLosses: null,
     capex: null, sustaining: null, closure: null, corporate: null, wcDays: null, decisionYears: null, buildYears: 2, ramp: 'study',
     deck: 'req', deckOverride: null, ownership: 1 };
 }
@@ -2455,13 +2544,13 @@ function loadPreset(v) {
   const ex = EXAMPLES.find((x) => x.id === v);
   state.undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom };   // one step back
   state.dep = ex ? toMyDeposit(ex, p[1]) : { ...blankDeposit(), name: 'New lithium deposit' };
-  if (!ex || comOf(state.dep) === 'spodumene') { state.deckBy.custom = CP.spodumene.deck; state.rateBy.custom = CP.spodumene.rate; state.lt.custom = null; }
+  { const c = comOf(state.dep); state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; state.lt.custom = null; }   // the commodity's own deck and rate
   for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0;
   rebuildCustom();
   const a = assetById('custom'); for (const d of DIALS) state.levels.custom[d.id] = a.dialDefaults[d.id].level;
   renderAll(true);
   const f = ex ? cpiFactor(ex.year) : 1;
-  const notes = [f !== 1 ? `its ${ex.year} costs at November 2025 prices (×${f.toFixed(3)})` : '', ex && ex.mine ? `${jurisOf(ex.d.juris).label}’s terms today` : ''].filter(Boolean);
+  const notes = [f !== 1 ? `its ${ex.year} costs at November 2025 prices (×${f.toFixed(3)})` : '', ex && ex.mine ? (ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
   showToast(`${esc(p[1])} loaded${notes.length ? `, with ${notes.join(' and ')}` : ''}. <button type="button" class="link-btn" data-undo-load>Undo</button>`);
   if (!ex) {   // a blank deposit: open the Deposit group at the resource table
     const sec = document.querySelector('[data-open-id="sec-deposit"]'); sec.open = true; state.open.add('sec-deposit');
@@ -2505,7 +2594,7 @@ function loadSettings() {
 /* ---------- Kept helpers: value ladder (used by the checks), charts, cash-flow table ---------- */
 function valueLadder(asset, an) {
   const b = an.base; const prod = b.years.filter((y) => !y.release && y.ore > 0);
-  const K = COMMODITY[commodityOf(asset)]; const pr = asset.processing; const ref = DECKS[commodityOf(asset)].spot.flat;
+  const K = COMMODITY[commodityOf(asset)]; const pr = asset.processing; const ref = (DECKS[commodityOf(asset)].spot || firstDeck(commodityOf(asset))).flat;   // copper has no spot deck: its first
   const contained = sum(prod, (y) => K.containedRef(y.milled, y.grade));
   const recovered = sum(prod, (y) => K.containedRef(y.milled, y.grade) * y.recovery);
   const payable = sum(prod, (y) => K.refUnits(y.oz, pr));
@@ -2782,6 +2871,25 @@ function runChecks() {
     add('British Columbia: 2% of net current proceeds until capital is recovered', y1 && Math.abs(y1.miningTax - 0.02 * Math.max(0, y1.ebitda)) < 1, y1 ? `first year: ${money(y1.miningTax)} on EBITDA ${money(y1.ebitda)}` : 'no production');
     const q = quartiles([1, 2, 3, 4, 5]);
     add('Quartiles of the market multiples', q.q1 === 2 && q.median === 3 && q.q3 === 4, `1–5: ${q.q1}, ${q.median}, ${q.q3}`);
+    // Early grade: the first years run richer and the plan's metal is unchanged; an early grade holding more metal than the plan is ignored.
+    const ex0 = EXAMPLES.find((x) => x.id === 'ex-diamba').d; const metal = (D) => sum(D.rows, (r) => r.ore * r.grade);
+    const Df = depositDerived({ ...ex0, earlyGrade: null }); const De = depositDerived(ex0);
+    add('Early grade keeps the plan’s metal and lifts the first years', Math.abs(metal(De) - metal(Df)) < 1e-9 && De.rows[1].grade > Df.rows[1].grade && De.rows[De.rows.length - 2].grade < Df.rows[1].grade,
+      `Diamba Sud: ${num1(De.early.grade, 2)} g/t for ${De.early.years} years, then ${num1(De.early.later, 2)} g/t; metal ${num1(metal(De), 3)} = ${num1(metal(Df), 3)} Mt·g/t`);
+    const Dx = depositDerived({ ...ex0, earlyGrade: 30, earlyYears: 8 });
+    add('An early grade with more metal than the plan holds is ignored', !Dx.early.ok && Math.abs(metal(Dx) - metal(Df)) < 1e-9, '30 g/t for 8 years: flat grade kept');
+    const phOk = Object.values(BUILD_PHASING).every((f) => Math.abs(sum(f) - 1) < 1e-9);
+    const D4 = depositDerived(EXAMPLES.find((x) => x.id === 'ex-cascabel').d);
+    add('Every build phasing spends all the capex; a four-year build produces in year five', phOk && D4.firstProd === MODEL.firstYear + 4 && Object.keys(D4.devCapex).length === 4, `Cascabel: capex ${Object.keys(D4.devCapex).join(', ')}; first production ${D4.firstProd}`);
+    // Opening tax pools also open British Columbia's mineral-tax account, so the 13% starts later.
+    const C0 = assetById('ex-cariboo'); const ctlC = { ...ctlFor(C0), deck: C0.deckOverride, rate: 0.05, enabled: new Set() };
+    const noPools = { ...C0, fiscal: { ...C0.fiscal, openingLosses: 0 } };
+    const switchYear = (r) => { const y = r.years.find((x) => x.oz > 0 && x.miningTax > 0.021 * Math.max(0, x.ebitda)); return y ? y.year : null; };
+    const rc0 = runModel(noPools, ctlC); const rc1 = runModel(C0, ctlC);
+    add('British Columbia: opening tax pools delay the 13% and cut income tax', switchYear(rc1) > switchYear(rc0) && sum(rc1.years, (y) => y.tax) < sum(rc0.years, (y) => y.tax),
+      `13% from ${switchYear(rc1)} with US$${num1(C0.fiscal.openingLosses / 1e6, 0)}M of pools, from ${switchYear(rc0)} without`);
+    const ec = jurisOf('EC', 'copper').royalties[0];
+    add('Ecuador’s royalty slides with the copper price', royaltyRate(ec, 2.9) === 0.03 && royaltyRate(ec, 3.85) === 0.05 && royaltyRate(ec, 6.0) === 0.08, `US$2.90/lb ${pct(royaltyRate(ec, 2.9), 0)}, 3.85 ${pct(royaltyRate(ec, 3.85), 0)}, 6.00 ${pct(royaltyRate(ec, 6.0), 0)}`);
   }
   group = 'Risk amounts, value ladder and robustness';
   for (const a of ASSETS) {
