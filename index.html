@@ -1223,6 +1223,10 @@ const LI_EXAMPLES = [
     study: { label: 'Finniss DFS (Jul 2021)', npv: 170e6 * 0.70, irr: 0.471, rate: 0.08, npvText: 'post-tax NPV8 A$170M = US$119M at 0.70, IRR 47.1% (p2)' } }
 ];
 
+// Gold and copper studies, built from the uploaded reports (data/studies/G*.json, C*.json): filled in below.
+const AU_EXAMPLES = [];
+const CU_EXAMPLES = [];
+const EXAMPLES = [...LI_EXAMPLES, ...AU_EXAMPLES, ...CU_EXAMPLES];
 // The deposit being priced. It starts as a copy of the Manna study until the user changes it.
 const DEP_STORE = 'mre-deposit-v1';
 // A loaded study becomes your own project, priced today: the owner-level costs the study left out return to their typical
@@ -1239,7 +1243,7 @@ function toMyDeposit(ex, name) {
     for (const k of COST_KEYS) if (d[k] != null) d[k] = +(d[k] * f).toFixed(2);
     for (const l of d.legs || []) if (l.rate != null) l.rate = +(l.rate * f).toFixed(4);
   }
-  return { ...d, ...(ex.mine || {}), ...(ex.company || {}), name, deckOverride: null, corporate: null, wcDays: null, realisation: null, capexStudy: d.capex, studyNpv: ex.study ? +(ex.study.npv / 1e6).toFixed(1) : null, stage: 'fs' };
+  return { ...d, ...(ex.mine || {}), ...(ex.company || {}), name, deckOverride: null, corporate: null, wcDays: null, realisation: null, capexStudy: d.capex, studyNpv: ex.study ? +(ex.study.npv / 1e6).toFixed(1) : null, stage: ex.stage || 'fs' };
 }
 function loadDep() {
   try { const t = localStorage.getItem(DEP_STORE); if (t) return JSON.parse(t); } catch (e) { /* storage unavailable */ }
@@ -1250,7 +1254,7 @@ function saveDep(d) { try { localStorage.setItem(DEP_STORE, JSON.stringify(d)); 
 const INITIAL_DEP = loadDep();
 // Built at start-up, once the formatters exist: the study examples and the deposit being priced.
 function initDeposits() {
-  for (const ex of LI_EXAMPLES) ASSETS.push(depositAsset(ex.d, ex.id));
+  for (const ex of EXAMPLES) ASSETS.push(depositAsset(ex.d, ex.id));
   ASSETS.push(depositAsset(state.dep, 'custom', { wi: state.whatIf }));
   for (const a of ASSETS) {
     if (!state.levels[a.id]) state.levels[a.id] = Object.fromEntries(DIALS.map((d) => [d.id, a.dialDefaults[d.id].level]));
@@ -2431,7 +2435,8 @@ function dataHTML() {
 }
 
 /* ---------- Start from a study or a blank deposit ---------- */
-const PRESETS = [['ex-manna', 'Manna DFS (WA)'], ['ex-ewoyaa', 'Ewoyaa DFS (Ghana)'], ['ex-finniss', 'Finniss DFS (NT)'], ['blank', 'New lithium deposit'], ['blank-gold', 'New gold project'], ['blank-copper', 'New copper project']];
+const PRESETS = [['ex-manna', 'Manna DFS (WA)'], ['ex-ewoyaa', 'Ewoyaa DFS (Ghana)'], ['ex-finniss', 'Finniss DFS (NT)'], ...[...AU_EXAMPLES, ...CU_EXAMPLES].map((ex) => [ex.id, ex.label]),
+  ['blank', 'New lithium deposit'], ['blank-gold', 'New gold project'], ['blank-copper', 'New copper project']];
 function blankDeposit() {
   return { name: 'New deposit', juris: 'AU-WA', mea: { mt: null, g: null }, ind: { mt: null, g: null }, inf: { mt: null, g: null }, includeInferred: true,
     method: 'op', ugShare: null, strip: null, planMt: null, planGrade: null, inferredShare: null, planShare: null, dilution: null, rate: null, miningOp: null, miningUg: null,
@@ -2447,7 +2452,7 @@ function hideToast() { clearTimeout(toastTimer); const t = $('#toast'); if (t) t
 function loadPreset(v) {
   const p = PRESETS.find(([k]) => k === v); if (!p) return;
   if (v === 'blank-gold' || v === 'blank-copper') { switchCommodity(v.slice(6), p[1]); return; }
-  const ex = LI_EXAMPLES.find((x) => x.id === v);
+  const ex = EXAMPLES.find((x) => x.id === v);
   state.undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom };   // one step back
   state.dep = ex ? toMyDeposit(ex, p[1]) : { ...blankDeposit(), name: 'New lithium deposit' };
   if (!ex || comOf(state.dep) === 'spodumene') { state.deckBy.custom = CP.spodumene.deck; state.rateBy.custom = CP.spodumene.rate; state.lt.custom = null; }
@@ -2691,13 +2696,12 @@ function runChecks() {
   const p1 = runModel(T, { ...baseO, ext: 1 }).npv - b.npv; const m1 = runModel(T, { ...baseO, trimYears: 1 }).npv - b.npv;
   add('Mine life +1 year ≈ +US$57M', within(p1 / 1e6, 57, tol1(57, 0.5)), money(p1, { plus: true }));
   add('Mine life −1 year ≈ −US$66M', within(m1 / 1e6, -66, tol1(66, 0.5)), money(m1, { plus: true }));
-  group = 'Lithium calculator against published studies (pass band ±20%: flat annual profiles against detailed schedules)';
-  UCTX = 'spodumene';
-  for (const ex of LI_EXAMPLES) {
-    const a = assetById(ex.id);
+  group = 'Calculator against published studies (pass band ±20%: flat annual profiles against detailed schedules)';
+  for (const ex of EXAMPLES) {
+    const a = assetById(ex.id); UCTX = commodityOf(a);
     const r = runModel(a, { deck: a.deckOverride, rate: ex.study.rate, levels: state.levels[a.id], enabled: new Set(), ext: 0 });
     const diff = r.npv / ex.study.npv - 1;
-    add(`${ex.study.label}: NPV against the study`, Math.abs(diff) <= 0.20, `${money(r.npv)} vs ${money(ex.study.npv)} (${pct(diff, 1, true)}); IRR ${irrText(r.irr)} vs ${pct(ex.study.irr, 1)}; ${(r.lomOz / 1e6).toFixed(2)} Mt concentrate`);
+    add(`${ex.study.label}: NPV against the study`, Math.abs(diff) <= 0.20, `${money(r.npv)} vs ${money(ex.study.npv)} (${pct(diff, 1, true)}); IRR ${irrText(r.irr)} vs ${pct(ex.study.irr, 1)}; ${UCTX === 'gold' ? `${(r.lomOz / 1e6).toFixed(2)} Moz` : UCTX === 'copper' ? `${(r.lomOz / LB_PER_T / 1e6).toFixed(2)} Mt payable copper` : `${(r.lomOz / 1e6).toFixed(2)} Mt concentrate`}`);
   }
   // 2. Tropicana calibration
   UCTX = 'gold';
