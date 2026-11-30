@@ -356,6 +356,25 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
 .c-ctab td.c-src { min-width: 170px; max-width: 320px; }
 .c-ctab th, .c-ctab td { padding-left: 7px; padding-right: 7px; }
 .c-ctab td { vertical-align: top; }
+.c-cmp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.c-cmp-dl { display: inline-flex; align-items: center; gap: 10px; }
+.c-cmp-store { margin-top: 6px; }
+.c-acts { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+.c-acts .link-btn { font-size: 11.5px; color: var(--muted); text-decoration-color: var(--line-strong); }
+.c-acts .link-btn:hover, .c-acts .link-btn:focus-visible { color: var(--der-ink); }
+.c-acts .pill { font-size: 10.5px; padding: 0 6px; }
+.c-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin-top: 10px; }
+.c-ff { display: grid; gap: 4px; font-size: 12.5px; font-weight: 650; color: var(--ink-2); min-width: 0; }
+.c-ff input, .c-ff select, .c-ff textarea { width: 100%; min-height: 36px; padding: 6px 9px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 500; }
+.c-ff textarea { font-family: var(--font-num); font-size: 12.5px; resize: vertical; }
+.c-ff-wide { grid-column: 1 / -1; }
+.c-check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.c-check input { width: 18px; height: 18px; min-height: 0; margin: 0; accent-color: var(--ink-2); }
+.c-cf-prev { font-size: 13px; font-weight: 650; color: var(--ink); min-height: 1.4em; }
+.c-cf-actions { display: flex; gap: 8px; }
+.btn.c-primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.btn:disabled { opacity: .55; cursor: default; }
+@media (max-width: 560px) { .c-form { grid-template-columns: minmax(0, 1fr); } }
 .c-tip { position: absolute; z-index: 70; max-width: 260px; padding: 6px 9px; border-radius: 7px; background: var(--ink); color: var(--surface); font-size: 12.5px; line-height: 1.35; pointer-events: none; box-shadow: var(--shadow); }
 </style>
 </head>
@@ -1562,7 +1581,7 @@ const COMP_KINDS = [
 ];
 const PER_UNIT = { spodumene: { unit: 't LCE', fmt: (x) => `US$${num1(x, 0)}` }, copper: { unit: 'lb Cu', fmt: (x) => `${num1(x * 100, 1)}¢` }, gold: { unit: 'oz', fmt: (x) => `US$${num1(x, 0)}` } };
 const STAGE_SHORT = { scoping: 'Scoping', pfs: 'PFS', fs: 'FS', build: 'Building' };
-const compsOf = (c, kind) => COMPS.filter((r) => r.commodity === c && r.kind === kind);
+const compsOf = (c, kind) => compsAll().filter((r) => r.commodity === c && r.kind === kind);   // built-in, plus the ones people added
 const compUsed = (r) => (state.comps.pick[r.id] != null ? state.comps.pick[r.id] : r.defaultIn);   // your tick, else the default
 const compVal = (r) => (r.kind === 'deal' ? r.perUnit : r.pnav);
 // The 25th, 50th and 75th percentiles of the comparables in use, or null when none is ticked.
@@ -2132,7 +2151,7 @@ function compsHTML(a, an) {
   const you = `${esc(STAGE_NAME[st])} stage, ${esc(D.juris.country)} (country risk ${pct(D.crp, 1)})${pending ? '' : `, value before risks ${money(an.base.npvAttr)}`}${res > 0 ? `, resource ${resText(c, res)} (owner’s share)` : ''}`;
   const head = `<section class="panel c-panel" aria-labelledby="cmp-t"><div class="c-ph"><h2 id="cmp-t">Comparables${info('i-cmp', tip, 'About the comparables')}</h2></div>
     <p class="small">Your project: ${you}.${has ? '' : ' Enter the study NPV under <b>Company and deal</b> to price it as the peers are quoted.'}</p>
-    <div class="c-cmp-ctl">${seg}${drv}</div></section>`;
+    <div class="c-cmp-ctl">${seg}${drv}</div>${compToolsHTML()}</section>`;
   return head + COMP_KINDS.map((K) => compCardHTML(K, c, dv, res, pending)).join('');
 }
 function compCardHTML(K, c, dv, res, pending) {
@@ -2148,8 +2167,8 @@ function compCardHTML(K, c, dv, res, pending) {
   const rows = [...rs].sort((x, y) => (compVal(x) ?? Infinity) - (compVal(y) ?? Infinity)).map((r) => {
     const u = compUsed(r); const why = [!u && r.outReason ? r.outReason : '', r.note || ''].filter(Boolean).join('. ');
     const brief = why.length > 90 ? `${why.slice(0, why.lastIndexOf(' ', 86))}…` : why;
-    return `<tr class="${u ? '' : 'c-out'}"><td class="c-use"><input type="checkbox" id="pick-${r.id}" data-role="cmp-pick" data-id="${r.id}" ${u ? 'checked' : ''}></td>
-      <th scope="row" class="wrap-cell"><label for="pick-${r.id}">${esc(r.name)}</label><small>${esc([r.acquirer ? `by ${r.acquirer}` : r.ticker, r.project].filter(Boolean).join(' · '))}</small></th>
+    return `<tr class="${u ? '' : 'c-out'}"><td class="c-use"><input type="checkbox" id="pick-${esc(r.id)}" data-role="cmp-pick" data-id="${esc(r.id)}" ${u ? 'checked' : ''}></td>
+      <th scope="row" class="wrap-cell"><label for="pick-${esc(r.id)}">${esc(r.name)}</label><small>${esc([r.acquirer ? `by ${r.acquirer}` : r.ticker, r.project].filter(Boolean).join(' · '))}</small>${compRowMeta(r)}</th>
       <td class="n"><b>${fv(compVal(r))}</b></td><td>${esc(r.country)}</td><td>${esc(STAGE_SHORT[r.stage] || '–')}</td>
       <td class="n">${r.ev != null ? esc(`US$${num1(r.ev, 0)}M`) : '–'}</td>${K.k === 'deal' ? '' : `<td class="n">${r.nav != null ? esc(`US$${num1(r.nav, 0)}M`) : '–'}</td><td class="wrap-cell small">${esc([r.studyPriceText, r.studyRate != null ? `${r.studyRate}%` : ''].filter(Boolean).join(', ') || '–')}</td>`}
       <td>${esc(r.date || '–')}</td><td class="wrap-cell small c-src"${why.length > brief.length ? ` title="${esc(why)}"` : ''}>${srcLinks(r)}${brief ? `<span class="muted"> · ${esc(brief)}</span>` : ''}</td></tr>`;
@@ -2220,6 +2239,357 @@ function drawComps() {
   if (!compsCtx) return;
   for (const K of COMP_KINDS) { const el = document.getElementById(`cmp-${K.k}-chart`); if (el && el.getClientRects().length) el.innerHTML = compChartSVG(K, el.clientWidth || 600); }
 }
+/* ---------- Comparables you add: the record, its maths and checks, CSV, and where it is kept ---------- */
+// A record keeps the figures a person enters; the page works out EV, NAV and the multiple the same way for every row.
+const COMP_FIELDS = [   // [record key, CSV column, s = text | n = number, label for messages]
+  ['kind', 'kind', 's', 'type'], ['commodity', 'commodity', 's', 'commodity'], ['name', 'name', 's', 'name'], ['ticker', 'ticker', 's', 'ticker'],
+  ['acquirer', 'acquirer', 's', 'acquirer'], ['project', 'project', 's', 'project'], ['country', 'country', 's', 'country'], ['stage', 'stage', 's', 'stage'],
+  ['date', 'date', 's', 'date'], ['ccy', 'currency', 's', 'currency'], ['fx', 'fx_usd', 'n', 'exchange rate'], ['price', 'share_price', 'n', 'share price'],
+  ['sharesM', 'shares_m', 'n', 'shares'], ['cashM', 'cash_m', 'n', 'cash'], ['debtM', 'debt_m', 'n', 'debt'], ['evUsdM', 'ev_usd_m', 'n', 'EV'],
+  ['npvM', 'study_npv_m', 'n', 'study NPV'], ['npvCcy', 'npv_currency', 's', 'NPV currency'], ['ownershipPct', 'ownership_pct', 'n', 'ownership'],
+  ['navUsdM', 'nav_usd_m', 'n', 'NAV'], ['valueM', 'deal_value_m', 'n', 'deal value'], ['resource', 'resource', 'n', 'resource'],
+  ['studyBasis', 'study_basis', 's', 'study basis'], ['sourceUrl', 'source_url', 's', 'source link'], ['note', 'note', 's', 'note']
+];
+const COMP_TEXT_MAX = { name: 80, ticker: 24, acquirer: 80, project: 80, country: 60, date: 10, studyBasis: 120, sourceUrl: 500, note: 300 };
+const RES_UNIT = { spodumene: { label: 'Mt LCE', units: (x) => x * 1e6 }, gold: { label: 'Moz', units: (x) => x * 1e6 }, copper: { label: 'Mt Cu', units: (x) => x * 1e6 * LB_PER_T } };
+const COMP_COUNTRIES = new Map(COUNTRY_RISK.map((r) => [r[0].toLowerCase(), r[0]]));
+const COUNTRY_ALIAS = { usa: 'United States', us: 'United States', 'united states of america': 'United States', uk: 'United Kingdom', drc: 'Congo (Democratic Republic of)', "cote d'ivoire": "Côte d'Ivoire", 'côte d’ivoire': "Côte d'Ivoire", 'ivory coast': "Côte d'Ivoire" };
+const fxOf = (ccy, fx) => (fx > 0 ? fx : FX_DEFAULT[CCY_SYM[ccy] ? ccy : 'USD']);
+const numOr = (x) => (typeof x === 'number' && isFinite(x) ? x : null);
+
+// EV and NAV in US$M, P/NAV, and the per-unit price in US$, from what was entered. An NPV in another currency converts
+// at the page's default rate; one in the same currency at the rate entered.
+function compMaths(d) {
+  const fx = fxOf(d.ccy, numOr(d.fx)); const nfx = (d.npvCcy || d.ccy || 'USD') === (d.ccy || 'USD') ? fx : fxOf(d.npvCcy, null);
+  let ev = numOr(d.evUsdM);
+  if (ev == null && d.kind === 'trading' && numOr(d.price) != null && numOr(d.sharesM) != null) ev = (d.price * d.sharesM - (numOr(d.cashM) || 0) + (numOr(d.debtM) || 0)) * fx;
+  if (ev == null && d.kind !== 'trading' && numOr(d.valueM) != null) ev = d.valueM * fx;
+  let nav = numOr(d.navUsdM);
+  if (nav == null && numOr(d.npvM) != null) nav = d.npvM * (numOr(d.ownershipPct) != null ? d.ownershipPct : 100) / 100 * nfx;
+  const pnav = d.kind !== 'deal' && ev != null && nav > 0 ? ev / nav : null;
+  const units = d.kind === 'deal' && numOr(d.resource) > 0 && RES_UNIT[d.commodity] ? RES_UNIT[d.commodity].units(d.resource) : null;
+  return { ev, nav, pnav, perUnit: units && ev != null ? ev * 1e6 / units : null };
+}
+// What a record still needs, in words; empty when it can be used.
+function compProblems(d) {
+  const p = []; const lab = Object.fromEntries(COMP_FIELDS.map((f) => [f[0], f[3]]));
+  if (!COMP_KINDS.some((K) => K.k === d.kind)) p.push('a type: trading peer, takeover or deal per resource');
+  if (!CP[d.commodity]) p.push('a commodity: lithium, gold or copper');
+  if (!d.name) p.push('a name');
+  if (!d.country || !COMP_COUNTRIES.has(d.country.toLowerCase())) p.push('a country from the list');
+  if (d.stage && !STAGE_SHORT[d.stage]) p.push('a stage: scoping, PFS, FS or building');
+  if (d.date && !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(d.date)) p.push('a date as YYYY, YYYY-MM or YYYY-MM-DD');
+  for (const k of ['ccy', 'npvCcy']) if (d[k] && !CCY_SYM[d[k]]) p.push(`a ${lab[k]}: USD, AUD, CAD or GBP`);
+  for (const k of ['price', 'sharesM', 'cashM', 'debtM', 'npvM', 'navUsdM', 'valueM', 'resource']) if (d[k] != null && !(numOr(d[k]) != null && d[k] >= 0)) p.push(`the ${lab[k]} as a number of zero or more`);
+  if (d.evUsdM != null && numOr(d.evUsdM) == null) p.push('the EV as a number');
+  if (d.fx != null && !(numOr(d.fx) > 0 && d.fx < 100)) p.push('an exchange rate in US$ per unit, above zero');
+  if (d.ownershipPct != null && !(numOr(d.ownershipPct) > 0 && d.ownershipPct <= 100)) p.push('ownership above 0% and up to 100%');
+  if (d.sourceUrl && !/^https:\/\/\S+$/.test(d.sourceUrl)) p.push('a source link that starts with https://');
+  if (!d.sourceUrl && !d.note) p.push('a source: a link, or a note on where the figures come from');
+  const m = compMaths(d);
+  if (d.kind === 'trading' && m.ev == null) p.push('the share price and shares, or the EV');
+  if ((d.kind === 'takeover' || d.kind === 'deal') && m.ev == null) p.push('the deal value');
+  if ((d.kind === 'trading' || d.kind === 'takeover') && !(m.nav > 0)) p.push('the study NPV, or the NAV');
+  if (d.kind === 'deal' && !(numOr(d.resource) > 0)) p.push('the contained resource');
+  if (d.kind !== 'deal' && m.ev != null && m.ev <= 0) p.push('an EV above zero (cash above market cap gives no meaningful multiple)');
+  return p;
+}
+// A clean record from anything (a stored document, a form, a CSV row): known keys only, text trimmed and cut, numbers as numbers.
+function cleanComp(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const d = {};
+  for (const [k, , type] of COMP_FIELDS) {
+    const v = raw[k];
+    if (type === 'n') { if (v == null || v === '') continue; const x = typeof v === 'number' ? v : Number(String(v).replace(/[,\s$%£]/g, '').replace(/^(US|A|C)/i, '')); d[k] = isFinite(x) ? x : NaN; }
+    else if (v != null && String(v).trim() !== '') d[k] = String(v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, COMP_TEXT_MAX[k] || 24);
+  }
+  if (d.kind) { const k = d.kind.toLowerCase(); d.kind = /trad|peer|listed/.test(k) ? 'trading' : /takeover|acqui|merger/.test(k) ? 'takeover' : /deal|asset|resource/.test(k) ? 'deal' : k; }
+  if (d.commodity) { const c = d.commodity.toLowerCase(); d.commodity = /lith|spod/.test(c) ? 'spodumene' : /gold/.test(c) ? 'gold' : /copper/.test(c) ? 'copper' : c; }
+  if (d.stage) { const s = d.stage.toLowerCase(); d.stage = /scop|pea/.test(s) ? 'scoping' : /pre|pfs/.test(s) ? 'pfs' : /^(d?fs|feas)/.test(s) ? 'fs' : /build|constr/.test(s) ? 'build' : s; }
+  for (const k of ['ccy', 'npvCcy']) if (d[k]) d[k] = ({ 'US$': 'USD', 'A$': 'AUD', 'C$': 'CAD', '£': 'GBP' })[d[k]] || d[k].toUpperCase();
+  if (d.country) { const c = d.country.toLowerCase(); d.country = COMP_COUNTRIES.get(c) || COUNTRY_ALIAS[c] || d.country; }
+  for (const k of ['replaces', 'by', 'at']) if (typeof raw[k] === 'string' && raw[k].length <= 200) d[k] = raw[k];
+  return d;
+}
+// A stored record as the tables and ranges use it. Its text is other people's input: it is escaped wherever it is drawn.
+function compFromDoc(id, d, scope) {
+  const m = compMaths(d); const t = (d.ticker || '').split(':').pop().trim().split(' ')[0];
+  return { id, commodity: d.commodity, kind: d.kind, name: d.name, ticker: d.ticker, acquirer: d.acquirer, project: d.project, country: d.country, stage: d.stage, date: d.date,
+    ev: m.ev, nav: m.nav, pnav: m.pnav, perUnit: m.perUnit, studyPriceText: d.studyBasis, short: (t || d.name.split(' ')[0]).slice(0, 12), defaultIn: true, note: d.note || '',
+    src: d.sourceUrl ? [{ what: 'Source', url: d.sourceUrl }] : [{ what: 'Entered', url: '' }], user: { scope, by: d.by || null, at: d.at || null, replaces: d.replaces || null, doc: d } };
+}
+
+// Where people's comparables live: the published page's shared database (the team's, plus each person's private ones),
+// or, in a copy of the file, this browser.
+const COMP_STORE = 'mre-comps-v1';
+const compStore = { mode: 'local', local: [], team: [], mine: [], db: null, user: null, uid: null, canWrite: null, readOnly: false, names: {}, note: '', merged: null };
+const compRowsNow = () => (compStore.mode === 'local' ? compStore.local : compStore.team.concat(compStore.mine));
+// Built-in comparables, less any that someone updated, plus the ones people added; the newest update of a built-in wins.
+function compsAll() {
+  if (compStore.merged) return compStore.merged;
+  const rows = compRowsNow(); const latest = new Map();
+  for (const r of rows) if (r.user.replaces) { const o = latest.get(r.user.replaces); if (!o || (r.user.at || '') > (o.user.at || '')) latest.set(r.user.replaces, r); }
+  compStore.merged = COMPS.filter((r) => !latest.has(r.id)).concat(rows.filter((r) => !r.user.replaces || latest.get(r.user.replaces) === r));
+  return compStore.merged;
+}
+const compsChanged = () => { compStore.merged = null; };
+const compWritable = (scope) => (scope === 'local' ? compStore.mode === 'local' : compStore.mode !== 'local' && !compStore.readOnly && compStore.canWrite !== false && (scope !== 'private' || !!compStore.uid));
+function loadLocalComps() {
+  let o = null; try { o = JSON.parse(localStorage.getItem(COMP_STORE)); } catch (e) { /* storage unavailable */ }
+  const rows = o && Array.isArray(o.rows) ? o.rows : [];
+  compStore.local = rows.map((x) => { const d = cleanComp(x); return d && typeof x.id === 'string' && !compProblems(d).length ? compFromDoc(x.id, d, 'local') : null; }).filter(Boolean);
+  compsChanged();
+}
+function saveLocalComps() {
+  try { localStorage.setItem(COMP_STORE, JSON.stringify({ v: 1, rows: compStore.local.map((r) => ({ id: r.id, ...r.user.doc })) })); return true; } catch (e) { return false; }
+}
+const compMineRef = () => compStore.db.doc(`data/users/${compStore.uid}/mre`).collection('comps');
+// Light up the shared database when this view has one: subscribe once to the team's rows and to your private ones.
+async function initCompStore() {
+  if (!window.claude || typeof window.claude.use !== 'function') return;   // a copy of the file: this browser only
+  let db = null; let user = null;
+  try { [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]); } catch (e) { return; }
+  if (!db) return;   // signed out, or not served here: this browser only
+  Object.assign(compStore, { db, user, mode: 'loading' }); compsChanged(); renderMarket();
+  compStore.uid = user ? await user.id() : null;
+  compStore.canWrite = user ? await user.can('data.write') : null;
+  let timer = setTimeout(() => { timer = null; compStore.note = 'The team’s comparables can’t be reached yet; what shows may be out of date.'; renderMarket(); }, 10000);
+  const settle = () => { if (timer) { clearTimeout(timer); timer = null; } compStore.note = ''; };
+  const read = (snap, scope, prefix) => snap.docs.filter((x) => x.exists).map((x) => { const d = cleanComp(x.data()); return d && !compProblems(d).length ? compFromDoc(prefix + x.id, d, scope) : null; }).filter(Boolean);
+  db.collection('comps').onSnapshot((snap) => {
+    compStore.team = read(snap, 'team', 't-'); compStore.mode = 'team'; if (!snap.metadata.fromCache) settle(); compsChanged(); refreshCompNames();
+  }, (e) => { settle(); compStore.mode = 'team'; compStore.note = e && e.code === 'revoked' ? '' : 'The team’s comparables could not be loaded.'; if (e && e.code === 'revoked') compStore.readOnly = true; compsChanged(); renderMarket(); });
+  if (compStore.uid) compMineRef().onSnapshot((snap) => { compStore.mine = read(snap, 'private', 'p-'); compsChanged(); renderMarket(); }, () => { /* no private rows this visit */ });
+}
+// Names for "by …": resolved each time the team's rows change (the platform caches them); only ids are stored.
+async function refreshCompNames() {
+  const u = compStore.user; const ids = [...new Set(compStore.team.map((r) => r.user.by).filter(Boolean))];
+  if (u && ids.length) { try { const ps = await u.profiles(ids); for (const id of ids) compStore.names[id] = (ps[id] && ps[id].name) || ''; } catch (e) { /* names stay unresolved */ } }
+  renderMarket();
+}
+// Save one record (one write at a time, on a person's action). target: { scope: team | private | local, id: an existing row's id }.
+async function saveComp(doc, target) {
+  const rec = { ...doc, v: 1, at: new Date().toISOString() }; if (compStore.uid) rec.by = compStore.uid; else delete rec.by;
+  for (const k of Object.keys(rec)) if (rec[k] == null || rec[k] === '' || (typeof rec[k] === 'number' && !isFinite(rec[k]))) delete rec[k];
+  if (target.scope === 'local') {
+    const id = target.id || `l-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+    const row = compFromDoc(id, rec, 'local'); const i = compStore.local.findIndex((r) => r.id === id);
+    if (i >= 0) compStore.local[i] = row; else compStore.local.push(row);
+    compsChanged(); if (!saveLocalComps()) showToast('This browser would not keep it: its storage is off or full.'); renderMarket(); return true;
+  }
+  const col = target.scope === 'private' ? compMineRef() : compStore.db.collection('comps');
+  const ref = target.id ? col.doc(target.id.slice(2)) : col.doc();
+  return compWrite(() => ref.set(rec), target.scope);
+}
+async function deleteComp(row) {
+  if (row.user.scope === 'local') { compStore.local = compStore.local.filter((r) => r.id !== row.id); compsChanged(); saveLocalComps(); renderMarket(); return true; }
+  const col = row.user.scope === 'private' ? compMineRef() : compStore.db.collection('comps');
+  return compWrite(() => col.doc(row.id.slice(2)).delete(), row.user.scope);
+}
+async function compWrite(fn, scope) {
+  for (let tries = 0; ; tries++) {
+    try { await fn(); return true; } catch (e) {
+      const code = (e && e.code) || 'unavailable';
+      if ((code === 'unavailable' || !['invalid_argument', 'quota_exceeded', 'resource_exhausted', 'revoked', 'not_granted', 'capability_disabled', 'capability_removed', 'transform_error'].includes(code)) && tries === 0) { await new Promise((r) => setTimeout(r, 300 + Math.random() * 600)); continue; }
+      if (code === 'invalid_argument' || code === 'revoked' || code === 'not_granted') { compStore.readOnly = true; showToast(scope === 'private' ? 'Your private comparables can’t be saved on this page.' : 'You can view the team’s comparables but not add or change them.'); renderMarket(); }
+      else if (code === 'quota_exceeded') showToast('This page’s database is full: delete some comparables first.');
+      else if (code === 'resource_exhausted') showToast('Too many changes at once. Try again in a moment.');
+      else showToast('That could not be saved just now. Try again in a moment.');
+      return false;
+    }
+  }
+}
+// Re-draw the panels that use the comparables (Overview and Comps), leaving the inputs and the DCF as they are.
+let marketTimer = null;
+function renderMarket() {
+  clearTimeout(marketTimer);
+  marketTimer = setTimeout(() => {
+    const a = assetById('custom'); const an = ANALYSIS.custom; if (!a || !an) return;
+    if (!an.pending) morph($('#overview'), `<div class="c-col">${dealHTML(a, an)}</div><div class="c-col">${keyNumbersHTML(a, an)}${moversHTML(a, an)}</div>`);
+    morph($('#comps'), compsHTML(a, an)); syncExport(); drawCharts();
+  }, 30);
+}
+function compStatusHTML() {
+  const team = compStore.team.length; const mine = compStore.mine.length; const ro = compStore.readOnly || compStore.canWrite === false;
+  const t = compStore.mode === 'local' ? (compStore.local.length ? `${compStore.local.length} added in this browser only. ` : '') + 'What you add here is saved in this browser only; export a CSV to share it.'
+    : compStore.mode === 'loading' ? 'Loading the team’s comparables…'
+      : `${team ? `${team} added by your team` : 'None added by your team yet'}${mine ? `, ${mine} private to you` : ''}. ${ro ? 'You can view them but not add or change them.' : 'What you add is shared with everyone who can open this page, unless you keep it private.'}`;
+  return `${esc(t)}${compStore.note ? ` <b>${esc(compStore.note)}</b>` : ''}`;
+}
+function compToolsHTML() {
+  const w = compWritable(compStore.mode === 'local' ? 'local' : 'team') || compWritable('private');
+  return `<div class="c-cmp-tools">${w ? '<button type="button" class="btn" data-cmp-add="">Add a comparable</button><button type="button" class="btn" data-cmp-import="">Import CSV</button>' : ''}
+    <span class="c-cmp-dl" ${canExport ? '' : 'hidden'}><button type="button" class="btn" data-cmp-export="">Export CSV</button><button type="button" class="link-btn" data-cmp-template="">CSV template</button></span></div>
+    <p class="small muted c-cmp-store">${compStatusHTML()}</p>`;
+}
+// The note and actions under a row's name.
+function compRowMeta(r) {
+  const u = r.user;
+  if (!u) return compWritable(compStore.mode === 'local' ? 'local' : 'team') ? `<span class="c-acts"><button type="button" class="link-btn" data-cmp-upd="${esc(r.id)}">Update</button></span>` : '';
+  const who = u.scope === 'team' ? `by ${compStore.names[u.by] || 'someone on your team'}` : u.scope === 'private' ? 'private to you' : 'in this browser';
+  const acts = compWritable(u.scope) ? ` · <button type="button" class="link-btn" data-cmp-edit="${esc(r.id)}">Edit</button> · <button type="button" class="link-btn" data-cmp-del="${esc(r.id)}">${u.replaces ? 'Revert' : 'Delete'}</button>` : '';
+  return `<span class="c-acts"><span class="pill ${u.replaces ? 'flag-derived' : 'flag-sourced'}">${u.replaces ? 'Updated' : 'Added'}</span> ${esc(who)}${acts}</span>`;
+}
+
+/* Add and edit: one form for the three kinds; the fields a kind does not use hide. */
+let compForm = null;   // { id, scope, replaces } of the row being edited
+function compFormHTML(d, target) {
+  const c = d.commodity || comOf(state.dep); const k = d.kind || 'trading'; const v = (x) => (x == null || Number.isNaN(x) ? '' : esc(x));
+  const f = (key, label, extra = '', attrs = '') => `<label class="c-ff" data-for="${extra}"><span>${label}</span><input type="${COMP_FIELDS.find((x) => x[0] === key)[2] === 'n' ? 'text" inputmode="decimal' : 'text'}" data-cf="${key}" value="${v(d[key])}" ${attrs}></label>`;
+  const sel = (key, label, list, cur, extra = '') => `<label class="c-ff" data-for="${extra}"><span>${label}</span><select data-cf="${key}">${list.map(([x, t]) => `<option value="${esc(x)}" ${String(cur ?? '') === x ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+  const ccys = Object.keys(CCY_SYM).map((x) => [x, `${CCY_SYM[x]} (${x})`]);
+  const priv = compStore.mode !== 'local' && !target.id && compStore.uid ? `<label class="c-ff c-ff-wide c-check"><input type="checkbox" id="cf-private"> Keep it private: only you will see it (for licensed data)</label>` : '';
+  return `<form class="c-form" id="cf-form" novalidate>
+    <div class="c-ff-wide">${radios('cf-kind', 'Type', [['trading', 'Trading peer'], ['takeover', 'Takeover'], ['deal', 'Deal per resource']], k)}</div>
+    ${sel('commodity', 'Commodity', Object.keys(CP).map((x) => [x, CP[x].name]), c)}
+    ${f('name', 'Name (company or target)', '', 'maxlength="80" autocomplete="off"')}
+    ${f('ticker', 'Ticker', 'trading', 'maxlength="24" placeholder="ASX: XYZ"')}${f('acquirer', 'Acquirer', 'takeover deal', 'maxlength="80"')}
+    ${f('project', 'Project', '', 'maxlength="80"')}
+    ${sel('country', 'Country', [['', 'Choose…']].concat(COUNTRY_RISK.map((r) => [r[0], r[0]])), d.country || '')}
+    ${sel('stage', 'Study stage', [['', '–'], ['scoping', 'Scoping or PEA'], ['pfs', 'Pre-feasibility'], ['fs', 'Feasibility'], ['build', 'In construction']], d.stage || '')}
+    ${f('date', 'Date', '', 'maxlength="10" placeholder="YYYY-MM-DD"')}
+    ${sel('ccy', 'Currency of the figures', ccys, d.ccy || 'USD')}${f('fx', 'Exchange rate, US$ per unit', '', 'placeholder="the page’s rate"')}
+    ${f('price', 'Share price', 'trading')}${f('sharesM', 'Shares on issue, million', 'trading')}${f('cashM', 'Cash, million', 'trading')}${f('debtM', 'Debt, million', 'trading')}
+    ${f('evUsdM', 'Or EV, US$M (instead of the four above)', 'trading')}
+    ${f('valueM', 'Deal value, million', 'takeover deal')}
+    ${f('npvM', 'Study NPV, million (post-tax)', 'trading takeover')}${sel('npvCcy', 'NPV currency', [['', 'Same as above']].concat(ccys), d.npvCcy || '', 'trading takeover')}
+    ${f('ownershipPct', 'Ownership of the project, %', 'trading takeover', 'placeholder="100"')}${f('navUsdM', 'Or NAV, US$M (instead of NPV × ownership)', 'trading takeover')}
+    ${f('resource', `Contained resource, ${RES_UNIT[c].label}`, 'deal')}
+    ${f('studyBasis', 'Study price and rate', 'trading takeover', 'maxlength="120" placeholder="US$1,500/t SC6, 8%"')}
+    <label class="c-ff c-ff-wide"><span>Source link</span><input type="url" data-cf="sourceUrl" value="${v(d.sourceUrl)}" maxlength="500" placeholder="https://"></label>
+    <label class="c-ff c-ff-wide"><span>Note</span><input type="text" data-cf="note" value="${v(d.note)}" maxlength="300" placeholder="Where the figures come from, and anything odd"></label>
+    ${priv}
+    <p class="c-ff-wide c-cf-prev" id="cf-prev" aria-live="polite"></p>
+    <div class="c-ff-wide c-cf-actions"><button type="button" class="btn c-primary" data-cmp-save="">Save</button><button type="button" class="btn" data-cmp-cancel="">Cancel</button></div>
+  </form>`;
+}
+function readCompForm() {
+  const form = $('#cf-form'); const raw = {};
+  for (const el of form.querySelectorAll('[data-cf]')) { const g = el.closest('[data-for]'); if (!g || !g.hidden) raw[el.dataset.cf] = el.value; }
+  raw.kind = (form.querySelector('input[name="cf-kind"]:checked') || {}).value;
+  return cleanComp(raw);
+}
+// Show only the fields the chosen kind uses, keep the resource unit with the commodity, and preview the result.
+function syncCompForm() {
+  const form = $('#cf-form'); if (!form) return;
+  const k = (form.querySelector('input[name="cf-kind"]:checked') || {}).value || 'trading';
+  for (const g of form.querySelectorAll('[data-for]')) { const w = g.dataset.for; g.hidden = !!w && !w.split(' ').includes(k); }
+  const c = form.querySelector('[data-cf="commodity"]').value; const r = form.querySelector('[data-cf="resource"]');
+  if (r) r.closest('label').querySelector('span').textContent = `Contained resource, ${RES_UNIT[c].label}`;
+  const d = readCompForm(); const m = compMaths(d); const p = $('#cf-prev');
+  const bits = [m.ev != null ? `${k === 'trading' ? 'EV' : 'Value'} ${money(m.ev * 1e6)}` : '', m.nav != null && k !== 'deal' ? `NAV ${money(m.nav * 1e6)}` : '',
+    m.pnav != null ? `P/NAV ${num1(m.pnav, 2)}×` : '', m.perUnit != null ? `${PER_UNIT[c].fmt(m.perUnit)} per ${PER_UNIT[c].unit}` : ''].filter(Boolean);
+  p.textContent = bits.length ? bits.join(' · ') : 'Enter the figures to see the multiple.';
+}
+function openCompForm(row, mode) {   // mode: add | edit | update (a built-in)
+  const base = mode === 'edit' ? row.user.doc : mode === 'update' ? builtinToDoc(row) : { kind: 'trading', commodity: comOf(state.dep) };
+  compForm = { id: mode === 'edit' ? row.id : null, scope: mode === 'edit' ? row.user.scope : null, replaces: mode === 'edit' ? row.user.replaces : mode === 'update' ? row.id : null };
+  openSheet(mode === 'add' ? 'Add a comparable' : mode === 'update' ? `Update ${row.name}` : `Edit ${row.name}`,
+    `<p class="small muted">${mode === 'update' ? 'Your figures replace the built-in ones for everyone who sees your rows; Revert brings the built-in back. ' : ''}The page works out EV, NAV and the multiple from what you enter, as it does for every comparable.</p>${compFormHTML(base, compForm)}`);
+  syncCompForm();
+}
+// A built-in comparable in the record's terms, to start an update from (its EV and NAV are already in US$M).
+function builtinToDoc(r) {
+  const c = r.commodity; const res = r.kind === 'deal' && r.perUnit > 0 && r.ev != null ? r.ev * 1e6 / r.perUnit / RES_UNIT[c].units(1) : null;
+  return cleanComp({ kind: r.kind, commodity: c, name: r.name, ticker: r.ticker, acquirer: r.acquirer, project: r.project, country: r.country, stage: r.stage, date: r.date, ccy: 'USD',
+    evUsdM: r.kind === 'trading' ? r.ev : null, valueM: r.kind !== 'trading' ? r.ev : null, navUsdM: r.kind !== 'deal' ? r.nav : null, resource: res,
+    studyBasis: [r.studyPriceText, r.studyRate != null ? `${r.studyRate}%` : ''].filter(Boolean).join(', '), sourceUrl: ((r.src || []).find((x) => /^https:\/\//.test(x.url || '')) || {}).url, note: r.note });
+}
+async function submitCompForm() {
+  const d = readCompForm(); const probs = compProblems(d);
+  if (probs.length) { $('#cf-prev').textContent = `Still needed: ${probs.join('; ')}.`; return; }
+  if (compForm.replaces) d.replaces = compForm.replaces;
+  const scope = compForm.scope || (compStore.mode === 'local' ? 'local' : ($('#cf-private') && $('#cf-private').checked ? 'private' : 'team'));
+  const btn = document.querySelector('[data-cmp-save]'); if (btn) btn.disabled = true;
+  const ok = await saveComp(d, { scope, id: compForm.id });
+  if (btn) btn.disabled = false;
+  if (ok) { closeSheet(); showToast(`${esc(d.name)} saved to ${esc(COMP_KINDS.find((K) => K.k === d.kind).label.toLowerCase())}${scope === 'private' ? ', private to you' : ''}.`); }
+}
+
+/* CSV: a template, an export of every comparable, and an import with a row-by-row check. */
+function csvLine(cells) { return cells.map((v) => { const t = v == null ? '' : String(v); return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; }).join(','); }
+function parseCSV(text) {
+  const rows = []; let row = []; let cell = ''; let q = false; const s = text.replace(/^﻿/, '');
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (q) { if (ch === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cell); cell = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && s[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += ch;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter((r) => r.some((x) => x.trim() !== ''));
+}
+const COMP_CSV_HEAD = COMP_FIELDS.map((f) => f[1]);
+const COMP_CSV_ALIAS = { type: 'kind', company: 'name', target: 'name', ccy: 'currency', url: 'source_url', source: 'source_url' };
+// Rows of a CSV as clean records, each with what it still needs (header names as in the template; unknown columns ignored).
+function compsFromCSV(text) {
+  const rows = parseCSV(text); if (!rows.length) return { rows: [], error: 'The file is empty.' };
+  const head = rows[0].map((h) => { const k = h.trim().toLowerCase().replace(/\s+/g, '_'); return COMP_CSV_ALIAS[k] || k; });
+  const col = Object.fromEntries(COMP_FIELDS.map(([key, csv]) => [key, head.indexOf(csv)]));
+  if (col.name < 0 || col.kind < 0) return { rows: [], error: 'The first row must name the columns, as in the template (at least kind and name).' };
+  const out = [];
+  for (const r of rows.slice(1, 201)) {
+    const raw = {}; for (const [key] of COMP_FIELDS) if (col[key] >= 0) raw[key] = r[col[key]];
+    if (!raw.commodity) raw.commodity = comOf(state.dep);
+    const d = cleanComp(raw); if (!d || /^example\b/i.test(d.name || '')) continue;
+    out.push({ d, problems: compProblems(d) });
+  }
+  return { rows: out, more: rows.length > 201 ? rows.length - 201 : 0 };
+}
+// Every comparable for a commodity, in the template's columns plus where it came from, whether it is used and its multiple.
+function compsToCSV(c) {
+  const head = COMP_CSV_HEAD.concat(['origin', 'used', 'multiple']);
+  const lines = [csvLine(head)];
+  for (const K of COMP_KINDS) for (const r of compsOf(c, K.k)) {
+    const d = r.user ? r.user.doc : builtinToDoc(r);
+    lines.push(csvLine(COMP_FIELDS.map(([key]) => (d[key] == null || Number.isNaN(d[key]) ? '' : d[key])).concat([r.user ? { team: 'team', private: 'private', local: 'this browser' }[r.user.scope] : 'built in', compUsed(r) ? 'yes' : 'no', compVal(r) == null ? '' : +compVal(r).toFixed(4)])));
+  }
+  return lines.join('\r\n') + '\r\n';
+}
+const COMP_TEMPLATE = [csvLine(COMP_CSV_HEAD),
+  csvLine(['trading', 'lithium', 'Example Lithium Ltd', 'ASX: EXL', '', 'Example project', 'Australia', 'fs', '2026-11-30', 'AUD', '', '0.25', '500', '20', '0', '', '800', 'AUD', '100', '', '', '', 'US$1,500/t SC6, 8%', 'https://example.com/study', 'Example row: rows named Example are skipped']),
+  csvLine(['takeover', 'gold', 'Example Gold Ltd', '', 'Example Buyer', 'Example project', 'Ghana', 'pfs', '2026-06', 'USD', '', '', '', '', '', '', '600', 'USD', '90', '', '150', '', 'US$2,400/oz, 5%', 'https://example.com/offer', 'Example row']),
+  csvLine(['deal', 'copper', 'Example Copper Ltd', '', 'Example Buyer', 'Example project', 'Chile', 'scoping', '2025', 'USD', '', '', '', '', '', '', '', '', '', '', '40', '2.5', '', 'https://example.com/deal', 'Example row: resource in Mt Cu (lithium: Mt LCE; gold: Moz)'])].join('\r\n') + '\r\n';
+let compImport = null;   // the rows checked, waiting to be added
+function openCompImport() {
+  compImport = null;
+  const priv = compStore.mode !== 'local' && compStore.uid ? '<label class="c-check small"><input type="checkbox" id="ci-private"> Keep them private: only you will see them (for licensed data)</label>' : '';
+  openSheet('Import comparables', `<p class="small">Paste rows saved as CSV, or choose a file. The first row names the columns, as in the <button type="button" class="link-btn" data-cmp-template="">CSV template</button>; columns it does not know are ignored, so a file you exported comes back in. A row whose name matches one already here updates it.</p>
+    <p class="small muted">Resource for deals: lithium Mt LCE, gold Moz, copper Mt Cu. Figures in million units of the currency named; the page's exchange rate applies unless fx_usd is given. Up to 200 rows at a time.</p>
+    <label class="c-ff c-ff-wide"><span>CSV text</span><textarea id="ci-text" rows="7" spellcheck="false"></textarea></label>
+    <p><input type="file" id="ci-file" accept=".csv,text/csv" aria-label="Choose a CSV file"></p>${priv}
+    <p><button type="button" class="btn" data-cmp-check="">Check the rows</button></p><div id="ci-out" aria-live="polite"></div>`);
+}
+// Which existing row an imported one would update: one of yours in the same place, else a built-in of the same name.
+function compMatch(d, scope) {
+  const same = (r) => r.commodity === d.commodity && r.kind === d.kind && r.name.toLowerCase() === d.name.toLowerCase();
+  const mineRows = scope === 'private' ? compStore.mine : scope === 'local' ? compStore.local : compStore.team;
+  const u = mineRows.find(same); if (u) return { id: u.id, replaces: u.user.replaces, what: 'updates the row already added' };
+  const b = COMPS.find(same); return b ? { id: null, replaces: b.id, what: 'updates the built-in row' } : { id: null, replaces: null, what: 'new' };
+}
+function checkCompImport() {
+  const res = compsFromCSV($('#ci-text').value || ''); const scope = compStore.mode === 'local' ? 'local' : ($('#ci-private') && $('#ci-private').checked ? 'private' : 'team');
+  if (res.error) { $('#ci-out').innerHTML = `<p class="small"><b>${esc(res.error)}</b></p>`; return; }
+  compImport = { scope, rows: res.rows.map((x) => ({ ...x, match: x.problems.length ? null : compMatch(x.d, scope) })) };
+  const ok = compImport.rows.filter((x) => !x.problems.length);
+  const rows = compImport.rows.map((x, i) => { const m = compMaths(x.d); const val = x.d.kind === 'deal' ? (m.perUnit != null && PER_UNIT[x.d.commodity] ? PER_UNIT[x.d.commodity].fmt(m.perUnit) : '–') : (m.pnav != null ? `${num1(m.pnav, 2)}×` : '–');
+    return `<tr><td class="n">${i + 2}</td><th scope="row" class="wrap-cell">${esc(x.d.name || '–')}</th><td>${esc(x.d.kind || '–')}</td><td class="n">${esc(val)}</td><td class="wrap-cell small">${x.problems.length ? `<b>Needs ${esc(x.problems.join('; '))}</b>` : esc(x.match.what)}</td></tr>`; }).join('');
+  $('#ci-out').innerHTML = `<div class="table-wrap"><table class="cmp"><thead><tr><th scope="col">Row</th><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Multiple</th><th scope="col">Result</th></tr></thead><tbody>${rows || '<tr><td colspan="5">No rows.</td></tr>'}</tbody></table></div>
+    ${res.more ? `<p class="small muted">${res.more} more rows left out: import them in another batch.</p>` : ''}<p><button type="button" class="btn c-primary" data-cmp-import-add="" ${ok.length ? '' : 'disabled'}>Add ${ok.length} comparable${ok.length === 1 ? '' : 's'}</button></p>`;
+}
+async function addCompImport() {
+  if (!compImport) return; const btn = document.querySelector('[data-cmp-import-add]'); if (btn) btn.disabled = true;
+  let n = 0;
+  for (const x of compImport.rows) {
+    if (x.problems.length) continue;
+    const d = { ...x.d }; if (x.match.replaces) d.replaces = x.match.replaces;
+    if (await saveComp(d, { scope: compImport.scope, id: x.match.id })) n++; else break;   // one write at a time; stop at the first refusal
+  }
+  closeSheet(); compImport = null; showToast(`${n} comparable${n === 1 ? '' : 's'} added or updated.`);
+}
+
 function drawDeal() {
   const el = document.getElementById('deal-chart'); if (!el || !el.getClientRects().length || !dealChart) return;
   el.innerHTML = fieldSVG(dealChart, el.clientWidth || 600);
@@ -2241,7 +2611,7 @@ function drawCharts() {
 /* ---------- Downloads: a CSV of everything, an Excel workbook with live formulas, a one-page PDF memo ---------- */
 // Inside claude.ai the viewer confirms each save; a page of its own downloads directly. A page framed elsewhere offers nothing.
 let saver = null; let canExport = window.self === window.top;
-const syncExport = () => { const b = document.getElementById('export'); if (b) b.hidden = !canExport; };
+const syncExport = () => { const b = document.getElementById('export'); if (b) b.hidden = !canExport; for (const el of document.querySelectorAll('.c-cmp-dl')) el.hidden = !canExport; };
 function initExport() {
   if (!window.claude || typeof window.claude.use !== 'function') return;
   window.claude.use('downloads').then((d) => { saver = d; canExport = !!d || window.self === window.top; syncExport(); }, () => {});
@@ -2291,7 +2661,8 @@ function inputsUsed(a) {
 }
 // Each comparable for the commodity: name, kind, multiple, unit, whether it is used, and why not.
 const compRows = (c) => COMP_KINDS.flatMap((K) => compsOf(c, K.k).map((r) => [r.acquirer ? `${r.name} (by ${r.acquirer})` : r.name, K.label, compVal(r) == null ? '' : +compVal(r).toFixed(4),
-  K.k === 'deal' ? `US$ per ${PER_UNIT[c].unit}` : '× NAV', compUsed(r) ? 'yes' : 'no', [compUsed(r) ? '' : r.outReason, r.note].filter(Boolean).join('. ')]));
+  K.k === 'deal' ? `US$ per ${PER_UNIT[c].unit}` : '× NAV', compUsed(r) ? 'yes' : 'no', [compUsed(r) ? '' : r.outReason, r.note].filter(Boolean).join('. '),
+  r.user ? { team: 'added by the team', private: 'added, private', local: 'added in this browser' }[r.user.scope] + (r.user.replaces ? ', updating a built-in row' : '') : 'built in']));
 const riskRows = (a, an) => DIALS.map((dl) => { const x = levelNum(state.levels.custom[dl.id]); const f = riskFigure(dl, x, a);
   return [dl.name, levelName(x), `${f.fig}${f.note ? ` (${f.note})` : ''}`, an.bridge.find((b) => b.dial.id === dl.id).delta]; });
 // A cash-flow line's label in the commodity's units.
@@ -2326,7 +2697,7 @@ function buildCSV() {
     line('Value per share after risks', n2(dv.perShare), 'US$'), line('Fully funded value per share after risks', n2(dv.funded), 'US$'), line('Market cap', m2(dv.mcap), 'US$M'),
     line('Price ÷ value before risks', n2(dv.pnavBase, 2), '×'), line('Price ÷ value after risks', n2(dv.pnavRisk, 2), '×'), line(`EV per ${CP[D.commodity].resUnit} of resource (owner’s share)`, n2(dv.evPerUnit, D.commodity === 'copper' ? 4 : 0), 'US$'),
     ...dv.methods.map((m) => line(`Method: ${m.label}`, `${m2(m.lo)} to ${m2(m.hi)}`, `US$M; mid ${m2(m.mid)}; ${m.note}`)), '');
-  out.push(line('Comparable', 'Kind', 'Multiple', 'Unit', 'Used', 'Note'), ...compRows(D.commodity).map((r) => line(...r)), '');
+  out.push(line('Comparable', 'Kind', 'Multiple', 'Unit', 'Used', 'Note', 'Origin'), ...compRows(D.commodity).map((r) => line(...r)), '');
   out.push(line('Setting', 'Value', 'Note'), line('Price deck', deck.label, deck.desc), line('Long-term price you set', state.lt.custom ?? '', `${myCP().price}; blank uses the deck`),
     line('Discount rate before country risk', (curRateFor(a) * 100).toFixed(2), '% real'), line('Country risk premium', (D.crp * 100).toFixed(2), `% (${D.crpBasis})`), '');
   out.push(line('Risk', 'Setting', 'Figure', 'Value taken (US$M)'), ...riskRows(a, an).map((r) => line(r[0], r[1], r[2], m2(r[3]))), '');
@@ -2456,8 +2827,8 @@ function buildXLSX() {
     { name: 'Risks', widths: [30, 18, 44, 18], rows: [[{ v: 'Risk', s: 1 }, { v: 'Setting', s: 1 }, { v: 'Figure', s: 1 }, { v: 'Value taken (US$M)', s: 1 }], ...riskRows(a, an).map((r) => [r[0], r[1], r[2], { v: r[3] / 1e6, s: 9 }])] },
     { name: 'Inputs', widths: [44, 18, 24], rows: [[{ v: 'Input used (with the scenarios)', s: 1 }, { v: 'Value', s: 1 }, { v: 'Unit', s: 1 }], ...inputsUsed(a).map((u) => [u[0], isFinite(Number(u[1])) && u[1] !== '' ? { v: Number(u[1]), s: 0 } : String(u[1]), u[2]]),
       [], [{ v: 'Scenario', s: 1 }, { v: 'Move', s: 1 }, { v: 'Figure', s: 1 }], ...WHATIF.map((w) => [w.label, wiText(w, state.whatIf[w.k] || 0), wiFigure(w.k, state.whatIf, a).fig])] },
-    { name: 'Comps', widths: [36, 18, 12, 16, 8, 70], rows: [[{ v: 'Comparable', s: 1 }, { v: 'Kind', s: 1 }, { v: 'Multiple', s: 1 }, { v: 'Unit', s: 1 }, { v: 'Used', s: 1 }, { v: 'Note', s: 1 }],
-      ...compRows(a.derived.commodity).map((r) => [r[0], r[1], r[2] === '' ? '' : { v: r[2], s: 0 }, r[3], r[4], r[5]])] },
+    { name: 'Comps', widths: [36, 18, 12, 16, 8, 60, 30], rows: [[{ v: 'Comparable', s: 1 }, { v: 'Kind', s: 1 }, { v: 'Multiple', s: 1 }, { v: 'Unit', s: 1 }, { v: 'Used', s: 1 }, { v: 'Note', s: 1 }, { v: 'Origin', s: 1 }],
+      ...compRows(a.derived.commodity).map((r) => [r[0], r[1], r[2] === '' ? '' : { v: r[2], s: 0 }, r[3], r[4], r[5], r[6]])] },
     { name: 'Sensitivities', widths: [30, 14, 14, 14, 16, 16], rows: [[{ v: 'Each input ±10% on its own: value after risks', s: 1 }], [{ v: 'Input', s: 1 }, { v: 'Now', s: 1 }, { v: '−10%', s: 1 }, { v: '+10%', s: 1 }, { v: 'Value at −10% (US$M)', s: 1 }, { v: 'Value at +10% (US$M)', s: 1 }],
       ...inputSens(0.1).rows.map((r) => [`${r.label} (${r.unit})`, { v: r.now, s: 7 }, r.lo == null ? '' : { v: r.lo, s: 7 }, { v: r.hi, s: 7 }, r.vLo == null ? '' : { v: r.vLo / 1e6, s: 9 }, { v: r.vHi / 1e6, s: 9 }])] }
   ];
@@ -3144,6 +3515,25 @@ function runChecks() {
       const svg = compChartSVG(K, 600); if (/NaN|undefined|Infinity/.test(svg)) bad++;
       compsCtx = keep; state.comps.drv = keepDrv;
     }
+    const tr = cleanComp({ kind: 'Trading peer', commodity: 'Lithium', name: 'Test Lithium', country: 'australia', stage: 'DFS', ccy: 'A$', fx: '0.65', price: 'A$0.20', sharesM: '1,000', cashM: '50', debtM: '10', npvM: '800', ownershipPct: '80', note: 'a check' });
+    const mt = compMaths(tr); const evH = (0.2 * 1000 - 50 + 10) * 0.65; const navH = 800 * 0.8 * 0.65;
+    add('Comparables you add: EV, NAV and P/NAV from the figures entered', tr.kind === 'trading' && tr.commodity === 'spodumene' && tr.country === 'Australia' && tr.stage === 'fs' && tr.ccy === 'AUD' && Math.abs(mt.ev - evH) < 1e-9 && Math.abs(mt.nav - navH) < 1e-9 && Math.abs(mt.pnav - evH / navH) < 1e-12 && !compProblems(tr).length,
+      `EV US$${num1(mt.ev, 1)}M, NAV US$${num1(mt.nav, 1)}M, P/NAV ${num1(mt.pnav, 3)}×`);
+    const dl = cleanComp({ kind: 'deal', commodity: 'copper', name: 'Test Copper', country: 'Chile', ccy: 'USD', valueM: '120', resource: '2', sourceUrl: 'https://example.com/x' }); const md = compMaths(dl);
+    add('Comparables you add: a deal priced per pound of contained copper', Math.abs(md.perUnit - 120e6 / (2e6 * LB_PER_T)) < 1e-12 && !compProblems(dl).length, `US$120M over 2 Mt Cu: ${PER_UNIT.copper.fmt(md.perUnit)}/lb`);
+    const bads = [{ ...tr, name: '' }, { ...tr, country: 'Atlantis' }, { ...tr, sourceUrl: 'http://example.com', note: '' }, { ...tr, npvM: undefined }, { ...tr, ownershipPct: 150 }, { ...dl, resource: 0 }, { ...tr, cashM: 400 }];
+    add('Comparables you add: a missing name, unknown country, non-https link, no NAV, bad ownership, no resource or EV below zero is caught', bads.every((b) => compProblems(b).length > 0), `${bads.length} bad rows caught`);
+    const rt = compsFromCSV([csvLine(COMP_CSV_HEAD), csvLine(COMP_FIELDS.map(([k]) => (tr[k] == null ? '' : tr[k])))].join('\n')).rows[0];
+    add('Comparables you add: a CSV row comes back as it went out', !!rt && COMP_FIELDS.every(([k]) => (rt.d[k] == null ? null : rt.d[k]) === (tr[k] == null ? null : tr[k])), rt ? `${rt.d.name}, ${rt.problems.length} problems` : 'no row');
+    const quoted = parseCSV('a,b\r\n"x, ""y""' + '","line 1\nline 2"\r\n');
+    add('The CSV reader handles quotes, commas and line breaks inside a cell', quoted.length === 2 && quoted[1][0] === 'x, "y"' && quoted[1][1] === 'line 1\nline 2', JSON.stringify(quoted[1]));
+    const keepLocal = compStore.local; const keepMode = compStore.mode; const b0 = COMPS[0];
+    compStore.mode = 'local';
+    compStore.local = [compFromDoc('l-a', { ...builtinToDoc(b0), evUsdM: b0.ev * 2, replaces: b0.id, at: '2026-01-01T00:00:00Z' }, 'local'), compFromDoc('l-b', { ...builtinToDoc(b0), evUsdM: b0.ev * 3, replaces: b0.id, at: '2026-02-01T00:00:00Z' }, 'local')];
+    compsChanged(); const merged = compsAll();
+    const okUpd = !merged.some((r) => r.id === b0.id) && merged.filter((r) => r.user && r.user.replaces === b0.id).length === 1 && merged.some((r) => r.id === 'l-b') && Math.abs(merged.find((r) => r.id === 'l-b').pnav - b0.pnav * 3) < 1e-3;
+    compStore.local = keepLocal; compStore.mode = keepMode; compsChanged();
+    add('An update replaces its built-in comparable, and the newest update wins', okUpd, `${b0.name}: built-in out, the newer of two updates in`);
     add('Every comps chart draws for every commodity and driver', bad === 0, `${3 * COMP_KINDS.length * Object.keys(COMP_DRV).length} charts${bad ? `, ${bad} with a bad number` : ''}`);
     state.comps.pick = savedPick; state.comps.basis = savedBasis;
   }
@@ -3291,8 +3681,11 @@ function applyField(t) {
   if (ds.depLt) { const v = t.value === '' ? null : Number(t.value); if (v == null || (isFinite(v) && v > 0)) { state.lt.custom = v; renderAll(); } }
 }
 let typeTimer = null;
+let compUndo = null;   // the row just deleted, for Undo
+document.addEventListener('submit', (e) => { if (e.target && e.target.id === 'cf-form') { e.preventDefault(); submitCompForm(); } });
 document.addEventListener('input', (e) => {
   const t = e.target; const ds = t.dataset || {};
+  if (t.closest && t.closest('#cf-form')) { syncCompForm(); return; }
   if (ds.role === 'level-slider') {   // the figure follows the thumb; the model reruns when it settles
     const x = Number(t.value); const f = riskFigure(DIALS.find((d) => d.id === ds.dial), x, assetById('custom'));
     t.classList.remove('L', 'M', 'H'); t.classList.add(LEVELS[Math.round(x)]); t.setAttribute('aria-valuetext', `${levelName(x)}: ${f.fig} ${f.note}`);
@@ -3315,7 +3708,13 @@ document.addEventListener('change', (e) => {
   if (role === 'wi') { state.whatIf[ds.k] = Number(t.value); rebuildCustom(); renderAll(); return; }
   if (role === 'tablemode') { state.tableMode = t.value; renderAll(); return; }
   if (role === 'preset') { if (t.value) loadPreset(t.value); return; }
-  if (role === 'cmp-pick') { const r = COMPS.find((x) => x.id === ds.id); if (r) { if (t.checked === r.defaultIn) delete state.comps.pick[r.id]; else state.comps.pick[r.id] = t.checked; } renderAll(); return; }
+  if (role === 'cf-kind' || (t.closest && t.closest('#cf-form'))) { syncCompForm(); return; }
+  if (t.id === 'ci-file' && t.files && t.files[0]) {   // read the chosen file as text and check it; nothing in it runs
+    const f = t.files[0]; if (f.size > 2e6) { $('#ci-out').innerHTML = '<p class="small"><b>That file is over 2 MB: split it.</b></p>'; return; }
+    f.text().then((txt) => { $('#ci-text').value = txt; checkCompImport(); }, () => { $('#ci-out').innerHTML = '<p class="small"><b>The file could not be read.</b></p>'; });
+    return;
+  }
+  if (role === 'cmp-pick') { const r = compsAll().find((x) => x.id === ds.id); if (r) { if (t.checked === r.defaultIn) delete state.comps.pick[r.id]; else state.comps.pick[r.id] = t.checked; } renderAll(); return; }
   if (role === 'cmp-basis') { state.comps.basis = t.value; renderAll(); return; }
   if (role === 'cmp-drv') { state.comps.drv = t.value; saveSettings(); renderAll(); return; }
   if (ds.dep || ds.depDeck || ds.depRate || ds.depLt) { clearTimeout(typeTimer); applyField(t); }
@@ -3330,6 +3729,23 @@ document.addEventListener('click', (e) => {
   if (!el) return;
   if (el.dataset.tab) { setTab(el.dataset.tab); return; }
   if (el.dataset.go) { go(el.dataset.go); return; }
+  if (el.hasAttribute('data-cmp-add')) { openCompForm(null, 'add'); return; }
+  if (el.dataset.cmpEdit) { const r = compRowsNow().find((x) => x.id === el.dataset.cmpEdit); if (r) openCompForm(r, 'edit'); return; }
+  if (el.dataset.cmpUpd) { const r = COMPS.find((x) => x.id === el.dataset.cmpUpd); if (r) openCompForm(r, 'update'); return; }
+  if (el.dataset.cmpDel) {   // delete at once, with Undo in the message
+    const r = compRowsNow().find((x) => x.id === el.dataset.cmpDel); if (!r) return;
+    compUndo = { doc: { ...r.user.doc }, scope: r.user.scope, id: r.id, name: r.name };
+    deleteComp(r).then((ok) => { if (ok) showToast(`${r.user.replaces ? 'Back to the built-in figures for' : 'Deleted'} ${esc(r.name)}. <button type="button" class="link-btn" data-cmp-undo="">Undo</button>`); });
+    return;
+  }
+  if (el.hasAttribute('data-cmp-undo')) { const u = compUndo; compUndo = null; hideToast(); if (u) saveComp(u.doc, { scope: u.scope, id: u.id }); return; }
+  if (el.hasAttribute('data-cmp-save')) { submitCompForm(); return; }
+  if (el.hasAttribute('data-cmp-cancel')) { closeSheet(); return; }
+  if (el.hasAttribute('data-cmp-import')) { openCompImport(); return; }
+  if (el.hasAttribute('data-cmp-check')) { checkCompImport(); return; }
+  if (el.hasAttribute('data-cmp-import-add')) { addCompImport(); return; }
+  if (el.hasAttribute('data-cmp-export')) { const c = comOf(state.dep); saveFile(`comparables-${c === 'spodumene' ? 'lithium' : c}.csv`, '\ufeff' + compsToCSV(c), 'text/csv;charset=utf-8'); return; }
+  if (el.hasAttribute('data-cmp-template')) { saveFile('comparables-template.csv', '\ufeff' + COMP_TEMPLATE, 'text/csv;charset=utf-8'); return; }
   if (el.dataset.cmpReset) { for (const r of COMPS) if (r.kind === el.dataset.cmpReset) delete state.comps.pick[r.id]; renderAll(true); return; }
   if (el.dataset.info) { if (popBtn === el) hidePop(); else showPop(el); return; }
   if (el.hasAttribute('data-wi-reset')) { for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0; rebuildCustom(); renderAll(true); return; }
@@ -3371,8 +3787,9 @@ $('#sheet').addEventListener('click', (e) => { if (e.target === $('#sheet')) clo
   loadSettings(); rebuildCustom();
   const h = location.hash.slice(1); if (TABS.includes(h)) state.tab = h;   // a link to a tab opens it
   setTab(state.tab, { keepScroll: true, redraw: true });
+  loadLocalComps();   // this browser's comparables; the published page's shared ones arrive when its database answers
   renderAll(true);
-  initExport();
+  initExport(); initCompStore();
 })();
 </script>
 </body>
