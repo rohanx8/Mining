@@ -1,0 +1,921 @@
+{
+ "about": "Compile the benchmarking data behind the Comps tab: listed developers (trading peers), takeovers, and deals priced\nper unit of resource. Read from data/research (web-search results, November 2026; each figure keeps the URL and quote\nthe search returned, not a page read) and, for the Alta Copper and SolGold deals, from *What Drives Mining Project\nValue* (Ren and Patel, Nov 2026). Writes data/comps.json. Run: python3 -I tools/compile_comps.py\n\nDefinitions, as in the research files:\n  EV  = market cap - cash + debt, in US$ at the FX the research used\n  NAV = the study's post-tax NPV x the company's ownership, in US$, at the study's own price deck and discount rate\n  P/NAV = EV / NAV (takeovers: the offer's EV, or its equity value where stated, / NAV)\n  per unit = deal value / contained resource (lithium: t LCE; copper: lb copper equivalent; gold: oz)\nRecords with defaultIn false stay in the table but out of the ranges until you tick them, each with its reason.",
+ "fx": {
+  "AUD": 0.663113,
+  "CAD": 0.7026,
+  "USD": 1.0
+ },
+ "records": [
+  {
+   "id": "li-wc8",
+   "commodity": "spodumene",
+   "kind": "trading",
+   "name": "Wildcat Resources",
+   "ticker": "WC8",
+   "project": "Tabba Tabba",
+   "country": "Australia",
+   "stage": "fs",
+   "stageText": "DFS",
+   "date": "2026-11-20",
+   "ev": 164.1,
+   "nav": 1082.0,
+   "pnav": 0.1516,
+   "studyPriceText": "US$1,500/t SC6 FOB",
+   "studyRate": 8,
+   "defaultIn": true,
+   "outReason": "",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://www.marketindex.com.au/data-api/api/v1/announcements/XASX:WC8:6A1351295/pdf/inline/tabba-tabba-dfs-clears-pathway-for-largescale-development"
+    },
+    {
+     "what": "Share price",
+     "url": "https://www.stockopedia.com/share-prices/wildcat-resources-ASX:WC8/"
+    },
+    {
+     "what": "Cash",
+     "url": "https://wcsecure.weblink.com.au/pdf/WC8/03147356.pdf"
+    }
+   ],
+   "note": "",
+   "short": "WC8"
+  },
+  {
+   "id": "li-gl1",
+   "commodity": "spodumene",
+   "kind": "trading",
+   "name": "Global Lithium",
+   "ticker": "GL1",
+   "project": "Manna",
+   "country": "Australia",
+   "stage": "fs",
+   "stageText": "DFS (Dec 2025) + Manna-Nova Integration Study (Class 3, +/-2",
+   "date": "2026-11-23",
+   "ev": 171.9,
+   "nav": 680.8,
+   "pnav": 0.2525,
+   "studyPriceText": "US$1,510/t SC5.5, life of mine",
+   "studyRate": 8,
+   "defaultIn": false,
+   "outReason": "Under a cash takeover offer: trades at the offer price",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://www.listcorp.com/asx/gl1/global-lithium-resources-limited/news/manna-nova-integration-study-increases-post-tax-npv-by-100-percentage-3406509.html"
+    },
+    {
+     "what": "Share price",
+     "url": "https://finance.yahoo.com/quote/GL1.AX/"
+    },
+    {
+     "what": "Cash",
+     "url": "https://6ix.com/news/annual-report-to-shareholders-252"
+    }
+   ],
+   "note": "",
+   "short": "GL1"
+  },
+  {
+   "id": "li-a11",
+   "commodity": "spodumene",
+   "kind": "trading",
+   "name": "Atlantic Lithium",
+   "ticker": "A11",
+   "project": "Ewoyaa",
+   "country": "Ghana",
+   "stage": "fs",
+   "stageText": "DFS",
+   "date": null,
+   "ev": 184.9,
+   "nav": 607.5,
+   "pnav": 0.3043,
+   "studyPriceText": "US$1,587/t FOB Ghana, life of mine",
+   "studyRate": 8,
+   "defaultIn": false,
+   "outReason": "Under a takeover offer: trades at the offer price",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://static1.squarespace.com/static/61711d27ed0db12cacbcfb5a/t/649d3f851c02121fcf7bffcd/1688027016483/2023.06.29+-+Project+Update+-+Ewoyaa+Definitive+Feasibility+Study+(ASX).pdf"
+    },
+    {
+     "what": "Share price",
+     "url": "https://au.finance.yahoo.com/quote/A11.AX/"
+    },
+    {
+     "what": "Cash",
+     "url": "https://www.investegate.co.uk/announcement/rns/atlantic-lithium-limited-npv-di---all/quarterly-activities-and-cash-flow-report/9842348"
+    }
+   ],
+   "note": "",
+   "short": "A11"
+  },
+  {
+   "id": "li-pmet",
+   "commodity": "spodumene",
+   "kind": "trading",
+   "name": "PMET Resources",
+   "ticker": "PMET",
+   "project": "Shaakichiuwaanaan",
+   "country": "Canada",
+   "stage": "fs",
+   "stageText": "FS (updated)",
+   "date": "2026-11-26",
+   "ev": 209.2,
+   "nav": 3723.0,
+   "pnav": 0.0562,
+   "studyPriceText": "US$1,788/t SC5.5 FOB Quebec",
+   "studyRate": 8,
+   "defaultIn": true,
+   "outReason": "",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://www.newswire.ca/news-releases/pmet-resources-delivers-enhanced-cv5-lithium-tantalum-feasibility-study-869908836.html"
+    },
+    {
+     "what": "Share price",
+     "url": "https://money.tmx.com/en/quote/PMET"
+    },
+    {
+     "what": "Cash",
+     "url": "https://kalkinemedia.com/au/news/announcements/pmet-resources-reports-c45-million-comprehensive-loss-for-h1-2026-ending-september-30"
+    }
+   ],
+   "note": "",
+   "short": "PMET"
+  },
+  {
+   "id": "li-cre",
+   "commodity": "spodumene",
+   "kind": "trading",
+   "name": "Critical Elements",
+   "ticker": "CRE",
+   "project": "Rose",
+   "country": "Canada",
+   "stage": "fs",
+   "stageText": "FS",
+   "date": null,
+   "ev": 30.2,
+   "nav": 2200.0,
+   "pnav": 0.0137,
+   "studyPriceText": "US$2,162/t chemical grade, life of mine",
+   "studyRate": 8,
+   "defaultIn": true,
+   "outReason": "",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://www.cecorp.ca/en/critical-elements-lithium-announces-new-positive-feasibility-study-for-the-rose-lithium-project-generating-an-after-tax-npv8-of-us2-2b-and-an-after-tax-irr-of-65-7/"
+    },
+    {
+     "what": "Share price",
+     "url": "https://finance.yahoo.com/quote/CRE.V/"
+    },
+    {
+     "what": "Cash",
+     "url": "https://www.fool.com/quote/tsxv/cre/"
+    }
+   ],
+   "note": "",
+   "short": "CRE"
+  },
+  {
+   "id": "li-dli",
+   "commodity": "spodumene",
+   "kind": "trading",
+   "name": "Delta Lithium",
+   "ticker": "DLI",
+   "project": "Mt Ida",
+   "country": "Australia",
+   "stage": "scoping",
+   "stageText": "Scoping",
+   "date": "2026-11-23",
+   "ev": 32.2,
+   "nav": 538.5,
+   "pnav": 0.0599,
+   "studyPriceText": null,
+   "studyRate": 8,
+   "defaultIn": false,
+   "outReason": "Scoping study only",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://smallcaps.com.au/article/delta-lithium-estimates-dollar748m-net-present-value-in-mt-ida-scoping-study"
+    },
+    {
+     "what": "Share price",
+     "url": "https://kalkinemedia.com/au/stocks/lithium/new-chapter-does-delta-lithiums-asxdli-mt-ida-study-change-the-game"
+    },
+    {
+     "what": "Cash",
+     "url": "https://www.tipranks.com/news/company-announcements/delta-lithium-corporate-presentation-lists-capital-structure-and-shareholders"
+    }
+   ],
+   "note": "",
+   "short": "DLI"
+  },
+  {
+   "id": "li-lth",
+   "commodity": "spodumene",
+   "kind": "trading",
+   "name": "Lithium Ionic",
+   "ticker": "LTH",
+   "project": "Bandeira",
+   "country": "Brazil",
+   "stage": "fs",
+   "stageText": "DFS (updated)",
+   "date": null,
+   "ev": 48.2,
+   "nav": 1450.0,
+   "pnav": 0.0332,
+   "studyPriceText": "Fastmarkets long-term forecast (wording unclear: verify)",
+   "studyRate": 8,
+   "defaultIn": true,
+   "outReason": "",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://www.globenewswire.com/news-release/2025/09/17/3151503/0/en/Lithium-Ionic-Announces-Definitive-Feasibility-Study-Results-for-Bandeira-Lithium-Project-Minas-Gerais-Brazil.html"
+    },
+    {
+     "what": "Share price",
+     "url": "https://finance.yahoo.com/quote/LTH.V/"
+    },
+    {
+     "what": "Cash",
+     "url": "https://www.roic.ai/quote/TSXV-LTH/statistics"
+    }
+   ],
+   "note": "",
+   "short": "LTH"
+  },
+  {
+   "id": "li-atlx",
+   "commodity": "spodumene",
+   "kind": "trading",
+   "name": "Atlas Lithium",
+   "ticker": "ATLX",
+   "project": "Neves",
+   "country": "Brazil",
+   "stage": "fs",
+   "stageText": "DFS",
+   "date": "2026-11-20",
+   "ev": 13.2,
+   "nav": 539.0,
+   "pnav": 0.0245,
+   "studyPriceText": null,
+   "studyRate": null,
+   "defaultIn": true,
+   "outReason": "",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://www.atlas-lithium.com/news/atlas-lithiums-neves-project-completes-definitive-feasibility-study-estimating-145-irr-and-11-month-payback/"
+    },
+    {
+     "what": "Share price",
+     "url": "https://robinhood.com/us/en/stocks/ATLX/"
+    },
+    {
+     "what": "Cash",
+     "url": "https://tickerstat.com/ATLX/cash-and-equivalents"
+    }
+   ],
+   "note": "",
+   "short": "ATLX"
+  },
+  {
+   "id": "li-tk-gl1",
+   "commodity": "spodumene",
+   "kind": "takeover",
+   "name": "Global Lithium",
+   "acquirer": "Titan Australia Mining",
+   "ticker": "GL1",
+   "project": "Manna",
+   "country": "Australia",
+   "stage": "fs",
+   "stageText": "DFS",
+   "date": "2026-09",
+   "ev": 220.9,
+   "nav": 680.8,
+   "pnav": 0.3244,
+   "note": "Offer equity AUD 333M; EV at the offer over attributable NAV",
+   "src": [
+    {
+     "what": "Offer",
+     "url": "https://kalkinemedia.com/au/news/announcements/global-lithium-resources-agrees-to-333-million-acquisition-by-titan-at-a115-per-share"
+    },
+    {
+     "what": "NPV",
+     "url": "https://www.listcorp.com/asx/gl1/global-lithium-resources-limited/news/manna-nova-integration-study-increases-post-tax-npv-by-100-percentage-3406509.html"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "GL1"
+  },
+  {
+   "id": "li-tk-a11",
+   "commodity": "spodumene",
+   "kind": "takeover",
+   "name": "Atlantic Lithium",
+   "acquirer": "Huayou",
+   "ticker": "A11",
+   "project": "Ewoyaa",
+   "country": "Ghana",
+   "stage": "fs",
+   "stageText": "DFS",
+   "date": "2026",
+   "ev": 204.5,
+   "nav": 607.5,
+   "pnav": 0.3366,
+   "note": "Offer equity USD 210M; EV at the offer over attributable NAV",
+   "src": [
+    {
+     "what": "Offer",
+     "url": "https://www.skillings.net/atlantic-lithium-awaits-clearances-for-210m-huayou-takeover/"
+    },
+    {
+     "what": "NPV",
+     "url": "https://static1.squarespace.com/static/61711d27ed0db12cacbcfb5a/t/649d3f851c02121fcf7bffcd/1688027016483/2023.06.29+-+Project+Update+-+Ewoyaa+Definitive+Feasibility+Study+(ASX).pdf"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "A11"
+  },
+  {
+   "id": "au-stn",
+   "commodity": "gold",
+   "kind": "trading",
+   "name": "Saturn Metals",
+   "ticker": "ASX: STN",
+   "project": "Apollo Hill",
+   "country": "Australia",
+   "stage": "pfs",
+   "stageText": "PFS (DFS in progress)",
+   "date": null,
+   "ev": 161.0,
+   "nav": 645.2,
+   "pnav": 0.2496,
+   "studyPrice": 2851.4,
+   "studyPriceText": "A$4,300/oz",
+   "studyRate": 8,
+   "defaultIn": true,
+   "outReason": "",
+   "note": "EV AUD 353.5M cap less cash plus debt, x 0.663113; NAV A$973M x 100% ownership",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://discoveryalert.com.au/saturn-metals-q4-2025-results-pfs-milestone/"
+    },
+    {
+     "what": "Cash",
+     "url": "https://6ix.com/news/quarterly-activities-and-cashflow-report-357"
+    }
+   ],
+   "short": "STN"
+  },
+  {
+   "id": "au-aar",
+   "commodity": "gold",
+   "kind": "trading",
+   "name": "Astral Resources",
+   "ticker": "ASX: AAR",
+   "project": "Mandilla",
+   "country": "Australia",
+   "stage": "pfs",
+   "stageText": "PFS (Jun 2025); DFS in progress",
+   "date": "2026-11-02",
+   "ev": 128.0,
+   "nav": 928.4,
+   "pnav": 0.1379,
+   "studyPrice": 2818.2,
+   "studyPriceText": "A$4,250/oz",
+   "studyRate": null,
+   "defaultIn": true,
+   "outReason": "",
+   "note": "EV AUD 252.0M cap less cash plus debt, x 0.663113; NAV A$1,400M x 100% ownership",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://www.proactiveinvestors.com/companies/news/1096038/astral-resources-builds-momentum-at-mandilla-during-june-quarter-as-drilling-resource-growth-and-dfs-work-advance-1096038.html"
+    },
+    {
+     "what": "Cash",
+     "url": "https://www.tipranks.com/news/company-announcements/astral-resources-advances-mandilla-dfs-and-boosts-wa-gold-portfolio"
+    }
+   ],
+   "short": "AAR"
+  },
+  {
+   "id": "au-tcg",
+   "commodity": "gold",
+   "kind": "trading",
+   "name": "Turaco Gold",
+   "ticker": "ASX: TCG",
+   "project": "Afema",
+   "country": "Côte d'Ivoire",
+   "stage": "pfs",
+   "stageText": "PFS (Jun 2026); DFS targeted Q2 2027",
+   "date": "2026-10-26",
+   "ev": 459.6,
+   "nav": 1188.8,
+   "pnav": 0.3866,
+   "studyPrice": 3000.0,
+   "studyPriceText": "US$3,000/oz",
+   "studyRate": 5,
+   "defaultIn": true,
+   "outReason": "",
+   "note": "EV AUD 740.5M cap less cash plus debt, x 0.663113; NAV US$1,486M x 80% ownership",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://www.miningweekly.com/article/pfs-confirms-compelling-economics-of-turacos-cte-divoire-project-2026-06-17"
+    },
+    {
+     "what": "Cash",
+     "url": "https://www.listcorp.com/asx/tcg/turaco-gold-limited/news/turaco-to-consolidate-afema-ownership-3427930.html"
+    }
+   ],
+   "short": "TCG"
+  },
+  {
+   "id": "au-ff",
+   "commodity": "gold",
+   "kind": "trading",
+   "name": "First Mining Gold",
+   "ticker": "TSX: FF",
+   "project": "Springpole",
+   "country": "Canada",
+   "stage": "pfs",
+   "stageText": "PFS (Nov 2025); FS commenced",
+   "date": "2026-11-24",
+   "ev": 463.5,
+   "nav": 2100.0,
+   "pnav": 0.2207,
+   "studyPrice": 3100.0,
+   "studyPriceText": "US$3,100/oz",
+   "studyRate": 5,
+   "defaultIn": true,
+   "outReason": "",
+   "note": "EV CAD 737.8M cap less cash plus debt, x 0.7026; NAV US$2,100M x 100% ownership",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://www.firstmininggold.com/_resources/news/nr-20251118.pdf"
+    },
+    {
+     "what": "Market cap",
+     "url": "https://money.tmx.com/en/quote/FF"
+    },
+    {
+     "what": "Cash",
+     "url": "https://www.stocktitan.net/news/FFMGF/first-mining-announces-2026-third-quarter-financial-results-and-yt459vzq3hbd.html"
+    }
+   ],
+   "short": "FF"
+  },
+  {
+   "id": "au-tlg",
+   "commodity": "gold",
+   "kind": "trading",
+   "name": "Troilus Mining",
+   "ticker": "TSX: TLG",
+   "project": "Troilus",
+   "country": "Canada",
+   "stage": "fs",
+   "stageText": "Updated NI 43-101 report (Sep 2026, Basic Engineering); fina",
+   "date": null,
+   "ev": 369.0,
+   "nav": 3200.0,
+   "pnav": 0.1153,
+   "studyPrice": 3600.0,
+   "studyPriceText": "US$3,600/oz",
+   "studyRate": 5,
+   "defaultIn": true,
+   "outReason": "",
+   "note": "EV CAD 638.2M cap less cash plus debt, x 0.7026; NAV US$3,200M x 100% ownership",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://www.stocktitan.net/news/CHXMF/troilus-reports-updated-technical-report-following-completion-of-roq95pzp1h8v.html"
+    },
+    {
+     "what": "Market cap",
+     "url": "https://ca.finance.yahoo.com/quote/TLG.TO/"
+    },
+    {
+     "what": "Cash",
+     "url": "https://www.troilusmining.com/_resources/financials/MDA-Q3-2026.pdf?v=100201"
+    }
+   ],
+   "short": "TLG"
+  },
+  {
+   "id": "au-tk-auc",
+   "commodity": "gold",
+   "kind": "takeover",
+   "name": "Ausgold",
+   "acquirer": "OceanaGold",
+   "ticker": "ASX: AUC",
+   "project": "Katanning",
+   "country": "Australia",
+   "stage": "fs",
+   "stageText": "DFS (updated Dec 2025)",
+   "date": "2026-08",
+   "ev": null,
+   "nav": 681.7,
+   "pnav": 0.75,
+   "note": "Offer equity value A$776M at announcement over the A$1,028M NPV5 at A$4,300/oz (equity basis, not EV)",
+   "src": [
+    {
+     "what": "Offer",
+     "url": "https://oceanagold.com/news/oceanagold-announces-acquisition-of-ausgold"
+    },
+    {
+     "what": "NPV",
+     "url": "https://api.investi.com.au/api/announcements/auc/fe121bfd-e09.pdf"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "AUC"
+  },
+  {
+   "id": "cu-hch",
+   "commodity": "copper",
+   "kind": "trading",
+   "name": "Hot Chili",
+   "ticker": "ASX: HCH",
+   "project": "Costa Fuego",
+   "country": "Chile",
+   "stage": "pfs",
+   "stageText": "PFS (Mar 2025); revised PFS under way",
+   "date": "2026-11-16",
+   "ev": 148.4,
+   "nav": 1200.0,
+   "pnav": 0.124,
+   "studyPrice": 4.3,
+   "studyPriceText": "US$4.3/lb",
+   "studyRate": 8,
+   "note": "",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://www.prnewswire.com/news-releases/hot-chili-announces-pfs--maiden1-mineral-reserve2-for-the-costa-fuego-cu-au-project-302412863.html"
+    },
+    {
+     "what": "Share price",
+     "url": "https://www.investing.com/equities/hot-chili-f"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "HCH"
+  },
+  {
+   "id": "cu-la",
+   "commodity": "copper",
+   "kind": "trading",
+   "name": "Los Andes Copper",
+   "ticker": "TSXV: LA",
+   "project": "Vizcachitas",
+   "country": "Chile",
+   "stage": "pfs",
+   "stageText": "PFS (Feb 2023)",
+   "date": "2026-11-11",
+   "ev": 246.3,
+   "nav": 2776.0,
+   "pnav": 0.089,
+   "studyPrice": 3.7,
+   "studyPriceText": "US$3.68/lb",
+   "studyRate": 8,
+   "note": "",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://losandescopper.com/news/2023/los-andes-copper-announces-positive-pfs-for-vizcachitas-with-a-us-2.77-billion-post-tax-npv-and-24-irr/"
+    },
+    {
+     "what": "Share price",
+     "url": "https://www.investing.com/equities/los-andes-copper-ltd"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "LA"
+  },
+  {
+   "id": "cu-hi",
+   "commodity": "copper",
+   "kind": "trading",
+   "name": "Highland Copper",
+   "ticker": "TSXV: HI",
+   "project": "Copperwood",
+   "country": "United States",
+   "stage": "fs",
+   "stageText": "FS (Mar 2023); fully permitted, construction decision pendin",
+   "date": "2026-11-13",
+   "ev": 49.6,
+   "nav": 168.0,
+   "pnav": 0.295,
+   "studyPrice": 4.0,
+   "studyPriceText": "US$4.02/lb",
+   "studyRate": 8,
+   "note": "",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://www.highlandcopper.com/news/23-03-06-news/"
+    },
+    {
+     "what": "Share price",
+     "url": "https://money.tmx.com/en/quote/HI"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "HI"
+  },
+  {
+   "id": "cu-wrn",
+   "commodity": "copper",
+   "kind": "trading",
+   "name": "Western Copper and Gold",
+   "ticker": "TSX: WRN",
+   "project": "Casino",
+   "country": "Canada",
+   "stage": "fs",
+   "stageText": "FS (Jun 2022); in Yukon assessment (ESE Statement submitted ",
+   "date": "2026-11-24",
+   "ev": 174.8,
+   "nav": 1650.2,
+   "pnav": 0.106,
+   "studyPrice": 3.6,
+   "studyPriceText": "US$3.6/lb",
+   "studyRate": 8,
+   "note": "",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://www.westerncopperandgold.com/news-and-resources/news-release/western-copper-and-gold-announces-positive-feasibility-on-casino/"
+    },
+    {
+     "what": "Share price",
+     "url": "https://robinhood.com/us/en/stocks/WRN/"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "WRN"
+  },
+  {
+   "id": "cu-cvv",
+   "commodity": "copper",
+   "kind": "trading",
+   "name": "Caravel Minerals",
+   "ticker": "ASX: CVV",
+   "project": "Caravel",
+   "country": "Australia",
+   "stage": "pfs",
+   "stageText": "PFS (2022, updated 2023); DFS due Q4 2026",
+   "date": "2026-11-06",
+   "ev": 51.4,
+   "nav": 1079.9,
+   "pnav": 0.048,
+   "studyPrice": null,
+   "studyPriceText": null,
+   "studyRate": 7,
+   "note": "Caravel: pre-tax NPV",
+   "src": [
+    {
+     "what": "NPV",
+     "url": "https://caravelminerals.com.au/wp-content/uploads/2023/01/CaravelMineralsCVVPFSUpdate.pdf"
+    },
+    {
+     "what": "Share price",
+     "url": "https://www.investing.com/equities/caravel-minerals-ltd"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "CVV"
+  },
+  {
+   "id": "cu-tk-solg",
+   "commodity": "copper",
+   "kind": "takeover",
+   "name": "SolGold",
+   "acquirer": "Jiangxi Copper",
+   "ticker": "LSE: SOLG",
+   "project": "Cascabel",
+   "country": "Ecuador",
+   "stage": "pfs",
+   "stageText": "PFS",
+   "date": "2026-03",
+   "ev": 1200.0,
+   "nav": 3200.0,
+   "pnav": 0.375,
+   "studyPrice": 3.9,
+   "studyRate": 8,
+   "note": "Scheme effective 4 Mar 2026 at 28p a share",
+   "src": [
+    {
+     "what": "Deal",
+     "url": "https://www.investegate.co.uk/announcement/rns/solgold--solg/recommended-acquisition-of-solgold-plc/9318552"
+    },
+    {
+     "what": "NPV",
+     "url": "https://solgold.com/solgold-plc-announces-completion-of-new-cascabel-pre-feasibility-study/"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "SOLG"
+  },
+  {
+   "id": "cu-tk-nwc",
+   "commodity": "copper",
+   "kind": "takeover",
+   "name": "New World Resources",
+   "acquirer": "Central Asia Metals",
+   "ticker": "ASX: NWC",
+   "project": "Antler",
+   "country": "United States",
+   "stage": "pfs",
+   "stageText": "PFS",
+   "date": "2025-05",
+   "ev": 119.0,
+   "nav": 498.0,
+   "pnav": 0.239,
+   "studyPrice": null,
+   "studyRate": 7,
+   "note": "Agreed at A$0.05 a share (announced May 2025)",
+   "src": [
+    {
+     "what": "Deal",
+     "url": "https://www.investegate.co.uk/announcement/rns/central-asia-metals--caml/proposed-acquisition-of-new-world-resources-/8888759"
+    },
+    {
+     "what": "NPV",
+     "url": "https://www.globalminingreview.com/mining/23052025/caml-to-acquire-new-world-resources/"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "NWC"
+  },
+  {
+   "id": "cu-tk-alta",
+   "commodity": "copper",
+   "kind": "takeover",
+   "name": "Alta Copper",
+   "acquirer": "Fortescue",
+   "ticker": "TSX: ATCU",
+   "project": "Cañariaco",
+   "country": "Peru",
+   "stage": "scoping",
+   "stageText": "PEA",
+   "date": "2026",
+   "ev": 101,
+   "nav": null,
+   "pnav": 0.04,
+   "note": "Equity value US$101M, about 0.04x its PEA NPV",
+   "src": [
+    {
+     "what": "What Drives Mining Project Value (Ren and Patel, Nov 2026), p. on copper deals",
+     "url": ""
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "ATCU"
+  },
+  {
+   "id": "cu-dl-alta",
+   "commodity": "copper",
+   "kind": "deal",
+   "name": "Alta Copper",
+   "acquirer": "Fortescue",
+   "project": "Cañariaco (2.0 Bt)",
+   "country": "Peru",
+   "stage": "scoping",
+   "date": "2026",
+   "ev": 101,
+   "perUnit": 0.006,
+   "perUnitText": "0.6¢/lb CuEq",
+   "note": "Equity value over contained copper equivalent",
+   "src": [
+    {
+     "what": "What Drives Mining Project Value (Ren and Patel, Nov 2026), p. on copper deals",
+     "url": ""
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Alta"
+  },
+  {
+   "id": "cu-dl-solg",
+   "commodity": "copper",
+   "kind": "deal",
+   "name": "SolGold",
+   "acquirer": "Jiangxi Copper",
+   "project": "Cascabel (3.6 Bt)",
+   "country": "Ecuador",
+   "stage": "pfs",
+   "date": "2026-03",
+   "ev": 1200,
+   "perUnit": 0.03,
+   "perUnitText": "3.0¢/lb CuEq",
+   "note": "Equity value over contained copper equivalent",
+   "src": [
+    {
+     "what": "What Drives Mining Project Value (Ren and Patel, Nov 2026), p. on copper deals",
+     "url": ""
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "SolGold"
+  },
+  {
+   "id": "li-dl-latin",
+   "commodity": "spodumene",
+   "kind": "deal",
+   "name": "Latin Resources",
+   "acquirer": "Pilbara Minerals",
+   "project": "Salinas (Colina and Fog's Block deposits)",
+   "country": "Brazil",
+   "stage": null,
+   "date": "2024-08",
+   "ev": 370,
+   "perUnit": 150,
+   "perUnitText": "US$150/t LCE",
+   "res": 2382686,
+   "defaultIn": true,
+   "outReason": "",
+   "note": "Stated: EV/resource from BMO's analyst. Derived check: US$370M equity consideration / 2.383 Mt LCE = US$155/t. Stifel's figure was US$152/t LCE (search summary).",
+   "src": [
+    {
+     "what": "Deal",
+     "url": "https://www.streetwisereports.com/article/2024/09/20/acquisition-has-other-brazil-lithium-cos-wondering-whos-next.html"
+    }
+   ],
+   "short": "Latin"
+  },
+  {
+   "id": "li-dl-leo",
+   "commodity": "spodumene",
+   "kind": "deal",
+   "name": "Leo Lithium",
+   "acquirer": "Ganfeng Lithium",
+   "project": "Goulamina",
+   "country": "Mali",
+   "stage": "build",
+   "date": "2024-05",
+   "ev": 856.7,
+   "perUnit": 120.3,
+   "perUnitText": "US$120/t LCE",
+   "res": 7122240,
+   "defaultIn": true,
+   "outReason": "",
+   "note": "Derived. 100% basis = US$342.7M / 40% = US$856.75M; / 7.12 Mt LCE = US$120/t. Caveat: Mali's state stake was reported likely to rise from 20% to 30%, plus 5% to a local entity, so the 100%-equivalent value is approximate",
+   "src": [
+    {
+     "what": "Deal",
+     "url": "https://www.marketscreener.com/quote/stock/LEO-LITHIUM-137604526/news/GFL-International-Co-Ltd-executed-Binding-Sale-and-Purchase-Agreement-to-acquire-remaining-40-st-46672987/"
+    }
+   ],
+   "short": "Leo"
+  },
+  {
+   "id": "li-dl-liontown",
+   "commodity": "spodumene",
+   "kind": "deal",
+   "name": "Liontown Resources",
+   "acquirer": "Albemarle",
+   "project": "Kathleen Valley",
+   "country": "Australia",
+   "stage": "build",
+   "date": "2023-09",
+   "ev": 4300,
+   "perUnit": 796.0,
+   "perUnitText": "US$796/t LCE",
+   "res": 5401032,
+   "defaultIn": false,
+   "outReason": "Failed bid at the 2023 price peak",
+   "note": "Derived: US$4,300M equity value / 5.40 Mt LCE. This was a FAILED bid at the 2023 price peak, so treat it as an upper outlier.",
+   "src": [
+    {
+     "what": "Deal",
+     "url": "https://investors.albemarle.com/news-and-events/news/news-details/2023/Albemarle-confirms-non-binding-agreement-to-acquire-Liontown/default.aspx"
+    }
+   ],
+   "short": "Liontown"
+  }
+ ]
+}

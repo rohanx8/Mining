@@ -1,6 +1,6 @@
 # Mining Risk Explorer
 
-A calculator for a rough deal price on a mining project: lithium (spodumene), gold or copper concentrate. It is built for small-cap funds, private equity and investment banks. Enter what you know about the deposit and the company. Blank inputs take a typical value from published studies where the studies give one; ten standard risk settings take their share of the value. A football field then sets the DCF beside what listed peers trade at, what takeovers paid and what deals paid per unit of resource. Move the drivers (price, capex, operating cost, recovery, grade, delay, discount rate) and watch the value change.
+A calculator for a rough deal price on a mining project: lithium (spodumene), gold or copper concentrate. It is built for small-cap funds, private equity and investment banks. Enter what you know about the deposit and the company. Blank inputs take a typical value from published studies where the studies give one; ten standard risk settings take their share of the value. A football field then sets the DCF beside what listed peers trade at, what takeovers paid and what deals paid per unit of resource; the Comps tab shows each peer and deal, what drives its multiple, and lets you choose which count. Move the drivers (price, capex, operating cost, recovery, grade, delay, discount rate) and watch the value change.
 
 The engine is tested against three published feasibility studies, and it reconciles to the Tongon gold mine's spreadsheet to the cent. Those tests run under **Checks** at the foot of the page.
 
@@ -8,19 +8,21 @@ Everything lives in one file, `index.html`: inline CSS and JavaScript, SVG chart
 
 ## The page
 
-One page, no tabs.
+Four tabs under the value bar: **Overview** (the answer), **Inputs** (your assumptions), **DCF** (the risks, scenarios, sensitivities and cash flow) and **Comps** (the market's view). On a laptop the tabs sit in the header; on a tablet, on a row of their own; on a phone, along the bottom of the screen, where a thumb reaches them. The value bar stays at the top on every tab, so an edit on the Inputs tab shows its effect at once. Arrow keys, Home and End move between the tabs; the page remembers the tab you were on, and a link can open one (`#overview`, `#inputs`, `#dcf`, `#comps`). The football field's method names lead to the tab behind them.
 
 | Part | What it does |
 |---|---|
 | **Value bar** (stays at the top) | Owner's NPV after risks, NPV before risks, IRR and the breakeven price after risks. NPV after risks is the most you could pay at your rate, country risk included. With a scenario on, the bar shows the change against your inputs. |
 | **Start from** | Loads a published study (Manna DFS, Ewoyaa DFS or Finniss DFS) or a blank new deposit, priced today: a study dated 2024 or earlier comes with its costs at November 2025 prices, and Ewoyaa takes Ghana's current royalty and free carry. A message says so and offers **Undo** for ten seconds. |
-| **Inputs** (left on a laptop, first on a phone) | Eight folding groups: Deposit (with the commodity), Mine plan, Processing, Haulage and sales, Fiscal, Capital, Price and rate, Company and deal. Each shows a one-line summary when folded. A blank field uses the value shown in grey; a box that says *enter* has no typical value and needs your figure. |
-| **Key numbers** | Output, mine life, C1 (gold: cash cost) and AISC, breakeven price after risks, payback year, value ÷ capex, and the resource with value per unit of it, in each commodity's units (lithium: kt and LCE, US$/t; gold: koz, US$/oz, Moz; copper: kt of payable copper, US$/lb, Mt Cu). **Download** saves an Excel workbook with live formulas, a one-page PDF memo or a CSV. |
-| **Deal price** | Equity value after and before risks, the funding gap and a fully funded value per share, market cap, price ÷ value, EV per unit of resource, and a football field of methods with the market cap marked. |
-| **Risks** | Ten standard risks, each a slider from Low (left) through Medium to High (right) in quarter steps, nine positions in all. In bold next to each title: the figure it gives this project now (for example capex US$368M, 9 mo late). At the slider ends: the figure at Low and at High. On the right: what it takes. The amounts add up to the gap between value before and after risks. |
-| **Scenarios** | Seven sliders that each move one driver on top of your inputs. In bold next to each title: the figure the model uses now (the long-term price, the capex, and so on). At the slider ends: the figure at each end of its range. On the right: what that move is worth. The value bar updates while a slider moves. |
-| **Sensitivities** | The eight inputs that move value most when each moves ±10% on its own, as a tornado, centred on the scenario case. **Full view** opens every input, any one sensitivity across its range, and price × capex, each with a table. Every risk and scenario row has a chart button that opens its own chart and table. |
-| **Annual cash flow** | The year-by-year model, after or before risks. |
+| **Inputs** tab (two columns on a laptop) | Eight folding groups: Deposit (with the commodity), Mine plan, Processing, Haulage and sales, Fiscal, Capital, Price and rate, Company and deal. Each shows a one-line summary when folded. A blank field uses the value shown in grey; a box that says *enter* has no typical value and needs your figure. |
+| **Overview: Key numbers** | Output, mine life, C1 (gold: cash cost) and AISC, breakeven price after risks, payback year, value ÷ capex, and the resource with value per unit of it, in each commodity's units (lithium: kt and LCE, US$/t; gold: koz, US$/oz, Moz; copper: kt of payable copper, US$/lb, Mt Cu). **Download** saves an Excel workbook with live formulas, a one-page PDF memo or a CSV. |
+| **Overview: Deal price** | Equity value after and before risks, the funding gap and a fully funded value per share, market cap, price ÷ value, EV per unit of resource, and a football field of methods with the market cap marked. |
+| **Overview: What moves the value** | The three risks that take most value and the three inputs that swing it most when each moves ±10%, with a link to the DCF tab. |
+| **DCF: Risks** | Ten standard risks, each a slider from Low (left) through Medium to High (right) in quarter steps, nine positions in all. In bold next to each title: the figure it gives this project now (for example capex US$368M, 9 mo late). At the slider ends: the figure at Low and at High. On the right: what it takes. The amounts add up to the gap between value before and after risks. |
+| **DCF: Scenarios** | Seven sliders that each move one driver on top of your inputs. In bold next to each title: the figure the model uses now (the long-term price, the capex, and so on). At the slider ends: the figure at each end of its range. On the right: what that move is worth. The value bar updates while a slider moves. |
+| **DCF: Sensitivities** | The eight inputs that move value most when each moves ±10% on its own, as a tornado, centred on the scenario case. **Full view** opens every input, any one sensitivity across its range, and price × capex, each with a table. Every risk and scenario row has a chart button that opens its own chart and table. |
+| **DCF: Annual cash flow** | The year-by-year model, after or before risks. |
+| **Comps** tab | Trading peers (listed developers' EV ÷ their attributable study NPV), takeovers (the offer's value ÷ the target's NPV) and deals per unit of resource. For each: the value it implies for your project (the middle half of the comparables you tick), a chart of each multiple against a driver of value (study stage, country risk premium, project size or date) with your project marked, and a table with each comparable's figures, study basis and sources. Tick or untick a row and the Overview's football field follows. NPV multiples apply to your study NPV, the basis peers are quoted on, or to the calculator's value before risks. |
 | **Data** and **Checks** (footer) | The typical values with their ranges and study pages, the other data sources and the assumptions; and the checks that test the engine. |
 
 Explanations sit behind the small **i** buttons rather than on the page. An input's **i** gives what it means, its typical value and range, and a **Sources** link to the study pages behind it. A risk's **i** gives its plain question, what each level does and why it starts where it does.
@@ -201,6 +203,8 @@ Gold fiscal presets: Western Australia (2.5% of royalty value, tax 30%), New Sou
 
 - `data/research/`: the raw research, one JSON file per question (lithium, gold and copper developers' market data; gold and copper studies and unit costs; fiscal terms; discount-rate norms, deals and decks). Every value carries the URL and quote a web search returned, marked `"via": "search"`.
 - `data/studies/G02.json`, `G03.json`, `G07.json`, `C07.json`: the four uploaded reports, extracted page by page (value, unit, page and quote; derived figures show their working; a flags list records each report's own inconsistencies).
+- `data/comps.json`: the comparables behind the Comps tab (listed developers, takeovers and deals per unit of resource, with each one's EV, NAV, multiple, stage, country, study basis and sources), built from `data/research/` by `tools/compile_comps.py` and embedded in the page by `tools/embed_comps.py`. Alta Copper and SolGold come from *What Drives Mining Project Value*.
+- `docs/data-pack-prompt.md`: a prompt for a browser-enabled chat that downloads the next data pack (price history, build outcomes, Copperwood, deal documents with their independent experts' reports, mining laws, and the comps pack of resource statements, quarterlies and a dated share-price snapshot).
 - `data/gold_typicals.json`, `data/copper_typicals.json`: built from both by `tools/compile_typicals_au_cu.py` and embedded in the page by `tools/embed_typicals_au_cu.py`.
 
 ## Valuation engine
@@ -261,7 +265,7 @@ Tropicana checks: year-1 production is 420 koz (target 400–430). Year-1 AISC i
 
 ### Running the checks
 
-- In the app: **Checks** in the footer. The two gold mines are test cases only: the engine must rebuild their spreadsheet and published figures before it values a project. There are 89 checks:
+- In the app: **Checks** in the footer. The two gold mines are test cases only: the engine must rebuild their spreadsheet and published figures before it values a project. There are 94 checks:
   - the Tongon spreadsheet match: 15 cases, the 20-cell grid, FCF by year and AISC
   - the brief's Tongon targets
   - the seven studies (three lithium, three gold, one copper), each within ±20% of its published NPV
@@ -272,7 +276,8 @@ Tropicana checks: year-1 production is 420 koz (target 400–430). Year-1 AISC i
   - each asset's value ladder adding up from in-situ value to risk-adjusted value
   - 672 model runs with no NaN and no negative production
   - a risk change and a what-if move each updating the value and the sensitivities
-  - a horizontal-overflow check at the current width
+  - the comparables: the default picks reproduce the multiples the deal price used before the Comps tab; every comparable has a source, a country with a risk premium and a multiple; unticking a peer moves the range and the deal price follows; NPV multiples can apply to value before risks; every chart draws for every commodity and driver
+  - a horizontal-overflow check at the current width, on every tab
 - Headless: `node tools/run-checks.js 375` (or `1280`). This needs Playwright and Chromium, and exits non-zero if any check fails.
 
 ## Ideas adapted from the posters

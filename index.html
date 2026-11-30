@@ -96,9 +96,13 @@ select.c-start { margin-left: auto; flex: none; min-height: 36px; padding: 4px 8
 .c-delta:empty { display: none; }
 
 /* ---------- Layout ---------- */
-main.c-main { display: grid; gap: 16px; padding-block: 16px 24px; }
-@media (min-width: 980px) { main.c-main { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
-.c-inputs, .c-tinker { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+main.c-main { padding-block: 16px 24px; }
+.c-ov, .c-inputs, .c-tinker, .c-comps, .c-col, .c-dcf2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; min-width: 0; }
+@media (min-width: 980px) {
+  .c-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .c-ov { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; }
+}
+@media (min-width: 1100px) { .c-dcf2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; min-width: 0; }
 .c-ph { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 .c-ph h2, details.c-cash > summary h2 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
@@ -299,6 +303,60 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
   input.c-range::-webkit-slider-thumb { margin-top: -12px; }
   input.lvl::-moz-range-thumb, input.c-range::-moz-range-thumb { width: 28px; height: 28px; }
 }
+/* ---------- Tabs: in the header on a laptop, along the bottom on a phone ---------- */
+.c-tabs { flex: 1; display: flex; justify-content: center; min-width: 0; }
+.c-tabs [role="tablist"] { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface-2); }
+.c-tabs [role="tab"] { min-height: 34px; padding: 4px 14px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); font-size: 13.5px; font-weight: 650; cursor: pointer; white-space: nowrap; }
+.c-tabs [role="tab"]:hover { color: var(--ink); }
+.c-tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgba(0, 0, 0, .06); }
+@media (max-width: 999px) and (min-width: 641px) {
+  .c-top { flex-wrap: wrap; }
+  .c-tabs { order: 3; flex-basis: 100%; justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .c-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 6px max(10px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)); background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -2px 10px rgba(0, 0, 0, .06); }
+  .c-tabs [role="tablist"] { flex: 1; }
+  .c-tabs [role="tab"] { flex: 1; min-height: 42px; padding: 4px 6px; font-size: 14px; }
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-bottom: 76px; }
+  .c-toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+}
+/* ---------- Overview and Comps ---------- */
+.c-ov > .c-col:last-child .c-kn { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.c-mv-h { margin: 8px 0 2px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.c-mv { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.c-mv li { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; border-bottom: 1px solid var(--line); padding: 3px 0; }
+.c-mv li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.c-mv b.neg { color: var(--bad-ink); }
+.c-cmp-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 8px; }
+.c-cmp-ctl .c-ctl-k { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-right: 6px; }
+.c-cmp-ctl fieldset.seg { margin: 0; }
+.c-cmp-drv { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.c-cmp-drv select { min-height: 34px; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 600; }
+.c-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 2px; color: var(--muted); }
+.c-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.c-legend i { display: inline-block; flex: none; }
+.lg-used { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-2); }
+.lg-out { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--surface); }
+.lg-band { width: 16px; height: 10px; border-radius: 2px; background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-fill); }
+.lg-you { width: 0; height: 12px; border-left: 2px dashed var(--der-ink); }
+.p-used { fill: var(--ink-2); stroke: var(--surface); stroke-width: 2; }
+.p-out { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+.p-hit { fill: transparent; }
+.c-pt { cursor: default; }
+.s-you { stroke: var(--der-ink); stroke-dasharray: 5 4; }
+.t-you { fill: var(--der-ink); }
+.c-ctab td.c-use, .c-ctab th.c-use { width: 44px; text-align: center; }
+.c-ctab input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink-2); cursor: pointer; }
+.c-ctab th[scope="row"] label { cursor: pointer; font-weight: 650; }
+.c-ctab th[scope="row"] small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); }
+.c-ctab tr.c-out td, .c-ctab tr.c-out th { color: var(--muted); }
+.c-meth th[scope="row"] .link-btn { text-align: left; }
+@media (min-width: 561px) { table.c-meth th[scope="row"] { min-width: 140px; } }
+.c-ctab td.c-src { min-width: 170px; max-width: 320px; }
+.c-ctab th, .c-ctab td { padding-left: 7px; padding-right: 7px; }
+.c-ctab td { vertical-align: top; }
+.c-tip { position: absolute; z-index: 70; max-width: 260px; padding: 6px 9px; border-radius: 7px; background: var(--ink); color: var(--surface); font-size: 12.5px; line-height: 1.35; pointer-events: none; box-shadow: var(--shadow); }
 </style>
 </head>
 <body>
@@ -308,15 +366,24 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 18 L9 8 H17 L21 18 Z" fill="var(--accent-fill)"/><path d="M9 8 H17 L15.5 11 H10.5 Z" fill="var(--accent-soft)" opacity=".9"/><rect x="3" y="19" width="20" height="2.4" rx="1.2" fill="var(--ink)"/></svg>
       <span>Mining Risk Explorer<small id="brand-asset">Spodumene project</small></span>
     </div>
+    <nav class="c-tabs" aria-label="Views"><div role="tablist" aria-label="Views">
+      <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+      <button type="button" role="tab" id="tab-inputs" data-tab="inputs" aria-controls="panel-inputs" aria-selected="false" tabindex="-1">Inputs</button>
+      <button type="button" role="tab" id="tab-dcf" data-tab="dcf" aria-controls="panel-dcf" aria-selected="false" tabindex="-1">DCF</button>
+      <button type="button" role="tab" id="tab-comps" data-tab="comps" aria-controls="panel-comps" aria-selected="false" tabindex="-1">Comps</button>
+    </div></nav>
     <select class="c-start" id="start-from" data-role="preset" aria-label="Start from a published study or a new deposit"></select>
   </div>
   <div class="c-valuebar" id="valuebar"></div>
 </header>
 
 <main class="wrap c-main" id="main">
-  <section class="c-inputs" id="inputs" aria-label="Inputs"></section>
-  <section class="c-tinker" id="tinker" aria-label="Value and sensitivities"></section>
+  <section class="c-tab" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview"><div class="c-ov" id="overview"></div></section>
+  <section class="c-tab" role="tabpanel" id="panel-inputs" aria-labelledby="tab-inputs" hidden><div class="c-inputs" id="inputs"></div></section>
+  <section class="c-tab" role="tabpanel" id="panel-dcf" aria-labelledby="tab-dcf" hidden><div class="c-tinker" id="tinker"></div></section>
+  <section class="c-tab" role="tabpanel" id="panel-comps" aria-labelledby="tab-comps" hidden><div class="c-comps" id="comps"></div></section>
 </main>
+<div class="c-tip" id="tip" role="tooltip" hidden></div>
 <footer class="wrap c-foot">Valuation date 1 January 2026 · real US$ · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></footer>
 <div class="c-pop" id="pop" role="dialog" aria-label="More information" hidden></div>
 <div class="c-toast" id="toast" role="status" hidden></div>
@@ -1484,22 +1551,24 @@ const CCY_SYM = { USD: 'US$', AUD: 'A$', CAD: 'C$', GBP: '£' };
 // What the market pays (data/market_multiples.json). Values came through web-search results in Nov 2026 and were not
 // checked page by page against the filings: indicative, to be replaced as better data comes in.
 // trading: listed developers' EV ÷ attributable study NPV; takeovers: price paid ÷ the target's study NPV; perUnit: price per unit of resource.
-const MARKET = {
-  spodumene: {
-    trading: { values: [0.014, 0.025, 0.033, 0.056, 0.152], note: 'five DFS/FS-stage lithium developers, 20–26 Nov 2026 (Critical Elements, Atlas, Lithium Ionic, PMET, Wildcat; two under takeover offers left out)' },
-    takeovers: { values: [0.324, 0.337], note: 'Titan for Global Lithium and Huayou for Atlantic Lithium, agreed in 2026' },
-    perUnit: { values: [120, 150], unit: 't LCE', fmt: (x) => `US$${num1(x, 0)}`, note: 'Ganfeng for Leo Lithium’s Goulamina stake and PLS for Latin Resources, 2024' }
-  },
-  copper: {
-    trading: { values: [0.048, 0.089, 0.106, 0.124, 0.295], note: 'five copper developers, Nov 2026 (Caravel, Los Andes, Western Copper, Hot Chili, Highland)' },
-    takeovers: { values: [0.04, 0.239, 0.375], note: 'Fortescue for Alta Copper (2026), Central Asia Metals for New World (2025), Jiangxi Copper for SolGold (2026)' },
-    perUnit: { values: [0.006, 0.030], unit: 'lb Cu', fmt: (x) => `${num1(x * 100, 1)}¢`, note: 'Alta Copper and SolGold, per pound of copper equivalent (What Drives Mining Project Value)' }
-  },
-  gold: {
-    trading: { values: [0.115, 0.14, 0.22, 0.25, 0.39], note: 'five gold developers, late Oct to late Nov 2026 (Troilus, Astral, First Mining, Saturn, Turaco); Ausgold, under offer, left out' },
-    takeovers: { values: [0.75], note: 'OceanaGold’s 2026 offer for Ausgold, against its DFS NPV at 5%' }
-  }
-};
+// Benchmarks for the Comps tab and the football field: listed developers, takeovers and deals per unit of resource, from
+// data/comps.json (tools/compile_comps.py: the November 2026 web-search research, and What Drives Mining Project Value for
+// Alta Copper and SolGold). P/NAV = EV ÷ attributable study NPV, each at its own study's price deck and discount rate.
+const COMPS = [{"id":"li-wc8","commodity":"spodumene","kind":"trading","name":"Wildcat Resources","short":"WC8","ticker":"WC8","project":"Tabba Tabba","country":"Australia","stage":"fs","date":"2026-11-20","ev":164.1,"nav":1082.0,"pnav":0.1516,"studyPriceText":"US$1,500/t SC6 FOB","studyRate":8,"defaultIn":true,"src":[{"what":"NPV","url":"https://www.marketindex.com.au/data-api/api/v1/announcements/XASX:WC8:6A1351295/pdf/inline/tabba-tabba-dfs-clears-pathway-for-largescale-development"},{"what":"Share price","url":"https://www.stockopedia.com/share-prices/wildcat-resources-ASX:WC8/"},{"what":"Cash","url":"https://wcsecure.weblink.com.au/pdf/WC8/03147356.pdf"}]},{"id":"li-gl1","commodity":"spodumene","kind":"trading","name":"Global Lithium","short":"GL1","ticker":"GL1","project":"Manna","country":"Australia","stage":"fs","date":"2026-11-23","ev":171.9,"nav":680.8,"pnav":0.2525,"studyPriceText":"US$1,510/t SC5.5, life of mine","studyRate":8,"defaultIn":false,"outReason":"Under a cash takeover offer: trades at the offer price","src":[{"what":"NPV","url":"https://www.listcorp.com/asx/gl1/global-lithium-resources-limited/news/manna-nova-integration-study-increases-post-tax-npv-by-100-percentage-3406509.html"},{"what":"Share price","url":"https://finance.yahoo.com/quote/GL1.AX/"},{"what":"Cash","url":"https://6ix.com/news/annual-report-to-shareholders-252"}]},{"id":"li-a11","commodity":"spodumene","kind":"trading","name":"Atlantic Lithium","short":"A11","ticker":"A11","project":"Ewoyaa","country":"Ghana","stage":"fs","ev":184.9,"nav":607.5,"pnav":0.3043,"studyPriceText":"US$1,587/t FOB Ghana, life of mine","studyRate":8,"defaultIn":false,"outReason":"Under a takeover offer: trades at the offer price","src":[{"what":"NPV","url":"https://static1.squarespace.com/static/61711d27ed0db12cacbcfb5a/t/649d3f851c02121fcf7bffcd/1688027016483/2023.06.29+-+Project+Update+-+Ewoyaa+Definitive+Feasibility+Study+(ASX).pdf"},{"what":"Share price","url":"https://au.finance.yahoo.com/quote/A11.AX/"},{"what":"Cash","url":"https://www.investegate.co.uk/announcement/rns/atlantic-lithium-limited-npv-di---all/quarterly-activities-and-cash-flow-report/9842348"}]},{"id":"li-pmet","commodity":"spodumene","kind":"trading","name":"PMET Resources","short":"PMET","ticker":"PMET","project":"Shaakichiuwaanaan","country":"Canada","stage":"fs","date":"2026-11-26","ev":209.2,"nav":3723.0,"pnav":0.0562,"studyPriceText":"US$1,788/t SC5.5 FOB Quebec","studyRate":8,"defaultIn":true,"src":[{"what":"NPV","url":"https://www.newswire.ca/news-releases/pmet-resources-delivers-enhanced-cv5-lithium-tantalum-feasibility-study-869908836.html"},{"what":"Share price","url":"https://money.tmx.com/en/quote/PMET"},{"what":"Cash","url":"https://kalkinemedia.com/au/news/announcements/pmet-resources-reports-c45-million-comprehensive-loss-for-h1-2026-ending-september-30"}]},{"id":"li-cre","commodity":"spodumene","kind":"trading","name":"Critical Elements","short":"CRE","ticker":"CRE","project":"Rose","country":"Canada","stage":"fs","ev":30.2,"nav":2200.0,"pnav":0.0137,"studyPriceText":"US$2,162/t chemical grade, life of mine","studyRate":8,"defaultIn":true,"src":[{"what":"NPV","url":"https://www.cecorp.ca/en/critical-elements-lithium-announces-new-positive-feasibility-study-for-the-rose-lithium-project-generating-an-after-tax-npv8-of-us2-2b-and-an-after-tax-irr-of-65-7/"},{"what":"Share price","url":"https://finance.yahoo.com/quote/CRE.V/"},{"what":"Cash","url":"https://www.fool.com/quote/tsxv/cre/"}]},{"id":"li-dli","commodity":"spodumene","kind":"trading","name":"Delta Lithium","short":"DLI","ticker":"DLI","project":"Mt Ida","country":"Australia","stage":"scoping","date":"2026-11-23","ev":32.2,"nav":538.5,"pnav":0.0599,"studyRate":8,"defaultIn":false,"outReason":"Scoping study only","src":[{"what":"NPV","url":"https://smallcaps.com.au/article/delta-lithium-estimates-dollar748m-net-present-value-in-mt-ida-scoping-study"},{"what":"Share price","url":"https://kalkinemedia.com/au/stocks/lithium/new-chapter-does-delta-lithiums-asxdli-mt-ida-study-change-the-game"},{"what":"Cash","url":"https://www.tipranks.com/news/company-announcements/delta-lithium-corporate-presentation-lists-capital-structure-and-shareholders"}]},{"id":"li-lth","commodity":"spodumene","kind":"trading","name":"Lithium Ionic","short":"LTH","ticker":"LTH","project":"Bandeira","country":"Brazil","stage":"fs","ev":48.2,"nav":1450.0,"pnav":0.0332,"studyPriceText":"Fastmarkets long-term forecast (wording unclear: verify)","studyRate":8,"defaultIn":true,"src":[{"what":"NPV","url":"https://www.globenewswire.com/news-release/2025/09/17/3151503/0/en/Lithium-Ionic-Announces-Definitive-Feasibility-Study-Results-for-Bandeira-Lithium-Project-Minas-Gerais-Brazil.html"},{"what":"Share price","url":"https://finance.yahoo.com/quote/LTH.V/"},{"what":"Cash","url":"https://www.roic.ai/quote/TSXV-LTH/statistics"}]},{"id":"li-atlx","commodity":"spodumene","kind":"trading","name":"Atlas Lithium","short":"ATLX","ticker":"ATLX","project":"Neves","country":"Brazil","stage":"fs","date":"2026-11-20","ev":13.2,"nav":539.0,"pnav":0.0245,"defaultIn":true,"src":[{"what":"NPV","url":"https://www.atlas-lithium.com/news/atlas-lithiums-neves-project-completes-definitive-feasibility-study-estimating-145-irr-and-11-month-payback/"},{"what":"Share price","url":"https://robinhood.com/us/en/stocks/ATLX/"},{"what":"Cash","url":"https://tickerstat.com/ATLX/cash-and-equivalents"}]},{"id":"li-tk-gl1","commodity":"spodumene","kind":"takeover","name":"Global Lithium","short":"GL1","acquirer":"Titan Australia Mining","ticker":"GL1","project":"Manna","country":"Australia","stage":"fs","date":"2026-09","ev":220.9,"nav":680.8,"pnav":0.3244,"defaultIn":true,"note":"Offer equity AUD 333M; EV at the offer over attributable NAV","src":[{"what":"Offer","url":"https://kalkinemedia.com/au/news/announcements/global-lithium-resources-agrees-to-333-million-acquisition-by-titan-at-a115-per-share"},{"what":"NPV","url":"https://www.listcorp.com/asx/gl1/global-lithium-resources-limited/news/manna-nova-integration-study-increases-post-tax-npv-by-100-percentage-3406509.html"}]},{"id":"li-tk-a11","commodity":"spodumene","kind":"takeover","name":"Atlantic Lithium","short":"A11","acquirer":"Huayou","ticker":"A11","project":"Ewoyaa","country":"Ghana","stage":"fs","date":"2026","ev":204.5,"nav":607.5,"pnav":0.3366,"defaultIn":true,"note":"Offer equity USD 210M; EV at the offer over attributable NAV","src":[{"what":"Offer","url":"https://www.skillings.net/atlantic-lithium-awaits-clearances-for-210m-huayou-takeover/"},{"what":"NPV","url":"https://static1.squarespace.com/static/61711d27ed0db12cacbcfb5a/t/649d3f851c02121fcf7bffcd/1688027016483/2023.06.29+-+Project+Update+-+Ewoyaa+Definitive+Feasibility+Study+(ASX).pdf"}]},{"id":"au-stn","commodity":"gold","kind":"trading","name":"Saturn Metals","short":"STN","ticker":"ASX: STN","project":"Apollo Hill","country":"Australia","stage":"pfs","ev":161.0,"nav":645.2,"pnav":0.2496,"studyPrice":2851.4,"studyPriceText":"A$4,300/oz","studyRate":8,"defaultIn":true,"note":"EV AUD 353.5M cap less cash plus debt, x 0.663113; NAV A$973M x 100% ownership","src":[{"what":"NPV","url":"https://discoveryalert.com.au/saturn-metals-q4-2025-results-pfs-milestone/"},{"what":"Cash","url":"https://6ix.com/news/quarterly-activities-and-cashflow-report-357"}]},{"id":"au-aar","commodity":"gold","kind":"trading","name":"Astral Resources","short":"AAR","ticker":"ASX: AAR","project":"Mandilla","country":"Australia","stage":"pfs","date":"2026-11-02","ev":128.0,"nav":928.4,"pnav":0.1379,"studyPrice":2818.2,"studyPriceText":"A$4,250/oz","defaultIn":true,"note":"EV AUD 252.0M cap less cash plus debt, x 0.663113; NAV A$1,400M x 100% ownership","src":[{"what":"NPV","url":"https://www.proactiveinvestors.com/companies/news/1096038/astral-resources-builds-momentum-at-mandilla-during-june-quarter-as-drilling-resource-growth-and-dfs-work-advance-1096038.html"},{"what":"Cash","url":"https://www.tipranks.com/news/company-announcements/astral-resources-advances-mandilla-dfs-and-boosts-wa-gold-portfolio"}]},{"id":"au-tcg","commodity":"gold","kind":"trading","name":"Turaco Gold","short":"TCG","ticker":"ASX: TCG","project":"Afema","country":"Côte d'Ivoire","stage":"pfs","date":"2026-10-26","ev":459.6,"nav":1188.8,"pnav":0.3866,"studyPrice":3000.0,"studyPriceText":"US$3,000/oz","studyRate":5,"defaultIn":true,"note":"EV AUD 740.5M cap less cash plus debt, x 0.663113; NAV US$1,486M x 80% ownership","src":[{"what":"NPV","url":"https://www.miningweekly.com/article/pfs-confirms-compelling-economics-of-turacos-cte-divoire-project-2026-06-17"},{"what":"Cash","url":"https://www.listcorp.com/asx/tcg/turaco-gold-limited/news/turaco-to-consolidate-afema-ownership-3427930.html"}]},{"id":"au-ff","commodity":"gold","kind":"trading","name":"First Mining Gold","short":"FF","ticker":"TSX: FF","project":"Springpole","country":"Canada","stage":"pfs","date":"2026-11-24","ev":463.5,"nav":2100.0,"pnav":0.2207,"studyPrice":3100.0,"studyPriceText":"US$3,100/oz","studyRate":5,"defaultIn":true,"note":"EV CAD 737.8M cap less cash plus debt, x 0.7026; NAV US$2,100M x 100% ownership","src":[{"what":"NPV","url":"https://www.firstmininggold.com/_resources/news/nr-20251118.pdf"},{"what":"Market cap","url":"https://money.tmx.com/en/quote/FF"},{"what":"Cash","url":"https://www.stocktitan.net/news/FFMGF/first-mining-announces-2026-third-quarter-financial-results-and-yt459vzq3hbd.html"}]},{"id":"au-tlg","commodity":"gold","kind":"trading","name":"Troilus Mining","short":"TLG","ticker":"TSX: TLG","project":"Troilus","country":"Canada","stage":"fs","ev":369.0,"nav":3200.0,"pnav":0.1153,"studyPrice":3600.0,"studyPriceText":"US$3,600/oz","studyRate":5,"defaultIn":true,"note":"EV CAD 638.2M cap less cash plus debt, x 0.7026; NAV US$3,200M x 100% ownership","src":[{"what":"NPV","url":"https://www.stocktitan.net/news/CHXMF/troilus-reports-updated-technical-report-following-completion-of-roq95pzp1h8v.html"},{"what":"Market cap","url":"https://ca.finance.yahoo.com/quote/TLG.TO/"},{"what":"Cash","url":"https://www.troilusmining.com/_resources/financials/MDA-Q3-2026.pdf?v=100201"}]},{"id":"au-tk-auc","commodity":"gold","kind":"takeover","name":"Ausgold","short":"AUC","acquirer":"OceanaGold","ticker":"ASX: AUC","project":"Katanning","country":"Australia","stage":"fs","date":"2026-08","nav":681.7,"pnav":0.75,"defaultIn":true,"note":"Offer equity value A$776M at announcement over the A$1,028M NPV5 at A$4,300/oz (equity basis, not EV)","src":[{"what":"Offer","url":"https://oceanagold.com/news/oceanagold-announces-acquisition-of-ausgold"},{"what":"NPV","url":"https://api.investi.com.au/api/announcements/auc/fe121bfd-e09.pdf"}]},{"id":"cu-hch","commodity":"copper","kind":"trading","name":"Hot Chili","short":"HCH","ticker":"ASX: HCH","project":"Costa Fuego","country":"Chile","stage":"pfs","date":"2026-11-16","ev":148.4,"nav":1200.0,"pnav":0.124,"studyPrice":4.3,"studyPriceText":"US$4.3/lb","studyRate":8,"defaultIn":true,"src":[{"what":"NPV","url":"https://www.prnewswire.com/news-releases/hot-chili-announces-pfs--maiden1-mineral-reserve2-for-the-costa-fuego-cu-au-project-302412863.html"},{"what":"Share price","url":"https://www.investing.com/equities/hot-chili-f"}]},{"id":"cu-la","commodity":"copper","kind":"trading","name":"Los Andes Copper","short":"LA","ticker":"TSXV: LA","project":"Vizcachitas","country":"Chile","stage":"pfs","date":"2026-11-11","ev":246.3,"nav":2776.0,"pnav":0.089,"studyPrice":3.7,"studyPriceText":"US$3.68/lb","studyRate":8,"defaultIn":true,"src":[{"what":"NPV","url":"https://losandescopper.com/news/2023/los-andes-copper-announces-positive-pfs-for-vizcachitas-with-a-us-2.77-billion-post-tax-npv-and-24-irr/"},{"what":"Share price","url":"https://www.investing.com/equities/los-andes-copper-ltd"}]},{"id":"cu-hi","commodity":"copper","kind":"trading","name":"Highland Copper","short":"HI","ticker":"TSXV: HI","project":"Copperwood","country":"United States","stage":"fs","date":"2026-11-13","ev":49.6,"nav":168.0,"pnav":0.295,"studyPrice":4.0,"studyPriceText":"US$4.02/lb","studyRate":8,"defaultIn":true,"src":[{"what":"NPV","url":"https://www.highlandcopper.com/news/23-03-06-news/"},{"what":"Share price","url":"https://money.tmx.com/en/quote/HI"}]},{"id":"cu-wrn","commodity":"copper","kind":"trading","name":"Western Copper and Gold","short":"WRN","ticker":"TSX: WRN","project":"Casino","country":"Canada","stage":"fs","date":"2026-11-24","ev":174.8,"nav":1650.2,"pnav":0.106,"studyPrice":3.6,"studyPriceText":"US$3.6/lb","studyRate":8,"defaultIn":true,"src":[{"what":"NPV","url":"https://www.westerncopperandgold.com/news-and-resources/news-release/western-copper-and-gold-announces-positive-feasibility-on-casino/"},{"what":"Share price","url":"https://robinhood.com/us/en/stocks/WRN/"}]},{"id":"cu-cvv","commodity":"copper","kind":"trading","name":"Caravel Minerals","short":"CVV","ticker":"ASX: CVV","project":"Caravel","country":"Australia","stage":"pfs","date":"2026-11-06","ev":51.4,"nav":1079.9,"pnav":0.048,"studyRate":7,"defaultIn":true,"note":"Caravel: pre-tax NPV","src":[{"what":"NPV","url":"https://caravelminerals.com.au/wp-content/uploads/2023/01/CaravelMineralsCVVPFSUpdate.pdf"},{"what":"Share price","url":"https://www.investing.com/equities/caravel-minerals-ltd"}]},{"id":"cu-tk-solg","commodity":"copper","kind":"takeover","name":"SolGold","short":"SOLG","acquirer":"Jiangxi Copper","ticker":"LSE: SOLG","project":"Cascabel","country":"Ecuador","stage":"pfs","date":"2026-03","ev":1200.0,"nav":3200.0,"pnav":0.375,"studyPrice":3.9,"studyRate":8,"defaultIn":true,"note":"Scheme effective 4 Mar 2026 at 28p a share","src":[{"what":"Deal","url":"https://www.investegate.co.uk/announcement/rns/solgold--solg/recommended-acquisition-of-solgold-plc/9318552"},{"what":"NPV","url":"https://solgold.com/solgold-plc-announces-completion-of-new-cascabel-pre-feasibility-study/"}]},{"id":"cu-tk-nwc","commodity":"copper","kind":"takeover","name":"New World Resources","short":"NWC","acquirer":"Central Asia Metals","ticker":"ASX: NWC","project":"Antler","country":"United States","stage":"pfs","date":"2025-05","ev":119.0,"nav":498.0,"pnav":0.239,"studyRate":7,"defaultIn":true,"note":"Agreed at A$0.05 a share (announced May 2025)","src":[{"what":"Deal","url":"https://www.investegate.co.uk/announcement/rns/central-asia-metals--caml/proposed-acquisition-of-new-world-resources-/8888759"},{"what":"NPV","url":"https://www.globalminingreview.com/mining/23052025/caml-to-acquire-new-world-resources/"}]},{"id":"cu-tk-alta","commodity":"copper","kind":"takeover","name":"Alta Copper","short":"ATCU","acquirer":"Fortescue","ticker":"TSX: ATCU","project":"Cañariaco","country":"Peru","stage":"scoping","date":"2026","ev":101,"pnav":0.04,"defaultIn":true,"note":"Equity value US$101M, about 0.04x its PEA NPV","src":[{"what":"What Drives Mining Project Value (Ren and Patel, Nov 2026), p. on copper deals","url":""}]},{"id":"cu-dl-alta","commodity":"copper","kind":"deal","name":"Alta Copper","short":"Alta","acquirer":"Fortescue","project":"Cañariaco (2.0 Bt)","country":"Peru","stage":"scoping","date":"2026","ev":101,"perUnit":0.006,"defaultIn":true,"note":"Equity value over contained copper equivalent","src":[{"what":"What Drives Mining Project Value (Ren and Patel, Nov 2026), p. on copper deals","url":""}]},{"id":"cu-dl-solg","commodity":"copper","kind":"deal","name":"SolGold","short":"SolGold","acquirer":"Jiangxi Copper","project":"Cascabel (3.6 Bt)","country":"Ecuador","stage":"pfs","date":"2026-03","ev":1200,"perUnit":0.03,"defaultIn":true,"note":"Equity value over contained copper equivalent","src":[{"what":"What Drives Mining Project Value (Ren and Patel, Nov 2026), p. on copper deals","url":""}]},{"id":"li-dl-latin","commodity":"spodumene","kind":"deal","name":"Latin Resources","short":"Latin","acquirer":"Pilbara Minerals","project":"Salinas (Colina and Fog's Block deposits)","country":"Brazil","date":"2024-08","ev":370,"perUnit":150,"defaultIn":true,"note":"Stated: EV/resource from BMO's analyst. Derived check: US$370M equity consideration / 2.383 Mt LCE = US$155/t. Stifel's figure was US$152/t LCE (search summary).","src":[{"what":"Deal","url":"https://www.streetwisereports.com/article/2024/09/20/acquisition-has-other-brazil-lithium-cos-wondering-whos-next.html"}]},{"id":"li-dl-leo","commodity":"spodumene","kind":"deal","name":"Leo Lithium","short":"Leo","acquirer":"Ganfeng Lithium","project":"Goulamina","country":"Mali","stage":"build","date":"2024-05","ev":856.7,"perUnit":120.3,"defaultIn":true,"note":"Derived. 100% basis = US$342.7M / 40% = US$856.75M; / 7.12 Mt LCE = US$120/t. Caveat: Mali's state stake was reported likely to rise from 20% to 30%, plus 5% to a local entity, so the 100%-equivalent value is approximate","src":[{"what":"Deal","url":"https://www.marketscreener.com/quote/stock/LEO-LITHIUM-137604526/news/GFL-International-Co-Ltd-executed-Binding-Sale-and-Purchase-Agreement-to-acquire-remaining-40-st-46672987/"}]},{"id":"li-dl-liontown","commodity":"spodumene","kind":"deal","name":"Liontown Resources","short":"Liontown","acquirer":"Albemarle","project":"Kathleen Valley","country":"Australia","stage":"build","date":"2023-09","ev":4300,"perUnit":796.0,"defaultIn":false,"outReason":"Failed bid at the 2023 price peak","note":"Derived: US$4,300M equity value / 5.40 Mt LCE. This was a FAILED bid at the 2023 price peak, so treat it as an upper outlier.","src":[{"what":"Deal","url":"https://investors.albemarle.com/news-and-events/news/news-details/2023/Albemarle-confirms-non-binding-agreement-to-acquire-Liontown/default.aspx"}]}];   // generated from data/comps.json by tools/embed_comps.py
+const COMP_KINDS = [
+  { k: 'trading', method: 'trading', label: 'Trading peers', what: 'Listed developers: enterprise value (market cap less cash plus debt) ÷ the attributable study NPV' },
+  { k: 'takeover', method: 'takeovers', label: 'Takeovers', what: 'Agreed takeovers: the offer’s value ÷ the target’s attributable study NPV' },
+  { k: 'deal', method: 'deals', label: 'Deals per resource', what: 'Deal value ÷ the contained resource' }
+];
+const PER_UNIT = { spodumene: { unit: 't LCE', fmt: (x) => `US$${num1(x, 0)}` }, copper: { unit: 'lb Cu', fmt: (x) => `${num1(x * 100, 1)}¢` }, gold: { unit: 'oz', fmt: (x) => `US$${num1(x, 0)}` } };
+const STAGE_SHORT = { scoping: 'Scoping', pfs: 'PFS', fs: 'FS', build: 'Building' };
+const compsOf = (c, kind) => COMPS.filter((r) => r.commodity === c && r.kind === kind);
+const compUsed = (r) => (state.comps.pick[r.id] != null ? state.comps.pick[r.id] : r.defaultIn);   // your tick, else the default
+const compVal = (r) => (r.kind === 'deal' ? r.perUnit : r.pnav);
+// The 25th, 50th and 75th percentiles of the comparables in use, or null when none is ticked.
+function compQ(c, kind) { const v = compsOf(c, kind).filter(compUsed).map(compVal).filter((x) => x != null && isFinite(x)); return v.length ? quartiles(v) : null; }
+state.comps = { pick: {}, basis: 'study', drv: 'stage' };   // the ticks you changed, what NPV multiples apply to, the charts' driver
+state.tab = 'overview';
 // Market value ÷ study NPV by stage: analytical judgement drawn from market practice, not a measured sample
 // (What Drives Mining Project Value, section 1.1, note 5).
 const STAGE_MULT = { scoping: [0.10, 0.25], pfs: [0.25, 0.50], fs: [0.50, 0.85], build: [0.80, 1.0] };
@@ -1625,7 +1694,7 @@ function switchCommodity(c, name) {
   state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; state.lt.custom = null;
   for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0;
   rebuildCustom(); const a = assetById('custom'); for (const dl of DIALS) state.levels.custom[dl.id] = a.dialDefaults[dl.id].level;
-  renderAll(true);
+  renderAll(true); setTab('inputs', { keepScroll: true });
   const sec = document.querySelector('[data-open-id="sec-deposit"]'); if (sec && !sec.open) { sec.open = true; state.open.add('sec-deposit'); }
   showToast(`${esc(CP[c].name)}: enter the resource and your study’s figures; blanks use typical values where the studies give them. <button type="button" class="link-btn" data-undo-load>Undo</button>`);
 }
@@ -1702,9 +1771,10 @@ function legsRow(d, D) {
 
 function renderInputs() {
   const d = state.dep; const D = depositDerived(d);
-  morph($('#inputs'), SECTIONS.map((sec) => `<details class="c-sec" data-open-id="sec-${sec.id}" ${state.open.has(`sec-${sec.id}`) ? 'open' : ''}>
+  const secs = SECTIONS.map((sec) => `<details class="c-sec" data-open-id="sec-${sec.id}" ${state.open.has(`sec-${sec.id}`) ? 'open' : ''}>
       <summary id="sum-${sec.id}"><span class="c-sec-t">${esc(sec.title)}</span><span class="c-sec-s">${esc(D.resMt > 0 || sec.id === 'deposit' ? sec.sum(d, D) : '')}</span></summary>
-      <div class="c-sec-b">${sec.keys.map((k) => fieldRow(k, d, D)).join('')}</div></details>`).join(''));
+      <div class="c-sec-b">${sec.keys.map((k) => fieldRow(k, d, D)).join('')}</div></details>`);
+  morph($('#inputs'), `<div class="c-col">${secs.slice(0, 4).join('')}</div><div class="c-col">${secs.slice(4).join('')}</div>`);
 }
 
 // Apply an edited input. Numbers can't go below zero, and percentages stop at 100.
@@ -1920,6 +1990,13 @@ function resourceUnits(a) {
   const u = D.commodity === 'gold' ? t * D.resGrade / G_PER_OZ : D.commodity === 'copper' ? t * D.resGrade / 100 * LB_PER_T : t * D.resGrade / 100 * LCE_PER_LI2O;
   return u * a.ownerShare;
 }
+// What NPV multiples multiply: the study NPV as published (the basis peers and deals are quoted on), or, without one or by
+// your choice on the Comps tab, the calculator's value before risks.
+function npvBasis(a, an) {
+  const has = state.dep.studyNpv > 0;
+  return has && state.comps.basis !== 'value' ? { v: state.dep.studyNpv * 1e6 * a.ownerShare, text: 'the study NPV', key: 'study' }
+    : { v: an.base.npvAttr, text: has ? 'value before risks' : 'value before risks (no published NPV entered)', key: 'value' };
+}
 function dealValues(a, an) {
   const D = a.derived; const k = dealInputs(state.dep); const usd = (x) => x * 1e6 * k.fx;
   const net = usd(k.cash) - usd(k.debt) + usd(k.other);
@@ -1944,18 +2021,17 @@ function dealValues(a, an) {
     const bc = [[-10, 1], [-10, -1], [10, 1], [10, -1]].map(([p, r]) => buyer(p, r));
     methods.push({ k: 'buyer', label: 'DCF, funded buyer', lo: Math.min(...bc), hi: Math.max(...bc), mid: buyer(0, 0), note: 'People and Funding at Low: a buyer that runs and pays for the build; price ±10%, rate ±1 point' });
   }
-  // Multiples of NPV apply to the published study NPV, the basis they are quoted on; without one, to value before risks.
-  const npvRef = state.dep.studyNpv > 0 ? state.dep.studyNpv * 1e6 * a.ownerShare : an.base.npvAttr;
-  const refText = state.dep.studyNpv > 0 ? 'the study NPV' : 'value before risks (no published NPV entered)';
-  const M = MARKET[commodityOf(a)] || {};
+  // Multiples of NPV apply to the published study NPV, the basis they are quoted on; without one, or by your choice, to value before risks.
+  const nb = npvBasis(a, an); const npvRef = nb.v; const refText = nb.text; const cm = commodityOf(a);
   const multiple = (key, label, q) => methods.push({ k: key, label, lo: npvRef * q.q1 + net, hi: npvRef * q.q3 + net, mid: npvRef * q.median + net, note: `${num1(q.q1, 2)}–${num1(q.q3, 2)}× ${refText} (median ${num1(q.median, 2)}×, n = ${q.n})` });
-  if (M.trading) multiple('trading', 'Trading peers', quartiles(M.trading.values));
-  if (M.takeovers) multiple('takeovers', 'Takeovers', quartiles(M.takeovers.values));
+  const tq = compQ(cm, 'trading'); if (tq) multiple('trading', 'Trading peers', tq);
+  const kq = compQ(cm, 'takeover'); if (kq) multiple('takeovers', 'Takeovers', kq);
   const stage = STAGE_MULT[state.dep.stage] ? state.dep.stage : stageOf(state.dep);
   methods.push({ k: 'stage', label: 'Stage multiple', lo: npvRef * STAGE_MULT[stage][0] + net, hi: npvRef * STAGE_MULT[stage][1] + net, mid: npvRef * (STAGE_MULT[stage][0] + STAGE_MULT[stage][1]) / 2 + net,
     note: `${num1(STAGE_MULT[stage][0], 2)}–${num1(STAGE_MULT[stage][1], 2)}× ${refText} for a ${STAGE_NAME[stage]} project (framework judgement)` });
-  if (M.perUnit && res > 0) { const q = quartiles(M.perUnit.values); methods.push({ k: 'deals', label: 'Deals per resource', lo: res * q.q1 + net, hi: res * q.q3 + net, mid: res * q.median + net,
-    note: `${M.perUnit.fmt(q.q1)}–${M.perUnit.fmt(q.q3)} per ${M.perUnit.unit} of resource (n = ${q.n})` }); }
+  const dq = compQ(cm, 'deal'); const PU = PER_UNIT[cm];
+  if (dq && res > 0) methods.push({ k: 'deals', label: 'Deals per resource', lo: res * dq.q1 + net, hi: res * dq.q3 + net, mid: res * dq.median + net,
+    note: `${PU.fmt(dq.q1)}–${PU.fmt(dq.q3)} per ${PU.unit} of resource (n = ${dq.n})` });
   const med = (xs) => { const s = [...xs].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const range = methods.length > 1 ? { lo: med(methods.map((m) => m.lo)), hi: med(methods.map((m) => m.hi)) } : { lo: methods[0].lo, hi: methods[0].hi };
   return { k, net, eqRisk, eqBase, gap, listed, shares, priceUsd, mcap, ev, equityRaised, debtRaised, issue, newShares, res, methods, range,
@@ -1986,10 +2062,11 @@ function dealHTML(a, an) {
   }
   const tip = `<p>For a rough deal price. <b>Equity value</b> is NPV (owner’s share, after head office and capex) plus cash, less debt, plus other assets. <b>Fully funded</b> raises the funding gap (capex less cash) as debt and new shares issued below the price, and spreads the value over the new share count.</p>
     <p>The chart sets the methods side by side: the DCF after risks, and again for a funded, experienced buyer (People and Funding at Low), each with price ±10% and the rate ±1 point; what listed peers trade at and takeovers paid, as multiples of study NPV; the stage multiple from <i>What Drives Mining Project Value</i>; and deals per unit of resource. The shaded band runs from the median low to the median high; the dashed line is the market cap.</p>
-    <p>Market multiples are quoted against the study NPV as published, so enter it under <b>Company and deal</b>. They came through web search in November 2026 and have not been checked against the filings. Takeovers in 2026 paid more than the DCF at the full country premium would allow (Huayou for Atlantic Lithium, in Ghana): a buyer with political-risk cover may set Political to Low.</p>
+    <p>Market multiples are quoted against the study NPV as published, so enter it under <b>Company and deal</b>. The <b>Comps</b> tab lists every peer and deal, lets you choose which to use, and sets each against what drives its value. They came through web search in November 2026 and have not been checked against the filings. Takeovers in 2026 paid more than the DCF at the full country premium would allow (Huayou for Atlantic Lithium, in Ghana): a buyer with political-risk cover may set Political to Low.</p>
     <p>Debt ${FUND_DEBT}% of the gap and a ${RAISE_DISC}% discount on new shares are assumptions when left blank. Set the company’s figures under <b>Company and deal</b>.</p>`;
   const kv = rows.map(([t, val, sub]) => `<div><dt>${esc(t)}</dt><dd><b>${esc(val)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('');
-  const meth = v.methods.map((m) => `<tr><th scope="row">${esc(m.label)}<span class="c-mnote">${esc(m.note)}</span></th>${moneyCell(m.lo)}${moneyCell(m.mid)}${moneyCell(m.hi)}<td class="wrap-cell small c-mbasis">${esc(m.note)}</td></tr>`).join('');
+  const GO = { dcf: 'dcf', buyer: 'dcf', trading: 'comps#cmp-trading', takeovers: 'comps#cmp-takeover', deals: 'comps#cmp-deal' };
+  const meth = v.methods.map((m) => `<tr><th scope="row">${GO[m.k] ? `<button type="button" class="link-btn" data-go="${GO[m.k]}">${esc(m.label)}</button>` : esc(m.label)}<span class="c-mnote">${esc(m.note)}</span></th>${moneyCell(m.lo)}${moneyCell(m.mid)}${moneyCell(m.hi)}<td class="wrap-cell small c-mbasis">${esc(m.note)}</td></tr>`).join('');
   const missing = ['trading', 'takeovers', 'deals'].filter((x) => !v.methods.some((m) => m.k === x));
   return `<section class="panel c-panel" aria-labelledby="deal-t"><div class="c-ph"><h2 id="deal-t">Deal price${info('i-deal', tip, 'About the deal price')}</h2></div>
     <p class="c-deal-range"><span class="muted">Indicated equity value</span> <b>${money(v.range.lo)} – ${money(v.range.hi)}</b>${v.listed ? ` <span class="muted">${usdSh(v.range.lo / v.shares)}–${usdSh(v.range.hi / v.shares)} a share</span>` : ''}</p>
@@ -2021,6 +2098,128 @@ function fieldSVG(v, width) {
   const desc = `Equity value by method: ${rows.map((m) => `${m.label} ${money(m.lo)} to ${money(m.hi)}, mid ${money(m.mid)}`).join('; ')}. Indicated ${money(v.range.lo)} to ${money(v.range.hi)}.${v.mcap != null ? ` Market cap ${money(v.mcap)}.` : ''}`;
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
 }
+/* ---------- Comps: trading peers, takeovers and deals per resource, each against what drives its value ---------- */
+const COMP_DRV = {
+  stage: { label: 'Study stage', cat: ['scoping', 'pfs', 'fs', 'build'] },
+  crp: { label: 'Country risk premium', fmt: (x) => `${num1(x, 1)}%` },
+  size: { label: 'Study NPV (deals: deal value), log scale', short: 'Project size', log: true, fmt: (x) => (x >= 1000 ? `US$${num1(x / 1000, 1)}B` : `US$${num1(x, 0)}M`) },
+  date: { label: 'Date', fmt: (x) => String(Math.round(x)) }
+};
+const yearNum = (d) => { const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(d || ''); return m ? +m[1] + (m[2] ? (+m[2] - 0.5) / 12 : 0.5) : null; };
+// A comparable's place on a driver.
+function compX(r, drv) {
+  if (drv === 'stage') { const i = COMP_DRV.stage.cat.indexOf(r.stage); return i < 0 ? null : i; }
+  if (drv === 'crp') { const cr = countryRow(r.country); return cr ? cr[2] * 100 : null; }
+  if (drv === 'size') { const v = r.kind === 'deal' ? r.ev : r.nav; return v > 0 ? v : null; }
+  return yearNum(r.date);
+}
+const resText = (c, u) => (c === 'gold' ? `${num1(u / 1e6, 2)} Moz` : c === 'copper' ? `${num1(u / LB_PER_T / 1e6, 2)} Mt Cu` : `${num1(u / 1e6, 2)} Mt LCE`);
+const srcLinks = (r) => (r.src || []).map((x) => (/^https:\/\//.test(x.url || '') ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.what)}</a>` : esc(x.what))).join(', ') || 'web search';
+let compsCtx = null;   // what the comps charts draw
+function compsHTML(a, an) {
+  const c = commodityOf(a); const D = a.derived; const pending = !!an.pending;
+  const st = STAGE_MULT[state.dep.stage] ? state.dep.stage : stageOf(state.dep);
+  const nb = pending ? null : npvBasis(a, an); const dv = pending ? null : (dealChart || dealValues(a, an)); const res = resourceUnits(a);
+  compsCtx = { c, you: { stage: COMP_DRV.stage.cat.indexOf(st), crp: D.crp * 100, size: nb && nb.v > 0 ? nb.v / 1e6 : null, date: null } };
+  const has = state.dep.studyNpv > 0;
+  const tip = `<p>Three ways the market has priced projects like yours. <b>Trading peers</b>: what listed developers are worth (enterprise value: market cap less cash plus debt) against their study NPV, owner’s share. <b>Takeovers</b>: what buyers paid against the target’s study NPV. <b>Deals per resource</b>: what buyers paid per unit of contained resource.</p>
+    <p>Each range is the middle half (25th to 75th percentile) of the comparables you tick, applied to your project: NPV multiples to the study NPV or the value before risks, per-unit prices to the resource you hold. The Overview’s football field uses the same picks.</p>
+    <p>Study NPVs sit at each study’s own price deck and discount rate, so a peer whose NPV assumes high prices looks cheap on P/NAV. The charts set each multiple against a driver of value, with your project marked. The figures came through web search in November 2026 and have not been checked against the filings.</p>`;
+  const basis = has && state.comps.basis !== 'value' ? 'study' : 'value';
+  const opts = (has ? [['study', `Study NPV ${money(state.dep.studyNpv * 1e6 * a.ownerShare)}`]] : []).concat(pending ? [] : [['value', `Value before risks ${money(an.base.npvAttr)}`]]);
+  const seg = opts.length ? `<span><span class="c-ctl-k">Apply NPV multiples to</span>${radios('cmp-basis', 'Apply NPV multiples to', opts, basis)}</span>` : '';
+  const drv = `<label class="c-cmp-drv" for="cmp-drv">Chart against <select id="cmp-drv" data-role="cmp-drv">${options(Object.entries(COMP_DRV).map(([k, x]) => [k, x.short || x.label]), state.comps.drv)}</select></label>`;
+  const you = `${esc(STAGE_NAME[st])} stage, ${esc(D.juris.country)} (country risk ${pct(D.crp, 1)})${pending ? '' : `, value before risks ${money(an.base.npvAttr)}`}${res > 0 ? `, resource ${resText(c, res)} (owner’s share)` : ''}`;
+  const head = `<section class="panel c-panel" aria-labelledby="cmp-t"><div class="c-ph"><h2 id="cmp-t">Comparables${info('i-cmp', tip, 'About the comparables')}</h2></div>
+    <p class="small">Your project: ${you}.${has ? '' : ' Enter the study NPV under <b>Company and deal</b> to price it as the peers are quoted.'}</p>
+    <div class="c-cmp-ctl">${seg}${drv}</div></section>`;
+  return head + COMP_KINDS.map((K) => compCardHTML(K, c, dv, res, pending)).join('');
+}
+function compCardHTML(K, c, dv, res, pending) {
+  const rs = compsOf(c, K.k); const id = `cmp-${K.k}`;
+  const unitNote = K.k === 'deal' ? `, US$ per ${PER_UNIT[c].unit}` : '';
+  const head = `<div class="c-ph"><h2 id="${id}-t">${esc(K.label)}</h2></div><p class="small muted">${esc(K.what)}${esc(unitNote)}.</p>`;
+  if (!rs.length) return `<section class="panel c-panel" id="${id}" aria-labelledby="${id}-t">${head}<p class="small muted">None collected yet for ${esc(CP[c].name.toLowerCase())}. DATA_GAPS.md lists the deal documents that would fill this.</p></section>`;
+  const q = compQ(c, K.k); const m = dv && dv.methods.find((x) => x.k === K.method);
+  const fv = (x) => (x == null || !isFinite(x) ? '–' : K.k === 'deal' ? PER_UNIT[c].fmt(x) : `${num1(x, 2)}×`);
+  const imp = m ? `<p class="c-deal-range"><span class="muted">Implied equity value</span> <b>${money(m.lo)} – ${money(m.hi)}</b> <span class="muted">median ${money(m.mid)}: ${esc(m.note)}</span></p>`
+    : `<p class="small muted">${pending ? 'Enter the inputs to see what these imply for your project.' : !q ? 'Tick at least one to see what they imply for your project.' : 'Enter the resource to price it per unit.'}</p>`;
+  const legend = `<div class="c-legend small" aria-hidden="true"><span><i class="lg-used"></i>Used</span><span><i class="lg-out"></i>Not used</span><span><i class="lg-band"></i>Middle half of those used</span>${compsCtx.you[state.comps.drv] != null ? '<span><i class="lg-you"></i>Your project</span>' : ''}</div>`;
+  const rows = [...rs].sort((x, y) => (compVal(x) ?? Infinity) - (compVal(y) ?? Infinity)).map((r) => {
+    const u = compUsed(r); const why = [!u && r.outReason ? r.outReason : '', r.note || ''].filter(Boolean).join('. ');
+    const brief = why.length > 90 ? `${why.slice(0, why.lastIndexOf(' ', 86))}…` : why;
+    return `<tr class="${u ? '' : 'c-out'}"><td class="c-use"><input type="checkbox" id="pick-${r.id}" data-role="cmp-pick" data-id="${r.id}" ${u ? 'checked' : ''}></td>
+      <th scope="row" class="wrap-cell"><label for="pick-${r.id}">${esc(r.name)}</label><small>${esc([r.acquirer ? `by ${r.acquirer}` : r.ticker, r.project].filter(Boolean).join(' · '))}</small></th>
+      <td class="n"><b>${fv(compVal(r))}</b></td><td>${esc(r.country)}</td><td>${esc(STAGE_SHORT[r.stage] || '–')}</td>
+      <td class="n">${r.ev != null ? esc(`US$${num1(r.ev, 0)}M`) : '–'}</td>${K.k === 'deal' ? '' : `<td class="n">${r.nav != null ? esc(`US$${num1(r.nav, 0)}M`) : '–'}</td><td class="wrap-cell small">${esc([r.studyPriceText, r.studyRate != null ? `${r.studyRate}%` : ''].filter(Boolean).join(', ') || '–')}</td>`}
+      <td>${esc(r.date || '–')}</td><td class="wrap-cell small c-src"${why.length > brief.length ? ` title="${esc(why)}"` : ''}>${srcLinks(r)}${brief ? `<span class="muted"> · ${esc(brief)}</span>` : ''}</td></tr>`;
+  }).join('');
+  const thead = `<tr><th scope="col" class="c-use">Use</th><th scope="col">${K.k === 'trading' ? 'Company' : 'Target'}</th><th scope="col">${K.k === 'deal' ? esc(`Per ${PER_UNIT[c].unit}`) : 'P/NAV'}</th><th scope="col">Country</th><th scope="col">Stage</th><th scope="col">${K.k === 'trading' ? 'EV' : 'Value'}</th>${K.k === 'deal' ? '' : '<th scope="col">NAV</th><th scope="col">Study basis</th>'}<th scope="col">Date</th><th scope="col">Source and notes</th></tr>`;
+  const used = rs.filter(compUsed).length;
+  return `<section class="panel c-panel" id="${id}" aria-labelledby="${id}-t">${head}${imp}${legend}<div class="chart c-cmp-chart" id="${id}-chart"></div>
+    <div class="table-wrap"><table class="cmp c-ctab"><caption class="sr-only">${esc(K.label)}: tick a row to use it in the ranges</caption><thead>${thead}</thead><tbody>${rows}</tbody></table></div>
+    <p class="small muted">${used} of ${rs.length} used${q ? `; 25th, 50th and 75th percentiles ${fv(q.q1)}, ${fv(q.median)} and ${fv(q.q3)}` : ''}. <button type="button" class="link-btn" data-cmp-reset="${K.k}">Back to the default picks</button></p></section>`;
+}
+// One multiple against one driver: a dot per comparable (filled if used), the middle half of those used, your project dashed.
+function compChartSVG(K, width) {
+  const { c, you } = compsCtx; const drv = state.comps.drv; const DV = COMP_DRV[drv]; const rs = compsOf(c, K.k);
+  const fv = (x) => (K.k === 'deal' ? PER_UNIT[c].fmt(x) : `${num1(x, 2)}×`);
+  const pts = rs.map((r) => ({ r, x: compX(r, drv), y: compVal(r), used: compUsed(r) })).filter((p) => p.x != null && p.y != null && isFinite(p.y));
+  if (!pts.length) return `<p class="small muted">No ${esc((DV.short || DV.label).toLowerCase())} for these.</p>`;
+  const W = Math.max(280, width); const narrow = W < 520; const H = narrow ? 210 : 236; const L = narrow ? 44 : 52; const R = 14; const T = 18; const B = 42;
+  const q = compQ(c, K.k); const usedY = pts.filter((p) => p.used).map((p) => p.y);
+  const yTop = (usedY.length ? Math.max(...usedY) * 1.35 : Math.max(...pts.map((p) => p.y)) * 1.18) || 1; const yt = niceTicks(0, yTop, 4); const y1 = Math.max(yTop, yt[yt.length - 1]);
+  for (const p of pts) p.over = p.y > y1;   // off the top of the scale: drawn at the edge, its value in the tooltip
+  const sy = (v) => T + (1 - Math.min(v, y1) / y1) * (H - T - B);
+  const yourX = drv === 'size' && K.k === 'deal' ? null : you[drv]; let youBox = null;
+  let sx; let ticks;
+  if (DV.cat) {
+    const slot = (W - L - R) / DV.cat.length; sx = (v) => L + (v + 0.5) * slot;
+    ticks = DV.cat.map((k, i) => ({ x: sx(i), t: STAGE_SHORT[k] }));
+    const seen = {}; for (const p of pts) { const k = p.x; seen[k] = (seen[k] || 0) + 1; p.n = seen[k]; }   // spread the dots in each stage
+    for (const p of pts) { const tot = pts.filter((o) => o.x === p.x).length; p.dx = tot > 1 ? (p.n - (tot + 1) / 2) * Math.min(26, slot * 0.84 / tot) : 0; }
+  } else {
+    const f = DV.log ? Math.log10 : (v) => v; const xs = pts.map((p) => f(p.x)).concat(yourX != null && (!DV.log || yourX > 0) ? [f(yourX)] : []);
+    let lo = Math.min(...xs); let hi = Math.max(...xs); if (hi - lo < 1e-9) { lo -= DV.log ? 0.5 : 1; hi += DV.log ? 0.5 : 1; } const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+    sx = (v) => L + (f(v) - lo) / (hi - lo) * (W - L - R);
+    const tv = DV.log ? thin([1, 2, 5].flatMap((m) => [1, 10, 100, 1000, 10000].map((e) => m * e)).sort((x, y) => x - y).filter((t) => Math.log10(t) >= lo && Math.log10(t) <= hi), narrow ? 3 : 5) : (drv === 'date' ? Array.from({ length: Math.floor(hi) - Math.ceil(lo) + 1 }, (_, i) => Math.ceil(lo) + i) : niceTicks(lo, hi, narrow ? 3 : 5).filter((t) => t >= lo && t <= hi));
+    ticks = tv.map((t) => ({ x: sx(t), t: drv === 'date' ? String(t) : DV.fmt(t) }));
+    for (const p of pts) p.dx = 0;
+  }
+  let g = '';
+  for (const t of yt) g += `<line x1="${L}" x2="${W - R}" y1="${sy(t)}" y2="${sy(t)}" class="${t === 0 ? 's-axis' : 's-grid'}"/><text x="${L - 6}" y="${sy(t) + 4}" text-anchor="end" font-size="11" class="t-muted">${esc(fv(t))}</text>`;
+  if (q) g += `<rect x="${L}" y="${sy(q.q3)}" width="${W - L - R}" height="${Math.max(1, sy(q.q1) - sy(q.q3))}" class="f-band" opacity=".8"/><line x1="${L}" x2="${W - R}" y1="${sy(q.median)}" y2="${sy(q.median)}" class="s-gold" stroke-width="1.5"/>`;
+  for (const t of ticks) g += `<text x="${t.x}" y="${H - B + 16}" text-anchor="middle" font-size="11" class="t-muted">${esc(t.t)}</text>`;
+  g += `<text x="${L + (W - L - R) / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" class="t-muted">${esc(DV.label)}</text>`;
+  if (yourX != null && (!DV.log || yourX > 0)) {
+    const xu = sx(yourX); const left = xu > W - 90; youBox = left ? { x0: xu - 80, x1: xu, y0: T - 8, y1: T + 5 } : { x0: xu, x1: xu + 80, y0: T - 8, y1: T + 5 };
+    g += `<line x1="${xu}" x2="${xu}" y1="${T - 6}" y2="${H - B}" class="s-you" stroke-width="2"/><text x="${left ? xu - 5 : xu + 5}" y="${T + 2}" text-anchor="${left ? 'end' : 'start'}" font-size="11" class="t-you">Your project</text>`;
+  }
+  const boxes = youBox ? [youBox] : []; const fits = (b) => b.x0 >= 0 && b.x1 <= W && !boxes.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
+  for (const p of [...pts].sort((a2, b2) => a2.used - b2.used)) {   // unused first, so used dots sit on top
+    const cx = sx(p.x) + p.dx; const cy = sy(p.y); p.cx = cx; p.cy = cy;
+    const tipText = `${p.r.name}${p.r.acquirer ? ` (by ${p.r.acquirer})` : ''}: ${fv(p.y)}${p.over ? ', above the scale' : ''} · ${p.r.country}${p.r.stage ? `, ${STAGE_SHORT[p.r.stage]}` : ''}${p.used ? '' : ' · not used'}`;
+    const mark = p.over ? `<path class="${p.used ? 'p-used' : 'p-out'}" d="M${cx - 6} ${cy + 4} L${cx} ${cy - 4} L${cx + 6} ${cy + 4} Z"/>` : `<circle class="${p.used ? 'p-used' : 'p-out'}" cx="${cx}" cy="${cy}" r="5"/>`;
+    g += `<g class="c-pt" data-tip="${esc(tipText)}"><circle class="p-hit" cx="${cx}" cy="${cy}" r="12"/>${mark}</g>`;
+    boxes.push({ x0: cx - 6, x1: cx + 6, y0: cy - 6, y1: cy + 6 });
+  }
+  for (const p of pts) {   // short labels where they fit; the tooltip and the table carry every name
+    const w = (p.over ? `${p.r.short} ${fv(p.y)} ↑` : p.r.short).length * 6.2 + 4;
+    for (const [dx, anchor] of [[8, 'start'], [-8, 'end']]) {
+      const x0 = anchor === 'start' ? p.cx + dx : p.cx + dx - w; const b = { x0, x1: x0 + w, y0: p.cy - 7, y1: p.cy + 6 };
+      if (fits(b)) { boxes.push(b); g += `<text x="${p.cx + dx}" y="${p.cy + 4}" text-anchor="${anchor}" font-size="10.5" class="t-ink" aria-hidden="true">${esc(p.over ? `${p.r.short} ${fv(p.y)} ↑` : p.r.short)}</text>`; break; }
+    }
+  }
+  const usedPts = pts.filter((p) => p.used);
+  const desc = `${K.label}: ${pts.length} shown against ${DV.label.toLowerCase()}; ${usedPts.length} used${q ? `, middle half ${fv(q.q1)} to ${fv(q.q3)}, median ${fv(q.median)}` : ''}.${yourX != null ? ' Your project is marked.' : ''}`;
+  const unplaced = rs.length - pts.length;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>${unplaced ? `<p class="small muted">${unplaced} not on the chart: no ${esc((DV.short || DV.label).toLowerCase())} for ${unplaced > 1 ? 'them' : 'it'}.</p>` : ''}`;
+}
+const thin = (xs, n) => (xs.length <= n ? xs : xs.filter((_, i) => i % Math.ceil(xs.length / n) === 0));   // at most n ticks, evenly picked
+function drawComps() {
+  if (!compsCtx) return;
+  for (const K of COMP_KINDS) { const el = document.getElementById(`cmp-${K.k}-chart`); if (el && el.getClientRects().length) el.innerHTML = compChartSVG(K, el.clientWidth || 600); }
+}
 function drawDeal() {
   const el = document.getElementById('deal-chart'); if (!el || !el.getClientRects().length || !dealChart) return;
   el.innerHTML = fieldSVG(dealChart, el.clientWidth || 600);
@@ -2034,7 +2233,7 @@ function sensHTML() {
     <p class="small muted">Each input ±10%, biggest first${more > 0 ? `; ${more} more in the full view` : ''}.</p><div class="chart" id="sens-chart"></div></section>`;
 }
 function drawCharts() {
-  drawDeal();
+  drawDeal(); drawComps();
   const el = document.getElementById('sens-chart'); if (!el || !el.getClientRects().length || !panelSens) return;
   el.innerHTML = tornadoSVG({ base: panelSens.base, cases: panelSens.rows.slice(0, 8) }, el.clientWidth || 600);
 }
@@ -2090,6 +2289,9 @@ function inputsUsed(a) {
     ['Receivables', D.wcDays.toFixed(0), 'days of revenue'], ['Construction starts', MODEL.firstYear + D.decision, 'year'], ['Build time', D.build, 'years'], ['First production', D.firstProd, 'year'], ['Ownership', (d.ownership * 100).toFixed(1), '%']
   ];
 }
+// Each comparable for the commodity: name, kind, multiple, unit, whether it is used, and why not.
+const compRows = (c) => COMP_KINDS.flatMap((K) => compsOf(c, K.k).map((r) => [r.acquirer ? `${r.name} (by ${r.acquirer})` : r.name, K.label, compVal(r) == null ? '' : +compVal(r).toFixed(4),
+  K.k === 'deal' ? `US$ per ${PER_UNIT[c].unit}` : '× NAV', compUsed(r) ? 'yes' : 'no', [compUsed(r) ? '' : r.outReason, r.note].filter(Boolean).join('. ')]));
 const riskRows = (a, an) => DIALS.map((dl) => { const x = levelNum(state.levels.custom[dl.id]); const f = riskFigure(dl, x, a);
   return [dl.name, levelName(x), `${f.fig}${f.note ? ` (${f.note})` : ''}`, an.bridge.find((b) => b.dial.id === dl.id).delta]; });
 // A cash-flow line's label in the commodity's units.
@@ -2124,6 +2326,7 @@ function buildCSV() {
     line('Value per share after risks', n2(dv.perShare), 'US$'), line('Fully funded value per share after risks', n2(dv.funded), 'US$'), line('Market cap', m2(dv.mcap), 'US$M'),
     line('Price ÷ value before risks', n2(dv.pnavBase, 2), '×'), line('Price ÷ value after risks', n2(dv.pnavRisk, 2), '×'), line(`EV per ${CP[D.commodity].resUnit} of resource (owner’s share)`, n2(dv.evPerUnit, D.commodity === 'copper' ? 4 : 0), 'US$'),
     ...dv.methods.map((m) => line(`Method: ${m.label}`, `${m2(m.lo)} to ${m2(m.hi)}`, `US$M; mid ${m2(m.mid)}; ${m.note}`)), '');
+  out.push(line('Comparable', 'Kind', 'Multiple', 'Unit', 'Used', 'Note'), ...compRows(D.commodity).map((r) => line(...r)), '');
   out.push(line('Setting', 'Value', 'Note'), line('Price deck', deck.label, deck.desc), line('Long-term price you set', state.lt.custom ?? '', `${myCP().price}; blank uses the deck`),
     line('Discount rate before country risk', (curRateFor(a) * 100).toFixed(2), '% real'), line('Country risk premium', (D.crp * 100).toFixed(2), `% (${D.crpBasis})`), '');
   out.push(line('Risk', 'Setting', 'Figure', 'Value taken (US$M)'), ...riskRows(a, an).map((r) => line(r[0], r[1], r[2], m2(r[3]))), '');
@@ -2253,6 +2456,8 @@ function buildXLSX() {
     { name: 'Risks', widths: [30, 18, 44, 18], rows: [[{ v: 'Risk', s: 1 }, { v: 'Setting', s: 1 }, { v: 'Figure', s: 1 }, { v: 'Value taken (US$M)', s: 1 }], ...riskRows(a, an).map((r) => [r[0], r[1], r[2], { v: r[3] / 1e6, s: 9 }])] },
     { name: 'Inputs', widths: [44, 18, 24], rows: [[{ v: 'Input used (with the scenarios)', s: 1 }, { v: 'Value', s: 1 }, { v: 'Unit', s: 1 }], ...inputsUsed(a).map((u) => [u[0], isFinite(Number(u[1])) && u[1] !== '' ? { v: Number(u[1]), s: 0 } : String(u[1]), u[2]]),
       [], [{ v: 'Scenario', s: 1 }, { v: 'Move', s: 1 }, { v: 'Figure', s: 1 }], ...WHATIF.map((w) => [w.label, wiText(w, state.whatIf[w.k] || 0), wiFigure(w.k, state.whatIf, a).fig])] },
+    { name: 'Comps', widths: [36, 18, 12, 16, 8, 70], rows: [[{ v: 'Comparable', s: 1 }, { v: 'Kind', s: 1 }, { v: 'Multiple', s: 1 }, { v: 'Unit', s: 1 }, { v: 'Used', s: 1 }, { v: 'Note', s: 1 }],
+      ...compRows(a.derived.commodity).map((r) => [r[0], r[1], r[2] === '' ? '' : { v: r[2], s: 0 }, r[3], r[4], r[5]])] },
     { name: 'Sensitivities', widths: [30, 14, 14, 14, 16, 16], rows: [[{ v: 'Each input ±10% on its own: value after risks', s: 1 }], [{ v: 'Input', s: 1 }, { v: 'Now', s: 1 }, { v: '−10%', s: 1 }, { v: '+10%', s: 1 }, { v: 'Value at −10% (US$M)', s: 1 }, { v: 'Value at +10% (US$M)', s: 1 }],
       ...inputSens(0.1).rows.map((r) => [`${r.label} (${r.unit})`, { v: r.now, s: 7 }, r.lo == null ? '' : { v: r.lo, s: 7 }, { v: r.hi, s: 7 }, r.vLo == null ? '' : { v: r.vLo / 1e6, s: 9 }, { v: r.vHi / 1e6, s: 9 }])] }
   ];
@@ -2372,16 +2577,28 @@ function cashHTML(a, an) {
     ${cashTable(a, state.tableMode === 'risk' ? an.risk : an.base)}</details>`;
 }
 
+function pendingHTML(an) {
+  const m = an.missing || [];
+  const res = an.noResource ? 'Enter the resource (tonnes and grade) under Deposit to see the value.' : '';
+  const typ = m.length ? `The studies give no typical value for these ${esc(myCP().name.toLowerCase())} inputs, so enter them from your study: <b>${esc(m.join(', '))}</b>.` : '';
+  return `<section class="panel c-panel"><p class="muted">${[res, typ].filter(Boolean).join(' ')}</p><p><button type="button" class="btn" data-go="inputs">Go to Inputs</button></p></section>`;
+}
+// The few things that move this project's value most: the risks that take most, and the inputs that swing it most at ±10%.
+function moversHTML(a, an) {
+  const risks = [...an.bridge].filter((b) => b.delta < -0.05e6).sort((x, y) => x.delta - y.delta).slice(0, 3);
+  const sens = panelSens ? panelSens.rows.slice(0, 3) : [];
+  const li = (name, val, cls = '') => `<li><span>${esc(name)}</span><b class="${cls}">${esc(val)}</b></li>`;
+  const swing = (r) => (r.dlo == null ? money(r.dhi, { plus: true }) : `${money(Math.min(r.dlo, r.dhi), { plus: true })} to ${money(Math.max(r.dlo, r.dhi), { plus: true })}`);
+  return `<section class="panel c-panel" aria-labelledby="mv-t"><div class="c-ph"><h2 id="mv-t">What moves the value</h2><button type="button" class="link-btn" data-go="dcf">Risks and sensitivities</button></div>
+    ${risks.length ? `<h3 class="c-mv-h">Risks that take most</h3><ul class="c-mv">${risks.map((b) => li(b.dial.name, money(b.delta), 'neg')).join('')}</ul>` : ''}
+    ${sens.length ? `<h3 class="c-mv-h">Inputs that swing it most, each ±10%</h3><ul class="c-mv">${sens.map((r) => li(r.label, swing(r))).join('')}</ul>` : ''}</section>`;
+}
 function renderTinker() {
   const a = assetById('custom'); const an = ANALYSIS.custom;
-  if (an.pending) {
-    const m = an.missing || [];
-    const res = an.noResource ? 'Enter the resource (tonnes and grade) under Deposit to see the value.' : '';
-    const typ = m.length ? `The studies give no typical value for these ${esc(myCP().name.toLowerCase())} inputs, so enter them from your study: <b>${esc(m.join(', '))}</b>.` : '';
-    morph($('#tinker'), `<section class="panel c-panel"><p class="muted">${[res, typ].filter(Boolean).join(' ')}</p></section>`);
-    return;
-  }
-  morph($('#tinker'), keyNumbersHTML(a, an) + dealHTML(a, an) + risksHTML(a, an) + whatIfHTML(a, an) + sensHTML() + cashHTML(a, an));
+  if (an.pending) { const p = pendingHTML(an); morph($('#tinker'), p); morph($('#overview'), p); dealChart = null; morph($('#comps'), compsHTML(a, an)); return; }
+  morph($('#tinker'), `<div class="c-dcf2">${risksHTML(a, an)}${whatIfHTML(a, an)}</div>${sensHTML()}${cashHTML(a, an)}`);
+  morph($('#overview'), `<div class="c-col">${dealHTML(a, an)}</div><div class="c-col">${keyNumbersHTML(a, an)}${moversHTML(a, an)}</div>`);
+  morph($('#comps'), compsHTML(a, an));
 }
 
 /* ---------- Sensitivities, full size: every input, any one sensitivity, price × capex ---------- */
@@ -2519,7 +2736,7 @@ function dataHTML() {
   return `<p class="small muted">Medians of published studies, with costs at November 2025 prices, just before the valuation date. A blank input uses its row; head grade, contingency and the studies’ discount rates are there for comparison.${c !== 'spodumene' ? ` ${esc(CP[c].name)} values rest on few studies and came from the companies’ announcements through web search, page not checked; inputs with no row here must be entered.` : ''}</p>
     <div class="table-wrap"><table class="cmp"><thead><tr><th scope="col">Input</th><th scope="col">Typical</th><th scope="col">Range</th><th scope="col">Studies</th><th scope="col">Where</th></tr></thead><tbody>${rows}</tbody></table></div>
     <h3>Studies</h3><ul class="small">${keys}</ul>
-    <h3>Other data</h3><ul class="small"><li>Country risk premiums and tax rates: Damodaran, January 2026, 178 countries.</li>${Object.values(myDecks()).map((dk) => `<li>${esc(dk.label)} price: ${esc(dk.desc)}. <span class="muted">${esc(dk.source || '')}</span></li>`).join('')}<li>Fiscal presets: ${esc(jurisList(c).map((j) => j.label).join(', ') || 'none for this commodity: tax is Damodaran’s rate and you enter the royalty')}.</li></ul>
+    <h3>Other data</h3><ul class="small"><li>Country risk premiums and tax rates: Damodaran, January 2026, 178 countries.</li><li>Comparables (Comps tab): ${COMPS.filter((r) => r.kind === 'trading').length} listed developers, ${COMPS.filter((r) => r.kind === 'takeover').length} takeovers and ${COMPS.filter((r) => r.kind === 'deal').length} deals per unit of resource across the three commodities, from web search in November 2026 (not checked against the filings); Alta Copper and SolGold from <i>What Drives Mining Project Value</i>.</li>${Object.values(myDecks()).map((dk) => `<li>${esc(dk.label)} price: ${esc(dk.desc)}. <span class="muted">${esc(dk.source || '')}</span></li>`).join('')}<li>Fiscal presets: ${esc(jurisList(c).map((j) => j.label).join(', ') || 'none for this commodity: tax is Damodaran’s rate and you enter the royalty')}.</li></ul>
     <h3>Assumptions</h3><ul class="small c-assume">${liAssumptions().map((x) => `<li><b>${esc(x.label)}:</b> ${esc(x.value)}.${x.note ? ` <span class="muted">${esc(x.note)}</span>` : ''}</li>`).join('')}</ul>`;
 }
 
@@ -2553,6 +2770,7 @@ function loadPreset(v) {
   const notes = [f !== 1 ? `its ${ex.year} costs at November 2025 prices (×${f.toFixed(3)})` : '', ex && ex.mine ? (ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
   showToast(`${esc(p[1])} loaded${notes.length ? `, with ${notes.join(' and ')}` : ''}. <button type="button" class="link-btn" data-undo-load>Undo</button>`);
   if (!ex) {   // a blank deposit: open the Deposit group at the resource table
+    setTab('inputs', { keepScroll: true });
     const sec = document.querySelector('[data-open-id="sec-deposit"]'); sec.open = true; state.open.add('sec-deposit');
     sec.scrollIntoView({ block: 'start' });
     if (window.matchMedia('(pointer: fine)').matches) $('#dep-ind-mt').focus({ preventScroll: true });
@@ -2578,7 +2796,7 @@ function rebuildCustom() {
 // Risk levels, what-ifs, deck and rate are kept in this browser with the inputs.
 const SET_STORE = 'mre-settings-v1';
 function saveSettings() {
-  try { localStorage.setItem(SET_STORE, JSON.stringify({ levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, tableMode: state.tableMode })); } catch (e) { /* storage unavailable */ }
+  try { localStorage.setItem(SET_STORE, JSON.stringify({ levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, tableMode: state.tableMode, comps: state.comps, tab: state.tab })); } catch (e) { /* storage unavailable */ }
 }
 function loadSettings() {
   let o = null; try { o = JSON.parse(localStorage.getItem(SET_STORE)); } catch (e) { /* storage unavailable */ }
@@ -2589,6 +2807,13 @@ function loadSettings() {
   if (isFinite(o.rate) && o.rate >= 0 && o.rate <= 0.2) state.rateBy.custom = o.rate;
   if (o.lt == null || (isFinite(o.lt) && o.lt > 0)) state.lt.custom = o.lt ?? null;
   if (['risk', 'base'].includes(o.tableMode)) state.tableMode = o.tableMode;
+  if (o.comps && typeof o.comps === 'object') {
+    const ids = new Set(COMPS.map((r) => r.id));
+    for (const [k, v] of Object.entries(o.comps.pick || {})) if (ids.has(k) && typeof v === 'boolean') state.comps.pick[k] = v;
+    if (['study', 'value'].includes(o.comps.basis)) state.comps.basis = o.comps.basis;
+    if (COMP_DRV[o.comps.drv]) state.comps.drv = o.comps.drv;
+  }
+  if (TABS.includes(o.tab)) state.tab = o.tab;
 }
 
 /* ---------- Kept helpers: value ladder (used by the checks), charts, cash-flow table ---------- */
@@ -2891,6 +3116,37 @@ function runChecks() {
     const ec = jurisOf('EC', 'copper').royalties[0];
     add('Ecuador’s royalty slides with the copper price', royaltyRate(ec, 2.9) === 0.03 && royaltyRate(ec, 3.85) === 0.05 && royaltyRate(ec, 6.0) === 0.08, `US$2.90/lb ${pct(royaltyRate(ec, 2.9), 0)}, 3.85 ${pct(royaltyRate(ec, 3.85), 0)}, 6.00 ${pct(royaltyRate(ec, 6.0), 0)}`);
   }
+  group = 'Comparables';
+  {
+    // The data reproduce the multiples the deal price used before the Comps tab (rounded then, exact now).
+    const med = (c, k) => { const q = compQ(c, k); return q ? q.median : null; };
+    const near = (x, y) => x != null && Math.abs(x - y) < 0.0015 * Math.max(1, y);
+    const savedPick = JSON.parse(JSON.stringify(state.comps.pick)); const savedBasis = state.comps.basis;
+    state.comps.pick = {};
+    add('Default picks reproduce the earlier multiples', near(med('spodumene', 'trading'), 0.033) && near(med('copper', 'trading'), 0.106) && near(med('gold', 'trading'), 0.22) && near(med('copper', 'takeover'), 0.239) && near(med('spodumene', 'deal'), 135.15),
+      `trading medians: lithium ${num1(med('spodumene', 'trading'), 4)}, copper ${num1(med('copper', 'trading'), 3)}, gold ${num1(med('gold', 'trading'), 3)}×; copper takeovers ${num1(med('copper', 'takeover'), 3)}×; lithium deals US$${num1(med('spodumene', 'deal'), 2)}/t LCE`);
+    add('Every comparable has a source, a country with a risk premium and a multiple', COMPS.every((r) => (r.src || []).length && countryRow(r.country) && compVal(r) > 0), `${COMPS.length} comparables`);
+    const A = assetById('custom'); const anC = ANALYSIS.custom;
+    if (!anC.pending) {
+      const cm = commodityOf(A); const rs = compsOf(cm, 'trading').filter(compUsed); const lowest = [...rs].sort((x, y) => compVal(x) - compVal(y))[0];
+      const tr = (v) => v.methods.find((m) => m.k === 'trading');
+      const v0 = dealValues(A, anC); if (lowest) state.comps.pick[lowest.id] = false; const v1 = dealValues(A, anC); const q1 = compQ(cm, 'trading'); state.comps.pick = {};
+      const nb = npvBasis(A, anC);
+      add('Unticking a peer moves the trading range, and the deal price follows', !lowest || (tr(v1).lo > tr(v0).lo && Math.abs(tr(v1).lo - (nb.v * q1.q1 + v1.net)) < 1),
+        lowest ? `${lowest.name} out: low ${money(tr(v0).lo)} → ${money(tr(v1).lo)}` : 'no trading peers for this commodity');
+      state.comps.basis = 'value'; const vV = dealValues(A, anC); state.comps.basis = savedBasis;
+      const tq = compQ(cm, 'trading');
+      add('NPV multiples can apply to value before risks instead of the study NPV', !tq || Math.abs(tr(vV).mid - (anC.base.npvAttr * tq.median + vV.net)) < 1, tq ? `median ${num1(tq.median, 3)}× on ${money(anC.base.npvAttr)}: ${money(tr(vV).mid)}` : 'no peers');
+    }
+    let bad = 0;
+    for (const c of ['spodumene', 'gold', 'copper']) for (const K of COMP_KINDS) for (const dk of Object.keys(COMP_DRV)) {
+      const keep = compsCtx; const keepDrv = state.comps.drv; compsCtx = { c, you: { stage: 2, crp: 3, size: 500, date: null } }; state.comps.drv = dk;
+      const svg = compChartSVG(K, 600); if (/NaN|undefined|Infinity/.test(svg)) bad++;
+      compsCtx = keep; state.comps.drv = keepDrv;
+    }
+    add('Every comps chart draws for every commodity and driver', bad === 0, `${3 * COMP_KINDS.length * Object.keys(COMP_DRV).length} charts${bad ? `, ${bad} with a bad number` : ''}`);
+    state.comps.pick = savedPick; state.comps.basis = savedBasis;
+  }
   group = 'Risk amounts, value ladder and robustness';
   for (const a of ASSETS) {
     const an = ANALYSIS[a.id]; if (an.pending) continue;
@@ -2929,8 +3185,10 @@ function runChecks() {
   const oldP = state.whatIf.price; state.whatIf.price = oldP + 10; rebuildCustom(); renderAll(true); const afterP = snap();
   state.whatIf.price = oldP; rebuildCustom(); renderAll(true);
   add('A scenario move updates the value and the sensitivities', before !== afterP && snap() === before, 'Price +10% and back');
-  const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-  add('No horizontal page scroll at this width', overflow <= 1, `viewport ${window.innerWidth}px, overflow ${overflow}px.${window.innerWidth > 420 ? ' Narrow the window to 375px to test the phone layout.' : ''}`);
+  const ovs = TABS.map((t) => { for (const u of TABS) document.getElementById(`panel-${u}`).hidden = u !== t; return document.documentElement.scrollWidth - document.documentElement.clientWidth; });
+  for (const u of TABS) document.getElementById(`panel-${u}`).hidden = u !== state.tab;
+  const overflow = Math.max(...ovs);
+  add('No horizontal page scroll at this width, on every tab', overflow <= 1, `viewport ${window.innerWidth}px, overflow ${TABS.map((t, i) => `${t} ${ovs[i]}px`).join(', ')}.${window.innerWidth > 420 ? ' Narrow the window to 375px to test the phone layout.' : ''}`);
   return out;
 }
 
@@ -2947,6 +3205,37 @@ function checksHTML() {
 /* =====================================================================
    7. WIRING
    ===================================================================== */
+/* ---------- Tabs: Overview, Inputs, DCF, Comps ---------- */
+const TABS = ['overview', 'inputs', 'dcf', 'comps'];
+const tabScroll = {};   // where you were on each tab
+function setTab(id, o = {}) {
+  if (!TABS.includes(id)) id = 'overview';
+  const was = state.tab; if (was !== id) tabScroll[was] = window.scrollY;
+  state.tab = id;
+  for (const t of TABS) {
+    const on = t === id; const b = document.getElementById(`tab-${t}`);
+    b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; document.getElementById(`panel-${t}`).hidden = !on;
+  }
+  try { if (location.hash.slice(1) !== id) history.replaceState(null, '', `#${id}`); } catch (e) { /* a sandboxed frame */ }
+  hidePop(); hideTip(); saveSettings();
+  if (was !== id || o.redraw) { drawCharts(); syncBar(); if (!o.keepScroll) window.scrollTo(0, tabScroll[id] || 0); }
+  if (o.focus) document.getElementById(`tab-${id}`).focus();
+}
+// Open the tab that holds an element, for a field or a section you are sent to.
+function showTabFor(el) { const p = el && el.closest ? el.closest('[role="tabpanel"]') : null; if (p && p.hidden) setTab(p.id.slice(6), { keepScroll: true }); }
+function go(target) {
+  const [tab, anchor] = target.split('#'); setTab(tab);
+  const el = anchor && document.getElementById(anchor); if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({ block: 'start' }); }
+}
+// Chart dots show a tooltip on hover or tap; the table under each chart holds the same figures for the keyboard and screen readers.
+function showTip(g, x, y) {
+  const tip = $('#tip'); tip.textContent = g.dataset.tip; tip.hidden = false;
+  const vw = document.documentElement.clientWidth; const r = tip.getBoundingClientRect();
+  const left = Math.max(12, Math.min(x + 12, vw - r.width - 12)); const top = y - r.height - 12 < 8 ? y + 18 : y - r.height - 12;
+  tip.style.left = `${left + window.scrollX}px`; tip.style.top = `${top + window.scrollY}px`;
+}
+function hideTip() { const t = $('#tip'); if (t) t.hidden = true; }
+
 // Keep the sticky bar's height in a CSS variable, so a focused field never hides behind it.
 const syncBar = () => document.documentElement.style.setProperty('--bar-h', $('#topbar').offsetHeight + 'px');
 
@@ -3026,6 +3315,9 @@ document.addEventListener('change', (e) => {
   if (role === 'wi') { state.whatIf[ds.k] = Number(t.value); rebuildCustom(); renderAll(); return; }
   if (role === 'tablemode') { state.tableMode = t.value; renderAll(); return; }
   if (role === 'preset') { if (t.value) loadPreset(t.value); return; }
+  if (role === 'cmp-pick') { const r = COMPS.find((x) => x.id === ds.id); if (r) { if (t.checked === r.defaultIn) delete state.comps.pick[r.id]; else state.comps.pick[r.id] = t.checked; } renderAll(); return; }
+  if (role === 'cmp-basis') { state.comps.basis = t.value; renderAll(); return; }
+  if (role === 'cmp-drv') { state.comps.drv = t.value; saveSettings(); renderAll(); return; }
   if (ds.dep || ds.depDeck || ds.depRate || ds.depLt) { clearTimeout(typeTimer); applyField(t); }
 });
 document.addEventListener('toggle', (e) => {
@@ -3036,6 +3328,9 @@ document.addEventListener('click', (e) => {
   const el = e.target.closest('button, a');
   if (!$('#pop').hidden && !e.target.closest('#pop') && el !== popBtn) hidePop();
   if (!el) return;
+  if (el.dataset.tab) { setTab(el.dataset.tab); return; }
+  if (el.dataset.go) { go(el.dataset.go); return; }
+  if (el.dataset.cmpReset) { for (const r of COMPS) if (r.kind === el.dataset.cmpReset) delete state.comps.pick[r.id]; renderAll(true); return; }
   if (el.dataset.info) { if (popBtn === el) hidePop(); else showPop(el); return; }
   if (el.hasAttribute('data-wi-reset')) { for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0; rebuildCustom(); renderAll(true); return; }
   if (el.hasAttribute('data-undo-load')) { undoLoad(); return; }
@@ -3051,9 +3346,18 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && popBtn) { const b = popBtn; hidePop(); b.focus(); }
+  const tab = e.target.closest && e.target.closest('[role="tab"]');   // arrows, Home and End move between the tabs
+  if (tab && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+    const i = TABS.indexOf(tab.dataset.tab); const n = TABS.length;
+    e.preventDefault(); setTab(TABS[e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n], { focus: true });
+  }
 });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.includes(h) && h !== state.tab) setTab(h); });
+document.addEventListener('pointerover', (e) => { const g = e.target.closest && e.target.closest('.c-pt'); if (g) showTip(g, e.clientX, e.clientY); });
+document.addEventListener('pointerout', (e) => { const g = e.target.closest && e.target.closest('.c-pt'); if (g && !g.contains(e.relatedTarget)) hideTip(); });
+document.addEventListener('pointerdown', (e) => { const g = e.target.closest && e.target.closest('.c-pt'); if (g) showTip(g, e.clientX, e.clientY); else hideTip(); });
 // A popover opened from the sticky bar would drift as the page scrolls, so it closes.
-window.addEventListener('scroll', () => { if (popBtn && popBtn.closest('#topbar')) hidePop(); }, { passive: true });
+window.addEventListener('scroll', () => { if (popBtn && popBtn.closest('#topbar')) hidePop(); hideTip(); }, { passive: true });
 // Phone toolbars resize the window as the page scrolls: only a change of width redraws the charts.
 let resizeTimer = null; let lastWidth = window.innerWidth;
 window.addEventListener('resize', () => {
@@ -3065,6 +3369,8 @@ $('#sheet').addEventListener('click', (e) => { if (e.target === $('#sheet')) clo
 (function start() {
   initDeposits();
   loadSettings(); rebuildCustom();
+  const h = location.hash.slice(1); if (TABS.includes(h)) state.tab = h;   // a link to a tab opens it
+  setTab(state.tab, { keepScroll: true, redraw: true });
   renderAll(true);
   initExport();
 })();
