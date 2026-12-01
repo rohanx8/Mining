@@ -1,5 +1,5 @@
 {
- "about": "Compile gold and copper typical values. Two kinds of source:\n- the four uploaded study reports, extracted page by page into data/studies/G02.json, G03.json, G07.json and C07.json:\n  each point gives the report's own page;\n- the November 2026 web-search research in data/research (gold_studies.json, copper_studies.json, unit_costs.json):\n  points without a page, taken from the company's announcement as search returned it (page not checked).\nOnly figures in US$ (or without currency, such as recoveries and grades) are used, except Cariboo's C$, converted at the\nstudy's own 1.35 per US$ (p600); the other A$ and C$ figures came without the study's exchange rate. Costs from studies\ndated 2024 or earlier are brought to November 2025 prices with US CPI-U, as the lithium values are.\nScale-sensitive copper costs (processing, site G&A, closure) are left out: the only page-cited figures come from Cascabel,\na 24 Mtpa block cave, and would understate them for a smaller mine. Run: python3 -I tools/compile_typicals_au_cu.py",
+ "about": "Compile gold and copper typical values. Two kinds of source:\n- the five uploaded study reports, extracted page by page into data/studies/G02.json, G03.json, G07.json, C07.json and C03.json:\n  each point gives the report's own page;\n- the November 2026 web-search research in data/research (gold_studies.json, copper_studies.json, unit_costs.json):\n  points without a page, taken from the company's announcement as search returned it (page not checked).\nOnly figures in US$ (or without currency, such as recoveries and grades) are used, except Cariboo's C$, converted at the\nstudy's own 1.35 per US$ (p600); the other A$ and C$ figures came without the study's exchange rate. Costs from studies\ndated 2024 or earlier are brought to November 2025 prices with US CPI-U, as the lithium values are.\nScale-sensitive copper costs (processing, site G&A, closure) are left out: the two page-cited studies sit at opposite ends\n(Cascabel, a 24 Mtpa block cave, processes at US$7.40/t; Copperwood, a 2.5 Mtpa room-and-pillar mine, at US$14.63/t), so\na median of the two would misstate both. Run: python3 -I tools/compile_typicals_au_cu.py",
  "studies": {
   "C01": "Hot Chili, Costa Fuego PFS (Mar 2025), Chile",
   "C02": "Los Andes Copper, Vizcachitas PFS (Feb 2023), Chile",
@@ -44,15 +44,15 @@
      "study": "C03",
      "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
      "value": 86.0,
-     "page": null,
-     "working": ""
+     "page": 443,
+     "working": "flat over the life, from locked-cycle variability tests"
     }
    ]
   },
   "conc_grade_cu_pct": {
    "label": "Concentrate grade",
    "unit": "% Cu",
-   "median": 24.75,
+   "median": 24.6,
    "low": 22.0,
    "high": 25.0,
    "n": 4,
@@ -75,9 +75,9 @@
     {
      "study": "C03",
      "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
-     "value": 25.0,
-     "page": null,
-     "working": ""
+     "value": 24.7,
+     "page": 332,
+     "working": "expected average (Table 19.3)"
     },
     {
      "study": "C06",
@@ -91,11 +91,11 @@
   "payability_cu_pct": {
    "label": "Copper payability",
    "unit": "%",
-   "median": 95.882,
+   "median": 95.512,
    "low": 95.264,
-   "high": 96.5,
+   "high": 95.76,
    "n": 2,
-   "note": "Points without a page came from the company's announcement via web search; page not checked.",
+   "note": "",
    "points": [
     {
      "study": "C07",
@@ -107,20 +107,20 @@
     {
      "study": "C03",
      "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
-     "value": 96.5,
-     "page": null,
-     "working": ""
+     "value": 95.76,
+     "page": 443,
+     "working": "payable / recovered copper, with 0.2% lost in transit (96.5% of the copper in concentrate, 1-unit deduction, p396)"
     }
    ]
   },
   "tc_per_dmt": {
    "label": "Treatment charge",
    "unit": "US$/dmt",
-   "median": 79.0,
-   "low": 79.0,
+   "median": 72.0,
+   "low": 65.0,
    "high": 79.0,
-   "n": 1,
-   "note": "A study's long-term assumption: short-term smelter terms in 2025-26 were far lower.",
+   "n": 2,
+   "note": "Studies' long-term assumptions: short-term smelter terms in 2025-26 were far lower.",
    "points": [
     {
      "study": "C07",
@@ -128,17 +128,24 @@
      "value": 79.0,
      "page": 302,
      "working": "long-term terms, Europe and Asia"
+    },
+    {
+     "study": "C03",
+     "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
+     "value": 65.0,
+     "page": 396,
+     "working": "Section 19 terms, which the model's US$126M fits (Summary Table 1.9 says US$70, p56)"
     }
    ]
   },
   "rc_per_lb": {
    "label": "Refining charge",
    "unit": "US$/lb",
-   "median": 0.079,
-   "low": 0.079,
+   "median": 0.072,
+   "low": 0.065,
    "high": 0.079,
-   "n": 1,
-   "note": "A study's long-term assumption: short-term smelter terms in 2025-26 were far lower.",
+   "n": 2,
+   "note": "Studies' long-term assumptions: short-term smelter terms in 2025-26 were far lower.",
    "points": [
     {
      "study": "C07",
@@ -146,16 +153,23 @@
      "value": 0.079,
      "page": 302,
      "working": "long-term terms"
+    },
+    {
+     "study": "C03",
+     "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
+     "value": 0.065,
+     "page": 396,
+     "working": "Section 19 terms (Summary Table 1.9 says US$0.070, p56)"
     }
    ]
   },
   "moisture_pct": {
    "label": "Concentrate moisture, as shipped",
    "unit": "%",
-   "median": 8.0,
+   "median": 8.5,
    "low": 8.0,
-   "high": 8.0,
-   "n": 1,
+   "high": 9.0,
+   "n": 2,
    "note": "",
    "points": [
     {
@@ -164,6 +178,13 @@
      "value": 8.0,
      "page": 175,
      "working": "shipping moisture (filter cake 11%, p225)"
+    },
+    {
+     "study": "C03",
+     "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
+     "value": 9.0,
+     "page": 338,
+     "working": "filter cake target"
     }
    ]
   },
@@ -172,7 +193,7 @@
    "unit": "US$ per t/yr",
    "median": 65.115,
    "low": 52.308,
-   "high": 167.575,
+   "high": 180.877,
    "n": 4,
    "note": "Big mines sit at the bottom; small underground mines at the top. Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
@@ -200,9 +221,9 @@
     {
      "study": "C03",
      "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
-     "value": 167.575,
-     "page": null,
-     "working": "US$391M / 2.48 Mtpa (6,800 t/d), underground; x CPI 1.064 (2023 to Nov 2025 prices)"
+     "value": 180.877,
+     "page": 446,
+     "working": "US$425.1M including contingency / 2.5 Mtpa (6,800 t/d), underground room and pillar; x CPI 1.064 (2023 to Nov 2025 prices)"
     }
    ]
   },
@@ -213,7 +234,7 @@
    "low": 6.542,
    "high": 25.551,
    "n": 2,
-   "note": "Block caving costs far less per tonne than room-and-pillar or stoping. Points without a page came from the company's announcement via web search; page not checked.",
+   "note": "Block caving costs far less per tonne than room-and-pillar or stoping.",
    "points": [
     {
      "study": "C07",
@@ -226,18 +247,18 @@
      "study": "C03",
      "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
      "value": 25.551,
-     "page": null,
-     "working": "LOM average; x CPI 1.064 (2023 to Nov 2025 prices)"
+     "page": 430,
+     "working": "room and pillar, operations-period average; x CPI 1.064 (2023 to Nov 2025 prices)"
     }
    ]
   },
   "sustaining_capex_per_lb": {
    "label": "Sustaining capex per pound of copper",
    "unit": "US$/lb",
-   "median": 0.319,
+   "median": 0.425,
    "low": 0.182,
    "high": 0.455,
-   "n": 2,
+   "n": 3,
    "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
     {
@@ -253,6 +274,13 @@
      "value": 0.182,
      "page": null,
      "working": "US$1,500M / (152.9 kt a year x 26 years x 2,204.6 lb/t); copper produced, payable share not stated; x CPI 1.064 (2023 to Nov 2025 prices)"
+    },
+    {
+     "study": "C03",
+     "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
+     "value": 0.425,
+     "page": 446,
+     "working": "US$269.9M sustaining / 675 Mlb payable (p446, p443); x CPI 1.064 (2023 to Nov 2025 prices)"
     }
    ]
   },
@@ -308,7 +336,7 @@
      "study": "C03",
      "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
      "value": 8.0,
-     "page": null,
+     "page": 451,
      "working": ""
     },
     {

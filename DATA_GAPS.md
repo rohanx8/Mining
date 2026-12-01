@@ -27,6 +27,15 @@ These are the gaps hit while building the app, with why each matters and where t
 | Links between drivers | None: the risks are independent of each other and of the price, and costs do not move with the price. In practice input costs rise in booms, which narrows the spread of margins | Cost indices against commodity prices (for example mining cost inflation in 2021–2023) |
 | Pausing and closing | A run pauses a year that loses more than its fixed costs and mines that ore at the end; it never closes for good | Care-and-maintenance decisions at paused operations (Finniss, Mt Cattlin, Bald Hill) |
 
+## Build outcomes and the capex risk
+
+| Gap | Effect in the app | Where to look |
+|---|---|---|
+| Sample size and period | Six builds with a cost outcome set the capex risk's Low, Medium and High; most were built in the 2021–23 cost surge, and two (Côté, Quebrada Blanca 2) are large | More builds: Séguéla (the collector found web pages only), Goulamina's outcome (not found), Bellevue's Stage Two FS and out-turn, Greenstone's final cost; small-cap builds of US$100–500M |
+| Like-for-like bases | Mt Holland's estimate is in real 2021 dollars against actual spend; Quebrada Blanca 2's sanction figure excludes escalation against guidance of unstated basis; Côté's outcome is a mid-build budget; Kathleen Valley's is against the DFS, with scope added | A US and Australian CPI series to put both sides in real terms; companies' final out-turn reports |
+| By study stage | All six are estimates at the decision to build, so the pre-feasibility and scoping starting points use the same quartiles | Outcomes of builds approved on PFS-level estimates; estimate growth from study to decision (in these documents Goulamina +31%, Koné +12%, Côté +14%) |
+| Schedules | Measured to first production, or commercial production where that is what the plan dated (Côté); first gold at Greenstone and first concentrate at Quebrada Blanca 2 are not in the documents | The companies' first-pour and first-concentrate releases |
+
 ## Offtake, partner and debt
 
 | Gap | Effect in the app | Where to look |
@@ -34,6 +43,17 @@ These are the gaps hit while building the app, with why each matters and where t
 | Loan terms | A 6% real rate, 7-year repayment and 1.3× minimum cover when blank are assumptions, as is the 50% debt share | Recent mine financings: Kathleen Valley (Liontown), Goulamina (Leo Lithium and Ganfeng), Côté Gold, Greenstone and Motheo; the data pack's build-outcome announcements often state the facilities |
 | Offtake terms | Entered by hand: no sample of floors, caps, terms or prepayments in recent offtakes | Offtake announcements with the partner's equity (lithium producers and battery makers), and government price floors such as the US Department of Defense's NdPr floor for MP Materials (2025) |
 | Funding rule for an offtake and partner | One step lower with at least half the output for five years and a partner's investment: judgement | Whether projects with strategic offtake reached financial close sooner or on better terms |
+
+## Copperwood and US projects
+
+| Gap | Effect in the app | Where to look |
+|---|---|---|
+| Copperwood's headline NPV | The study's US$167.6M rests on a "with equity" cash-flow line US$56M above the rows printed above it, unexplained; the check uses the rows (US$119M) | Highland Copper's later disclosures, or its qualified persons |
+| Copperwood's smelter terms | Section 19 gives TC US$65/dmt and RC US$0.065/lb, the summary table 70 and 0.070; the model's totals fit the first, which the example uses | The same report's authors; current Horne smelter terms |
+| Copperwood's concentrate transport | US$98.89/t taken as per wet tonne (its LOM total fits that); the rail distance is not stated, so rail is a per-tonne charge | The rail contract or a later study |
+| Michigan's severance tax | 2.75% of NSR less royalties, entered with the royalties as a share of gross revenue at the study's prices; no Michigan preset yet | The Michigan Nonferrous Metallic Minerals Extraction Severance Tax Act |
+| US percentage depletion | Statutory rates (IRC §613) on revenue net of royalties and haulage, capped at half of taxable income; no cost depletion, alternative minimum tax or sunk-cost pools | IRS Publication 535 and the studies' tax sections |
+| Osisko's accounts | Not collected (data pack B, K01), so Cariboo's opening tax pools stay inferred | Osisko Development's FY2025 audited statements, income-tax note |
 
 ## Gold and copper
 

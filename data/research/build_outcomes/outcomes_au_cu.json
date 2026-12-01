@@ -1,0 +1,388 @@
+[
+  {
+    "id": "O06",
+    "mine": "Koné",
+    "company": "Montage Gold",
+    "commodity": "gold",
+    "country": "Côte d'Ivoire",
+    "estimate": {
+      "doc": "O06a",
+      "date": "2024-01-16",
+      "stage": "updated FS",
+      "capex": 712.1,
+      "currency": "USD",
+      "what": "Initial (pre-production) capital to fund construction and commissioning, 100% project basis, including US$65.3M contingency; Q4'23 estimate, +15/-10% (Table 10, p19); 11.0 Mtpa CIL plant plus US$50.0M Gbongogo Main satellite infrastructure; financial model makes no provision for inflation (p21). Per O06b1 p6 this US$712M was net of US$30M assumed vendor financing (US$742M gross). Earlier 2022 DFS: US$544M (O06a p1, p3).",
+      "page": 18,
+      "quote": "The initial project capital cost is estimated at $712.1M, including a contingency allowance of $65.3M."
+    },
+    "planned": {
+      "first_production": "2027-Q2",
+      "build_months": 27,
+      "doc": "O06b1",
+      "page": 7,
+      "quote": "first gold pour is targeted for Q2-2027, based on a 27-month construction period for the process plant."
+    },
+    "fid": {
+      "date": "2024-12-18",
+      "capex": 835,
+      "currency": "USD",
+      "what": "Total upfront capital at construction launch (timeline shows 'FID & EPCM Award' in Q4-2024, p7), 100% basis, including US$83M contingency and US$35M working capital, with no vendor financing (Table 1, p6). Up ~12% on the UFS gross US$742M and 17% on the UFS net US$712M. FX 1.08 USD:EUR, 0.053 USD:ZAR, 1.56 USD:AUD, 1.26 USD:GBP (p6).",
+      "doc": "O06b1",
+      "page": 6,
+      "quote": "Consequently, the total capital cost estimate has increased by approximately 12%, from US$742 million to US$835 million, compared to the UFS, as shown in Table 1 below.",
+      "planned_first_production": "2027-Q2"
+    },
+    "revisions": [
+      {
+        "doc": "O06b2",
+        "date": "2025-10-06",
+        "capex": 860,
+        "currency": "USD",
+        "what": "Total capital expenditure after adding an oxide circuit (incremental upfront capital ~US$25.0M, p4); switch to owner mining with a US$75.0M CAT equipment facility said to leave the US$835M upfront requirement unchanged (p9); ~US$418.3M committed at the time.",
+        "page": 9,
+        "quote": "Based on the addition of an oxide circuit, the total capital expenditure for the project now stands at $860 million, up from $835 million"
+      }
+    ],
+    "final": {
+      "capex": 860,
+      "currency": "USD",
+      "status": "latest estimate",
+      "what": "No final cost: the build is not finished (hard-rock comminution circuit due Q2-2027). Latest figure is the Oct 2025 total capex of US$860M (O06b2 p9). The Sep 2026 first-gold release states, with no figure: 'First gold pour at the Koné mine achieved on budget and ahead of the initial schedule of Q2-2027' and that the hard-rock circuit 'remains on budget' (O06b3 p1).",
+      "doc": "O06b2",
+      "page": 9,
+      "quote": "Based on the addition of an oxide circuit, the total capital expenditure for the project now stands at $860 million, up from $835 million"
+    },
+    "actual": {
+      "first_production": "2026-09-26",
+      "doc": "O06b3",
+      "page": 1,
+      "quote": "Construction began in December 2024, and the first gold pour was achieved on September 26, 2026, yielding approximately 1,140 ounces of gold.",
+      "commercial_production": null,
+      "cp_doc": "O06b3",
+      "cp_page": 1,
+      "cp_quote": "The oxide circuit is expected to reach commercial production in Q4-2026, while construction of the hard-rock comminution circuit remains on budget and on track for completion in Q2-2027."
+    },
+    "scope_changes": "UFS vs 2022 DFS (O06a p19): +US$118.3M at Koné from grid connection ($28M), HPGR and ball mills ($24M), owner's costs ($19M), reagent supply, EPCM, WSF upgrade, feed prep and general inflation ($24M), plus US$50.0M Gbongogo Main infrastructure. FID (O06b1 p4-6): FEED changes to the crushing and milling circuit (primary crusher 450->600kW, secondary crushers 600->930kW, two HPGRs replaced by one larger unit, one 22MW ball mill instead of two 10MW mills); process plant +US$33M (+10%); livelihood restoration programme added; working capital 11->35; contingency 65->83; US$30M vendor financing dropped. Oct 2025 (O06b2 p4, p5, p9): oxide circuit added (~US$25.0M) to allow earlier first gold; owner-operated mining replaces contract mining, fleet financed by a US$75.0M equipment facility. Sep 2026 (O06b3 p1): first gold came from the oxide circuit; the hard-rock circuit was still under construction.",
+    "notes": "First gold came about 3 quarters before the Q2-2027 plan because of the oxide circuit added during the build, not the original flowsheet (O06b3 p1). The UFS gives construction start Q4 2024 (O06a p2) and a 31-month design and construction phase with a 27-month plant build (O06a p19), but no first-gold date, so 'planned' uses the FID document. Figures are 100% project basis; the UFS states the property package is held 100% by Montage (O06a p2); no state carried interest is stated in these documents.",
+    "missing": "Final construction cost (build incomplete); commercial production date (oxide circuit only expected Q4-2026); a capex figure in the Sep 2026 release; a first-gold date in the UFS; an explicit FID board date (release dated 18 Dec 2024)."
+  },
+  {
+    "id": "O07",
+    "mine": "Bellevue",
+    "company": "Bellevue Gold",
+    "commodity": "gold",
+    "country": "Australia (Western Australia)",
+    "estimate": {
+      "doc": "O07a",
+      "date": "2021-02-18",
+      "stage": "FS",
+      "capex": 269,
+      "currency": "AUD",
+      "what": "Stage One FS pre-production capital including A$14M contingency (headline A$255M excludes contingency, p2); 100% owned project; December quarter 2020 A$ without escalation (p45); 750,000tpa gravity/CIL plant; includes A$14M capitalised operating costs net of A$33M capitalised revenue from a 3-month ramp-up; excludes rehabilitation of the existing decline, funded from cash (Table 15, p41-42).",
+      "page": 3,
+      "quote": "Pre-Production Capital Costs $255 million; Contingencies $14 million; Total Capital Costs $269 million"
+    },
+    "planned": {
+      "first_production": "2022-Q4",
+      "build_months": 12,
+      "doc": "O07a",
+      "page": 60,
+      "quote": "Onsite process plant and non-process infrastructure construction over a 12-month period; First gold pour, December quarter 2022"
+    },
+    "fid": {
+      "date": null,
+      "capex": null,
+      "currency": null,
+      "what": "No FID document in the set. The Stage One FS planned an Ore Reserve and FS update for the June quarter 2021 and expected funding to be far enough advanced in the December quarter 2021 for FID to be considered (O07a p61).",
+      "doc": "O07a",
+      "page": 61,
+      "quote": "The funding process is likely to be sufficiently completed in the December quarter 2021 so that project FID can be considered as per the timeline shown in Figure 37.",
+      "planned_first_production": null
+    },
+    "revisions": [],
+    "final": {
+      "capex": null,
+      "currency": null,
+      "status": "not stated",
+      "what": "O07b1 (FY24 results, 2 Sep 2024) gives no build cost and no 'on time / on budget' statement. Only cost item: A$11.3m of financing costs for funding construction through to commercial production were capitalised (p2).",
+      "doc": "O07b1",
+      "page": 2,
+      "quote": "Financing costs associated with funding the project’s construction through to commercial production were capitalised as part of the associated assets’ carrying values ($11.3m)."
+    },
+    "actual": {
+      "first_production": "2023-10",
+      "doc": "O07b1",
+      "page": 1,
+      "quote": "Results follow first production in October 2023 and start of commercial production in May 2024",
+      "commercial_production": "2024-05-07",
+      "cp_doc": "O07b1",
+      "cp_page": 2,
+      "cp_quote": "Commercial production was announced on 7 May 2024"
+    },
+    "scope_changes": "The Stage One FS (750,000tpa plant, 7.4-year life) was to be superseded by a Stage Two FS incorporating new discoveries (O07a p1, p4-5), and the plant was 'designed to be readily expandable' (O07a p1). The documents in the set do not describe the scope actually built (FS2/FID plant size, schedule, capex). O07b1 p1 describes post-build growth (underground run rate 1.35Mtpa by end FY25; 250koz/yr by FY28), not build scope.",
+    "notes": "The estimate is the Stage One FS, not the FID estimate. Against the FS target, first production (October 2023) came about 10-12 months after the December quarter 2022 target; the FID-era schedule is not in these documents. Commercial production date is the announcement date given in O07b1 p2.",
+    "missing": "FS2 (Sep 2021) capex and schedule, FID date and estimate, the June 2022 project update, the final build cost and any 'on time and within budget' statement: none appear in these documents (collector notes cite FS2 A$252M, first production targeted June quarter 2023, and press ~A$300M at FID, all unverified here). Exact first-production day not given (month only)."
+  },
+  {
+    "id": "O08",
+    "mine": "Côté Gold",
+    "company": "IAMGOLD (operator) with Sumitomo Metal Mining",
+    "commodity": "gold",
+    "country": "Canada (Ontario)",
+    "estimate": {
+      "doc": "O08a",
+      "date": "2018-11-01",
+      "stage": "FS",
+      "capex": 1147,
+      "currency": "USD",
+      "what": "2018 FS Extended Case initial capital as restated in the July 2020 decision release, 100% basis; the Initial Capital row's note 3 says it is net of US$115M equipment financing (100% basis) and excludes pre-commercial-production sales credits; FS accuracy +15%/-10% (Table 1 notes, p3). The FS document itself is not in the set.",
+      "page": 3,
+      "quote": "Initial Capital3,4 $ million $1,147 $1,304 $1,304"
+    },
+    "planned": {
+      "first_production": "2023-H2",
+      "build_months": 32,
+      "doc": "O08a",
+      "page": 2,
+      "quote": "The anticipated construction schedule is 32 months, with expected key milestone dates noted below: Construction start: Q3 2020 ... Commissioning completed: Q3 2023 ... Commercial production: H2 2023"
+    },
+    "fid": {
+      "date": "2020-07-21",
+      "capex": 1304,
+      "currency": "USD",
+      "what": "June 2020 Update initial capital, 100% basis, go-forward (excludes sunk costs), net of US$115M equipment financing (100%), excludes pre-commercial-production sales credits, long-term USD:CAD 1.30; 13.1 Mtpa / 36,000 tpd mill (Table 1, p2-3). IAMGOLD's 70% share: go-forward capital obligation US$875-925M assuming ~US$80M equipment leasing, go-forward USD:CAD 1.35 (p1).",
+      "doc": "O08a",
+      "page": 3,
+      "quote": "Initial Capital3,4 $ million $1,147 $1,304 $1,304",
+      "planned_first_production": "2023-H2"
+    },
+    "revisions": [
+      {
+        "doc": "O08b1",
+        "date": "2022-08-03",
+        "capex": 2965,
+        "currency": "USD",
+        "what": "Revised Project Budget, 100% basis, net of leases, including US$185M contingency and US$80M escalation allowance; = US$75M early-works sunk cost + US$982M incurred to 30 Apr 2022 + US$1,908M remaining costs to complete from 1 May 2022 (IAMGOLD 70%: US$1,335M of the remaining). Excluding the early-works sunk cost: US$2,890M. Costs to May 2022 at 1.27 CADUSD, after at 1.25 (p7).",
+        "page": 7,
+        "quote": "Revised Project Budget (100% Basis) 2,965"
+      }
+    ],
+    "final": {
+      "capex": 2965,
+      "currency": "USD",
+      "status": "latest estimate",
+      "what": "No final cost in the documents; the Aug 2024 commercial-production release (O08b2) gives no capex. Latest figure in the set is the Aug 2022 revised project budget (100%, net of leases, incl. contingency and escalation allowance).",
+      "doc": "O08b1",
+      "page": 7,
+      "quote": "From May 1, 2022, the remaining costs to complete Côté Gold are estimated at $1,908 million on a 100% basis and net of leases ($1,335 million attributable to IAMGOLD) including contingency of $185 million and escalation allowance of $80 million."
+    },
+    "actual": {
+      "first_production": "2024-03-31",
+      "doc": "O08b2",
+      "page": 1,
+      "quote": "Since achieving the first pour of gold on March 31, 2024",
+      "commercial_production": "2024-08-02",
+      "cp_doc": "O08b2",
+      "cp_page": 1,
+      "cp_quote": "is pleased to announce that the Côté Gold Mine (“Côté Gold” or “Côté”) has reached commercial production."
+    },
+    "scope_changes": "FID (O08a p2-3): 70 Mtpa mine, 13.1 Mtpa / 36,000 tpd mill, Extended Case mine plan, equipment leasing assumed. Aug 2022 update (O08b1 p5-7): autonomous truck and drill fleet with handoff from contract to owner mining in 2023 and a one-year truck commissioning period; ramp-up to steady state now 20 months (previously 10); design throughput 35,500 tpd with some components designed for 42,000 tpd and the model assuming 37,200 tpd by year 3; revised pit phasing; budget now carries a US$80M escalation allowance and US$185M contingency; cost pressure attributed to COVID-19, inflation and supply chains (p1). Ownership: the IAMGOLD/SMM JV holds 92.5% of the project and IAMGOLD effectively 64.75% (O08b1 p3); in Aug 2024 IAMGOLD planned to repurchase a 9.7% interest to return to 70% of the JV (O08b2 p1).",
+    "notes": "Bases differ: the FID US$1,304M is go-forward from mid-2020 (sunk costs excluded) and net of US$115M equipment financing; the 2022 budget US$2,965M includes US$75M early-works sunk cost and is net of leases. IAMGOLD-share figures are 70% of the JV, not 100%. The FID schedule dates commissioning (Q3 2023) and commercial production (H2 2023), not first gold; the 2022 update moved initial production to early 2024 (O08b1 p1, p12; Figure 5, p9). Commercial production date is the release date: the release does not state the day it was reached.",
+    "missing": "Capex revisions after Aug 2022 and the final construction cost; the 2018 FS document itself (FS figure taken from O08a p3); the exact day commercial production was reached (collector notes cite 1 Aug 2024 from later releases, not in these documents)."
+  },
+  {
+    "id": "O09",
+    "mine": "Greenstone",
+    "company": "Equinox Gold (60%) with Orion Mine Finance (40%) at construction",
+    "commodity": "gold",
+    "country": "Canada (Ontario)",
+    "estimate": {
+      "doc": "O09a",
+      "date": "2021-10-27",
+      "stage": "FID",
+      "capex": 1225,
+      "currency": "USD",
+      "what": "Updated initial construction capital at groundbreaking for full-scale construction, 100% basis (C$1.53B at USD:CAD 1.25); includes >US$50M spent to date, US$177M contingency (~14%, incl. cost escalation and a COVID impact allowance) and US$125M mobile equipment (~US$100M could be leased); before up to US$70M pre-commercial-production revenue offset; ~80% C$-denominated; 27,000 tpd plant (p2-3). Updated from the 2020 FS, whose figure is not in these documents.",
+      "page": 3,
+      "quote": "Total Initial Capital Cost $1,225"
+    },
+    "planned": {
+      "first_production": "2024-H1",
+      "build_months": 30,
+      "doc": "O09a",
+      "page": 2,
+      "quote": "The Project timeline contemplates approximately two years of construction and six months of commissioning, with mining expected to commence in Q4 2022 and first gold pour targeted for H1 2024."
+    },
+    "fid": {
+      "date": "2021-10-27",
+      "capex": 1225,
+      "currency": "USD",
+      "what": "Same estimate as above. The release states the formal construction decision was still subject to Equinox lenders' consent and the closing of Orion's financing, expected within weeks (p4).",
+      "doc": "O09a",
+      "page": 2,
+      "quote": "The initial construction capital budget for the Project, on a 100% basis, is approximately $1.23 billion (C$1.53 billion), which includes more than $50 million spent to date and a $177 million contingency (approximately 14% of total initial capital).",
+      "planned_first_production": "2024-H1"
+    },
+    "revisions": [],
+    "final": {
+      "capex": null,
+      "currency": null,
+      "status": "not stated",
+      "what": "The commercial-production release (O09b1, 6 Nov 2024) gives no capital cost; it describes three years of construction and commissioning under pandemic, supply-chain and inflation pressures (p1).",
+      "doc": "O09b1",
+      "page": 1,
+      "quote": "This milestone marks the culmination of three years of construction and commissioning, accomplished during the challenges of a global pandemic, supply chain disruptions, and inflationary pressures."
+    },
+    "actual": {
+      "first_production": null,
+      "doc": null,
+      "page": null,
+      "quote": null,
+      "commercial_production": "2024-11-06",
+      "cp_doc": "O09b1",
+      "cp_page": 1,
+      "cp_quote": "based on the operating progress achieved through October, its Greenstone Mine in Ontario, Canada has reached commercial production."
+    },
+    "scope_changes": "Groundbreaking estimate updated from the 2020 FS for firm supplier quotes after detailed engineering, USD:CAD 1.25, and a larger contingency including inflation and COVID provisions (O09a p2). Scope includes US$51M of infrastructure repositioning (Hydro One substation, police station, part of Highway 11) and a 46.5 MW gas power plant (O09a p3). Plant 27,000 tpd at groundbreaking (O09a p3) and crushing/grinding demonstrated at 27,000 tpd at commercial production (O09b1 p1). Mine plan at commercial production: 390koz/yr for the first five years over an initial 15-year life (O09b1 p1), against >400koz/yr and a 14-year life at groundbreaking (O09a p2). Ownership 60/40 Equinox/Orion at construction (O09a p1); O09b1 does not state the share.",
+    "notes": "No study estimate separate from the decision-stage figure is in these documents, so estimate and fid repeat the groundbreaking figure. build_months = ~24 months construction + ~6 months commissioning as stated. Commercial production date is the release date (based on progress through October 2024).",
+    "missing": "2020 FS capex; the formal construction-decision date and any figure attached to it; capex revisions during the build; final cost; first gold pour date (collector notes cite 22 May 2024, not in these documents)."
+  },
+  {
+    "id": "O10",
+    "mine": "Motheo (T3)",
+    "company": "Sandfire Resources",
+    "commodity": "copper",
+    "country": "Botswana",
+    "estimate": {
+      "doc": "O10a",
+      "date": "2020-12-01",
+      "stage": "DFS",
+      "capex": 259.3,
+      "currency": "USD",
+      "what": "Development capital for the Base Case 3.2Mtpa T3 open pit and plant: construction overheads, mining pre-strip (US$73.0M), process plant, infrastructure, tailings, EPCM, owner's project and operating costs (US$36.2M), incl. US$24.5M contingency (Table 5, p14); US$ at June Quarter FY2020 prices (2020 USD); 100% (Sandfire-held licences); A$371M equivalent (p1); excludes the separately approved US$20M (A$28M) expansion-readiness works (p1-2).",
+      "page": 14,
+      "quote": "Total Base Case - 3.2Mtpa 259.3; The estimate is expressed in US dollars based on prices and market conditions current during the June Quarter of FY2020."
+    },
+    "planned": {
+      "first_production": "2023-Q1",
+      "build_months": 24,
+      "doc": "O10a",
+      "page": 1,
+      "quote": "Initial 12.5-year mine life, targeting first production in Q3 FY2023 (Q1 CY2023)."
+    },
+    "fid": {
+      "date": "2020-12-01",
+      "capex": 259.3,
+      "currency": "USD",
+      "what": "FID taken on the DFS figure in the same document. An additional US$20M (A$28M) was approved on top for larger front-end crushing, extra flotation and thickening capacity and an expanded camp, to ready a 5.2Mtpa expansion (p2). Two-year development from Q3 FY2021 after mining licence grant, commissioning and ramp-up in H2 FY2023 (p18).",
+      "doc": "O10a",
+      "page": 1,
+      "quote": "Final Investment Decision (FID) for the US$259 million development of the T3 Motheo Copper-Silver Project follows completion of positive Definitive Feasibility Study (DFS) on a base case 3.2Mtpa operation with clear visibility to expand rapidly to 5.2Mtpa.",
+      "planned_first_production": "2023-Q1"
+    },
+    "revisions": [],
+    "final": {
+      "capex": null,
+      "currency": null,
+      "status": "on budget, no figure",
+      "what": "Annual Report 2023: MD/CEO report says 'the safe and successful completion of the Motheo Copper Mine, on time and on budget' (O10b2 p9); Chair's letter says 'the completion of the 3.2Mtpa Motheo Copper Mine in Botswana on time and on budget' (O10b2 p8). No cumulative build cost is given. The capex table gives annual spend only: 'Motheo development capital – T3 & 3.2Mtpa' US$167,036k in FY2023 and US$121,937k in FY2022, plus 'Motheo development – other' US$21,962k / US$8,849k (FY2023 items: pre-production operating costs US$14.0M and capitalised borrowing costs US$8.0M) (O10b2 p26).",
+      "doc": "O10b2",
+      "page": 9,
+      "quote": "That brings me to our greatest achievement of FY2023, being the safe and successful completion of the Motheo Copper Mine, on time and on budget."
+    },
+    "actual": {
+      "first_production": "2023-05",
+      "doc": "O10b1",
+      "page": 7,
+      "quote": "the Company announcing that it had successfully produced first copper concentrate from the Motheo Process Plant in late May 2023.",
+      "commercial_production": "2023-07",
+      "cp_doc": "O10b2",
+      "cp_page": 41,
+      "cp_quote": "During July 2023 it was determined that the Motheo Copper Mine was in commercial production and will be consolidated in the Group’s profit and loss statement from 1 July 2023."
+    },
+    "scope_changes": "At FID (O10a p1-2): US$20M (A$28M) approved on top of US$259M for 5.2Mtpa readiness (larger front-end crushing, extra flotation and thickening, expanded accommodation). During the build: a separate 5.2Mtpa expansion with the A4 open pit (expansion DFS Aug 2022, O10b2 p29; design and procurement complete, ball mill foundations done and SMP contract awarded by June 2023, O10b1 p7); FY2023 spend on the expansion and A4 US$9.2M (O10b2 p29). FY2023 spend also included pre-production operating costs US$14.0M and capitalised borrowing costs US$8.0M (O10b2 p26). Project finance US$140M fully drawn, with uplift to US$200M targeted for the expansion (O10b1 p11).",
+    "notes": "DFS and FID are the same document and figure. The company says 'on time', but first concentrate (late May 2023) came after the FID target of Q3 FY2023 (Q1 CY2023); no revised schedule appears in these documents. O10b2 is a spread layout (two printed pages per PDF page); cited pages are PDF pages. The two annual 'T3 & 3.2Mtpa' lines alone (FY2022 + FY2023) exceed the US$259.3M DFS figure before any FY2021 spend; the documents do not say which items those lines cover, so this is not reconciled with the 'on budget' claim.",
+    "missing": "Final or cumulative construction cost (only 'on time and on budget'); FY2021 spend; exact first-concentrate day ('late May 2023'); exact commercial-production day (determined in July 2023, consolidated from 1 July 2023)."
+  },
+  {
+    "id": "O11",
+    "mine": "Quebrada Blanca Phase 2 (QB2)",
+    "company": "Teck Resources (60%) with Sumitomo Metal Mining and Sumitomo Corporation (30%) and Enami (10%)",
+    "commodity": "copper",
+    "country": "Chile",
+    "estimate": {
+      "doc": "O11a",
+      "date": "2018-12-04",
+      "stage": "FID",
+      "capex": 4739,
+      "currency": "USD",
+      "what": "Sanction estimate, un-escalated: 100% go-forward basis from 1 Jan 2019, constant Q2 2017 dollars, CLP:USD 625; excludes escalation (estimated US$300-470M at 2-3% a year inflation), working capital and interest during construction; includes ~US$500M contingency; ~US$270M lower at the then-spot ~675 CLP/USD (p1 footnote 1, p4). Scope: 143,000 tpd concentrator, 165 km concentrate and desalinated-water pipelines, new port and desalination plant (p4). Teck's share of equity contributions US$693M go-forward, assuming US$2.5B project finance and US$1.2B from SMM/SC (p1 footnote 2).",
+      "page": 1,
+      "quote": "On a 100% go forward basis from January 1, 2019 in constant Q2 2017 dollars and a CLP:USD exchange rate of 625, not including escalation (estimated at US$300 - $470 million based on 2 - 3% per annum inflation), working capital or interest during construction. Includes approximately US$500 million in contingency."
+    },
+    "planned": {
+      "first_production": "2021-H2",
+      "build_months": null,
+      "doc": "O11a",
+      "page": 1,
+      "quote": "The Teck board has also approved the QB2 project for full construction, with first production targeted for the second half of 2021."
+    },
+    "fid": {
+      "date": "2018-12-04",
+      "capex": 4739,
+      "currency": "USD",
+      "what": "Board sanction for full construction; same un-escalated constant Q2 2017 US$ basis as above (100%, go-forward from 1 Jan 2019, excl. escalation, working capital and interest during construction). Project completion and start of commissioning targeted Q4 2021, full production mid-2022 (p4).",
+      "doc": "O11a",
+      "page": 4,
+      "quote": "The capital cost for development of the project is now estimated at US$4.739 billion as of January 1, 2019 (in constant Q2 2017 dollars, not including working capital, escalation or interest during construction, and assuming a CLP/USD exchange rate of 625)."
+    },
+    "revisions": [
+      {
+        "doc": "O11b1",
+        "date": null,
+        "capex": null,
+        "capex_low": 8000,
+        "capex_high": 8200,
+        "currency": "USD",
+        "what": "'Previously disclosed guidance', cited in the Q3 2023 release; its date and basis are not given in these documents.",
+        "page": 2,
+        "quote": "from our previously disclosed guidance of US$8.0 to US$8.2 billion."
+      },
+      {
+        "doc": "O11b1",
+        "date": "2023-10-23",
+        "capex": null,
+        "capex_low": 8600,
+        "capex_high": 8800,
+        "currency": "USD",
+        "what": "Capital cost guidance range (no point estimate). Basis not stated: the release does not say constant vs nominal dollars, escalation, FX, or 100% vs Teck share. Raised for delays to the molybdenum plant and port offshore facilities, slower demobilization and contract-claims risk. Capitalized ramp-up costs (C$561M to 30 Sep 2023; release amounts are Canadian dollars unless noted, p1) are reported separately as 'not related to ... project capital construction' (p10).",
+        "page": 2,
+        "quote": "we have updated our capital cost guidance for QB2 to US$8.6 to US$8.8 billion from our previously disclosed guidance of US$8.0 to US$8.2 billion."
+      }
+    ],
+    "final": {
+      "capex": null,
+      "capex_low": 8600,
+      "capex_high": 8800,
+      "currency": "USD",
+      "status": "latest estimate",
+      "what": "Latest figure in the set is the Q3 2023 guidance range US$8.6-8.8B (basis not stated). The build was not closed out: molybdenum plant completion expected end Q4 2023 and port offshore facilities Q1 2024 (O11b1 p2, p11). No final cost in these documents.",
+      "doc": "O11b1",
+      "page": 2,
+      "quote": "we have updated our capital cost guidance for QB2 to US$8.6 to US$8.8 billion from our previously disclosed guidance of US$8.0 to US$8.2 billion."
+    },
+    "actual": {
+      "first_production": null,
+      "doc": null,
+      "page": null,
+      "quote": null,
+      "commercial_production": null,
+      "cp_doc": "O11b1",
+      "cp_page": 57,
+      "cp_quote": "QB2 costs, commissioning and commercial production is dependent on, among other matters, our continued ability to advance commissioning and ramp-up as currently anticipated and successfully manage through any remaining impacts of COVID-19"
+    },
+    "scope_changes": "Sanction scope (O11a p4): 143,000 tpd concentrator, 165 km concentrate and desalinated-water pipelines, new port and desalination plant; the Sanction Case mine plan includes 199Mt of inferred resources (O11a p4). By Q3 2023 (O11b1 p2, p11): molybdenum plant and port offshore facilities delayed (completion end Q4 2023 and Q1 2024); Line 2 fully commissioned end Sep 2023; plant at ~70% of design capacity; C$561M of ramp-up costs capitalised outside project capital (p10). Ownership after the 2018 transaction: 60% Teck, 30% SMM/SC, 10% Enami non-funding (O11a p2).",
+    "notes": "Bases are not comparable: the sanction US$4.739B is un-escalated constant Q2 2017 US$, 100% go-forward from 1 Jan 2019, excluding escalation, working capital and interest during construction; the 2023 guidance (US$8.0-8.2B, then US$8.6-8.8B) is stated without any basis. Ranges are carried in capex_low/capex_high because no point figure is given (not averaged). O11b1 p57 links QB2 costs to COVID-19 impacts and claims.",
+    "missing": "2016 FS capex; any escalated sanction figure (collector notes cite US$5.2B from a Mar 2020 release, not in these documents) and guidance updates between 2018 and 2023; the basis of the 2023 guidance; final cost; first production / first concentrate date (collector notes cite March 2023, not in these documents); commercial production declaration."
+  }
+]

@@ -1,0 +1,2410 @@
+{
+ "id": "C03",
+ "project": "Copperwood copper project (Copperwood Deposit: Main Zone, Section 5 and Section 6; plus Satellite Deposits), Gogebic County, western Upper Peninsula of Michigan, USA",
+ "company": "Highland Copper Company Inc. (100% through its wholly owned subsidiary Copperwood Resources Inc., CRI)",
+ "study": "NI 43-101 Technical Report, Feasibility Study Update (FSU), Copperwood Project, prepared by G Mining Services Inc. (with Lycopodium, Golder, Foth and SGS); effective 6 March 2023, issued 20 April 2023; 489 pages",
+ "effective_date": "2023-03-06 (report; issued 2023-04-20; resource 2022-02-28; reserve 2022-05-25)",
+ "currency": "USD (real, Q1 2023)",
+ "basis": "100% project basis (Highland 100% via CRI; no State equity); real Q1 2023 US$, no inflation; quarterly model shown annually; 8% discount rate; valued at the start of initial capital expenditure (January 2024), prior costs sunk but used for tax; Cu US$4.25/lb (2025), 4.15 (2026), 4.00 (2027 on), Ag flat US$25/oz; concentrate trucked 180 km to Champion MI and railed to the Horne smelter (no ocean freight); no project financing, but manufacturer financing of mining equipment; headline after-tax results use the 'Project AFT Cash Flow (with equity)' line. Unit costs per tonne and per lb are on operations-period ore (25.2 Mt, excluding Q4-2025/Q1-2026 pre-production). Pages are original-PDF pages; the report prints section page numbers (e.g. PDF 453 = Page 22-13).",
+ "resource": {
+  "category_basis": {
+   "v": "Copperwood Deposit (LCBS and UCBS) Measured, Indicated and Inferred, plus Satellite Deposits (Inferred only), at a 0.9% Cu cut-off for room-and-pillar mining",
+   "unit": "",
+   "page": 260,
+   "quote": "Table 14.18: Mineral Resource Estimate - Copperwood Project"
+  },
+  "resource_effective_date": {
+   "v": "2022-02-28",
+   "unit": "date",
+   "page": 260,
+   "quote": "0.9% Cu cut-off Grade – February 28th, 2022"
+  },
+  "cutoff": {
+   "v": 0.9,
+   "unit": "% Cu",
+   "page": 260,
+   "quote": "Cut-off grade of 0.9% copper was used, based on an underground"
+  },
+  "resource_prices": {
+   "v": "Cu US$4.00/lb, Ag US$25/oz; payable 96.5% Cu, 90% Ag; recovery 86% Cu, 73.5% Ag (73.4% in Section 14.12.1); sliding 5.5% leaseholder NSR at US$4.00/lb; minimum mining thickness 2 m",
+   "unit": "",
+   "page": 260,
+   "quote": "Mineral Resources are reported using a copper price of US$4.00/lb and a silver price of US$25/oz."
+  },
+  "measured_lcbs": {
+   "v": {
+    "mt": 27.9,
+    "cu_pct": 1.66,
+    "ag_gpt": 4.5,
+    "cu_mlb": 1023,
+    "ag_moz": 4.1
+   },
+   "unit": "Mt, % Cu, g/t Ag, Mlb Cu, Moz Ag",
+   "page": 260,
+   "quote": "Measured 27.9 1.66 4.5 1,023 4.1"
+  },
+  "indicated_lcbs": {
+   "v": {
+    "mt": 16.1,
+    "cu_pct": 1.42,
+    "ag_gpt": 2.4,
+    "cu_mlb": 504,
+    "ag_moz": 1.2
+   },
+   "unit": "Mt, % Cu, g/t Ag, Mlb Cu, Moz Ag",
+   "page": 260,
+   "quote": "Indicated 16.1 1.42 2.4 504 1.2"
+  },
+  "mi_lcbs": {
+   "v": {
+    "mt": 44.0,
+    "cu_pct": 1.57,
+    "ag_gpt": 3.7,
+    "cu_mlb": 1527,
+    "ag_moz": 5.3
+   },
+   "unit": "Mt, % Cu, g/t Ag, Mlb Cu, Moz Ag",
+   "page": 260,
+   "quote": "M+I 44.0 1.57 3.7 1,527 5.3"
+  },
+  "measured_ucbs": {
+   "v": {
+    "mt": 0.1,
+    "cu_pct": 0.95,
+    "ag_gpt": 4.6,
+    "cu_mlb": 2,
+    "ag_moz": 0.0
+   },
+   "unit": "Mt, % Cu, g/t Ag, Mlb Cu, Moz Ag",
+   "page": 260,
+   "quote": "Measured 0.1 0.95 4.6 2 0.0"
+  },
+  "indicated_ucbs": {
+   "v": {
+    "mt": 10.1,
+    "cu_pct": 1.13,
+    "ag_gpt": 3.1,
+    "cu_mlb": 253,
+    "ag_moz": 1.0
+   },
+   "unit": "Mt, % Cu, g/t Ag, Mlb Cu, Moz Ag",
+   "page": 260,
+   "quote": "Indicated 10.1 1.13 3.1 253 1.0"
+  },
+  "mi_ucbs": {
+   "v": {
+    "mt": 10.2,
+    "cu_pct": 1.13,
+    "ag_gpt": 3.1,
+    "cu_mlb": 255,
+    "ag_moz": 1.0
+   },
+   "unit": "Mt, % Cu, g/t Ag, Mlb Cu, Moz Ag",
+   "page": 260,
+   "quote": "M+I 10.2 1.13 3.1 255 1.0"
+  },
+  "measured_mt": {
+   "v": 28.0,
+   "unit": "Mt (LCBS + UCBS)",
+   "page": 260,
+   "quote": "Measured 27.9 1.66 4.5 1,023 4.1",
+   "derived": "27.9 LCBS + 0.1 UCBS",
+   "note": "derived; the report gives Measured only by unit (LCBS, UCBS)"
+  },
+  "measured_cu_pct": {
+   "v": 1.66,
+   "unit": "% Cu",
+   "page": 260,
+   "quote": "Measured 0.1 0.95 4.6 2 0.0",
+   "derived": "(27.9 x 1.66 + 0.1 x 0.95) / 28.0 = 1.657",
+   "note": "derived tonnage-weighted grade"
+  },
+  "measured_ag_gpt": {
+   "v": 4.5,
+   "unit": "g/t Ag",
+   "page": 260,
+   "quote": "Measured 0.1 0.95 4.6 2 0.0",
+   "derived": "(27.9 x 4.5 + 0.1 x 4.6) / 28.0 = 4.50",
+   "note": "derived tonnage-weighted grade"
+  },
+  "indicated_mt": {
+   "v": 26.2,
+   "unit": "Mt (LCBS + UCBS)",
+   "page": 260,
+   "quote": "Indicated 10.1 1.13 3.1 253 1.0",
+   "derived": "16.1 LCBS + 10.1 UCBS",
+   "note": "derived"
+  },
+  "indicated_cu_pct": {
+   "v": 1.31,
+   "unit": "% Cu",
+   "page": 260,
+   "quote": "Indicated 16.1 1.42 2.4 504 1.2",
+   "derived": "(16.1 x 1.42 + 10.1 x 1.13) / 26.2 = 1.308; contained 504 + 253 = 757 Mlb",
+   "note": "derived tonnage-weighted grade"
+  },
+  "indicated_ag_gpt": {
+   "v": 2.67,
+   "unit": "g/t Ag",
+   "page": 260,
+   "quote": "Indicated 16.1 1.42 2.4 504 1.2",
+   "derived": "(16.1 x 2.4 + 10.1 x 3.1) / 26.2 = 2.67",
+   "note": "derived tonnage-weighted grade"
+  },
+  "mi_mt": {
+   "v": 54.2,
+   "unit": "Mt (Copperwood Deposit, LCBS + UCBS)",
+   "page": 259,
+   "quote": "The Copperwood Deposit Total Measured and Indicated Mineral Resources are reported at 54.2 Mt grading an average 1.49% Cu and 3.6 g/t Ag"
+  },
+  "mi_cu_pct": {
+   "v": 1.49,
+   "unit": "% Cu",
+   "page": 259,
+   "quote": "reported at 54.2 Mt grading an average 1.49% Cu and 3.6 g/t Ag"
+  },
+  "mi_ag_gpt": {
+   "v": 3.6,
+   "unit": "g/t Ag",
+   "page": 259,
+   "quote": "reported at 54.2 Mt grading an average 1.49% Cu and 3.6 g/t Ag"
+  },
+  "mi_contained": {
+   "v": "1.78 Blb Cu; 6.3 Moz Ag",
+   "unit": "",
+   "page": 259,
+   "quote": "containing 1.78 B lbs Cu and 6.3 Moz Ag"
+  },
+  "inferred_mt": {
+   "v": 2.3,
+   "unit": "Mt (Copperwood Deposit, LCBS only; UCBS nil)",
+   "page": 259,
+   "quote": "Inferred Mineral Resources for the Copperwood Deposit are reported at 2.3 Mt grading an average 1.12% Cu and 1.2 g Ag/t"
+  },
+  "inferred_cu_pct": {
+   "v": 1.12,
+   "unit": "% Cu",
+   "page": 259,
+   "quote": "reported at 2.3 Mt grading an average 1.12% Cu and 1.2 g Ag/t"
+  },
+  "inferred_ag_gpt": {
+   "v": 1.2,
+   "unit": "g/t Ag",
+   "page": 259,
+   "quote": "reported at 2.3 Mt grading an average 1.12% Cu and 1.2 g Ag/t"
+  },
+  "inferred_contained": {
+   "v": "56 Mlb Cu; 0.1 Moz Ag",
+   "unit": "",
+   "page": 259,
+   "quote": "containing 56 Mlbs Cu and 0.1 Moz Ag"
+  },
+  "satellite_inferred_mt": {
+   "v": 76.8,
+   "unit": "Mt (Satellite Deposits; LCBS 49.7 Mt @ 1.11% Cu, 2.5 g/t Ag; UCBS 27.1 Mt @ 1.05% Cu, 5.7 g/t Ag)",
+   "page": 259,
+   "quote": "The Satellite Deposits Inferred Mineral Resources are reported at 76.8 Mt grading 1.09% Cu and 3.6 g Ag/t",
+   "note": "Not in the mine plan"
+  },
+  "satellite_inferred_cu_pct": {
+   "v": 1.09,
+   "unit": "% Cu",
+   "page": 259,
+   "quote": "reported at 76.8 Mt grading 1.09% Cu and 3.6 g Ag/t"
+  },
+  "satellite_inferred_ag_gpt": {
+   "v": 3.6,
+   "unit": "g/t Ag",
+   "page": 259,
+   "quote": "reported at 76.8 Mt grading 1.09% Cu and 3.6 g Ag/t"
+  },
+  "satellite_inferred_contained": {
+   "v": "1.84 Blb Cu; 8.9 Moz Ag",
+   "unit": "",
+   "page": 259,
+   "quote": "containing 1.84 billion pounds of copper and 8.9 million ounces of silver"
+  },
+  "inferred_total_mt": {
+   "v": 79.1,
+   "unit": "Mt (Copperwood 2.3 + Satellite 76.8)",
+   "page": 260,
+   "quote": "Satellite LCBS Inferred 49.7 1.11 2.5 1210 3.9",
+   "derived": "2.3 + 49.7 + 27.1 = 79.1 Mt; Cu (2.3 x 1.12 + 76.8 x 1.09) / 79.1 = 1.09%; Ag (2.3 x 1.2 + 76.8 x 3.6) / 79.1 = 3.53 g/t; contained 56 + 1,210 + 630 = 1,896 Mlb Cu",
+   "note": "derived; not a printed total"
+  },
+  "inclusive_of_reserves": {
+   "v": null,
+   "unit": "",
+   "page": 268,
+   "quote": "the Mineral Reserves are based on Measured and Indicated Mineral Resources and do not include any Inferred Mineral Resources.",
+   "reason": "Not stated. The report never says whether resources are inclusive or exclusive of reserves; the 25.7 Mt reserve is converted from the LCBS Measured and Indicated resource (44.0 Mt) in the same block model, which reads as inclusive, but this is not confirmed"
+  },
+  "reserve_effective_date": {
+   "v": "2022-05-25",
+   "unit": "date",
+   "page": 268,
+   "quote": "The estimate has an effective date of May 25, 2022"
+  },
+  "proven_mt": {
+   "v": 18.2,
+   "unit": "Mt",
+   "page": 268,
+   "quote": "Proven 18.2 1.49 4.47 597 2.61"
+  },
+  "proven_cu_pct": {
+   "v": 1.49,
+   "unit": "% Cu",
+   "page": 268,
+   "quote": "Proven 18.2 1.49 4.47 597 2.61"
+  },
+  "proven_ag_gpt": {
+   "v": 4.47,
+   "unit": "g/t Ag",
+   "page": 268,
+   "quote": "Proven 18.2 1.49 4.47 597 2.61"
+  },
+  "probable_mt": {
+   "v": 7.5,
+   "unit": "Mt",
+   "page": 268,
+   "quote": "Probable 7.5 1.34 2.56 222 0.62"
+  },
+  "probable_cu_pct": {
+   "v": 1.34,
+   "unit": "% Cu",
+   "page": 268,
+   "quote": "Probable 7.5 1.34 2.56 222 0.62"
+  },
+  "probable_ag_gpt": {
+   "v": 2.56,
+   "unit": "g/t Ag",
+   "page": 268,
+   "quote": "Probable 7.5 1.34 2.56 222 0.62"
+  },
+  "reserve_mt": {
+   "v": 25.7,
+   "unit": "Mt",
+   "page": 268,
+   "quote": "Proven & Probable 25.7 1.45 3.91 820 3.23"
+  },
+  "reserve_cu_pct": {
+   "v": 1.45,
+   "unit": "% Cu",
+   "page": 268,
+   "quote": "Proven & Probable 25.7 1.45 3.91 820 3.23"
+  },
+  "reserve_ag_gpt": {
+   "v": 3.91,
+   "unit": "g/t Ag",
+   "page": 268,
+   "quote": "Proven & Probable 25.7 1.45 3.91 820 3.23"
+  },
+  "reserve_contained": {
+   "v": "820 Mlb Cu (Proven 597, Probable 222); 3.23 Moz Ag (Proven 2.61, Probable 0.62)",
+   "unit": "",
+   "page": 268,
+   "quote": "Proven & Probable 25.7 1.45 3.91 820 3.23"
+  },
+  "reserve_basis": {
+   "v": "Cu US$4.00/lb, Ag US$25/oz; 1% Cu cut-off (breakeven NSR US$69.5/t incl. sustaining capital); 86% Cu recovery; 4.0% leaseholder NSR + 1.5% Osisko NSR + 11.5% silver royalty; 3% ore loss; 0.25 m back and 0.10 m floor overbreak; 2.1 m minimum mining height; LCBS only (UCBS removed)",
+   "unit": "",
+   "page": 268,
+   "quote": "Mineral Reserves are estimated at a cut-off grade of 1% Cu.",
+   "note": "Cost build-up Table 15.3 (p.273): UG mining US$27.50/t, processing 15.00, G&A 5.00, sustaining 5.5, royalties 5.5, TC/RC 5, transport 6; total US$69.50/t"
+  },
+  "reserve_lcbs_only": {
+   "v": true,
+   "unit": "",
+   "page": 269,
+   "quote": "The entire UCBS unit was removed from the reserve calculation for this Study."
+  }
+ },
+ "plan": {
+  "ore_processed_mt": {
+   "v": 25.703,
+   "unit": "Mt milled LOM (incl. 0.47 Mt in Q4-2025/Q1-2026 pre-production)",
+   "page": 443,
+   "quote": "Tonnage Processed kt 25,703",
+   "note": "Plan = Mineral Reserve 25.7 Mt; mine schedule total 25,703 kt (Table 16.11, p.311)"
+  },
+  "ore_processed_operations_mt": {
+   "v": 25.235,
+   "unit": "Mt milled in the operations period (basis of the per-tonne costs)",
+   "page": 448,
+   "quote": "Cu Revenue 2,656 105.25 4.01",
+   "derived": "2,656 US$M / 105.25 US$/t = 25.235 Mt; pre-production milled 85 kt (Q4-2025: 28,333 t/month x 3) + 386 kt (Q1-2026: 128,700 t/month x 3) per Table 22.4 (p.445)",
+   "note": "derived"
+  },
+  "cu_grade_pct": {
+   "v": 1.45,
+   "unit": "% Cu (LOM mill head)",
+   "page": 443,
+   "quote": "Cu Head Grade % Cu 1.45"
+  },
+  "ag_grade_gpt": {
+   "v": 3.91,
+   "unit": "g/t Ag (LOM mill head)",
+   "page": 443,
+   "quote": "Ag Head Grade g/t 3.91"
+  },
+  "contained_to_plant": {
+   "v": "372 kt (820 Mlb) Cu; 3,233 koz Ag",
+   "unit": "",
+   "page": 443,
+   "quote": "Cu Contained Metal M lbs 820"
+  },
+  "early_years_grade": {
+   "v": "mined grade averages 1.69% Cu in 2024-2029, then about 1.30% from 2030; mill head 1.64% (2026), 1.75% (2027), 1.67% (2028), 1.60% (2029)",
+   "unit": "% Cu",
+   "page": 310,
+   "quote": "The copper grade drops in value in 2030 and levels around 1.30%; whereas it averages 1.69% from 2024 to 2029.",
+   "note": "Mill head grades by year from Table 22.3 (p.443); western panels (higher grade, taller rooms) mined first"
+  },
+  "mine_life_years": {
+   "v": 10.3,
+   "unit": "years of operations (Q2-2026 to Q3-2036), excluding pre-production",
+   "page": 445,
+   "quote": "lasts 10.3 years (when excluding the pre-production period) based on the currently defined mineral reserves being depleted in Q3-2036.",
+   "note": "p.47 says the 10.3 years include three months of commissioning; Table 22.3 'Operating periods' totals 10.8"
+  },
+  "mining_method": {
+   "v": "Underground room-and-pillar: drill and blast with low-profile jumbos where the ore is under 3.0 m thick, continuous miner (roadheader) where 3.0 m or thicker; 10 t LHDs to feeder breakers and conveyors to surface; access by covered box-cut portal; West sector (5 panels) mined first, then East (panels 20-23)",
+   "unit": "",
+   "page": 278,
+   "quote": "The proposed mining method for the Copperwood Project is room-and-pillar given the relatively sub-horizontal orebody that varies in thickness from 1.6 m to 3.7 m."
+  },
+  "production_rate": {
+   "v": 2.5,
+   "unit": "Mtpa (6,800 t/d, two 10-hour shifts, 360 d/yr, 7-9 panels active)",
+   "page": 50,
+   "quote": "to achieve a production target of 2.5 Mtpa, or 6,800 mtpd."
+  },
+  "strip_ratio": {
+   "v": null,
+   "unit": "",
+   "page": 297,
+   "quote": "Waste Tonnes (Mt) 0.15",
+   "reason": "Underground mine; only 0.15 Mt of waste is mined over the LOM (main accesses are driven in ore)"
+  },
+  "development_ore_mt": {
+   "v": 1.787,
+   "unit": "Mt @ 1.22% Cu, 3.54 g/t Ag (stope production 23.91 Mt @ 1.46% Cu, 3.94 g/t Ag)",
+   "page": 297,
+   "quote": "Ore Tonnes Development (Mt) 1.787"
+  },
+  "dilution_pct": {
+   "v": 34.8,
+   "unit": "% overall (planned 20.8%, unplanned 14.0%; West 14.3%, East 46.4%, development 70.4%)",
+   "page": 276,
+   "quote": "Total Ore 25.70 2.28 71.0% 34.8% 20.8% 14.0%"
+  },
+  "mining_recovery_pct": {
+   "v": 71.0,
+   "unit": "% (pillars left; includes 3% ore loss)",
+   "page": 276,
+   "quote": "Total Ore 25.70 2.28 71.0% 34.8% 20.8% 14.0%"
+  },
+  "ore_loss_pct": {
+   "v": 3,
+   "unit": "%",
+   "page": 275,
+   "quote": "A 3% ore loss was applied to estimate the final reserve."
+  },
+  "inferred_share_pct": {
+   "v": 0,
+   "unit": "% of plan",
+   "page": 268,
+   "quote": "The Inferred Mineral Resources contained within the mine design are treated as waste."
+  },
+  "pre_production_development": {
+   "v": "box-cut completion July 2024, mine development from August 2024; development ore stockpiled at surface; all pre-production development in 21 months",
+   "unit": "",
+   "page": 308,
+   "quote": "It was estimated that all pre-production development will be completed in 21 months."
+  }
+ },
+ "plant": {
+  "throughput_nameplate": {
+   "v": 6800,
+   "unit": "t/d (300 t/h dry; about 2.5 Mtpa)",
+   "page": 329,
+   "quote": "Nominal throughput of 300 metric tonne per hour (mtph) ore.",
+   "note": "Steady state 6,800 t/d from Q2-2028; 6,600 t/d in the first seven operating quarters (p.444)"
+  },
+  "throughput_mtpa": {
+   "v": 2.5,
+   "unit": "Mtpa milled at steady state (2028-2035)",
+   "page": 443,
+   "quote": "Tonnage Processed kt 25,703 85 2,201 2,409 2,500"
+  },
+  "ramp_up": {
+   "v": "Commissioning Q4-2025 (28,333 t/month, max 924 t/d, 13.6% of nameplate) and Q1-2026 (128,700 t/month, max 4,290 t/d, 63.1%); commercial operation from Q2-2026 at 6,600 t/d (97.1%); 6,800 t/d (100%) from Year 3. Milled: 2025 85 kt, 2026 2,201 kt, 2027 2,409 kt, 2028-2035 2,500 kt/yr, 2036 1,008 kt",
+   "unit": "",
+   "page": 445,
+   "quote": "Pre-Prod Quarter 2 Q1-2026 90 128,700 4,290 63.09%",
+   "note": "Annual tonnage from Table 22.3 (p.443) and Table 1.7 (p.49, which adds the 2036 column)"
+  },
+  "availability": {
+   "v": "91.3% in Years 1-2, 95% thereafter",
+   "unit": "%",
+   "page": 329,
+   "quote": "Process plant availability of 91.3% is planned for the first two (2) years and 95% in the years after."
+  },
+  "process_route": {
+   "v": "Crushed ore from the underground conveyor to two 1,200 t bins; SAG mill (7.92 m x 4.21 m, 5.5 MW) and ball mill (5.80 m x 9.86 m, 5.5 MW) to P80 40-45 um; rougher flotation (8 x 130 m3); vertical regrind mill to P80 15-20 um; three cleaner stages with first-cleaner scavenger; 16 m thickener and filter press; tailings pumped to the TDF; copper concentrate with silver",
+   "unit": "",
+   "page": 52,
+   "quote": "The process plant design for the Copperwood Project is based on a metallurgical flowsheet designed to produce copper concentrate."
+  },
+  "recovery_cu_pct": {
+   "v": 86.0,
+   "unit": "% (flat, every year)",
+   "page": 443,
+   "quote": "Cu Recovery % 86.00 86.0 86.0",
+   "note": "Basis: average of the locked-cycle variability tests, 86.0% Cu and 73.4% Ag at an average head of 1.74% Cu (Table 13.28, p.210)"
+  },
+  "recovery_ag_pct": {
+   "v": 73.4,
+   "unit": "% (flat, every year)",
+   "page": 443,
+   "quote": "Ag Recovery % 73.40 73.4 73.4",
+   "note": "Resource notes give 73.5%"
+  },
+  "recovery_testwork": {
+   "v": "variability locked-cycle tests: Cu recovery 77% to ~90%, concentrate 20-29% Cu; average 86% Cu at 24.5% Cu",
+   "unit": "",
+   "page": 222,
+   "quote": "The overall average Cu recovery was at 86% with an average Cu concentrate grade of 24.5%."
+  },
+  "conc_grade_cu_pct": {
+   "v": 24.7,
+   "unit": "% Cu (target)",
+   "page": 332,
+   "quote": "Target Concentrate Grade % Cu 24.7",
+   "note": "Table 19.3 expected average 24.7% Cu (range 19.7-28.1%); Table 22.3 implies 24.8% (320 kt Cu / 1,292 kdmt)"
+  },
+  "conc_grade_ag_gpt": {
+   "v": 48.1,
+   "unit": "g/t Ag (expected average; range 27.3-67.4)",
+   "page": 396,
+   "quote": "Ag g/t 27.3 67.4 48.1",
+   "note": "Table 22.3 implies about 57 g/t (2,373 koz x 31.1035 g/oz / 1,292 kdmt, derived); the silver grade falls below the 30 g/dmt minimum deduction in later years"
+  },
+  "conc_moisture_pct": {
+   "v": 9,
+   "unit": "% w/w (filter cake target)",
+   "page": 338,
+   "quote": "meet the target moisture of approximately 9% w/w",
+   "note": "Table 22.3: 1,292 kdmt vs 1,419 kwmt implies 8.95% (derived)"
+  },
+  "conc_production": {
+   "v": "1,292 kdmt (1,419 kwmt) LOM; 125.2-146.6 kdmt/yr in 2026-2029, 109.6-118.9 kdmt/yr in 2030-2035",
+   "unit": "kdmt",
+   "page": 443,
+   "quote": "Concentrate (dry) dmt 1,292"
+  },
+  "mill_power": {
+   "v": 53.66,
+   "unit": "kWh/t milled at 6,800 t/d",
+   "page": 434,
+   "quote": "The power consumption at 6,800 mtpd is estimated at 53.66 kWh/t milled",
+   "note": "Table 21.23 (p.438) totals 53.58 kWh/t"
+  },
+  "process_manpower": {
+   "v": 52,
+   "unit": "people",
+   "page": 434,
+   "quote": "The process plant manpower comprises 52 people."
+  }
+ },
+ "opex": {
+  "base_date": {
+   "v": "Q1 2023 US$ (economics); capex priced Q2-2022 with some Q3-Q4 2022 updates",
+   "unit": "",
+   "page": 441,
+   "quote": "The economic analysis is conducted in real terms (i.e., without inflation factors) in Q1 2023 US dollars,"
+  },
+  "ug_mining_per_t_ore": {
+   "v": 24.02,
+   "unit": "US$/t milled (operations period)",
+   "page": 430,
+   "quote": "Mining 606 24.02 0.92 50.0%",
+   "note": "Excludes pre-production mining (in initial capex). The Table 22.12 cash flow and the Table 22.9 mining line show US$612M (US$24.25/t), but Table 22.9's C1 total is built on 606"
+  },
+  "mining_lom_musd": {
+   "v": 606.05,
+   "unit": "US$M",
+   "page": 432,
+   "quote": "Total Mining Cost 606.05 24.02 0.92 100%"
+  },
+  "mining_cost_breakdown": {
+   "v": {
+    "ground_support": 154.93,
+    "blasting": 78.66,
+    "production_drilling_incl_continuous_miner": 65.77,
+    "mine_services_and_construction": 64.38,
+    "electrical_maintenance": 58.37,
+    "mechanical_maintenance": 54.46,
+    "hauling": 44.89,
+    "stope_piping_scaling_services": 36.91,
+    "technical_services": 27.86,
+    "supervision": 19.82
+   },
+   "unit": "US$M LOM",
+   "page": 432,
+   "quote": "Ground Support 154.93 6.14 0.23 25.6%"
+  },
+  "processing_per_t": {
+   "v": 14.63,
+   "unit": "US$/t milled",
+   "page": 430,
+   "quote": "Processing 369 14.63 0.56 30.4%"
+  },
+  "processing_lom_musd": {
+   "v": 369.09,
+   "unit": "US$M (reagents 164.74, power 103.82, labour 53.82, other 46.71)",
+   "page": 435,
+   "quote": "Total Mill OPEX 369.09 35.15 14.63 0.558 100.0%"
+  },
+  "ga_per_t": {
+   "v": 4.03,
+   "unit": "US$/t milled",
+   "page": 430,
+   "quote": "General and Administration 102 4.03 0.15 8.4%"
+  },
+  "ga_lom_musd": {
+   "v": 101.66,
+   "unit": "US$M",
+   "page": 440,
+   "quote": "Total G&A Costs 101.66 7.30 10.34"
+  },
+  "ga_per_year": {
+   "v": 9.68,
+   "unit": "US$M/yr average (10.34 in 2027-2029)",
+   "page": 438,
+   "quote": "The average annual G&A budget is USD 9.68M or USD 4.03/t of ore.",
+   "note": "Fixed site costs incl. corporate and insurance; water treatment (US$1.62M/yr from Q4-2031) sits in environment; 40 G&A staff"
+  },
+  "royalties_per_t": {
+   "v": 5.37,
+   "unit": "US$/t milled (counted inside the report's OPEX)",
+   "page": 430,
+   "quote": "Royalties 136 5.37 0.20 11.2%"
+  },
+  "site_opex_excl_royalties_per_t": {
+   "v": 42.68,
+   "unit": "US$/t milled",
+   "page": 430,
+   "quote": "Total 1,212 48.05 1.83 100%",
+   "derived": "24.02 + 14.63 + 4.03 = 42.68 US$/t; LOM 606 + 369 + 102 = 1,077 US$M",
+   "note": "derived; the report's 48.05 total includes royalties"
+  },
+  "lom_opex_incl_royalties_musd": {
+   "v": 1212,
+   "unit": "US$M (mining + processing + G&A + royalties)",
+   "page": 430,
+   "quote": "Total 1,212 48.05 1.83 100%"
+  },
+  "lom_opex_incl_royalties_per_t": {
+   "v": 48.05,
+   "unit": "US$/t milled (US$1.83/lb payable Cu)",
+   "page": 430,
+   "quote": "Total 1,212 48.05 1.83 100%"
+  },
+  "first5yr_opex_per_lb": {
+   "v": 1.55,
+   "unit": "US$/lb payable Cu (incl. royalties; US$45.26/t)",
+   "page": 430,
+   "quote": "Total 531 45.26 1.55 100%",
+   "note": "Text on the same page says US$1.56/lb"
+  },
+  "conc_transport_per_t": {
+   "v": 98.89,
+   "unit": "US$/t concentrate, mine to Horne smelter (truck 26.25, transload 4.41, CN rail 59.78, MRR rail 1.35, gondola lease 5.20, lid rental 1.42, lease property 0.48)",
+   "page": 398,
+   "quote": "The concentrate transportation costs are estimated at US$98.89/t of concentrate",
+   "note": "Wet or dry basis not stated; LOM US$140M less 0.10% insurance on ~US$2,683M revenue over ~1,390 kwmt shipped in operations is about US$99/wmt, so a wet basis fits (derived check)"
+  },
+  "conc_trucking_per_t": {
+   "v": 26.25,
+   "unit": "US$/t, about 180 km by road train (two covered side-dump trailers, ~48 t) to the Champion, Michigan truck-to-rail transload",
+   "page": 399,
+   "quote": "Truck Transportation 26.25",
+   "derived": "26.25 / 180 km = US$0.146/t-km",
+   "note": "per t-km figure derived"
+  },
+  "conc_rail_per_t": {
+   "v": 61.13,
+   "unit": "US$/t (CN 59.78 + Mineral Range 1.35), Champion to Rouyn-Noranda",
+   "page": 399,
+   "quote": "CN Rail Transportation 59.78",
+   "derived": "59.78 + 1.35",
+   "note": "derived sum"
+  },
+  "conc_transport_lom_musd": {
+   "v": 140,
+   "unit": "US$M (operations; US$5.56/t ore, US$0.21/lb)",
+   "page": 448,
+   "quote": "Concentrate Transportation Costs 140 5.56 0.21"
+  },
+  "ocean_freight": {
+   "v": null,
+   "unit": "US$/t",
+   "page": 398,
+   "quote": "Final delivery point is still considered as the Horne smelter, in Rouyn-Noranda.",
+   "reason": "None: concentrate goes by truck and rail to the Horne smelter in Quebec; seaborne export is only mentioned as an alternative (p.395)"
+  },
+  "insurance_pct": {
+   "v": 0.1,
+   "unit": "% of provisional concentrate value",
+   "page": 399,
+   "quote": "An insurance rate of 0.10% was applied to the provisional value of the concentrate"
+  },
+  "conc_losses_pct": {
+   "v": 0.2,
+   "unit": "% in transit",
+   "page": 399,
+   "quote": "Concentrate losses are estimated at 0.2% during shipment from the mine to the smelter."
+  },
+  "power_cost": {
+   "v": "US$0.083/kWh for the first five years (grid plus natural-gas peak shaving), then US$0.0716/kWh",
+   "unit": "US$/kWh",
+   "page": 434,
+   "quote": "the indicative electricity price will be USD 0.083/kWh in the first five (5) years and then USD 0.0716/kWh"
+  },
+  "fuel_price": {
+   "v": 0.73,
+   "unit": "US$/L off-road diesel (US$2.77/gal)",
+   "page": 441,
+   "quote": "The reference diesel fuel price used for estimating operating costs is US$0.73/L."
+  },
+  "exchange_rates": {
+   "v": "US$/C$ 0.80; US$/EUR 1.25",
+   "unit": "",
+   "page": 442,
+   "quote": "US$/$CAD 0.8"
+  }
+ },
+ "sales": {
+  "product_and_contracts": {
+   "v": "Clean copper concentrate with silver; trucked to Champion MI, railed (Mineral Range, then CN) to the Horne smelter, Rouyn-Noranda, Quebec; Sudbury and seaborne export as alternatives; no offtake, smelting, transport or hedging contracts",
+   "unit": "",
+   "page": 399,
+   "quote": "There are no mining, concentrating, smelting, refining, transportation, handling, sales and hedging, forward sales contracts, or arrangements for the Project."
+  },
+  "cu_payable_pct": {
+   "v": 96.5,
+   "unit": "% of Cu in concentrate of 22-32% Cu, 1 unit minimum deduction",
+   "page": 396,
+   "quote": "96.5% payment of Cu in concentrate >22%Cu and <32%Cu"
+  },
+  "cu_payable_effective_pct": {
+   "v": 95.76,
+   "unit": "% of recovered Cu (includes 0.2% transport loss)",
+   "page": 443,
+   "quote": "Cu Payable Rate % 95.76",
+   "note": "Text: 95.8% (p.442)"
+  },
+  "ag_payable_pct": {
+   "v": 90,
+   "unit": "% of Ag, 30 g/dmt minimum deduction",
+   "page": 396,
+   "quote": "90% payment of Ag subject to 30g/dmt minimum deduction"
+  },
+  "ag_payable_effective_pct": {
+   "v": 47.65,
+   "unit": "% of recovered Ag LOM (57.6-59.4% in 2025-2029, 6.5-25.8% in 2032-2035)",
+   "page": 443,
+   "quote": "Ag Payable Rate % 47.65",
+   "note": "Text gives 46.9% (p.442)"
+  },
+  "tc_per_dmt": {
+   "v": 65,
+   "unit": "US$/dmt concentrate",
+   "page": 396,
+   "quote": "TC = US$65/dmt of concentrate, RC = $0.065/lb of Cu",
+   "note": "Summary Table 1.9 (p.56) gives TC US$70/dmt and RC US$0.070/lb. The model's TC/RC of US$126M fits 65/0.065: LOM 1,292 kdmt x 65 + 675 Mlb x 0.065 + 1,131 koz x 0.50 = US$128M including pre-production, against ~US$138M at 70/0.070 (derived check)"
+  },
+  "rc_cu_per_lb": {
+   "v": 0.065,
+   "unit": "US$/lb payable Cu",
+   "page": 396,
+   "quote": "TC = US$65/dmt of concentrate, RC = $0.065/lb of Cu",
+   "note": "Table 1.9 (p.56) says $0.070/lb"
+  },
+  "rc_ag_per_oz": {
+   "v": 0.5,
+   "unit": "US$/oz payable Ag",
+   "page": 396,
+   "quote": "RC = US$0.50/oz of Ag"
+  },
+  "penalties": {
+   "v": "none expected (clean concentrate, six locked-cycle tests)",
+   "unit": "",
+   "page": 396,
+   "quote": "The Copperwood concentrate can be classified as a clean concentrate and no penalties for deleterious elements are foreseen"
+  },
+  "tcrc_lom_musd": {
+   "v": 126,
+   "unit": "US$M (operations; US$4.99/t ore, US$0.19/lb)",
+   "page": 448,
+   "quote": "Treatment & Refining Charges 126 4.99 0.19"
+  },
+  "revenue_lom_musd": {
+   "v": 2683,
+   "unit": "US$M gross (Cu 2,656 + Ag 27), operations period",
+   "page": 448,
+   "quote": "Revenue 2,683 106.34 4.05"
+  },
+  "nsr_lom_musd": {
+   "v": 2417,
+   "unit": "US$M after transport and TC/RC (operations; excludes US$49.83M pre-production NSR)",
+   "page": 448,
+   "quote": "Net Smelter Return 2,417 95.79 3.65"
+  },
+  "nsr_per_lb": {
+   "v": 3.65,
+   "unit": "US$/lb payable Cu",
+   "page": 448,
+   "quote": "Net Smelter Return 2,417 95.79 3.65",
+   "note": "Text on the same page says 'US$4.05/lb of payable copper net of silver credits' (that is revenue per lb)"
+  }
+ },
+ "byproducts": {
+  "ag_revenue_lom_musd": {
+   "v": 27,
+   "unit": "US$M (operations period)",
+   "page": 448,
+   "quote": "Ag Credits 27 1.09 0.04"
+  },
+  "ag_revenue_incl_preproduction_musd": {
+   "v": 28.3,
+   "unit": "US$M",
+   "page": 443,
+   "quote": "Ag Payable Metal K ozs 1,131",
+   "derived": "1,131 koz payable x US$25/oz",
+   "note": "derived"
+  },
+  "ag_credit_per_lb_cu": {
+   "v": 0.04,
+   "unit": "US$/lb payable Cu (US$1.09/t ore)",
+   "page": 448,
+   "quote": "Ag Credits 27 1.09 0.04"
+  },
+  "share_ag_pct": {
+   "v": 1.0,
+   "unit": "% of gross revenue",
+   "page": 448,
+   "quote": "Revenue 2,683 106.34 4.05",
+   "derived": "27 / 2,683",
+   "note": "derived"
+  },
+  "share_cu_pct": {
+   "v": 99.0,
+   "unit": "% of gross revenue",
+   "page": 448,
+   "quote": "Cu Revenue 2,656 105.25 4.01",
+   "derived": "2,656 / 2,683",
+   "note": "derived"
+  },
+  "payable_ag_koz": {
+   "v": 1131,
+   "unit": "koz LOM (incl. pre-production)",
+   "page": 443,
+   "quote": "Ag Payable Metal K ozs 1,131"
+  },
+  "other_metals": {
+   "v": null,
+   "unit": "",
+   "page": 396,
+   "quote": "Au g/t 0.11 0.35 0.2",
+   "reason": "Only Cu and Ag are paid ('Revenue (Cu + Ag)'); the concentrate carries ~0.2 g/t Au and ~0.1 g/t each of Pt and Pd, which are not credited"
+  }
+ },
+ "fiscal": {
+  "royalties": [
+   {
+    "v": 4.0,
+    "unit": "% NSR at the base-case US$4.01/lb (sliding scale 2%-4%)",
+    "page": 450,
+    "quote": "At the base case price of US$4.01/lb the royalty rate is 4.0% NSR.",
+    "name": "Leaseholder sliding-scale NSR",
+    "holder": "Mineral right owners: Keweenaw Minerals LLC (KLA, incl. the former Sage lease) and A. M. Chesbrough LLC",
+    "base": "NSR on production from the leases: 2% below the lower benchmark, 4% above the upper benchmark, 2% x invoiced Cu price / lower benchmark in between; benchmarks initially US$2/lb and US$4/lb, indexed quarterly to the PPI (Finished Goods) (p.81); lease payments are credited against royalties",
+    "note": "LOM US$98.64M (p.450)"
+   },
+   {
+    "v": 1.5,
+    "unit": "% NSR on copper (fixed)",
+    "page": 450,
+    "quote": "Osisko is to receive a 1.5% NSR royalty which is fixed regardless of copper price.",
+    "name": "Osisko copper NSR",
+    "holder": "Osisko Gold Royalties Ltd",
+    "base": "net smelter return on copper; secured on the leases and production (p.82)",
+    "note": "LOM US$36.6M; cut from 3.0% to 1.5% when Highland granted Osisko a 1.5% NSR on White Pine North (p.30)"
+   },
+   {
+    "v": 11.5,
+    "unit": "% of silver production (3/26th)",
+    "page": 82,
+    "quote": "the Company granted Osisko a 3/26th (~11.5%) royalty on",
+    "name": "Osisko silver royalty",
+    "holder": "Osisko (Osisko Stream Royalties)",
+    "base": "future silver production from Copperwood and White Pine",
+    "note": "LOM US$3.2M (p.450). Osisko may buy the remaining 23/26th of future silver from both projects for US$23M within 60 days of a White Pine feasibility study (p.82)"
+   }
+  ],
+  "royalty_total_musd": {
+   "v": 136,
+   "unit": "US$M LOM (operations); Table 21.16: 135.59",
+   "page": 448,
+   "quote": "Royalties 136 5.37 0.20",
+   "note": "Components on p.450 sum to US$138.4M (98.64 + 36.6 + 3.2)"
+  },
+  "royalty_rate_in_resource": {
+   "v": 5.5,
+   "unit": "% sliding NSR at US$4.00/lb (resource assumption only)",
+   "page": 259,
+   "quote": "An NSR sliding scale royalty is applicable and equivalent to 5.5% at a USD 4.00/lb copper price.",
+   "note": "Reserves and economics use 4.0%"
+  },
+  "income_tax_federal_pct": {
+   "v": 21,
+   "unit": "% US federal",
+   "page": 449,
+   "quote": "The federal income tax rate based on new tax reform is 21%."
+  },
+  "income_tax_federal_lom_musd": {
+   "v": 34.8,
+   "unit": "US$M",
+   "page": 449,
+   "quote": "The estimated federal tax paid over the Project life is US$34.8M."
+  },
+  "income_tax_state_pct": {
+   "v": 0,
+   "unit": "% (Michigan income tax replaced by the severance tax)",
+   "page": 449,
+   "quote": "There is no state income tax which is exempt under the Michigan Nonferrous Metallic Minerals Extraction Severance Tax Act."
+  },
+  "severance_tax_pct": {
+   "v": 2.75,
+   "unit": "% of gross income from mining (NSR) less third-party royalties",
+   "page": 450,
+   "quote": "The minerals Severance Tax is 2.75% of gross income from mining or the net smelter return, less third-party royalty payments."
+  },
+  "severance_tax_lom_musd": {
+   "v": 62.7,
+   "unit": "US$M",
+   "page": 450,
+   "quote": "Over the LoM, the Severance Tax represents US$62.7M."
+  },
+  "severance_tax_exemptions": {
+   "v": "replaces Michigan property tax, state income tax (Income Tax Act part 2), sales tax and use tax",
+   "unit": "",
+   "page": 450,
+   "quote": "includes exemption from property taxes levied in this state"
+  },
+  "sales_tax": {
+   "v": "exempt once in operation (off-road diesel also free of excise)",
+   "unit": "",
+   "page": 442,
+   "quote": "the operation would be exempt of sales tax once in operation."
+  },
+  "total_taxes_lom_musd": {
+   "v": 98,
+   "unit": "US$M (federal income tax + severance tax)",
+   "page": 453,
+   "quote": "Taxes (98)",
+   "note": "34.8 + 62.7 = 97.5"
+  },
+  "taxable_income": {
+   "v": "revenue less opex, royalties, severance tax, closure, depreciation and depletion",
+   "unit": "",
+   "page": 449,
+   "quote": "Income for tax purposes is defined as metal revenues minus operating expenses, royalties, Michigan severance tax, reclamation and closure expenses, depreciation, and depletion."
+  },
+  "depreciation": {
+   "v": "MACRS and unit-of-production per IRS rules",
+   "unit": "",
+   "page": 449,
+   "quote": "Depreciation is calculated using the Modified Accelerated Cost Recovery System (“MACRS”) method and the unit of production method"
+  },
+  "tax_losses_and_sunk_costs": {
+   "v": "prior (sunk) costs excluded from the NPV but counted in the tax calculation; no loss carry-forward balance or rule is given",
+   "unit": "",
+   "page": 441,
+   "quote": "all prior costs treated as sunk costs but considered for purposes of taxation calculations"
+  },
+  "state_free_carried_interest": {
+   "v": null,
+   "unit": "",
+   "page": 30,
+   "quote": "a wholly owned subsidiary of Highland.",
+   "reason": "None: no State or community equity is mentioned; Michigan's take is the 2.75% severance tax"
+  }
+ },
+ "capital": {
+  "initial_capex_musd": {
+   "v": 425.1,
+   "unit": "US$M incl. contingency, before pre-production revenue (Jan 2024 to Mar 2026)",
+   "page": 446,
+   "quote": "Total Incl. Contingency 425,131"
+  },
+  "initial_capex_net_musd": {
+   "v": 391.2,
+   "unit": "US$M net of US$33.962M pre-production revenue (the figure used in the cash flow)",
+   "page": 446,
+   "quote": "Total Incl. Contingency & Pre-Prod. Revenue 391,170"
+  },
+  "initial_breakdown_kusd": {
+   "v": {
+    "000_general": 1150,
+    "100_infrastructure": 31779,
+    "200_power_electrical": 42460,
+    "300_water_tsf": 46198,
+    "400_mobile_equipment": 24932,
+    "500_mine_infrastructure_and_preproduction_development": 51172,
+    "600_process_plant": 105502,
+    "700_construction_indirects": 51028,
+    "800_general_services_owners": 25377,
+    "900_preproduction_commissioning": 7888,
+    "subtotal": 387487,
+    "contingency": 37645,
+    "total": 425131,
+    "less_preproduction_revenue": -33962,
+    "net": 391170
+   },
+   "unit": "US$k",
+   "page": 446,
+   "quote": "600 - Process Plant 105,502"
+  },
+  "contingency_musd": {
+   "v": 37.6,
+   "unit": "US$M (9.7% of pre-contingency capex)",
+   "page": 446,
+   "quote": "Contingency 9.7% 37,645"
+  },
+  "initial_capex_excl_contingency_musd": {
+   "v": 387.5,
+   "unit": "US$M",
+   "page": 446,
+   "quote": "Sub-Total Before Contingency 387,487"
+  },
+  "pre_production_revenue_musd": {
+   "v": 33.962,
+   "unit": "US$M credited against initial capex",
+   "page": 446,
+   "quote": "Less: Pre-Production Revenue (33,962)",
+   "note": "Section 22.4 (p.448) cites US$49.83M of pre-production NSR; the gap is not explained"
+  },
+  "initial_capex_by_year_musd": {
+   "v": {
+    "2024": -140,
+    "2025": -279,
+    "2026": 28
+   },
+   "unit": "US$M (2026 positive: Q1-2026 pre-production revenue exceeds spend)",
+   "page": 453,
+   "quote": "Initial CAPEX (391) (140) (279) 28"
+  },
+  "sustaining_capex_lom_musd": {
+   "v": 269.89,
+   "unit": "US$M (US$9.77/t, US$0.37/lb payable Cu)",
+   "page": 446,
+   "quote": "Total Sustaining CAPEX 269.89 9.77 0.37"
+  },
+  "sustaining_breakdown_musd": {
+   "v": {
+    "mine_equipment": 141.56,
+    "tdf_expansions_stage2_3": 54.77,
+    "mine_development": 33.11,
+    "water_treatment_plant": 17.11,
+    "other_it_electrical": 23.35
+   },
+   "unit": "US$M",
+   "page": 446,
+   "quote": "Mine Equipment Purchases 141.56 5.61 0.21"
+  },
+  "sustaining_by_year_musd": {
+   "v": {
+    "2026": 69.84,
+    "2027": 40.1,
+    "2028": 32.32,
+    "2029": 38.97,
+    "2030": 39.65,
+    "2031": 22.55,
+    "2032": 8.21,
+    "2033": 6.83,
+    "2034": 11.42
+   },
+   "unit": "US$M",
+   "page": 427,
+   "quote": "Total Sustaining CAPEX 269.89 69.84 40.10 32.32 38.97 39.65 22.55 8.21 6.83 11.42"
+  },
+  "closure_musd": {
+   "v": 37.145,
+   "unit": "US$M net of US$20.863M salvage (TDF reclamation 28.832, site closure 10.136, general reclamation 9.722, post-closure monitoring 3.924, MDEQ oversight 5.393)",
+   "page": 447,
+   "quote": "Total Cost 37,145",
+   "note": "Timing 2037-2038 (p.447) or 2037-2039 (p.428); cash flow (11) 2037, (20) 2038, (6) 2039"
+  },
+  "closure_gross_musd": {
+   "v": 58.0,
+   "unit": "US$M before salvage",
+   "page": 447,
+   "quote": "Salvage Value (20,863)",
+   "derived": "37,145 + 20,863 = 58,008 US$k",
+   "note": "derived"
+  },
+  "salvage_musd": {
+   "v": 20.863,
+   "unit": "US$M (plant and major equipment, netted in closure)",
+   "page": 447,
+   "quote": "Salvage Value (20,863)"
+  },
+  "working_capital": {
+   "v": "45 days of concentrate receivables plus US$8M parts and consumables built during pre-production; nets to zero over the LOM (outflows (4) 2024, (5) 2025, (34) 2026; release 31 in 2036)",
+   "unit": "",
+   "page": 447,
+   "quote": "For concentrate sales an estimate based on 45 days of production was included as receivables"
+  },
+  "equipment_financing": {
+   "v": "Manufacturer financing of mining production equipment: 'MLA Receipts / Disbursements' +15 (2025), +17 (2026), then (5), (10), (10), (7), (3) in 2027-2031, net (4); interest US$3M LOM",
+   "unit": "US$M",
+   "page": 441,
+   "quote": "with no project financing assumptions but with financing for mining production equipment provided by certain manufacturers.",
+   "note": "'MLA' is not defined in the report; Table 22.9 lists 'Interest cost (3rd party debt – Eq. financing) 3'"
+  },
+  "total_capex_lom_musd": {
+   "v": 698,
+   "unit": "US$M (initial net 391 + sustaining 270 + closure 37)",
+   "page": 449,
+   "quote": "Depreciation and Closure 698 27.67 1.05",
+   "derived": "391 + 270 + 37 = 698, equal to the 'Depreciation and Closure' line of Table 22.9",
+   "note": "derived"
+  },
+  "estimate_basis": {
+   "v": "AACE Class 3, -10%/+15%; priced Q2-2022 (reagents, structural steel and ground-support steel updated Q3-Q4 2022); no escalation",
+   "unit": "",
+   "page": 413,
+   "quote": "has an accuracy within a range of -10% / +15%., in line with a AACE Class 3 estimate."
+  },
+  "exclusions": {
+   "v": "power line and main substation (built and owned by the utility, recovered through the power rate); corporate costs; sunk costs before 2024; escalation",
+   "unit": "",
+   "page": 415,
+   "quote": "The power line and main site substation costs are negotiated with the power rates with the utility company and therefore are not shown in this table."
+  }
+ },
+ "schedule": {
+  "construction_start": {
+   "v": "January 2024 (start of initial capex and the valuation date); detailed engineering and early works from Q3 2023",
+   "unit": "",
+   "page": 445,
+   "quote": "The initial Project CAPEX is spent over a period of 27 months starting in January 2024 and ending in March 2026."
+  },
+  "construction_period_months": {
+   "v": 27,
+   "unit": "months (2 months mobilisation + 25 months site construction)",
+   "page": 467,
+   "quote": "The construction and pre-production development schedule leading to commercial production is 27 months,"
+  },
+  "milestones": {
+   "v": "detailed engineering Q3 2023; early works Q3 2023; TDF Phase 1 and process plant construction start June 2024; box-cut complete July 2024; mine development from August 2024; power line commissioned December 2025; 'plant commission start date' April 2026",
+   "unit": "",
+   "page": 61,
+   "quote": "Plant commission start date: April 2026.",
+   "note": "The April 2026 commissioning date conflicts with Section 22 (commissioning Q4-2025 to Q1-2026, commercial operations from Q2-2026)"
+  },
+  "first_production": {
+   "v": "Q4 2025: plant commissioning on stockpiled development ore (85 kt milled, 4.2 kdmt concentrate, 2.2 Mlb payable Cu in 2025)",
+   "unit": "",
+   "page": 445,
+   "quote": "Pre-Prod Quarter 1 Q4-2025 92 28,333 924 13.59%"
+  },
+  "commercial_production": {
+   "v": "Q2 2026 (6,600 t/d for seven quarters, 6,800 t/d steady state in Q2 2028)",
+   "unit": "",
+   "page": 444,
+   "quote": "From Q2-2026, commercial operations are declared with an average milling rate of 6,600 mtpd for seven (7) quarters"
+  },
+  "end_of_mining": {
+   "v": "Q3 2036 (reserves depleted); closure 2037-2039",
+   "unit": "",
+   "page": 445,
+   "quote": "being depleted in Q3-2036."
+  },
+  "mine_life_years": {
+   "v": 10.3,
+   "unit": "years of operations",
+   "page": 442,
+   "quote": "over the 10.3-year operation life."
+  },
+  "permitting_status": {
+   "v": "major permits in place: Part 632 mining permit, Part 31 NPDES, Part 55 air permit to install (being amended for on-site generators), Part 301 inland lakes and streams, Part 303 wetlands, Part 315 dam safety, Part 325 bottomlands; local building/zoning, ATF explosives, storage-tank and MSHA permits still needed",
+   "unit": "",
+   "page": 56,
+   "quote": "Major permits are in place to start construction.",
+   "note": "Recommendations include detailed TDF engineering and submittal for the dam safety permit to construct (p.63)"
+  },
+  "lom_payable_cu": {
+   "v": "306 kt (675 Mlb), incl. 6 kt (13 Mlb) in pre-production",
+   "unit": "",
+   "page": 442,
+   "quote": "Payable copper produced over the Project life is 306 kt (675M lb) (including 6 kt (13M lb) during pre-production)"
+  },
+  "lom_payable_cu_mlb": {
+   "v": 675,
+   "unit": "Mlb",
+   "page": 443,
+   "quote": "Cu Payable Metal M lbs 675"
+  },
+  "avg_annual_payable_cu": {
+   "v": "29.4 kt (64.8 Mlb) per year over 10.3 years; peak 76.6 Mlb in 2027 (75.6 in 2028, 72.7 in 2029)",
+   "unit": "",
+   "page": 442,
+   "quote": "with annual average of 29,4 kt (64.8 M lb) over the 10.3-year operation life."
+  },
+  "lom_payable_ag_koz": {
+   "v": 1131,
+   "unit": "koz (text: 1.13 Moz incl. '0.34 M oz' pre-production; annual average 109 koz)",
+   "page": 443,
+   "quote": "Ag Payable Metal K ozs 1,131"
+  },
+  "lom_recovered": {
+   "v": "Cu 320 kt (705 Mlb); Ag 2,373 koz",
+   "unit": "",
+   "page": 443,
+   "quote": "Cu Metal Production M lbs 705"
+  }
+ },
+ "economics": {
+  "cu_price": {
+   "v": {
+    "2025": 4.25,
+    "2026": 4.15,
+    "2027": 4.0,
+    "2028+": 4.0
+   },
+   "unit": "US$/lb, declining to long term",
+   "page": 393,
+   "quote": "Copper (US$/lb) 4.25 4.15 4.00 4.00"
+  },
+  "ag_price": {
+   "v": 25.0,
+   "unit": "US$/oz, flat",
+   "page": 393,
+   "quote": "Silver (US$/oz) 25.00 25.00 25.00 25.00"
+  },
+  "cu_price_realised_avg": {
+   "v": 4.01,
+   "unit": "US$/lb payable Cu (operations-period average)",
+   "page": 448,
+   "quote": "Cu Revenue 2,656 105.25 4.01"
+  },
+  "price_deck_type": {
+   "v": "analyst forecasts: higher near term, reverting to a long-term US$4.00/lb; silver constant",
+   "unit": "",
+   "page": 393,
+   "quote": "Higher near-term copper prices are assumed reflecting commodity price forecasts from analysts and reverting to a lower long-term price of US$4.00/lb."
+  },
+  "real_or_nominal": {
+   "v": "real",
+   "unit": "Q1 2023 US$",
+   "page": 441,
+   "quote": "The economic analysis is conducted in real terms (i.e., without inflation factors) in Q1 2023 US dollars,"
+  },
+  "discount_rate_pct": {
+   "v": 8,
+   "unit": "% (NPV0 also reported)",
+   "page": 451,
+   "quote": "NPV 8% $M 221.8 167.6"
+  },
+  "valuation_date": {
+   "v": "start of initial capital expenditure (January 2024); quarterly model",
+   "unit": "",
+   "page": 441,
+   "quote": "The economic results are calculated as of the start of initial capital expenditures"
+  },
+  "npv_post_tax_musd": {
+   "v": 167.6,
+   "unit": "US$M, NPV8, 100% basis",
+   "page": 451,
+   "quote": "NPV 8% $M 221.8 167.6"
+  },
+  "irr_post_tax_pct": {
+   "v": 17.6,
+   "unit": "%",
+   "page": 451,
+   "quote": "IRR % 20.0% 17.6%"
+  },
+  "payback_post_tax_years": {
+   "v": 3.5,
+   "unit": "years",
+   "page": 451,
+   "quote": "Payback yr. 3.2 3.5"
+  },
+  "npv_pre_tax_musd": {
+   "v": 221.8,
+   "unit": "US$M, NPV8",
+   "page": 451,
+   "quote": "NPV 8% $M 221.8 167.6"
+  },
+  "irr_pre_tax_pct": {
+   "v": 20.0,
+   "unit": "%",
+   "page": 451,
+   "quote": "IRR % 20.0% 17.6%"
+  },
+  "payback_pre_tax_years": {
+   "v": 3.2,
+   "unit": "years",
+   "page": 451,
+   "quote": "Payback yr. 3.2 3.5"
+  },
+  "undiscounted_cf_musd": {
+   "v": {
+    "pre_tax": 552.6,
+    "post_tax": 455.1
+   },
+   "unit": "US$M",
+   "page": 451,
+   "quote": "NPV 0% $M 552.6 455.1",
+   "note": "Text on p.450 says US$455.7M after tax"
+  },
+  "c1_per_lb": {
+   "v": 1.99,
+   "unit": "US$/lb payable Cu (US$1,316M LOM; US$52.14/t milled)",
+   "page": 448,
+   "quote": "C1 Cost 1,316 52.14 1.99",
+   "note": "Table lines: mining 612, processing 369, G&A 102, offsite (transport + TC/RC) 266, by-product credit (27); these sum to 1,322, so the printed C1 total of 1,316 (and 52.14/t) is built on US$606M mining"
+  },
+  "c1_first5yr_per_lb": {
+   "v": 1.68,
+   "unit": "US$/lb payable Cu",
+   "page": 449,
+   "quote": "C1 Cost 575 49.05 1.68"
+  },
+  "c3_per_lb": {
+   "v": 3.25,
+   "unit": "US$/lb payable Cu (C1 + depreciation and closure 1.05 + royalties 0.20 + equipment-finance interest 0.01)",
+   "page": 449,
+   "quote": "C3 Cost 2,153 85.31 3.25"
+  },
+  "c3_first5yr_per_lb": {
+   "v": 2.67,
+   "unit": "US$/lb payable Cu",
+   "page": 449,
+   "quote": "C3 Cost 914 77.96 2.67"
+  },
+  "aisc_per_lb": {
+   "v": 2.56,
+   "unit": "US$/lb payable Cu",
+   "page": 448,
+   "quote": "C1 Cost 1,316 52.14 1.99",
+   "derived": "C1 1.99 + royalties 0.20 (Table 22.9) + sustaining capex 0.37 (Table 22.6) = 2.56; excludes severance tax (US$62.7M, ~0.09/lb) and closure (US$37M, ~0.06/lb)",
+   "note": "derived; the report gives no AISC"
+  },
+  "opex_per_lb": {
+   "v": 1.83,
+   "unit": "US$/lb payable Cu (site opex incl. royalties)",
+   "page": 448,
+   "quote": "Total OPEX (including royalties) 1,212 48.05 1.83"
+  },
+  "npv8_post_tax_by_metal_price_musd": {
+   "v": {
+    "-20%": -112.3,
+    "-10%": 30.0,
+    "0%": 167.6,
+    "+10%": 309.5,
+    "+20%": 451.3
+   },
+   "unit": "US$M",
+   "page": 455,
+   "quote": "20% 915.8 451.3 31.3% 2.1"
+  },
+  "irr_post_tax_by_metal_price_pct": {
+   "v": {
+    "-20%": 0.0,
+    "-10%": 9.9,
+    "0%": 17.6,
+    "+10%": 24.7,
+    "+20%": 31.3
+   },
+   "unit": "%",
+   "page": 455,
+   "quote": "-10% 231.7 30.0 9.9% 5.3"
+  },
+  "npv8_post_tax_by_initial_capex_musd": {
+   "v": {
+    "-20%": 239.2,
+    "-10%": 203.4,
+    "0%": 167.6,
+    "+10%": 131.8,
+    "+20%": 96.0
+   },
+   "unit": "US$M",
+   "page": 455,
+   "quote": "20% 381.3 96.0 12.7% 4.4"
+  },
+  "npv8_post_tax_by_opex_musd": {
+   "v": {
+    "-20%": 282.1,
+    "-10%": 224.8,
+    "0%": 167.6,
+    "+10%": 110.3,
+    "+20%": 52.6
+   },
+   "unit": "US$M",
+   "page": 455,
+   "quote": "20% 259.0 52.6 11.4% 4.4"
+  },
+  "npv8_pre_tax_by_metal_price_musd": {
+   "v": {
+    "-20%": -89.6,
+    "-10%": 66.6,
+    "0%": 221.8,
+    "+10%": 382.1,
+    "+20%": 542.4
+   },
+   "unit": "US$M",
+   "page": 454,
+   "quote": "20% 1080.1 542.4 34.2% 2.0"
+  },
+  "npv8_pre_tax_by_initial_capex_musd": {
+   "v": {
+    "-20%": 300.1,
+    "-10%": 261.0,
+    "0%": 221.8,
+    "+10%": 182.7,
+    "+20%": 143.6
+   },
+   "unit": "US$M",
+   "page": 454,
+   "quote": "20% 467.6 143.6 14.7% 4.0"
+  },
+  "npv8_pre_tax_by_opex_musd": {
+   "v": {
+    "-20%": 348.5,
+    "-10%": 285.2,
+    "0%": 221.8,
+    "+10%": 158.5,
+    "+20%": 95.2
+   },
+   "unit": "US$M",
+   "page": 454,
+   "quote": "20% 334.6 95.2 13.7% 3.9"
+  },
+  "currency": {
+   "v": "USD",
+   "unit": "",
+   "page": 442,
+   "quote": "Exchange rates are used to convert certain capital cost and operating cost items in US dollars."
+  },
+  "financing": {
+   "v": "unlevered at project level (no project financing) but includes manufacturer equipment financing; headline results on the 'with equity' cash-flow line",
+   "unit": "",
+   "page": 441,
+   "quote": "with no project financing assumptions but with financing for mining production equipment provided by certain manufacturers."
+  }
+ },
+ "cashflow": {
+  "table": {
+   "v": "Table 22.12 After-Tax Annual Cash Flow Summary (p.453), 2024-2039, US$M; production rows from Table 22.3 (p.443), with the 2036 column taken from Table 1.7 (p.49); mined ore from Table 16.11 (p.311); sustaining capex detail from Table 21.12 (p.426-427)",
+   "unit": "",
+   "page": 453,
+   "quote": "Table 22.12: After-Tax Annual Cash Flow Summary",
+   "note": "All tables have a text layer; p.443 and p.453 were also checked against the rendered page"
+  },
+  "pages": [
+   443,
+   453
+  ],
+  "supplementary_pages": {
+   "production_2036_column": 49,
+   "mine_schedule": 311,
+   "sustaining_capex_by_year": 427,
+   "opex_by_year": 431,
+   "sensitivities": [
+    454,
+    455
+   ],
+   "economic_summary": 451
+  },
+  "years": [
+   "2024",
+   "2025",
+   "2026",
+   "2027",
+   "2028",
+   "2029",
+   "2030",
+   "2031",
+   "2032",
+   "2033",
+   "2034",
+   "2035",
+   "2036",
+   "2037",
+   "2038",
+   "2039"
+  ],
+  "unit_note": "16 columns 2024-2039. Production rows are null where the source has no value (2024; 2037-2039). Cash rows: '-' and blank cells are 0; signs as printed (costs negative). Production rows for 2025-2026 include pre-production (Q4-2025, Q1-2026), whose revenue is netted into initial capex, so 2026 production does not tie to 2026 revenue. Printed cells sum to the printed totals within +/-1 (revenue 2,684 vs 2,683; NSR 2,418 vs 2,417; royalties 135 vs 136; processing 368 vs 369; sustaining 271 vs 270; MLA (3) vs (4); taxes (97) vs (98); AFT w/o equity 400 vs 399; with equity 456 vs 455).",
+  "rows": {
+   "ore_mined_kt": {
+    "v": [
+     80,
+     356,
+     1852,
+     2428,
+     2487,
+     2502,
+     2510,
+     2484,
+     2502,
+     2502,
+     2502,
+     2496,
+     1004,
+     null,
+     null,
+     null
+    ],
+    "total": 25703,
+    "unit": "kt mined (development + stopes)",
+    "page": 311,
+    "quote": "Tonnage kt 25,703 - 80 356 1,852 2,428 2,487 2,502 2,510 2,484 2,502 2,502 2,502 2,496 1,004"
+   },
+   "mined_cu_grade_pct": {
+    "v": [
+     1.48,
+     1.41,
+     1.68,
+     1.75,
+     1.66,
+     1.6,
+     1.37,
+     1.35,
+     1.26,
+     1.26,
+     1.31,
+     1.33,
+     1.34,
+     null,
+     null,
+     null
+    ],
+    "total": 1.45,
+    "unit": "% Cu mined",
+    "page": 311,
+    "quote": "Cu Head Grade %Cu 1.45 - 1.48 1.41 1.68 1.75 1.66 1.60 1.37 1.35 1.26 1.26 1.31 1.33 1.34"
+   },
+   "ore_processed_kt": {
+    "v": [
+     null,
+     85,
+     2201,
+     2409,
+     2500,
+     2500,
+     2500,
+     2500,
+     2500,
+     2500,
+     2500,
+     2500,
+     1008,
+     null,
+     null,
+     null
+    ],
+    "total": 25703,
+    "unit": "kt milled",
+    "page": 443,
+    "quote": "Tonnage Processed kt 25,703 85 2,201 2,409 2,500",
+    "note": "2036 value from Table 1.7 (p.49)",
+    "page_2036": 49,
+    "quote_2036": "Tonnage Processed kt 25,703 85 2,201 2,409 2,500 2,500 2,500 2,500 2,500 2,500 2,500 2,500 1,008"
+   },
+   "cu_head_grade_pct": {
+    "v": [
+     null,
+     1.43,
+     1.64,
+     1.75,
+     1.67,
+     1.6,
+     1.37,
+     1.35,
+     1.26,
+     1.26,
+     1.31,
+     1.33,
+     1.34,
+     null,
+     null,
+     null
+    ],
+    "total": 1.45,
+    "unit": "% Cu",
+    "page": 443,
+    "quote": "Cu Head Grade % Cu 1.45 1.43 1.64 1.75 1.67 1.60 1.37 1.35 1.26 1.26 1.31 1.33",
+    "page_2036": 49,
+    "quote_2036": "Cu Head Grade % Cu 1.45 1.43 1.64 1.75 1.67 1.60 1.37 1.35 1.26 1.26 1.31 1.33 1.34",
+    "note": "2036 value from Table 1.7 (p.49); Table 22.3 is printed without its 2036 column"
+   },
+   "ag_head_grade_gpt": {
+    "v": [
+     null,
+     4.98,
+     5.48,
+     5.93,
+     5.83,
+     5.55,
+     4.28,
+     3.58,
+     2.21,
+     2.31,
+     1.93,
+     2.54,
+     3.15,
+     null,
+     null,
+     null
+    ],
+    "total": 3.91,
+    "unit": "g/t Ag",
+    "page": 443,
+    "quote": "Ag Head Grade g/t 3.91 4.98 5.48 5.93 5.83 5.55 4.28 3.58 2.21 2.31 1.93 2.54",
+    "page_2036": 49,
+    "quote_2036": "Ag Head Grade g/t 3.91 4.98 5.48 5.93 5.83 5.55 4.28 3.58 2.21 2.31 1.93 2.54 3.15",
+    "note": "2036 value from Table 1.7 (p.49); Table 22.3 is printed without its 2036 column"
+   },
+   "conc_dry_kdmt": {
+    "v": [
+     null,
+     4.2,
+     125.2,
+     146.6,
+     144.7,
+     139.2,
+     118.9,
+     117.2,
+     109.6,
+     109.8,
+     114.0,
+     115.4,
+     46.8,
+     null,
+     null,
+     null
+    ],
+    "total": 1292,
+    "unit": "kdmt (printed unit 'dmt')",
+    "page": 443,
+    "quote": "Concentrate (dry) dmt 1,292 4.2 125.2 146.6 144.7 139.2 118.9 117.2 109.6 109.8 114.0 115.4",
+    "page_2036": 49,
+    "quote_2036": "Concentrate (dry) dmt 1,292 4.2 125.2 146.6 144.7 139.2 118.9 117.2 109.6 109.8 114.0 115.4 46.8",
+    "note": "2036 value from Table 1.7 (p.49); Table 22.3 is printed without its 2036 column"
+   },
+   "conc_wet_kwmt": {
+    "v": [
+     null,
+     4.6,
+     137.6,
+     161.1,
+     159.0,
+     153.0,
+     130.6,
+     128.8,
+     120.4,
+     120.7,
+     125.3,
+     126.8,
+     51.4,
+     null,
+     null,
+     null
+    ],
+    "total": 1419,
+    "unit": "kwmt (printed unit 'wmt')",
+    "page": 443,
+    "quote": "Concentrate (wet) wmt 1,419 4.6 137.6 161.1 159.0 153.0 130.6 128.8 120.4 120.7 125.3 126.8",
+    "page_2036": 49,
+    "quote_2036": "Concentrate (wet) wmt 1,419 4.6 137.6 161.1 159.0 153.0 130.6 128.8 120.4 120.7 125.3 126.8 51.4",
+    "note": "2036 value from Table 1.7 (p.49); Table 22.3 is printed without its 2036 column"
+   },
+   "cu_recovered_mlb": {
+    "v": [
+     null,
+     2.3,
+     68.3,
+     80.0,
+     79.0,
+     76.0,
+     64.9,
+     64.0,
+     59.8,
+     59.9,
+     62.2,
+     62.9,
+     25.5,
+     null,
+     null,
+     null
+    ],
+    "total": 705,
+    "unit": "Mlb",
+    "page": 443,
+    "quote": "Cu Metal Production M lbs 705 2.3 68.3 80.0 79.0 76.0 64.9 64.0 59.8 59.9 62.2 62.9",
+    "page_2036": 49,
+    "quote_2036": "Cu Metal Production M lbs 705 2.3 68.3 80.0 79.0 76.0 64.9 64.0 59.8 59.9 62.2 62.9 25.5",
+    "note": "2036 value from Table 1.7 (p.49); Table 22.3 is printed without its 2036 column"
+   },
+   "ag_recovered_koz": {
+    "v": [
+     null,
+     10,
+     285,
+     337,
+     344,
+     328,
+     253,
+     211,
+     131,
+     137,
+     114,
+     150,
+     75,
+     null,
+     null,
+     null
+    ],
+    "total": 2373,
+    "unit": "koz",
+    "page": 443,
+    "quote": "Ag Metal Production K oz. 2,373 10 285 337 344 328 253 211 131 137 114 150",
+    "page_2036": 49,
+    "quote_2036": "Ag Metal Production k ozs 2,373 10 285 337 344 328 253 211 131 137 114 150 75",
+    "note": "2036 value from Table 1.7 (p.49); Table 22.3 is printed without its 2036 column"
+   },
+   "payable_cu_kt": {
+    "v": [
+     null,
+     1.0,
+     29.7,
+     34.8,
+     34.3,
+     33.0,
+     28.2,
+     27.8,
+     26.0,
+     26.0,
+     27.0,
+     27.3,
+     11.1,
+     null,
+     null,
+     null
+    ],
+    "total": 306,
+    "unit": "kt",
+    "page": 443,
+    "quote": "Cu Payable Metal kt 306 1.0 29.7 34.8 34.3 33.0 28.2 27.8 26.0 26.0 27.0 27.3",
+    "page_2036": 49,
+    "quote_2036": "Cu Payable Metal kt 306 1.0 29.7 34.8 34.3 33.0 28.2 27.8 26.0 26.0 27.0 27.3 11.1",
+    "note": "2036 value from Table 1.7 (p.49); Table 22.3 is printed without its 2036 column"
+   },
+   "payable_cu_mlb": {
+    "v": [
+     null,
+     2.2,
+     65.4,
+     76.6,
+     75.6,
+     72.7,
+     62.1,
+     61.2,
+     57.3,
+     57.4,
+     59.6,
+     60.3,
+     24.4,
+     null,
+     null,
+     null
+    ],
+    "total": 675,
+    "unit": "Mlb",
+    "page": 443,
+    "quote": "Cu Payable Metal M lbs 675 2.2 65.4 76.6 75.6 72.7 62.1 61.2 57.3 57.4 59.6 60.3",
+    "page_2036": 49,
+    "quote_2036": "Cu Payable Metal M lbs 675 2.2 65.4 76.6 75.6 72.7 62.1 61.2 57.3 57.4 59.6 60.3 24.4",
+    "note": "2036 value from Table 1.7 (p.49); Table 22.3 is printed without its 2036 column"
+   },
+   "ag_payable_rate_pct": {
+    "v": [
+     null,
+     59.38,
+     57.57,
+     58.04,
+     59.41,
+     59.02,
+     54.61,
+     46.48,
+     19.07,
+     22.41,
+     6.5,
+     25.84,
+     39.78,
+     null,
+     null,
+     null
+    ],
+    "total": 47.65,
+    "unit": "% of recovered Ag",
+    "page": 443,
+    "quote": "Ag Payable Rate % 47.65 59.38 57.57 58.04 59.41 59.02 54.61 46.48 19.07 22.41 6.50 25.84",
+    "page_2036": 49,
+    "quote_2036": "Ag Payable Rate % 47.65 59.38 57.57 58.04 59.41 59.02 54.61 46.48 19.07 22.41 6.50 25.84 39.78",
+    "note": "2036 value from Table 1.7 (p.49); Table 22.3 is printed without its 2036 column"
+   },
+   "payable_ag_koz": {
+    "v": [
+     null,
+     5.9,
+     163.9,
+     195.6,
+     204.3,
+     193.4,
+     137.9,
+     98.2,
+     24.9,
+     30.6,
+     7.4,
+     38.8,
+     29.8,
+     null,
+     null,
+     null
+    ],
+    "total": 1131,
+    "unit": "koz",
+    "page": 443,
+    "quote": "Ag Payable Metal K ozs 1,131 5.9 163.9 195.6 204.3 193.4 137.9 98.2 24.9 30.6 7.4 38.8",
+    "page_2036": 49,
+    "quote_2036": "Ag Payable Metal k ozs 1,131 5.9 163.9 195.6 204.3 193.4 137.9 98.2 24.9 30.6 7.4 38.8 29.8",
+    "note": "2036 value from Table 1.7 (p.49); Table 22.3 is printed without its 2036 column"
+   },
+   "revenue": {
+    "v": [
+     0,
+     0,
+     230,
+     311,
+     308,
+     296,
+     252,
+     247,
+     230,
+     230,
+     239,
+     242,
+     99,
+     0,
+     0,
+     0
+    ],
+    "total": 2683,
+    "unit": "US$M (Cu + Ag)",
+    "page": 453,
+    "quote": "Revenue (Cu + Ag) 2,683 - - 230 311 308 296 252 247 230 230 239 242 99"
+   },
+   "transport": {
+    "v": [
+     0,
+     0,
+     -12,
+     -16,
+     -16,
+     -15,
+     -13,
+     -13,
+     -12,
+     -12,
+     -13,
+     -13,
+     -5,
+     0,
+     0,
+     0
+    ],
+    "total": -140,
+    "unit": "US$M",
+    "page": 453,
+    "quote": "Con. Transp. Costs (140) - - (12) (16) (16) (15) (13) (13) (12) (12) (13) (13) (5)"
+   },
+   "tcrc": {
+    "v": [
+     0,
+     0,
+     -10,
+     -15,
+     -14,
+     -14,
+     -12,
+     -12,
+     -11,
+     -11,
+     -11,
+     -11,
+     -5,
+     0,
+     0,
+     0
+    ],
+    "total": -126,
+    "unit": "US$M",
+    "page": 453,
+    "quote": "TC / RCs (126) - - (10) (15) (14) (14) (12) (12) (11) (11) (11) (11) (5)"
+   },
+   "nsr": {
+    "v": [
+     0,
+     0,
+     208,
+     280,
+     277,
+     267,
+     227,
+     223,
+     207,
+     207,
+     215,
+     218,
+     89,
+     0,
+     0,
+     0
+    ],
+    "total": 2417,
+    "unit": "US$M",
+    "page": 453,
+    "quote": "Net Smelter Return 2,417 - - 208 280 277 267 227 223 207 207 215 218 89"
+   },
+   "royalties": {
+    "v": [
+     0,
+     0,
+     -12,
+     -16,
+     -16,
+     -15,
+     -13,
+     -12,
+     -11,
+     -11,
+     -12,
+     -12,
+     -5,
+     0,
+     0,
+     0
+    ],
+    "total": -136,
+    "unit": "US$M (leaseholder NSR + Osisko Cu NSR + Osisko silver)",
+    "page": 453,
+    "quote": "Royalties (136) - - (12) (16) (16) (15) (13) (12) (11) (11) (12) (12) (5)"
+   },
+   "opex_mining": {
+    "v": [
+     0,
+     0,
+     -34,
+     -52,
+     -52,
+     -49,
+     -57,
+     -64,
+     -71,
+     -70,
+     -71,
+     -67,
+     -25,
+     0,
+     0,
+     0
+    ],
+    "total": -612,
+    "unit": "US$M",
+    "page": 453,
+    "quote": "Mining Costs (612) - - (34) (52) (52) (49) (57) (64) (71) (70) (71) (67) (25)",
+    "note": "Table 21.16 (p.431) has 606.05; 2026 28.43 vs 34 here"
+   },
+   "opex_processing": {
+    "v": [
+     0,
+     0,
+     -27,
+     -36,
+     -37,
+     -37,
+     -36,
+     -36,
+     -36,
+     -36,
+     -36,
+     -36,
+     -15,
+     0,
+     0,
+     0
+    ],
+    "total": -369,
+    "unit": "US$M",
+    "page": 453,
+    "quote": "Processing Costs (369) - - (27) (36) (37) (37) (36) (36) (36) (36) (36) (36) (15)"
+   },
+   "opex_ga": {
+    "v": [
+     0,
+     0,
+     -7.3,
+     -10.34,
+     -10.34,
+     -10.34,
+     -9.88,
+     -8.9,
+     -10.12,
+     -10.12,
+     -10.12,
+     -9.93,
+     -4.29,
+     0,
+     0,
+     0
+    ],
+    "total": -102,
+    "unit": "US$M",
+    "page": 453,
+    "quote": "G&A Costs (102) - - (7.30) (10.34) (10.34) (10.34) (9.88) (8.90) (10.12) (10.12) (10.12) (9.93) (4.29)"
+   },
+   "opex_total_incl_royalties": {
+    "v": [
+     0,
+     0,
+     -80,
+     -114,
+     -115,
+     -111,
+     -116,
+     -121,
+     -129,
+     -128,
+     -129,
+     -125,
+     -50,
+     0,
+     0,
+     0
+    ],
+    "total": -1218,
+    "unit": "US$M (royalties + mining + processing + G&A)",
+    "page": 453,
+    "quote": "Total Operating (1,218) - - (80) (114) (115) (111) (116) (121) (129) (128) (129) (125) (50)"
+   },
+   "working_capital": {
+    "v": [
+     -4,
+     -5,
+     -34,
+     0,
+     4,
+     -2,
+     10,
+     1,
+     -1,
+     1,
+     -3,
+     2,
+     31,
+     0,
+     0,
+     0
+    ],
+    "total": 0,
+    "unit": "US$M change",
+    "page": 453,
+    "quote": "Working Capital - (4) (5) (34) 0 4 (2) 10 1 (1) 1 (3) 2 31"
+   },
+   "operating_cf": {
+    "v": [
+     -4,
+     -5,
+     93,
+     167,
+     166,
+     153,
+     121,
+     103,
+     77,
+     80,
+     83,
+     95,
+     70,
+     0,
+     0,
+     0
+    ],
+    "total": 1199,
+    "unit": "US$M",
+    "page": 453,
+    "quote": "Operating Cash Flow 1,199 (4) (5) 93 167 166 153 121 103 77 80 83 95 70"
+   },
+   "capex_initial": {
+    "v": [
+     -140,
+     -279,
+     28,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "total": -391,
+    "unit": "US$M (net of pre-production revenue)",
+    "page": 453,
+    "quote": "Initial CAPEX (391) (140) (279) 28"
+   },
+   "capex_sustaining": {
+    "v": [
+     0,
+     0,
+     -70,
+     -40,
+     -32,
+     -39,
+     -40,
+     -23,
+     -8,
+     -7,
+     -12,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "total": -270,
+    "unit": "US$M",
+    "page": 453,
+    "quote": "Sustaining CAPEX (270) - - (70) (40) (32) (39) (40) (23) (8) (7) (12)"
+   },
+   "capex_sustaining_detail": {
+    "v": [
+     0,
+     0,
+     -69.84,
+     -40.1,
+     -32.32,
+     -38.97,
+     -39.65,
+     -22.55,
+     -8.21,
+     -6.83,
+     -11.42,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "total": -269.89,
+    "unit": "US$M (Table 21.12)",
+    "page": 427,
+    "quote": "Total Sustaining CAPEX 269.89 69.84 40.10 32.32 38.97 39.65 22.55 8.21 6.83 11.42"
+   },
+   "closure_and_salvage": {
+    "v": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -11,
+     -20,
+     -6
+    ],
+    "total": -37,
+    "unit": "US$M (net of salvage)",
+    "page": 453,
+    "quote": "Closure & SV (37) - - - - - - - - - - - - - (11) (20) (6)"
+   },
+   "mla_receipts_disbursements": {
+    "v": [
+     0,
+     15,
+     17,
+     -5,
+     -10,
+     -10,
+     -7,
+     -3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "total": -4,
+    "unit": "US$M (equipment financing; blank cells as 0)",
+    "page": 453,
+    "quote": "MLA Receipts / (4) 0 15 17 (5) (10) (10) (7) (3)"
+   },
+   "taxes": {
+    "v": [
+     0,
+     0,
+     0,
+     -5,
+     -9,
+     -11,
+     -15,
+     -10,
+     -9,
+     -7,
+     -8,
+     -9,
+     -10,
+     -4,
+     0,
+     0
+    ],
+    "total": -98,
+    "unit": "US$M (federal income tax + Michigan severance tax)",
+    "page": 453,
+    "quote": "Taxes (98) - - - (5) (9) (11) (15) (10) (9) (7) (8) (9) (10) (4)"
+   },
+   "aftertax_fcf_wo_equity": {
+    "v": [
+     -143,
+     -269,
+     68,
+     117,
+     114,
+     93,
+     59,
+     67,
+     59,
+     66,
+     63,
+     86,
+     60,
+     -14,
+     -20,
+     -6
+    ],
+    "total": 399,
+    "unit": "US$M (= sum of the rows above)",
+    "page": 453,
+    "quote": "Project AFT Cash 399 (143) (269) 68 117 114 93 59 67 59 66 63 86 60 (14) (20) (6)"
+   },
+   "cum_aftertax_wo_equity": {
+    "v": [
+     -143,
+     -413,
+     -344,
+     -228,
+     -113,
+     -20,
+     39,
+     106,
+     165,
+     231,
+     294,
+     380,
+     440,
+     426,
+     406,
+     399
+    ],
+    "total": null,
+    "unit": "US$M cumulative",
+    "page": 453,
+    "quote": "Cumul. AFT Cash (143) (413) (344) (228) (113) (20) 39 106 165 231 294 380 440 426 406 399"
+   },
+   "aftertax_fcf_with_equity": {
+    "v": [
+     -143,
+     -260,
+     115,
+     117,
+     114,
+     93,
+     59,
+     67,
+     59,
+     66,
+     63,
+     86,
+     60,
+     -14,
+     -20,
+     -6
+    ],
+    "total": 455,
+    "unit": "US$M (basis of the headline NPV/IRR)",
+    "page": 453,
+    "quote": "Project AFT Cash 455 (143) (260) 115 117 114 93 59 67 59 66 63 86 60 (14) (20) (6)",
+    "note": "Exceeds the w/o-equity line by 9 (2025) and 47 (2026); unexplained in the report"
+   },
+   "cum_aftertax_with_equity": {
+    "v": [
+     -143,
+     -404,
+     -289,
+     -172,
+     -58,
+     36,
+     95,
+     162,
+     220,
+     287,
+     350,
+     436,
+     496,
+     482,
+     461,
+     455
+    ],
+    "total": null,
+    "unit": "US$M cumulative",
+    "page": 453,
+    "quote": "Cumul. AFT Cash (143) (404) (289) (172) (58) 36 95 162 220 287 350 436 496 482 461 455"
+   },
+   "pretax_fcf_with_equity": {
+    "v": [
+     -143,
+     -260,
+     115,
+     122,
+     123,
+     104,
+     74,
+     77,
+     68,
+     73,
+     71,
+     95,
+     70,
+     -10,
+     -20,
+     -6
+    ],
+    "total": 553,
+    "unit": "US$M",
+    "page": 453,
+    "quote": "Taxes (98) - - - (5) (9) (11) (15) (10) (9) (7) (8) (9) (10) (4)",
+    "derived": "aftertax_fcf_with_equity minus taxes, by year (sum 553 vs pre-tax NPV0 552.6)",
+    "note": "derived; no pre-tax row is printed"
+   },
+   "opex_unit_cost_per_t": {
+    "v": [
+     null,
+     null,
+     41.13,
+     47.21,
+     46.06,
+     44.48,
+     46.45,
+     48.59,
+     51.42,
+     51.18,
+     51.66,
+     49.93,
+     49.43,
+     null,
+     null,
+     null
+    ],
+    "total": 48.06,
+    "unit": "US$/t milled (mining + processing + G&A + royalties; operations-period tonnes)",
+    "page": 431,
+    "quote": "Unit Cost ($/t milled) 48.06 41.13 47.21 46.06 44.48 46.45 48.59 51.42 51.18 51.66 49.93 49.43",
+    "note": "Table 21.16; its last column is misprinted as a second 2035 (it is 2036); 2026 covers Q2-Q4 only"
+   },
+   "opex_unit_cost_per_lb": {
+    "v": [
+     null,
+     null,
+     1.33,
+     1.48,
+     1.52,
+     1.53,
+     1.87,
+     1.98,
+     2.25,
+     2.23,
+     2.17,
+     2.07,
+     2.04,
+     null,
+     null,
+     null
+    ],
+    "total": 1.83,
+    "unit": "US$/lb payable Cu (incl. royalties)",
+    "page": 431,
+    "quote": "Unit Cost ($/pay. lb Cu) 1.83 1.33 1.48 1.52 1.53 1.87 1.98 2.25 2.23 2.17 2.07 2.04",
+    "note": "Table 21.16"
+   }
+  },
+  "check": {
+   "v": "Recomputed from the annual rows, discounting to 1 Jan 2024: the 'with equity' line gives after-tax NPV8 US$165.5M mid-year (159.3 end-year) vs 167.6 reported and IRR 17.5% vs 17.6%; adding back taxes gives pre-tax NPV8 218.2 vs 221.8 and IRR 19.8% vs 20.0% (residuals reflect the quarterly model). The 'w/o equity' line (the sum of the printed rows) gives only US$118.7M and 14.4%. Cumulative with-equity cash flow turns positive in 2029, about 3.4 years after commercial production starts (3.5 reported).",
+   "unit": "",
+   "page": 453,
+   "quote": "Project AFT Cash 455 (143) (260) 115",
+   "derived": "recomputed from Table 22.12 rows"
+  }
+ },
+ "flags": [
+  "Headline after-tax economics (NPV0 455.1, NPV8 167.6, IRR 17.6%) are on the 'Project AFT Cash Flow (with equity)' line of Table 22.12 (p.453), which is US$56M above the sum of the printed rows ('w/o equity', 399): +9 in 2025 and +47 in 2026. The report does not explain the adjustment. Recomputing from the w/o-equity line gives NPV8 about US$119M and IRR about 14.4%.",
+  "The 'MLA Receipts / Disbursements' row (+15 in 2025, +17 in 2026, repaid 2027-2031, net (4)) is not defined anywhere in the report. It appears to be the manufacturer equipment financing mentioned on p.441 (interest US$3M in Table 22.9), but this is not stated; 'MLA' in Section 13 means mineral liberation analysis.",
+  "TC/RC conflict: summary Table 1.9 (p.56) gives TC US$70/dmt and RC US$0.070/lb; Section 19 Table 19.2 (p.396) gives US$65/dmt and US$0.065/lb. The model's LOM TC/RC of US$126M fits 65/0.065 (derived check), so 65/0.065 is recorded.",
+  "Mining opex is US$606M (US$24.02/t) in Tables 1.12, 21.14, 21.17 and 22.8, but US$612M (US$24.25/t) on the mining line of Table 22.9 and in the Table 22.12 cash flow (total operating costs 1,218 vs 1,212; 2026 mining 34 vs 28.43 in Table 21.16). Table 22.9 is internally inconsistent: its lines (612 + 369 + 102 + 266 - 27) sum to 1,322, but its printed C1 total of 1,316 (US$52.14/t) is built on 606; the US$1.99/lb is unaffected at two decimals.",
+  "The report's 'Total OPEX' of US$48.05/t (US$1.83/lb) includes royalties of US$5.37/t; site opex without royalties is US$42.68/t (derived). Per-tonne and per-lb unit costs use operations-period ore (25.2 Mt), not the 25.7 Mt milled.",
+  "Section 22.4 text (p.448) says the average NSR is 'US$4.05/lb of payable copper net of silver credits'; Tables 1.12 and 22.8 give NSR US$3.65/lb (4.05 is revenue per lb). The undiscounted after-tax cash flow is US$455.7M in the p.450 text but US$455.1M in Table 22.11 and the summary.",
+  "Payable copper: the summary text (p.47) says 300 kt (662 Mlb) LOM, which is the operations period only; Tables 1.7 and 22.3 give 306 kt (675 Mlb) including 13 Mlb in pre-production. Silver payable rate is 46.9% in the text vs 47.65% in the tables, and the p.442 text puts '0.34 M oz' of payable silver in pre-production, which does not fit Table 22.3 (5.9 koz in 2025).",
+  "Table 22.3 (p.443) is printed without its 2036 column, so its rows do not reach the printed totals; the 2036 values were taken from Table 1.7 (p.49). Its 'Operating periods' row shows 1.0 under 2025 and 0.7 under 2035 for a 10.8 total. Section 22 footers on p.441-443 read 'April 2022'.",
+  "Pre-production NSR is US$49.83M (p.448) but the pre-production revenue credited to initial capex is US$33.962M (Table 22.5); the difference is not explained. 2026 production rows include Q1-2026 pre-production, while 2026 revenue in the cash flow covers only Q2-Q4.",
+  "Schedule conflicts: plant commissioning start 'April 2026' (p.61) vs commissioning in Q4-2025/Q1-2026 with commercial operations from Q2-2026 (p.444-445) and initial capex ending March 2026; stoping starts 'Q1 2026' (p.46) vs first stope April 2026 (p.308); closure over 2037-2038 (p.447) vs 2037-2039 (p.428 and the cash flow). Mine life of 10.3 years is described as including three months of commissioning (p.47) and as excluding commissioning (p.62, p.445).",
+  "Royalty rate assumptions differ: the resource uses a 5.5% sliding leaseholder NSR at US$4.00/lb (p.259-260), the reserve and economics use 4.0% (p.268, p.450). The leaseholder benchmark prices (US$2/US$4) are indexed quarterly to the PPI (p.81), but the model applies the 4.0% cap at US$4.01/lb, which implies unindexed benchmarks. Royalty components on p.450 sum to US$138.4M vs US$136M in the tables.",
+  "Initial capex excludes the power line and main substation, which the utility builds and recovers through the power rate (p.415, p.31). Capex is priced at Q2-2022 (some Q3-Q4 2022 updates) with no escalation, while the economics are in Q1-2023 dollars. Initial capex is shown net of US$33.96M pre-production revenue (US$391.2M); gross is US$425.1M.",
+  "Recovery is a flat 86% Cu and 73.4% Ag every year, based on the average of locked-cycle variability tests whose head grade averaged 1.74% Cu, above the 1.45% LOM grade (Table 13.28, p.210). Slimes removed in testwork (5-10% of mass, 1-2% of Cu) were not accounted for (p.223). Table 17.1 still lists a LOM head grade of 1.35% Cu.",
+  "Resources: the report does not say whether resources are inclusive or exclusive of reserves. The reserve is LCBS only (UCBS removed). The 76.8 Mt Satellite Inferred resource is outside the plan.",
+  "Silver payability collapses in later years (6.5-25.8% in 2032-2035) because the concentrate's silver falls toward the 30 g/dmt minimum deduction, so silver is only about 1% of revenue. Osisko holds an option on 23/26ths of future silver for US$23M (p.82).",
+  "Concentrate transport cost US$98.89/t does not state wet or dry tonnes; the LOM total of US$140M fits a wet basis (derived check). No ocean freight applies (rail to the Horne smelter).",
+  "Labelling errors: Table 21.16 (p.431) has two columns headed 2035 (the last is 2036); Table 21.20 (p.436) is headed 2025-2035 but holds 2026-2036 values; Table 21.24 (p.439) is labelled $M but is in $k; Table 22.4 (p.445) has the labels 'Oct-26' and 'Total Operations Yr. 2 Q4-2025'; the sensitivity text (p.454) cites NPV8 168.0 to 451.7 and -111.8 against 167.6, 451.3 and -112.3 in Table 22.14; first-five-year opex is US$1.56/lb in the text vs US$1.55/lb in Table 21.15.",
+  "Minor: the property is 1,904 ha of leases in the summary (p.30) but 1,188 ha plus a 595 ha option in Section 4.4 (p.78). The forward-looking-information page (p.2) refers to the 'Marathon Project' and to palladium and platinum (boilerplate from another report)."
+ ]
+}

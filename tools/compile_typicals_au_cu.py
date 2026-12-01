@@ -1,13 +1,14 @@
 """Compile gold and copper typical values. Two kinds of source:
-- the four uploaded study reports, extracted page by page into data/studies/G02.json, G03.json, G07.json and C07.json:
+- the five uploaded study reports, extracted page by page into data/studies/G02.json, G03.json, G07.json, C07.json and C03.json:
   each point gives the report's own page;
 - the November 2026 web-search research in data/research (gold_studies.json, copper_studies.json, unit_costs.json):
   points without a page, taken from the company's announcement as search returned it (page not checked).
 Only figures in US$ (or without currency, such as recoveries and grades) are used, except Cariboo's C$, converted at the
 study's own 1.35 per US$ (p600); the other A$ and C$ figures came without the study's exchange rate. Costs from studies
 dated 2024 or earlier are brought to November 2025 prices with US CPI-U, as the lithium values are.
-Scale-sensitive copper costs (processing, site G&A, closure) are left out: the only page-cited figures come from Cascabel,
-a 24 Mtpa block cave, and would understate them for a smaller mine. Run: python3 -I tools/compile_typicals_au_cu.py"""
+Scale-sensitive copper costs (processing, site G&A, closure) are left out: the two page-cited studies sit at opposite ends
+(Cascabel, a 24 Mtpa block cave, processes at US$7.40/t; Copperwood, a 2.5 Mtpa room-and-pillar mine, at US$14.63/t), so
+a median of the two would misstate both. Run: python3 -I tools/compile_typicals_au_cu.py"""
 import json, statistics as st
 
 CPI = {2020: 258.811, 2021: 270.970, 2022: 292.655, 2023: 304.702, 2024: 313.689}
@@ -31,7 +32,7 @@ NAME = {
     "C07": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
 }
 YEAR = {"C02": 2023, "C03": 2023, "C07": 2023}   # cost base year, for the studies dated 2024 or earlier
-UPLOADED = {"G02", "G03", "G07", "C07"}
+UPLOADED = {"G02", "G03", "G07", "C07", "C03"}
 
 
 def esc(study):
@@ -104,29 +105,33 @@ G["discount_rate"] = summarise("Discount rate used by the study", "%", [
 
 C = {}
 C["recovery_cu"] = summarise("Copper recovery to concentrate", "%", [
-    pt("C07", 88.4, "LOM average", page=221), pt("C01", 86, "sulphide concentrator"), pt("C02", 91.1, ""), pt("C03", 86, "")])
+    pt("C07", 88.4, "LOM average", page=221), pt("C01", 86, "sulphide concentrator"), pt("C02", 91.1, ""), pt("C03", 86.0, "flat over the life, from locked-cycle variability tests", page=443)])
 C["conc_grade_cu_pct"] = summarise("Concentrate grade", "% Cu", [
-    pt("C07", 22.0, "fixed target", page=220), pt("C02", 24.5, ""), pt("C03", 25, ""), pt("C06", 25, "approximately 25%")])
+    pt("C07", 22.0, "fixed target", page=220), pt("C02", 24.5, ""), pt("C03", 24.7, "expected average (Table 19.3)", page=332), pt("C06", 25, "approximately 25%")])
 C["payability_cu_pct"] = summarise("Copper payability", "%", [
-    pt("C07", 6015.363 / 6314.438 * 100, "payable / recovered copper; the 1-unit minimum deduction governs at 22% Cu", page=311), pt("C03", 96.5, "")])
-C["tc_per_dmt"] = summarise("Treatment charge", "US$/dmt", [pt("C07", 79.0, "long-term terms, Europe and Asia", page=302)],
-    "A study's long-term assumption: short-term smelter terms in 2025-26 were far lower.")
-C["rc_per_lb"] = summarise("Refining charge", "US$/lb", [pt("C07", 0.079, "long-term terms", page=302)],
-    "A study's long-term assumption: short-term smelter terms in 2025-26 were far lower.")
-C["moisture_pct"] = summarise("Concentrate moisture, as shipped", "%", [pt("C07", 8, "shipping moisture (filter cake 11%, p225)", page=175)])
+    pt("C07", 6015.363 / 6314.438 * 100, "payable / recovered copper; the 1-unit minimum deduction governs at 22% Cu", page=311),
+    pt("C03", 95.76, "payable / recovered copper, with 0.2% lost in transit (96.5% of the copper in concentrate, 1-unit deduction, p396)", page=443)])
+C["tc_per_dmt"] = summarise("Treatment charge", "US$/dmt", [pt("C07", 79.0, "long-term terms, Europe and Asia", page=302),
+    pt("C03", 65, "Section 19 terms, which the model's US$126M fits (Summary Table 1.9 says US$70, p56)", page=396)],
+    "Studies' long-term assumptions: short-term smelter terms in 2025-26 were far lower.")
+C["rc_per_lb"] = summarise("Refining charge", "US$/lb", [pt("C07", 0.079, "long-term terms", page=302),
+    pt("C03", 0.065, "Section 19 terms (Summary Table 1.9 says US$0.070, p56)", page=396)],
+    "Studies' long-term assumptions: short-term smelter terms in 2025-26 were far lower.")
+C["moisture_pct"] = summarise("Concentrate moisture, as shipped", "%", [pt("C07", 8, "shipping moisture (filter cake 11%, p225)", page=175), pt("C03", 9, "filter cake target", page=338)])
 C["capex_per_annual_t_ore"] = summarise("Initial capex per tonne of annual ore capacity", "US$ per t/yr", [
     pt("C07", 1554 / 24, "US$1,554M / 24 Mtpa; block cave, four-year build", True, page=290),
     pt("C01", 1270 / 20.7, "US$1,270M / 20.7 Mtpa", True), pt("C02", 2441 / 49.64, "US$2,441M / 49.64 Mtpa (136,000 t/d)", True),
-    pt("C03", 391 / 2.482, "US$391M / 2.48 Mtpa (6,800 t/d), underground", True)], "Big mines sit at the bottom; small underground mines at the top.")
+    pt("C03", 425.1 / 2.5, "US$425.1M including contingency / 2.5 Mtpa (6,800 t/d), underground room and pillar", True, page=446)], "Big mines sit at the bottom; small underground mines at the top.")
 C["mining_cost_ug_per_t_ore"] = summarise("Underground mining cost per tonne of ore", "US$/t", [
-    pt("C07", 6.15, "block cave, including underground crushing, conveying and dewatering", True, page=299), pt("C03", 24.02, "LOM average", True)],
+    pt("C07", 6.15, "block cave, including underground crushing, conveying and dewatering", True, page=299), pt("C03", 24.02, "room and pillar, operations-period average", True, page=430)],
     "Block caving costs far less per tonne than room-and-pillar or stoping.")
 C["sustaining_capex_per_lb"] = summarise("Sustaining capex per pound of copper", "US$/lb", [
     pt("C07", 2573 / 6015.363, "US$2,573M sustaining and expansion / 6,015 Mlb payable (p291, p311)", True, page=291),
-    pt("C02", 1500e6 / (152.883e3 * 26 * 2204.62262), "US$1,500M / (152.9 kt a year x 26 years x 2,204.6 lb/t); copper produced, payable share not stated", True)])
+    pt("C02", 1500e6 / (152.883e3 * 26 * 2204.62262), "US$1,500M / (152.9 kt a year x 26 years x 2,204.6 lb/t); copper produced, payable share not stated", True),
+    pt("C03", 269.89 / 675, "US$269.9M sustaining / 675 Mlb payable (p446, p443)", True, page=446)])
 C["strip_ratio_op"] = summarise("Open-pit strip ratio (waste : ore)", "x", [pt("C06", 1.3, "including pre-strip")])
 C["discount_rate"] = summarise("Discount rate used by the study", "%", [
-    pt("C07", 8, "", page=309), pt("C01", 8, ""), pt("C02", 8, ""), pt("C03", 8, ""), pt("C04", 8, ""), pt("C05", 7, ""), pt("C06", 7, "real")])
+    pt("C07", 8, "", page=309), pt("C01", 8, ""), pt("C02", 8, ""), pt("C03", 8, "", page=451), pt("C04", 8, ""), pt("C05", 7, ""), pt("C06", 7, "real")])
 
 for path, data in (("data/gold_typicals.json", G), ("data/copper_typicals.json", C)):
     json.dump({"about": __doc__.strip(), "studies": {k: v for k, v in NAME.items() if k[0] == path[5].upper()}, "typicals": data}, open(path, "w"), indent=1, ensure_ascii=False)

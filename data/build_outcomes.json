@@ -1,0 +1,532 @@
+{
+ "about": "Compile the build outcomes: final or latest capex against the estimate at the decision to build, and first production\nagainst plan, from the page-cited records in data/research/build_outcomes/ (one object per mine; figures, documents, pages\nand quotes as extracted from the data pack's announcements). Writes data/build_outcomes.json and the BUILDS line in index.html.\n\nWhich figures are compared is a choice, made here once per mine and stated in its flags: the estimate is the one at the\ndecision to build (FID) where the documents give it, else the study's; the outcome is the final cost, or the latest\nestimate when the build was not finished or no final figure was published. A company's \"on budget\" statement counts as 1.0.\nNo figure is converted between currencies or dollar bases; each ratio compares like with like as far as the documents allow,\nand the flags say where they do not.",
+ "documents": "data pack section A (Outcome_O01a ... O11b1); see manifest notes in the README",
+ "summary": {
+  "n_ratio": 6,
+  "ratio_q1": 1.0722,
+  "ratio_median": 1.5173,
+  "ratio_q3": 1.9669,
+  "within_40pct": 3,
+  "n_slip": 7,
+  "slip_q1": 1.5,
+  "slip_median": 2.0,
+  "slip_q3": 7.5
+ },
+ "builds": [
+  {
+   "id": "O01",
+   "mine": "Kathleen Valley",
+   "name": "Kathleen Valley",
+   "company": "Liontown Resources (100%)",
+   "commodity": "spodumene",
+   "country": "Australia (Western Australia)",
+   "ccy": "AUD",
+   "est": 473,
+   "estStage": "DFS",
+   "estDate": "2021-11-11",
+   "estWhat": "Initial (pre-production) project capital, 100% basis (Liontown owns 100%), for a 2.5Mtpa plant (~500ktpa SC6.0) that includes ~A$30M of upfront provision for 4Mtpa capability in key equipment (O01a p3). Real A$ Q3 2021, +/-15% accuracy. Table 11 (O01a p33) totals A$472.5M: a A$267.5M subtotal for plant, infrastructure and construction indirects, A$36.1M management, A$35.2M owner's project costs, A$107.2M pre-production (mining) and A$26.5M contingency. Excludes working capital, finance costs, sustaining capital and corporate costs (O01a p2 note 10; p33 note 1). Excludes the later 4Mtpa expansion (A$65.6M, O01a p33). Mine plan: two small open pits, then underground from Year 2 (O01a p8, p19).",
+   "estSrc": {
+    "doc": "O01a",
+    "page": 1
+   },
+   "study": null,
+   "final": 951,
+   "finalLow": null,
+   "finalHigh": null,
+   "finalStatus": "latest estimate",
+   "finalDate": null,
+   "finalWhat": "The latest total capex figure in these documents is the Sep 2023 estimate to first production (real basis, 100%, includes A$25M contingency, excludes A$26M + A$37M; see revisions). No out-turn total is stated later. O01b3 p8 says construction was >98% complete, with A$81m spent in the Sep 2024 quarter. O01b4 p9 says ~A$7m of cash payments remained (final insurance premiums, warranty holdbacks, paste plant commissioning).",
+   "finalSrc": {
+    "doc": "O01b2",
+    "page": 1
+   },
+   "ratio": 2.0106,
+   "planned": "2024-H1",
+   "plannedSrc": {
+    "doc": "O01a",
+    "page": 2
+   },
+   "actual": "2024-07-31",
+   "actualSrc": {
+    "doc": "O01b3",
+    "page": 1
+   },
+   "slipBasis": "first production",
+   "slip": 1,
+   "flags": [
+    "against the DFS: the documents give no FID figure",
+    "plant raised from 2.5 to 3 Mtpa and scope added",
+    "latest estimate to first production, not a final cost"
+   ],
+   "scope": "(1) Initial plant throughput was raised from 2.5Mtpa (DFS, O01a p3) to 3Mtpa (O01b1 p1-p3). (2) Scope was added to de-risk the schedule (O01b1 p3): ~60% more on-site accommodation; mine workshops, changerooms and administration facilities brought in house; wind turbines relocated and increased in number; more water exploration and piping for the 3Mtpa plant. (3) The mine plan changed: Kathleen's Corner pit was enlarged and the Mount Mann pit cut to a box-cut ahead of the underground portal (O01b1 p2). A direct-shipping-ore (DSO) opportunity was identified (O01b1 p2) but later ore-sorted to stockpile rather than sold (O01b2 p4). (4) Execution changed: a multi-contractor strategy, Structural Mechanical Piping scope adjustments, and higher-specification materials, linings and equipment (O01b2 p1). (5) The capex basis moved. The DFS A$473M includes A$107M pre-production costs (O01a p1). The Sep 2023 A$951M includes capitalised mining costs but excludes A$26M of early mine development/4Mtpa acceleration and A$37M of pre-production ROM stockpiles (O01b2 p1). (6) The 4Mtpa path was brought forward to year four (2027) through mining; the plant expansion awaits a future decision (O01b2 p3).",
+   "missing": "FID capex: the collector's notes give a figure 'at FID (Jun 2022)', but none of the five O01 documents states it, so it is omitted (fid.capex null). No final out-turn capex is given (O01b3 and O01b4 report only quarterly spend and remaining payments). The planned first-production date set at FID is not documented (only 'remains on-track ... mid-2024' in Jan 2023). The real/nominal basis of the Jan 2023 A$895M is not stated."
+  },
+  {
+   "id": "O02",
+   "mine": "Finniss",
+   "name": "Finniss (Stage 1, Grants open pit and DMS plant)",
+   "company": "Core Lithium (100%)",
+   "commodity": "spodumene",
+   "country": "Australia (Northern Territory)",
+   "ccy": "AUD",
+   "est": 89,
+   "estStage": "updated FS",
+   "estDate": "2021-07-26",
+   "estWhat": "Stage 1 initial capital, 100% basis (wholly owned), for a 1Mtpa DMS plant. Table 10 (O02a p32) totals A$88.9M: A$55.0M start-up and construction (including the DMS plant at A$37.9M, an EPC estimate from Primero) plus A$33.9M pre-strip of the Grants open pit to first ore. Contingency sits inside line items under the Table 9 framework (10-12.5% on infrastructure direct costs; 2.5% of load-and-haul for the open pit); no separate total is given (O02a p32). Real/nominal basis and accuracy are not stated. Excludes A$127.8M of production capital for the Grants, BP33 and Carlton underground mines and the Hang Gong pit, to be funded from cash flow (O02a p33, p45). The document calls itself an updated DFS (O02a p1), and p7 refers back to the April 2019 DFS.",
+   "estSrc": {
+    "doc": "O02a",
+    "page": 1
+   },
+   "study": null,
+   "final": null,
+   "finalLow": null,
+   "finalHigh": null,
+   "finalStatus": "not stated",
+   "finalDate": null,
+   "finalWhat": "Neither outcome document gives a construction cost. O02b1 (p1) says construction was complete by Feb 2023. O02b2 (p1) says an impairment of the Finniss carrying value is likely in the 31 Dec 2023 half-year results.",
+   "finalSrc": null,
+   "ratio": null,
+   "planned": "2022",
+   "plannedSrc": {
+    "doc": "O02a",
+    "page": 3
+   },
+   "actual": "2023-02",
+   "actualSrc": {
+    "doc": "O02b1",
+    "page": 1
+   },
+   "slipBasis": "first production",
+   "slip": 2,
+   "flags": [
+    "no final cost published",
+    "first concentrate against the first sale planned"
+   ],
+   "scope": "Neither outcome document describes a change to the Stage 1 build. O02b1 p1 lists mining operations, water management infrastructure, the crushing facility and the DMS plant as built, matching the DFS's simple 1Mtpa DMS plant fed from the Grants pit (O02a p2, p7). What changed was the operating plan. The DFS Stage 1 mine plan was the Grants and Hang Gong open pits plus underground at Grants, BP33 and Carlton (O02a p1, p3). Heavy December rainfall flooded the Grants pit, so the first concentrate came from stockpiled ore (O02b1 p2-p3). In Jan 2024 Grants open-pit mining was suspended, with processing to continue from ~280,000t of stockpiles to mid-2024. BP33 early works were placed in care and maintenance (O02b2 p1-p2).",
+   "missing": "FID date and FID capex. Any capex revision during construction. The final construction cost: none is stated in O02b1 or O02b2, and the collector's notes found none either. A commercial-production declaration. A separate contingency total and the real/nominal basis of the DFS estimate. The collector's notes mention a 2026 restart that these documents do not cover; it is excluded."
+  },
+  {
+   "id": "O03",
+   "mine": "Mt Holland",
+   "name": "Mt Holland (mine and concentrator) with Kwinana lithium hydroxide refinery",
+   "company": "Covalent Lithium (JV: Wesfarmers 50%, SQM 50%)",
+   "commodity": "spodumene",
+   "country": "Australia (Western Australia)",
+   "ccy": "AUD",
+   "est": 950,
+   "estStage": "FID",
+   "estDate": "2021-02-17",
+   "estWhat": "Wesfarmers' 50% share, real 2021 terms (~US$700M), integrated mine, concentrator and Kwinana refinery, ~50,000tpa LiOH, based on the UDFS. Wesfarmers and SQM approved FID jointly. Full funding was to be committed once the Kwinana refinery received environmental approval (O03a p1).",
+   "estSrc": {
+    "doc": "O03a",
+    "page": 1
+   },
+   "study": {
+    "stage": "FID",
+    "date": "2021-02-17",
+    "capex": 950,
+    "src": {
+     "doc": "O03a",
+     "page": 1
+    }
+   },
+   "final": 1139,
+   "finalLow": null,
+   "finalHigh": null,
+   "finalStatus": "final cost",
+   "finalDate": null,
+   "finalWhat": "Wesfarmers' (WesCEF) 50% share of total development expenditure since FID, excluding capitalised interest, cumulative to 30 Jun 2025 (FY2025 alone: A$161M). Nominal cash spend covering the mine, concentrator and Kwinana refinery. The document says construction and commissioning finished within the guidance given at the 2023 half-year results (O03b2 p11); that guidance is not in these documents. The p27 footnote 3 gives the yearly split: FY21 A$30M, FY22 A$304M, FY23 A$394M, FY24 A$250M, FY25 A$161M, which sum to A$1,139M. It lists capitalised interest separately (FY22 A$34M, FY23 A$42M, FY24 A$26M, FY25 A$30M) and notes A$22M of capex made before FID in FY21. It is unclear whether that A$22M sits inside the A$1,139M. Not like-for-like with the FID figure, which is in real 2021 terms.",
+   "finalSrc": {
+    "doc": "O03b2",
+    "page": 11
+   },
+   "ratio": 1.1989,
+   "planned": "2024-H2",
+   "plannedSrc": {
+    "doc": "O03a",
+    "page": 1
+   },
+   "actual": "2025-07",
+   "actualSrc": {
+    "doc": "O03b2",
+    "page": 11
+   },
+   "slipBasis": "first production",
+   "slip": 7,
+   "flags": [
+    "Wesfarmers’ 50% share; mine, concentrator and hydroxide refinery",
+    "estimate in real 2021 dollars, outcome the spend since FID"
+   ],
+   "scope": "Before FID, the UDFS raised concentrator and refinery capacity from 45,000tpa to ~50,000tpa lithium hydroxide and added flexibility for a second-phase expansion (O03a p1). During construction, Wesfarmers cited extra investment in operational readiness, commissioning labour and plant modifications (O03b1 p67). The build is a ~380ktpa spodumene concentrator at Mt Holland and a 50,000tpa refinery at Kwinana (O03b1 p66). Primary crushers and most non-process infrastructure were sized for a possible expansion. Doubling the mine and concentrator was still at feasibility stage and is outside this build (O03b1 p75). With the refinery late, surplus spodumene concentrate was sold (WesCEF ~20kt in FY2024, ~140kt in FY2025). That is a commercial change, not a scope change (O03b2 p27, p11).",
+   "missing": "The 100% project capex, at FID and at completion. The capex of the earlier, pre-UDFS DFS. The capex revision announced with the 2023 half-year results and the guidance that O03b2 p11 refers to: the collector's notes cite these from press, but they are not in these documents, so they are omitted. The 100% total cost that the collector's notes cite from press is also omitted. Contingency. The date of first spodumene concentrate production. Commercial production."
+  },
+  {
+   "id": "O04",
+   "mine": "Goulamina",
+   "name": "Goulamina (Stage 1)",
+   "company": "Firefinch (Goulamina being demerged into Leo Lithium) and Ganfeng Lithium, 50/50 JV",
+   "commodity": "spodumene",
+   "country": "Mali",
+   "ccy": "USD",
+   "est": 255,
+   "estStage": "FID",
+   "estDate": "2022-01-04",
+   "estWhat": "Stage 1 capital cost of the 2.3Mtpa operation after the December 2021 DFS Update, approved at FID by the Firefinch and Ganfeng boards. The rise from US$194M is partly due to incremental capital that lets the plant move readily to 4.0Mtpa (Stage 2). The release does not state the basis (100% or share, real or nominal, contingency). The date is the release date.",
+   "estSrc": {
+    "doc": "O04a",
+    "page": 1
+   },
+   "study": {
+    "stage": "DFS",
+    "date": "2020-10",
+    "capex": 194,
+    "src": {
+     "doc": "O04a",
+     "page": 1
+    }
+   },
+   "final": null,
+   "finalLow": null,
+   "finalHigh": null,
+   "finalStatus": "not stated",
+   "finalDate": null,
+   "finalWhat": "No outcome document was found, so no final or updated cost is available.",
+   "finalSrc": null,
+   "ratio": null,
+   "planned": null,
+   "plannedSrc": null,
+   "actual": null,
+   "actualSrc": null,
+   "slipBasis": null,
+   "slip": null,
+   "flags": [
+    "no outcome document found",
+    "the estimate rose 31% from the DFS before FID"
+   ],
+   "scope": "Between the October 2020 DFS and FID, Stage 1 (2.3Mtpa) capital rose from US$194M to US$255M, partly to build in flexibility to move readily to 4.0Mtpa (Stage 2) (O04a p1). Funding changed at the same time: Ganfeng agreed to provide US$40M of its own debt or arrange up to US$120M of third-party debt, against up to US$64M before (O04a p1). With no outcome document, later scope changes are unknown.",
+   "missing": "No outcome document was found. The planned first-production date: O04a states none, and the date in the collector's notes is not in the release, so it is omitted. The construction schedule and build months. Any capex revision after FID. The final cost. Actual first production and commercial production: the collector's notes cite conflicting dates from Ganfeng filings that are not among these documents. The basis of the US$ figures. The Oct 2020 DFS and the 6 Dec 2021 DFS Update release themselves."
+  },
+  {
+   "id": "O06",
+   "mine": "Koné",
+   "name": "Koné",
+   "company": "Montage Gold",
+   "commodity": "gold",
+   "country": "Côte d'Ivoire",
+   "ccy": "USD",
+   "est": 835,
+   "estStage": "FID",
+   "estDate": "2024-12-18",
+   "estWhat": "Total upfront capital at construction launch (timeline shows 'FID & EPCM Award' in Q4-2024, p7), 100% basis, including US$83M contingency and US$35M working capital, with no vendor financing (Table 1, p6). Up ~12% on the UFS gross US$742M and 17% on the UFS net US$712M. FX 1.08 USD:EUR, 0.053 USD:ZAR, 1.56 USD:AUD, 1.26 USD:GBP (p6).",
+   "estSrc": {
+    "doc": "O06b1",
+    "page": 6
+   },
+   "study": {
+    "stage": "updated FS",
+    "date": "2024-01-16",
+    "capex": 712.1,
+    "src": {
+     "doc": "O06a",
+     "page": 18
+    }
+   },
+   "final": 860,
+   "finalLow": null,
+   "finalHigh": null,
+   "finalStatus": "latest estimate",
+   "finalDate": null,
+   "finalWhat": "No final cost: the build is not finished (hard-rock comminution circuit due Q2-2027). Latest figure is the Oct 2025 total capex of US$860M (O06b2 p9). The Sep 2026 first-gold release states, with no figure: 'First gold pour at the Koné mine achieved on budget and ahead of the initial schedule of Q2-2027' and that the hard-rock circuit 'remains on budget' (O06b3 p1).",
+   "finalSrc": {
+    "doc": "O06b2",
+    "page": 9
+   },
+   "ratio": 1.0299,
+   "planned": "2027-Q2",
+   "plannedSrc": {
+    "doc": "O06b1",
+    "page": 7
+   },
+   "actual": "2026-09-26",
+   "actualSrc": {
+    "doc": "O06b3",
+    "page": 1
+   },
+   "slipBasis": "first production",
+   "slip": -9,
+   "flags": [
+    "build not finished",
+    "an oxide circuit (about US$25M) added during the build"
+   ],
+   "scope": "UFS vs 2022 DFS (O06a p19): +US$118.3M at Koné from grid connection ($28M), HPGR and ball mills ($24M), owner's costs ($19M), reagent supply, EPCM, WSF upgrade, feed prep and general inflation ($24M), plus US$50.0M Gbongogo Main infrastructure. FID (O06b1 p4-6): FEED changes to the crushing and milling circuit (primary crusher 450->600kW, secondary crushers 600->930kW, two HPGRs replaced by one larger unit, one 22MW ball mill instead of two 10MW mills); process plant +US$33M (+10%); livelihood restoration programme added; working capital 11->35; contingency 65->83; US$30M vendor financing dropped. Oct 2025 (O06b2 p4, p5, p9): oxide circuit added (~US$25.0M) to allow earlier first gold; owner-operated mining replaces contract mining, fleet financed by a US$75.0M equipment facility. Sep 2026 (O06b3 p1): first gold came from the oxide circuit; the hard-rock circuit was still under construction.",
+   "missing": "Final construction cost (build incomplete); commercial production date (oxide circuit only expected Q4-2026); a capex figure in the Sep 2026 release; a first-gold date in the UFS; an explicit FID board date (release dated 18 Dec 2024)."
+  },
+  {
+   "id": "O07",
+   "mine": "Bellevue",
+   "name": "Bellevue",
+   "company": "Bellevue Gold",
+   "commodity": "gold",
+   "country": "Australia (Western Australia)",
+   "ccy": "AUD",
+   "est": 269,
+   "estStage": "FS",
+   "estDate": "2021-02-18",
+   "estWhat": "Stage One FS pre-production capital including A$14M contingency (headline A$255M excludes contingency, p2); 100% owned project; December quarter 2020 A$ without escalation (p45); 750,000tpa gravity/CIL plant; includes A$14M capitalised operating costs net of A$33M capitalised revenue from a 3-month ramp-up; excludes rehabilitation of the existing decline, funded from cash (Table 15, p41-42).",
+   "estSrc": {
+    "doc": "O07a",
+    "page": 3
+   },
+   "study": null,
+   "final": null,
+   "finalLow": null,
+   "finalHigh": null,
+   "finalStatus": "not stated",
+   "finalDate": null,
+   "finalWhat": "O07b1 (FY24 results, 2 Sep 2024) gives no build cost and no 'on time / on budget' statement. Only cost item: A$11.3m of financing costs for funding construction through to commercial production were capitalised (p2).",
+   "finalSrc": {
+    "doc": "O07b1",
+    "page": 2
+   },
+   "ratio": null,
+   "planned": "2022-Q4",
+   "plannedSrc": {
+    "doc": "O07a",
+    "page": 60
+   },
+   "actual": "2023-10",
+   "actualSrc": {
+    "doc": "O07b1",
+    "page": 1
+   },
+   "slipBasis": "first production",
+   "slip": 10,
+   "flags": [
+    "the Stage One FS: the Stage Two FS that replaced it is not in the documents",
+    "no final cost published"
+   ],
+   "scope": "The Stage One FS (750,000tpa plant, 7.4-year life) was to be superseded by a Stage Two FS incorporating new discoveries (O07a p1, p4-5), and the plant was 'designed to be readily expandable' (O07a p1). The documents in the set do not describe the scope actually built (FS2/FID plant size, schedule, capex). O07b1 p1 describes post-build growth (underground run rate 1.35Mtpa by end FY25; 250koz/yr by FY28), not build scope.",
+   "missing": "FS2 (Sep 2021) capex and schedule, FID date and estimate, the June 2022 project update, the final build cost and any 'on time and within budget' statement: none appear in these documents (collector notes cite FS2 A$252M, first production targeted June quarter 2023, and press ~A$300M at FID, all unverified here). Exact first-production day not given (month only)."
+  },
+  {
+   "id": "O08",
+   "mine": "Côté",
+   "name": "Côté Gold",
+   "company": "IAMGOLD (operator) with Sumitomo Metal Mining",
+   "commodity": "gold",
+   "country": "Canada (Ontario)",
+   "ccy": "USD",
+   "est": 1304,
+   "estStage": "FID",
+   "estDate": "2020-07-21",
+   "estWhat": "June 2020 Update initial capital, 100% basis, go-forward (excludes sunk costs), net of US$115M equipment financing (100%), excludes pre-commercial-production sales credits, long-term USD:CAD 1.30; 13.1 Mtpa / 36,000 tpd mill (Table 1, p2-3). IAMGOLD's 70% share: go-forward capital obligation US$875-925M assuming ~US$80M equipment leasing, go-forward USD:CAD 1.35 (p1).",
+   "estSrc": {
+    "doc": "O08a",
+    "page": 3
+   },
+   "study": {
+    "stage": "FS",
+    "date": "2018-11-01",
+    "capex": 1147,
+    "src": {
+     "doc": "O08a",
+     "page": 3
+    }
+   },
+   "final": 2965,
+   "finalLow": null,
+   "finalHigh": null,
+   "finalStatus": "latest estimate",
+   "finalDate": null,
+   "finalWhat": "No final cost in the documents; the Aug 2024 commercial-production release (O08b2) gives no capex. Latest figure in the set is the Aug 2022 revised project budget (100%, net of leases, incl. contingency and escalation allowance).",
+   "finalSrc": {
+    "doc": "O08b1",
+    "page": 7
+   },
+   "ratio": 2.2738,
+   "planned": "2023-H2",
+   "plannedSrc": {
+    "doc": "O08a",
+    "page": 2
+   },
+   "actual": "2024-08-02",
+   "actualSrc": {
+    "doc": "O08b2",
+    "page": 1
+   },
+   "slipBasis": "commercial production",
+   "slip": 8,
+   "flags": [
+    "revised budget mid-build (Aug 2022), with escalation and contingency",
+    "schedule: commercial production planned and announced"
+   ],
+   "scope": "FID (O08a p2-3): 70 Mtpa mine, 13.1 Mtpa / 36,000 tpd mill, Extended Case mine plan, equipment leasing assumed. Aug 2022 update (O08b1 p5-7): autonomous truck and drill fleet with handoff from contract to owner mining in 2023 and a one-year truck commissioning period; ramp-up to steady state now 20 months (previously 10); design throughput 35,500 tpd with some components designed for 42,000 tpd and the model assuming 37,200 tpd by year 3; revised pit phasing; budget now carries a US$80M escalation allowance and US$185M contingency; cost pressure attributed to COVID-19, inflation and supply chains (p1). Ownership: the IAMGOLD/SMM JV holds 92.5% of the project and IAMGOLD effectively 64.75% (O08b1 p3); in Aug 2024 IAMGOLD planned to repurchase a 9.7% interest to return to 70% of the JV (O08b2 p1).",
+   "missing": "Capex revisions after Aug 2022 and the final construction cost; the 2018 FS document itself (FS figure taken from O08a p3); the exact day commercial production was reached (collector notes cite 1 Aug 2024 from later releases, not in these documents)."
+  },
+  {
+   "id": "O09",
+   "mine": "Greenstone",
+   "name": "Greenstone",
+   "company": "Equinox Gold (60%) with Orion Mine Finance (40%) at construction",
+   "commodity": "gold",
+   "country": "Canada (Ontario)",
+   "ccy": "USD",
+   "est": 1225,
+   "estStage": "FID",
+   "estDate": "2021-10-27",
+   "estWhat": "Same estimate as above. The release states the formal construction decision was still subject to Equinox lenders' consent and the closing of Orion's financing, expected within weeks (p4).",
+   "estSrc": {
+    "doc": "O09a",
+    "page": 2
+   },
+   "study": {
+    "stage": "FID",
+    "date": "2021-10-27",
+    "capex": 1225,
+    "src": {
+     "doc": "O09a",
+     "page": 3
+    }
+   },
+   "final": null,
+   "finalLow": null,
+   "finalHigh": null,
+   "finalStatus": "not stated",
+   "finalDate": null,
+   "finalWhat": "The commercial-production release (O09b1, 6 Nov 2024) gives no capital cost; it describes three years of construction and commissioning under pandemic, supply-chain and inflation pressures (p1).",
+   "finalSrc": {
+    "doc": "O09b1",
+    "page": 1
+   },
+   "ratio": null,
+   "planned": "2024-H1",
+   "plannedSrc": {
+    "doc": "O09a",
+    "page": 2
+   },
+   "actual": null,
+   "actualSrc": {
+    "doc": "O09b1",
+    "page": 1
+   },
+   "slipBasis": null,
+   "slip": null,
+   "flags": [
+    "no final cost published",
+    "first gold date not in the documents"
+   ],
+   "scope": "Groundbreaking estimate updated from the 2020 FS for firm supplier quotes after detailed engineering, USD:CAD 1.25, and a larger contingency including inflation and COVID provisions (O09a p2). Scope includes US$51M of infrastructure repositioning (Hydro One substation, police station, part of Highway 11) and a 46.5 MW gas power plant (O09a p3). Plant 27,000 tpd at groundbreaking (O09a p3) and crushing/grinding demonstrated at 27,000 tpd at commercial production (O09b1 p1). Mine plan at commercial production: 390koz/yr for the first five years over an initial 15-year life (O09b1 p1), against >400koz/yr and a 14-year life at groundbreaking (O09a p2). Ownership 60/40 Equinox/Orion at construction (O09a p1); O09b1 does not state the share.",
+   "missing": "2020 FS capex; the formal construction-decision date and any figure attached to it; capex revisions during the build; final cost; first gold pour date (collector notes cite 22 May 2024, not in these documents)."
+  },
+  {
+   "id": "O10",
+   "mine": "Motheo",
+   "name": "Motheo (T3)",
+   "company": "Sandfire Resources",
+   "commodity": "copper",
+   "country": "Botswana",
+   "ccy": "USD",
+   "est": 259.3,
+   "estStage": "FID",
+   "estDate": "2020-12-01",
+   "estWhat": "FID taken on the DFS figure in the same document. An additional US$20M (A$28M) was approved on top for larger front-end crushing, extra flotation and thickening capacity and an expanded camp, to ready a 5.2Mtpa expansion (p2). Two-year development from Q3 FY2021 after mining licence grant, commissioning and ramp-up in H2 FY2023 (p18).",
+   "estSrc": {
+    "doc": "O10a",
+    "page": 1
+   },
+   "study": {
+    "stage": "DFS",
+    "date": "2020-12-01",
+    "capex": 259.3,
+    "src": {
+     "doc": "O10a",
+     "page": 14
+    }
+   },
+   "final": null,
+   "finalLow": null,
+   "finalHigh": null,
+   "finalStatus": "on time and on budget, no figure",
+   "finalDate": null,
+   "finalWhat": "Annual Report 2023: MD/CEO report says 'the safe and successful completion of the Motheo Copper Mine, on time and on budget' (O10b2 p9); Chair's letter says 'the completion of the 3.2Mtpa Motheo Copper Mine in Botswana on time and on budget' (O10b2 p8). No cumulative build cost is given. The capex table gives annual spend only: 'Motheo development capital – T3 & 3.2Mtpa' US$167,036k in FY2023 and US$121,937k in FY2022, plus 'Motheo development – other' US$21,962k / US$8,849k (FY2023 items: pre-production operating costs US$14.0M and capitalised borrowing costs US$8.0M) (O10b2 p26).",
+   "finalSrc": {
+    "doc": "O10b2",
+    "page": 9
+   },
+   "ratio": 1.0,
+   "planned": "2023-Q1",
+   "plannedSrc": {
+    "doc": "O10a",
+    "page": 1
+   },
+   "actual": "2023-05",
+   "actualSrc": {
+    "doc": "O10b1",
+    "page": 7
+   },
+   "slipBasis": "first production",
+   "slip": 2,
+   "flags": [
+    "“on time and on budget”, with no figure"
+   ],
+   "scope": "At FID (O10a p1-2): US$20M (A$28M) approved on top of US$259M for 5.2Mtpa readiness (larger front-end crushing, extra flotation and thickening, expanded accommodation). During the build: a separate 5.2Mtpa expansion with the A4 open pit (expansion DFS Aug 2022, O10b2 p29; design and procurement complete, ball mill foundations done and SMP contract awarded by June 2023, O10b1 p7); FY2023 spend on the expansion and A4 US$9.2M (O10b2 p29). FY2023 spend also included pre-production operating costs US$14.0M and capitalised borrowing costs US$8.0M (O10b2 p26). Project finance US$140M fully drawn, with uplift to US$200M targeted for the expansion (O10b1 p11).",
+   "missing": "Final or cumulative construction cost (only 'on time and on budget'); FY2021 spend; exact first-concentrate day ('late May 2023'); exact commercial-production day (determined in July 2023, consolidated from 1 July 2023)."
+  },
+  {
+   "id": "O11",
+   "mine": "Quebrada Blanca 2",
+   "name": "Quebrada Blanca Phase 2 (QB2)",
+   "company": "Teck Resources (60%) with Sumitomo Metal Mining and Sumitomo Corporation (30%) and Enami (10%)",
+   "commodity": "copper",
+   "country": "Chile",
+   "ccy": "USD",
+   "est": 4739,
+   "estStage": "FID",
+   "estDate": "2018-12-04",
+   "estWhat": "Board sanction for full construction; same un-escalated constant Q2 2017 US$ basis as above (100%, go-forward from 1 Jan 2019, excl. escalation, working capital and interest during construction). Project completion and start of commissioning targeted Q4 2021, full production mid-2022 (p4).",
+   "estSrc": {
+    "doc": "O11a",
+    "page": 4
+   },
+   "study": {
+    "stage": "FID",
+    "date": "2018-12-04",
+    "capex": 4739,
+    "src": {
+     "doc": "O11a",
+     "page": 1
+    }
+   },
+   "final": 8700.0,
+   "finalLow": 8600,
+   "finalHigh": 8800,
+   "finalStatus": "latest estimate",
+   "finalDate": null,
+   "finalWhat": "Latest figure in the set is the Q3 2023 guidance range US$8.6-8.8B (basis not stated). The build was not closed out: molybdenum plant completion expected end Q4 2023 and port offshore facilities Q1 2024 (O11b1 p2, p11). No final cost in these documents.",
+   "finalSrc": {
+    "doc": "O11b1",
+    "page": 2
+   },
+   "ratio": 1.8358,
+   "planned": "2021-H2",
+   "plannedSrc": {
+    "doc": "O11a",
+    "page": 1
+   },
+   "actual": null,
+   "actualSrc": {
+    "doc": "O11b1",
+    "page": 57
+   },
+   "slipBasis": null,
+   "slip": null,
+   "flags": [
+    "sanction estimate excludes escalation (US$300–470M)",
+    "later guidance states no dollar basis",
+    "first production date not in the documents"
+   ],
+   "scope": "Sanction scope (O11a p4): 143,000 tpd concentrator, 165 km concentrate and desalinated-water pipelines, new port and desalination plant; the Sanction Case mine plan includes 199Mt of inferred resources (O11a p4). By Q3 2023 (O11b1 p2, p11): molybdenum plant and port offshore facilities delayed (completion end Q4 2023 and Q1 2024); Line 2 fully commissioned end Sep 2023; plant at ~70% of design capacity; C$561M of ramp-up costs capitalised outside project capital (p10). Ownership after the 2018 transaction: 60% Teck, 30% SMM/SC, 10% Enami non-funding (O11a p2).",
+   "missing": "2016 FS capex; any escalated sanction figure (collector notes cite US$5.2B from a Mar 2020 release, not in these documents) and guidance updates between 2018 and 2023; the basis of the 2023 guidance; final cost; first production / first concentrate date (collector notes cite March 2023, not in these documents); commercial production declaration."
+  }
+ ]
+}

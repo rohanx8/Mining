@@ -1,0 +1,314 @@
+[
+  {
+    "id": "O01",
+    "mine": "Kathleen Valley",
+    "company": "Liontown Resources (100%)",
+    "commodity": "lithium",
+    "country": "Australia (Western Australia)",
+    "product": "spodumene concentrate",
+    "estimate": {
+      "doc": "O01a",
+      "date": "2021-11-11",
+      "stage": "DFS",
+      "capex": 473,
+      "currency": "AUD",
+      "what": "Initial (pre-production) project capital, 100% basis (Liontown owns 100%), for a 2.5Mtpa plant (~500ktpa SC6.0) that includes ~A$30M of upfront provision for 4Mtpa capability in key equipment (O01a p3). Real A$ Q3 2021, +/-15% accuracy. Table 11 (O01a p33) totals A$472.5M: a A$267.5M subtotal for plant, infrastructure and construction indirects, A$36.1M management, A$35.2M owner's project costs, A$107.2M pre-production (mining) and A$26.5M contingency. Excludes working capital, finance costs, sustaining capital and corporate costs (O01a p2 note 10; p33 note 1). Excludes the later 4Mtpa expansion (A$65.6M, O01a p33). Mine plan: two small open pits, then underground from Year 2 (O01a p8, p19).",
+      "page": 1,
+      "quote": "Initial Project Capital Cost (A$M inc. $107M Preprod. costs)(8)(10) $473M"
+    },
+    "planned": {
+      "first_production": "2024-H1",
+      "build_months": 18,
+      "doc": "O01a",
+      "page": 2,
+      "quote": "First production expected to commence in H1, 2024 – a full year earlier than originally planned as part of the PFS"
+    },
+    "fid": {
+      "date": "2022-06",
+      "capex": null,
+      "currency": null,
+      "what": "Liontown declared FID in June 2022 (O01b1 p1, p3). None of the five O01 documents gives an FID capex figure.",
+      "doc": "O01b1",
+      "page": 1,
+      "quote": "After declaring a Final Investment Decision (FID) in June 2022 and receipt of requisite approvals, Liontown commenced on-site construction activities at Kathleen Valley in October 2022.",
+      "planned_first_production": null
+    },
+    "revisions": [
+      {
+        "doc": "O01b1",
+        "date": "2023-01-20",
+        "capex": 895,
+        "currency": "AUD",
+        "what": "Estimated capital cost to first production from the process plant, 100% basis, including A$40M contingency. Reflects the initial plant raised to 3Mtpa (from 2.5Mtpa), scope additions and industry-wide escalation; some labour-intensive tenders rose more than 30% (O01b1 p3). The release does not say whether the figure is real or nominal.",
+        "page": 3,
+        "quote": "The combination of optimisation, additional scope and cost escalation has resulted in Kathleen Valley’s estimated capital cost to first production from the process plant increasing to $895m inclusive of $40m in contingency."
+      },
+      {
+        "doc": "O01b2",
+        "date": "2023-09-29",
+        "capex": 951,
+        "currency": "AUD",
+        "what": "Project capital cost to first production including capitalised mining costs, 100% basis, real basis (footnote 2), set after all major contracts were awarded. Includes A$25M contingency. Excludes A$26M for early mine development and acceleration of the 4Mtpa expansion, and A$37M for building the 567,000t pre-first-production ROM stockpiles (O01b2 p1). Plant size 3Mtpa.",
+        "page": 1,
+        "quote": "Following the award of all major contracts the Company now estimates that the Project capital cost to first production (including capitalised mining costs) will be A$951 million[2] (Capital Cost). This represents a ~six per cent increase from the $895 million estimate announced in January 2023."
+      }
+    ],
+    "final": {
+      "capex": 951,
+      "currency": "AUD",
+      "status": "latest estimate",
+      "what": "The latest total capex figure in these documents is the Sep 2023 estimate to first production (real basis, 100%, includes A$25M contingency, excludes A$26M + A$37M; see revisions). No out-turn total is stated later. O01b3 p8 says construction was >98% complete, with A$81m spent in the Sep 2024 quarter. O01b4 p9 says ~A$7m of cash payments remained (final insurance premiums, warranty holdbacks, paste plant commissioning).",
+      "doc": "O01b2",
+      "page": 1,
+      "quote": "Award of all major construction and mining contracts has enabled finalised estimates of Project capital costs to first production of A$951 million"
+    },
+    "actual": {
+      "first_production": "2024-07-31",
+      "doc": "O01b3",
+      "page": 1,
+      "quote": "First spodumene concentrate production achieved on schedule on 31 July 2024.",
+      "commercial_production": "2025-01-01",
+      "cp_doc": "O01b4",
+      "cp_page": 6,
+      "cp_quote": "The Company declared commercial production at the Kathleen Valley process plant with effect from 1 January 2025."
+    },
+    "scope_changes": "(1) Initial plant throughput was raised from 2.5Mtpa (DFS, O01a p3) to 3Mtpa (O01b1 p1-p3). (2) Scope was added to de-risk the schedule (O01b1 p3): ~60% more on-site accommodation; mine workshops, changerooms and administration facilities brought in house; wind turbines relocated and increased in number; more water exploration and piping for the 3Mtpa plant. (3) The mine plan changed: Kathleen's Corner pit was enlarged and the Mount Mann pit cut to a box-cut ahead of the underground portal (O01b1 p2). A direct-shipping-ore (DSO) opportunity was identified (O01b1 p2) but later ore-sorted to stockpile rather than sold (O01b2 p4). (4) Execution changed: a multi-contractor strategy, Structural Mechanical Piping scope adjustments, and higher-specification materials, linings and equipment (O01b2 p1). (5) The capex basis moved. The DFS A$473M includes A$107M pre-production costs (O01a p1). The Sep 2023 A$951M includes capitalised mining costs but excludes A$26M of early mine development/4Mtpa acceleration and A$37M of pre-production ROM stockpiles (O01b2 p1). (6) The 4Mtpa path was brought forward to year four (2027) through mining; the plant expansion awaits a future decision (O01b2 p3).",
+    "notes": "All figures are 100% basis. DFS contingency differs between pages: Table 11 shows A$26.5M for the 2.5Mtpa build (O01a p33), while the p11 footnote says '$31M contingency'. Adding the A$4.6M expansion-column contingency to A$26.5M gives ~A$31M, which may explain the gap (my reading, not stated). DFS schedule, Table 16 (O01a p38): FID Q4 2021-Q2 2022; plant construction Q3 2022-Q4 2023; commissioning Q3 2023-Q1 2024; nameplate Q2 2024. build_months = 18 is derived from the plant-construction quarters, not stated as a number. After FID the target was 'mid-2024' (O01b1 p1; O01b2 p1). Actual: on-site construction began in Oct 2022 (O01b1 p1). First concentrate came on 31 Jul 2024, which the company called on schedule (O01b3 p1); that is about one month after the DFS's H1 2024 window. Construction start to first concentrate is ~21-22 months (derived). First shipment left Geraldton on 27 Sep 2024 (O01b3 p1). Commercial production took effect on 1 Jan 2025 (O01b4 p6). Basis differences: A$473M is real Q3-2021 pre-production capital; A$895M is 'to first production from the process plant' with no real/nominal basis stated; A$951M is real basis including capitalised mining costs.",
+    "missing": "FID capex: the collector's notes give a figure 'at FID (Jun 2022)', but none of the five O01 documents states it, so it is omitted (fid.capex null). No final out-turn capex is given (O01b3 and O01b4 report only quarterly spend and remaining payments). The planned first-production date set at FID is not documented (only 'remains on-track ... mid-2024' in Jan 2023). The real/nominal basis of the Jan 2023 A$895M is not stated.",
+    "evidence": [
+      {"doc": "O01a", "page": 33, "supports": "DFS capex basis and breakdown (A$ Q3 2021, +/-15%; A$472.5M total incl. A$107.2M pre-production, A$35.2M owner's costs, A$26.5M contingency)", "quote": "Table 11: Capital Cost Estimate Summary (A$, Q3, 2021, +/-15% accuracy) … Subtotal 267.5 51.8 Management Costs 36.1 8.0 Owners Project Costs 35.2 1.2 Pre-production 107.2 - Subtotal 178.5 9.2 Contingency 26.5 4.6 Project Total (A$M)(1) 472.5 65.6"},
+      {"doc": "O01a", "page": 33, "supports": "DFS capex exclusions", "quote": "Project totals exclude working capital, finance costs, sustaining capital and corporate costs associated with project development"},
+      {"doc": "O01a", "page": 11, "supports": "footnote stating $31M contingency (vs A$26.5M in Table 11)", "quote": "Pre-Production Capital Costs includes Project Capex, $107M preproduction, $23M paste fill plant & $31M contingency."},
+      {"doc": "O01a", "page": 3, "supports": "~A$30M provision in the initial capex for 4Mtpa capability", "quote": "In addition, upfront provision has been made in the initial capital cost (~ $30M) to increase the base-case plant throughput capacity from 2.5Mtpa to 4Mtpa"},
+      {"doc": "O01a", "page": 38, "supports": "DFS indicative schedule (basis of build_months = 18)", "quote": "Plant Construction Q3 2022 Q4 2023 Commissioning Q3 2023 Q1 2024 Plant nameplate - Q2 2024"},
+      {"doc": "O01b1", "page": 1, "supports": "initial plant throughput raised to 3Mtpa", "quote": "Plant capacity design optimised to deliver a 20% increase in the initial plant throughput rate to 3Mtpa (up from 2.5Mtpa)"},
+      {"doc": "O01b1", "page": 1, "supports": "post-FID first-production target mid-2024", "quote": "The Kathleen Valley Project remains on-track for first production from the process plant in mid-2024"},
+      {"doc": "O01b1", "page": 3, "supports": "scope addition: accommodation", "quote": "~60% increase in on-site accommodation capacity to support increased labour resources and de-risk schedule;"},
+      {"doc": "O01b1", "page": 3, "supports": "tender escalation >30%", "quote": "some tenders experiencing price increases greater than 30%."},
+      {"doc": "O01b2", "page": 3, "supports": "4Mtpa brought forward to year four (2027)", "quote": "accelerate the path to 4 Mtpa to commence in year four (2027)."},
+      {"doc": "O01b2", "page": 1, "supports": "Sep 2023 estimate: contingency, exclusions, real basis", "quote": "retention of A$25 million contingency … costs of A$26 million for early mine development and acceleration of the 4Mtpa expansion … A$37 million associated with building the 567,000 tonne pre first production ROM stockpiles … 2 Real basis."},
+      {"doc": "O01b3", "page": 8, "supports": "construction >98% complete, A$81m spent in Sep 2024 quarter", "quote": "Construction of the project is >98% complete on an earned value basis and A$81m was spent during the quarter completing the works."},
+      {"doc": "O01b3", "page": 1, "supports": "first shipment 27 Sep 2024", "quote": "departed the Port of Geraldton on 27 September 2024 bound for an existing offtake customer."},
+      {"doc": "O01b4", "page": 9, "supports": "~A$7m remaining project cash payments (no total stated)", "quote": "approximately A$7 million of remaining cash payments associated with the Kathleen Valley Project (including final insurance premiums, warranty holdbacks and paste plant commissioning costs)."}
+    ]
+  },
+  {
+    "id": "O02",
+    "mine": "Finniss (Stage 1, Grants open pit and DMS plant)",
+    "company": "Core Lithium (100%)",
+    "commodity": "lithium",
+    "country": "Australia (Northern Territory)",
+    "product": "spodumene concentrate",
+    "estimate": {
+      "doc": "O02a",
+      "date": "2021-07-26",
+      "stage": "updated FS",
+      "capex": 89,
+      "currency": "AUD",
+      "what": "Stage 1 initial capital, 100% basis (wholly owned), for a 1Mtpa DMS plant. Table 10 (O02a p32) totals A$88.9M: A$55.0M start-up and construction (including the DMS plant at A$37.9M, an EPC estimate from Primero) plus A$33.9M pre-strip of the Grants open pit to first ore. Contingency sits inside line items under the Table 9 framework (10-12.5% on infrastructure direct costs; 2.5% of load-and-haul for the open pit); no separate total is given (O02a p32). Real/nominal basis and accuracy are not stated. Excludes A$127.8M of production capital for the Grants, BP33 and Carlton underground mines and the Hang Gong pit, to be funded from cash flow (O02a p33, p45). The document calls itself an updated DFS (O02a p1), and p7 refers back to the April 2019 DFS.",
+      "page": 1,
+      "quote": "Low initial capital expenditure of A$89 million (including pre-production mining costs) enables a 2-year payback"
+    },
+    "planned": {
+      "first_production": "2022",
+      "build_months": null,
+      "doc": "O02a",
+      "page": 3,
+      "quote": "A modest pre-production capex of A$89 million (including pre-production mining costs) and strong cash flows enable a rapid payback of 2 years from the sale of the first concentrate (which is estimated to occur before then end of 2022)"
+    },
+    "fid": {
+      "date": null,
+      "capex": null,
+      "currency": null,
+      "what": "No FID release is among these documents, and none states an FID date or FID capex. The DFS targeted FID in 2021, with construction to start before the end of 2021 (O02a p1, p3). Construction commenced in November 2021 (O02b1 p1).",
+      "doc": "O02b1",
+      "page": 1,
+      "quote": "Since construction commenced in November 2021, Core has established mining operations, constructed water management infrastructure, and built and commissioned the crushing facility.",
+      "planned_first_production": null
+    },
+    "revisions": [],
+    "final": {
+      "capex": null,
+      "currency": null,
+      "status": "not stated",
+      "what": "Neither outcome document gives a construction cost. O02b1 (p1) says construction was complete by Feb 2023. O02b2 (p1) says an impairment of the Finniss carrying value is likely in the 31 Dec 2023 half-year results.",
+      "doc": null,
+      "page": null,
+      "quote": null
+    },
+    "actual": {
+      "first_production": "2023-02",
+      "doc": "O02b1",
+      "page": 1,
+      "quote": "Australian lithium miner Core Lithium Ltd is pleased to announce that the Dense Media Separation (DMS) plant at the Finniss Lithium Operation (Finniss), in the Northern Territory, has produced first volumes of high quality spodumene concentrate.",
+      "commercial_production": null,
+      "cp_doc": null,
+      "cp_page": null,
+      "cp_quote": null
+    },
+    "scope_changes": "Neither outcome document describes a change to the Stage 1 build. O02b1 p1 lists mining operations, water management infrastructure, the crushing facility and the DMS plant as built, matching the DFS's simple 1Mtpa DMS plant fed from the Grants pit (O02a p2, p7). What changed was the operating plan. The DFS Stage 1 mine plan was the Grants and Hang Gong open pits plus underground at Grants, BP33 and Carlton (O02a p1, p3). Heavy December rainfall flooded the Grants pit, so the first concentrate came from stockpiled ore (O02b1 p2-p3). In Jan 2024 Grants open-pit mining was suspended, with processing to continue from ~280,000t of stockpiles to mid-2024. BP33 early works were placed in care and maintenance (O02b2 p1-p2).",
+    "notes": "All figures are 100% basis (wholly owned, O02a p2). Plan: construction to start before end-2021 and first concentrate sale before end-2022 (O02a p1, p3). The DFS gives no construction duration, so build_months is null; the implied window is about 12 months. planned.first_production '2022' means 'sale of first concentrate before the end of 2022'. Actual: construction began in Nov 2021 (O02b1 p1). First concentrate was announced on 27 Feb 2023, made from stockpiled ore; the production day is not stated (O02b1 p1, p3). Construction start to first concentrate is ~15-16 months (derived). The first export shipment was expected at Darwin by end-Apr 2023 (O02b1 p3). Mining was suspended about 11 months after first concentrate (O02b2 p1).",
+    "missing": "FID date and FID capex. Any capex revision during construction. The final construction cost: none is stated in O02b1 or O02b2, and the collector's notes found none either. A commercial-production declaration. A separate contingency total and the real/nominal basis of the DFS estimate. The collector's notes mention a 2026 restart that these documents do not cover; it is excluded.",
+    "evidence": [
+      {"doc": "O02a", "page": 32, "supports": "DFS initial capex build-up (A$55.0M + A$33.9M = A$88.9M)", "quote": "Total Start-Up and Construction Capital Costs $55.0m Pre-strip Grants Open Pit $33.9m Total Initial Capital Cost $88.9m"},
+      {"doc": "O02a", "page": 32, "supports": "DMS plant A$37.9M EPC estimate by Primero", "quote": "DMS Plant $37.9m … The DMS Plant cost is an EPC Estimate from third party contractor Primero."},
+      {"doc": "O02a", "page": 32, "supports": "contingency framework (10-12.5% on infrastructure direct costs)", "quote": "Contingency has been applied across the cost activity and areas using the following framework: … Between 10% & 12.5% applied to … Direct costs … 2.5% of Load & Haul costs allocated"},
+      {"doc": "O02a", "page": 33, "supports": "production capital A$127.8M excluded from initial capital", "quote": "Total Production Capital Cost $69.8m $58.0m $127.8m … Production capital is the sum of Sustaining and Non-Sustaining Capital Costs and excludes Initial Capital."},
+      {"doc": "O02a", "page": 2, "supports": "plant size 1Mtpa DMS", "quote": "The construction of a simple 1Mtpa DMS processing plant will enable Core to produce up to 197,000 tonnes of high-quality concentrate per annum over an 8-year LOM."},
+      {"doc": "O02a", "page": 1, "supports": "DFS Stage 1 mine plan; FID and construction targeted before end-2021", "quote": "Stage 1 mine plan comprises open pit production from Grants and Hang Gong and underground at Grants, BP33 and Carlton prospects … Targeting FID for the start of Stage 1 construction, which is scheduled to commence before the end of 2021"},
+      {"doc": "O02b1", "page": 1, "supports": "release date of the first-concentrate announcement", "quote": "27 February 2023 First Spodumene Concentrate Produced"},
+      {"doc": "O02b1", "page": 1, "supports": "construction complete at first concentrate", "quote": "Safe commissioning of the DMS plant marks the successful completion of construction activities at Finniss"},
+      {"doc": "O02b1", "page": 2, "supports": "Grants pit impacted by December rainfall", "quote": "Grants pit ore production has been impacted by the significantly higher than average rainfalls in the month of December"},
+      {"doc": "O02b1", "page": 3, "supports": "first concentrate from stockpiles; first shipment expected by end Apr 2023", "quote": "Production of commissioning concentrate from previously mined ore (Run-of-Mine (ROM) and crushed ore stockpiles) has now commenced. … Transport of the first lithium concentrate shipment to the Darwin port is anticipated to be completed by the end of April 2023."},
+      {"doc": "O02b2", "page": 1, "supports": "mining suspended; stockpiles to mid-2024; impairment likely", "quote": "Core has decided to continue processing of established ore stockpiles and temporarily suspend mining operations in the Grants Open Pit. … approximately 280,000t of ore stockpiles were available for processing allowing for sufficient stocks to feed the concentrator until mid-2024 without any further mining. … Core advises that it is likely to record an impairment of the carrying value of the Finniss operation in the Company’s 31 December 2023 half year results."},
+      {"doc": "O02b2", "page": 2, "supports": "BP33 early works to care and maintenance", "quote": "The site will be placed in care and maintenance and all construction and infrastructure material delivered to site will be secured until a decision is made to recommence the early works at BP33."}
+    ]
+  },
+  {
+    "id": "O03",
+    "mine": "Mt Holland (mine and concentrator) with Kwinana lithium hydroxide refinery",
+    "company": "Covalent Lithium (JV: Wesfarmers 50%, SQM 50%)",
+    "commodity": "lithium",
+    "country": "Australia (Western Australia)",
+    "product": "lithium hydroxide",
+    "estimate": {
+      "doc": "O03a",
+      "date": "2021-02-17",
+      "stage": "FID",
+      "capex": 950,
+      "currency": "AUD",
+      "what": "Wesfarmers' 50% share (not 100%) of capital expenditure to develop the integrated project: Mt Holland mine and concentrator plus the Kwinana refinery, ~50,000tpa battery-grade lithium hydroxide (raised from 45,000tpa by the updated DFS). Real 2021 terms; approximately US$700M (footnote 1). Based on the updated DFS (UDFS), which is not among these documents. Contingency not stated. This is the only capex estimate in the O03 documents, so it serves as both the study and the FID figure.",
+      "page": 1,
+      "quote": "Wesfarmers’ share of capital expenditure for the development of the project is estimated at approximately $950 million[1] and will be funded using existing cash and debt facilities. … [1] Real 2021 terms. Approximately USD 700 million."
+    },
+    "planned": {
+      "first_production": "2024-H2",
+      "build_months": null,
+      "doc": "O03a",
+      "page": 1,
+      "quote": "The first production of lithium hydroxide is expected in the second half of the 2024 calendar year."
+    },
+    "fid": {
+      "date": "2021-02-17",
+      "capex": 950,
+      "currency": "AUD",
+      "what": "Wesfarmers' 50% share, real 2021 terms (~US$700M), integrated mine, concentrator and Kwinana refinery, ~50,000tpa LiOH, based on the UDFS. Wesfarmers and SQM approved FID jointly. Full funding was to be committed once the Kwinana refinery received environmental approval (O03a p1).",
+      "doc": "O03a",
+      "page": 1,
+      "quote": "Wesfarmers’ share of capital expenditure for the development of the project is estimated at approximately $950 million[1] and will be funded using existing cash and debt facilities. … [1] Real 2021 terms. Approximately USD 700 million.",
+      "planned_first_production": "2024-H2"
+    },
+    "revisions": [
+      {
+        "doc": "O03b1",
+        "date": "2023-03-23",
+        "capex": null,
+        "currency": null,
+        "what": "Qualitative update with no capex figure. Capital costs were affected by COVID-19 delays and WA labour costs, plus extra investment in operational readiness (commissioning labour, plant modifications). Revised timetable: first concentrator production late CY2023; first Kwinana refinery production 1H CY2025 (FID plan: 2H CY2024 for lithium hydroxide). PDF page 67 is printed slide 66.",
+        "page": 67,
+        "quote": "Capital costs impacted by COVID-19 delays and WA labour costs … First production from Kwinana refinery expected: first half calendar year 2025"
+      }
+    ],
+    "final": {
+      "capex": 1139,
+      "currency": "AUD",
+      "status": "final cost",
+      "what": "Wesfarmers' (WesCEF) 50% share of total development expenditure since FID, excluding capitalised interest, cumulative to 30 Jun 2025 (FY2025 alone: A$161M). Nominal cash spend covering the mine, concentrator and Kwinana refinery. The document says construction and commissioning finished within the guidance given at the 2023 half-year results (O03b2 p11); that guidance is not in these documents. The p27 footnote 3 gives the yearly split: FY21 A$30M, FY22 A$304M, FY23 A$394M, FY24 A$250M, FY25 A$161M, which sum to A$1,139M. It lists capitalised interest separately (FY22 A$34M, FY23 A$42M, FY24 A$26M, FY25 A$30M) and notes A$22M of capex made before FID in FY21. It is unclear whether that A$22M sits inside the A$1,139M. Not like-for-like with the FID figure, which is in real 2021 terms.",
+      "doc": "O03b2",
+      "page": 11,
+      "quote": "WesCEF’s share of capital expenditure, excluding capitalised interest, for the development of the project was $161 million for the year, taking total development expenditure, excluding capitalised interest, since the final investment decision to $1,139 million."
+    },
+    "actual": {
+      "first_production": "2025-07",
+      "doc": "O03b2",
+      "page": 11,
+      "quote": "During the year, construction of the Kwinana lithium hydroxide refinery was completed, and a key milestone was reached in July 2025 when first product at the refinery was achieved.",
+      "commercial_production": null,
+      "cp_doc": null,
+      "cp_page": null,
+      "cp_quote": null
+    },
+    "scope_changes": "Before FID, the UDFS raised concentrator and refinery capacity from 45,000tpa to ~50,000tpa lithium hydroxide and added flexibility for a second-phase expansion (O03a p1). During construction, Wesfarmers cited extra investment in operational readiness, commissioning labour and plant modifications (O03b1 p67). The build is a ~380ktpa spodumene concentrator at Mt Holland and a 50,000tpa refinery at Kwinana (O03b1 p66). Primary crushers and most non-process infrastructure were sized for a possible expansion. Doubling the mine and concentrator was still at feasibility stage and is outside this build (O03b1 p75). With the refinery late, surplus spodumene concentrate was sold (WesCEF ~20kt in FY2024, ~140kt in FY2025). That is a commercial change, not a scope change (O03b2 p27, p11).",
+    "notes": "All capex figures are Wesfarmers' 50% share, as the documents state them; no document gives a 100% project figure. Timeline: FID on 17 Feb 2021 (O03a p1). Construction was planned to start in 1H FY2022, i.e. Jul-Dec 2021 (O03a p1), and actually commenced in Jul 2021 (O03b1 p67). First ore was mined in Dec 2022 (O03b1 p67). The refinery's first product came in Jul 2025 (O03b2 p11), against 2H CY2024 at FID and 1H CY2025 as of Mar 2023 (O03b1 p67). Construction start to first lithium hydroxide is ~48 months (derived). The FID plan gives no build duration (build_months null); the implied duration is about 3 years. The refinery is expected to ramp up over 18 months, and lithium hydroxide sales await customer qualification of 3-9 months (O03b2 p11); no commercial-production declaration. The date of first spodumene concentrate is not stated. O03b1 p67 expected it in late CY2023, and p76 expected first concentrate earnings in 1H CY2024. WesCEF's share of concentrate production was 145kt in FY2025 (O03b2 p11).",
+    "missing": "The 100% project capex, at FID and at completion. The capex of the earlier, pre-UDFS DFS. The capex revision announced with the 2023 half-year results and the guidance that O03b2 p11 refers to: the collector's notes cite these from press, but they are not in these documents, so they are omitted. The 100% total cost that the collector's notes cite from press is also omitted. Contingency. The date of first spodumene concentrate production. Commercial production.",
+    "evidence": [
+      {"doc": "O03a", "page": 1, "supports": "UDFS capacity increase 45,000 to ~50,000 tpa LiOH", "quote": "an increase in concentrator and refinery production capacity from 45,000 tonnes per annum to approximately 50,000 tonnes per annum of battery grade lithium hydroxide."},
+      {"doc": "O03a", "page": 1, "supports": "planned construction start 1H FY2022", "quote": "construction of the mine, concentrator and refinery are expected to commence in the first half of FY2022"},
+      {"doc": "O03a", "page": 1, "supports": "full funding conditional on Kwinana refinery environmental approvals", "quote": "Full funding will be committed upon receiving environmental approvals for the Kwinana refinery"},
+      {"doc": "O03b1", "page": 67, "supports": "construction start Jul 2021; first ore Dec 2022; concentrator first production late CY2023; capital cost drivers", "quote": "Project construction commenced: July 2021 … First ore was mined in December 2022 … First production from Mt Holland concentrator expected: late calendar year 2023 … Additional investment in operational readiness to minimise commissioning and operational risks"},
+      {"doc": "O03b1", "page": 66, "supports": "concentrator size ~380ktpa; refinery 50,000tpa", "quote": "produce ~380ktpa of spodumene … 50,000tpa of battery-grade lithium hydroxide."},
+      {"doc": "O03b1", "page": 75, "supports": "expansion sizing and doubling study (outside this build)", "quote": "Covalent is undertaking a feasibility study to evaluate doubling the production capacity of the mine and concentrator … Primary crushers and most non-process infrastructure already sized for possible expansion"},
+      {"doc": "O03b1", "page": 76, "supports": "first spodumene concentrate earnings expected 1H CY2024", "quote": "First earnings from sale of spodumene concentrate expected in 1HCY24"},
+      {"doc": "O03b2", "page": 11, "supports": "construction and commissioning completed within 2023 half-year guidance; 18-month ramp-up", "quote": "Pleasingly, construction and commissioning for the project was completed within the guidance provided at the 2023 half-year results. … lithium hydroxide production expected to ramp up over the next 18 months. … which may take between three to nine months."},
+      {"doc": "O03b2", "page": 11, "supports": "WesCEF share of spodumene concentrate production FY2025", "quote": "WesCEF’s share of spodumene concentrate production was 145kt for the year"},
+      {"doc": "O03b2", "page": 27, "supports": "yearly WES-share project capex, capitalised interest, pre-FID spend", "quote": "Includes WesCEF’s share of capital expenditure for the development of the Covalent lithium project of $161 million in 2025; $250 million in 2024; $394 million in 2023; $304 million in 2022; and $30 million in 2021. 2025, 2024, 2023, and 2022 also include capitalised interest of $30 million; $26 million; $42 million and $34 million respectively. Includes capital expenditure made prior to the final investment decision of $22 million in 2021."},
+      {"doc": "O03b2", "page": 27, "supports": "spodumene concentrate sales FY2025 ~140kt, FY2024 20kt", "quote": "2025 Chemicals revenue and external sales volumes include the sale of approximately 140kt of spodumene concentrate (2024: 20kt)."}
+    ]
+  },
+  {
+    "id": "O04",
+    "mine": "Goulamina (Stage 1)",
+    "company": "Firefinch (Goulamina being demerged into Leo Lithium) and Ganfeng Lithium, 50/50 JV",
+    "commodity": "lithium",
+    "country": "Mali",
+    "product": "spodumene concentrate",
+    "estimate": {
+      "doc": "O04a",
+      "date": "2020-10",
+      "stage": "DFS",
+      "capex": 194,
+      "currency": "USD",
+      "what": "Stage 1 capital cost of the 2.3Mtpa operation in the original October 2020 DFS, as restated in the FID release; the DFS itself is not among these documents. The release does not state the basis (100% or share, real or nominal, contingency); it presents the figure as the project's capital cost.",
+      "page": 1,
+      "quote": "Following the DFS Update, the capital cost for the 2.3 million tonnes per annum operation (Stage 1) increased from US$194 million to US$255 million."
+    },
+    "planned": {
+      "first_production": null,
+      "build_months": null,
+      "doc": null,
+      "page": null,
+      "quote": null
+    },
+    "fid": {
+      "date": "2022-01-04",
+      "capex": 255,
+      "currency": "USD",
+      "what": "Stage 1 capital cost of the 2.3Mtpa operation after the December 2021 DFS Update, approved at FID by the Firefinch and Ganfeng boards. The rise from US$194M is partly due to incremental capital that lets the plant move readily to 4.0Mtpa (Stage 2). The release does not state the basis (100% or share, real or nominal, contingency). The date is the release date.",
+      "doc": "O04a",
+      "page": 1,
+      "quote": "Following the DFS Update, the capital cost for the 2.3 million tonnes per annum operation (Stage 1) increased from US$194 million to US$255 million. This was in part driven by incremental capital associated with providing the flexibility to readily move to a 4.0 million tonnes per annum throughput (Stage 2) operation",
+      "planned_first_production": null
+    },
+    "revisions": [],
+    "final": {
+      "capex": null,
+      "currency": null,
+      "status": "not stated",
+      "what": "No outcome document was found, so no final or updated cost is available.",
+      "doc": null,
+      "page": null,
+      "quote": null
+    },
+    "actual": {
+      "first_production": null,
+      "doc": null,
+      "page": null,
+      "quote": null,
+      "commercial_production": null,
+      "cp_doc": null,
+      "cp_page": null,
+      "cp_quote": null
+    },
+    "scope_changes": "Between the October 2020 DFS and FID, Stage 1 (2.3Mtpa) capital rose from US$194M to US$255M, partly to build in flexibility to move readily to 4.0Mtpa (Stage 2) (O04a p1). Funding changed at the same time: Ganfeng agreed to provide US$40M of its own debt or arrange up to US$120M of third-party debt, against up to US$64M before (O04a p1). With no outcome document, later scope changes are unknown.",
+    "notes": "DFS Update (Dec 2021): pre-tax NPV A$4.1B, post-tax IRR 83% (O04a p1). Ownership: a planned Firefinch-Ganfeng 50/50 incorporated JV. On p1 the JV is to be formed once the exploitation licence transfers, but the p3 boilerplate says it 'has been established'; the release contradicts itself. Goulamina was being demerged into Leo Lithium (O04a p3). Ganfeng's US$130M equity contribution has a final US$91M payable when the JV forms (O04a p1). O04a states no construction start, schedule or first-production target. O04a p3 describes Goulamina as an open-pit project.",
+    "missing": "No outcome document was found. The planned first-production date: O04a states none, and the date in the collector's notes is not in the release, so it is omitted. The construction schedule and build months. Any capex revision after FID. The final cost. Actual first production and commercial production: the collector's notes cite conflicting dates from Ganfeng filings that are not among these documents. The basis of the US$ figures. The Oct 2020 DFS and the 6 Dec 2021 DFS Update release themselves.",
+    "evidence": [
+      {"doc": "O04a", "page": 1, "supports": "FID approval and DFS Update timing", "quote": "The Boards of Firefinch and Ganfeng have approved a Final Investment Decision (FID) … The update to the original October 2020 Definitive Feasibility Study (DFS Update) was completed in December 2021"},
+      {"doc": "O04a", "page": 1, "supports": "DFS Update economics", "quote": "demonstrating a pre-tax NPV of A$4.1 billion and a post-tax IRR of 83%."},
+      {"doc": "O04a", "page": 1, "supports": "Ganfeng debt funding change", "quote": "Ganfeng have agreed to either provide $40 million of Ganfeng provided debt or to arrange up to US$120 million in third party debt (previously agreed up to US$64 million)."},
+      {"doc": "O04a", "page": 1, "supports": "JV still to be formed at FID", "quote": "will allow the formation of the Goulamina JV, the payment of the final US$91 million of Ganfeng’s US$130 million contribution"},
+      {"doc": "O04a", "page": 3, "supports": "boilerplate says JV established; Leo Lithium demerger", "quote": "A 50/50 incorporated joint venture has been established … The Company is in the process of demerging Goulamina into a new ASX listed entity, Leo Lithium."},
+      {"doc": "O04a", "page": 3, "supports": "open-pit project", "quote": "Goulamina as a long life, large scale and low-cost open pit project"}
+    ]
+  }
+]
