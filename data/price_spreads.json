@@ -1,0 +1,133 @@
+{
+ "method": "Fit the range of outcomes' price model to price history and write data/price_spreads.json.\n\nModel (as in the app): log price = trend + deviation; the deviation follows an Ornstein-Uhlenbeck process, so in each\nstep of `step` years it keeps a share phi = exp(-kappa * step) and takes a fresh normal shock of standard deviation s.\nThe app sets each commodity by its volatility (vol, % a year) and half-life (years for a deviation to halve):\n  kappa = ln 2 / half;   vol = s * sqrt(2 * kappa / (1 - exp(-2 * kappa * step))).\n\nFit: OLS of x_t on [1, t, x_{t-1}] (or [1, x_{t-1}] without a trend), x = log of the period-average price in nominal US$.\nNo US CPI series could be fetched in the build session (the hosts were blocked), so a linear trend stands in for inflation\nand long-run drift; the 1990-2025 window, when US inflation was low and steady, is used for the volatility. The OLS\npersistence is biased low in short samples; the Kendall-type correction is (T*phi + 2)/(T - 4) with a trend and\n(T*phi + 1)/(T - 3) without. Persistence is poorly identified either way, so the half-lives are a judgement anchored on\nthe fits (see CHOICE below); the volatility then follows from the observed shock size s at that half-life.",
+ "sources": {
+  "pink_sheet": "World Bank Commodity Price Data (The Pink Sheet), CMO-Historical-Data-Monthly.xlsx, sheet Monthly Prices, updated 3 November 2026; nominal US$; gold $/troy oz, copper $/mt (LME grade A). World Bank data, CC BY 4.0. The downloaded file also carried a sheet \"Mismatch Details\" not from the World Bank, listing 152 cell differences between two versions, all in barley, sorghum and a few farm and gas series; the gold and copper columns are not among them and their annual averages match REQ Table 6.",
+  "req": "Department of Industry, Science and Resources, Resources and Energy Quarterly, September 2026, historical data workbook: Table 6 (annual world indicator prices, nominal US$: gold LBMA PM, copper LME cash, spodumene) and Table 30 (China spodumene price CIF, quarterly, nominal US$/t). Commonwealth of Australia, CC BY 4.0."
+ },
+ "fits": {
+  "gold_pink_1990_2025": {
+   "from": "1990",
+   "to": "2025",
+   "n": 36,
+   "step_years": 1.0,
+   "trend": true,
+   "phi_ols": 0.892,
+   "phi_corrected": 1.0716,
+   "shock_sd_per_step": 0.1219,
+   "half_life_ols_years": 6.06,
+   "half_life_corrected_years": null,
+   "sd_log_change_per_year": 0.1304
+  },
+  "gold_pink_1972_2025": {
+   "from": "1972",
+   "to": "2025",
+   "n": 54,
+   "step_years": 1.0,
+   "trend": true,
+   "phi_ols": 0.8502,
+   "phi_corrected": 0.9604,
+   "shock_sd_per_step": 0.1906,
+   "half_life_ols_years": 4.27,
+   "half_life_corrected_years": 17.17,
+   "sd_log_change_per_year": 0.1964
+  },
+  "gold_req_1990_2025": {
+   "from": "1990",
+   "to": "2025",
+   "n": 36,
+   "step_years": 1.0,
+   "trend": true,
+   "phi_ols": 0.8919,
+   "phi_corrected": 1.0715,
+   "shock_sd_per_step": 0.1214,
+   "half_life_ols_years": 6.06,
+   "half_life_corrected_years": null,
+   "sd_log_change_per_year": 0.13
+  },
+  "copper_pink_1990_2025": {
+   "from": "1990",
+   "to": "2025",
+   "n": 36,
+   "step_years": 1.0,
+   "trend": true,
+   "phi_ols": 0.7963,
+   "phi_corrected": 0.9636,
+   "shock_sd_per_step": 0.2072,
+   "half_life_ols_years": 3.04,
+   "half_life_corrected_years": 18.69,
+   "sd_log_change_per_year": 0.2149
+  },
+  "copper_pink_1960_2025": {
+   "from": "1960",
+   "to": "2025",
+   "n": 66,
+   "step_years": 1.0,
+   "trend": true,
+   "phi_ols": 0.7843,
+   "phi_corrected": 0.8685,
+   "shock_sd_per_step": 0.2095,
+   "half_life_ols_years": 2.85,
+   "half_life_corrected_years": 4.92,
+   "sd_log_change_per_year": 0.2182
+  },
+  "copper_req_1990_2025": {
+   "from": "1990",
+   "to": "2025",
+   "n": 36,
+   "step_years": 1.0,
+   "trend": true,
+   "phi_ols": 0.7962,
+   "phi_corrected": 0.9635,
+   "shock_sd_per_step": 0.2074,
+   "half_life_ols_years": 3.04,
+   "half_life_corrected_years": 18.63,
+   "sd_log_change_per_year": 0.2151
+  },
+  "spodumene_req_quarterly_2018_2026": {
+   "from": "2018-03",
+   "to": "2026-06",
+   "n": 34,
+   "step_years": 0.25,
+   "trend": false,
+   "phi_ols": 0.945,
+   "phi_corrected": 1.0728,
+   "shock_sd_per_step": 0.302,
+   "half_life_ols_years": 3.06,
+   "half_life_corrected_years": null,
+   "sd_log_change_per_year": 0.6013
+  },
+  "spodumene_req_quarterly_2018_2026_trend": {
+   "from": "2018-03",
+   "to": "2026-06",
+   "n": 34,
+   "step_years": 0.25,
+   "trend": true,
+   "phi_ols": 0.9222,
+   "phi_corrected": 1.1183,
+   "shock_sd_per_step": 0.3025,
+   "half_life_ols_years": 2.14,
+   "half_life_corrected_years": null,
+   "sd_log_change_per_year": 0.6013
+  }
+ },
+ "chosen": {
+  "gold": {
+   "vol_pct": 13,
+   "half_years": 7,
+   "from_fit": "gold_pink_1990_2025",
+   "half_life_basis": "Carpantier (2020): 77-104 months; the 1990-2025 fit gives 6 years before the small-sample correction and no reversion after it"
+  },
+  "copper": {
+   "vol_pct": 22,
+   "half_years": 5,
+   "from_fit": "copper_pink_1990_2025",
+   "half_life_basis": "the bias-corrected 1960-2025 fit (4.9 years); before the correction about 3 years"
+  },
+  "spodumene": {
+   "vol_pct": 62,
+   "half_years": 3,
+   "from_fit": "spodumene_req_quarterly_2018_2026",
+   "half_life_basis": "the uncorrected quarterly fit (3.1 years): one boom and bust is too short a history to correct"
+  }
+ }
+}

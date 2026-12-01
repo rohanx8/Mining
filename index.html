@@ -1048,12 +1048,14 @@ function analyse(asset, ctl) {
 // their stated chances. Political risk stays in the discount rate, as the country premium.
 const MC = { runs: 10000, seed: 20260101, years: 80 };
 // Price paths: the log price wanders around the deck and is pulled back to it, so each year's price averages the deck.
-// vol: volatility of the log price, % a year; half: years for a deviation to halve. Gold from the World Gold Council
-// (10-18% a year since 1971) and Carpantier (2020, half-life 77-104 months); copper and spodumene are assumptions.
+// vol: volatility of the log price, % a year; half: years for a deviation to halve. Fitted to price history in
+// data/price_spreads.json (tools/fit_price_spreads.py): the shock size from annual averages 1990-2025 (World Bank Pink Sheet,
+// REQ Table 6 agrees) or quarterly spodumene 2018-2026 (REQ Table 30); the half-lives are anchored on the fits, which pin
+// down how fast prices revert far less well than how much they move.
 const PRICE_RISK = {
-  gold: { vol: 15, half: 7, src: 'World Gold Council: gold’s annualised volatility mostly 10–18% since 1971 (Apr 2026); Carpantier (2020, UCLouvain IRES 2020036): gold deviations halve in 77–104 months' },
-  copper: { vol: 20, half: 5, src: 'Assumption, until the World Bank price history in the data pack is in' },
-  spodumene: { vol: 40, half: 3, src: 'Assumption, until the price history in the data pack is in; spodumene went from about US$8,000/t (late 2022) to US$817/t (2025 average, REQ Sep 2026)' }
+  gold: { vol: 13, half: 7, src: 'Fitted to World Bank Pink Sheet annual averages, 1990–2025 (REQ agrees): 12.2% a year shocks. Half-life 7 years from Carpantier (2020, 77–104 months); the fit alone gives 6' },
+  copper: { vol: 22, half: 5, src: 'Fitted to World Bank Pink Sheet annual averages, 1990–2025 (REQ agrees): 20.7% a year shocks. Half-life 5 years, the bias-corrected 1960–2025 fit (3 years before the correction)' },
+  spodumene: { vol: 62, half: 3, src: 'Fitted to REQ quarterly China spodumene prices, 2018–2026: 30% a quarter shocks. Half-life 3 years, the uncorrected fit: one boom and bust is too short a history to correct, so treat it as a rough guide' }
 };
 // For each number a risk moves: [the direction that hurts (+1 higher, -1 lower), n = normal or ln = lognormal (never below zero), limits]
 const MC_KEYS = { grade: [-1, 'n', -0.9, 1], life: [-1, 'n', -0.9, 1], recPts: [-1, 'n', -100, 100], mining: [1, 'n', -0.5, 5], procGa: [1, 'n', -0.5, 5],
@@ -1480,7 +1482,7 @@ function liAssumptions() {
     { label: 'Discounting', value: 'Cash flows dated 31 December and discounted from 1 January 2026 by actual days', note: 'As Excel’s XNPV and XIRR do.' },
     { label: 'Scenarios', value: 'Each slider moves one driver on top of your inputs; your inputs stay as entered', note: 'The sensitivities are centred on the scenario case, so they show what moves the value from there.' },
     { label: 'Range of outcomes', value: `${num1(MC.runs, 0)} runs, each risk drawn around its setting and the price around the deck`, note: 'A risk’s draws average its setting; its middle four runs in five span one setting either side (Low to High at Medium). Risks are independent of each other and of the price; costs do not follow the price. A run pauses a year that loses more than its fixed costs.' },
-    { label: 'Price spread', value: Object.entries(PRICE_RISK).map(([k, p]) => `${CP[k].name.replace(/ \(.*\)$/, '')} ${p.vol}% a year, halving in ${p.half} years`).join('; '), note: 'Gold from the World Gold Council (10–18% a year since 1971) and Carpantier (2020, 77–104 months); copper and spodumene are assumptions until the price history in the data pack is in.' },
+    { label: 'Price spread', value: Object.entries(PRICE_RISK).map(([k, p]) => `${CP[k].name.replace(/ \(.*\)$/, '')} ${p.vol}% a year, halving in ${p.half} years`).join('; '), note: 'Fitted to the World Bank Pink Sheet (gold and copper, annual averages 1990–2025) and REQ quarterly spodumene prices (2018–2026); half-lives anchored on the fits and, for gold, Carpantier (2020). Spodumene rests on one boom and bust.' },
     { label: 'Questions to settle first', value: 'Ranked by value at stake: value after risks with the risk at Low, less with it at High', note: 'The other risks stay as set.' },
     { label: 'Offtake', value: `A share of output on its own terms for ${OFFTAKE_YEARS} years from first production when the term is blank`, note: 'Floors, caps and fixed prices are in today’s money. A floor below the deck shows its value in the range of outcomes, not the main case.' },
     { label: 'Debt', value: `${FUND_DEBT}% of the funding gap at ${DEBT_RATE}% real, repaid in ${DEBT_YEARS} equal payments after the ramp-up year, with a ${DSCR_MIN}× minimum cover, when blank`, note: 'Cover uses tax before any interest deduction, so it errs low; capex overruns fall on equity. A strategic partner’s investment comes off the funding gap first.' }
