@@ -27,6 +27,14 @@ These are the gaps hit while building the app, with why each matters and where t
 | Links between drivers | None: the risks are independent of each other and of the price, and costs do not move with the price. In practice input costs rise in booms, which narrows the spread of margins | Cost indices against commodity prices (for example mining cost inflation in 2021–2023) |
 | Pausing and closing | A run pauses a year that loses more than its fixed costs and mines that ore at the end; it never closes for good | Care-and-maintenance decisions at paused operations (Finniss, Mt Cattlin, Bald Hill) |
 
+## Offtake, partner and debt
+
+| Gap | Effect in the app | Where to look |
+|---|---|---|
+| Loan terms | A 6% real rate, 7-year repayment and 1.3× minimum cover when blank are assumptions, as is the 50% debt share | Recent mine financings: Kathleen Valley (Liontown), Goulamina (Leo Lithium and Ganfeng), Côté Gold, Greenstone and Motheo; the data pack's build-outcome announcements often state the facilities |
+| Offtake terms | Entered by hand: no sample of floors, caps, terms or prepayments in recent offtakes | Offtake announcements with the partner's equity (lithium producers and battery makers), and government price floors such as the US Department of Defense's NdPr floor for MP Materials (2025) |
+| Funding rule for an offtake and partner | One step lower with at least half the output for five years and a partner's investment: judgement | Whether projects with strategic offtake reached financial close sooner or on better terms |
+
 ## Gold and copper
 
 | Gap | Effect in the app | Where to look |
