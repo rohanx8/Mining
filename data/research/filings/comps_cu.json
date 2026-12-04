@@ -1,0 +1,3133 @@
+[
+ {
+  "ticker": "ASX: CVV",
+  "company": "Caravel Minerals Limited",
+  "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+  "docs": [
+   "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+   "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf"
+  ],
+  "doc_details": [
+   {
+    "file": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "kind": "Annual report FY2026 (carried over from comps_E.json)",
+    "period_end": "2026-06-30",
+    "dated": "Directors' report and financial report 25 September 2026; ASX additional information as at 1 October 2026",
+    "page_numbering": "PDF page = printed page"
+   },
+   {
+    "file": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "kind": "Quarterly activities report with Appendix 5B",
+    "period_end": "2026-09-30",
+    "dated": "30 October 2026",
+    "page_numbering": "PDF page = printed page"
+   }
+  ],
+  "doc_note": "'doc' is the annual report carried over from comps_E.json; every cited entry names its own 'doc'; 'docs' lists all files read.",
+  "report_period_end": "2026-09-30",
+  "currency": "AUD",
+  "page_numbering": "All 'page' values are PDF page numbers; in both the annual report and the quarterly they equal the printed page numbers.",
+  "project": "Caravel Copper Project",
+  "country": "Australia (Western Australia, Wheatbelt, about 150 km north-east of Perth near Wongan Hills)",
+  "ownership_pct": {
+   "v": 100,
+   "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+   "page": 9,
+   "quote": "Ownership 100 per cent Caravel Minerals Limited",
+   "caveat": "Tenement schedule (p23) shows retention licence R70/60 at 80% interest, with the note \"Interest in R70/60 and any tenements surrendered or relinquished during the year are to be confirmed before release.\"",
+   "quarterly": {
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 9,
+    "quote": "Wongan Hills R70/0060 80 80 - ... * Caravel can earn a 51% interest once tenement granted",
+    "note": "Quarterly tenement schedule: R70/0060 held at 80% at both the beginning and end of the quarter (no change); all other granted Caravel Copper tenements 100%; Mt William E70/2338 is an application in which Caravel can earn 51% once granted."
+   }
+  },
+  "shares_on_issue": [
+   {
+    "v_m": 558.762558,
+    "date": "2026-06-30",
+    "what": "Ordinary shares on issue at 30 June 2026 (no movement during FY2026)",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 61,
+    "quote": "Balance 30 June 2026 558,762,558 98,034,675",
+    "also": [
+     {
+      "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+      "page": 28,
+      "quote": "There was no movement in the number of Company’s shares on issue during the year ended 30 June 2026."
+     }
+    ]
+   },
+   {
+    "v_m": 558.762518,
+    "date": "2026-09-30",
+    "what": "Shares on issue at 30 September 2026 per the quarterly's securities list. This is 40 shares fewer than the annual report's 558,762,558 at 30 June and 1 October 2026, although the quarterly says no new shares were issued in the quarter; the annual-report figure is printed twice and is consistent with no movement, so the quarterly figure looks like a typographical error (not confirmed by either document).",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 6,
+    "quote": "558,762,518 shares on issue;",
+    "conflict": true,
+    "also": [
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 6,
+      "quote": "No new shares were issued during the Quarter."
+     }
+    ]
+   },
+   {
+    "v_m": 558.762558,
+    "date": "2026-10-01",
+    "what": "Total issued capital per ASX additional information",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 80,
+    "quote": "Total issued capital 558,762,558 100.00%"
+   }
+  ],
+  "options_rights": {
+   "options_m": 36.3,
+   "rights_m": 1.0,
+   "weighted_exercise_price": 0.28,
+   "date": "2026-06-30",
+   "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+   "page": 69,
+   "quote": "Outstanding at the end of the year 36,300,000 0.28 18,400,000 0.33",
+   "rights_quote": {
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 62,
+    "quote": "PERFORMANCE RIGHTS ... Outstanding at the end of the year 1,000,000 1,000,000"
+   },
+   "at_report_date_2026_09_25": {
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 32,
+    "tranches": [
+     {
+      "type": "Unlisted options",
+      "number": 26300000,
+      "exercise_price": 0.22,
+      "expiry": "1/11/2027"
+     },
+     {
+      "type": "Unlisted options",
+      "number": 10000000,
+      "exercise_price": 0.42,
+      "expiry": "19/12/2030 (printed; 23/12/2030 on pp28, 50, 70, 81)"
+     },
+     {
+      "type": "Unlisted options",
+      "number": 1000000,
+      "exercise_price": 0.36,
+      "expiry": "25/08/2029"
+     },
+     {
+      "type": "Performance rights",
+      "number": 1000000,
+      "exercise_price": null,
+      "expiry": "30/09/2026"
+     }
+    ],
+    "waep_printed": null
+   },
+   "at_2026_10_01": {
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 81,
+    "quote": "$0.22 Options expiring 01/11/2027 26,300,000 ... $0.36 Options expiring 25/08/2029 1,000,000 ... $0.42 Options expiring 23/12/2030 10,000,000 ... Total unquoted securities 37,300,000",
+    "options_m": 37.3,
+    "rights_m": null,
+    "note": "No performance rights are listed among unquoted securities at 1 October 2026 (the 1,000,000 rights had a 30/09/2026 expiry per p32); the document does not state whether they lapsed or vested. Share count unchanged at 558,762,558, so none converted into shares."
+   },
+   "at_quarterly_2026_09_30": {
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 6,
+    "options_m": 37.3,
+    "rights_m": 0,
+    "tranches": [
+     {
+      "type": "Unlisted options",
+      "number": 26300000,
+      "exercise_price": 0.22,
+      "expiry": "1 November 2027"
+     },
+     {
+      "type": "Unlisted options",
+      "number": 10000000,
+      "exercise_price": 0.42,
+      "expiry": "19 December 2030 (as printed; the annual report prints 23 December 2030 on pp28, 50, 70, 81 and 19/12/2030 on p32)"
+     },
+     {
+      "type": "Unlisted options",
+      "number": 1000000,
+      "exercise_price": 0.36,
+      "expiry": "25 August 2029"
+     }
+    ],
+    "quote": "26,300,000 unlisted options exercisable at $0.22 and expiring 1 November 2027; ... 10,000,000 unlisted options exercisable at $0.42 and expiring 19 December 2030; ... 1,000,000 unlisted options exercisable at $0.36 and expiring 25 August 2029.",
+    "rights_quote": {
+     "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+     "page": 6,
+     "quote": "1,000,000 performance rights expired on 30 September 2026."
+    },
+    "note": "options_m is the sum of the three printed tranches (37,300,000). No performance rights remain; the quarterly resolves the annual report's open question (AR p81 listed none at 1 October 2026 without saying whether they lapsed). No weighted average exercise price is printed."
+   }
+  },
+  "cash": [
+   {
+    "v_m": 21.9734,
+    "date": "2026-06-30",
+    "what": "Cash and cash equivalents A$21,973,400 = cash at bank and in hand A$21,773,400 + short-term deposits A$200,000 (deposits are inside cash and equivalents; no separate term deposits line)",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 57,
+    "quote": "Cash at bank and in hand 21,773,400 5,545,633 Short-term deposits 200,000 - 21,973,400 5,545,633",
+    "basis": "cash and cash equivalents",
+    "also": [
+     {
+      "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+      "page": 44,
+      "quote": "Cash and cash equivalents 5.1 21,973,400 5,545,633"
+     }
+    ]
+   },
+   {
+    "v_m": 16.791,
+    "date": "2026-09-30",
+    "what": "Cash and cash equivalents at end of quarter, Appendix 5B item 4.6: A$'000 16,791 = bank balances 2,091 + call deposits 14,700 (items 5.1-5.2). Quarter movement: opening 21,973 less operating outflow 3,679, investing 3 and financing 1,500 (GST on the Second Royalty Deed remitted to the ATO).",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 13,
+    "quote": "Cash and cash equivalents at quarter end (item 4.6) 16,791",
+    "basis": "cash and cash equivalents (Appendix 5B item 4.6)",
+    "also": [
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 12,
+      "quote": "5.1 Bank balances 2,091 21,773 5.2 Call deposits 14,700 200"
+     },
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 6,
+      "quote": "At 30 September 2026, the Company held cash and cash equivalents of $16.8M (30 June 2026: $22.0M)."
+     },
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 13,
+      "quote": "Estimated quarters of funding available (item 8.6 divided by 4.6"
+     }
+    ]
+   }
+  ],
+  "debt": [
+   {
+    "v_m": 16.286634,
+    "date": "2026-06-30",
+    "what": "Borrowings (non-current) = Regal Loan Facility at amortised cost A$16,286,634 (contractual loan balance A$16,422,582 = A$15,000,000 drawn + A$1,422,582 capitalised interest, less unamortised borrowing costs A$135,948). Convertible: at the Company's election on or before 31 December 2026 the loan balance is repaid in cash or converted to a 0.75% NSR royalty. Leases: none disclosed. Separate non-debt liability: Royalties payable A$15,000,000 (proceeds of the 0.75% NSR royalty sold to Regal in June 2026), not included in v_m.",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 44,
+    "quote": "Borrowings 5.5 16,286,634 - Royalties payable 5.5 15,000,000 -",
+    "basis": "carrying amount (amortised cost)",
+    "components": [
+     {
+      "item": "Regal Loan Facility, carrying amount (borrowings)",
+      "amount": 16286634,
+      "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+      "page": 59,
+      "quote": "Loan balance 16,422,582 ... Amortised borrowing costs (135,948) Total 16,286,634"
+     },
+     {
+      "item": "Regal loan contractual balance incl. capitalised interest",
+      "amount": 16422582,
+      "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+      "page": 59,
+      "quote": "Loan drawdown 15,000,000 Capitalised Interest for the year1 1,422,582 Loan balance 16,422,582"
+     },
+     {
+      "item": "Regal loan total contractual cash flows to maturity",
+      "amount": 19521289,
+      "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+      "page": 64,
+      "quote": "Borrowings1 - - 16,422,582 19,521,289"
+     },
+     {
+      "item": "Royalties payable (0.75% NSR royalty liability; contingent on production)",
+      "amount": 15000000,
+      "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+      "page": 44,
+      "quote": "Royalties payable 5.5 15,000,000 -"
+     },
+     {
+      "item": "Lease liabilities",
+      "amount": null,
+      "page": null,
+      "quote": null
+     },
+     {
+      "item": "Convertible notes (other than the royalty-convertible Regal loan)",
+      "amount": null,
+      "page": null,
+      "quote": null
+     }
+    ],
+    "terms": {
+     "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+     "page": 58,
+     "quote": "Loan Amount: $15,000,000 • Maturity: 31 January 2027, extended to 31 March 2028 upon signing Second Royalty Deed on 12 June 2026 (“Loan modification”) • Interest rate: 10% per annum, compounded quarterly and capitalised until maturity • Security: General security deed over company assets",
+     "election_quote": {
+      "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+      "page": 59,
+      "quote": "The Company must make an election on or before 31 December 2026 to either: • Repay Loan Amount and capitalised interest (“Loan Balance”) in cash; or • To convert the Loan Balance to a 0.75% net smelter return royalty on the Caravel Copper Project."
+     }
+    }
+   },
+   {
+    "v_m": 16.422582,
+    "date": "2026-06-30",
+    "what": "Regal loan contractual balance including capitalised interest (A$15,000,000 drawn + A$1,422,582 capitalised interest); same basis as the quarterly's 30 September balance",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 59,
+    "quote": "Loan drawdown 15,000,000 Capitalised Interest for the year1 1,422,582 Loan balance 16,422,582",
+    "basis": "contractual loan balance including capitalised interest"
+   },
+   {
+    "v_m": 15.0,
+    "date": "2026-09-30",
+    "what": "Appendix 5B section 7: loan facilities A$'000 15,000 total and 15,000 drawn at quarter end; unused facilities nil (item 7.5). Principal only, excludes capitalised interest.",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 12,
+    "quote": "Loan facilities 15,000 15,000",
+    "basis": "facility amount drawn (principal)"
+   },
+   {
+    "v_m": 16.833,
+    "date": "2026-09-30",
+    "what": "Regal loan balance at 30 September 2026 including capitalised interest: one secured facility, fully drawn; lender named as Regal Royalties No.4 Pty Limited; 10% pa capitalised quarterly; maturity 31 March 2028. Derived check (not printed): 16,422,582 x 1.025 (one quarter at 10% pa) = 16,833,147.",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 13,
+    "quote": "Balance at 30 September 2026: $16.833 million, including capitalised interest",
+    "basis": "contractual loan balance including capitalised interest",
+    "election_status": "Not stated. The quarterly does not mention the repay-in-cash or convert-to-0.75% NSR election, which the annual report says must be made on or before 31 December 2026 (AR pp29, 59).",
+    "leases": null,
+    "also": [
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 13,
+      "quote": "One secured loan facility, fully drawn: ... Lender: Regal Royalties No.4 Pty Limited ... Interest: 10%pa, capitalised quarterly ... Maturity date: 31 March 2028"
+     }
+    ]
+   }
+  ],
+  "capital_after_period": [
+   {
+    "what": "1,000,000 unlisted options issued to an employee under the Employee Incentive Plan, exercise price $0.36, expiry 25 August 2029 (no cash raised; no shares issued)",
+    "amount_m": null,
+    "securities_m": 1.0,
+    "date": "2026-09-04",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 30,
+    "quote": "On 4 September 2026, the Company issued 1,000,000 unlisted options to an employee under the Company’s Employee Incentive Plan. The options have an exercise price of $0.36 each and expire on 25 August 2029",
+    "also": [
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 6,
+      "quote": "On 4 September 2026, the Company issued 1,000,000 unlisted options to employees under its employee incentive scheme, exercisable at $0.36 and expiring 25 August 2029.",
+      "note": "The quarterly says 'to employees'; the annual report says 'to an employee'."
+     }
+    ]
+   },
+   {
+    "what": "No other conversions, calls, subscriptions or issues of shares or potential shares after the reporting date; shares still 558,762,558 at 1 October 2026 (p80)",
+    "amount_m": null,
+    "date": "to completion of the financial report",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 57,
+    "quote": "There have been no other conversions to, calls of, or subscriptions for ordinary shares or issues of potential ordinary shares since the reporting date and before the completion of this financial report."
+   },
+   {
+    "what": "Pending (not yet occurred): election due on or before 31 December 2026 to repay the Regal loan balance in cash or convert it to a 0.75% NSR royalty",
+    "amount_m": null,
+    "date": "on or before 2026-12-31",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 29,
+    "quote": "The Company must elect on or before 31 December 2026 either to repay the loan balance in cash or to convert it to a 0.75% net smelter return royalty over the Caravel Copper Project",
+    "status_at_quarterly": "Not mentioned in the September 2026 quarterly (released 30 October 2026); no repayment, conversion or election is reported."
+   },
+   {
+    "what": "1,000,000 performance rights expired (no shares issued)",
+    "amount_m": null,
+    "securities_m": -1.0,
+    "date": "2026-09-30",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 6,
+    "quote": "1,000,000 performance rights expired on 30 September 2026."
+   },
+   {
+    "what": "No new shares issued in the September 2026 quarter; Appendix 5B shows no proceeds from equity issues, option exercises or borrowings",
+    "amount_m": null,
+    "date": "2026-07-01 to 2026-09-30",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 6,
+    "quote": "No new shares were issued during the Quarter."
+   },
+   {
+    "what": "A$1.5 million of GST on the Second Royalty Deed (the June 2026 A$15m royalty sale) remitted to the ATO and reported under financing activities; this settles the GST payable of A$1,500,000 in the 30 June 2026 balance sheet (AR p58)",
+    "amount_m": -1.5,
+    "amount_currency": "AUD",
+    "date": "2026-07-01 to 2026-09-30",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 6,
+    "quote": "A further $1.5M of GST on the Second Royalty Deed was remitted to the ATO and is reported under financing activities.",
+    "also": [
+     {
+      "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+      "page": 58,
+      "quote": "GST Payable 1,500,000 -"
+     }
+    ]
+   }
+  ],
+  "capital_events": [
+   {
+    "what": "1,000,000 unlisted options issued to an employee under the Employee Incentive Plan, exercise price $0.36, expiry 25 August 2029 (no cash raised; no shares issued)",
+    "amount_m": null,
+    "securities_m": 1.0,
+    "date": "2026-09-04",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 30,
+    "quote": "On 4 September 2026, the Company issued 1,000,000 unlisted options to an employee under the Company’s Employee Incentive Plan. The options have an exercise price of $0.36 each and expire on 25 August 2029",
+    "also": [
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 6,
+      "quote": "On 4 September 2026, the Company issued 1,000,000 unlisted options to employees under its employee incentive scheme, exercisable at $0.36 and expiring 25 August 2029.",
+      "note": "The quarterly says 'to employees'; the annual report says 'to an employee'."
+     }
+    ]
+   },
+   {
+    "what": "No other conversions, calls, subscriptions or issues of shares or potential shares after the reporting date; shares still 558,762,558 at 1 October 2026 (p80)",
+    "amount_m": null,
+    "date": "to completion of the financial report",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 57,
+    "quote": "There have been no other conversions to, calls of, or subscriptions for ordinary shares or issues of potential ordinary shares since the reporting date and before the completion of this financial report."
+   },
+   {
+    "what": "Pending (not yet occurred): election due on or before 31 December 2026 to repay the Regal loan balance in cash or convert it to a 0.75% NSR royalty",
+    "amount_m": null,
+    "date": "on or before 2026-12-31",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 29,
+    "quote": "The Company must elect on or before 31 December 2026 either to repay the loan balance in cash or to convert it to a 0.75% net smelter return royalty over the Caravel Copper Project",
+    "status_at_quarterly": "Not mentioned in the September 2026 quarterly (released 30 October 2026); no repayment, conversion or election is reported."
+   },
+   {
+    "what": "1,000,000 performance rights expired (no shares issued)",
+    "amount_m": null,
+    "securities_m": -1.0,
+    "date": "2026-09-30",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 6,
+    "quote": "1,000,000 performance rights expired on 30 September 2026."
+   },
+   {
+    "what": "No new shares issued in the September 2026 quarter; Appendix 5B shows no proceeds from equity issues, option exercises or borrowings",
+    "amount_m": null,
+    "date": "2026-07-01 to 2026-09-30",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 6,
+    "quote": "No new shares were issued during the Quarter."
+   },
+   {
+    "what": "A$1.5 million of GST on the Second Royalty Deed (the June 2026 A$15m royalty sale) remitted to the ATO and reported under financing activities; this settles the GST payable of A$1,500,000 in the 30 June 2026 balance sheet (AR p58)",
+    "amount_m": -1.5,
+    "amount_currency": "AUD",
+    "date": "2026-07-01 to 2026-09-30",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 6,
+    "quote": "A further $1.5M of GST on the Second Royalty Deed was remitted to the ATO and is reported under financing activities.",
+    "also": [
+     {
+      "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+      "page": 58,
+      "quote": "GST Payable 1,500,000 -"
+     }
+    ]
+   }
+  ],
+  "study": {
+   "type": "PFS",
+   "date": "12 July 2022 (PFS and Maiden Ore Reserve); PFS Update 20 September 2022; PFS Processing Update 13 April 2023 (listed as previous disclosures only)",
+   "npv_m": null,
+   "npv_currency": null,
+   "rate_pct": null,
+   "tax": null,
+   "real_or_nominal": null,
+   "irr_pct": null,
+   "capex_m": null,
+   "capex_currency": null,
+   "prices": "No study price deck stated. Ore Reserve (not a study economic case) is reported at a copper price of US$4.76/lb (p18).",
+   "fx": null,
+   "mine_life_years": null,
+   "annual_production": "Not stated. Process plant designed for normal throughput of 30 million tonnes a year (p6); production profile to be set out in the Definitive Feasibility Study (p9).",
+   "payback": null,
+   "basis_100pct": null,
+   "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+   "page": 10,
+   "quote": "The Company’s announcement of 17 July 2026 did not report a production target or forecast financial information, and none is reported in this Annual Report.",
+   "also": [
+    {
+     "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+     "page": 13,
+     "quote": "The Feasibility Study is not complete. Metallurgy, plant capital, and financial modelling are still being closed out. The economic case will be stated when the Study is released."
+    },
+    {
+     "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+     "page": 21,
+     "quote": "12 July 2022 — Caravel Copper Project Pre-Feasibility Study and Maiden Ore Reserve • 20 September 2022 — Pre-Feasibility Study Update • 13 April 2023 — PFS Processing Update"
+    },
+    {
+     "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+     "page": 9,
+     "quote": "Mine life To be set out in the Definitive Feasibility Study"
+    },
+    {
+     "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+     "page": 3,
+     "quote": "The DFS was based on an owner-operated model."
+    },
+    {
+     "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+     "page": 4,
+     "quote": "A revised capital cost estimate has been received from Primero Group and is the subject of a detailed review by the Company"
+    }
+   ],
+   "quarterly_note": "The September 2026 quarterly prints no NPV, IRR, capex, price deck or production either; the DFS is still unreleased. It says the DFS was based on an owner-operated model (Q p3), whereas the annual report says the Company intends to use a contractor for pre-strip and early mining, then move to owner operation (AR p10)."
+  },
+  "later_study_status": "Annual report (pages are AR pages): Definitive Feasibility Study commenced September 2025 (p27); Mining Plus completed the DFS mining component in July 2026 (p10); DFS engineering substantially completed (p7). DFS \"scheduled for release in the fourth quarter of 2026\" (p5, p10; \"expected to be published in late 2026\" p5). Front-end engineering planned to commence early 2027; Ministerial approval under Part IV of the EP Act and a Final Investment Decision targeted for early 2028 (p5, p10, p14). Environmental Review Document submission targeted Q4 2026 (p27). | Quarterly (pages are quarterly pages): DFS release rescheduled to the fourth quarter of calendar 2026 from the September 2026 timing previously advised (p6; announcements of 2 April 2026 'DFS Release Extended 3 Months to September 2026' and 18 September 2026 'DFS Revised Completion Timing', p8), to include additional metallurgical testwork, numerical groundwater modelling, the final ERD update and a full review of the process plant capital cost estimate (p1). Mining component completed by Mining Plus (p1); revised Primero process plant capital estimate under company review (p4); ERD submission to the EPA targeted Q4 2026 (p3).",
+  "later_study_updates": [
+   {
+    "date": "2026-09-18",
+    "what": "DFS release rescheduled to Q4 calendar 2026 from September 2026",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 6,
+    "quote": "The Company advised that release of the DFS had been rescheduled to the fourth quarter of calendar 2026, from the September 2026 timing previously advised."
+   },
+   {
+    "date": "2026-07-01 to 2026-09-30",
+    "what": "Reasons for the DFS delay",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 1,
+    "quote": "Release of the Caravel Copper Project DFS rescheduled to Q4 2026 to include additional metallurgical testwork, numerical groundwater modelling, the final ERD update and a full Company review of the process plant capital cost estimate."
+   },
+   {
+    "date": "2026-07-01 to 2026-09-30",
+    "what": "Revised process plant capital cost estimate received, under review",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 4,
+    "quote": "The estimate will be fully reviewed and accepted by the Company before it is incorporated into the DFS."
+   },
+   {
+    "date": "2026-09-21",
+    "what": "Non-binding, non-exclusive mining services MOU with Thiess; two-year term; no contract awarded",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 3,
+    "quote": "No contract has been awarded and neither party is obliged to proceed beyond the MOU, which has a term of two years."
+   },
+   {
+    "date": "Q4 2026 (target)",
+    "what": "Environmental Review Document submission to the EPA for Public Environmental Review",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 3,
+    "quote": "with submission targeted for Q4 2026"
+   }
+  ],
+  "resource": {
+   "date": "Reported 13 November 2023 (Bindi, Dasher); Opie reported April 2016; unchanged at 30 June 2026",
+   "cutoff": "0.10% Cu",
+   "inclusive_of_reserves": true,
+   "units_note": "Printed units: Cu contained in tonnes (cu_t), Mo in ppm and tonnes, Au in ppb and ounces, Ag in ppm and Moz. cu_kt and au_koz are the printed tonnes/ounces divided by 1,000 (exact, no rounding); au_gpt/ag_gpt left null because grades are printed in ppb/ppm.",
+   "rows": [
+    {
+     "category": "Measured",
+     "mt": 154.6,
+     "cu_pct": 0.26,
+     "au_gpt": null,
+     "ag_gpt": null,
+     "mo_ppm": 64,
+     "co_ppm": null,
+     "cueq_pct": null,
+     "cu_t": 405600,
+     "cu_kt": 405.6,
+     "mo_t": 9950,
+     "au_koz": null,
+     "cueq_kt": null
+    },
+    {
+     "category": "Indicated",
+     "mt": 544.0,
+     "cu_pct": 0.24,
+     "au_gpt": null,
+     "ag_gpt": null,
+     "mo_ppm": 46,
+     "co_ppm": null,
+     "cueq_pct": null,
+     "cu_t": 1301500,
+     "cu_kt": 1301.5,
+     "mo_t": 24950,
+     "au_koz": null,
+     "cueq_kt": null
+    },
+    {
+     "category": "Inferred",
+     "mt": 577.7,
+     "cu_pct": 0.23,
+     "au_gpt": null,
+     "ag_gpt": null,
+     "mo_ppm": 44,
+     "co_ppm": null,
+     "cueq_pct": null,
+     "cu_t": 1325400,
+     "cu_kt": 1325.4,
+     "mo_t": 25700,
+     "au_koz": null,
+     "cueq_kt": null
+    },
+    {
+     "category": "Total",
+     "mt": 1276.3,
+     "cu_pct": 0.24,
+     "au_gpt": null,
+     "ag_gpt": null,
+     "mo_ppm": 47,
+     "co_ppm": null,
+     "cueq_pct": null,
+     "cu_t": 3032500,
+     "cu_kt": 3032.5,
+     "mo_t": 60600,
+     "au_koz": null,
+     "cueq_kt": null
+    }
+   ],
+   "rows_au_ag": {
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 17,
+    "note": "Table 3 (Au and Ag) excludes Opie (\"Au and Ag Mineral Resource not estimated for Opie\"); no Measured line is shown, and the Bindi 'Indicated' tonnage (552.8 Mt) equals Bindi Measured + Indicated in Table 2 (154.6 + 398.2).",
+    "rows": [
+     {
+      "category": "Indicated",
+      "mt": 680.7,
+      "au_ppb": 23,
+      "ag_ppm": 1.2,
+      "au_oz": 503300,
+      "au_koz": 503.3,
+      "ag_moz": 27.1
+     },
+     {
+      "category": "Inferred",
+      "mt": 574.1,
+      "au_ppb": 21,
+      "ag_ppm": 1.0,
+      "au_oz": 391800,
+      "au_koz": 391.8,
+      "ag_moz": 19.2
+     },
+     {
+      "category": "Total",
+      "mt": 1254.8,
+      "au_ppb": 22,
+      "ag_ppm": 1.1,
+      "au_oz": 895100,
+      "au_koz": 895.1,
+      "ag_moz": 46.3
+     }
+    ]
+   },
+   "cueq_formula": null,
+   "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+   "page": 16,
+   "quote": "Measured 154.6 0.26 64 405,600 9,950 Indicated 544.0 0.24 46 1,301,500 24,950 TOTAL Inferred 577.7 0.23 44 1,325,400 25,700 Total 1,276.3 0.24 47 3,032,500 60,600",
+   "quarterly_confirmation": {
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 8,
+    "quote": "released to ASX on 13 November 2023 titled",
+    "note": "Quarterly Competent Person statement: Mineral Resources extracted from the 13 November 2023 announcement; the Company is not aware of new information that materially affects it. No resource figures are printed in the quarterly."
+   }
+  },
+  "reserve": {
+   "date": "Effective 1 June 2026, reported 19 June 2026 (0.10% Cu cut-off; copper price US$4.76/lb; point of reference plant feed; Inferred excluded)",
+   "rows": [
+    {
+     "category": "Proved",
+     "mt": 156,
+     "cu_pct": 0.25,
+     "au_gpt": null,
+     "au_ppb": 26.1,
+     "ag_ppm": 1.2,
+     "mo_ppm": 61.8,
+     "cu_kt": 392,
+     "au_koz": null
+    },
+    {
+     "category": "Probable",
+     "mt": 441,
+     "cu_pct": 0.23,
+     "au_gpt": null,
+     "au_ppb": 21.6,
+     "ag_ppm": 1.2,
+     "mo_ppm": 46.2,
+     "cu_kt": 1026,
+     "au_koz": null
+    },
+    {
+     "category": "Total",
+     "mt": 597,
+     "cu_pct": 0.24,
+     "au_gpt": null,
+     "au_ppb": 22.8,
+     "ag_ppm": 1.2,
+     "mo_ppm": 50.3,
+     "cu_kt": 1418,
+     "au_koz": null
+    }
+   ],
+   "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+   "page": 12,
+   "quote": "Proved 156 0.25 392 61.8 1.2 26.1 Probable 441 0.23 1,026 46.2 1.2 21.6 Total 597 0.24 1,418 50.3 1.2 22.8",
+   "also": [
+    {
+     "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+     "page": 18,
+     "quote": "Ore Reserve reported 19 June 2026. Point of reference is plant feed. Reported at a 0.10% Cu cut-off grade and a copper price of US$4.76/lb."
+    }
+   ],
+   "discrepancy": "Table 4 on p18 prints the TOTAL Proved contained Cu as \"0.28\" (kt column); Table 1 on p12 prints 392 kt, and Table 5 on p18 shows 0.39 Mt for 2026 (0.28 Mt was the 2025 Proved figure).",
+   "quarterly_confirmation": {
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 8,
+    "quote": "released to ASX on 19 June 2026 titled",
+    "note": "Quarterly Competent Person statement: Ore Reserves extracted from the 19 June 2026 announcement; no reserve figures are printed in the quarterly."
+   }
+  },
+  "royalties_and_encumbrances": [
+   {
+    "what": "0.75% net smelter return royalty over the Caravel Copper Project sold to Regal Resources Royalties Fund for A$15,000,000 under the Second Royalty Deed dated 12 June 2026; carried as Royalties payable A$15,000,000; payments contingent on production",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 29
+   },
+   {
+    "what": "Regal Loan Facility A$15,000,000 (drawn 31 July 2025), 10% p.a. compounded quarterly and capitalised, maturity extended to 31 March 2028; Company must elect by 31 December 2026 to repay in cash or convert the loan balance to a further 0.75% NSR royalty (if converted, Regal would hold this in addition to the June 2026 0.75% NSR; the combined figure is not stated in the document)",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 58
+   },
+   {
+    "what": "Security: general security deed over company assets in favour of Regal",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 58
+   },
+   {
+    "what": "Regal retains an ongoing first right to participate in any future royalty or stream financing, regardless of repayment method",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 59
+   },
+   {
+    "what": "Commitment to pay Regal the 0.75% NSR royalty on future production; amount cannot be reliably estimated",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 72
+   },
+   {
+    "what": "Discussions with precious-metals streamers are ongoing (potential future stream)",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 12
+   },
+   {
+    "what": "Non-binding MOU with Kutch Copper (Adani Enterprises subsidiary) for possible life-of-mine offtake of up to 100% of copper concentrate and possible investment (not binding)",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 12
+   },
+   {
+    "what": "Retention licence R70/60 held at 80% interest (all other listed tenements 100%), interest to be confirmed",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 23
+   },
+   {
+    "what": "Water extraction licence obligations under the Dalmeny Option Agreement: prescribed work program A$665,670 for each of FY2027 and FY2028",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 71
+   },
+   {
+    "what": "Land purchase option (Land Acquisition Agreement; counterparty surname omitted): A$250,000 cash plus 10,000,000 unlisted options at $0.42 expiring 23 December 2030",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "page": 50
+   },
+   {
+    "what": "Quarterly describes the Regal facility as one secured loan facility, fully drawn, with lender 'Regal Royalties No.4 Pty Limited' (the annual report names the lender 'Regal Resources Royalties Fund'); 10% pa capitalised quarterly; maturity 31 March 2028; balance A$16.833 million at 30 September 2026",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 13
+   },
+   {
+    "what": "Engagement continues under the non-binding MOU with Adani Enterprises (investment collaboration and life-of-mine offtake of up to 100% of copper concentrate); the annual report names the counterparty as Kutch Copper Limited, a subsidiary of Adani Enterprises Limited (AR p28)",
+    "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+    "page": 6
+   }
+  ],
+  "notes": "[Annual report; pages are AR pages] Going concern: the financial statements and BDO's audit report flag a material uncertainty that may cast significant doubt on the Group's ability to continue as a going concern (pp48, 76). Net liabilities (deficiency in equity) of A$(8,398,326) at 30 June 2026 (p44); working capital A$19,312,982 (p47). Net loss A$20,325,146 for FY2026 (p43). Non-binding letters of interest from Finnvera and KfW IPEX-Bank for up to US$220 million of Finnvera-backed senior debt (pp6, 12). Directors' report signed and financial report authorised 25 September 2026 (pp41, 47); ASX additional information is as at 1 October 2026 (pp80-82), which uses a price of $0.25 per security for the unmarketable-parcel calculation (p81). Mine plan: Bindi developed first in stages, Dasher about 15 years later; DFS mining schedule draws on Inferred Resources in later years (p10). Resource tonnage shown as 1,277 Mt and grade 0.245% Cu in the p19 chart versus 1,276.3 Mt and 0.24% Cu in Table 2 (p16). Land-option expiry is printed as 19/12/2030 on p32 but 23/12/2030 on pp28, 50, 70 and 81. [September 2026 quarterly; pages are quarterly pages] Released 30 October 2026 (p1). Operating cash outflow A$3,679k including exploration and evaluation A$3,231k; investing A$3k; financing A$1,500k (GST); 5B estimated quarters of funding 4.6 (pp10-13). Related-party payments A$241k (p12). DFS mining component completed by Mining Plus; conventional open pit, staged Bindi then Dasher (p1-2). The DFS was based on an owner-operated model while contractor and owner options are evaluated (p3). Non-binding two-year Thiess MOU, 21 September 2026 (p3). No substantive mining production or development activities (p7).",
+  "missing": "[Annual report] No study economics in this report: NPV, discount rate, tax basis, IRR, capex, price deck, FX, mine life, annual production and payback are all absent (company states none is reported, p10; economic case to come with the DFS, p13). No copper-equivalent grade or formula; the resource is reported separately for Cu, Mo, Au and Ag. No lease liabilities disclosed. Au/Ag not reported for Measured separately or for Opie. Reserve contained Au (oz) not printed. No weighted average exercise price printed for the post-period option set (37.3m options). [September 2026 quarterly] No study economics (DFS unreleased), no decision on the Regal repay-or-convert election, no new resource or reserve figures, no lease liabilities, and no weighted average exercise price for the 37.3m options.",
+  "conflicts_with_annual_report": [
+   {
+    "what": "Shares on issue: quarterly 558,762,518 at 30 September 2026 versus annual report 558,762,558 at 30 June 2026 and 1 October 2026, although no shares were issued in the quarter (difference 40 shares)",
+    "refs": [
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 6,
+      "quote": "558,762,518 shares on issue;"
+     },
+     {
+      "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+      "page": 80,
+      "quote": "Total issued capital 558,762,558 100.00%"
+     }
+    ]
+   },
+   {
+    "what": "Lender name: quarterly 'Regal Royalties No.4 Pty Limited' versus annual report 'Regal Resources Royalties Fund'",
+    "refs": [
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 13,
+      "quote": "Lender: Regal Royalties No.4 Pty Limited"
+     },
+     {
+      "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+      "page": 58,
+      "quote": "On 31 July 2025 the Group drew a loan of $15,000,000 from Regal Resources Royalties Fund"
+     }
+    ]
+   },
+   {
+    "what": "Mining model: quarterly says the DFS was based on an owner-operated model (contractor and owner options under evaluation); the annual report says the Company intends to use a contractor for pre-strip and early mining, then move to owner operation",
+    "refs": [
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 3,
+      "quote": "The DFS was based on an owner-operated model."
+     },
+     {
+      "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+      "page": 10,
+      "quote": "The Company intends to use a contractor for pre-strip and the early years of mining, then move to owner operation."
+     }
+    ]
+   },
+   {
+    "what": "Expiry of the 10,000,000 $0.42 options: 19 December 2030 in the quarterly (and AR p32) versus 23 December 2030 on AR pp28, 50, 70 and 81",
+    "refs": [
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 6,
+      "quote": "10,000,000 unlisted options exercisable at $0.42 and expiring 19 December 2030;"
+     }
+    ]
+   },
+   {
+    "what": "4 September 2026 options: issued 'to employees' (quarterly) versus 'to an employee' (annual report p30)",
+    "refs": [
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 6,
+      "quote": "issued 1,000,000 unlisted options to employees"
+     }
+    ]
+   },
+   {
+    "what": "Resolved rather than conflicting: the 1,000,000 performance rights expired on 30 September 2026 (the annual report did not say whether they lapsed); the A$1.5m GST payable at 30 June was remitted in the quarter",
+    "refs": [
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 6,
+      "quote": "1,000,000 performance rights expired on 30 September 2026."
+     }
+    ]
+   },
+   {
+    "what": "Consistent: 30 June cash A$21,973k (AR) equals the 5B opening balance; the 30 September loan balance A$16.833m equals the 30 June contractual balance plus one quarter's capitalised interest at 10% pa (derived); both documents give Q4 2026 for the DFS",
+    "refs": [
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 11,
+      "quote": "Cash and cash equivalents at beginning of 21,973 21,973"
+     }
+    ]
+   }
+  ],
+  "internal_inconsistencies": [
+   {
+    "what": "Adani MOU announcement date: 7 November 2025 on p6 versus 6 November 2025 in the previous-disclosure list on p8",
+    "refs": [
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 6,
+      "quote": "(see ASX Announcement dated 7 November 2025)"
+     },
+     {
+      "doc": "Comps_CVV_Quarterly_CaravelMinerals_Sep2026.pdf",
+      "page": 8,
+      "quote": "6 November 2025 “Caravel Minerals Signs MOU with Adani”"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ticker": "ASX: HCH",
+  "company": "Hot Chili Limited",
+  "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+  "docs": [
+   "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+   "Comps_HCH_Quarterly_HotChili_Sep2026.pdf"
+  ],
+  "doc_details": [
+   {
+    "file": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "kind": "Annual report FY2026 (carried over from comps_E.json)",
+    "period_end": "2026-06-30",
+    "dated": "Directors' report 29 September 2026; shareholder information as at 21 September 2026",
+    "page_numbering": "'page' is the PDF page; printed page = PDF page minus 2 (given as printed_page)"
+   },
+   {
+    "file": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "kind": "Quarterly report with Appendix 5B",
+    "period_end": "2026-09-30",
+    "dated": "Release date 30 October 2026",
+    "page_numbering": "PDF page = printed page ('Page X of 32')"
+   }
+  ],
+  "doc_note": "'doc' is the annual report carried over from comps_E.json; every cited entry names its own 'doc'; 'docs' lists all files read.",
+  "report_period_end": "2026-09-30",
+  "currency": "AUD",
+  "page_numbering": "All 'page' values are PDF page numbers. Annual report: \"page\" is the PDF page; the printed page number is PDF page minus 2 (e.g. PDF 69 = printed 67). Quarterly: PDF page equals the printed 'Page X of 32'.",
+  "other_listings": "TSXV: HCH; OTCQX: HHLKF (PDF p97)",
+  "project": "Costa Fuego copper-gold project (Productora, Cortadera, San Antonio and the La Verde discovery), plus Huasco Water",
+  "country": "Chile (coastal range, Huasco Valley; Productora hub near Vallenar per Figure 4 map)",
+  "ownership_pct": {
+   "v": null,
+   "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+   "page": 93,
+   "printed_page": 91,
+   "quote": "Note. Sociedad Minera El Aguila SpA (“SMEA”) is subsidiary company - 80% owned by Hot Chili Limited, 20% owned by CMP (Compañía Minera del Pacífico)",
+   "components": [
+    {
+     "part": "Productora tenements (held by SMEA)",
+     "pct": 80,
+     "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+     "page": 93,
+     "note": "CMP holds the other 20% of SMEA and of Aguas para El Huasco SpA (pp82, 85)"
+    },
+    {
+     "part": "Cortadera tenements (held by Sociedad Minera La Frontera SpA)",
+     "pct": 100,
+     "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+     "page": 90,
+     "quote": "Note. Sociedad Minera La Frontera SpA is a 100% owned subsidiary company of Hot Chili Limited"
+    },
+    {
+     "part": "Domeyko, El Fuego / San Antonio and Cordillera tenements",
+     "pct": 100,
+     "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+     "page": 94,
+     "note": "Shown as 100% Frontera SpA, mostly in the \"% Earning\" column under purchase option agreements (pp94-96)"
+    },
+    {
+     "part": "Option-earned projects generally",
+     "pct": "90 to 100",
+     "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+     "page": 68,
+     "quote": "The mining rights (which vary between 90% to 100%) of the various projects undertaken by Hot Chili will be transferred upon satisfaction of the option payments committed as at year end"
+    },
+    {
+     "part": "La Verde",
+     "pct": null,
+     "page": null,
+     "note": "No La Verde tenements or ownership percentage are listed in this document"
+    },
+    {
+     "part": "San Antonio (after option exercise)",
+     "pct": 100,
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 21,
+     "quote": "In September 2026, Frontera SpA exercised the San Antonio Purchase Option Agreement.",
+     "note": "The quarterly's San Antonio tenement table places 100% Frontera SpA under 'HCH % Held' (Q pp21-22) and p15 says La Frontera acquired ownership of 30 mining concessions. The quarterly's resource and reserve footnotes (pp26-27) still describe San Antonio as held under an option to earn 100%."
+    }
+   ],
+   "note": "The document gives no single attributable ownership figure for Costa Fuego.",
+   "quarterly_note": "The quarterly's resource and reserve footnotes give the same structure: Productora 100% owned by SMEA (80% Hot Chili / 20% CMP); Cortadera 100% through Frontera; figures reported on a 100% basis (pp26-27). No La Verde tenements are listed in the quarterly either."
+  },
+  "shares_on_issue": [
+   {
+    "v_m": 202.686033,
+    "date": "2026-06-30",
+    "what": "Ordinary fully paid shares at 30 June 2026",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 69,
+    "quote": "Ordinary shares – fully paid 202,686,033 347,247,758 151,606,305 297,649,862",
+    "printed_page": 67
+   },
+   {
+    "v_m": 202.901656,
+    "date": "2026-09-21",
+    "what": "Total units on issue per shareholder information. Increase of 215,623 equals the rights exercised on 14 July 2026 (161,059 + 16,106) and 7 August 2026 (32,500 + 5,958)",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 86,
+    "quote": "Total Units on Issue 202,901,656 100",
+    "printed_page": 84
+   },
+   {
+    "v_m": 202.901656,
+    "date": "2026-09-30",
+    "what": "Ordinary fully paid shares per the quarterly's capital structure (unchanged from 21 September 2026; no equity issued in the quarter per 5B items 3.1-3.3)",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 13,
+    "quote": "202,901,656 ordinary fully paid shares",
+    "date_note": "The capital-structure list is not itself dated; the report covers the quarter ended 30 September 2026 and was released 30 October 2026."
+   }
+  ],
+  "options_rights": {
+   "options_m": 3.126121,
+   "rights_m": 4.819996,
+   "rights_breakdown": {
+    "service_rights": 613859,
+    "performance_rights": 4206137,
+    "note": "rights_m is the sum of the two printed totals; service rights all exercisable, 56,275 performance rights exercisable; both have nil exercise price"
+   },
+   "weighted_exercise_price": 1.75,
+   "date": "2026-06-30",
+   "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+   "page": 70,
+   "printed_page": 68,
+   "quote": "1,914,000 1,212,121 - - 3,126,121 3,126,121 ... Weighted average exercise price of options on issue is $1.75 (2025: $1.50).",
+   "tranches_at_period_end": [
+    {
+     "type": "Unlisted options",
+     "number": 1914000,
+     "exercise_price": "A$1.50",
+     "expiry": "25 Jul 2026 (expired unexercised 25 July 2026)"
+    },
+    {
+     "type": "Unlisted broker options",
+     "number": 1212121,
+     "exercise_price": "A$2.145",
+     "expiry": "12 Aug 2028 (the p76 valuation table prints 11 Feb 31)"
+    }
+   ],
+   "rights_quotes": [
+    {
+     "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+     "page": 70,
+     "printed_page": 68,
+     "quote": "3,043,838 100,147 (2,530,126) - 613,859 613,859"
+    },
+    {
+     "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+     "page": 71,
+     "printed_page": 69,
+     "quote": "2,648,270 4,149,863 (458,848) (2,133,148) 4,206,137 56,275"
+    }
+   ],
+   "at_report_date_2026_09_29": {
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 31,
+    "printed_page": 29,
+    "options": 1212121,
+    "options_exercise_price": "A$2.145",
+    "options_expiry": "12 Aug 2028",
+    "service_rights": 420302,
+    "performance_rights": 4163682,
+    "quote": "There were 1,212,121 unissued ordinary shares under option as at the date of this report."
+   },
+   "at_2026_09_21": {
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 87,
+    "printed_page": 85,
+    "options": 1212121,
+    "service_rights": 320155,
+    "performance_rights": 4263829,
+    "quote": "As at 21 September 2026 there 8 holders of the 320,155 service rights on issue."
+   },
+   "inconsistency": "Rights totals after the period do not reconcile exactly: 30 June total 4,819,996 less the itemised exercises of 215,623 = 4,604,373, but p31 and p87 both total 4,583,984 (p31 states 236,016 rights exercised since year end, against the itemised 215,623 on pp28 and 84). p31 and p87 also split service versus performance rights differently, by exactly 100,147.",
+   "at_quarterly": {
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 13,
+    "date_note": "Undated list in the quarterly ended 30 September 2026 (released 30 October 2026)",
+    "options": 1212121,
+    "options_exercise_price": "AUD $2.145",
+    "options_expiry": "12 August 2028",
+    "service_rights": 420302,
+    "performance_rights": 4729457,
+    "options_m": 1.212121,
+    "rights_m": 5.149759,
+    "quote": "1,212,121 options at AUD $2.145 expiring 12 August 2028 ... 420,302 service rights ... 4,729,457 performance rights",
+    "note": "rights_m = service rights + performance rights (derived sum). Service rights equal the annual report's report-date figure (420,302, AR p31) but not the 21 September figure (320,155, AR p87). Performance rights of 4,729,457 exceed both annual-report figures (4,163,682 at AR p31; 4,263,829 at AR p87); the quarterly describes no grant."
+   }
+  },
+  "cash": [
+   {
+    "v_m": 25.185761,
+    "date": "2026-06-30",
+    "what": "Cash and cash equivalents A$24,947,836 (cash at bank A$8,840,526 + short-term deposits A$16,107,310) plus separate non-current term deposits and bonds A$237,925; total A$25,185,761 as printed in the liquidity table",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 79,
+    "printed_page": 77,
+    "quote": "Total Financial Assets 24,987,836 197,925 25,185,761 25,185,761",
+    "basis": "cash and cash equivalents plus non-current term deposits and bonds (liquidity table total)",
+    "components": [
+     {
+      "item": "Cash and cash equivalents",
+      "amount": 24947836,
+      "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+      "page": 64,
+      "printed_page": 62,
+      "quote": "Cash at bank 8,840,526 5,189,090 Short-term deposits 16,107,310 - Total Cash and Cash Equivalents 24,947,836 5,189,090"
+     },
+     {
+      "item": "Term deposits and bonds (non-current other assets)",
+      "amount": 237925,
+      "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+      "page": 66,
+      "printed_page": 64,
+      "quote": "Term deposits and bonds 237,925 240,389"
+     }
+    ]
+   },
+   {
+    "v_m": 24.947836,
+    "date": "2026-06-30",
+    "what": "Cash and cash equivalents only (cash at bank 8,840,526 + short-term deposits 16,107,310), excluding the A$237,925 non-current term deposits and bonds; equals the Appendix 5B opening balance (item 4.1, A$'000 24,948) for the September quarter",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 64,
+    "quote": "Cash at bank 8,840,526 5,189,090 Short-term deposits 16,107,310 - Total Cash and Cash Equivalents 24,947,836 5,189,090",
+    "printed_page": 62,
+    "basis": "cash and cash equivalents",
+    "also": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 29,
+      "quote": "Cash and cash equivalents at beginning of 24,948 24,948"
+     }
+    ]
+   },
+   {
+    "v_m": 29.249,
+    "date": "2026-09-30",
+    "what": "Cash and cash equivalents at end of quarter, Appendix 5B item 4.6 (A$'000 29,249). Movement: opening 24,948, operating outflow 2,605, investing inflow 6,784 (OR royalty funds net of costs 20,435 less tenements 3,371, PP&E 136 and E&E 10,144), FX +122. This settles the cash question: the annual report's 'approximately A$46 million' was a pro forma figure (30 June cash of about A$25m plus the expected OR receipt), not a quarter-end balance; 24,948 + 20,435 = 45,383 (derived, before the quarter's spending). Section 5 of the same 5B (bank 8,841 + call deposits 16,107 = 24,948, p30) repeats the 30 June balances and does not equal item 4.6. Non-current term deposits are not reported in the quarterly.",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 29,
+    "quote": "Cash and cash equivalents at end of 29,249 29,249",
+    "basis": "cash and cash equivalents (Appendix 5B item 4.6)",
+    "also": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 12,
+      "quote": "As of 30 September 2026, the Company had cash of A$29.3 million and no debt."
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 1,
+      "quote": "Strong Cash Position of A$29.3 Million following closure of OR Royalty"
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 29,
+      "quote": "Other (OR Royalty funds – net of costs) 20,435 20,435"
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 31,
+      "quote": "Estimated quarters of funding available (item 8.6 divided by 2.29"
+     }
+    ]
+   }
+  ],
+  "debt": [
+   {
+    "v_m": 0,
+    "date": "2026-06-30",
+    "what": "Borrowings: none (\"no debt\"); convertible notes: none disclosed; leases separately: lease liabilities A$428,122 (current A$141,076, non-current A$287,046; office leases, 11.0-13.0% rate). Contingent VAT refund repayment exposure A$31,893,657 and option payment commitments A$25,433,106 are not debt and not included.",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 25,
+    "printed_page": 23,
+    "quote": "As at 30 June 2026, the Company had cash of A$25 million and no debt.",
+    "basis": "borrowings (leases shown separately as components)",
+    "components": [
+     {
+      "item": "Borrowings",
+      "amount": 0,
+      "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+      "page": 78,
+      "printed_page": 76,
+      "quote": "The consolidated entity has no financial liabilities at the year-end other than normal trade and other payables incurred in the general course of business."
+     },
+     {
+      "item": "Lease liabilities",
+      "amount": 428122,
+      "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+      "page": 67,
+      "printed_page": 65,
+      "quote": "Current 141,076 133,239 Non-current 287,046 282,060 Total Lease Liabilities 428,122 415,299"
+     },
+     {
+      "item": "Convertible notes",
+      "amount": null,
+      "page": null,
+      "quote": null
+     },
+     {
+      "item": "Contingent: VAT refund payments repayable if Productora/Cortadera export targets are not met (not a recognised liability)",
+      "amount": 31893657,
+      "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+      "page": 68,
+      "printed_page": 66,
+      "quote": "Total VAT Recovered by the Group (CLP 20,206,396,535; 2025: CLP16,860,234,875) 31,893,657 27,576,885"
+     },
+     {
+      "item": "Option payment commitments to earn tenements (not recognised)",
+      "amount": 25433106,
+      "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+      "page": 68,
+      "printed_page": 66,
+      "quote": "Within one year 4,804,193 3,099,237 Later than one year but not later than five years 20,628,913 26,366,412 More than five years - - 25,433,106 29,465,649"
+     }
+    ],
+    "non_controlling_interest": {
+     "amount": 22654614,
+     "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+     "page": 54,
+     "printed_page": 52,
+     "quote": "Non-controlling interests 22 22,654,614 21,850,807",
+     "note": "CMP's 20% of SMEA / Aguas para El Huasco (book value)"
+    }
+   },
+   {
+    "v_m": 0,
+    "date": "2026-09-30",
+    "what": "No debt (narrative); Appendix 5B section 7 lists no loan, credit standby or other financing facilities. Lease liabilities are not reported in the quarterly (A$428,122 at 30 June per the annual report).",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 12,
+    "quote": "As of 30 September 2026, the Company had cash of A$29.3 million and no debt.",
+    "basis": "borrowings / financing facilities",
+    "leases": null,
+    "also": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 30,
+      "quote": "Total financing facilities - -"
+     }
+    ]
+   }
+  ],
+  "capital_after_period": [
+   {
+    "what": "Binding Amended and Restated Investment Agreement with OR Royalties Inc. (formerly Osisko): grant of an NSR royalty over the La Verde Project for a cash payment of US$15 million (approx. A$21.4 million as stated); total OR royalty consideration becomes US$30 million. Report says cash rose to approximately A$46 million following closure.",
+    "amount_m": 15,
+    "amount_currency": "USD",
+    "amount_aud_approx_m_as_stated": 21.4,
+    "date": "2026-07-07 (executed); closing stated as shortly after year end",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 84,
+    "printed_page": 82,
+    "quote": "On 7 July 2026, the Company announced the execution of a binding Amended and Restated Investment Agreement (‘the A&R Investment Agreement’) with OR Royalties Inc., formerly Osisko Gold Royalties Ltd (‘OR’) pursuant to which the Company has agreed to grant to OR a Net Smelter Return (‘NSR’) royalty on the Company’s La Verde Project, as part of the broader Costa Fuego Cu-Au Project (‘Costa Fuego’ or ‘the Project’), in consideration for cash payment of US$15 million.",
+    "also": [
+     {
+      "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+      "page": 9,
+      "printed_page": 7,
+      "quote": "30 June 2026 cash position of A$25 million and no debt, increasing to approximately A$46 million following closure of the OR transaction."
+     }
+    ],
+    "status_at_quarterly": "Completed during the September quarter: net proceeds A$20.4 million after transaction costs (Appendix 5B item 2.5: A$'000 20,435); see the completion entry below."
+   },
+   {
+    "what": "161,059 vested service rights and 16,106 vested performance rights exercised (nil exercise price; shares issued, no cash)",
+    "amount_m": null,
+    "securities": 177165,
+    "date": "2026-07-14",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 84,
+    "printed_page": 82,
+    "quote": "On 14 July 2026, 161,059 vested Service Rights and 16,106 vested Performance Rights were exercised."
+   },
+   {
+    "what": "1,914,000 options (A$1.50) expired without exercise or conversion",
+    "amount_m": null,
+    "securities": -1914000,
+    "date": "2026-07-25",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 84,
+    "printed_page": 82,
+    "quote": "On 25 July 2026, 1,914,000 Options expired without exercise or conversion."
+   },
+   {
+    "what": "32,500 vested service rights and 5,958 vested performance rights exercised (nil exercise price; shares issued, no cash)",
+    "amount_m": null,
+    "securities": 38458,
+    "date": "2026-08-07",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 84,
+    "printed_page": 82,
+    "quote": "On 7 August 2026, 32,500 vested Service Rights and 5,958 vested Performance Rights were exercised."
+   },
+   {
+    "what": "Directors' report total of rights exercised since year end (differs from the itemised 215,623)",
+    "amount_m": null,
+    "securities": 236016,
+    "date": "to 2026-09-29",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 31,
+    "printed_page": 29,
+    "quote": "A total of 236,016 unlisted rights have been exercised since the end of the financial year."
+   },
+   {
+    "what": "Option payments falling due after period end under tenement purchase option agreements (cash outflows, not confirmed as paid in the document): US$2,000,000 by 30 September 2026 to exercise the El Fuego Option; US$1,000,000 by 25 October 2026 (Dominoceros); US$100,000 by 14 November 2026 (Cordillera)",
+    "amount_m": null,
+    "date": "2026-09-30 / 2026-10-25 / 2026-11-14",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 96,
+    "printed_page": 94,
+    "quote": "US$2,000,000 payable by September 30th 2026 to exercise the El Fuego Option.",
+    "status_at_quarterly": "The US$2,000,000 exercise payment was made: the San Antonio Purchase Option Agreement was exercised in September 2026 (see the entry below). The Dominoceros (US$1,000,000 by 25 October 2026) and Cordillera (US$100,000 by 14 November 2026) payments are still shown as payable in the quarterly's tenement schedule (pp20, 22); whether they were paid after 30 September is not stated."
+   },
+   {
+    "what": "OR Royalty Amendment Agreement completed during the quarter: net proceeds A$20.4 million after transaction costs from the additional US$15 million royalty investment; total consideration under the OR royalty US$30 million; OR's royalty extended to the La Verde Project; updated change-of-control buy-back provision",
+    "amount_m": 20.435,
+    "amount_currency": "AUD",
+    "gross_amount_m": 15,
+    "gross_currency": "USD",
+    "date": "2026-07-01 to 2026-09-30 (completion date not stated; agreement announced 7 July 2026)",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 12,
+    "quote": "receiving net proceeds of A$20.4 million, after transaction costs, from the additional US$15 million royalty investment.",
+    "also": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 29,
+      "quote": "Other (OR Royalty funds – net of costs) 20,435 20,435"
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 12,
+      "quote": "The transaction brings total consideration received under the OR royalty arrangement to US$30 million and expands OR’s royalty interest to include the La Verde Project."
+     }
+    ],
+    "note": "The annual report described the payment as approximately A$21.4 million; the net receipt was A$20.4 million (the quarterly does not split transaction costs from exchange-rate effects)."
+   },
+   {
+    "what": "San Antonio Purchase Option Agreement exercised in September 2026 by Sociedad Minera La Frontera SpA (100% subsidiary), acquiring ownership of 30 mining concessions; tenement payments of A$3.4 million in the quarter related mostly to the US$2 million exercise payment; USD 4,400,000 paid in total; two further conditional payments of USD 2,000,000 each to be paid by 31 December 2030 under certain conditions",
+    "amount_m": 2.0,
+    "amount_currency": "USD",
+    "date": "2026-09",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 21,
+    "quote": "In September 2026, Frontera SpA exercised the San Antonio Purchase Option Agreement.",
+    "also": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 15,
+      "quote": "exercised the option granted under the San Antonio Purchase Option Agreement, thereby acquiring ownership of 30 mining concessions."
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 12,
+      "quote": "payments for tenements of A$3.4 million relating mostly to the payment of the San Antonio Purchase Option Agreement for US$2 million"
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 28,
+      "quote": "(b) tenements (3,371) (3,371)"
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 21,
+      "quote": "USD 4,400,000 already paid."
+     }
+    ]
+   },
+   {
+    "what": "No equity issued and no borrowings in the September quarter (Appendix 5B financing activities nil)",
+    "amount_m": 0,
+    "date": "2026-07-01 to 2026-09-30",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 29,
+    "quote": "Proceeds from borrowings - -"
+   },
+   {
+    "what": "Performance rights on issue are 4,729,457 in the quarterly versus 4,263,829 at 21 September 2026 (AR p87): a difference of 465,628 (derived). The quarterly does not describe a grant, so the cause is not stated.",
+    "amount_m": null,
+    "date": "2026-09-21 to quarterly report",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 13,
+    "quote": "4,729,457 performance rights"
+   },
+   {
+    "what": "Option payments still shown as payable after the period in the quarterly's tenement schedule: Dominoceros US$1,000,000 by 25 October 2026 (then US$6,890,000 by 25 October 2027); Cordillera US$100,000 by 14 November 2026; Domeyko US$200,000 by 19 April 2027",
+    "amount_m": null,
+    "date": "2026-10-25 / 2026-11-14 / 2027-04-19",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 20,
+    "quote": "US$1,000,000 payable by October 25th 2026",
+    "also": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 22,
+      "quote": "US$100,000 payable by November 14th 2026"
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 20,
+      "quote": "US$200,000 payable by April 19th 2027"
+     }
+    ]
+   }
+  ],
+  "capital_events": [
+   {
+    "what": "Binding Amended and Restated Investment Agreement with OR Royalties Inc. (formerly Osisko): grant of an NSR royalty over the La Verde Project for a cash payment of US$15 million (approx. A$21.4 million as stated); total OR royalty consideration becomes US$30 million. Report says cash rose to approximately A$46 million following closure.",
+    "amount_m": 15,
+    "amount_currency": "USD",
+    "amount_aud_approx_m_as_stated": 21.4,
+    "date": "2026-07-07 (executed); closing stated as shortly after year end",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 84,
+    "printed_page": 82,
+    "quote": "On 7 July 2026, the Company announced the execution of a binding Amended and Restated Investment Agreement (‘the A&R Investment Agreement’) with OR Royalties Inc., formerly Osisko Gold Royalties Ltd (‘OR’) pursuant to which the Company has agreed to grant to OR a Net Smelter Return (‘NSR’) royalty on the Company’s La Verde Project, as part of the broader Costa Fuego Cu-Au Project (‘Costa Fuego’ or ‘the Project’), in consideration for cash payment of US$15 million.",
+    "also": [
+     {
+      "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+      "page": 9,
+      "printed_page": 7,
+      "quote": "30 June 2026 cash position of A$25 million and no debt, increasing to approximately A$46 million following closure of the OR transaction."
+     }
+    ],
+    "status_at_quarterly": "Completed during the September quarter: net proceeds A$20.4 million after transaction costs (Appendix 5B item 2.5: A$'000 20,435); see the completion entry below."
+   },
+   {
+    "what": "161,059 vested service rights and 16,106 vested performance rights exercised (nil exercise price; shares issued, no cash)",
+    "amount_m": null,
+    "securities": 177165,
+    "date": "2026-07-14",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 84,
+    "printed_page": 82,
+    "quote": "On 14 July 2026, 161,059 vested Service Rights and 16,106 vested Performance Rights were exercised."
+   },
+   {
+    "what": "1,914,000 options (A$1.50) expired without exercise or conversion",
+    "amount_m": null,
+    "securities": -1914000,
+    "date": "2026-07-25",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 84,
+    "printed_page": 82,
+    "quote": "On 25 July 2026, 1,914,000 Options expired without exercise or conversion."
+   },
+   {
+    "what": "32,500 vested service rights and 5,958 vested performance rights exercised (nil exercise price; shares issued, no cash)",
+    "amount_m": null,
+    "securities": 38458,
+    "date": "2026-08-07",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 84,
+    "printed_page": 82,
+    "quote": "On 7 August 2026, 32,500 vested Service Rights and 5,958 vested Performance Rights were exercised."
+   },
+   {
+    "what": "Directors' report total of rights exercised since year end (differs from the itemised 215,623)",
+    "amount_m": null,
+    "securities": 236016,
+    "date": "to 2026-09-29",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 31,
+    "printed_page": 29,
+    "quote": "A total of 236,016 unlisted rights have been exercised since the end of the financial year."
+   },
+   {
+    "what": "Option payments falling due after period end under tenement purchase option agreements (cash outflows, not confirmed as paid in the document): US$2,000,000 by 30 September 2026 to exercise the El Fuego Option; US$1,000,000 by 25 October 2026 (Dominoceros); US$100,000 by 14 November 2026 (Cordillera)",
+    "amount_m": null,
+    "date": "2026-09-30 / 2026-10-25 / 2026-11-14",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 96,
+    "printed_page": 94,
+    "quote": "US$2,000,000 payable by September 30th 2026 to exercise the El Fuego Option.",
+    "status_at_quarterly": "The US$2,000,000 exercise payment was made: the San Antonio Purchase Option Agreement was exercised in September 2026 (see the entry below). The Dominoceros (US$1,000,000 by 25 October 2026) and Cordillera (US$100,000 by 14 November 2026) payments are still shown as payable in the quarterly's tenement schedule (pp20, 22); whether they were paid after 30 September is not stated."
+   },
+   {
+    "what": "OR Royalty Amendment Agreement completed during the quarter: net proceeds A$20.4 million after transaction costs from the additional US$15 million royalty investment; total consideration under the OR royalty US$30 million; OR's royalty extended to the La Verde Project; updated change-of-control buy-back provision",
+    "amount_m": 20.435,
+    "amount_currency": "AUD",
+    "gross_amount_m": 15,
+    "gross_currency": "USD",
+    "date": "2026-07-01 to 2026-09-30 (completion date not stated; agreement announced 7 July 2026)",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 12,
+    "quote": "receiving net proceeds of A$20.4 million, after transaction costs, from the additional US$15 million royalty investment.",
+    "also": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 29,
+      "quote": "Other (OR Royalty funds – net of costs) 20,435 20,435"
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 12,
+      "quote": "The transaction brings total consideration received under the OR royalty arrangement to US$30 million and expands OR’s royalty interest to include the La Verde Project."
+     }
+    ],
+    "note": "The annual report described the payment as approximately A$21.4 million; the net receipt was A$20.4 million (the quarterly does not split transaction costs from exchange-rate effects)."
+   },
+   {
+    "what": "San Antonio Purchase Option Agreement exercised in September 2026 by Sociedad Minera La Frontera SpA (100% subsidiary), acquiring ownership of 30 mining concessions; tenement payments of A$3.4 million in the quarter related mostly to the US$2 million exercise payment; USD 4,400,000 paid in total; two further conditional payments of USD 2,000,000 each to be paid by 31 December 2030 under certain conditions",
+    "amount_m": 2.0,
+    "amount_currency": "USD",
+    "date": "2026-09",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 21,
+    "quote": "In September 2026, Frontera SpA exercised the San Antonio Purchase Option Agreement.",
+    "also": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 15,
+      "quote": "exercised the option granted under the San Antonio Purchase Option Agreement, thereby acquiring ownership of 30 mining concessions."
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 12,
+      "quote": "payments for tenements of A$3.4 million relating mostly to the payment of the San Antonio Purchase Option Agreement for US$2 million"
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 28,
+      "quote": "(b) tenements (3,371) (3,371)"
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 21,
+      "quote": "USD 4,400,000 already paid."
+     }
+    ]
+   },
+   {
+    "what": "No equity issued and no borrowings in the September quarter (Appendix 5B financing activities nil)",
+    "amount_m": 0,
+    "date": "2026-07-01 to 2026-09-30",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 29,
+    "quote": "Proceeds from borrowings - -"
+   },
+   {
+    "what": "Performance rights on issue are 4,729,457 in the quarterly versus 4,263,829 at 21 September 2026 (AR p87): a difference of 465,628 (derived). The quarterly does not describe a grant, so the cause is not stated.",
+    "amount_m": null,
+    "date": "2026-09-21 to quarterly report",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 13,
+    "quote": "4,729,457 performance rights"
+   },
+   {
+    "what": "Option payments still shown as payable after the period in the quarterly's tenement schedule: Dominoceros US$1,000,000 by 25 October 2026 (then US$6,890,000 by 25 October 2027); Cordillera US$100,000 by 14 November 2026; Domeyko US$200,000 by 19 April 2027",
+    "amount_m": null,
+    "date": "2026-10-25 / 2026-11-14 / 2027-04-19",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 20,
+    "quote": "US$1,000,000 payable by October 25th 2026",
+    "also": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 22,
+      "quote": "US$100,000 payable by November 14th 2026"
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 20,
+      "quote": "US$200,000 payable by April 19th 2027"
+     }
+    ]
+   }
+  ],
+  "study": {
+   "type": "PFS",
+   "date": "Effective 27 March 2025 (released 27 March 2025; NI 43-101 Technical Report dated 9 May 2025, compiled by Wood Australia Pty Ltd)",
+   "npv_m": null,
+   "npv_currency": null,
+   "rate_pct": null,
+   "tax": null,
+   "real_or_nominal": null,
+   "irr_pct": null,
+   "capex_m": null,
+   "capex_currency": null,
+   "prices": null,
+   "fx": null,
+   "mine_life_years": null,
+   "annual_production": null,
+   "payback": null,
+   "basis_100pct": null,
+   "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+   "page": 20,
+   "printed_page": 18,
+   "quote": "“Costa Fuego Project, Chile, Preliminary Feasibility Study NI 43-101 Technical Report” dated 9 May 2025 with an effective date of 27 March 2025",
+   "also": [
+    {
+     "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+     "page": 12,
+     "printed_page": 10,
+     "quote": "A higher-grade starter pit has the potential to significantly reduce payback and positively impact the key financial metrics of Hot Chili’s March 2025 Pre-Feasibility Study."
+    },
+    {
+     "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+     "page": 22,
+     "printed_page": 20,
+     "quote": "All amounts in this report are in U.S. dollars unless otherwise noted."
+    },
+    {
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 2,
+     "quote": "Of the Mineral Resources scheduled for extraction in the PFS production plan, more than 99% are classified as Indicated, with the remaining <1% as Inferred."
+    },
+    {
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 23,
+     "quote": "“Costa Fuego Project, Chile, Preliminary Feasibility Study NI 43- 101 Technical Report” dated May 9 2025 with an effective date of March 27 2025"
+    }
+   ],
+   "note": "The report cites the 2025 PFS as the basis of its technical information but prints none of its economic results (no NPV, IRR, capex, prices, mine life or production).",
+   "funding_requirement": {
+    "v_m": 1270,
+    "currency": "USD",
+    "what": "Funding to reach DFS, construction and production per the PFS, including pre-production and working capital and assumed financing charges (printed as US$1.27 Billion)",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 2,
+    "quote": "funding in the order of US$1.27 Billion will be required, including pre-production and working capital and assumed financing charges."
+   },
+   "quarterly_note": "The quarterly also prints no PFS NPV, IRR, capex, price deck, mine life or production. It gives only the funding requirement above and the Ore Reserve price deck (US$4.30/lb Cu, US$2,280/oz Au, US$27/oz Ag, US$20/lb Mo; p27), which is not stated to be the PFS economic price deck."
+  },
+  "later_study_status": "Annual report (pages are AR PDF pages): Revised Pre-Feasibility Study (PFS2) workstreams commenced May 2026, incorporating La Verde and assessing a large open-pit scenario at Cortadera instead of the open-pit plus block-cave plan (PDF p18 / printed 16). A maiden La Verde Mineral Resource Estimate is expected later in calendar 2026, followed by PFS2 (pp6, 8, 17). Formal submission of the Costa Fuego EIA (EIA 1B, Stage 1) is targeted for Q2 CY2027 (pp8, 17); the Huasco Water EIA (EIA 1A) is on schedule for end of 2026 (p9). Ausenco was appointed lead engineer to progress the Feasibility Study (p18), and a Feasibility Study is planned after PFS2 to position for a final investment decision (p28). No release date is given for PFS2. | Quarterly (pages are quarterly pages): the maiden La Verde MRE, revised Costa Fuego PFS and EIA submission preparation remained on track (p1); Phase 2 La Verde drilling complete after more than 40,000 m (p1); La Verde geotechnical workstreams completed; a large open-pit scenario at Cortadera as an alternative to the open-pit plus block-cave plan is being finalised (p5); Q2 2027 submission remains on track for both EIAs, EIA 1A (Huasco Water) and EIA 1B (Costa Fuego) (p5). No release date for the revised PFS.",
+  "later_study_updates": [
+   {
+    "date": "2026-07-01 to 2026-09-30",
+    "what": "La Verde MRE, revised PFS and EIA preparation on track",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 1,
+    "quote": "The maiden La Verde MRE, revised Costa Fuego PFS and preparation of the EIA submission remained on track"
+   },
+   {
+    "date": "Q2 2027 (target)",
+    "what": "EIA submission timing for both EIA 1A (Huasco Water) and EIA 1B (Costa Fuego)",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 5,
+    "quote": "The Q2 2027 submission remains on track for both EIAs."
+   },
+   {
+    "date": "2026-07-01 to 2026-09-30",
+    "what": "Cortadera large open-pit scenario being finalised",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 5,
+    "quote": "The potential development of a large open-pit mining scenario at Cortadera as an alternative to the previously defined open-pit and underground block cave operation for the later years of Costa Fuego’s mine plan is also being finalised."
+   }
+  ],
+  "resource": {
+   "date": "Effective 26 February 2024 (previously reported in the 2024 PEA; the quarterly says no new information materially affects it)",
+   "cutoff": "0.20% CuEq for open-pit resources (Cortadera, Productora, Alice, San Antonio); 0.27% CuEq for underground resources at Cortadera",
+   "inclusive_of_reserves": true,
+   "basis": "100% basis; combines Cortadera, Productora, Alice and San Antonio (La Verde has no resource yet)",
+   "units_note": "Printed units: Mt; CuEq %, Cu %, Au g/t, Ag g/t, Mo ppm; contained Copper Eq and Copper in tonnes (cueq_t, cu_t), Gold and Silver in ounces (au_oz, ag_oz), Molybdenum in tonnes (mo_t). cueq_kt, cu_kt and au_koz are the printed tonnes or ounces divided by 1,000 (exact). No Measured category is printed: 'M+I Total' equals Indicated in every group, so do not add the M+I Total rows to the Indicated rows.",
+   "source": "The table is an embedded image on PDF page 26 (not in the text layer); values were transcribed from the image at native resolution. Only the heading and footnotes are text-checkable. Open pit + underground = total for tonnes and all contained metal (checked).",
+   "rows": [
+    {
+     "group": "Open pit (+0.20% CuEq)",
+     "category": "Indicated",
+     "mt": 736,
+     "cueq_pct": 0.46,
+     "cu_pct": 0.37,
+     "au_gpt": 0.11,
+     "ag_gpt": 0.5,
+     "mo_ppm": 85,
+     "cueq_t": 3370000,
+     "cueq_kt": 3370.0,
+     "cu_t": 2720000,
+     "cu_kt": 2720.0,
+     "au_oz": 2480000,
+     "au_koz": 2480.0,
+     "ag_oz": 11700000,
+     "mo_t": 62800
+    },
+    {
+     "group": "Open pit (+0.20% CuEq)",
+     "category": "M+I Total",
+     "mt": 736,
+     "cueq_pct": 0.46,
+     "cu_pct": 0.37,
+     "au_gpt": 0.11,
+     "ag_gpt": 0.5,
+     "mo_ppm": 85,
+     "cueq_t": 3370000,
+     "cueq_kt": 3370.0,
+     "cu_t": 2720000,
+     "cu_kt": 2720.0,
+     "au_oz": 2480000,
+     "au_koz": 2480.0,
+     "ag_oz": 11700000,
+     "mo_t": 62800
+    },
+    {
+     "group": "Open pit (+0.20% CuEq)",
+     "category": "Inferred",
+     "mt": 170,
+     "cueq_pct": 0.3,
+     "cu_pct": 0.25,
+     "au_gpt": 0.06,
+     "ag_gpt": 0.36,
+     "mo_ppm": 65,
+     "cueq_t": 520000,
+     "cueq_kt": 520.0,
+     "cu_t": 420000,
+     "cu_kt": 420.0,
+     "au_oz": 340000,
+     "au_koz": 340.0,
+     "ag_oz": 1900000,
+     "mo_t": 11000
+    },
+    {
+     "group": "Underground (+0.27% CuEq)",
+     "category": "Indicated",
+     "mt": 62,
+     "cueq_pct": 0.39,
+     "cu_pct": 0.31,
+     "au_gpt": 0.08,
+     "ag_gpt": 0.55,
+     "mo_ppm": 85,
+     "cueq_t": 250000,
+     "cueq_kt": 250.0,
+     "cu_t": 190000,
+     "cu_kt": 190.0,
+     "au_oz": 160000,
+     "au_koz": 160.0,
+     "ag_oz": 1100000,
+     "mo_t": 5300
+    },
+    {
+     "group": "Underground (+0.27% CuEq)",
+     "category": "M+I Total",
+     "mt": 62,
+     "cueq_pct": 0.39,
+     "cu_pct": 0.31,
+     "au_gpt": 0.08,
+     "ag_gpt": 0.55,
+     "mo_ppm": 85,
+     "cueq_t": 250000,
+     "cueq_kt": 250.0,
+     "cu_t": 190000,
+     "cu_kt": 190.0,
+     "au_oz": 160000,
+     "au_koz": 160.0,
+     "ag_oz": 1100000,
+     "mo_t": 5300
+    },
+    {
+     "group": "Underground (+0.27% CuEq)",
+     "category": "Inferred",
+     "mt": 33,
+     "cueq_pct": 0.35,
+     "cu_pct": 0.29,
+     "au_gpt": 0.07,
+     "ag_gpt": 0.41,
+     "mo_ppm": 46,
+     "cueq_t": 120000,
+     "cueq_kt": 120.0,
+     "cu_t": 96000,
+     "cu_kt": 96.0,
+     "au_oz": 76000,
+     "au_koz": 76.0,
+     "ag_oz": 430000,
+     "mo_t": 1500
+    },
+    {
+     "group": "Total (+0.20% CuEq OP, 0.27% CuEq UG)",
+     "category": "Indicated",
+     "mt": 798,
+     "cueq_pct": 0.45,
+     "cu_pct": 0.37,
+     "au_gpt": 0.1,
+     "ag_gpt": 0.5,
+     "mo_ppm": 85,
+     "cueq_t": 3620000,
+     "cueq_kt": 3620.0,
+     "cu_t": 2910000,
+     "cu_kt": 2910.0,
+     "au_oz": 2640000,
+     "au_koz": 2640.0,
+     "ag_oz": 12800000,
+     "mo_t": 68100
+    },
+    {
+     "group": "Total (+0.20% CuEq OP, 0.27% CuEq UG)",
+     "category": "M+I Total",
+     "mt": 798,
+     "cueq_pct": 0.45,
+     "cu_pct": 0.37,
+     "au_gpt": 0.1,
+     "ag_gpt": 0.5,
+     "mo_ppm": 85,
+     "cueq_t": 3620000,
+     "cueq_kt": 3620.0,
+     "cu_t": 2910000,
+     "cu_kt": 2910.0,
+     "au_oz": 2640000,
+     "au_koz": 2640.0,
+     "ag_oz": 12800000,
+     "mo_t": 68100
+    },
+    {
+     "group": "Total (+0.20% CuEq OP, 0.27% CuEq UG)",
+     "category": "Inferred",
+     "mt": 203,
+     "cueq_pct": 0.31,
+     "cu_pct": 0.25,
+     "au_gpt": 0.06,
+     "ag_gpt": 0.36,
+     "mo_ppm": 61,
+     "cueq_t": 640000,
+     "cueq_kt": 640.0,
+     "cu_t": 516000,
+     "cu_kt": 516.0,
+     "au_oz": 416000,
+     "au_koz": 416.0,
+     "ag_oz": 2330000,
+     "mo_t": 12500
+    }
+   ],
+   "derived_totals": {
+    "mi_plus_inferred_mt": 1001,
+    "mi_plus_inferred_cu_kt": 3426,
+    "mi_plus_inferred_cueq_kt": 4260,
+    "mi_plus_inferred_au_koz": 3056,
+    "note": "Derived sums of the printed Total-group Indicated and Inferred rows; no M+I+Inferred total is printed."
+   },
+   "cueq_formula": "CuEq(%) = Cu(%) + 0.53 x Au(g/t) + 0.00040 x Mo(ppm) + 0.0030 x Ag(g/t)",
+   "cueq_basis": "Costa Fuego recoveries 83% Cu, 53% Au, 71% Mo, 26% Ag; base case metal prices Copper US$3.00/lb, Gold US$1,700/oz, Molybdenum US$14/lb, Silver US$20/oz",
+   "cueq_by_deposit": [
+    {
+     "deposit": "Cortadera",
+     "formula": "CuEq(%) = Cu(%) + 0.55 x Au(g/t) + 0.00046 x Mo(ppm) + 0.0043 x Ag(g/t)",
+     "recoveries": "82% Cu, 55% Au, 81% Mo, 36% Ag"
+    },
+    {
+     "deposit": "San Antonio",
+     "formula": "CuEq(%) = Cu(%) + 0.64 x Au(g/t) + 0.00044 x Mo(ppm) + 0.0072 x Ag(g/t)",
+     "recoveries": "85% Cu, 66% Au, 80% Mo, 63% Ag"
+    },
+    {
+     "deposit": "Alice",
+     "formula": "CuEq(%) = Cu(%) + 0.48 x Au(g/t) + 0.00030 x Mo(ppm) + 0.0044 x Ag(g/t)",
+     "recoveries": "81% Cu, 47% Au, 52% Mo, 37% Ag"
+    },
+    {
+     "deposit": "Productora",
+     "formula": "CuEq(%) = Cu(%) + 0.46 x Au(g/t) + 0.00026 x Mo(ppm) + 0.0021 x Ag(g/t)",
+     "recoveries": "84% Cu, 47% Au, 48% Mo, 18% Ag"
+    }
+   ],
+   "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+   "page": 26,
+   "quote": "Costa Fuego Combined Mineral Resource (Effective Date 26 February 2024)",
+   "also": [
+    {
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 26,
+     "quote": "Mineral Resources are reported on a 100% Basis - combining Mineral Resource Estimates for the Cortadera, Productora, Alice and San Antonio deposits."
+    },
+    {
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 26,
+     "quote": "Mineral Resources are inclusive of the Mineral Reserve"
+    },
+    {
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 26,
+     "quote": "Base Case Metal Prices: Copper US$ 3.00/lb, Gold US$ 1,700/oz, Molybdenum US$ 14/lb, and Silver US$20/oz."
+    },
+    {
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 26,
+     "quote": "Costa Fuego – Recoveries of 83% Cu, 53% Au, 71% Mo and 26% Ag. CuEq(%) = Cu(%) + 0.53 x Au(g/t) + 0.00040 x Mo(ppm) + 0.0030 x Ag(g/t)"
+    },
+    {
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 26,
+     "quote": "The base case cut-off grade for Mineral Resources considered amenable to open pit extraction methods at the Cortadera, Productora, Alice and San Antonio deposits is 0.20% CuEq, while the cut-off grade for Mineral Resources considered amenable to underground extraction methods at the Cortadera deposit is 0.27% CuEq."
+    },
+    {
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 26,
+     "quote": "The effective date of the MRE is 26 February 2024. The MRE was previously reported in the 2024 PEA."
+    }
+   ],
+   "annual_report_note": "This annual report does not reproduce the Costa Fuego (Productora, Cortadera, San Antonio) Mineral Resource Estimate. Resource tonnes, grades and contained metal are absent (checked full text and rendered image pages). La Verde has no Mineral Resource yet; its maiden MRE is expected later in calendar 2026.",
+   "cueq_formula_drill_intercepts": {
+    "applies_to": "La Verde drillhole intersections only (Cortadera recoveries used as a proxy); not a resource formula",
+    "formula": "CuEq (%) = Cu(%) + 0.69 x Au(g/t) + 0.00044 x Mo(ppm) + 0.0043 x Ag(g/t)",
+    "prices": "Cu=4.50 USD/lb, Au=3,150 USD/oz, Mo=20 USD/lb, and Ag=30 USD/oz",
+    "recoveries": "83% Cu, 56% Au, 83% Mo and 37% Ag",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 10,
+    "printed_page": 8,
+    "quote": "CuEq (%) = Cu(%) + 0.69 x Au(g/t) + 0.00044 x Mo(ppm) + 0.0043 x Ag(g/t).",
+    "quarterly": {
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 11,
+     "quote": "of 83% Cu, 56% Au, 83% Mo and 37% Ag. CuEq (%) = Cu(%) + 0.69 x Au(g/t) + 0.00044 x Mo(ppm) + 0.0043 x Ag(g/t).",
+     "note": "Same La Verde drill-intercept formula and prices (Cu=4.50 USD/lb, Au=3,150 USD/oz, Mo=20 USD/lb, Ag=30 USD/oz) as the annual report"
+    }
+   },
+   "related_thresholds": {
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 36,
+    "printed_page": 34,
+    "quote": "a) 0.21% Cu equivalent or greater for open-pit resources; and b) 0.3% Cu equivalent or greater for underground resources.",
+    "note": "Vesting thresholds for Resource Growth performance rights; the document does not say these are the MRE reporting cut-offs."
+   }
+  },
+  "reserve": {
+   "date": "Effective 27 March 2025 (2025 PFS); based on the 26 February 2024 Mineral Resource",
+   "basis": "100% basis; combines Cortadera, Productora, Alice and San Antonio; not additive to the Mineral Resource",
+   "prices": "US$4.30/lb Cu, US$2,280/oz Au, US$27/oz Ag, US$20/lb Mo",
+   "point_of_reference": "Delivered to plant (inclusive of ore loss and dilution)",
+   "units_note": "Printed units: Mt; CuEq %, Cu %, Au g/t, Ag g/t, Mo ppm; contained Copper Eq kt, Copper kt, Gold koz, Silver koz, Molybdenum kt. Proved is printed as '-' (none). 'Total' rows equal the Probable rows.",
+   "rows": [
+    {
+     "group": "Costa Fuego OP Reserve",
+     "category": "Probable",
+     "mt": 356,
+     "cueq_pct": 0.42,
+     "cu_pct": 0.34,
+     "au_gpt": 0.07,
+     "ag_gpt": 0.37,
+     "mo_ppm": 98,
+     "cueq_kt": 1482,
+     "cu_kt": 1213,
+     "au_koz": 844,
+     "ag_koz": 4248,
+     "mo_kt": 35
+    },
+    {
+     "group": "Costa Fuego OP Reserve",
+     "category": "Total",
+     "mt": 356,
+     "cueq_pct": 0.42,
+     "cu_pct": 0.34,
+     "au_gpt": 0.07,
+     "ag_gpt": 0.37,
+     "mo_ppm": 98,
+     "cueq_kt": 1482,
+     "cu_kt": 1213,
+     "au_koz": 844,
+     "ag_koz": 4248,
+     "mo_kt": 35
+    },
+    {
+     "group": "Costa Fuego UG Reserve",
+     "category": "Probable",
+     "mt": 146,
+     "cueq_pct": 0.56,
+     "cu_pct": 0.44,
+     "au_gpt": 0.16,
+     "ag_gpt": 0.79,
+     "mo_ppm": 93,
+     "cueq_kt": 820,
+     "cu_kt": 645,
+     "au_koz": 734,
+     "ag_koz": 3704,
+     "mo_kt": 14
+    },
+    {
+     "group": "Costa Fuego UG Reserve",
+     "category": "Total",
+     "mt": 146,
+     "cueq_pct": 0.56,
+     "cu_pct": 0.44,
+     "au_gpt": 0.16,
+     "ag_gpt": 0.79,
+     "mo_ppm": 93,
+     "cueq_kt": 820,
+     "cu_kt": 645,
+     "au_koz": 734,
+     "ag_koz": 3704,
+     "mo_kt": 14
+    },
+    {
+     "group": "Total Costa Fuego Reserve",
+     "category": "Probable",
+     "mt": 502,
+     "cueq_pct": 0.46,
+     "cu_pct": 0.37,
+     "au_gpt": 0.1,
+     "ag_gpt": 0.49,
+     "mo_ppm": 97,
+     "cueq_kt": 2317,
+     "cu_kt": 1858,
+     "au_koz": 1578,
+     "ag_koz": 7951,
+     "mo_kt": 49
+    },
+    {
+     "group": "Total Costa Fuego Reserve",
+     "category": "Total",
+     "mt": 502,
+     "cueq_pct": 0.46,
+     "cu_pct": 0.37,
+     "au_gpt": 0.1,
+     "ag_gpt": 0.49,
+     "mo_ppm": 97,
+     "cueq_kt": 2317,
+     "cu_kt": 1858,
+     "au_koz": 1578,
+     "ag_koz": 7951,
+     "mo_kt": 49
+    }
+   ],
+   "arithmetic_note": "OP + UG tonnes (356 + 146 = 502), Cu kt (1,213 + 645 = 1,858), Au koz (844 + 734 = 1,578) and Mo kt (35 + 14 = 49) add to the printed totals; CuEq kt does not (1,482 + 820 = 2,302 versus 2,317 printed) and Ag koz is off by 1 (7,952 versus 7,951). Derived; footnote 5 warns of rounding inconsistencies.",
+   "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+   "page": 27,
+   "quote": "Probable 502 0.46 0.37 0.10 0.49 97 2,317 1,858 1,578 7,951 49",
+   "also": [
+    {
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 27,
+     "quote": "Probable 356 0.42 0.34 0.07 0.37 98 1,482 1,213 844 4,248 35"
+    },
+    {
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 27,
+     "quote": "Probable 146 0.56 0.44 0.16 0.79 93 820 645 734 3,704 14"
+    },
+    {
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 27,
+     "quote": "Mineral Reserves are reported using long-term metal prices of US$4.30/lb Cu, US$2,280/oz Au, US$27/oz Ag, US$20/lb Mo."
+    },
+    {
+     "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+     "page": 27,
+     "quote": "The Mineral Reserve reported above was not additive to the Mineral Resource. The Mineral Reserve is based on the 26 February 2024 Mineral Resource."
+    }
+   ],
+   "annual_report_note": "No Ore Reserve / Mineral Reserve figures are printed; Ore Reserves are mentioned only in the Competent Person statement (PDF p21)."
+  },
+  "royalties_and_encumbrances": [
+   {
+    "what": "OR Royalties (formerly Osisko Gold Royalties) NSR, closed July 2023: 1% of payable copper production and 3% of gold payable production; Hot Chili buyback right on a change of control before the 4th anniversary of closing",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 69
+   },
+   {
+    "what": "OR A&R Investment Agreement (7 July 2026): NSR royalty extended to La Verde for US$15 million; total consideration US$30 million; company describes the OR royalty as equivalent to a 1.12% CuEq NSR across payable metals; updated change-of-control buyback (before the 4th anniversary of original closing) can reduce the OR NSR to 0.5% on copper and 2.5% on gold",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 25
+   },
+   {
+    "what": "CMP (Compañía Minera del Pacífico) holds 20% of SMEA, the holder of the Productora tenements, and 20% of Aguas para El Huasco SpA; NCI A$22,654,614 at 30 June 2026",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 93
+   },
+   {
+    "what": "Contingent VAT refund repayment of A$31,893,657 (SMEA A$19,581,638; La Frontera A$12,312,019) if export targets are not met; SMEA extension to 30 June 2033; La Frontera (Cortadera) extension ends 31 December 2026 and a new extension will be required",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 68
+   },
+   {
+    "what": "Option payment commitments of A$25,433,106 (A$4,804,193 within one year; A$20,628,913 in 1-5 years) to complete earn-in of tenements",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 68
+   },
+   {
+    "what": "Exploration expenditure commitments of A$5,823,264 to maintain tenure",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 68
+   },
+   {
+    "what": "Cortadera tenement PURISIMA 1/8 (1/2 Y 5/6): NSR 1.5%",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 88
+   },
+   {
+    "what": "Productora tenements: MONTOSA ¼ NSR 3%; ZAPA 1/6 GSR 1%; URANIO 1/70 (0% held) under a 25-year lease agreement at US$250,000 per year (average) plus 2% NSR all but gold, 4% NSR gold, 5% NSR non-metallic",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 93
+   },
+   {
+    "what": "Domeyko purchase option: US$320,000 satisfied, US$200,000 payable by 19 April 2027, US$3.480,000 [sic] payable by 19 April 2028, NSR 1%; Dominoceros purchase option: US$1,000,000 satisfied, US$1,000,000 by 25 October 2026, US$6,890,000 by 25 October 2027",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 94
+   },
+   {
+    "what": "El Fuego / San Antonio purchase option: USD 2,400,000 paid, US$2,000,000 payable by 30 September 2026 to exercise, plus 2 conditional payments of USD 2,000,000 each by 31 December 2030; Cordillera purchase option: USD 100,000 paid, US$100,000 by 14 November 2026, US$100,000 by 14 November 2027, US$3,700,000 by 14 November 2028, NSR 1% underground / 1.5% open pit",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "page": 96
+   },
+   {
+    "what": "OR royalty: total consideration received US$30 million after the amendment; royalty now includes the La Verde Project; updated change-of-control buy-back provision",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 12
+   },
+   {
+    "what": "San Antonio: after the September 2026 option exercise, two additional conditional payments of USD 2,000,000 each remain payable by 31 December 2030 under certain conditions",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 21
+   },
+   {
+    "what": "Cordillera purchase option (unchanged): US$100,000 by 14 November 2026, US$100,000 by 14 November 2027, US$3,700,000 by 14 November 2028; NSR 1% for underground and 1.5% for open-pit mining",
+    "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+    "page": 22
+   }
+  ],
+  "notes": "[Annual report; pages are AR PDF pages] Financial statements are in Australian dollars (PDF p57: functional and presentation currency AUD; authorised 29 September 2026), but the Qualifying Statements section says \"All amounts in this report are in U.S. dollars unless otherwise noted\" (p22). The directors' report is dated 29 September 2026 (p46) and shareholder information is as at 21 September 2026 (pp86-87). Share price at financial year end is $1.99 (p46). The report puts Hot Chili's market capitalisation at approximately US$230 million at the time of the OR deal (p25). Funding in FY2026: A$14.1m Entitlement Offer (September 2025; 23,648,329 shares at $0.60) and A$40m placement (February 2026; 13,209,698 shares at A$1.65 on ASX and 11,032,727 at CAD$1.56 on TSXV, plus 1,212,121 broker options at A$2.145) (pp24, 69). Net loss FY2026 A$10,599,995, of which A$10,111,664 attributable to owners (p53). E&E asset A$262,466,188 (p54). Going-concern basis with no material uncertainty disclosed (p57). An asset-level Strategic Partnering Process is under way with BMO Capital Markets (non-binding proposals received; p25). Broker-option expiry is printed as 12 Aug 2028 on pp24, 31, 70 and 87 but as 11 Feb 31 in the p76 valuation table. [September 2026 quarterly; pages are quarterly pages] Released 30 October 2026 (p1). Appendix 5B (A$'000): staff costs (1,250), administration (1,538), interest received 183, operating (2,605); tenements (3,371), PP&E (136), exploration and evaluation (10,144), OR royalty funds net of costs 20,435, investing 6,784; FX 122 (pp28-29). Estimated quarters of funding 2.29; the company expects E&E spending to fall after Phase 2 La Verde drilling ends in October 2026 (pp12, 31). Related-party payments $234,000 (p13). The Strategic Partnering Process continues with BMO Capital Markets; proposals are non-binding, with no certainty of a transaction (p12). After the period, step-out assays confirmed a second porphyry centre, La Verde South (p1). The PFS funding requirement is about US$1.27 billion (p2).",
+  "missing": "[Annual report] No Costa Fuego Mineral Resource or Ore Reserve figures (tonnes, grades, contained Cu/Au/Mo/Ag, cut-offs, dates) and no resource copper-equivalent formula; the only CuEq formula is for La Verde drill intersections. No PFS economics: NPV, discount rate, tax basis, IRR, capex, price deck, FX, mine life, production, payback. No single attributable ownership percentage for Costa Fuego, and no ownership or tenement listing for La Verde. No confirmed closing date or A$ amount actually received for the US$15m OR payment (only \"approximately A$21.4 million\" and cash of \"approximately A$46 million\"). No convertible notes. [September 2026 quarterly] The quarterly fills in the Costa Fuego Mineral Resource (p26) and Ore Reserve (p27), but still prints no PFS NPV, IRR, capex, price deck, mine life or production. No Measured resource; La Verde has no resource. No lease liabilities or non-current term deposits at 30 September. The OR completion date is not stated. The change in performance rights is not explained.",
+  "conflicts_with_annual_report": [
+   {
+    "what": "Cash after the OR deal: the annual report said cash would rise to approximately A$46 million following closure; the quarterly reports A$29.3 million at 30 September 2026 (5B item 4.6 A$'000 29,249). The A$46m was pro forma (30 June cash plus the expected OR receipt) before the quarter's spending of about A$16.3m (derived: operating 2,605 + tenements 3,371 + PP&E 136 + E&E 10,144 = 16,256, less FX 122).",
+    "refs": [
+     {
+      "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+      "page": 9,
+      "quote": "increasing to approximately A$46 million following closure of the OR transaction.",
+      "printed_page": 7
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 12,
+      "quote": "As of 30 September 2026, the Company had cash of A$29.3 million and no debt."
+     }
+    ]
+   },
+   {
+    "what": "OR proceeds: approximately A$21.4 million (annual report, for the US$15 million payment) versus net proceeds A$20.4 million after transaction costs (quarterly; 5B A$'000 20,435)",
+    "refs": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 12,
+      "quote": "receiving net proceeds of A$20.4 million, after transaction costs"
+     }
+    ]
+   },
+   {
+    "what": "Performance rights: 4,729,457 (quarterly) versus 4,263,829 at 21 September 2026 (AR p87) and 4,163,682 at the 29 September 2026 report date (AR p31); service rights 420,302 match AR p31 but not the 320,155 at AR p87",
+    "refs": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 13,
+      "quote": "4,729,457 performance rights"
+     }
+    ]
+   },
+   {
+    "what": "Huasco Water EIA (EIA 1A) timing: the annual report said submission was on schedule for end of 2026; the quarterly says the Q2 2027 submission remains on track for both EIAs",
+    "refs": [
+     {
+      "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+      "page": 9,
+      "quote": "formal submission of the Huasco Water Environmental Impact Assessment on schedule for end of 2026",
+      "printed_page": 7
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 5,
+      "quote": "The Q2 2027 submission remains on track for both EIAs."
+     }
+    ]
+   },
+   {
+    "what": "San Antonio option: the annual report showed a US$2,000,000 payment due by 30 September 2026 to exercise ('El Fuego Option'); the quarterly reports the option exercised in September 2026 (consistent, now completed). The quarterly's own resource and reserve footnotes still describe San Antonio as held under an option.",
+    "refs": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 21,
+      "quote": "In September 2026, Frontera SpA exercised the San Antonio Purchase Option Agreement."
+     }
+    ]
+   },
+   {
+    "what": "Resource and reserve: the annual report printed no Costa Fuego figures; the quarterly prints both (pp26-27). This is an addition rather than a conflict.",
+    "refs": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 27,
+      "quote": "Costa Fuego Combined Ore Reserve (Effective Date 27 March 2025)"
+     }
+    ]
+   },
+   {
+    "what": "Consistent: 30 June cash and cash equivalents A$24,947,836 (AR) equals the 5B opening balance A$'000 24,948; shares 202,901,656 match the AR's 21 September figure; options 1,212,121 at A$2.145 expiring 12 August 2028 match; the La Verde drill-intercept CuEq formula is unchanged",
+    "refs": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 29,
+      "quote": "Cash and cash equivalents at beginning of 24,948 24,948"
+     }
+    ]
+   }
+  ],
+  "internal_inconsistencies": [
+   {
+    "what": "Appendix 5B section 5 reconciles to A$'000 24,948 (bank 8,841 + call deposits 16,107) for the 'current quarter', which does not equal item 4.6 (29,249) as the form requires; the figures are the 30 June balances, and the 'previous quarter' column (5,428 + 29,792 = 35,220) appears to be 31 March",
+    "refs": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 30,
+      "quote": "5.1 Bank balances 8,841 5,428 5.2 Call deposits 16,107 29,792"
+     },
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 29,
+      "quote": "Cash and cash equivalents at end of 29,249 29,249"
+     }
+    ]
+   },
+   {
+    "what": "San Antonio described as exercised and owned (pp15, 21) but the resource and reserve footnotes still say Frontera can earn a 100% interest under an Option Agreement",
+    "refs": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 27,
+      "quote": "is party to an Option Agreement pursuant to which it can earn a 100% interest in the property."
+     }
+    ]
+   },
+   {
+    "what": "Ore Reserve CuEq contained metal: OP 1,482 kt + UG 820 kt = 2,302 kt (derived) versus 2,317 kt printed as the total",
+    "refs": [
+     {
+      "doc": "Comps_HCH_Quarterly_HotChili_Sep2026.pdf",
+      "page": 27,
+      "quote": "Probable 502 0.46 0.37 0.10 0.49 97 2,317 1,858 1,578 7,951 49"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ticker": "TSX: WRN",
+  "company": "Western Copper and Gold Corporation",
+  "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+  "docs": [
+   "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+   "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf"
+  ],
+  "doc_details": [
+   {
+    "file": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "kind": "Management's discussion and analysis, three and nine months ended September 30, 2026",
+    "period_end": "2026-09-30",
+    "dated": "November 5, 2026",
+    "page_numbering": "PDF page = printed page (1-21)"
+   },
+   {
+    "file": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "kind": "Condensed interim consolidated financial statements (unaudited), nine months ended September 30, 2026",
+    "period_end": "2026-09-30",
+    "dated": "Approved for issue November 5, 2026",
+    "page_numbering": "PDF page = printed page (cover unnumbered; 2-15)"
+   }
+  ],
+  "doc_note": "'doc' is the MD&A; every cited entry names its own 'doc'; 'docs' lists all files read.",
+  "report_period_end": "2026-09-30",
+  "currency": "CAD",
+  "currency_note": {
+   "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+   "page": 1,
+   "quote": "Unless otherwise indicated, all references to “$” are to Canadian dollars and references to “US$” are to United States dollars."
+  },
+  "page_numbering": "All 'page' values are PDF page numbers, equal to the printed page numbers in both documents.",
+  "other_listings": "NYSE American: WRN (MD&A p1)",
+  "project": "Casino copper-gold project (Casino Project)",
+  "country": "Canada (Yukon)",
+  "ownership_pct": {
+   "v": 100,
+   "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+   "page": 8,
+   "quote": "Casino (100% - Yukon, Canada)",
+   "also": [
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 1,
+     "quote": "Western Copper and Gold Corporation and its wholly-owned subsidiary, Casino Mining Corp. (“Casino Mining”), are focused on advancing the Casino project"
+    },
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 8,
+     "quote": "All of the mineralization included in the Mineral Reserve estimate with respect to the Casino Project is contained on mineral titles controlled by Western."
+    }
+   ]
+  },
+  "strategic_holders": [
+   {
+    "company": "Rio Tinto (Rio Tinto Canada)",
+    "pct_approx": 8.5,
+    "date": "as stated in the MD&A dated 2026-11-05",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 2,
+    "quote": "Rio Tinto currently has an approximate 8.5% ownership in the Company.",
+    "rights": "Revised investor rights agreement (June 13, 2025): standstill and no-sale restrictions, seat on the Casino Project Technical and Sustainability Committee, up to three secondees, participation right in equity issuances, registration rights; board observer and board seat rights extinguished; expires on the earlier of November 30, 2026 and ownership below 5.0% unless extended"
+   },
+   {
+    "company": "Mitsubishi Materials Corporation",
+    "pct_approx": 5.0,
+    "prior_pct_approx": 4.5,
+    "date": "as stated in the MD&A dated 2026-11-05",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 2,
+    "quote": "Mitsubishi Materials’ current ownership in Western has returned to approximately 5.0% from 4.5%.",
+    "rights": "Amended and restated investor rights agreement extended (effective May 30, 2026) until the earlier of November 30, 2028 and ownership below 3.0%: standstill and no-sale restrictions, Technical and Sustainability Committee seat, director nomination right if ownership reaches at least 12.5%, participation right, and a right of first negotiation on offtake of at least its proportionate share of Casino production"
+   }
+  ],
+  "shares_on_issue": [
+   {
+    "v_m": 198.391318,
+    "date": "2024-12-31",
+    "what": "Common shares (statement of changes in shareholders' equity)",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 5,
+    "quote": "DECEMBER 31, 2024 198,391,318 272,544,984 38,916,835 (121,851,567) 189,610,252"
+   },
+   {
+    "v_m": 201.654292,
+    "date": "2025-09-30",
+    "what": "Common shares (statement of changes in shareholders' equity)",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 5,
+    "quote": "SEPTEMBER 30, 2025 201,654,292 277,814,004 39,005,151 (124,006,920) 192,812,235"
+   },
+   {
+    "v_m": 202.337592,
+    "date": "2025-12-31",
+    "what": "Common shares (statement of changes in shareholders' equity)",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 5,
+    "quote": "DECEMBER 31, 2025 202,337,592 279,558,766 38,630,750 (124,971,329) 193,218,187"
+   },
+   {
+    "v_m": 226.276171,
+    "date": "2026-09-30",
+    "what": "Common shares at September 30, 2026 = 202,337,592 + 22,169,125 (February 2026 offering) + 736,486 (RSUs) + 944,568 (options) + 88,400 (DSUs) (sum checked). Weighted average for the quarter: 226,166,691 (FS p3).",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 5,
+    "quote": "SEPTEMBER 30, 2026 226,276,171 369,995,335 40,057,261 (130,862,261) 279,190,335"
+   },
+   {
+    "v_m": 226.276171,
+    "date": "2026-11-05",
+    "what": "Common shares outstanding at the MD&A date",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 14,
+    "quote": "As at the date of this MD&A, the Company has 226,276,171 common shares outstanding."
+   }
+  ],
+  "options_rights": {
+   "options_m": 6.321524,
+   "rights_m": 1.919015,
+   "rights_breakdown": {
+    "rsus": 1351920,
+    "dsus": 567095,
+    "note": "rights_m = RSUs + DSUs (derived sum); both settle in shares issued from treasury"
+   },
+   "weighted_exercise_price": 1.99,
+   "date": "2026-09-30",
+   "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+   "page": 10,
+   "quote": "SEPTEMBER 30, 2026 6,321,524 1.99",
+   "rsu_quote": {
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 12,
+    "quote": "SEPTEMBER 30, 2026 1,351,920"
+   },
+   "dsu_quote": {
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 12,
+    "quote": "SEPTEMBER 30, 2026 567,095"
+   },
+   "tranches_at_period_end": [
+    {
+     "exercise_price_range": "$1.11 - $1.41",
+     "number": 1000000,
+     "waep": 1.35,
+     "remaining_life_years": 2.4
+    },
+    {
+     "exercise_price_range": "$1.42 - $1.66",
+     "number": 2814600,
+     "waep": 1.58,
+     "remaining_life_years": 2.59
+    },
+    {
+     "exercise_price_range": "$1.67 - $2.10",
+     "number": 709668,
+     "waep": 2.04,
+     "remaining_life_years": 1.63
+    },
+    {
+     "exercise_price_range": "$2.11 - $2.22",
+     "number": 1112000,
+     "waep": 2.19,
+     "remaining_life_years": 2.54
+    },
+    {
+     "exercise_price_range": "$2.23 - $4.18",
+     "number": 685256,
+     "waep": 4.18,
+     "remaining_life_years": 4.28
+    }
+   ],
+   "tranches_quote": {
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 10,
+    "quote": "$1.11 - $1.41 1,000,000 1.35 2.40 $1.42 - $1.66 2,814,600 1.58 2.59 $1.67 - $2.10 709,668 2.04 1.63 $2.11 - $2.22 1,112,000 2.19 2.54 $2.23 - $4.18 685,256 4.18 4.28"
+   },
+   "vested": {
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 11,
+    "quote": "Of the total stock options outstanding, 4,821,736 were vested and exercisable at September 30, 2026. The weighted average exercise price of vested stock options is $1.74"
+   },
+   "at_mda_date_2026_11_05": {
+    "options": 6721524,
+    "rsus": 1351920,
+    "dsus": 581854,
+    "exercise_price_range": "$1.35 to $4.18",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 14,
+    "quote": "The Company also has 6,721,524 stock options outstanding with exercise prices ranging from $1.35 to $4.18, 1,351,920 restricted share units and 581,854 deferred share units to be settled by way of common shares issued from treasury.",
+    "note": "Options are 400,000 higher and DSUs 14,759 higher than at September 30, 2026 (derived); neither document explains the change."
+   },
+   "warrants": null,
+   "warrants_note": "No warrants are reported as outstanding in 2026; warrant exercises appear only in the 2025 comparatives (FS pp4-5)."
+  },
+  "cash": [
+   {
+    "v_m": 50.533286,
+    "date": "2025-12-31",
+    "what": "Cash and cash equivalents $22,259,937 (cash 8,297,526 + cash equivalents 13,962,411) + short-term investments $28,273,349",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 2,
+    "quote": "Cash and cash equivalents 3 26,629,648 22,259,937 Short-term investments 4 94,039,284 28,273,349",
+    "basis": "cash and cash equivalents plus short-term investments",
+    "also": [
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+      "page": 13,
+      "quote": "(December 31, 2025 – $50,533,286)"
+     }
+    ]
+   },
+   {
+    "v_m": 134.355648,
+    "date": "2026-03-31",
+    "what": "Cash and short-term investments (selected quarterly information)",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 10,
+    "quote": "Cash and short-term investments 120,668,932 128,640,227 134,355,648 50,533,286",
+    "basis": "cash and cash equivalents plus short-term investments"
+   },
+   {
+    "v_m": 128.640227,
+    "date": "2026-06-30",
+    "what": "Cash and short-term investments (selected quarterly information)",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 10,
+    "quote": "Cash and short-term investments 120,668,932 128,640,227 134,355,648 50,533,286",
+    "basis": "cash and cash equivalents plus short-term investments"
+   },
+   {
+    "v_m": 120.668932,
+    "date": "2026-09-30",
+    "what": "Cash and cash equivalents $26,629,648 (all cash, held mainly in a high-interest account; no cash equivalents because all GICs had original terms over three months) + short-term investments $94,039,284 (Canadian-dollar GIC principal $92,808,092 + accrued interest $1,231,192; weighted average 3.29%, 350 days). Marketable securities of $19,320 are not included.",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 2,
+    "quote": "Cash and cash equivalents 3 26,629,648 22,259,937 Short-term investments 4 94,039,284 28,273,349",
+    "basis": "cash and cash equivalents plus short-term investments",
+    "components": [
+     {
+      "item": "Cash and cash equivalents",
+      "amount": 26629648,
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 8,
+      "quote": "Cash 26,629,648 8,297,526 Cash equivalents - 13,962,411 TOTAL 26,629,648 22,259,937"
+     },
+     {
+      "item": "Short-term investments (GICs including accrued interest)",
+      "amount": 94039284,
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+      "page": 12,
+      "quote": "Short-term investments 3.29 350 92,808,092 1,231,192 94,039,284"
+     },
+     {
+      "item": "Marketable securities (excluded)",
+      "amount": 19320,
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 2,
+      "quote": "Marketable securities 19,320 9,660"
+     }
+    ],
+    "also": [
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+      "page": 13,
+      "quote": "Cash and cash equivalents and short-term investments totaled $120,668,932 as at September 30, 2026"
+     }
+    ]
+   }
+  ],
+  "debt": [
+   {
+    "v_m": 0,
+    "date": "2025-12-31",
+    "what": "Financing obligations nil; no borrowings. Lease obligations $236,985 (current 172,110 + non-current 64,875) shown separately.",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 2,
+    "quote": "Current portion of financing obligations 226,462 - ... Financing obligations 698,764 -",
+    "basis": "asset-backed equipment financing obligations (the only debt per FS note 12); leases separate",
+    "components": [
+     {
+      "item": "Lease obligations",
+      "amount": 236985,
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 2,
+      "quote": "Current portion of lease obligations 164,855 172,110 ... Lease obligations 516,526 64,875"
+     }
+    ]
+   },
+   {
+    "v_m": 0.925226,
+    "date": "2026-09-30",
+    "what": "Asset-backed equipment financing obligations $925,226 (current 226,462 + non-current 698,764); the FS says the company has no other debt. Lease obligations $681,381 (current 164,855 + non-current 516,526) are shown separately; financing obligations plus leases = $1,606,607 (derived). No line of credit. Undiscounted contractual payments: leases $808,247 and financing obligations $1,069,688 (MD&A p15).",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 2,
+    "quote": "Current portion of financing obligations 226,462 - CURRENT LIABILITIES 7,578,677 2,606,708 Lease obligations 516,526 64,875 Financing obligations 698,764 -",
+    "basis": "asset-backed equipment financing obligations (the only debt per FS note 12); leases separate",
+    "components": [
+     {
+      "item": "Financing obligations (asset-backed equipment financing)",
+      "amount": 925226,
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 2,
+      "quote": "Current portion of financing obligations 226,462 - ... Financing obligations 698,764 -"
+     },
+     {
+      "item": "Lease obligations (office space and a vehicle in Whitehorse)",
+      "amount": 681381,
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 2,
+      "quote": "Current portion of lease obligations 164,855 172,110 ... Lease obligations 516,526 64,875"
+     },
+     {
+      "item": "Undiscounted lease and financing payments by year",
+      "amount": 1877935,
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+      "page": 15,
+      "quote": "TOTAL 808,247 1,069,688 1,877,935"
+     },
+     {
+      "item": "Convertible notes or other borrowings",
+      "amount": null,
+      "page": null,
+      "quote": null
+     }
+    ],
+    "also": [
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 14,
+      "quote": "Western has no debt aside from asset-backed equipment financing obligations and does not pay dividends."
+     },
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+      "page": 18,
+      "quote": "The Company does not maintain a line of credit."
+     }
+    ]
+   }
+  ],
+  "capital_after_period": [
+   {
+    "what": "Bought deal public offering: 22,169,125 common shares at $4.15 for gross proceeds of $92,001,869; underwriters' cash commission $4,587,830 and other issue costs $1,103,229; net proceeds $86,310,810",
+    "amount_m": 92.001869,
+    "amount_currency": "CAD",
+    "securities_m": 22.169125,
+    "date": "2026-02-26",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 9,
+    "quote": "On February 26, 2026, the Company completed a bought deal public offering (the “Offering”) of 22,169,125 common shares of the Company at a price of $4.15 per common share for gross proceeds of $92,001,869.",
+    "also": [
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+      "page": 13,
+      "quote": "the Company completed a bought deal public offering for net proceeds $86,310,810."
+     },
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+      "page": 14,
+      "quote": "As per Short Form Prospectus dated February 20, 2026."
+     }
+    ]
+   },
+   {
+    "what": "Equity-plan share issues in the nine months: 944,568 option exercises for $1,951,530 cash; 736,486 RSU conversions and 88,400 DSU releases (no cash)",
+    "amount_m": 1.95153,
+    "amount_currency": "CAD",
+    "securities_m": 1.769454,
+    "date": "2026-01-01 to 2026-09-30",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 5,
+    "quote": "Exercise of restricted share units 736,486 1,241,310 (1,241,310) - - Exercise of stock options 944,568 2,700,528 (748,998) - 1,951,530 Exercise of deferred share units 88,400 183,921 (183,921) - -"
+   },
+   {
+    "what": "Equity grants in the nine months: 709,609 stock options at $4.18; 1,120,935 RSUs, including 590,936 milestone RSUs granted April 8, 2026 that vest on Casino Project milestones; 161,675 DSUs",
+    "amount_m": null,
+    "date": "2026-01-01 to 2026-09-30",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 10,
+    "quote": "Granted 709,609 4.18",
+    "also": [
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 11,
+      "quote": "On April 8, 2026, the Company granted 590,936 milestone-based restricted share units (\"Milestone RSUs\") to certain employees and executives."
+     },
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 12,
+      "quote": "RSUs Granted 1,120,935"
+     },
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 12,
+      "quote": "DSUs Granted 161,675"
+     }
+    ]
+   },
+   {
+    "what": "Strategic investor: Mitsubishi Materials Corporation met the precondition for extending its investor rights agreement (effective May 30, 2026) by buying 1.2 million common shares on the open market (no shares issued by the company); ownership back to about 5.0% from 4.5%; rights extended to the earlier of November 30, 2028 and ownership below 3.0%",
+    "amount_m": null,
+    "date": "2026-07-20 (announced)",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 2,
+    "quote": "Mitsubishi Materials acquired 1.2 million common shares of the Company through open market purchases"
+   },
+   {
+    "what": "Strategic investor: Rio Tinto's revised investor rights agreement expires on the earlier of November 30, 2026 and its ownership falling below 5.0%, unless both parties agree to extend; Rio Tinto holds about 8.5%. The MD&A (November 5, 2026) does not report an extension.",
+    "amount_m": null,
+    "date": "2026-11-30 (scheduled expiry)",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 2,
+    "quote": "The revised investor rights agreement will expire on the earlier of November 30, 2026 and when Rio Tinto’s ownership falls below 5.0% unless the Company and Rio Tinto otherwise mutually agree to extend"
+   },
+   {
+    "what": "New asset-backed equipment financing obligations: $925,226 at September 30, 2026 (nil at December 31, 2025); $90,212 repaid in the nine months",
+    "amount_m": 0.925226,
+    "amount_currency": "CAD",
+    "date": "2026-01-01 to 2026-09-30",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 4,
+    "quote": "Financing obligation payments (90,212) -"
+   },
+   {
+    "what": "After the period: share count unchanged at 226,276,171 at the MD&A date (November 5, 2026); stock options 6,721,524 versus 6,321,524 at September 30 (+400,000, derived) and DSUs 581,854 versus 567,095 (+14,759, derived); RSUs unchanged at 1,351,920. The FS has no subsequent-events note and neither document explains the increases.",
+    "amount_m": null,
+    "date": "2026-09-30 to 2026-11-05",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 14,
+    "quote": "The Company also has 6,721,524 stock options outstanding with exercise prices ranging from $1.35 to $4.18, 1,351,920 restricted share units and 581,854 deferred share units to be settled by way of common shares issued from treasury."
+   },
+   {
+    "what": "After the period (not a capital event): on October 26, 2026 the company announced that its President and CEO would step down effective October 31, 2026, with the Chair as interim CEO and the CFO also appointed President, both from November 1, 2026 (names omitted)",
+    "amount_m": null,
+    "date": "2026-10-26",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 3,
+    "quote": "The Board will initiate an executive search for a new CEO."
+   }
+  ],
+  "capital_events": [
+   {
+    "what": "Bought deal public offering: 22,169,125 common shares at $4.15 for gross proceeds of $92,001,869; underwriters' cash commission $4,587,830 and other issue costs $1,103,229; net proceeds $86,310,810",
+    "amount_m": 92.001869,
+    "amount_currency": "CAD",
+    "securities_m": 22.169125,
+    "date": "2026-02-26",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 9,
+    "quote": "On February 26, 2026, the Company completed a bought deal public offering (the “Offering”) of 22,169,125 common shares of the Company at a price of $4.15 per common share for gross proceeds of $92,001,869.",
+    "also": [
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+      "page": 13,
+      "quote": "the Company completed a bought deal public offering for net proceeds $86,310,810."
+     },
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+      "page": 14,
+      "quote": "As per Short Form Prospectus dated February 20, 2026."
+     }
+    ]
+   },
+   {
+    "what": "Equity-plan share issues in the nine months: 944,568 option exercises for $1,951,530 cash; 736,486 RSU conversions and 88,400 DSU releases (no cash)",
+    "amount_m": 1.95153,
+    "amount_currency": "CAD",
+    "securities_m": 1.769454,
+    "date": "2026-01-01 to 2026-09-30",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 5,
+    "quote": "Exercise of restricted share units 736,486 1,241,310 (1,241,310) - - Exercise of stock options 944,568 2,700,528 (748,998) - 1,951,530 Exercise of deferred share units 88,400 183,921 (183,921) - -"
+   },
+   {
+    "what": "Equity grants in the nine months: 709,609 stock options at $4.18; 1,120,935 RSUs, including 590,936 milestone RSUs granted April 8, 2026 that vest on Casino Project milestones; 161,675 DSUs",
+    "amount_m": null,
+    "date": "2026-01-01 to 2026-09-30",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 10,
+    "quote": "Granted 709,609 4.18",
+    "also": [
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 11,
+      "quote": "On April 8, 2026, the Company granted 590,936 milestone-based restricted share units (\"Milestone RSUs\") to certain employees and executives."
+     },
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 12,
+      "quote": "RSUs Granted 1,120,935"
+     },
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 12,
+      "quote": "DSUs Granted 161,675"
+     }
+    ]
+   },
+   {
+    "what": "Strategic investor: Mitsubishi Materials Corporation met the precondition for extending its investor rights agreement (effective May 30, 2026) by buying 1.2 million common shares on the open market (no shares issued by the company); ownership back to about 5.0% from 4.5%; rights extended to the earlier of November 30, 2028 and ownership below 3.0%",
+    "amount_m": null,
+    "date": "2026-07-20 (announced)",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 2,
+    "quote": "Mitsubishi Materials acquired 1.2 million common shares of the Company through open market purchases"
+   },
+   {
+    "what": "Strategic investor: Rio Tinto's revised investor rights agreement expires on the earlier of November 30, 2026 and its ownership falling below 5.0%, unless both parties agree to extend; Rio Tinto holds about 8.5%. The MD&A (November 5, 2026) does not report an extension.",
+    "amount_m": null,
+    "date": "2026-11-30 (scheduled expiry)",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 2,
+    "quote": "The revised investor rights agreement will expire on the earlier of November 30, 2026 and when Rio Tinto’s ownership falls below 5.0% unless the Company and Rio Tinto otherwise mutually agree to extend"
+   },
+   {
+    "what": "New asset-backed equipment financing obligations: $925,226 at September 30, 2026 (nil at December 31, 2025); $90,212 repaid in the nine months",
+    "amount_m": 0.925226,
+    "amount_currency": "CAD",
+    "date": "2026-01-01 to 2026-09-30",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 4,
+    "quote": "Financing obligation payments (90,212) -"
+   },
+   {
+    "what": "After the period: share count unchanged at 226,276,171 at the MD&A date (November 5, 2026); stock options 6,721,524 versus 6,321,524 at September 30 (+400,000, derived) and DSUs 581,854 versus 567,095 (+14,759, derived); RSUs unchanged at 1,351,920. The FS has no subsequent-events note and neither document explains the increases.",
+    "amount_m": null,
+    "date": "2026-09-30 to 2026-11-05",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 14,
+    "quote": "The Company also has 6,721,524 stock options outstanding with exercise prices ranging from $1.35 to $4.18, 1,351,920 restricted share units and 581,854 deferred share units to be settled by way of common shares issued from treasury."
+   },
+   {
+    "what": "After the period (not a capital event): on October 26, 2026 the company announced that its President and CEO would step down effective October 31, 2026, with the Chair as interim CEO and the CFO also appointed President, both from November 1, 2026 (names omitted)",
+    "amount_m": null,
+    "date": "2026-10-26",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 3,
+    "quote": "The Board will initiate an executive search for a new CEO."
+   }
+  ],
+  "study": {
+   "type": "Feasibility Study",
+   "date": "Results released June 28, 2022; NI 43-101 technical report filed August 9, 2022 with an effective date of June 13, 2022 (mineral resource effective April 29, 2022; mineral reserve effective June 13, 2022)",
+   "npv_m": 2334,
+   "npv_currency": "CAD",
+   "rate_pct": 8,
+   "tax": "after-tax",
+   "real_or_nominal": null,
+   "irr_pct": 18.1,
+   "capex_m": 3618,
+   "capex_currency": "CAD",
+   "prices": "Base Case: copper US$3.60/lb, gold US$1,700/oz, molybdenum US$14.00/lb, silver US$22.00/oz (based on analyst projections of long-term metal prices)",
+   "fx": "C$:US$ 0.80",
+   "mine_life_years": 27,
+   "mine_life_note": "The 27-year figure appears in the MNP economic impact section (p4: 'Over its proposed 27-year mine life'), not in the Feasibility Study results table.",
+   "annual_production": null,
+   "payback": "3.3 years",
+   "basis_100pct": null,
+   "basis_note": "Not stated; Casino is 100% owned (FS p8), so the project and attributable bases coincide.",
+   "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+   "page": 7,
+   "quote": "NPV after-tax (8% discount, $millions) 2,334",
+   "npv_cases": [
+    {
+     "tax": "pre-tax",
+     "rate_pct": 5,
+     "npv_m": 5768,
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 7,
+     "quote": "NPV pre-tax (5% discount, $millions) 5,768"
+    },
+    {
+     "tax": "pre-tax",
+     "rate_pct": 8,
+     "npv_m": 3473,
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 7,
+     "quote": "NPV pre-tax (8% discount, $millions) 3,473"
+    },
+    {
+     "tax": "after-tax",
+     "rate_pct": 5,
+     "npv_m": 4059,
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 7,
+     "quote": "NPV after-tax (5% discount, $millions) 4,059"
+    },
+    {
+     "tax": "after-tax",
+     "rate_pct": 8,
+     "npv_m": 2334,
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 7,
+     "quote": "NPV after-tax (8% discount, $millions) 2,334"
+    }
+   ],
+   "irr_cases": [
+    {
+     "tax": "pre-tax",
+     "irr_pct": 21.2,
+     "basis": "100% equity",
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 7,
+     "quote": "IRR pre-tax (100% equity) 21.2"
+    },
+    {
+     "tax": "after-tax",
+     "irr_pct": 18.1,
+     "basis": "100% equity",
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 7,
+     "quote": "IRR after-tax (100% equity) 18.1"
+    }
+   ],
+   "capex_detail": {
+    "initial_m": 3618,
+    "sustaining_m": 751,
+    "total_m": 4369,
+    "currency": "CAD",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 7,
+    "quote": "Initial Capital Costs ($millions) 3,618 Sustaining Capital Costs ($millions) 751 Total Capital Costs ($millions) 4,369"
+   },
+   "other_results": {
+    "lom_pre_tax_fcf_m": 13713,
+    "lom_after_tax_fcf_m": 10019,
+    "nsr_per_t_milled": 29.08,
+    "cu_cash_cost_net_of_byproducts_per_lb": -1.0,
+    "cu_cash_cost_net_of_byproducts_printed": "(1.00)",
+    "cu_cash_cost_coproduct_per_lb": 1.92,
+    "au_cash_cost_coproduct_per_oz": 908.53,
+    "units_note": "Printed with '$' units ($millions, $/t, $/lb, $/oz); the MD&A states that '$' means Canadian dollars unless otherwise indicated. Cash cost and free cash flow are non-GAAP measures (MD&A p20).",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 8,
+    "quote": "Net Smelter Return ($/t milled) 29.08 Copper Cash Cost (net of by-product credits) ($/lb) (1.00) Copper Cash Cost (co-product basis) ($/lb) 1.92 Gold Cash Cost (co-product basis) ($/oz) 908.53"
+   },
+   "throughput": "Open pit; concentrator processing 120,000 t/d (copper, gold, molybdenum, silver) plus a 25,000 t/d oxide heap leach (gold, silver, copper); 1.43 billion tonnes of Mineral Reserve for the mill and heap leach",
+   "also": [
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 7,
+     "quote": "Copper (US$/lb) 3.60 Gold (US$/oz) 1,700 Molybdenum (US$/lb) 14.00 Silver (US$/oz) 22.00 Exchange Rate (C$:US$) 0.80"
+    },
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 7,
+     "quote": "LOM pre-tax free cash flow ($millions) 13,713 LOM after-tax free cash flow ($millions) 10,019"
+    },
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 7,
+     "quote": "Payback period (years) 3.3"
+    },
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 7,
+     "quote": "On June 28, 2022, the Company released the results of its Feasibility Study (the “Study”) on the Casino Project."
+    },
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 7,
+     "quote": "processing 120,000 tonnes per day (t/d) to recover copper, gold, molybdenum and silver, as well as a 25,000 t/d oxide heap leach facility to recover gold, silver and copper."
+    },
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 8,
+     "quote": "with an effective date of June 13, 2022 (the “Report”)"
+    },
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 4,
+     "quote": "Over its proposed 27-year mine life"
+    }
+   ],
+   "note": "Headline fields use the after-tax 8% case; all four NPV cases are listed in npv_cases. The MD&A does not say whether the cash flows are real or nominal and gives no annual production."
+  },
+  "later_study_status": "No newer study: the June 2022 Feasibility Study 'supersedes all previous studies' (MD&A p7). Casino is in environmental assessment and permitting: the ESE Statement was submitted to YESAB on October 6, 2025; on February 2, 2026 the Executive Committee required supplemental information; responses were submitted July 15, 2026; once these are deemed sufficient, YESAB will finalize the Terms of Reference, establish the Panel and start the technical review (MD&A pp3-4). A 2026 site program (geotechnical, permafrost and metallurgical drilling, geophysics) began to support the Panel Review and engineering optimization (announced August 10, 2026; p4). An updated Port of Skagway transportation study found costs broadly in line with, or lower than, the 2022 feasibility estimates (p5). No timetable for an updated study is given.",
+  "later_study_updates": [
+   {
+    "date": "2026-07-15",
+    "what": "Responses to YESAB Executive Committee supplementary information requests submitted",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 4,
+    "quote": "On July 15, 2026, the Company submitted its responses to the supplementary information and clarification requests received from the Executive Committee."
+   },
+   {
+    "date": "2026-08-10",
+    "what": "2026 site program commenced to support the YESAB Panel Review technical analysis phase",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 4,
+    "quote": "On August 10, 2026, the Company, announced it commenced a site program to support the technical analysis phase of the YESAB Panel Review for the Casino Project."
+   },
+   {
+    "date": "2026 (not dated)",
+    "what": "Updated Port of Skagway transportation study completed",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 5,
+    "quote": "Several promising transportation alternatives were identified, with costs broadly in-line with, or lower than, the Company’s 2022 feasibility study estimates."
+   }
+  ],
+  "resource": {
+   "date": "Effective April 29, 2022 (date only)",
+   "cutoff": null,
+   "rows": [],
+   "cueq_formula": null,
+   "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+   "page": 7,
+   "quote": "The Study supersedes all previous studies and incorporates an updated mineral resource estimate with an effective date of April 29, 2022",
+   "note": "Neither the MD&A nor the FS prints Mineral Resource tonnes, grades or contained metal; only the effective date of the resource underlying the Study is given."
+  },
+  "reserve": {
+   "date": "Effective June 13, 2022 (CIM Definition Standards, 10 May 2014)",
+   "prices": "Body text: US$3.25/lb copper, US$1,700/oz gold, US$12.00/lb molybdenum, US$22.00/oz silver. Notes 3 and 9: US$3.25/lb Cu, US$1550/oz Au, US$12.00/lb Mo, US$22.00/oz Ag. The gold price conflicts on the same page.",
+   "cutoff": "Mill: NSR cut-offs that vary by period from $6.11/t to $25.00/t; heap leach: NSR cut-off $6.61/t",
+   "units_note": "Mill rows: Mt, NSR C$/t, Cu %, Au g/t, Mo %, Ag g/t, CuEq %, contained Cu Mlbs, Au Moz, Mo Mlbs, Ag Moz. Heap-leach rows: printed in the order Au g/t, Cu %, Mo, Ag g/t, AuEq g/t, contained Au Moz, Cu Mlbs, Mo, Ag Moz (Mo printed N/A, stored as null). Contained metal kept in printed units; no conversion to tonnes.",
+   "rows": [
+    {
+     "group": "Mill Ore Reserve",
+     "category": "Proven",
+     "mt": 140.1,
+     "nsr_cad_per_t": 38.5,
+     "cu_pct": 0.31,
+     "au_gpt": 0.39,
+     "mo_pct": 0.024,
+     "ag_gpt": 2.1,
+     "cueq_pct": 0.67,
+     "cu_mlbs": 944,
+     "au_moz": 1.8,
+     "mo_mlbs": 74.9,
+     "ag_moz": 9.4
+    },
+    {
+     "group": "Mill Ore Reserve",
+     "category": "Probable",
+     "mt": 1076.9,
+     "nsr_cad_per_t": 23.68,
+     "cu_pct": 0.17,
+     "au_gpt": 0.19,
+     "mo_pct": 0.021,
+     "ag_gpt": 1.6,
+     "cueq_pct": 0.36,
+     "cu_mlbs": 4135,
+     "au_moz": 6.7,
+     "mo_mlbs": 497.1,
+     "ag_moz": 55.5
+    },
+    {
+     "group": "Mill Ore Reserve",
+     "category": "Proven/Probable",
+     "mt": 1217.1,
+     "nsr_cad_per_t": 25.38,
+     "cu_pct": 0.19,
+     "au_gpt": 0.22,
+     "mo_pct": 0.021,
+     "ag_gpt": 1.7,
+     "cueq_pct": 0.4,
+     "cu_mlbs": 5079,
+     "au_moz": 8.5,
+     "mo_mlbs": 571.9,
+     "ag_moz": 64.9
+    },
+    {
+     "group": "Heap Leach Reserve",
+     "category": "Proven",
+     "mt": 42.9,
+     "nsr_cad_per_t": 22.52,
+     "cu_pct": 0.055,
+     "au_gpt": 0.45,
+     "mo_pct": null,
+     "ag_gpt": 2.7,
+     "aueq_gpt": 0.47,
+     "cu_mlbs": 51.8,
+     "au_moz": 0.62,
+     "mo_mlbs": null,
+     "ag_moz": 3.7
+    },
+    {
+     "group": "Heap Leach Reserve",
+     "category": "Probable",
+     "mt": 166.8,
+     "nsr_cad_per_t": 11.14,
+     "cu_pct": 0.031,
+     "au_gpt": 0.22,
+     "mo_pct": null,
+     "ag_gpt": 1.8,
+     "aueq_gpt": 0.23,
+     "cu_mlbs": 113.5,
+     "au_moz": 1.17,
+     "mo_mlbs": null,
+     "ag_moz": 9.4
+    },
+    {
+     "group": "Heap Leach Reserve",
+     "category": "Proven/Probable",
+     "mt": 209.6,
+     "nsr_cad_per_t": 13.47,
+     "cu_pct": 0.036,
+     "au_gpt": 0.26,
+     "mo_pct": null,
+     "ag_gpt": 1.9,
+     "aueq_gpt": 0.28,
+     "cu_mlbs": 165.3,
+     "au_moz": 1.78,
+     "mo_mlbs": null,
+     "ag_moz": 13.1
+    }
+   ],
+   "derived_totals": {
+    "mt": 1426.7,
+    "cu_mlbs": 5244.3,
+    "au_moz": 10.28,
+    "note": "Derived sums of the mill and heap-leach Proven/Probable rows; consistent with the 1.43 billion tonnes quoted for the Study (p7)."
+   },
+   "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+   "page": 8,
+   "quote": "Proven Mineral Reserve 140.1 38.50 0.31 0.39 0.024 2.1 0.67 944 1.8 74.9 9.4 Probable Mineral Reserve 1,076.9 23.68 0.17 0.19 0.021 1.6 0.36 4,135 6.7 497.1 55.5 Proven/Probable Reserve 1,217.1 25.38 0.19 0.22 0.021 1.7 0.40 5,079 8.5 571.9 64.9",
+   "also": [
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 8,
+     "quote": "Proven Mineral Reserve 42.9 22.52 0.45 0.055 N/A 2.7 0.47 0.62 51.8 N/A 3.7 Probable Mineral Reserve 166.8 11.14 0.22 0.031 N/A 1.8 0.23 1.17 113.5 N/A 9.4 Proven/Probable Reserve 209.6 13.47 0.26 0.036 N/A 1.9 0.28 1.78 165.3 N/A 13.1"
+    },
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 8,
+     "quote": "using commodity prices of US$3.25 per pound copper, US$1,700 per ounce gold, US$12.00 per pound molybdenum and US$22.00 per ounce silver."
+    },
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 8,
+     "quote": "Mineral Reserves are based on commodity prices of US$3.25/lb Cu, US$1550/oz Au, US$12.00/lb Mo, and US$22.00/oz Ag."
+    },
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 8,
+     "quote": "They range from a low of $6.11/t to a high of $25.00/t."
+    },
+    {
+     "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+     "page": 8,
+     "quote": "Mineral Reserves amenable to heap leaching are based on an NSR cutoff of $6.61/t."
+    }
+   ],
+   "nsr_formulas": "Supergene mill: NSR (C$/t) = $73.63 x recoverable copper (%) + $40.41 x gold (g/t) + $142.11 x moly (%) + 0.464 x silver (g/t); hypogene mill: NSR (C$/t) = $67.88 x copper (%) + $38.66 x gold (g/t) + $213.78 x moly (%) + $0.386 x silver (g/t); heap leach: NSR (C$/t) = $14.05 x copper (%) + $47.44 x gold (g/t) + $0.210 x silver (g/t) (notes 5, 6, 8). CuEq and AuEq account for all metal recoveries and smelting/refining charges at the note 9 prices; no explicit CuEq formula is printed."
+  },
+  "royalties_and_encumbrances": [
+   {
+    "what": "2.75% NSR on the claims comprising the Casino project in favour of Osisko Gold Royalties Ltd, under the Royalty Assignment and Assumption Agreement dated July 31, 2017",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 8,
+    "quote": "The Casino Property is subject to a 2.75% NSR on the claims comprising the Casino project in favour of Osisko Gold Royalties Ltd. (“Osisko Gold”)"
+   },
+   {
+    "what": "Mitsubishi Materials has a right of first negotiation to offtake at least its proportionate share of minerals produced from Casino, until the later of November 30, 2028 and its ownership falling below 3.0%",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 3
+   },
+   {
+    "what": "Rio Tinto and Mitsubishi Materials hold participation rights in future equity issuances and seats on the Casino Project Technical and Sustainability Committee; Rio Tinto also holds demand and piggy-back registration rights",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+    "page": 2
+   },
+   {
+    "what": "Surety bonding arrangement of $786,777 for Yukon bonding requirements, $nil collateralised",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 13,
+    "quote": "The total value of the Surety is $786,777 of which $nil is collateralized on the balance sheet as at September 30, 2026"
+   },
+   {
+    "what": "Asset-backed equipment financing obligations of $925,226 (see debt)",
+    "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+    "page": 14
+   }
+  ],
+  "notes": "Unaudited condensed interim financial statements approved November 5, 2026 (FS p6); MD&A dated November 5, 2026 (MD&A p1). Exploration and permitting stage, with no production revenue (MD&A p13). Nine-month loss $5,890,932 (FS p3); exploration and evaluation asset $164,245,090 (FS p2); net working capital $113,996,753 at September 30, 2026 (MD&A p13). The company expects cash and short-term investments to fund the next twelve months but will need significant additional funding to build Casino (MD&A p13). Use of offering proceeds to September 30, 2026: permitting $3,439,969 of $30,000,000 expected; engineering $2,063,982 of $20,000,000; site activities $8,255,927 of $20,000,000 (MD&A p14). Nine-month E&E spending $19,952,855, including permitting $7,604,607 and exploration and camp support $8,517,586 (MD&A p9). LNG is the base-case power solution; the Yukon-B.C. Grid Connect is at pre-feasibility (MD&A p5). MNP economic impact estimates at US$3.60/lb Cu and US$1,700/oz Au: over C$44 billion to Canada's GDP over a proposed 27-year mine life (MD&A p4). Strategic holders are Rio Tinto (about 8.5%) and Mitsubishi Materials Corporation (about 5.0%) (MD&A p2). The royalty holder is named Osisko Gold Royalties Ltd in both documents. Individual names (directors, officers) are omitted.",
+  "missing": "No Mineral Resource tonnes, grades or contained metal (only the April 29, 2022 effective date, MD&A p7). The study's real or nominal basis and annual production are not stated; mine life appears only in the economic impact section. No explicit CuEq or AuEq formula (NSR formulas only). No subsequent-events note in the FS; the post-period increases in options (+400,000) and DSUs (+14,759) are unexplained. The MD&A does not say whether the Rio Tinto investor rights agreement (expiring on the earlier of November 30, 2026 and ownership below 5.0%) was extended. No warrants outstanding are mentioned.",
+  "conflicts_with_annual_report": null,
+  "conflicts_note": "No WRN annual report was in the input set; differences within and between the MD&A and FS are listed under internal_inconsistencies.",
+  "internal_inconsistencies": [
+   {
+    "what": "Reserve gold price: US$1,700/oz in the reserve text versus US$1550/oz in notes 3 and 9 on the same page",
+    "refs": [
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+      "page": 8,
+      "quote": "US$1,700 per ounce gold"
+     },
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+      "page": 8,
+      "quote": "US$1550/oz Au"
+     }
+    ]
+   },
+   {
+    "what": "Stock options: 6,321,524 at September 30, 2026 (FS) versus 6,721,524 at the MD&A date (November 5, 2026), +400,000 with no explanation; DSUs 567,095 versus 581,854",
+    "refs": [
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 10,
+      "quote": "SEPTEMBER 30, 2026 6,321,524 1.99"
+     },
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+      "page": 14,
+      "quote": "6,721,524 stock options outstanding"
+     }
+    ]
+   },
+   {
+    "what": "Cash interest rate: 2.69% in the MD&A cash table versus 2.70% in FS note 3, which applies it to $26,547,780 of the $26,629,648 cash; the MD&A table's total weighted average rate (3.29%) equals the GIC rate despite including cash at 2.69%",
+    "refs": [
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_MDA_Sep2026.pdf",
+      "page": 12,
+      "quote": "Cash 2.69 - 26,629,648 - 26,629,648"
+     },
+     {
+      "doc": "Comps_WRN_Quarterly_WesternCopperGold_FS_Sep2026.pdf",
+      "page": 8,
+      "quote": "As at September 30, 2026, the Company held cash of $26,547,780 in a high-interest account with an interest rate of 2.70%."
+     }
+    ]
+   }
+  ]
+ }
+]

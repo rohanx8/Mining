@@ -1,0 +1,852 @@
+[
+{
+  "ticker": "ASX: WC8",
+  "company": "Wildcat Resources Limited",
+  "docs": [
+    "Comps_WC8_Study_WildcatResources_TabbaTabbaDFS_Oct2026_part1of3_p1-90.pdf",
+    "Comps_WC8_Study_WildcatResources_TabbaTabbaDFS_Oct2026_part2of3_p91-180.pdf",
+    "Comps_WC8_Quarterly_WildcatResources_Sep2026.pdf",
+    "Comps_WC8_Shares_Appendix2A_Nov2026.pdf"
+  ],
+  "currency": "AUD",
+  "project": "Tabba Tabba Project (Leia and Luke spodumene orebodies in the DFS base case)",
+  "country": "Australia (Pilbara, Western Australia)",
+  "ownership_pct": {
+    "v": 100,
+    "doc": "Comps_WC8_Study_WildcatResources_TabbaTabbaDFS_Oct2026_part1of3_p1-90.pdf",
+    "page": 1,
+    "quote": "Definitive Feasibility Study (DFS) for Wildcat's 100%-owned Tabba Tabba Project in WA's Pilbara"
+  },
+  "shares_on_issue": [
+    {
+      "v_m": 1610.652651,
+      "date": "2026-11-09",
+      "what": "total quoted after this issue (Appendix 2A Part 4.1, after quotation of 13,114,754 Tranche 2 placement shares issued 9/11/2026)",
+      "doc": "Comps_WC8_Shares_Appendix2A_Nov2026.pdf",
+      "page": 6,
+      "quote": "WC8 : ORDINARY FULLY PAID 1,610,652,651"
+    }
+  ],
+  "options_rights": {
+    "options_m": 23.5,
+    "rights_m": 39.348086,
+    "date": "2026-11-09",
+    "doc": "Comps_WC8_Shares_Appendix2A_Nov2026.pdf",
+    "page": 6,
+    "quote": "WC8AZ : OPTION EXPIRING 01-JUN-2029 EX $0.80 500,000 ... WC8AF : OPTION EXPIRING VARIOUS DATES EX VARIOUS PRICES 10,000,000 ... WC8AX : OPTION EXPIRING 17-NOV-2027 EX NIL 8,000,000 ... WC8AA : PERFORMANCE RIGHTS 39,348,086 ... WC8AT : OPTION EXPIRING 07-SEP-2028 EX $0.405 5,000,000",
+    "note": "options_m is the sum of the four unquoted option classes listed (0.5m + 10m + 8m + 5m); the 8,000,000 WC8AX options have a nil exercise price"
+  },
+  "cash": [
+    {
+      "v_m": 76.059,
+      "date": "2026-09-30",
+      "what": "Appendix 5B item 4.6 (A$'000 76,059 = item 5.1 bank balances 59,049 + item 5.2 call deposits 17,010)",
+      "doc": "Comps_WC8_Quarterly_WildcatResources_Sep2026.pdf",
+      "page": 16,
+      "quote": "4.6 Cash and cash equivalents at end of period 76,059"
+    },
+    {
+      "v_m": 76.059,
+      "date": "2026-09-30",
+      "what": "Appendix 5B items 5.1 and 5.2 reconciliation (bank balances 59,049; call deposits 17,010; total 76,059, A$'000)",
+      "doc": "Comps_WC8_Quarterly_WildcatResources_Sep2026.pdf",
+      "page": 17,
+      "quote": "5.1 Bank balances 59,049 4,184 ... 5.2 Call deposits 17,010 33,010 ... 5.5 Cash and cash equivalents at end of 76,059 37,194 quarter (should equal item 4.6 above)"
+    },
+    {
+      "v_m": 37.194,
+      "date": "2026-06-30",
+      "what": "Appendix 5B item 4.1 cash at beginning of the Sep quarter (= previous quarter end; item 5.5 previous-quarter column 37,194: bank 4,184 + call deposits 33,010, A$'000)",
+      "doc": "Comps_WC8_Quarterly_WildcatResources_Sep2026.pdf",
+      "page": 16,
+      "quote": "4.1 Cash and cash equivalents at beginning of 37,194 37,194 period"
+    },
+    {
+      "v_m": 76.1,
+      "date": "2026-09-30",
+      "what": "DFS restates quarter-end cash (rounded)",
+      "doc": "Comps_WC8_Study_WildcatResources_TabbaTabbaDFS_Oct2026_part1of3_p1-90.pdf",
+      "page": 31,
+      "quote": "The Company held A$76.1 million in cash at 30 September 2026"
+    }
+  ],
+  "debt": [
+    {
+      "v_m": 0,
+      "date": "2026-09-30",
+      "what": "loans drawn: Appendix 5B item 7.1 loan facilities, total facility and amount drawn shown as '-' (nil); no convertible debt issued (item 3.2 '-')",
+      "doc": "Comps_WC8_Quarterly_WildcatResources_Sep2026.pdf",
+      "page": 17,
+      "quote": "7.1 Loan facilities - - ... 7.4 Total financing facilities - -"
+    },
+    {
+      "v_m": null,
+      "date": "2026-09-30",
+      "what": "leases: balance not stated; Appendix 5B item 3.9 shows lease principal repayments of A$31k in the quarter",
+      "doc": "Comps_WC8_Quarterly_WildcatResources_Sep2026.pdf",
+      "page": 16,
+      "quote": "3.9 Other (provide details if material) – Lease principal (31) (31)"
+    }
+  ],
+  "capital_events": [
+    {
+      "what": "A$60M institutional placement of approx. 196.7M shares at A$0.305, in two tranches (announced 21 September 2026)",
+      "amount_m": 60,
+      "shares_m": 196.7,
+      "price": 0.305,
+      "date": "2026-09-21 (announcement date per list of quarter announcements, p7)",
+      "doc": "Comps_WC8_Quarterly_WildcatResources_Sep2026.pdf",
+      "page": 6,
+      "quote": "Wildcat received firm commitments to raise $60 million (before costs) through a placement to institutional and sophisticated investors of approximately 196.7 million new fully paid ordinary shares at $0.305 per share to be completed in 2 tranches"
+    },
+    {
+      "what": "Placement Tranche 1 issued under LR 7.1 placement capacity; settled within the September 2026 quarter (Appendix 5B item 3.1 proceeds A$56,000k; item 3.4 costs A$2,926k)",
+      "amount_m": 56.0,
+      "shares_m": 183.606558,
+      "price": 0.305,
+      "date": "September 2026 quarter (exact settlement date not stated)",
+      "doc": "Comps_WC8_Quarterly_WildcatResources_Sep2026.pdf",
+      "page": 6,
+      "quote": "Tranche 1: 183,606,558 shares issued under the Company's existing placement capacity under ASX Listing rule 7.1 ... $56.0M in gross proceeds from Tranche 1 of the capital raise (offset by $2.9M in costs)"
+    },
+    {
+      "what": "Placement Tranche 2, subject to shareholder approval; issued and quoted 9 November 2026 (after quarter end, so not in 30 Sep cash). Dollar amount not printed separately.",
+      "amount_m": null,
+      "shares_m": 13.114754,
+      "price": 0.305,
+      "date": "2026-11-09",
+      "doc": "Comps_WC8_Shares_Appendix2A_Nov2026.pdf",
+      "page": 1,
+      "quote": "WC8 ORDINARY FULLY PAID 13,114,754 09/11/2026",
+      "price_page": 5,
+      "price_quote": "AUD - Australian Dollar AUD 0.30500000"
+    }
+  ],
+  "takeover_status": "None stated in the documents read.",
+  "study": {
+    "type": "DFS",
+    "date": "2026-10-26",
+    "npv_m": 1503,
+    "npv_currency": "AUD",
+    "rate_pct": 8,
+    "tax": "post-tax",
+    "real_or_nominal": "real (Q1 CY2027 terms); NPV as at January 2027 (commencement of early works); ungeared",
+    "irr_pct": 28.4,
+    "npv_pretax_m": 2145,
+    "irr_pretax_pct": 33.2,
+    "capex_m": 774,
+    "capex_currency": "AUD",
+    "capex_note": "Pre-production capital A$774M (capital excl. contingency 490, pre-production mining 169, owner's costs 67, contingency 49; Table 9 p14); plus A$140M Stage 2 expansion capex in Year 3; total LOM capital A$1,454,945k (Table 10 p14)",
+    "prices": "Flat long-term SC6 (6% Li2O) US$1,500/t FOB, real, over life of mine (Table 5 p11). Product is SC5.5; US$1,500/t (SC6.0) and US$1,350/t (SC5.5) used for mine plan and Ore Reserve (p93). Sensitivity on Fastmarkets base case curve FOB SC6 Q3:2026: post-tax NPV8 A$3,536M, IRR 43.9% (p1).",
+    "fx": "AUD:USD 0.70 flat over life of mine",
+    "mine_life_years": 11.5,
+    "mine_life_note": "Mine production (mining and processing) 11.5 years; Life-of-mine (LOM) 15.0 years including construction 1.5, early works 0.5, rehabilitation 2.0 (Table 1 p5)",
+    "annual_production": "Average annual concentrate production target – LOM 543 ktpa (Stage 1 279 ktpa; Stage 2 587 ktpa); spodumene concentrate production target total 6.2 Mt (6,203 kt) SC5.5; processing 2.25 Mtpa Stage 1 rising to 4.5 Mtpa Stage 2",
+    "concentrate_grade": "5.5% Li2O (SC5.5)",
+    "basis_100pct": true,
+    "royalties": "6.75% (5.0% WA State Government royalty and 1.75% in aggregate Project and mining agreement royalties)",
+    "doc": "Comps_WC8_Study_WildcatResources_TabbaTabbaDFS_Oct2026_part1of3_p1-90.pdf",
+    "page": 11,
+    "quote": "Table 6 – Financial Return Forecasts ... Units Pre-tax Post-tax ... NPV(8%) A$ M 2,145 1,503 ... IRR % 33.2 28.4 ... A flat, long-term pricing assumption of US$1,500/t (FOB ... Spodumene concentrate (SC) 6% ... Exchange rate (A$:US$) 0.70 Flat exchange rate over life of mine ... Discount rate (real) 8%"
+  },
+  "later_study_status": "DFS (26 Oct 2026) is the base case and supersedes the July 2025 PFS. Released alongside: a 2026 PFS 'Combined Project' alternate case adding Chewy, Han and Hutt petalite and Tabba Tabba tantalum (post-tax NPV8 real A$1,648M, IRR 29.4%, LOM FCF A$3,861M; p2). FID targeted during 2027; detailed design and engineering started; no binding offtake or project financing finalised (p30-31). Maiden Bolt Cutter Central MRE targeted Q4 2026 (quarterly p2).",
+  "resource": {
+    "date": "April 2026",
+    "cutoff": "0.45% Li2O (also reported at 0.3% Li2O cut-off: Indicated 84.0 Mt @ 0.90%, Inferred 6.5 Mt @ 0.63%, Total 90.5 Mt @ 0.88% Li2O, 794,500 t Li2O; Table 14 p16)",
+    "units_note": "Contained Li2O is printed in tonnes (t), not kt, so it is given in contained_li2o_t and contained_li2o_kt is null. No LCE figure is printed.",
+    "rows": [
+      { "deposit": "Tabba Tabba Project (combined)", "category": "Indicated", "mt": 69.1, "li2o_pct": 1.01, "contained_li2o_kt": null, "contained_li2o_t": 698400, "lce_kt": null, "ta2o5_ppm": 64 },
+      { "deposit": "Tabba Tabba Project (combined)", "category": "Inferred", "mt": 4.4, "li2o_pct": 0.75, "contained_li2o_kt": null, "contained_li2o_t": 32800, "lce_kt": null, "ta2o5_ppm": 74 },
+      { "deposit": "Tabba Tabba Project (combined)", "category": "Total", "mt": 73.5, "li2o_pct": 1.00, "contained_li2o_kt": null, "contained_li2o_t": 731200, "lce_kt": null, "ta2o5_ppm": 65 }
+    ],
+    "rows_by_deposit": [
+      { "deposit": "Leia", "category": "Indicated", "mt": 45.9, "li2o_pct": 1.05, "contained_li2o_kt": null, "contained_li2o_t": 483200, "lce_kt": null, "ta2o5_ppm": 65 },
+      { "deposit": "Leia", "category": "Inferred", "mt": 0.2, "li2o_pct": 0.94, "contained_li2o_kt": null, "contained_li2o_t": 2300, "lce_kt": null, "ta2o5_ppm": 48 },
+      { "deposit": "Leia", "category": "Total", "mt": 46.1, "li2o_pct": 1.05, "contained_li2o_kt": null, "contained_li2o_t": 485500, "lce_kt": null, "ta2o5_ppm": 65 },
+      { "deposit": "Luke", "category": "Indicated", "mt": 14.1, "li2o_pct": 0.92, "contained_li2o_kt": null, "contained_li2o_t": 129300, "lce_kt": null, "ta2o5_ppm": 73 },
+      { "deposit": "Luke", "category": "Inferred", "mt": 2.1, "li2o_pct": 0.76, "contained_li2o_kt": null, "contained_li2o_t": 15700, "lce_kt": null, "ta2o5_ppm": 63 },
+      { "deposit": "Luke", "category": "Total", "mt": 16.1, "li2o_pct": 0.90, "contained_li2o_kt": null, "contained_li2o_t": 145000, "lce_kt": null, "ta2o5_ppm": 72 },
+      { "deposit": "Chewy", "category": "Indicated", "mt": 5.4, "li2o_pct": 0.92, "contained_li2o_kt": null, "contained_li2o_t": 49800, "lce_kt": null, "ta2o5_ppm": 50 },
+      { "deposit": "Chewy", "category": "Inferred", "mt": 0.8, "li2o_pct": 0.71, "contained_li2o_kt": null, "contained_li2o_t": 5700, "lce_kt": null, "ta2o5_ppm": 41 },
+      { "deposit": "Chewy", "category": "Total", "mt": 6.2, "li2o_pct": 0.90, "contained_li2o_kt": null, "contained_li2o_t": 55600, "lce_kt": null, "ta2o5_ppm": 48 },
+      { "deposit": "Han", "category": "Indicated", "mt": 0.6, "li2o_pct": 0.78, "contained_li2o_kt": null, "contained_li2o_t": 4300, "lce_kt": null, "ta2o5_ppm": 57 },
+      { "deposit": "Han", "category": "Inferred", "mt": 0.0, "li2o_pct": 0.56, "contained_li2o_kt": null, "contained_li2o_t": 300, "lce_kt": null, "ta2o5_ppm": 55 },
+      { "deposit": "Han", "category": "Total", "mt": 0.6, "li2o_pct": 0.76, "contained_li2o_kt": null, "contained_li2o_t": 4600, "lce_kt": null, "ta2o5_ppm": 57 },
+      { "deposit": "Hutt", "category": "Indicated", "mt": 3.2, "li2o_pct": 0.99, "contained_li2o_kt": null, "contained_li2o_t": 31600, "lce_kt": null, "ta2o5_ppm": 46 },
+      { "deposit": "Hutt", "category": "Inferred", "mt": 1.0, "li2o_pct": 0.70, "contained_li2o_kt": null, "contained_li2o_t": 6700, "lce_kt": null, "ta2o5_ppm": 54 },
+      { "deposit": "Hutt", "category": "Total", "mt": 4.2, "li2o_pct": 0.92, "contained_li2o_kt": null, "contained_li2o_t": 38300, "lce_kt": null, "ta2o5_ppm": 48 },
+      { "deposit": "B. Crumbs", "category": "Inferred", "mt": 0.3, "li2o_pct": 0.83, "contained_li2o_kt": null, "contained_li2o_t": 2100, "lce_kt": null, "ta2o5_ppm": 375 },
+      { "deposit": "B. Crumbs", "category": "Total", "mt": 0.3, "li2o_pct": 0.83, "contained_li2o_kt": null, "contained_li2o_t": 2100, "lce_kt": null, "ta2o5_ppm": 375 },
+      { "deposit": "Tabba Tabba", "category": "Indicated", "mt": 0.0, "li2o_pct": 0.56, "contained_li2o_kt": null, "contained_li2o_t": 100, "lce_kt": null, "ta2o5_ppm": 208 },
+      { "deposit": "Tabba Tabba", "category": "Total", "mt": 0.0, "li2o_pct": 0.56, "contained_li2o_kt": null, "contained_li2o_t": 100, "lce_kt": null, "ta2o5_ppm": 208 }
+    ],
+    "rows_by_deposit_doc": "Comps_WC8_Study_WildcatResources_TabbaTabbaDFS_Oct2026_part2of3_p91-180.pdf",
+    "rows_by_deposit_page": 112,
+    "doc": "Comps_WC8_Study_WildcatResources_TabbaTabbaDFS_Oct2026_part1of3_p1-90.pdf",
+    "page": 16,
+    "quote": "Table 13 – Mineral Resource estimate at April 2026 (using 0.45% Li2O cut-off) ... Total 73.5 1.00 65 0.65 731,200 10,513,600"
+  },
+  "reserve": {
+    "date": "October 2026",
+    "rows": [
+      { "category": "Proved", "mt": null, "li2o_pct": null, "contained_li2o_kt": null },
+      { "category": "Probable", "mt": 48.3, "li2o_pct": 0.97, "contained_li2o_kt": 467 },
+      { "category": "Total", "mt": 48.3, "li2o_pct": 0.97, "contained_li2o_kt": 467 }
+    ],
+    "split": "Open pit (Leia) Probable 38.1 Mt @ 0.99% Li2O, 378 kt; underground (Leia 3.4 Mt @ 0.98%, 33 kt; Luke 6.8 Mt @ 0.83%, 56 kt) sub-total 10.2 Mt @ 0.88%, 90 kt. Proved shown as '-'.",
+    "doc": "Comps_WC8_Study_WildcatResources_TabbaTabbaDFS_Oct2026_part1of3_p1-90.pdf",
+    "page": 15,
+    "quote": "Table 12 – Ore Reserve Estimate at October 2026 ... Sub-Total Probable 48.3 0.97% 1.17% 467 Total 48.3 0.97% 1.17% 467"
+  },
+  "reserve_2026_pfs_combined": {
+    "note": "Alternate case only (2026 PFS Combined Project, PFS-level for petalite). Not the DFS base case.",
+    "rows": [
+      { "category": "Probable (spodumene)", "mt": 48.3, "li2o_pct": 0.97, "contained_li2o_kt": 467 },
+      { "category": "Probable (petalite: Chewy, Han and Hutt)", "mt": 7.3, "li2o_pct": 0.77, "contained_li2o_kt": 56 },
+      { "category": "Total", "mt": 55.6, "li2o_pct": 0.94, "contained_li2o_kt": 523 }
+    ],
+    "tantalum": "Tantalum Ore Reserve Probable 0.9 Mt @ 457 ppm Ta2O5, contained Ta2O5 printed as '422' under a '(kt)' header (Table 34)",
+    "doc": "Comps_WC8_Study_WildcatResources_TabbaTabbaDFS_Oct2026_part1of3_p1-90.pdf",
+    "page": 40
+  },
+  "notes": "Study NPV is 100% project basis (company owns 100%). Highlights (p1) give the Fastmarkets base-case NPV8 inconsistently: A$3,533M in the first table versus A$3,536M in the second; A$3,533M is also the US$1,500 case LOM FCF, so the first looks like a typo. The DFS base case covers Leia and Luke only; Chewy, Han, Hutt and Tabba Tabba are treated as waste in the DFS (p2). The tantalum Ore Reserve (p40) prints contained Ta2O5 '422' under a '(kt)' header, which cannot be right for 0.9 Mt at 457 ppm, so the unit is probably t. Quarter-end cash A$76.059M (5B) matches the DFS's 'A$76.1 million' (p31) and '$76 million cash at bank' (p3). Tranche 2 placement proceeds (13,114,754 shares at A$0.305, issued 9 Nov 2026) came after 30 Sep and are not in that cash. In August 2026 WC8 paid A$5.5M cash for the E45/2364 pegmatite rights (from Elevra) and the associated Fixed and NSR royalties (from Attgold) (quarterly p2, p6). NPV8 to pre-production capex 1.94x; C1 US$570/t and AISC US$709/t, both SC5.5 (p6). Project debt target about 60% gearing (p31). 100% of offtake uncommitted.",
+  "missing": "Shares on issue at 30 Sep 2026 (the quarterly does not state a total); lease liability balance; LCE (not printed); exact settlement date of Tranche 1; separate dollar amount for Tranche 2."
+},
+{
+  "ticker": "ASX: A11",
+  "company": "Atlantic Lithium Limited (also AIM: ALL, GSE: ALLGH)",
+  "docs": [
+    "Comps_A11_Resource_AtlanticLithium_AnnualReport2026_Sep2026.pdf",
+    "Comps_A11_Quarterly_AtlanticLithium_Sep2026.pdf"
+  ],
+  "currency": "AUD",
+  "project": "Ewoyaa Lithium Project (Cape Coast Lithium Portfolio / Ghana Portfolio)",
+  "country": "Ghana",
+  "ownership_pct": {
+    "v": 77.5,
+    "doc": "Comps_A11_Resource_AtlanticLithium_AnnualReport2026_Sep2026.pdf",
+    "page": 13,
+    "quote": "Elevra currently holds the rights to a 22.5% interest in the Company's lithium projects in Ghana (\"Ghana Portfolio\"), inclusive of the Project. ... since 1 October 2025, Elevra has reduced its funding of the Project to 22.5% (with the remaining 77.5% funded by the Company).",
+    "note": "77.5% is the Company's printed share against the JV partner's 22.5% at portfolio level. After period end, Huayou took over Elevra's 22.5% rights and offtake rights; by sole-funding the remaining US$66M of the US$70M Stage 3 it earns a further 27.5% (to 50%) (quarterly p5). The Mining Lease ML-3/239 holder is shown as 'Barari DV Ghana Limited (90% Atlantic)' (quarterly p6). The documents do not state a single effective attributable interest."
+  },
+  "shares_on_issue": [
+    {
+      "v_m": 801.503291,
+      "date": "2026-10-27",
+      "what": "at report date (quarterly dated 27 Oct 2026); no change in equity securities on issue between 1 July 2026 and the report date, so also the 30 Sep 2026 quarter-end count",
+      "doc": "Comps_A11_Quarterly_AtlanticLithium_Sep2026.pdf",
+      "page": 9,
+      "quote": "There was no change in the number of equity securities on issue between 1 July 2026 and the date of this report. ... Total securities on issue at date of this report 801,503,291 10,000,000 12,484,063"
+    },
+    {
+      "v_m": 801.503291,
+      "date": "2026-09-11",
+      "what": "at annual report shareholder-information date (distribution of ordinary shares)",
+      "doc": "Comps_A11_Resource_AtlanticLithium_AnnualReport2026_Sep2026.pdf",
+      "page": 75,
+      "quote": "DISTRIBUTION OF ORDINARY SHARES ... Total 6,566 801,503,291 100.00"
+    },
+    {
+      "v_m": 801.503291,
+      "date": "2026-06-30",
+      "what": "at financial year end: 795,003,291 shares in issued capital plus 6,500,000 shares funded by limited recourse loan (accounted for as in-substance options)",
+      "doc": "Comps_A11_Resource_AtlanticLithium_AnnualReport2026_Sep2026.pdf",
+      "page": 54,
+      "quote": "Balance as at 30 June 795,003,291 686,647,313 173,590,495 153,800,764 ... Shares funded by limited recourse loan (refer (c) ... 6,500,000 6,500,000 ... 801,503,291 693,147,313 173,590,495 153,800,764"
+    }
+  ],
+  "options_rights": {
+    "options_m": 0,
+    "warrants_m": 10.0,
+    "rights_m": 12.484063,
+    "date": "2026-10-27",
+    "doc": "Comps_A11_Quarterly_AtlanticLithium_Sep2026.pdf",
+    "page": 9,
+    "quote": "Total securities on issue at date of this report 801,503,291 10,000,000 12,484,063",
+    "columns": "Ordinary Shares | Unquoted Warrants | Unquoted performance rights",
+    "note": "Annual report p75 (11 Sep 2026) shows Options 'Nil', Warrants 10,000,000 and Performance Rights 12,484,063. The 10M Long State warrants are exercisable at GBP0.128 for 5 years from 13 Nov 2025 (AR p14). A further 14,189,184 warrants (8,108,102 Class B at FID and 6,081,082 Class C at breaking ground), exercise price US$0.296, still need shareholder approval (AR p15, p64). The 6,500,000 in-substance options (loan-funded shares) are already in the 801.5M share count (AR p54)."
+  },
+  "cash": [
+    {
+      "v_m": 7.697,
+      "date": "2026-09-30",
+      "what": "Appendix 5B item 4.6 (A$'000 7,697 = item 5.1 bank balances 7,671 + item 5.4 petty cash 26; no call deposits)",
+      "doc": "Comps_A11_Quarterly_AtlanticLithium_Sep2026.pdf",
+      "page": 12,
+      "quote": "4.6 Cash and cash equivalents at end of period 7,697 7,697"
+    },
+    {
+      "v_m": 7.7,
+      "date": "2026-09-30",
+      "what": "narrative (rounded)",
+      "doc": "Comps_A11_Quarterly_AtlanticLithium_Sep2026.pdf",
+      "page": 10,
+      "quote": "As at 30 September 2026, the Company had cash resources of A$7.7m and no debt."
+    },
+    {
+      "v_m": 9.735333,
+      "date": "2026-06-30",
+      "what": "balance sheet line: cash and cash equivalents (A$ 9,735,333); separately, the term deposit is '-' at 30 June 2026 (A$153,846 in 2025) per AR p50",
+      "doc": "Comps_A11_Resource_AtlanticLithium_AnnualReport2026_Sep2026.pdf",
+      "page": 41,
+      "quote": "Cash and cash equivalents 9,735,333 5,386,779"
+    }
+  ],
+  "debt": [
+    {
+      "v_m": 0,
+      "date": "2026-09-30",
+      "what": "loans drawn: nil. Appendix 5B item 7.1 loan facilities '-'. Item 7.3 'Other' (A$53,475k facility, A$15,279k used) is the Long State share placement agreement and committed equity facility, which is equity, not debt",
+      "doc": "Comps_A11_Quarterly_AtlanticLithium_Sep2026.pdf",
+      "page": 10,
+      "quote": "As at 30 September 2026, the Company had cash resources of A$7.7m and no debt."
+    },
+    {
+      "v_m": 0,
+      "date": "2026-06-30",
+      "what": "external borrowings: none",
+      "doc": "Comps_A11_Resource_AtlanticLithium_AnnualReport2026_Sep2026.pdf",
+      "page": 57,
+      "quote": "The Group does not have any external borrowings"
+    },
+    {
+      "v_m": 0,
+      "date": "2026-06-30",
+      "what": "leases: balance sheet lease liability '-' (A$176,253 at 30 June 2025)",
+      "doc": "Comps_A11_Resource_AtlanticLithium_AnnualReport2026_Sep2026.pdf",
+      "page": 41,
+      "quote": "Lease liability - 176,253"
+    }
+  ],
+  "capital_events": [
+    {
+      "what": "Long State Third Placement (27,379,260 shares at GBP0.146 to raise GBP4.0m (AUD 7.6m), announced 17 March 2026). Deferred proceeds of GBP1,484,729 (A$2.8m) received in the Sep 2026 quarter; the final GBP40,084 (A$0.1m) received after period end. Shares were already issued before 1 July 2026.",
+      "amount_m": 2.8,
+      "shares_m": null,
+      "price": null,
+      "date": "September 2026 quarter (final GBP40,084 / A$0.1m after 30 Sep 2026)",
+      "doc": "Comps_A11_Quarterly_AtlanticLithium_Sep2026.pdf",
+      "page": 9,
+      "quote": "During the period, the Company received deferred proceeds of £1,484,729 (A$2.8m) from Long State ... for the Third Placement ... The remainder of the deferred proceeds of the Third Placement, being £40,084 (A$0.1m), were received post-period end."
+    },
+    {
+      "what": "Long State Committed Equity Facility: up to GBP20m over 24 months, drawn at the Company's discretion in tranches up to GBP500,000 (up to GBP5m by mutual consent). Unused at quarter end.",
+      "amount_m": 38.2,
+      "shares_m": null,
+      "price": null,
+      "date": "available (agreements dated 3 September 2025)",
+      "doc": "Comps_A11_Quarterly_AtlanticLithium_Sep2026.pdf",
+      "page": 13,
+      "quote": "The unused amount available under the agreements at 30 June 2026 is £20m (A$38.2m). Any future placements completed under the agreements will be pursuant to the Company's Listing Rule 7.1 capacity."
+    },
+    {
+      "what": "Strategic Investment by Ghanaian pension funds (FY26): 25,380,709 shares at US$0.197 (AUD 0.277 / GBP0.146) for US$5.0m (AUD 7.0m); plus milestone-linked warrants at US$0.296 (Class A 6,081,082 lapsed; Class B 8,108,102 and Class C 6,081,082 still need shareholder approval)",
+      "amount_m": 7.0,
+      "shares_m": 25.380709,
+      "price": 0.277,
+      "date": "FY26 (before 30 June 2026; terms announced 17 March 2026)",
+      "doc": "Comps_A11_Resource_AtlanticLithium_AnnualReport2026_Sep2026.pdf",
+      "page": 14,
+      "quote": "the Ghanaian Investors subscribed for 25,380,709 Atlantic Lithium shares (\"Ordinary Share Subscription\") at a price of US$0.197 (AUD 0.277 / £0.146) per share ... for a value of US$5.0m (AUD 7.0m / £3.7m)."
+    }
+  ],
+  "takeover_status": "Binding Scheme Implementation Deed with Zhejiang Huayou Cobalt Co., Limited dated 7 May 2026: Huayou to acquire all issued shares by Australian scheme of arrangement for all-cash consideration of US$0.25486 per share (A$0.354 / GBP0.188). This values the Company at approx. US$210M (approx. A$292M, GBP155M), a 26.6% premium to the A$0.280 close on 6 May 2026 (quarterly p1, p4). FIRB approval received during the Sep 2026 quarter. Still subject to other regulatory approvals, shareholder approval at the Scheme Meeting and Supreme Court of WA approval. Board unanimously recommends it, absent a superior proposal and subject to the independent expert. First Court Hearing scheduled 5 November 2026 (quarterly p4). The annual report's indicative timetable had Scheme Meeting November 2026 and implementation December 2026 (AR p12). Separately, the Elevra-to-Huayou Novation of the Ewoyaa Project Agreement completed after period end and is not conditional on the Scheme (quarterly p5; AR p13).",
+  "study": {
+    "type": "DFS",
+    "date": "2023-06-29",
+    "npv_m": null,
+    "npv_currency": null,
+    "rate_pct": null,
+    "tax": null,
+    "real_or_nominal": null,
+    "irr_pct": null,
+    "capex_m": null,
+    "capex_currency": null,
+    "prices": null,
+    "fx": null,
+    "mine_life_years": null,
+    "annual_production": null,
+    "concentrate_grade": "SC6% (offtake product per farm-in terms, AR p52); DFS concentrate grade not stated in documents read",
+    "basis_100pct": null,
+    "doc": "Comps_A11_Resource_AtlanticLithium_AnnualReport2026_Sep2026.pdf",
+    "page": 20,
+    "quote": "The information in this report relating to Ore Reserves (Probable) of 25.6Mt at 1.22% Li2O is extracted from the Company's announcement entitled \"Ewoyaa Lithium Project Definitive Feasibility Study\", dated 29 June 2023. ... Material assumptions for the Project have been revised on grant of the Mining Lease for the Project, announced by the Company on 20 October 2023",
+    "note": "Neither document prints the DFS NPV, IRR, capex, price deck or production; they only refer to the 29 June 2023 DFS announcement. Values left null, not filled from memory."
+  },
+  "later_study_status": "No newer study reported in the documents read. Material assumptions were revised on Mining Lease grant (20 Oct 2023). Fiscal terms were aligned to legislated rates in a revised Mining Lease (Dec 2025), ratified by the Parliament of Ghana on 19 March 2026, under a sliding-scale royalty: 5.0% up to US$1,500/t spodumene, 7.0% US$1,500-2,300, 10.0% US$2,300-3,200, 12.0% above US$3,200 (AR p16). The DFS economics in the 2023 announcement may therefore not reflect current fiscal terms.",
+  "resource": {
+    "date": "30 July 2024 (announcement 'New Dog-Leg Target Delivers Increase to Ewoyaa MRE'); restated in Annual Report dated 11 Sep 2026",
+    "cutoff": null,
+    "rows": [
+      { "deposit": "Ewoyaa Lithium Project", "category": "Measured", "mt": 3.7, "li2o_pct": 1.37, "contained_li2o_kt": null, "lce_kt": null, "ta2o5_ppm": null },
+      { "deposit": "Ewoyaa Lithium Project", "category": "Indicated", "mt": 26.1, "li2o_pct": 1.24, "contained_li2o_kt": null, "lce_kt": null, "ta2o5_ppm": null },
+      { "deposit": "Ewoyaa Lithium Project", "category": "Inferred", "mt": 7.0, "li2o_pct": 1.15, "contained_li2o_kt": null, "lce_kt": null, "ta2o5_ppm": null },
+      { "deposit": "Ewoyaa Lithium Project", "category": "Total", "mt": 36.8, "li2o_pct": 1.24, "contained_li2o_kt": null, "lce_kt": null, "ta2o5_ppm": null }
+    ],
+    "other": "Feldspar Resource 36.8Mt @ 41.9% Feldspar; Measured & Indicated 81% (AR p5)",
+    "doc": "Comps_A11_Resource_AtlanticLithium_AnnualReport2026_Sep2026.pdf",
+    "page": 20,
+    "quote": "Mineral Resource Estimate (\"MRE\") of 36.8Mt at 1.24% Li2O ... The MRE includes a total of 3.7Mt at 1.37% Li2O in the Measured category, 26.1Mt at 1.24% Li2O in the Indicated category and 7.0Mt at 1.15% Li2O in the Inferred category."
+  },
+  "reserve": {
+    "date": "29 June 2023 (Ewoyaa DFS)",
+    "rows": [
+      { "category": "Probable", "mt": 25.6, "li2o_pct": 1.22, "contained_li2o_kt": null },
+      { "category": "Total", "mt": 25.6, "li2o_pct": 1.22, "contained_li2o_kt": null }
+    ],
+    "doc": "Comps_A11_Resource_AtlanticLithium_AnnualReport2026_Sep2026.pdf",
+    "page": 20,
+    "quote": "Ore Reserves (Probable) of 25.6Mt at 1.22% Li2O is extracted from the Company's announcement entitled \"Ewoyaa Lithium Project Definitive Feasibility Study\", dated 29 June 2023",
+    "note": "No Proved reserve is stated; the 'Total' row repeats the Probable figure (AR p5 headline: ORE RESERVES 25.6Mt @ 1.22% Li2O)"
+  },
+  "notes": "Page numbers are PDF pages; the annual report's printed page numbers are one lower (e.g. PDF p20 is printed '19'). The Scheme price (US$0.25486/A$0.354 per share; approx. A$292M equity value) gives a market reference for the trading comparable. The JV partner (now Huayou, formerly Elevra/Piedmont) holds rights to 22.5% of the Ghana Portfolio and an offtake for 50% of annual LOM SC6 production at market-linked formula pricing (AR p52). Huayou is to sole-fund the remaining US$66M of the US$70M Stage 3 development funding to earn a further 27.5% (to 50%); costs are shared equally after that (quarterly p5). Elevra contributed A$1,007k under the farm-in in the Sep quarter (5B item 2.5). Appendix 5B item 7.6 (Sep quarter) gives the unused Long State amount 'at 30 June 2026', probably a stale date. Timetable conflict: AR (11 Sep 2026) expected the First Court Hearing and Scheme Booklet in October 2026; the quarterly (27 Oct 2026) says the First Court Hearing is scheduled for 5 November 2026. AR going-concern note: material uncertainty if the Scheme does not proceed (p44). AR subsequent events: none (p33).",
+  "missing": "DFS NPV, IRR, discount rate, tax basis, capex, price deck, FX, mine life and production (only referenced to the 29 June 2023 announcement, not printed); MRE cut-off grade; contained Li2O and LCE; Proved reserve; a single stated effective project interest; outcome of the 5 Nov 2026 First Court Hearing (after both documents)."
+},
+{
+  "ticker": "ASX: DLI",
+  "company": "Delta Lithium Limited",
+  "docs": [
+    "Comps_DLI_Resource_DeltaLithium_AnnualReport2026_Sep2026_part1of2_p1-90.pdf",
+    "Comps_DLI_Resource_DeltaLithium_AnnualReport2026_Sep2026_part2of2_p91-128.pdf",
+    "Comps_DLI_Quarterly_DeltaLithium_Sep2026.pdf"
+  ],
+  "currency": "AUD",
+  "project": "Mt Ida Lithium Project (Sister Sam, Timoni, Sparrow) and Yinnetharra Lithium Project (Malinda)",
+  "country": "Australia (Western Australia)",
+  "ownership_pct": {
+    "v": 100,
+    "doc": "Comps_DLI_Quarterly_DeltaLithium_Sep2026.pdf",
+    "page": 2,
+    "quote": "Delta Lithium Limited (ASX: DLI) (\"Delta\" or \"the Company\") is pleased to provide a company update across its 100% owned Yinnetharra and Mt Ida Lithium Projects",
+    "note": "At Mt Ida, the gold and precious-metal rights sit with Ballard Mining (ASX: BM1, demerged July 2025): 'Delta remains the tenement holder at Mt Ida and retains ownership of all minerals except for gold and precious metals' (AR p27). Delta holds a 34.4% strategic shareholding in Ballard (AR p27)."
+  },
+  "shares_on_issue": [
+    {
+      "v_m": 719.762857,
+      "date": "2026-09-11",
+      "what": "at annual report shareholder-information date (total ordinary fully paid shares)",
+      "doc": "Comps_DLI_Resource_DeltaLithium_AnnualReport2026_Sep2026_part2of2_p91-128.pdf",
+      "page": 126,
+      "quote": "At 11 September 2026 there were 6,621 holders of 719,762,857 ordinary fully paid shares of the Company."
+    },
+    {
+      "v_m": 719.189526,
+      "date": "2026-06-30",
+      "what": "at financial year end (note 22 share capital closing balance)",
+      "doc": "Comps_DLI_Resource_DeltaLithium_AnnualReport2026_Sep2026_part2of2_p91-128.pdf",
+      "page": 100,
+      "quote": "Closing Balance 30-Jun-26 719,189,526 256,891,815"
+    }
+  ],
+  "options_rights": {
+    "options_m": 2.0,
+    "rights_m": 27.826667,
+    "date": "2026-09-11",
+    "doc": "Comps_DLI_Resource_DeltaLithium_AnnualReport2026_Sep2026_part2of2_p91-128.pdf",
+    "page": 127,
+    "quote": "UNLISTED OPTIONS AND PERFORMANCE RIGHTS AS AT 11 SEPTEMBER 2026 ... Options exercisable at $0.40 ... 2,000,000 ... Performance Rights with various vesting conditions and expiry dates* 27,826,667",
+    "note": "The directors' report (p37, 'at the date of this report', signed 22 Sep 2026) shows the same: 2,000,000 options at A$0.40 expiring 26 Nov 2027 and 27,826,667 performance rights. At 30 June 2026 there were 20,033,332 performance rights and 2,000,000 options (p111). 8,500,000 director performance rights were approved at an EGM on 12 August 2026."
+  },
+  "cash": [
+    {
+      "v_m": 48.84,
+      "date": "2026-09-30",
+      "what": "Appendix 5B item 4.6 (A$'000 48,840 = item 5.1 bank balances 8,631 + item 5.2 call deposits 40,209)",
+      "doc": "Comps_DLI_Quarterly_DeltaLithium_Sep2026.pdf",
+      "page": 20,
+      "quote": "4.6 Cash and cash equivalents at end of 48,840 48,840 period ... 5.1 Bank balances 8,631 9,580 ... 5.2 Call deposits 40,209 40,000"
+    },
+    {
+      "v_m": 48.8,
+      "date": "2026-09-30",
+      "what": "narrative (rounded)",
+      "doc": "Comps_DLI_Quarterly_DeltaLithium_Sep2026.pdf",
+      "page": 1,
+      "quote": "As of 30 September 2026, Delta's cash balance was $48.8M."
+    },
+    {
+      "v_m": 49.579512,
+      "date": "2026-06-30",
+      "what": "balance sheet line: cash and cash equivalents (A$ 49,579,512); also Appendix 5B item 4.1 opening cash 49,580 (A$'000)",
+      "doc": "Comps_DLI_Resource_DeltaLithium_AnnualReport2026_Sep2026_part1of2_p1-90.pdf",
+      "page": 67,
+      "quote": "Cash and cash equivalents 9 49,579,512 55,869,890"
+    }
+  ],
+  "debt": [
+    {
+      "v_m": 0,
+      "date": "2026-09-30",
+      "what": "loans drawn: nil; Appendix 5B items 7.1 to 7.4 '-' and item 7.6 'Nil.'; no convertible notes (item 3.2 '-')",
+      "doc": "Comps_DLI_Quarterly_DeltaLithium_Sep2026.pdf",
+      "page": 21,
+      "quote": "7.1 Loan facilities - - ... 7.4 Total financing facilities - - ... Nil."
+    },
+    {
+      "v_m": 0.424035,
+      "date": "2026-06-30",
+      "what": "leases: total lease liabilities A$424,035 (current 175,073; non-current 248,962). Appendix 5B item 3.9 shows lease principal payments of A$41k in the Sep quarter.",
+      "doc": "Comps_DLI_Resource_DeltaLithium_AnnualReport2026_Sep2026_part2of2_p91-128.pdf",
+      "page": 99,
+      "quote": "Lease liability - Current liability 175,073 155,113 ... Lease liability - Non-current liability 248,962 424,035 ... Total lease liabilities 424,035 579,148"
+    },
+    {
+      "v_m": 0,
+      "date": "2026-06-30",
+      "what": "borrowings: none long term",
+      "doc": "Comps_DLI_Resource_DeltaLithium_AnnualReport2026_Sep2026_part2of2_p91-128.pdf",
+      "page": 102,
+      "quote": "At reporting date, the Company does not have long term borrowings"
+    }
+  ],
+  "capital_events": [
+    {
+      "what": "No equity issued for cash in the Sep 2026 quarter (Appendix 5B item 3.1 '-'; item 3.4 transaction costs A$2k)",
+      "amount_m": 0,
+      "shares_m": null,
+      "price": null,
+      "date": "quarter ended 30 September 2026",
+      "doc": "Comps_DLI_Quarterly_DeltaLithium_Sep2026.pdf",
+      "page": 19,
+      "quote": "3.1 Proceeds from issues of equity securities (excluding convertible debt securities) - -"
+    },
+    {
+      "what": "Consideration shares issued to Reach Resources Ltd for tenement acquisition (Yinnetharra JV tenure, Morrissey Hill and Camel Hill)",
+      "amount_m": 0.4,
+      "shares_m": 1.826484,
+      "price": 0.219,
+      "date": "2026-06-19",
+      "doc": "Comps_DLI_Resource_DeltaLithium_AnnualReport2026_Sep2026_part2of2_p91-128.pdf",
+      "page": 100,
+      "quote": "Consideration shares - Reach ... 19-Jun-26 ... Resources ltd tenement acquisition 1,826,484 0.219 400,000"
+    },
+    {
+      "what": "Ballard Mining (gold) demerger: in-specie distribution of 63,669,413 Ballard shares to Delta shareholders alongside Ballard's IPO (Ballard raised A$30 million); Delta lost control of Ballard on 9 July 2025. Share capital was reduced by A$15,917,428 ('Distributions to owners of equity'). The chairman's letter says the demerger 'returned over $16 million to Delta shareholders' (p4).",
+      "amount_m": -15.917428,
+      "shares_m": null,
+      "price": null,
+      "date": "2025-07-09",
+      "doc": "Comps_DLI_Resource_DeltaLithium_AnnualReport2026_Sep2026_part2of2_p91-128.pdf",
+      "page": 94,
+      "quote": "On 9 July 2025, Delta lost control of Ballard Mining Limited (\"Ballard\") due to the in-specie distribution of 63,669,413 shares to Delta shareholders in conjunction with the capital raising as part of the IPO."
+    },
+    {
+      "what": "8,500,000 performance rights granted to directors, approved by shareholders at an EGM",
+      "amount_m": null,
+      "shares_m": 8.5,
+      "price": null,
+      "date": "2026-08-12",
+      "doc": "Comps_DLI_Resource_DeltaLithium_AnnualReport2026_Sep2026_part1of2_p1-90.pdf",
+      "page": 52,
+      "quote": "On 12 August 2026, performance rights were approved by Shareholders at an extraordinary general meeting, granting 8,500,000 performance rights"
+    }
+  ],
+  "takeover_status": "None stated in the documents read.",
+  "study": {
+    "type": null,
+    "date": null,
+    "npv_m": null,
+    "npv_currency": null,
+    "rate_pct": null,
+    "tax": null,
+    "real_or_nominal": null,
+    "irr_pct": null,
+    "capex_m": null,
+    "capex_currency": null,
+    "prices": null,
+    "fx": null,
+    "mine_life_years": null,
+    "annual_production": null,
+    "concentrate_grade": null,
+    "basis_100pct": null,
+    "doc": "Comps_DLI_Resource_DeltaLithium_AnnualReport2026_Sep2026_part1of2_p1-90.pdf",
+    "page": 19,
+    "quote": "As advised to the market on 16 May 2026, Delta has commenced a scoping study on the Mt Ida project. The study is well advanced with results targeted to be released this calendar year.",
+    "note": "No completed study with NPV/IRR in the documents read (no 'NPV' anywhere in either document). Yinnetharra (Malinda): 'feasibility level metallurgy and geotechnical studies completed on the M1 orebody' and a mining lease application submitted, but no economics (AR p20)."
+  },
+  "later_study_status": "Mt Ida Scoping Study commenced (announced 16 May 2026): lithium ore production and concentration on site with potential by-product credits (tantalum, rubidium); results targeted for CY2026 (AR p19). The Sep 2026 quarterly says 'Commenced the Scoping Study for the Mt Ida Project' (p1), and a one-tonne composite metallurgical program is under way at Nagrom (p10). Yinnetharra: RC drill program planned for Q4 2026 pending approvals (p1).",
+  "resource": {
+    "date": "Group total combines Yinnetharra (March 2025) and Mt Ida (November 2025; ASX announcement 13 November 2025)",
+    "cutoff": "Yinnetharra 0.5% Li2O; Mt Ida 0.3% Li2O (open pit) and 0.5% Li2O (underground), RPEEE pit shells and MSO shapes",
+    "rows": [
+      { "deposit": "Delta Lithium Group total", "category": "Measured", "mt": 0.5, "li2o_pct": 1.1, "contained_li2o_kt": 5.5, "lce_kt": null, "ta2o5_ppm": 256 },
+      { "deposit": "Delta Lithium Group total", "category": "Indicated", "mt": 23.3, "li2o_pct": 1.1, "contained_li2o_kt": 254, "lce_kt": null, "ta2o5_ppm": 120 },
+      { "deposit": "Delta Lithium Group total", "category": "Inferred", "mt": 12.9, "li2o_pct": 1.0, "contained_li2o_kt": 137, "lce_kt": null, "ta2o5_ppm": 100 },
+      { "deposit": "Delta Lithium Group total", "category": "Total", "mt": 36.7, "li2o_pct": 1.1, "contained_li2o_kt": 402, "lce_kt": null, "ta2o5_ppm": 115 }
+    ],
+    "rows_by_deposit": [
+      { "deposit": "Yinnetharra (March 2025, 0.5% Li2O cut-off)", "category": "Indicated", "mt": 16.1, "li2o_pct": 1.0, "contained_li2o_kt": 158, "lce_kt": null, "ta2o5_ppm": 77 },
+      { "deposit": "Yinnetharra (March 2025, 0.5% Li2O cut-off)", "category": "Inferred", "mt": 5.8, "li2o_pct": 0.9, "contained_li2o_kt": 54, "lce_kt": null, "ta2o5_ppm": 69 },
+      { "deposit": "Yinnetharra (March 2025, 0.5% Li2O cut-off)", "category": "Total", "mt": 21.9, "li2o_pct": 1.0, "contained_li2o_kt": 212, "lce_kt": null, "ta2o5_ppm": 75 },
+      { "deposit": "Mt Ida (Nov 2025, 0.3-0.5% Li2O cut-off) per quarterly Table 2", "category": "Measured", "mt": 0.5, "li2o_pct": 1.1, "contained_li2o_kt": 5.9, "lce_kt": null, "ta2o5_ppm": 256, "rb2o_pct": 0.39 },
+      { "deposit": "Mt Ida (Nov 2025, 0.3-0.5% Li2O cut-off) per quarterly Table 2", "category": "Indicated", "mt": 7.2, "li2o_pct": 1.3, "contained_li2o_kt": 96, "lce_kt": null, "ta2o5_ppm": 215, "rb2o_pct": 0.45 },
+      { "deposit": "Mt Ida (Nov 2025, 0.3-0.5% Li2O cut-off) per quarterly Table 2", "category": "Inferred", "mt": 7.1, "li2o_pct": 1.1, "contained_li2o_kt": 83, "lce_kt": null, "ta2o5_ppm": 126, "rb2o_pct": 0.38 },
+      { "deposit": "Mt Ida (Nov 2025, 0.3-0.5% Li2O cut-off) per quarterly Table 2", "category": "Total", "mt": 14.8, "li2o_pct": 1.2, "contained_li2o_kt": 190, "lce_kt": null, "ta2o5_ppm": 173, "rb2o_pct": 0.42 }
+    ],
+    "rows_by_deposit_doc": "Comps_DLI_Quarterly_DeltaLithium_Sep2026.pdf",
+    "rows_by_deposit_page": 12,
+    "mt_ida_detail_printed_in_tonnes": {
+      "units_note": "Annual report Table 1 and quarterly Table 3 print tonnes (t) and contained Li2O in tonnes. Values copied as printed into tonnes_t and contained_li2o_t; not converted.",
+      "rows": [
+        { "deposit": "Sparrow (All)", "category": "Indicated", "tonnes_t": 1300000, "li2o_pct": 1.03, "contained_li2o_t": 13000, "ta2o5_ppm": 191, "rb2o_pct": 0.43 },
+        { "deposit": "Sparrow (All)", "category": "Inferred", "tonnes_t": 1100000, "li2o_pct": 0.93, "contained_li2o_t": 18000, "contained_li2o_t_quarterly": 10000, "ta2o5_ppm": 141, "rb2o_pct": 0.40 },
+        { "deposit": "Sparrow (All)", "category": "Total", "tonnes_t": 2400000, "li2o_pct": 0.99, "contained_li2o_t": 31000, "ta2o5_ppm": 168, "rb2o_pct": 0.42 },
+        { "deposit": "Sister Sam (All)", "category": "Measured", "tonnes_t": 270000, "li2o_pct": 1.30, "contained_li2o_t": 3500, "ta2o5_ppm": 268, "rb2o_pct": 0.44 },
+        { "deposit": "Sister Sam (All)", "category": "Indicated", "tonnes_t": 5200000, "li2o_pct": 1.42, "contained_li2o_t": 73000, "ta2o5_ppm": 222, "rb2o_pct": 0.47 },
+        { "deposit": "Sister Sam (All)", "category": "Inferred", "tonnes_t": 5000000, "li2o_pct": 1.12, "contained_li2o_t": 55000, "ta2o5_ppm": 120, "rb2o_pct": 0.38 },
+        { "deposit": "Sister Sam (All)", "category": "Total", "tonnes_t": 10400000, "li2o_pct": 1.27, "contained_li2o_t": 130000, "ta2o5_ppm": 175, "rb2o_pct": 0.42 },
+        { "deposit": "Timoni (All)", "category": "Measured", "tonnes_t": 220000, "li2o_pct": 1.09, "contained_li2o_t": 2400, "ta2o5_ppm": 240, "rb2o_pct": 0.33 },
+        { "deposit": "Timoni (All)", "category": "Indicated", "tonnes_t": 760000, "li2o_pct": 1.29, "contained_li2o_t": 9900, "ta2o5_ppm": 200, "rb2o_pct": 0.36 },
+        { "deposit": "Timoni (All)", "category": "Inferred", "tonnes_t": 1000000, "li2o_pct": 0.98, "contained_li2o_t": 10000, "ta2o5_ppm": 138, "rb2o_pct": 0.38 },
+        { "deposit": "Timoni (All)", "category": "Total", "tonnes_t": 2000000, "li2o_pct": 1.11, "contained_li2o_t": 22000, "ta2o5_ppm": 173, "rb2o_pct": 0.37 },
+        { "deposit": "Mt Ida total", "category": "Measured", "tonnes_t": 490000, "li2o_pct": 1.20, "contained_li2o_t": 5900, "ta2o5_ppm": 256, "rb2o_pct": 0.39 },
+        { "deposit": "Mt Ida total", "category": "Indicated", "tonnes_t": 7200000, "li2o_pct": 1.34, "contained_li2o_t": 96000, "ta2o5_ppm": 215, "rb2o_pct": 0.45 },
+        { "deposit": "Mt Ida total", "category": "Inferred", "tonnes_t": 7100000, "li2o_pct": 1.07, "contained_li2o_t": 76000, "ta2o5_ppm": 126, "rb2o_pct": 0.38 },
+        { "deposit": "Mt Ida total", "category": "Total", "tonnes_t": 14800000, "li2o_pct": 1.21, "contained_li2o_t": 177000, "ta2o5_ppm": 170, "rb2o_pct": 0.42 }
+      ],
+      "doc": "Comps_DLI_Resource_DeltaLithium_AnnualReport2026_Sep2026_part1of2_p1-90.pdf",
+      "page": 11,
+      "pages_note": "AR Table 1 spans pp10-11; same table in quarterly Table 3 p13"
+    },
+    "other": "Yinnetharra also has an additional tantalum resource of 17.5Mt @ 136ppm Ta2O5; combined Yinnetharra Tantalum Mineral Resource 39.4Mt @ 102ppm Ta2O5 (AR p20)",
+    "doc": "Comps_DLI_Quarterly_DeltaLithium_Sep2026.pdf",
+    "page": 12,
+    "quote": "Table 2: Global Lithium Mineral Resource Estimate Summary ... Total Measured 0.5 1.1 5.5 256 0.39 Total Indicated 23.3 1.1 254 120 Total Inferred 12.9 1.0 137 100 Total 36.7 1.1 402 115"
+  },
+  "reserve": {
+    "date": null,
+    "rows": [],
+    "doc": null,
+    "page": null,
+    "note": "No Ore Reserve stated in the documents read"
+  },
+  "notes": "Cover check: the quarterly's cover reads 'JUNE QUARTERLY ACTIVITIES REPORT', but its text covers 'the quarter ended 30 September 2026' (p1) and the Appendix 5B is for the quarter ended 30 SEPTEMBER 2026 (p18). The collector's note is correct. The LR 5.3.2 line on p10 also says 'June 2026 Quarter', apparently a stale template. The resource tables conflict: (1) quarterly Table 2 (p12) gives Mt Ida contained Li2O 190 kt (Inferred 83 kt, Ta2O5 173 ppm), but quarterly Table 3 (p13) and AR Table 1 (p11) give 177,000 t (Inferred 76,000 t, Ta2O5 170 ppm); 14.8 Mt at 1.21% matches the 177,000 t figure. The Group Total of 402 kt (= 212 + 190) therefore uses the higher Mt Ida number. (2) Table 2 'Total Measured' Li2O 5.5 kt against Mt Ida Measured 5.9 kt (Yinnetharra has no Measured). (3) Sparrow UG Inferred contained Li2O is 18,000 t in AR p10 but 10,000 t in quarterly p13 (UG total 29,000 t vs 21,000 t). (4) Yinnetharra M42 Inferred is 0.2 Mt in AR p21 but 0.1 Mt in quarterly p14. Listed investments are relevant to EV: at quarter end Delta held 156M BM1 shares (subject to escrow), 5M MEX and 16.1M JAV (quarterly p10). AR says 'substantial listed investments in excess of $100M, primarily a 34.4% strategic shareholding in Ballard' (p27). The MD quote says 'cash and investments currently valued around AUD$145M' (quarterly p2). At 30 June 2026 the equity-accounted investment in associates is carried at A$54,704,279 and FVTPL financial assets at A$1,472,419 (AR p67). The Ti-Tree earn-in JV with Voltaic was terminated by mutual consent in the Sep quarter (quarterly p10). Part 2 PDF page i = original page 90 + i; printed page numbers match the original pages.",
+  "missing": "Shares on issue at 30 Sep 2026 (not stated in the quarterly); any study NPV/IRR/capex (no study completed); Ore Reserve; LCE; market value of listed investments at 30 Sep 2026 (only the 'around AUD$145M' cash-and-investments remark)."
+},
+{
+  "ticker": "ASX: PMT / TSX: PMET",
+  "company": "PMET Resources Inc. (also OTC: PMETF, Frankfurt: R9GA)",
+  "docs": [
+    "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf"
+  ],
+  "currency": "CAD",
+  "project": "Shaakichiuwaanaan Project (CV5 Pegmatite in the Enhanced FS and Mineral Reserve; CV5, CV13 and CV4 in the Consolidated MRE)",
+  "country": "Canada (Eeyou Istchee James Bay region, Québec)",
+  "ownership_pct": {
+    "v": 100,
+    "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+    "page": 20,
+    "quote": "focused on advancing its district-scale 100% owned Shaakichiuwaanaan Property in the Eeyou Istchee James Bay region of Québec, Canada"
+  },
+  "shares_on_issue": [
+    {
+      "v_m": 185.942801,
+      "date": "2026-11-11",
+      "what": "at MD&A share-data date (issued and outstanding common shares)",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 40,
+      "quote": "16. OUTSTANDING SHARE DATA As at September 30, 2026 November 11, 2026 Issued and outstanding Common Shares 185,942,801 185,942,801"
+    },
+    {
+      "v_m": 185.942801,
+      "date": "2026-09-30",
+      "what": "at quarter end",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 40,
+      "quote": "As at September 30, 2026 ... Issued and outstanding Common Shares 185,942,801"
+    },
+    {
+      "v_m": 185.942801,
+      "date": "2026-06-30",
+      "what": "at prior quarter end (summary of quarterly results)",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 39,
+      "quote": "Sep 30 2026 Jun 30 2026 Mar 31 2026 Dec 31 2025 ... Shares issued and outstanding 185,942,801 185,942,801 183,802,875 163,782,795"
+    },
+    {
+      "v_m": 183.802875,
+      "date": "2026-03-31",
+      "what": "at financial year end (summary of quarterly results)",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 39,
+      "quote": "Shares issued and outstanding 185,942,801 185,942,801 183,802,875 163,782,795 162,270,235 162,270,235 162,250,235 141,588,965"
+    }
+  ],
+  "options_rights": {
+    "options_m": 8.343016,
+    "rights_m": 4.035118,
+    "date": "2026-11-11",
+    "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+    "page": 40,
+    "quote": "Stock options outstanding 8,468,016 8,343,016 (1) Performance share units 1,815,755 1,807,270 (1) Restricted share units 1,815,755 1,808,061 (1) Deferred share units 419,787 419,787 ... (1) Subsequent to September 30, 2026, 125,000 stock options, 8,485 performance share units and 7,694 restricted share units were forfeited.",
+    "note": "rights_m is the sum of the 11 Nov 2026 PSUs 1,807,270, RSUs 1,808,061 and DSUs 419,787. At 30 Sep 2026: 8,468,016 options (weighted average exercise price C$6.23, 3,598,678 exercisable; FS note 7.2.1 p13), 1,815,755 PSUs, 1,815,755 RSUs and 419,787 DSUs."
+  },
+  "cash": [
+    {
+      "v_m": 168.921,
+      "date": "2026-09-30",
+      "what": "balance sheet line: cash and cash equivalents (C$168,921,000); no separate term deposits (non-current 'Deposits' of C$346,000 are not cash)",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 3,
+      "quote": "Cash and cash equivalents 168,921,000 174,227,000"
+    },
+    {
+      "v_m": 168.921,
+      "date": "2026-09-30",
+      "what": "cash flow statement, end of period",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 6,
+      "quote": "Cash and cash equivalents, end of period 168,921,000 61,204,000 168,921,000 61,204,000"
+    },
+    {
+      "v_m": 169,
+      "date": "2026-09-30",
+      "what": "MD&A narrative (rounded)",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 22,
+      "quote": "Maintained cash on hand of $169 million as of September 30, 2026"
+    },
+    {
+      "v_m": 176.192,
+      "date": "2026-06-30",
+      "what": "cash flow statement, beginning of the three-month period (i.e. 30 June 2026)",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 6,
+      "quote": "Cash and cash equivalents, beginning of period 176,192,000 82,813,000 174,227,000 101,173,000"
+    },
+    {
+      "v_m": 174.227,
+      "date": "2026-03-31",
+      "what": "balance sheet comparative (financial year end)",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 3,
+      "quote": "Cash and cash equivalents 168,921,000 174,227,000"
+    }
+  ],
+  "debt": [
+    {
+      "v_m": 0,
+      "date": "2026-09-30",
+      "what": "loans drawn and convertible notes: the balance sheet has no borrowings line; liabilities are payables, leases, flow-through premium liability, asset retirement obligation and deferred income taxes",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 3,
+      "quote": "Accounts payable and accrued liabilities 21,145,000 11,863,000 ... Current portion of lease liabilities 193,000 134,000 ... Flow-through premium liability 6 17,253,000 26,791,000 ... Asset retirement obligation 4,214,000 4,150,000 ... Lease liabilities 206,000 133,000 ... Deferred income taxes 28,198,000 23,491,000 ... Total liabilities 71,209,000 66,562,000"
+    },
+    {
+      "v_m": 0.193,
+      "date": "2026-09-30",
+      "what": "leases: current portion of lease liabilities",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 3,
+      "quote": "Current portion of lease liabilities 193,000 134,000"
+    },
+    {
+      "v_m": 0.206,
+      "date": "2026-09-30",
+      "what": "leases: non-current lease liabilities",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 3,
+      "quote": "Lease liabilities 206,000 133,000"
+    }
+  ],
+  "capital_events": [
+    {
+      "what": "Strategic private placement to Volkswagen Finance Luxemburg S.A. (Volkswagen AG subsidiary) under its Investor Rights Agreement; settled before the Sep 2026 quarter (cash flow: proceeds C$11,862,000 in the six months, none in the three months)",
+      "amount_m": 11.9,
+      "shares_m": 2.095745,
+      "price": 5.66,
+      "date": "2026-05-21",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 12,
+      "quote": "On May 21, 2026, the Company issued 2,095,745 common shares at a price of $5.66 per common share to Volkswagen Finance Luxemburg S.A., a subsidiary of Volkswagen AG, pursuant to the Investor Rights Agreement with the Company, for a gross proceeds of $11.9 million."
+    },
+    {
+      "what": "FT#26 flow-through private placement (C$9.30 issue price against a C$5.25 trading price, creating a C$4.05/share flow-through premium liability). Proceeds must go on eligible exploration: C$23,810,000 of eligible expenditure had been incurred by 30 Sep 2026.",
+      "amount_m": 65.0,
+      "shares_m": 6.992255,
+      "price": 9.30,
+      "date": "2026-02-19",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 12,
+      "quote": "On February 19, 2026, the Company closed a private placement for 6,992,255 flow-through common shares at $9.30 per common share for aggregate gross proceeds of $65,000,000 (\"FT#26 Offering\")."
+    },
+    {
+      "what": "Total financings completed in late February 2026 (includes FT#26; the rest of the C$138M is not itemised in this document)",
+      "amount_m": 138,
+      "shares_m": null,
+      "price": null,
+      "date": "late February 2026",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 34,
+      "quote": "higher average cash balances following the $138 million financings completed in late February 2026"
+    },
+    {
+      "what": "After 30 Sep 2026: no new shares issued (185,942,801 unchanged to 11 Nov 2026); only forfeitures of 125,000 options, 8,485 PSUs and 7,694 RSUs",
+      "amount_m": 0,
+      "shares_m": 0,
+      "price": null,
+      "date": "2026-11-11",
+      "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+      "page": 40,
+      "quote": "(1) Subsequent to September 30, 2026, 125,000 stock options, 8,485 performance share units and 7,694 restricted share units were forfeited."
+    }
+  ],
+  "takeover_status": "None stated in the document read.",
+  "study": {
+    "type": "FS",
+    "date": "2026-11-10",
+    "npv_m": 5100,
+    "npv_currency": "CAD",
+    "npv_note": "printed as approximate: '~$5,100M (US$3,723M)'",
+    "npv_usd_m": 3723,
+    "rate_pct": 8,
+    "tax": "post-tax",
+    "real_or_nominal": null,
+    "irr_pct": 40.4,
+    "capex_m": null,
+    "capex_currency": null,
+    "prices": "Long-term spodumene price US$1,788/t (SC5.5 basis); long-term tantalum price US$120/lb (contained Ta2O5 basis). Whether flat or by year, and the FOB/CIF point, are not stated in the MD&A.",
+    "fx": "CAD/USD 1.37",
+    "mine_life_years": null,
+    "annual_production": null,
+    "concentrate_grade": "SC5.5 basis (price basis; product grade not otherwise stated)",
+    "basis_100pct": true,
+    "basis_note": "Property is 100% owned; the MD&A does not say explicitly that the NPV is on a 100% basis",
+    "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+    "page": 23,
+    "quote": "At a long-term spodumene price of US$1,788/t (SC5.5 basis) and a long-term tantalum price of US$120/lb (contained Ta₂O₅ basis), and a CAD/USD exchange rate of 1.37, the Project targets an after-tax NPV₈% of ~$5,100M (US$3,723M) and an after-tax IRR of ~40.4%.",
+    "prior_study": "October 2025 CV5 FS (lithium only), announced October 20, 2025: after-tax NPV8% of ~C$1,594M (US$1,190M), after-tax IRR ~18.1%, US$1,221/t (SC5.5 basis), CAD/USD 1.34 (p23)"
+  },
+  "later_study_status": "Enhanced CV5 Lithium-Tantalum FS released 10 Nov 2026, after quarter end; its NI 43-101 technical report is to be filed on SEDAR+ within 45 days (p23). Next: a PEA (CV5 + CV13) of integrated lithium, tantalum and caesium development in late 2026 (p22), and a PEA-level midstream lithium carbonate assessment (Primero ALi process) over CY2027 (p25). FID targeted by the end of CY2027 / 'late 2027', subject to approvals and funding (p22-23). ESIA submitted March 2026 and under review (p24).",
+  "resource": {
+    "date": "Effective Date July 10, 2026 (announced November 3, 2026)",
+    "cutoff": "0.40% Li2O (open-pit CV5 & CV13), 0.60% Li2O (underground CV5 & CV4), 0.70% Li2O (underground CV13). Resource constraints based on US$1,500/tonne spodumene (6% basis FOB Bécancour) and 0.74 USD/CAD (p29).",
+    "units_note": "Contained LCE is printed in Mt, so it is given in lce_mt and lce_kt is null. Contained Li2O is not printed. No Total row is printed (Indicated and Inferred only).",
+    "rows": [
+      { "deposit": "CV5, CV13 & CV4 (Consolidated)", "category": "Indicated", "mt": 113.9, "li2o_pct": 1.43, "contained_li2o_kt": null, "lce_kt": null, "lce_mt": 4.03, "ta2o5_ppm": 164, "ga_ppm": 67 },
+      { "deposit": "CV5, CV13 & CV4 (Consolidated)", "category": "Inferred", "mt": 33.8, "li2o_pct": 1.24, "contained_li2o_kt": null, "lce_kt": null, "lce_mt": 1.03, "ta2o5_ppm": 150, "ga_ppm": 63 }
+    ],
+    "caesium_zone": "Within CV13, at a 0.50% Cs2O cut-off: Indicated 1,844,000 t @ 4.40% Cs2O, 0.46% Rb2O (81,200 t Cs2O); Inferred 981,000 t @ 3.00% Cs2O, 0.37% Rb2O (29,400 t Cs2O) (p28)",
+    "lce_conversion_printed": "LCE (i.e., Li2CO3) = Li2O x 2.473 (p29)",
+    "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+    "page": 28,
+    "quote": "NI 43-101 Consolidated Mineral Resource Statement for the Shaakichiuwaanaan Project ... Indicated 113.9 1.43 164 67 4.03 ... CV5, CV13, & CV4 ... Inferred 33.8 1.24 150 63 1.03"
+  },
+  "reserve": {
+    "date": "Effective Date October 19, 2026 (announced November 10, 2026)",
+    "rows": [
+      { "category": "Proved", "mt": null, "li2o_pct": null, "contained_li2o_kt": null },
+      { "category": "Probable", "mt": 83.0, "li2o_pct": 1.27, "contained_li2o_kt": null, "lce_mt": 2.61, "ta2o5_ppm": 148, "contained_ta2o5_kt": 12.30 },
+      { "category": "Total", "mt": 83.0, "li2o_pct": 1.27, "contained_li2o_kt": null, "lce_mt": 2.61, "ta2o5_ppm": 148, "contained_ta2o5_kt": 12.30 }
+    ],
+    "split": "Open Pit Probable 48.2 Mt @ 1.10% Li2O, 132 ppm Ta2O5, 1.31 Mt LCE, 6.30 kt Ta2O5; Underground Probable 34.9 Mt @ 1.51% Li2O, 172 ppm Ta2O5, 1.30 Mt LCE, 6.00 kt Ta2O5. Proven shown as '–'. CV5 only. Cut-off 0.40% Li2O open pit and 0.70% Li2O underground.",
+    "units_note": "Contained LCE printed in Mt, reported without metallurgical recovery; contained Li2O not printed.",
+    "reserve_price_basis": "Mineral Reserves estimated using a long-term lithium price of USD 1,221/t of spodumene concentrate at 5.5% Li2O and an exchange rate CAN/USD of 1.35 (note 3)",
+    "doc": "Comps_PMET_Quarterly_PMETResources_Sep2026.pdf",
+    "page": 27,
+    "quote": "NI 43-101 Mineral Reserve Statement for the Shaakichiuwaanaan Project (CV5) ... Proven – – – – – ... Total ... Probable 83.0 1.27 148 2.61 12.30"
+  },
+  "notes": "All $ figures are Canadian dollars unless marked US$ (MD&A header 'Expressed in Canadian dollars'). Page numbers are PDF pages: the financial statements print 'Page │ n' one lower (PDF p3 is 'Page │ 2'), and the MD&A prints page numbers 17 lower (PDF p40 is '23 | Page'). The Enhanced FS, the November 2026 MRE and the Mineral Reserve were all released after the 30 Sep 2026 balance date but before the MD&A date (12 Nov 2026). The NPV and IRR are printed as approximate ('~'). Price/FX bases differ: Enhanced FS NPV uses US$1,788/t SC5.5 and CAD/USD 1.37; the Mineral Reserve note uses US$1,221/t SC5.5 and CAN/USD 1.35, though the October 2025 FS that used US$1,221/t is described with CAD/USD 1.34; the MRE constraints use US$1,500/t SC6 FOB Bécancour and 0.74 USD/CAD. Non-debt liabilities at 30 Sep 2026: flow-through premium liability C$17,253,000 (non-cash, amortised as eligible expenditure is incurred) and deferred income taxes C$28,198,000. Part of the cash is earmarked for flow-through-eligible exploration (FT#26 raised C$65,000,000; C$23,810,000 spent by 30 Sep 2026). All listed shares were sold during the period for C$3,567,000. The company received C$18.2 million of refundable tax credits in the six months (p39). Volkswagen is described as the largest shareholder (p36). No royalty is mentioned in the document.",
+  "missing": "Enhanced FS capex, mine life, annual production, pre-tax NPV/IRR, real vs nominal basis, flat vs by-year price deck and FOB/CIF point (none in the MD&A; the NI 43-101 report was still to be filed); contained Li2O for the MRE and Reserve (only LCE printed); total MRE row; composition of the C$138M February 2026 financings beyond FT#26."
+}
+]

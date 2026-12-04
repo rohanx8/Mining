@@ -1,5 +1,5 @@
 {
- "about": "Compile the benchmarking data behind the Comps tab: listed developers (trading peers), takeovers, and deals priced\nper unit of resource. Read from data/research (web-search results, November 2026; each figure keeps the URL and quote\nthe search returned, not a page read) and, for the Alta Copper and SolGold deals, from *What Drives Mining Project\nValue* (Ren and Patel, Nov 2026). Writes data/comps.json. Run: python3 -I tools/compile_comps.py\n\nDefinitions, as in the research files:\n  EV  = market cap - cash + debt, in US$ at the FX the research used\n  NAV = the study's post-tax NPV x the company's ownership, in US$, at the study's own price deck and discount rate\n  P/NAV = EV / NAV (takeovers: the offer's EV, or its equity value where stated, / NAV)\n  per unit = deal value / contained resource (lithium: t LCE; copper: lb copper equivalent; gold: oz)\nRecords with defaultIn false stay in the table but out of the ranges until you tick them, each with its reason.",
+ "about": "Compile the benchmarking data behind the Comps tab: listed developers (trading peers), takeovers, and deals priced\nper unit of resource. Read from data/research (web-search results, November 2026; each figure keeps the URL and quote\nthe search returned, not a page read), from data/research/filings (facts read from the deal documents and company\nfilings, each with its page) and, for the Alta Copper and SolGold deals, from *What Drives Mining Project Value*\n(Ren and Patel, Nov 2026). Writes data/comps.json. Run: python3 -I tools/compile_comps.py\n\nDefinitions, as in the research files:\n  EV  = market cap - cash + debt, in US$ at the FX the research used\n  NAV = the study's post-tax NPV x the company's ownership, in US$, at the study's own price deck and discount rate\n  P/NAV = EV / NAV (takeovers: the offer's EV, or its equity value where stated, / NAV)\n  per unit = deal value / contained resource (lithium: t LCE; copper: lb copper equivalent; gold: oz)\nRecords with defaultIn false stay in the table but out of the ranges until you tick them, each with its reason.",
  "fx": {
   "AUD": 0.663113,
   "CAD": 0.7026,
@@ -17,29 +17,42 @@
    "stage": "fs",
    "stageText": "DFS",
    "date": "2026-11-20",
-   "ev": 164.1,
-   "nav": 1082.0,
-   "pnav": 0.1516,
+   "ev": 149.8,
+   "nav": 996.7,
+   "pnav": 0.1503,
    "studyPriceText": "US$1,500/t SC6 FOB",
    "studyRate": 8,
+   "note": "A$0.19 (20 Nov 2026, web search) x 1,610.65M shares after the 9 Nov issue, less A$76.1M cash at 30 Sep 2026 and the A$4.0M that issue raised (13.11M placement shares at A$0.305), no borrowings; over the DFS post-tax NPV8 real of A$1,503M at a flat US$1,500/t SC6 (Oct 2026). At the Fastmarkets curve the DFS gives A$3,536M",
    "defaultIn": true,
    "outReason": "",
    "src": [
-    {
-     "what": "NPV",
-     "url": "https://www.marketindex.com.au/data-api/api/v1/announcements/XASX:WC8:6A1351295/pdf/inline/tabba-tabba-dfs-clears-pathway-for-largescale-development"
-    },
     {
      "what": "Share price",
      "url": "https://www.stockopedia.com/share-prices/wildcat-resources-ASX:WC8/"
     },
     {
-     "what": "Cash",
+     "what": "Wildcat Appendix 2A (Nov 2026) p6, shares",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03159505-6A1354144"
+    },
+    {
+     "what": "Wildcat quarterly (Sep 2026) p16, cash",
      "url": "https://wcsecure.weblink.com.au/pdf/WC8/03147356.pdf"
+    },
+    {
+     "what": "Wildcat quarterly (Sep 2026) p17, debt",
+     "url": "https://wcsecure.weblink.com.au/pdf/WC8/03147356.pdf"
+    },
+    {
+     "what": "Tabba Tabba DFS (Oct 2026) p11, NPV",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03152983-6A1351295"
+    },
+    {
+     "what": "Wildcat Appendix 2A (Nov 2026) p5, Tranche 2 price",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03159505-6A1354144"
     }
    ],
-   "note": "",
-   "short": "WC8"
+   "short": "WC8",
+   "checked": "filings"
   },
   {
    "id": "li-gl1",
@@ -52,11 +65,12 @@
    "stage": "fs",
    "stageText": "DFS (Dec 2025) + Manna-Nova Integration Study (Class 3, +/-2",
    "date": "2026-11-23",
-   "ev": 171.9,
-   "nav": 680.8,
+   "ev": 158.4,
+   "nav": 627.1,
    "pnav": 0.2525,
    "studyPriceText": "US$1,510/t SC5.5, life of mine",
    "studyRate": 8,
+   "note": "EV AUD 238.8M (market cap less cash plus debt), x 0.663113; NAV AUD 945.7M x 100% ownership, x 0.663113",
    "defaultIn": false,
    "outReason": "Under a cash takeover offer: trades at the offer price",
    "src": [
@@ -73,7 +87,6 @@
      "url": "https://6ix.com/news/annual-report-to-shareholders-252"
     }
    ],
-   "note": "",
    "short": "GL1"
   },
   {
@@ -87,11 +100,12 @@
    "stage": "fs",
    "stageText": "DFS",
    "date": null,
-   "ev": 184.9,
+   "ev": 170.3,
    "nav": 607.5,
-   "pnav": 0.3043,
+   "pnav": 0.2803,
    "studyPriceText": "US$1,587/t FOB Ghana, life of mine",
    "studyRate": 8,
+   "note": "EV AUD 256.8M (market cap less cash plus debt), x 0.663113; NAV USD 1,500M x 40.5% ownership",
    "defaultIn": false,
    "outReason": "Under a takeover offer: trades at the offer price",
    "src": [
@@ -108,7 +122,6 @@
      "url": "https://www.investegate.co.uk/announcement/rns/atlantic-lithium-limited-npv-di---all/quarterly-activities-and-cash-flow-report/9842348"
     }
    ],
-   "note": "",
    "short": "A11"
   },
   {
@@ -122,29 +135,38 @@
    "stage": "fs",
    "stageText": "FS (updated)",
    "date": "2026-11-26",
-   "ev": 209.2,
-   "nav": 3723.0,
+   "ev": 201.4,
+   "nav": 3583.3,
    "pnav": 0.0562,
    "studyPriceText": "US$1,788/t SC5.5 FOB Quebec",
    "studyRate": 8,
+   "note": "C$2.45 (26 Nov 2026, web search; C$3.22 on the day of the study) x 185.94M shares at 11 Nov 2026, less C$168.9M cash at 30 Sep 2026; no borrowings (flow-through premium and deferred tax are not debt). Over the enhanced feasibility study’s after-tax NPV8 of about C$5,100M (10 Nov 2026) at US$1,788/t SC5.5 and US$120/lb tantalum",
    "defaultIn": true,
    "outReason": "",
    "src": [
-    {
-     "what": "NPV",
-     "url": "https://www.newswire.ca/news-releases/pmet-resources-delivers-enhanced-cv5-lithium-tantalum-feasibility-study-869908836.html"
-    },
     {
      "what": "Share price",
      "url": "https://money.tmx.com/en/quote/PMET"
     },
     {
-     "what": "Cash",
-     "url": "https://kalkinemedia.com/au/news/announcements/pmet-resources-reports-c45-million-comprehensive-loss-for-h1-2026-ending-september-30"
+     "what": "PMET statements and MD&A (Sep 2026) p40, shares",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03161521-6A1354963"
+    },
+    {
+     "what": "PMET statements and MD&A (Sep 2026) p3, cash",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03161521-6A1354963"
+    },
+    {
+     "what": "PMET statements and MD&A (Sep 2026) p3, debt",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03161521-6A1354963"
+    },
+    {
+     "what": "PMET statements and MD&A (Sep 2026) p23, NPV",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03161521-6A1354963"
     }
    ],
-   "note": "",
-   "short": "PMET"
+   "short": "PMET",
+   "checked": "filings"
   },
   {
    "id": "li-cre",
@@ -157,11 +179,12 @@
    "stage": "fs",
    "stageText": "FS",
    "date": null,
-   "ev": 30.2,
+   "ev": 29.1,
    "nav": 2200.0,
-   "pnav": 0.0137,
+   "pnav": 0.0132,
    "studyPriceText": "US$2,162/t chemical grade, life of mine",
    "studyRate": 8,
+   "note": "EV CAD 41.4M (market cap less cash plus debt), x 0.7026; NAV USD 2,200M x 100% ownership",
    "defaultIn": true,
    "outReason": "",
    "src": [
@@ -178,7 +201,6 @@
      "url": "https://www.fool.com/quote/tsxv/cre/"
     }
    ],
-   "note": "",
    "short": "CRE"
   },
   {
@@ -192,11 +214,12 @@
    "stage": "scoping",
    "stageText": "Scoping",
    "date": "2026-11-23",
-   "ev": 32.2,
-   "nav": 538.5,
-   "pnav": 0.0599,
+   "ev": 29.7,
+   "nav": 496.0,
+   "pnav": 0.0598,
    "studyPriceText": null,
    "studyRate": 8,
+   "note": "A$0.13 (23 Nov 2026, web search) x 719.76M shares, less A$48.8M cash at 30 Sep 2026; no borrowings. Over the Mt Ida scoping study’s post-tax NPV8 of about A$748M (17 Nov 2026, web search; after the filings read). Delta also holds about A$100M of listed shares, mostly escrowed Ballard Mining, which this EV leaves in",
    "defaultIn": false,
    "outReason": "Scoping study only",
    "src": [
@@ -209,12 +232,20 @@
      "url": "https://kalkinemedia.com/au/stocks/lithium/new-chapter-does-delta-lithiums-asxdli-mt-ida-study-change-the-game"
     },
     {
-     "what": "Cash",
-     "url": "https://www.tipranks.com/news/company-announcements/delta-lithium-corporate-presentation-lists-capital-structure-and-shareholders"
+     "what": "Delta annual report 2026 p126, shares",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03138304-6A1344989"
+    },
+    {
+     "what": "Delta quarterly (Sep 2026) p20, cash",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03153454-6A1351553"
+    },
+    {
+     "what": "Delta quarterly (Sep 2026) p21, debt",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03153454-6A1351553"
     }
    ],
-   "note": "",
-   "short": "DLI"
+   "short": "DLI",
+   "checked": "filings"
   },
   {
    "id": "li-lth",
@@ -227,11 +258,12 @@
    "stage": "fs",
    "stageText": "DFS (updated)",
    "date": null,
-   "ev": 48.2,
+   "ev": 46.4,
    "nav": 1450.0,
-   "pnav": 0.0332,
+   "pnav": 0.032,
    "studyPriceText": "Fastmarkets long-term forecast (wording unclear: verify)",
    "studyRate": 8,
+   "note": "EV CAD 66.0M (market cap less cash plus debt), x 0.7026; NAV USD 1,450M x 100% ownership",
    "defaultIn": true,
    "outReason": "",
    "src": [
@@ -248,7 +280,6 @@
      "url": "https://www.roic.ai/quote/TSXV-LTH/statistics"
     }
    ],
-   "note": "",
    "short": "LTH"
   },
   {
@@ -267,6 +298,7 @@
    "pnav": 0.0245,
    "studyPriceText": null,
    "studyRate": null,
+   "note": "EV USD 13.2M (market cap less cash plus debt); NAV USD 539M x 100% ownership",
    "defaultIn": true,
    "outReason": "",
    "src": [
@@ -283,68 +315,7 @@
      "url": "https://tickerstat.com/ATLX/cash-and-equivalents"
     }
    ],
-   "note": "",
    "short": "ATLX"
-  },
-  {
-   "id": "li-tk-gl1",
-   "commodity": "spodumene",
-   "kind": "takeover",
-   "name": "Global Lithium",
-   "acquirer": "Titan Australia Mining",
-   "ticker": "GL1",
-   "project": "Manna",
-   "country": "Australia",
-   "stage": "fs",
-   "stageText": "DFS",
-   "date": "2026-09",
-   "ev": 220.9,
-   "nav": 680.8,
-   "pnav": 0.3244,
-   "note": "Offer equity AUD 333M; EV at the offer over attributable NAV",
-   "src": [
-    {
-     "what": "Offer",
-     "url": "https://kalkinemedia.com/au/news/announcements/global-lithium-resources-agrees-to-333-million-acquisition-by-titan-at-a115-per-share"
-    },
-    {
-     "what": "NPV",
-     "url": "https://www.listcorp.com/asx/gl1/global-lithium-resources-limited/news/manna-nova-integration-study-increases-post-tax-npv-by-100-percentage-3406509.html"
-    }
-   ],
-   "defaultIn": true,
-   "outReason": "",
-   "short": "GL1"
-  },
-  {
-   "id": "li-tk-a11",
-   "commodity": "spodumene",
-   "kind": "takeover",
-   "name": "Atlantic Lithium",
-   "acquirer": "Huayou",
-   "ticker": "A11",
-   "project": "Ewoyaa",
-   "country": "Ghana",
-   "stage": "fs",
-   "stageText": "DFS",
-   "date": "2026",
-   "ev": 204.5,
-   "nav": 607.5,
-   "pnav": 0.3366,
-   "note": "Offer equity USD 210M; EV at the offer over attributable NAV",
-   "src": [
-    {
-     "what": "Offer",
-     "url": "https://www.skillings.net/atlantic-lithium-awaits-clearances-for-210m-huayou-takeover/"
-    },
-    {
-     "what": "NPV",
-     "url": "https://static1.squarespace.com/static/61711d27ed0db12cacbcfb5a/t/649d3f851c02121fcf7bffcd/1688027016483/2023.06.29+-+Project+Update+-+Ewoyaa+Definitive+Feasibility+Study+(ASX).pdf"
-    }
-   ],
-   "defaultIn": true,
-   "outReason": "",
-   "short": "A11"
   },
   {
    "id": "au-stn",
@@ -359,24 +330,37 @@
    "date": null,
    "ev": 161.0,
    "nav": 645.2,
-   "pnav": 0.2496,
+   "pnav": 0.2495,
    "studyPrice": 2851.4,
    "studyPriceText": "A$4,300/oz",
    "studyRate": 8,
    "defaultIn": true,
    "outReason": "",
-   "note": "EV AUD 353.5M cap less cash plus debt, x 0.663113; NAV A$973M x 100% ownership",
+   "note": "A$0.47 (web search, undated) x 752.2M shares (Nov 2026 presentation, web search), less A$110.7M cash at 30 Sep 2026; no borrowings. A$39.79M of the A$100M placement (99.47M shares) awaited FIRB approval on 28 Oct and is not in that cash; whether the 752.2M counts those shares is not stated. Over the PFS NPV8 of A$973M at A$4,300/oz (Dec 2025, web search; the quarterly prints no NPV)",
    "src": [
     {
      "what": "NPV",
      "url": "https://discoveryalert.com.au/saturn-metals-q4-2025-results-pfs-milestone/"
     },
     {
-     "what": "Cash",
-     "url": "https://6ix.com/news/quarterly-activities-and-cashflow-report-357"
+     "what": "Share price",
+     "url": "https://www.fool.com/quote/asx/stn/"
+    },
+    {
+     "what": "Shares",
+     "url": "https://6ix.com/deck/47ryd2ik/saturn-metals-shareholder-meeting-november-2026"
+    },
+    {
+     "what": "Saturn quarterly (Sep 2026) p20, cash",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03154177-6A1351890"
+    },
+    {
+     "what": "Saturn quarterly (Sep 2026) p21, debt",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03154177-6A1351890"
     }
    ],
-   "short": "STN"
+   "short": "STN",
+   "checked": "filings"
   },
   {
    "id": "au-aar",
@@ -389,26 +373,39 @@
    "stage": "pfs",
    "stageText": "PFS (Jun 2025); DFS in progress",
    "date": "2026-11-02",
-   "ev": 128.0,
+   "ev": 130.7,
    "nav": 928.4,
-   "pnav": 0.1379,
+   "pnav": 0.1408,
    "studyPrice": 2818.2,
    "studyPriceText": "A$4,250/oz",
-   "studyRate": null,
+   "studyRate": 8,
    "defaultIn": true,
    "outReason": "",
-   "note": "EV AUD 252.0M cap less cash plus debt, x 0.663113; NAV A$1,400M x 100% ownership",
+   "note": "A$0.14 (2 Nov 2026, web search) x 1,829.29M shares at 24 Nov 2026 (with the 20M Estrella consideration shares), less A$59.0M cash at 30 Sep 2026; the borrowing lines of the Appendix 5B are blank. A$8.05M paid to WIN Metals on 5 Oct is still in that cash. Over the Mandilla PFS NPV8 of A$1.4 billion at A$4,250/oz (June 2025; the quarterly does not say pre- or post-tax)",
    "src": [
     {
-     "what": "NPV",
-     "url": "https://www.proactiveinvestors.com/companies/news/1096038/astral-resources-builds-momentum-at-mandilla-during-june-quarter-as-drilling-resource-growth-and-dfs-work-advance-1096038.html"
+     "what": "Share price",
+     "url": "https://kalkine.com.au/news/penny-stocks/astral-resources-nl-asxaar-mandilla-drilling-cash-position-and-gold-project-milestones"
     },
     {
-     "what": "Cash",
-     "url": "https://www.tipranks.com/news/company-announcements/astral-resources-advances-mandilla-dfs-and-boosts-wa-gold-portfolio"
+     "what": "Astral Appendix 2A (Nov 2026) p6, shares",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03165942-6A1356743"
+    },
+    {
+     "what": "Astral quarterly (Sep 2026) p30, cash",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03154991-6A1352289"
+    },
+    {
+     "what": "Astral quarterly (Sep 2026) p31, debt",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03154991-6A1352289"
+    },
+    {
+     "what": "Astral quarterly (Sep 2026) p2, NPV",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03154991-6A1352289"
     }
    ],
-   "short": "AAR"
+   "short": "AAR",
+   "checked": "filings"
   },
   {
    "id": "au-tcg",
@@ -421,26 +418,43 @@
    "stage": "pfs",
    "stageText": "PFS (Jun 2026); DFS targeted Q2 2027",
    "date": "2026-10-26",
-   "ev": 459.6,
+   "ev": 459.7,
    "nav": 1188.8,
-   "pnav": 0.3866,
+   "pnav": 0.3867,
    "studyPrice": 3000.0,
    "studyPriceText": "US$3,000/oz",
    "studyRate": 5,
    "defaultIn": true,
    "outReason": "",
-   "note": "EV AUD 740.5M cap less cash plus debt, x 0.663113; NAV US$1,486M x 80% ownership",
+   "note": "A$0.685 (26 Oct 2026, web search) x 1,081.08M shares before the November placement, less A$47.4M cash at 30 Sep 2026, also before it; no borrowings. The Appendix 2A shows 1,272.47M shares on 19 Nov after the placement and share purchase plan. Over 80% of Afema (quarterly p14) of the PFS post-tax NPV5 of US$1,486M at US$3,000/oz, a sensitivity case: the US$2,000/oz base case NPV was not found. Turaco has announced it will consolidate its ownership of Afema (web search); the terms are not in the documents read, so this keeps the 80%",
    "src": [
     {
      "what": "NPV",
      "url": "https://www.miningweekly.com/article/pfs-confirms-compelling-economics-of-turacos-cte-divoire-project-2026-06-17"
     },
     {
-     "what": "Cash",
+     "what": "Share price and shares",
      "url": "https://www.listcorp.com/asx/tcg/turaco-gold-limited/news/turaco-to-consolidate-afema-ownership-3427930.html"
+    },
+    {
+     "what": "Turaco quarterly (Sep 2026) p17, cash",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03153563-6A1351598"
+    },
+    {
+     "what": "Turaco quarterly (Sep 2026) p18, debt",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03153563-6A1351598"
+    },
+    {
+     "what": "Turaco Appendix 2A (Nov 2026) p6, shares after the placement",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163667-6A1355804"
+    },
+    {
+     "what": "Turaco quarterly (Sep 2026) p14, 80% of Afema",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03153563-6A1351598"
     }
    ],
-   "short": "TCG"
+   "short": "TCG",
+   "checked": "filings"
   },
   {
    "id": "au-ff",
@@ -515,36 +529,6 @@
    "short": "TLG"
   },
   {
-   "id": "au-tk-auc",
-   "commodity": "gold",
-   "kind": "takeover",
-   "name": "Ausgold",
-   "acquirer": "OceanaGold",
-   "ticker": "ASX: AUC",
-   "project": "Katanning",
-   "country": "Australia",
-   "stage": "fs",
-   "stageText": "DFS (updated Dec 2025)",
-   "date": "2026-08",
-   "ev": null,
-   "nav": 681.7,
-   "pnav": 0.75,
-   "note": "Offer equity value A$776M at announcement over the A$1,028M NPV5 at A$4,300/oz (equity basis, not EV)",
-   "src": [
-    {
-     "what": "Offer",
-     "url": "https://oceanagold.com/news/oceanagold-announces-acquisition-of-ausgold"
-    },
-    {
-     "what": "NPV",
-     "url": "https://api.investi.com.au/api/announcements/auc/fe121bfd-e09.pdf"
-    }
-   ],
-   "defaultIn": true,
-   "outReason": "",
-   "short": "AUC"
-  },
-  {
    "id": "cu-hch",
    "commodity": "copper",
    "kind": "trading",
@@ -555,13 +539,13 @@
    "stage": "pfs",
    "stageText": "PFS (Mar 2025); revised PFS under way",
    "date": "2026-11-16",
-   "ev": 148.4,
+   "ev": 148.1,
    "nav": 1200.0,
-   "pnav": 0.124,
+   "pnav": 0.1234,
    "studyPrice": 4.3,
    "studyPriceText": "US$4.3/lb",
    "studyRate": 8,
-   "note": "",
+   "note": "A$1.245 (16 Nov 2026, web search; Stake gave a A$235.37M market cap on 25 Nov, A$1.16 a share) x 202.90M shares, less A$29.2M cash at 30 Sep 2026; no borrowings. Over the Costa Fuego PFS post-tax NPV8 of about US$1.2 billion at US$4.30/lb (Mar 2025, web search; the filings print no NPV). Hot Chili holds Productora through an 80% subsidiary and Cortadera outright, so its share of the NPV is somewhat less",
    "src": [
     {
      "what": "NPV",
@@ -570,11 +554,28 @@
     {
      "what": "Share price",
      "url": "https://www.investing.com/equities/hot-chili-f"
+    },
+    {
+     "what": "Hot Chili quarterly (Sep 2026) p13, shares",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03156455-6A1352968"
+    },
+    {
+     "what": "Hot Chili quarterly (Sep 2026) p29, cash",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03156455-6A1352968"
+    },
+    {
+     "what": "Hot Chili quarterly (Sep 2026) p12, debt",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03156455-6A1352968"
+    },
+    {
+     "what": "Hot Chili annual report 2026 p93, Productora 80%",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03141411-6A1346313"
     }
    ],
    "defaultIn": true,
    "outReason": "",
-   "short": "HCH"
+   "short": "HCH",
+   "checked": "filings"
   },
   {
    "id": "cu-la",
@@ -587,13 +588,13 @@
    "stage": "pfs",
    "stageText": "PFS (Feb 2023)",
    "date": "2026-11-11",
-   "ev": 246.3,
+   "ev": 241.2,
    "nav": 2776.0,
-   "pnav": 0.089,
+   "pnav": 0.0869,
    "studyPrice": 3.7,
    "studyPriceText": "US$3.68/lb",
    "studyRate": 8,
-   "note": "",
+   "note": "EV CAD 343.3M (market cap less cash plus debt), x 0.7026; NAV US$2,776M x 100% ownership",
    "src": [
     {
      "what": "NPV",
@@ -619,13 +620,13 @@
    "stage": "fs",
    "stageText": "FS (Mar 2023); fully permitted, construction decision pendin",
    "date": "2026-11-13",
-   "ev": 49.6,
+   "ev": 48.6,
    "nav": 168.0,
-   "pnav": 0.295,
+   "pnav": 0.2891,
    "studyPrice": 4.0,
    "studyPriceText": "US$4.02/lb",
    "studyRate": 8,
-   "note": "",
+   "note": "EV CAD 69.1M (market cap less cash plus debt), x 0.7026; NAV US$168M x 100% ownership",
    "src": [
     {
      "what": "NPV",
@@ -651,26 +652,39 @@
    "stage": "fs",
    "stageText": "FS (Jun 2022); in Yukon assessment (ESE Statement submitted ",
    "date": "2026-11-24",
-   "ev": 174.8,
-   "nav": 1650.2,
-   "pnav": 0.106,
+   "ev": 182.9,
+   "nav": 1639.9,
+   "pnav": 0.1115,
    "studyPrice": 3.6,
    "studyPriceText": "US$3.6/lb",
    "studyRate": 8,
-   "note": "",
+   "note": "US$1.18 on NYSE American (24 Nov 2026, web search) x 226.28M shares, less C$120.7M cash and short-term investments at 30 Sep 2026, plus C$0.9M of equipment financing. Over the 2022 feasibility study’s after-tax NPV8 of C$2,334M at US$3.60/lb copper and US$1,700/oz gold, C$1 = US$0.80",
    "src": [
-    {
-     "what": "NPV",
-     "url": "https://www.westerncopperandgold.com/news-and-resources/news-release/western-copper-and-gold-announces-positive-feasibility-on-casino/"
-    },
     {
      "what": "Share price",
      "url": "https://robinhood.com/us/en/stocks/WRN/"
+    },
+    {
+     "what": "Western Copper MD&A (Sep 2026) p14, shares",
+     "url": "https://www.westerncopperandgold.com/wp-content/uploads/2026/11/2026.09.30-WRN-Q3-2026-MDA-FINAL.pdf"
+    },
+    {
+     "what": "Western Copper statements (Sep 2026) p2, cash",
+     "url": "https://www.westerncopperandgold.com/wp-content/uploads/2026/11/2026.09.30-WRN-Q3-2026-FS-FINAL.pdf"
+    },
+    {
+     "what": "Western Copper statements (Sep 2026) p2, debt",
+     "url": "https://www.westerncopperandgold.com/wp-content/uploads/2026/11/2026.09.30-WRN-Q3-2026-FS-FINAL.pdf"
+    },
+    {
+     "what": "Western Copper MD&A (Sep 2026) p7, NPV",
+     "url": "https://www.westerncopperandgold.com/wp-content/uploads/2026/11/2026.09.30-WRN-Q3-2026-MDA-FINAL.pdf"
     }
    ],
    "defaultIn": true,
    "outReason": "",
-   "short": "WRN"
+   "short": "WRN",
+   "checked": "filings"
   },
   {
    "id": "cu-cvv",
@@ -683,13 +697,13 @@
    "stage": "pfs",
    "stageText": "PFS (2022, updated 2023); DFS due Q4 2026",
    "date": "2026-11-06",
-   "ev": 51.4,
-   "nav": 1079.9,
-   "pnav": 0.048,
+   "ev": 68.6,
+   "nav": 994.7,
+   "pnav": 0.0689,
    "studyPrice": null,
    "studyPriceText": null,
    "studyRate": 7,
-   "note": "Caravel: pre-tax NPV",
+   "note": "A$0.185 (6 Nov 2026, web search) x 558.76M shares, less A$16.8M cash at 30 Sep 2026, plus the A$16.8M Regal loan with its interest (which Caravel may instead turn into a 0.75% royalty by 31 Dec 2026). Over the 2023 PFS update’s pre-tax NPV7 real of A$1.5 billion (web search; the filings print no NPV): pre-tax, so not like the others. A 0.75% royalty Caravel sold Regal for A$15M in June 2026 is not in that NPV",
    "src": [
     {
      "what": "NPV",
@@ -698,11 +712,24 @@
     {
      "what": "Share price",
      "url": "https://www.investing.com/equities/caravel-minerals-ltd"
+    },
+    {
+     "what": "Caravel annual report 2026 p80, shares",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03155416-6A1352456"
+    },
+    {
+     "what": "Caravel quarterly (Sep 2026) p13, cash",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03156026-6A1352779"
+    },
+    {
+     "what": "Caravel quarterly (Sep 2026) p13, debt",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03156026-6A1352779"
     }
    ],
    "defaultIn": true,
    "outReason": "",
-   "short": "CVV"
+   "short": "CVV",
+   "checked": "filings"
   },
   {
    "id": "cu-tk-solg",
@@ -916,6 +943,1161 @@
     }
    ],
    "short": "Liontown"
+  },
+  {
+   "id": "au-dl-andy-well",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Andy Well",
+   "acquirer": "Latitude Consolidated",
+   "project": "Andy Well and Gnaweeda",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2021-02-16",
+   "ev": 5.3,
+   "perUnit": 16.0938,
+   "res": 0.776,
+   "perUnitText": "A$24/oz at Aug 2026 gold; A$10/oz as paid",
+   "note": "Andy Well Mining Pty Ltd (from Silver Lake Resources Ltd): A$8.00M for 0.78 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.35); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p395, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Andy",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-citadel-32",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Citadel (32%)",
+   "acquirer": "Rio Tinto (Rio Tinto Group)",
+   "project": "Citadel Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2024-10-25",
+   "ev": 11.3,
+   "perUnit": 16.6972,
+   "res": 1.156184,
+   "perUnitText": "A$25/oz at Aug 2026 gold; A$15/oz as paid",
+   "note": "Citadel Project (remaining 32% from Antipa Minerals Limited): A$17.00M for 1.16 Moz of resources and reserves (32% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.71); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p395, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Citadel",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-sandstone-middle-island",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Sandstone (Middle Island)",
+   "acquirer": "Aurumin",
+   "project": "Sandstone Gold Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2022-03-20",
+   "ev": 8.0,
+   "perUnit": 25.2911,
+   "res": 0.7843,
+   "perUnitText": "A$38/oz at Aug 2026 gold; A$15/oz as paid",
+   "note": "Sandstone Operations Pty Ltd (from Middle Island Resources Limited): A$12.04M for 0.78 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.49); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p395, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Sandstone",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-glenburgh-and-egerton",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Glenburgh and Egerton",
+   "acquirer": "Benz Mining",
+   "project": "Glenburgh Gold Project and the Egerton Gold",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2025-01-14",
+   "ev": 10.3,
+   "perUnit": 31.047,
+   "res": 0.5371,
+   "perUnitText": "A$47/oz at Aug 2026 gold; A$29/oz as paid",
+   "note": "Glenburgh and Egerton Gold Projects (from Spartan Resources Limited): A$15.58M for 0.54 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.61); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p396, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Glenburgh",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-eastern-montague",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Eastern Montague",
+   "acquirer": "Brightstar Resources",
+   "project": "Eastern Montague Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2024-10-02",
+   "ev": 9.3,
+   "perUnit": 31.8692,
+   "res": 0.526,
+   "perUnitText": "A$48/oz at Aug 2026 gold; A$27/oz as paid",
+   "note": "Rights of Eastern Montague Project (from Gateway Mining Limited): A$14.00M for 0.53 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.81); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p396, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "E Montague",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-central-tanami-50",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Central Tanami (50%)",
+   "acquirer": "Mount Gibson Iron",
+   "project": "Central Tanami Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2026-02-05",
+   "ev": 36.4,
+   "perUnit": 36.9288,
+   "res": 1.3,
+   "perUnitText": "A$56/oz at Aug 2026 gold; A$42/oz as paid",
+   "note": "Central Tanami Project 50% (from Northern Star Resources Limited): A$54.87M for 1.30 Moz of resources and reserves (50% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.32); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p396, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "C Tanami",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-alto-metals",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Alto Metals",
+   "acquirer": "Brightstar Resources",
+   "project": "Sandstone Gold Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2024-12-02",
+   "ev": 29.4,
+   "perUnit": 50.8077,
+   "res": 1.046,
+   "perUnitText": "A$77/oz at Aug 2026 gold; A$42/oz as paid",
+   "note": "Alto Metals Limited: A$44.39M for 1.05 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.81); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p397, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Alto",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-laverton-focus-minerals",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Laverton (Focus Minerals)",
+   "acquirer": "Genesis Minerals",
+   "project": "Laverton Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2025-06-04",
+   "ev": 165.8,
+   "perUnit": 55.6087,
+   "res": 3.9397,
+   "perUnitText": "A$84/oz at Aug 2026 gold; A$63/oz as paid",
+   "note": "Laverton Project (from Focus Minerals Limited): A$250.00M for 3.94 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.32); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p397, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Laverton",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-aurumin",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Aurumin",
+   "acquirer": "Brightstar Resources",
+   "project": "Central Sandstone, Mt Dimer, Mt Palmer, and Johnson Range",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2025-11-21",
+   "ev": 45.6,
+   "perUnit": 60.9003,
+   "res": 1.002115,
+   "perUnitText": "A$92/oz at Aug 2026 gold; A$69/oz as paid",
+   "note": "Aurumin Limited (ASX: AUN): A$68.83M for 1.00 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.34); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p397, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Aurumin",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-dc-mines",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "DC Mines",
+   "acquirer": "Anova Metals",
+   "project": "Golden Dragon and Fields Find Gold",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2023-02-14",
+   "ev": 25.2,
+   "perUnit": 67.6375,
+   "res": 0.945,
+   "perUnitText": "A$102/oz at Aug 2026 gold; A$40/oz as paid",
+   "note": "DC Mines Pty Ltd: A$38.00M for 0.94 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.54); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p397, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "DC Mines",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-tulla-resources",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Tulla Resources",
+   "acquirer": "Pantoro",
+   "project": "Norseman Gold Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2023-06-26",
+   "ev": 77.9,
+   "perUnit": 74.7328,
+   "res": 2.4836,
+   "perUnitText": "A$113/oz at Aug 2026 gold; A$47/oz as paid",
+   "note": "Tulla Resources Plc: A$117.49M for 2.48 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.38); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p397, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Tulla",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-bullabulling",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Bullabulling",
+   "acquirer": "Minerals 260",
+   "project": "Bullabulling Gold Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2025-04-03",
+   "ev": 111.0,
+   "perUnit": 79.6133,
+   "res": 2.3,
+   "perUnitText": "A$120/oz at Aug 2026 gold; A$73/oz as paid",
+   "note": "Bullabulling Gold Pty Ltd (from Zijin Mining Group): A$167.38M for 2.30 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.65); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p397, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Bullabulling",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-dacian-gold-80-08",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Dacian Gold (80.08%)",
+   "acquirer": "Genesis Minerals",
+   "project": "Mount Morgans Gold Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2023-02-20",
+   "ev": 82.1,
+   "perUnit": 81.6093,
+   "res": 2.517995,
+   "perUnitText": "A$123/oz at Aug 2026 gold; A$49/oz as paid",
+   "note": "Dacian Gold Limited (relevant interest of 80.08%): A$123.85M for 2.52 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.5); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p398, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Dacian 80%",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-bardoc-gold",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Bardoc Gold",
+   "acquirer": "St Barbara",
+   "project": "Bardoc Gold Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2022-04-13",
+   "ev": 103.7,
+   "perUnit": 82.2724,
+   "res": 3.108201,
+   "perUnitText": "A$124/oz at Aug 2026 gold; A$50/oz as paid",
+   "note": "Bardoc Gold Limited: A$156.31M for 3.11 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.47); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p398, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Bardoc",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-alt-resources",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Alt Resources",
+   "acquirer": "Aurenne Group Holdings",
+   "project": "Mt Ida and Bottle Creek",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2020-08-28",
+   "ev": 22.5,
+   "perUnit": 92.3319,
+   "res": 0.626215,
+   "perUnitText": "A$139/oz at Aug 2026 gold; A$54/oz as paid",
+   "note": "Alt Resources Ltd: A$33.87M for 0.63 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.57); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p398, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Alt",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-vango-mining",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Vango Mining",
+   "acquirer": "Catalyst Metals",
+   "project": "Marymia Gold Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2023-03-21",
+   "ev": 42.4,
+   "perUnit": 99.4669,
+   "res": 1.002,
+   "perUnitText": "A$150/oz at Aug 2026 gold; A$64/oz as paid",
+   "note": "Vango Mining Limited: A$63.88M for 1.00 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.35); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p398, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Vango",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-magnetic-resources",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Magnetic Resources",
+   "acquirer": "Genesis Minerals",
+   "project": "Lady Julie and Hawks Nest",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2026-06-10",
+   "ev": 424.0,
+   "perUnit": 101.2971,
+   "res": 3.701576,
+   "perUnitText": "A$153/oz at Aug 2026 gold; A$173/oz as paid",
+   "note": "Magnetic Resources NL (ASX: MAU): A$639.35M for 3.70 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x0.88); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p398, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Magnetic",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-millennium-minerals",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Millennium Minerals",
+   "acquirer": "Novo Resources",
+   "project": "Nullagine Gold Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2020-09-07",
+   "ev": 53.7,
+   "perUnit": 101.4099,
+   "res": 1.1591,
+   "perUnitText": "A$153/oz at Aug 2026 gold; A$70/oz as paid",
+   "note": "Millennium Minerals Ltd (from IMC Pan Asia Alliance Pte Ltd): A$81.00M for 1.16 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.19); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p398, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Millennium",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-breaker-resources",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Breaker Resources",
+   "acquirer": "Ramelius Resources",
+   "project": "Lake Roe and Ularring",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2023-05-15",
+   "ev": 87.8,
+   "perUnit": 111.3831,
+   "res": 1.759,
+   "perUnitText": "A$168/oz at Aug 2026 gold; A$75/oz as paid",
+   "note": "Breaker Resources NL: A$132.37M for 1.76 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.23); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p399, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Breaker",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-kingwest-resources",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Kingwest Resources",
+   "acquirer": "Brightstar Resources",
+   "project": "Menzies gold project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2023-05-26",
+   "ev": 28.4,
+   "perUnit": 138.027,
+   "res": 0.5052,
+   "perUnitText": "A$208/oz at Aug 2026 gold; A$85/oz as paid",
+   "note": "Kingwest Resources Ltd: A$42.82M for 0.51 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.46); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p399, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Kingwest",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-dacian-gold-19-92",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Dacian Gold (19.92%)",
+   "acquirer": "Genesis Minerals",
+   "project": "Mount Morgans Gold Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2023-11-17",
+   "ev": 45.4,
+   "perUnit": 192.4884,
+   "res": 0.542621,
+   "perUnitText": "A$290/oz at Aug 2026 gold; A$126/oz as paid",
+   "note": "Dacian Gold Limited (remaining 19.92%): A$68.48M for 0.54 Moz of resources and reserves (19.92% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.3); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p399, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Dacian 20%",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-ntm-gold",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "NTM Gold",
+   "acquirer": "Dacian Gold",
+   "project": "Redcliffe Gold Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2021-03-15",
+   "ev": 60.8,
+   "perUnit": 209.3779,
+   "res": 0.6787,
+   "perUnitText": "A$316/oz at Aug 2026 gold; A$135/oz as paid",
+   "note": "NTM Gold Ltd: A$91.62M for 0.68 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.34); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p399, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "NTM",
+   "checked": "filings"
+  },
+  {
+   "id": "au-dl-apollo-consolidated",
+   "commodity": "gold",
+   "kind": "deal",
+   "name": "Apollo Consolidated",
+   "acquirer": "Ramelius Resources",
+   "project": "Lake Rebecca Gold Project",
+   "country": "Australia",
+   "stage": null,
+   "stageText": "Non-operating, with a resource",
+   "date": "2021-12-17",
+   "ev": 121.5,
+   "perUnit": 276.5977,
+   "res": 1.1,
+   "perUnitText": "A$417/oz at Aug 2026 gold; A$167/oz as paid",
+   "note": "Apollo Consolidated Ltd: A$183.30M for 1.10 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.5); converted at A$1 = US$0.663113",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p399, MinVal Appendix B",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "Apollo",
+   "checked": "filings"
+  },
+  {
+   "id": "au-tk-auc",
+   "commodity": "gold",
+   "kind": "takeover",
+   "name": "Ausgold",
+   "acquirer": "OceanaGold",
+   "ticker": "ASX: AUC",
+   "project": "Katanning",
+   "country": "Australia",
+   "stage": "fs",
+   "stageText": "DFS (updated Dec 2025)",
+   "date": "2026-08-17",
+   "ev": 483.5,
+   "nav": 681.7,
+   "pnav": 0.7093,
+   "studyPrice": 2851.4,
+   "studyPriceText": "A$4,300/oz",
+   "studyRate": 5,
+   "note": "A$1.36 a share (0.03365 OceanaGold shares, or cash from a A$194M pool): A$776M fully diluted, less A$46.8M cash at 31 Aug 2026 and no debt, over the DFS NPV5 of A$1,028M at A$4,300/oz. The expert (Lonergan Edwards) valued Ausgold at A$1.25 to 1.46 a share",
+   "src": [
+    {
+     "what": "Ausgold SID release p1",
+     "url": "https://announcements.asx.com.au/asxpdf/20260817/pdf/072v90xcnvqwk9.pdf"
+    },
+    {
+     "what": "Ausgold scheme booklet p43",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    },
+    {
+     "what": "Ausgold scheme booklet p277",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "AUC",
+   "checked": "filings"
+  },
+  {
+   "id": "au-tk-pdi",
+   "commodity": "gold",
+   "kind": "takeover",
+   "name": "Predictive Discovery",
+   "acquirer": "Perseus Mining",
+   "ticker": "ASX: PDI",
+   "project": "Bankan",
+   "country": "Guinea",
+   "stage": "fs",
+   "stageText": "DFS (Jun 2025)",
+   "date": "2025-12-03",
+   "ev": 1308.2,
+   "nav": 1637,
+   "pnav": 0.7991,
+   "studyPrice": 2400,
+   "studyPriceText": "US$2,400/oz, real",
+   "studyRate": 5,
+   "defaultIn": false,
+   "outReason": "A binding offer, terminated on 16 Dec 2025: not a price paid",
+   "note": "0.1360 Perseus shares a share, A$0.778 at announcement, on 2,625M shares: A$2,042M, less A$69.2M cash at 30 Jun 2025 and no debt, over the DFS NPV5 of US$1,637M at US$2,400/oz. Perseus already held 17.8%",
+   "src": [
+    {
+     "what": "Perseus offer release p1",
+     "url": "https://announcements.asx.com.au/asxpdf/20251203/pdf/06swbcy2qt8vwr.pdf"
+    },
+    {
+     "what": "Robex circular p301",
+     "url": "https://wp-predictivediscovery-2024.s3.eu-west-2.amazonaws.com/media/2025/12/RXRAmendedandRestatedManagementInformationCircular.pdf"
+    },
+    {
+     "what": "Robex circular p409",
+     "url": "https://wp-predictivediscovery-2024.s3.eu-west-2.amazonaws.com/media/2025/12/RXRAmendedandRestatedManagementInformationCircular.pdf"
+    },
+    {
+     "what": "Robex circular p342",
+     "url": "https://wp-predictivediscovery-2024.s3.eu-west-2.amazonaws.com/media/2025/12/RXRAmendedandRestatedManagementInformationCircular.pdf"
+    }
+   ],
+   "short": "PDI",
+   "checked": "filings"
+  },
+  {
+   "id": "li-dl-lynas-find",
+   "commodity": "spodumene",
+   "kind": "deal",
+   "name": "Dakota Minerals",
+   "acquirer": "Pilbara Minerals",
+   "project": "Lynas Find",
+   "short": "Lynas Find",
+   "country": "Australia",
+   "stage": null,
+   "date": "2016-10-05",
+   "ev": 5.3,
+   "perUnit": 23.036,
+   "res": 225043.0,
+   "perUnitText": "A$86/t Li2O at Oct 2026 prices; A$88/t as paid",
+   "note": "Dakota Minerals Limited to Pilbara Minerals Limited: 91,000 t Li2O of resources acquired at A$87.91/t as paid (A$8M, implied); A$85.91/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
+   "src": [
+    {
+     "what": "Global Lithium scheme booklet p337, SRK Appendix A",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "checked": "filings"
+  },
+  {
+   "id": "li-dl-mt-holland-17",
+   "commodity": "spodumene",
+   "kind": "deal",
+   "name": "Kidman Resources",
+   "acquirer": "SQM",
+   "project": "Mt Holland",
+   "short": "Mt Holland 17",
+   "country": "Australia",
+   "stage": null,
+   "date": "2017-09-11",
+   "ev": 24.7,
+   "perUnit": 8.4947,
+   "res": 2273923.5,
+   "perUnitText": "A$32/t Li2O at Oct 2026 prices; A$40/t as paid",
+   "note": "Kidman Resources Limited to Sociedad Quimica y Minera de Chile S.A.: 919,500 t Li2O of resources acquired at A$40.47/t as paid (A$37M, implied); A$31.68/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
+   "src": [
+    {
+     "what": "Global Lithium scheme booklet p337, SRK Appendix A",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "checked": "filings"
+  },
+  {
+   "id": "li-dl-wodgina-18",
+   "commodity": "spodumene",
+   "kind": "deal",
+   "name": "Mineral Resources",
+   "acquirer": "Albemarle",
+   "project": "Wodgina",
+   "short": "Wodgina 18",
+   "country": "Australia",
+   "stage": null,
+   "date": "2018-12-14",
+   "ev": 1255.0,
+   "perUnit": 485.0244,
+   "res": 3750057.1999999997,
+   "perUnitText": "A$1,809/t Li2O at Oct 2026 prices; A$1,248/t as paid",
+   "note": "Mineral Resources Limited to Albemarle Corporation: 1,516,400 t Li2O of resources acquired at A$1,248.05/t as paid (A$1,893M, implied); A$1,808.84/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
+   "src": [
+    {
+     "what": "Global Lithium scheme booklet p337, SRK Appendix A",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "checked": "filings"
+  },
+  {
+   "id": "li-dl-mt-marion-18",
+   "commodity": "spodumene",
+   "kind": "deal",
+   "name": "Neometals",
+   "acquirer": "Investor group",
+   "project": "Mt Marion",
+   "short": "Mt Marion 18",
+   "country": "Australia",
+   "stage": null,
+   "date": "2018-12-21",
+   "ev": 68.8,
+   "perUnit": 299.5029,
+   "res": 333083.424,
+   "perUnitText": "A$1,117/t Li2O at Oct 2026 prices; A$771/t as paid",
+   "note": "Neometals Limited to Investor group: 134,688 t Li2O of resources acquired at A$770.67/t as paid (A$104M, implied); A$1,116.96/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
+   "src": [
+    {
+     "what": "Global Lithium scheme booklet p337, SRK Appendix A",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "checked": "filings"
+  },
+  {
+   "id": "li-dl-kidman-19",
+   "commodity": "spodumene",
+   "kind": "deal",
+   "name": "Kidman Resources",
+   "acquirer": "Wesfarmers",
+   "project": "Kidman (Mt Holland)",
+   "short": "Kidman 19",
+   "country": "Australia",
+   "stage": null,
+   "date": "2019-05-23",
+   "ev": 494.2,
+   "perUnit": 202.1596,
+   "res": 3514998.55,
+   "perUnitText": "A$754/t Li2O at Oct 2026 prices; A$524/t as paid",
+   "note": "Kidman Resources Ltd to Wesfarmers Ltd: 1,421,350 t Li2O of resources acquired at A$524.37/t as paid (A$745M, implied); A$753.93/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
+   "src": [
+    {
+     "what": "Global Lithium scheme booklet p337, SRK Appendix A",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "checked": "filings"
+  },
+  {
+   "id": "li-dl-manna-22",
+   "commodity": "spodumene",
+   "kind": "deal",
+   "name": "Breaker Resources",
+   "acquirer": "Global Lithium",
+   "project": "Manna (20%)",
+   "short": "Manna 22",
+   "country": "Australia",
+   "stage": null,
+   "date": "2022-10-25",
+   "ev": 39.8,
+   "perUnit": 48.8687,
+   "res": 161734.19999999998,
+   "perUnitText": "A$182/t Li2O at Oct 2026 prices; A$917/t as paid",
+   "note": "Breaker Resources NL to Global Lithium Resources Limited: 65,400 t Li2O of resources acquired at A$917.43/t as paid (A$60M for 20%); A$182.25/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
+   "src": [
+    {
+     "what": "Global Lithium scheme booklet p337, SRK Appendix A",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "checked": "filings"
+  },
+  {
+   "id": "li-dl-posco-25",
+   "commodity": "spodumene",
+   "kind": "deal",
+   "name": "Mineral Resources",
+   "acquirer": "POSCO Holdings",
+   "project": "Wodgina and Mt Marion",
+   "short": "POSCO 25",
+   "country": "Australia",
+   "stage": null,
+   "date": "2025-11-11",
+   "ev": 778.0,
+   "perUnit": 314.9881,
+   "res": 3078538.78,
+   "perUnitText": "A$1,175/t Li2O at Oct 2026 prices; A$942/t as paid",
+   "note": "Mineral Resources Limited to POSCO Holdings Inc: 1,244,860 t Li2O of resources acquired at A$942.50/t as paid (A$1,173M, implied); A$1,174.71/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
+   "src": [
+    {
+     "what": "Global Lithium scheme booklet p337, SRK Appendix A",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "checked": "filings"
+  },
+  {
+   "id": "li-dl-goulamina-5",
+   "commodity": "spodumene",
+   "kind": "deal",
+   "short": "Goulamina 5%",
+   "name": "Leo Lithium (5%)",
+   "acquirer": "Ganfeng (GIC)",
+   "project": "Goulamina",
+   "country": "Mali",
+   "stage": "build",
+   "date": "2024-01-17",
+   "ev": 65,
+   "perUnit": 198.0671,
+   "perUnitText": "US$490/t Li2O of resource at Oct 2026 prices",
+   "defaultIn": false,
+   "outReason": "Not at arm’s length: the buyer already held 55% (Snowden, p337); Leo’s sale of the rest is in the list",
+   "note": "US$65M for 5% (US$1,300M for 100%) on 2.89 Mt Li2O of resource; Snowden's implied value normalised to the 1 Oct 2026 Li2O price (factor 1.09.). In US$ per t LCE at 2.473 t LCE per t Li2O",
+   "src": [
+    {
+     "what": "Atlantic Lithium scheme booklet p336, Snowden Table B1",
+     "url": "https://www.rns-pdf.londonstockexchange.com/rns/1348C_1-2026-11-6.pdf"
+    }
+   ],
+   "checked": "filings"
+  },
+  {
+   "id": "li-dl-baixa-grande",
+   "commodity": "spodumene",
+   "kind": "deal",
+   "short": "Baixa Grande",
+   "name": "Lithium Iconic",
+   "acquirer": "PLS",
+   "project": "Baixa Grande",
+   "country": "Brazil",
+   "stage": null,
+   "date": "2026-08-12",
+   "ev": 30.0,
+   "perUnit": 57.3676,
+   "perUnitText": "US$142/t Li2O of resource at Oct 2026 prices",
+   "defaultIn": true,
+   "outReason": "",
+   "note": "US$30.0M at close (Snowden leaves out US$7.5M due at a decision to build, and a 2% royalty) on 0.20 Mt Li2O of resource; Snowden's implied value normalised to the 1 Oct 2026 Li2O price (factor 0.93.). In US$ per t LCE at 2.473 t LCE per t Li2O",
+   "src": [
+    {
+     "what": "Atlantic Lithium scheme booklet p336, Snowden Table B1",
+     "url": "https://www.rns-pdf.londonstockexchange.com/rns/1348C_1-2026-11-6.pdf"
+    }
+   ],
+   "checked": "filings"
+  },
+  {
+   "id": "li-tk-gl1",
+   "commodity": "spodumene",
+   "kind": "takeover",
+   "name": "Global Lithium",
+   "acquirer": "Titan Australia Mining",
+   "ticker": "ASX: GL1",
+   "project": "Manna",
+   "country": "Australia",
+   "stage": "fs",
+   "date": "2026-09-22",
+   "ev": 206.3,
+   "nav": 627.3,
+   "pnav": 0.3289,
+   "studyRate": 8,
+   "note": "A$1.15 cash a share: A$332M fully diluted (the SID release says A$333M: it counts 8,737,920 performance rights, the booklet 8,087,920), less A$20.8M cash at 30 Sep 2026 and no borrowings, over the post-tax NPV8 real of A$946M in the Manna-Nova Integration Study (Sep 2026; the Manna DFS alone was A$472M). The expert (BDO) valued Global Lithium at A$0.411 to 1.146 a share",
+   "src": [
+    {
+     "what": "Global Lithium SID release p1",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03137974-6A1344840"
+    },
+    {
+     "what": "Global Lithium scheme booklet p11",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    },
+    {
+     "what": "Global Lithium scheme booklet p157",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    },
+    {
+     "what": "Global Lithium scheme booklet p38",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "GL1",
+   "checked": "filings"
+  },
+  {
+   "id": "li-tk-a11",
+   "commodity": "spodumene",
+   "kind": "takeover",
+   "name": "Atlantic Lithium",
+   "acquirer": "Zhejiang Huayou Cobalt",
+   "ticker": "ASX: A11",
+   "project": "Ewoyaa",
+   "country": "Ghana",
+   "stage": "fs",
+   "date": "2026-05-07",
+   "ev": 204.9,
+   "nav": 1010.0,
+   "pnav": 0.2029,
+   "studyRate": 8,
+   "note": "US$0.25486 cash a share: US$210M on 823,987,354 fully diluted shares, less A$7.7M cash at 30 Sep 2026 and no borrowings, over Atlantic’s 67.425% of the 2023 DFS post-tax NPV8 of US$1,497.9M (77.5% after Elevra’s earn-in, less Ghana’s 13% free carry, as the expert counts it). Huayou also paid Elevra US$71M for its rights in the project, US$278.5M in all: 0.21 of the 87% of the NPV that is not the State’s. The DFS is old: an internal 2025 case had NPV8 US$573.7M. The expert (BDO) valued Atlantic at A$0.108 to 0.244 a share",
+   "src": [
+    {
+     "what": "Atlantic Lithium SID release p1",
+     "url": "https://wcsecure.weblink.com.au/LSE_news/2026/05/07/Binding-Scheme-Implementation-Deed-with-Huayou-2026.pdf"
+    },
+    {
+     "what": "Atlantic Lithium scheme booklet p10",
+     "url": "https://www.rns-pdf.londonstockexchange.com/rns/1348C_1-2026-11-6.pdf"
+    },
+    {
+     "what": "Atlantic Lithium scheme booklet p187",
+     "url": "https://www.rns-pdf.londonstockexchange.com/rns/1348C_1-2026-11-6.pdf"
+    },
+    {
+     "what": "Atlantic Lithium scheme booklet p171",
+     "url": "https://www.rns-pdf.londonstockexchange.com/rns/1348C_1-2026-11-6.pdf"
+    },
+    {
+     "what": "Atlantic Lithium scheme booklet p203",
+     "url": "https://www.rns-pdf.londonstockexchange.com/rns/1348C_1-2026-11-6.pdf"
+    },
+    {
+     "what": "Atlantic Lithium scheme booklet p332",
+     "url": "https://www.rns-pdf.londonstockexchange.com/rns/1348C_1-2026-11-6.pdf"
+    }
+   ],
+   "defaultIn": true,
+   "outReason": "",
+   "short": "A11",
+   "checked": "filings"
+  }
+ ],
+ "experts": [
+  {
+   "id": "x-auc",
+   "commodity": "gold",
+   "target": "Ausgold",
+   "acquirer": "OceanaGold",
+   "project": "Katanning",
+   "country": "Australia",
+   "date": "2026-10-14",
+   "firm": "Lonergan Edwards (technical: MinVal)",
+   "opinion": "Fair and reasonable",
+   "ccy": "A$",
+   "offer": 1.36,
+   "perShare": [
+    1.25,
+    1.36,
+    1.46
+   ],
+   "project_value": [
+    700,
+    750,
+    800
+   ],
+   "study_npv": 1028,
+   "study": "DFS NPV5 at A$4,300/oz",
+   "rate": "12.5% nominal, after tax, on equity cash flows",
+   "prices": "US$4,100/oz in 2029 falling to US$3,900 long term (consensus), A$1 = US$0.70",
+   "method": "Project by DCF on MinVal’s adjusted model (6-month delay, mining costs +2%, recovery −1%); resources outside it at A$120/oz from MinVal’s deals",
+   "src": [
+    {
+     "what": "Ausgold scheme booklet p215",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    },
+    {
+     "what": "Ausgold scheme booklet p276",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    },
+    {
+     "what": "Ausgold scheme booklet p263",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03151178-6A1350447"
+    }
+   ]
+  },
+  {
+   "id": "x-gl1",
+   "commodity": "spodumene",
+   "target": "Global Lithium",
+   "acquirer": "Titan Australia Mining",
+   "project": "Manna",
+   "country": "Australia",
+   "date": "2026-11",
+   "firm": "BDO (technical: SRK)",
+   "opinion": "Fair and reasonable",
+   "ccy": "A$",
+   "offer": 1.15,
+   "perShare": [
+    0.411,
+    0.73,
+    1.146
+   ],
+   "project_value": [
+    109,
+    206,
+    299
+   ],
+   "study_npv": 946,
+   "study": "Integration Study NPV8 real, A$946M",
+   "rate": "13.5% nominal, after tax, on equity cash flows (range 12.8% to 14.5%)",
+   "prices": "SC6 US$1,973/t in FY27, US$1,436 in FY29 and US$1,760 from FY31 (nominal; consensus), A$1 = US$0.71 to 0.75",
+   "method": "Manna by DCF on SRK’s adjusted model (recovery 69.5%, Nova conversion capex +20%), low and high at SC6 −5% and +5%; plus other assets, less corporate costs and a notional A$60M raising",
+   "src": [
+    {
+     "what": "Global Lithium scheme booklet p15",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    },
+    {
+     "what": "Global Lithium scheme booklet p140",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    },
+    {
+     "what": "Global Lithium scheme booklet p144",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    },
+    {
+     "what": "Global Lithium scheme booklet p148",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163426-6A1355703"
+    }
+   ]
+  },
+  {
+   "id": "x-a11",
+   "commodity": "spodumene",
+   "target": "Atlantic Lithium",
+   "acquirer": "Zhejiang Huayou Cobalt",
+   "project": "Ewoyaa",
+   "country": "Ghana",
+   "date": "2026-11-02",
+   "firm": "BDO (technical: Snowden Optiro)",
+   "opinion": "Fair and reasonable",
+   "ccy": "A$",
+   "offer": 0.358,
+   "perShare": [
+    0.108,
+    0.178,
+    0.244
+   ],
+   "project_value": [
+    80.891,
+    135.235,
+    189.891
+   ],
+   "study_npv": 1497.9,
+   "study": "2023 DFS NPV8, US$1,497.9M; both in US$ for 100%",
+   "rate": "16.0% nominal, after tax, used only for a DCF cross-check",
+   "prices": "SC5.5 US$1,915/t in 2026 falling to US$1,160 in 2031, then up 2% a year (nominal; consensus), A$1 = US$0.698",
+   "method": "Ewoyaa at US$259 to 608 a tonne of Li2O in reserve, Snowden Optiro’s range from listed peers’ EVs, on 312.32 kt. BDO’s DCF gave Atlantic’s share US$(3.9)M to 21.5M, and corporate costs make the project “not economic today”",
+   "src": [
+    {
+     "what": "Atlantic Lithium scheme booklet p137",
+     "url": "https://www.rns-pdf.londonstockexchange.com/rns/1348C_1-2026-11-6.pdf"
+    },
+    {
+     "what": "Atlantic Lithium scheme booklet p171",
+     "url": "https://www.rns-pdf.londonstockexchange.com/rns/1348C_1-2026-11-6.pdf"
+    },
+    {
+     "what": "Atlantic Lithium scheme booklet p177",
+     "url": "https://www.rns-pdf.londonstockexchange.com/rns/1348C_1-2026-11-6.pdf"
+    },
+    {
+     "what": "Atlantic Lithium scheme booklet p182",
+     "url": "https://www.rns-pdf.londonstockexchange.com/rns/1348C_1-2026-11-6.pdf"
+    }
+   ]
   }
  ]
 }

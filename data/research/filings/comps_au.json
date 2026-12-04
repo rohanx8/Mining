@@ -1,0 +1,469 @@
+[
+  {
+    "ticker": "ASX: STN",
+    "company": "Saturn Metals Limited",
+    "docs": ["Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf"],
+    "currency": "AUD",
+    "project": "Apollo Hill Gold Project",
+    "country": "Australia (Western Australia)",
+    "ownership_pct": { "v": 100, "doc": "Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf", "page": 17, "quote": "The deposit and the Apollo Hill project are 100% owned by Saturn Metals" },
+    "shares_on_issue": null,
+    "options_rights": null,
+    "cash": [
+      { "v_m": 110.74, "as_printed": "110,740 ($A'000)", "date": "30 September 2026", "what": "Appendix 5B item 4.6 cash and cash equivalents at end of period (item 5.1 bank balances 11,383 + item 5.2 call deposits 99,357, $A'000). No term deposits, gold or listed investments stated separately.", "doc": "Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf", "page": 20, "quote": "[table] 4.6 Cash and cash equivalents at end of period 110,740" },
+      { "v_m": 110.7, "as_printed": "$110.7 million", "date": "30 September 2026", "what": "Cash position stated in activities report text", "doc": "Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf", "page": 12, "quote": "The cash position of the Company on 30 September 2026 was $110.7 million." },
+      { "v_m": 40.432, "as_printed": "40,432 ($A'000)", "date": "30 June 2026", "what": "Appendix 5B item 4.1 cash at beginning of quarter (previous quarter end)", "doc": "Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf", "page": 19, "quote": "[table] 4.1 Cash and cash equivalents at beginning of period 40,432" }
+    ],
+    "debt": [
+      { "v_m": 0, "as_printed": "-", "date": "30 September 2026", "what": "Loan facilities drawn (Appendix 5B item 7.1); total financing facilities item 7.4 also nil. No convertible notes stated.", "doc": "Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf", "page": 21, "quote": "[table] 7.1 Loan facilities - -" },
+      { "v_m": null, "as_printed": null, "date": "30 September 2026", "what": "Lease liabilities: balance not stated. Only a quarterly cash outflow is shown: item 3.9 'Other (repayment of lease liabilities, security deposit)' (143) $A'000.", "doc": "Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf", "page": 19, "quote": "[table] 3.9 Other (repayment of lease liabilities, security deposit) (143)" }
+    ],
+    "capital_events": [
+      { "what": "Two-tranche placement announced 29 July 2026", "amount_m": 100, "shares_m": null, "price": 0.40, "date": "announced 29 July 2026", "doc": "Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf", "page": 11, "quote": "On 29 July 2026 Saturn announced a strongly supported two-tranche placement raising $100 million at an issue price of $0.40 per share" },
+      { "what": "Unsettled part of the placement: not received at report date (28 Oct 2026); awaits FIRB approval for a new cornerstone shareholder. These shares are not yet issued, so add them for a fully-settled count.", "amount_m": 39.79, "shares_m": 99.47, "price": 0.40, "date": "pending at 28 October 2026 (settles once FIRB approval is received)", "doc": "Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf", "page": 2, "quote": "The Company is yet to receive placement proceeds of $39.79 million (99.47 million new shares). These funds are expected to be received once Foreign Investment Review Board (FIRB) approval has been received for a new cornerstone shareholder." },
+      { "what": "Share Purchase Plan at the placement price; target $5.00 million, closed oversubscribed, all applications accepted", "amount_m": 21.28, "shares_m": null, "price": 0.40, "date": "during September 2026 quarter (closed before report date)", "doc": "Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf", "page": 11, "quote": "The SPP closed heavily oversubscribed with $21.28 million received from 1,272 shareholders, and with all valid applications being accepted" },
+      { "what": "Appendix 5B item 3.1 proceeds from issues of equity securities in the quarter (transaction costs item 3.4: (2,330) $A'000)", "amount_m": 81.49, "as_printed": "81,490 ($A'000)", "shares_m": null, "price": null, "date": "quarter ended 30 September 2026", "doc": "Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf", "page": 19, "quote": "[table] 3.1 Proceeds from issues of equity securities (excluding convertible debt securities) 81,490" }
+    ],
+    "takeover_status": "None stated in the document.",
+    "study": {
+      "type": "PFS",
+      "date": "17 December 2025",
+      "npv_m": null, "npv_currency": null, "rate_pct": null, "tax": null, "irr_pct": null,
+      "capex_m": null, "capex_currency": null, "gold_price": null,
+      "mine_life_years": null, "annual_production_koz": null, "aisc": null,
+      "production_target": "117.4 Mt @ 0.47g/t Au for 1,771,200oz Au",
+      "basis_100pct": null,
+      "doc": "Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf", "page": 3,
+      "quote": "Complete details of the Ore Reserve (104.6Mt @ 0.47g/t Au for 1,586,000oz Au) and the Production Target (117.4 Mt @ 0.47g/t Au for 1,771,200oz Au) the related Pre-Feasibility Study Financial Results and the associated Competent Persons Statement were published in the ASX Announcement dated 17 December 2025 titled \"Apollo Hill Pre-Feasibility Study and Maiden Ore Reserve\"."
+    },
+    "later_study_status": "DFS (with updated Ore Reserve) on track for delivery in the December 2026 quarter (p1, p3, p11). Plan: FEED early 2027, early works from mid-2027, plant construction early 2028 subject to FID (p6); project financing targeted early 2027 (p1). Interim DFS design shows a 10Mtpa nameplate primary crushing circuit (p2).",
+    "resource": {
+      "date": "3 June 2026 (ASX announcement date)",
+      "cutoff": null,
+      "metal_unit_printed": "Koz (table); total also printed as 2.83Moz and 2,830,000oz",
+      "rows": [
+        { "deposit": "Apollo Hill", "category": "Measured", "mt": 4.9, "au_gpt": 0.55, "moz": 0.087, "koz": 87 },
+        { "deposit": "Apollo Hill", "category": "Indicated", "mt": 129, "au_gpt": 0.51, "moz": 2.1, "koz": 2100 },
+        { "deposit": "Apollo Hill", "category": "Inferred", "mt": 40.3, "au_gpt": 0.50, "moz": 0.643, "koz": 643 },
+        { "deposit": "Apollo Hill", "category": "Total", "mt": 174, "au_gpt": 0.51, "moz": 2.83, "koz": 2830 }
+      ],
+      "doc": "Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf", "page": 14
+    },
+    "reserve": {
+      "date": "17 December 2025 (PFS / maiden Ore Reserve announcement date)",
+      "metal_unit_printed": "koz (table); total also printed as 1,586,000oz",
+      "rows": [
+        { "category": "Proved", "label_printed": "Proven", "mt": 4.8, "au_gpt": 0.51, "moz": 0.078, "koz": 78 },
+        { "category": "Probable", "mt": 99.8, "au_gpt": 0.47, "moz": 1.508, "koz": 1508 },
+        { "category": "Total", "mt": 104.6, "au_gpt": 0.47, "moz": 1.586, "koz": 1586 }
+      ],
+      "doc": "Comps_STN_Quarterly_SaturnMetals_Sep2026.pdf", "page": 14
+    },
+    "notes": "Scaling convention: v_m, amount_m and moz hold the printed figure moved by a power of ten only (A$'000 to A$m, koz to Moz); the exact printed figure is in as_printed / koz / quote. No currency or other conversion. Report dated 28 October 2026 (p1). Royalty: 5% Hampton Hill Royalty on gold production from the asterisked tenements (incl. M31/486, M31/496, M39/296) in excess of 1 Moz production (p16). Consistency check: placement $100m less unsettled $39.79m plus SPP $21.28m equals the $81.49m equity proceeds in Appendix 5B item 3.1 (p19), so the SPP and all but 99.47m placement shares were issued in the quarter. Mining Lease M31/496 granted during the quarter (p3, p15). No takeover or scheme mentioned.",
+    "missing": "Shares on issue (not stated anywhere in the quarterly; the share counts issued under the placement tranches and SPP are also not printed). Options and performance rights. PFS economics (NPV, IRR, discount rate, tax basis, capex, gold price, mine life, annual production, AISC) are referenced (17 Dec 2025 announcement) but not quoted. Resource cut-off grade. Lease liability balance."
+  },
+  {
+    "ticker": "ASX: AAR",
+    "company": "Astral Resources NL",
+    "docs": ["Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "Comps_AAR_Resource_AstralResources_Spargoville_Oct2026.pdf", "Comps_AAR_Shares_Appendix2A_Nov2026.pdf"],
+    "currency": "AUD",
+    "project": "Mandilla Gold Project (wider 'Mandilla Project' = Mandilla + Feysville + Spargoville)",
+    "country": "Australia (Western Australia)",
+    "ownership_pct": { "v": 100, "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 14, "quote": "the transaction provides Astral with title and unfettered control over the tenure critical to the development of the 100%-owned Mandilla Gold Project" },
+    "shares_on_issue": [
+      { "v_m": 1801.045606, "as_printed": "1,801,045,606 Ordinary Shares", "date": "30 September 2026 (as labelled)", "what": "at quarter end, per Capital Structure box. Probably stale: see notes.", "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 21, "quote": "Capital Structure (30-Sep-26) ... Fully Paid Ordinary Shares ... (ASX: AAR) ... 1,801,045,606 Ordinary Shares" },
+      { "v_m": 1829.286953, "as_printed": "1,829,286,953", "date": "24 November 2026", "what": "total quoted after this issue (Appendix 2A Part 4.1, after quotation of 20,000,000 Estrella consideration shares)", "doc": "Comps_AAR_Shares_Appendix2A_Nov2026.pdf", "page": 6, "quote": "AAR : ORDINARY FULLY PAID 1,829,286,953" }
+    ],
+    "options_rights": { "options_m": 16.255257, "rights_m": 26.980671, "as_printed": "PERFORMANCE RIGHTS 26,980,671; OPTION EXPIRING VARIOUS DATES EX VARIOUS PRICES 16,255,257", "date": "24 November 2026", "detail": "Quarterly p21 (30-Sep-26) lists the unlisted options as 13,841,463 ($0.075 exp. 9-Apr-27) and 2,413,794 ($0.174 exp. 26-Nov-28). These sum to the 2A option total. The quarterly gives no performance-rights total.", "doc": "Comps_AAR_Shares_Appendix2A_Nov2026.pdf", "page": 6, "quote": "AARAA : PERFORMANCE RIGHTS 26,980,671 AARAI : OPTION EXPIRING VARIOUS DATES EX VARIOUS PRICES 16,255,257" },
+    "cash": [
+      { "v_m": 59.042, "as_printed": "59,042 ($A'000)", "date": "30 September 2026", "what": "Appendix 5B item 4.6 (item 5.1 bank balances 14,313 + item 5.2 call deposits 44,729, $A'000). No term deposits, gold or listed investments stated separately.", "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 30, "quote": "[table] 4.6 Cash and cash equivalents at end of period 59,042" },
+      { "v_m": 59, "as_printed": "approximately $59 million", "date": "30 September 2026", "what": "Cash stated in activities report text", "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 18, "quote": "The Company had cash on hand of approximately $59 million as at 30 September 2026 (30 June 2026: $65 million)." },
+      { "v_m": 65.115, "as_printed": "65,115 ($A'000)", "date": "30 June 2026", "what": "Appendix 5B item 4.1 cash at beginning of quarter", "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 29, "quote": "[table] 4.1 Cash and cash equivalents at beginning of period 65,115" }
+    ],
+    "debt": [
+      { "v_m": null, "as_printed": "(blank)", "date": "30 September 2026", "what": "Loans drawn: Appendix 5B section 7 rows (7.1 loan facilities to 7.4) are left blank. Item 8.5 unused facilities is '-'. No convertible notes stated.", "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 31, "quote": "[table] 8.5 Unused finance facilities available at quarter end (item 7.5) -" },
+      { "v_m": null, "as_printed": null, "date": "30 September 2026", "what": "Lease liabilities: balance not stated. Quarter cash flow item 3.9 'Other (lease repayments)' (45) $A'000; item 1.5 interest and other costs of finance paid (10) $A'000.", "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 29, "quote": "[table] 3.9 Other (lease repayments) (45)" },
+      { "v_m": 1.0, "as_printed": "$1,000,000 + GST", "date": "outstanding after 5 October 2026", "what": "Not a loan: deferred acquisition consideration still owed to WIN Metals, payable on registration of the M15/96 transfer", "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 14, "quote": "$1,000,000 + GST is yet to be paid pending registration of the transfer of mining lease 15/96 to Astral" }
+    ],
+    "capital_events": [
+      { "what": "Estrella transaction: acquisition of Estrella's nickel rights over Mandilla-area tenure, paid in shares (10,000,000 escrowed 6 months). Agreement announced 6 Oct 2026; shares issued 24 Nov 2026.", "amount_m": 3.0, "as_printed": "$3,000,000", "shares_m": 20, "price": 0.15, "date": "issued 24 November 2026", "doc": "Comps_AAR_Shares_Appendix2A_Nov2026.pdf", "page": 5, "quote": "20,000,000 consideration shares issued to Estrella Resources Limited in accordance with binding agreement announced 6-Oct-26. 50% of the shares are escrowed for 6 months." },
+      { "what": "WIN Metals tenure transaction, paid in cash: $8,050,000 + GST on completion (5 Oct 2026, after quarter end, so not in the 30 Sep cash), plus $1,000,000 + GST deferred", "amount_m": 9.05, "as_printed": "$9,050,000 (excl. GST)", "shares_m": null, "price": null, "date": "completed 5 October 2026", "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 14, "quote": "Consideration totalling $9,050,000 (excl. GST) was paid by Astral to WIN as follows: ... $8,050,000 + GST was payable on completion, which occurred on 5 October 2026." },
+      { "what": "Shares issued in lieu of cash short-term incentives (employees)", "amount_m": 0.234271, "as_printed": "$234,271", "shares_m": 2.129735, "price": 0.11, "date": "26 August 2026", "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 17, "quote": "On 26 August 2026, the Company issued 2,129,735 fully paid ordinary shares in lieu of cash for Short Term Incentives (STIs) awarded to employees with respect to the year ended 30 June 2026 of $234,271." },
+      { "what": "Performance rights vested and converted to shares (2024A/B/C rights)", "amount_m": null, "shares_m": 2.634339, "price": null, "date": "26 August 2026", "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 17, "quote": "the following performance rights vested and were converted to 2,634,339 fully paid ordinary shares" },
+      { "what": "Exercise of unquoted options ($0.3m received; Appendix 5B item 3.3 = 300 $A'000)", "amount_m": 0.3, "shares_m": 3.0, "price": 0.10, "date": "1 September 2026", "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 17, "quote": "On 1 September 2026, the Company issued 3,000,000 fully-paid ordinary shares, pursuant to the exercise of 3,000,000 unquoted options, exercisable at $0.10, expiring 24 October 2026." },
+      { "what": "Proposed STI shares for the Managing Director, subject to approval at the 2026 AGM", "amount_m": 0.0525, "as_printed": "$52,500", "shares_m": 0.477273, "price": 0.11, "date": "proposed (2026 AGM)", "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 17, "quote": "A total of 477,273 are proposed to be issued to the Managing Director in lieu of the cash STI award, based on the closing share price at the end of the financial year of $0.11. The issue of shares remains subject to shareholder approval at the Company's 2026 Annual General Meeting." }
+    ],
+    "takeover_status": "None stated in the documents.",
+    "study": {
+      "type": "PFS",
+      "date": "25 June 2025 (ASX announcement 'Mandilla Project Pre-Feasibility Study – Maiden Ore Reserve')",
+      "npv_m": 1400, "npv_as_printed": "$1.4 billion", "npv_currency": "A$ (printed as '$'; gold price in A$)", "rate_pct": 8, "tax": null, "irr_pct": null,
+      "capex_m": null, "capex_currency": null,
+      "gold_price": "A$4,250/oz base case",
+      "sensitivities": "At a A$6,000 gold price, NPV8 $2.7 billion (p2)",
+      "mine_life_years": null,
+      "annual_production_koz": "95koz per year for the first 12 years",
+      "throughput": "2.75Mtpa processing facility fed by seven open pits (Theia, Hestia, Eos, Iris at Mandilla; Kamperman, Think Big, Rogan Josh at Feysville); no Spargoville contribution",
+      "production_target": "Conflicting within the quarterly: '1.48Moz total' (p5) vs 'production target of 1.41Moz' (p8)",
+      "aisc": null,
+      "basis_100pct": true,
+      "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 2,
+      "quote": "The base case gold price assumption for the Mandilla PFS was A$4,250/oz and demonstrated a Net Present Value (8% discount rate) (NPV8) of $1.4 billion ... At a A$6,000 gold price, the NPV8 increases to $2.7 billion"
+    },
+    "later_study_status": "Mandilla DFS under way, forecast for completion during the March Quarter 2027 (p2), with FID expected to follow immediately (p17). Think Big (Feysville) early-mining JV with Mineral Mining Services: pre-mining activities expected March Quarter 2027 and haulage from June Quarter 2027, pending a processing contract. If the JV proceeds, Think Big contributes no ore to the Mandilla DFS (p8).",
+    "resource": {
+      "date": "Group MRE as at report date 29 Oct 2026: Mandilla 21 April 2026; Feysville 1 November 2024; Spargoville 9 October 2026 (after quarter end)",
+      "cutoff": "0.40 g/t Au lower cut-off for Mandilla, Spiders, Eagles Nest, 8500N and 5B; 0.39g/t Au for Feysville and the remainder of Spargoville. Pit shells at A$4,500/oz (Mandilla, Spiders, Eagles Nest, 8500N, 5B), A$3,500 (remainder of Spargoville) and A$2,500/oz (Feysville).",
+      "metal_unit_printed": "oz Au (moz below = printed oz shifted to millions)",
+      "rows": [
+        { "deposit": "Mandilla", "category": "Measured", "mt": 1.3, "au_gpt": 1.3, "moz": 0.057, "oz": 57000 },
+        { "deposit": "Mandilla", "category": "Indicated", "mt": 32.6, "au_gpt": 1.0, "moz": 1.092, "oz": 1092000 },
+        { "deposit": "Mandilla", "category": "Inferred", "mt": 19.6, "au_gpt": 0.9, "moz": 0.588, "oz": 588000 },
+        { "deposit": "Mandilla", "category": "Total", "mt": 53.5, "au_gpt": 1.0, "moz": 1.736, "oz": 1736000 },
+        { "deposit": "Feysville", "category": "Indicated", "mt": 3.5, "au_gpt": 1.3, "moz": 0.144, "oz": 144000 },
+        { "deposit": "Feysville", "category": "Inferred", "mt": 1.5, "au_gpt": 1.1, "moz": 0.053, "oz": 53000 },
+        { "deposit": "Feysville", "category": "Total", "mt": 5.0, "au_gpt": 1.2, "moz": 0.196, "oz": 196000 },
+        { "deposit": "Spargoville", "category": "Indicated", "mt": 5.1, "au_gpt": 1.1, "moz": 0.186, "oz": 186000 },
+        { "deposit": "Spargoville", "category": "Inferred", "mt": 3.4, "au_gpt": 0.9, "moz": 0.095, "oz": 95000 },
+        { "deposit": "Spargoville", "category": "Total", "mt": 8.5, "au_gpt": 1.0, "moz": 0.281, "oz": 281000 },
+        { "deposit": "Group", "category": "Measured", "mt": 1.3, "au_gpt": 1.3, "moz": 0.057, "oz": 57000 },
+        { "deposit": "Group", "category": "Indicated", "mt": 41.2, "au_gpt": 1.1, "moz": 1.422, "oz": 1422000 },
+        { "deposit": "Group", "category": "Inferred", "mt": 24.5, "au_gpt": 0.9, "moz": 0.735, "oz": 735000 },
+        { "deposit": "Group", "category": "Total", "mt": 67.0, "au_gpt": 1.0, "moz": 2.214, "oz": 2214000 }
+      ],
+      "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 20
+    },
+    "reserve": {
+      "date": "25 June 2025 (PFS maiden Ore Reserve)",
+      "gold_price_printed": "Ore Reserves are estimated using a gold price of AUD $3,000 per ounce.",
+      "cutoff": "Mandilla 0.30 g/t Au; Feysville 0.40 g/t Au",
+      "rows": [
+        { "deposit": "Mandilla", "category": "Probable", "mt": 34.3, "au_gpt": 0.9, "moz": 1.0, "oz": 1000000 },
+        { "deposit": "Feysville", "category": "Probable", "mt": 2.3, "au_gpt": 1.2, "moz": 0.088, "oz": 88000 },
+        { "deposit": "Group", "category": "Proved", "mt": null, "au_gpt": null, "moz": null, "oz": null },
+        { "deposit": "Group", "category": "Probable", "mt": 36.6, "au_gpt": 0.9, "moz": 1.082, "oz": 1082000 },
+        { "deposit": "Group", "category": "Total", "mt": 36.6, "au_gpt": 0.9, "moz": 1.082, "oz": 1082000 }
+      ],
+      "doc": "Comps_AAR_Quarterly_AstralResources_Sep2026.pdf", "page": 20
+    },
+    "notes": "Scaling convention: v_m, amount_m, npv_m and moz hold the printed figure moved by a power of ten only; exact printed figures are in as_printed / oz / quote. No currency conversion. Quarterly dated 29 October 2026 (p1); the manifest's 'total shares not stated' is wrong, as p21 gives a capital structure. SHARE-COUNT CONFLICT: the 2A total of 1,829,286,953 less the 20,000,000 Estrella shares exceeds the p21 '30-Sep-26' figure of 1,801,045,606 by 8,241,347. That gap equals the in-quarter issues on p17 (2,129,735 + 2,634,339 + 3,000,000 = 7,764,074) plus the proposed 477,273 MD STI shares. So the p21 figure probably predates the quarter's issues; this is an inference, not stated in the documents. Use the 2A figure as the latest. RESOURCE CONFLICTS: (1) The quarterly's p1 footnote gives Spargoville as 1.9Mt @ 1.3g/t for 81koz Indicated plus 1.1Mt @ 1.6g/t for 58koz Inferred, citing 9 Oct 2026. These are the superseded figures: the Spargoville release p3 says the MRE 'previously totalled 3.0Mt at 1.4g/t Au for 139koz'. The current figures are 5.1Mt/186koz Indicated and 3.4Mt/95koz Inferred (quarterly p10, p11, p20; release p2, p5). (2) Spargoville release p20, Table 5, shows Mandilla as Indicated 30.6Mt @ 1.1 for 1,034,000oz and Inferred 10.9Mt @ 1.1 for 392,000oz, with no Measured. That disagrees with its own p2 table and the quarterly p20 (Measured 57,000 / Indicated 1,092,000 / Inferred 588,000 oz), and its categories do not add to the 1,736,000oz total. Table 5 also prints the group grade as 1.1 versus 1.0 elsewhere. The consistent quarterly p20 table is used. (3) Spargoville Table 1 is headed 'Cut-Off Grade >0.39g/t Au', while the text says 0.40g/t for the re-estimated deposits. (4) Feysville Indicated tonnage is 3.5Mt in the tables but '4Mt' in footnotes (rounding). Theia deposit MRE is 41.0Mt at 1.1g/t for 1.4Moz (p5). Mandilla Homestead freehold bought for $850,000 in the quarter (p1). Ownership exceptions: Larkinville M15/1449 75%, M15/1448 90% (quarterly p22; release p27). Several Spargoville leases exclude 20% nickel rights. The 'Error! Bookmark not defined.' text on quarterly p20/p21 is a broken footnote reference in the source. No royalty disclosed.",
+    "missing": "PFS tax basis (pre/post-tax), IRR, pre-production capex, AISC and mine life are not quoted in these documents. Lease liability balance. Performance-rights total at 30 Sep 2026 (only the 24 Nov 2A total is available)."
+  },
+  {
+    "ticker": "ASX: TRE",
+    "company": "Toubani Resources Limited",
+    "docs": ["Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "Comps_TRE_Shares_Appendix2A_Aug2026.pdf"],
+    "currency": "AUD",
+    "project": "Kobada Gold Project",
+    "country": "Mali",
+    "ownership_pct": { "v": 100, "free_carry_pending_pct": 10, "ultimate_pct_if_all_options_exercised": 65, "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 13, "quote": "Kobada Operating Permit ... Granted Mali 31 July 2045 100%1 None ... the Mali Government is entitled to a free carried 10% equity interest in MaliCo (the operating entity and the holder of the Kobada Operating Permit), together with an option to acquire an additional 20% paid equity interest (MaliCo Option) and an additional 5% paid equity interest for Mali investors. As at the date of this report, the Mali Government is yet to acquire its initial 10% free carried interest in MaliCo. ... the interests of the Company in the Kobada Permit will be diluted to ultimately 65% ownership interest" },
+    "shares_on_issue": [
+      { "v_m": 1073.8106, "as_printed": "1,073,810,600", "date": "14 August 2026", "what": "total quoted after this issue (Appendix 2A Part 4.1, after 1,500,000 shares issued on conversion of performance rights). The quarterly states no share count.", "doc": "Comps_TRE_Shares_Appendix2A_Aug2026.pdf", "page": 6, "quote": "TRE : ORDINARY FULLY PAID 1,073,810,600" }
+    ],
+    "options_rights": {
+      "options_m": 97.990565, "options_m_note": "Computed sum of the 12 option series listed in 2A Part 4.2; no total is printed. Includes 800,000 options ex $0.35 expiring 06-SEP-2026 (likely expired or exercised by quarter end) and two CAD-priced series.",
+      "rights_m": 35.371, "date": "14 August 2026",
+      "series_as_printed": [
+        "TREAU 17-JUN-2027 ex $0.25: 600,000", "TREAA 19-DEC-2028 ex $0.50: 1,000,000", "TREAY 30-SEP-2027 ex $0.40: 600,000",
+        "TREAZ 07-MAY-2028 ex $0.336: 15,149,095", "TREAW 12-AUG-2027 ex $0.25: 500,000", "TREAAB 06-AUG-2030 ex $0.336: 12,500,000",
+        "TREAX 20-SEP-2027 ex $0.25: 150,000", "TREAS 06-SEP-2026 ex $0.35: 800,000", "TREAT PERFORMANCE RIGHTS: 35,371,000",
+        "TREAK 14-DEC-2026 ex CAD 0.42: 166,666", "TREAL 04-MAY-2027 ex CAD 0.30: 232,221", "TREAE 21-JUL-2029 ex $0.60: 36,446,972",
+        "TREAAA 01-AUG-2028 ex $0.336: 29,845,611"
+      ],
+      "doc": "Comps_TRE_Shares_Appendix2A_Aug2026.pdf", "page": 6,
+      "quote": "TREAT : PERFORMANCE RIGHTS 35,371,000 ... TREAE : OPTION EXPIRING 21-JUL-2029 EX $0.60 36,446,972"
+    },
+    "cash": [
+      { "v_m": 120.798, "as_printed": "120,798 ($A'000)", "date": "30 September 2026", "what": "Appendix 5B item 4.6 (item 5.1 bank balances 66,922 + item 5.2 call deposits 53,876, $A'000). No term deposits, gold or listed investments stated separately; the 19.9% Avanti stake is not valued.", "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 16, "quote": "[table] 4.6 Cash and cash equivalents at end of period 120,798" },
+      { "v_m": 120.8, "as_printed": "A$120.8 million", "date": "30 September 2026", "what": "Cash stated in activities report text", "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 9, "quote": "Toubani's cash and cash equivalents at 30 September 2026 totalled A$120.8 million." },
+      { "v_m": 73.543, "as_printed": "73,543 ($A'000)", "date": "30 June 2026", "what": "Appendix 5B item 4.1 cash at beginning of quarter", "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 15, "quote": "[table] 4.1 Cash and cash equivalents at beginning of period 73,543" }
+    ],
+    "debt": [
+      { "v_m": 70.111, "as_printed": "70,111 ($A'000) drawn; total facility 228,934 ($A'000)", "currency": "AUD", "date": "30 September 2026", "what": "EEA (Eagle Eye Asset Holdings) gold stream drawn at quarter end (Appendix 5B item 7.3). This is a stream, not a loan: no conventional interest, settled by future gold deliveries, no fixed maturity, first-ranking security over Toubani shares and assets (excluding Malian subsidiaries) plus a parent guarantee. Treat as debt-like. Item 3.5 shows 'Proceeds from borrowings' 70,111 in the quarter.", "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 17, "quote": "[table] 7.3 Other – EEA gold stream facility 228,934 70,111" },
+      { "v_m": 75, "as_printed": "US$75M", "currency": "USD", "date": "at report date 28 October 2026 (cumulative, including drawdowns after quarter end)", "what": "Cumulative gold stream drawdowns under the US$160M stream", "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 9, "quote": "During the quarter, and subsequent to quarter end, Toubani received drawdowns totalling US$75M under the US$160M Gold Stream with Eagle Eye Asset Holdings Pte Ltd." },
+      { "v_m": 0, "as_printed": "-", "currency": "AUD", "date": "30 September 2026", "what": "Loan facilities (Appendix 5B item 7.1): nil. No convertible notes. Leases not disclosed. A further liquidity / working-capital facility is 'being finalised' (p9, p10).", "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 17, "quote": "[table] 7.1 Loan facilities - -" }
+    ],
+    "capital_events": [
+      { "what": "Fully underwritten 1-for-3.27 accelerated non-renounceable pro rata entitlement offer ('Strategic Equity Financing'), completed during the quarter. Total new shares not printed.", "amount_m": 70, "as_printed": "approximately A$70 million before costs", "shares_m": null, "price": 0.30, "date": "completed during Sep 2026 quarter (retail component completed August 2026)", "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 9, "quote": "During the quarter, Toubani completed its fully underwritten 1-for-3.27 accelerated non-renounceable pro rata entitlement offer, raising approximately A$70 million before costs through the issue of new fully paid ordinary shares at A$0.30 per share." },
+      { "what": "Institutional component of the entitlement offer", "amount_m": 52, "as_printed": "approximately A$52 million; approximately 172 million new shares", "shares_m": 172, "price": 0.30, "date": "during Sep 2026 quarter", "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 9, "quote": "The institutional component raised approximately A$52 million before costs through the issue of approximately 172 million new shares" },
+      { "what": "Acquisition paid in shares: 19.9% of Avanti Gold Corporation (CSE: AGC; owns 73.5% of the Misisi Gold Project, DRC) via 44.5 million Avanti shares. Consideration was 72.9 million TRE shares, plus 36.45 million options at A$0.60 with a 3-year term (the quarterly says these 'will' be granted, subject to applications under an option prospectus).", "amount_m": null, "shares_m": 72.9, "options_m": 36.45, "price": null, "date": "completed during Sep 2026 quarter (exact date not stated)", "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 9, "page_end": 10, "quote_note": "quote runs from p9 into p10 at '72.9 million fully paid / ordinary shares'", "quote": "During the quarter, Toubani completed the acquisition of a 19.9% interest in Avanti Gold Corporation (\"Avanti\", CSE: AGC) through the acquisition of 44.5 million Avanti shares. As consideration, Toubani issued 72.9 million fully paid ... ordinary shares and will grant 36.45 million options exercisable at A$0.60, expiring three years from the date of issue, subject to receipt of applications under the option prospectus." },
+      { "what": "Shares issued on conversion of performance rights (employee incentive scheme)", "amount_m": 0, "shares_m": 1.5, "price": null, "date": "14 August 2026", "doc": "Comps_TRE_Shares_Appendix2A_Aug2026.pdf", "page": 1, "quote": "TRE ORDINARY FULLY PAID 1,500,000 14/08/2026" },
+      { "what": "Appendix 5B item 3.1 equity proceeds in the quarter (transaction costs item 3.4: (3,012) $A'000)", "amount_m": 70.182, "as_printed": "70,182 ($A'000)", "shares_m": null, "price": null, "date": "quarter ended 30 September 2026", "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 15, "quote": "[table] 3.1 Proceeds from issues of equity securities (excluding convertible debt securities) 70,182" },
+      { "what": "Not equity: gold stream drawdowns (US$75M cumulative under the US$160M EEA stream). The part drawn after 30 Sep adds both cash and stream liability after the 5B date; that split is not printed in US$.", "amount_m": 75, "as_printed": "US$75M", "shares_m": null, "price": null, "date": "during and after the Sep 2026 quarter, to 28 Oct 2026", "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 9, "quote": "During the quarter, and subsequent to quarter end, Toubani received drawdowns totalling US$75M under the US$160M Gold Stream" }
+    ],
+    "takeover_status": "None stated in the documents. Toubani holds 19.9% of Avanti Gold Corporation (CSE: AGC) as an investment.",
+    "study": {
+      "type": "DFS",
+      "date": "2024 DFS; Ore Reserve modifying factors per ASX announcement of 31 October 2024. DFS information is cited from the ASX announcement 'Toubani Secures Long Term Future of Kobada Gold Project' dated 31 March 2025.",
+      "npv_m": null, "npv_currency": null, "rate_pct": null, "tax": null, "irr_pct": null,
+      "capex_m": null, "capex_currency": null, "gold_price": null,
+      "mine_life_years": null, "annual_production_koz": null, "aisc": null,
+      "basis_100pct": null,
+      "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 13,
+      "quote": "The information in this announcement relating to the Company's Definitive Feasibility Study is extracted from the Company's ASX announcement titled \"Toubani Secures Long Term Future of Kobada Gold Project\" dated 31 March 2025."
+    },
+    "later_study_status": "In construction. Project commitments are 80% / 'over 80%' of overall capex (p1, p2); mining contract awarded and mining to start early 2027 (p2, p4); first gold targeted Q3 2027 (p9). An MRE update (about 26,000m of new drilling, by Entech) is due 'in coming weeks' (p1, p4), and an Ore Reserve update is listed as an upcoming milestone (p10).",
+    "resource": {
+      "date": "2 July 2024 (ASX announcement)",
+      "cutoff": "Oxide (laterite, saprolite, transitional) above 0.25g/t; fresh rock above 0.3g/t",
+      "metal_unit_printed": "Moz",
+      "rows": [
+        { "deposit": "Kobada - Oxide", "category": "Indicated", "mt": 49, "au_gpt": 0.88, "moz": 1.38 },
+        { "deposit": "Kobada - Oxide", "category": "Inferred", "mt": 3, "au_gpt": 0.81, "moz": 0.08 },
+        { "deposit": "Kobada - Oxide", "category": "Total", "mt": 52, "au_gpt": 0.88, "moz": 1.46 },
+        { "deposit": "Kobada - Fresh", "category": "Indicated", "mt": 22, "au_gpt": 0.84, "moz": 0.60 },
+        { "deposit": "Kobada - Fresh", "category": "Inferred", "mt": 4, "au_gpt": 1.10, "moz": 0.13 },
+        { "deposit": "Kobada - Fresh", "category": "Total", "mt": 26, "au_gpt": 0.88, "moz": 0.73 },
+        { "deposit": "Kobada", "category": "Measured", "mt": null, "au_gpt": null, "moz": null },
+        { "deposit": "Kobada", "category": "Indicated", "mt": 71, "au_gpt": 0.87, "moz": 1.99 },
+        { "deposit": "Kobada", "category": "Inferred", "mt": 7, "au_gpt": 0.97, "moz": 0.21 },
+        { "deposit": "Kobada", "category": "Total", "mt": 78, "au_gpt": 0.88, "moz": 2.20 }
+      ],
+      "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 12
+    },
+    "reserve": {
+      "date": "Cited from the ASX announcement of 31 March 2025; modifying factors in the 31 October 2024 announcement; as scheduled in the 2024 DFS",
+      "gold_price_printed": "optimised at a gold price of US$1,650/oz",
+      "cutoff": "Oxide 0.29g/t; Fresh 0.37g/t",
+      "metal_unit_printed": "Moz",
+      "rows": [
+        { "category": "Proved", "mt": null, "au_gpt": null, "moz": null, "as_printed": "-" },
+        { "category": "Probable", "material": "Laterite", "mt": 1.6, "au_gpt": 0.83, "moz": 0.04 },
+        { "category": "Probable", "material": "Saprolite", "mt": 36.2, "au_gpt": 0.87, "moz": 1.01 },
+        { "category": "Probable", "material": "Transitional", "mt": 6.5, "au_gpt": 0.96, "moz": 0.20 },
+        { "category": "Probable", "material": "Fresh", "mt": 9.4, "au_gpt": 0.99, "moz": 0.30 },
+        { "category": "Probable", "mt": 53.8, "au_gpt": 0.90, "moz": 1.56 },
+        { "category": "Total", "mt": 53.8, "au_gpt": 0.90, "moz": 1.56 }
+      ],
+      "doc": "Comps_TRE_Quarterly_ToubaniResources_Sep2026.pdf", "page": 12
+    },
+    "notes": "Scaling convention: v_m and amount_m hold printed figures moved by a power of ten only; exact printed figures are in as_printed / quote. Resource and reserve are printed in Moz. No currency conversion; the stream is shown both as A$'000 (5B) and as US$ (text). Quarterly dated 28 October 2026. SHARE COUNT: the quarterly prints none, and the 14 Aug 2026 2A (1,073,810,600) is the only count. Does it predate the Avanti shares, as the manifest suggests? Probably not. (a) The 2A already lists 36,446,972 options ex $0.60 expiring 21-JUL-2029, matching the 36.45m three-year Avanti options. (b) The 1-for-3.27 ratio is consistent only if the 2A count includes both the full ~A$70m entitlement offer and the 72.9m Avanti shares: back-solving gives about A$70.3m, versus about A$76-77m if either is excluded. This is inference, not stated. The quarterly reports no share issue dated after 14 Aug; the retail entitlement 'completed in August 2026' with no day given. CONFLICT: the quarterly (28 Oct) says the 36.45m Avanti options 'will' be granted subject to an option prospectus, while the 14 Aug 2A already shows a matching series on issue. Minor internal inconsistencies: power-plant engineering is '70% completion' on p1 but '80% complete' on p2; capex committed is 'over 80%' on p1 but '80%' on p2. Implied, not printed: the A$70.111m drawn at 30 Sep is about 30.6% of the A$228.934m facility (= US$160m), i.e. roughly US$49m drawn in-quarter and about US$26m after quarter end. Development spend in the quarter was $74.3m (p10). The State's interest in Kobada was established by a Council of Ministers decree during the quarter (p7). The 19.9% Avanti stake (44.5m shares) has no stated value.",
+    "missing": "Share count at 30 Sep 2026 or at report date. DFS economics (NPV, discount rate, tax basis, IRR, capex, gold price, mine life, annual production, AISC) are not quoted. Total capex figure ('80% of the overall capex' is given without an amount). Avanti stake value. Lease liabilities. Royalties not disclosed."
+  },
+  {
+    "ticker": "ASX: TCG",
+    "company": "Turaco Gold Limited",
+    "docs": ["Comps_TCG_Quarterly_TuracoGold_Sep2026.pdf", "Comps_TCG_Shares_Appendix2A_Nov2026.pdf"],
+    "currency": "AUD",
+    "project": "Afema Gold Project",
+    "country": "Côte d'Ivoire",
+    "ownership_pct": { "v": 80, "date": "30 September 2026", "doc": "Comps_TCG_Quarterly_TuracoGold_Sep2026.pdf", "page": 14, "quote": "Interests in Mining & Exploration Permits & Joint Ventures as at 30 September 2026 ... Afema Project2 Côte d'Ivoire Exploitation Permit PE43 227km2 80% ... Exploration Permits PR957, PR958, PR959 812km2 80%" },
+    "ownership_before_consolidation": { "v": 80, "date": "30 September 2026", "doc": "Comps_TCG_Quarterly_TuracoGold_Sep2026.pdf", "page": 14, "quote": "Exploitation Permit PE43 227km2 80%" },
+    "ownership_after_consolidation": { "v": null, "doc": null, "page": null, "quote": null, "note": "Neither supplied document mentions an Afema consolidation; the text and rendered pages 1, 2 and 9 were all checked. The manifest's claim that an Afema consolidation and equity financing were announced the same week as the quarterly is therefore unverified here. The ownership after any consolidation needs the separate announcement. Permit footnote 2 refers to ASX announcements dated 27 November 2024 and 23 June 2026 for the Afema interest." },
+    "shares_on_issue": [
+      { "v_m": 1272.46686, "as_printed": "1,272,466,860", "date": "19 November 2026", "what": "total quoted after this issue (Appendix 2A Part 4.1, after quotation of 25,049,658 SPP shares). The quarterly states no share count.", "doc": "Comps_TCG_Shares_Appendix2A_Nov2026.pdf", "page": 6, "quote": "TCG : ORDINARY FULLY PAID 1,272,466,860" }
+    ],
+    "options_rights": { "options_m": 0, "options_m_note": "No option class is listed among unquoted securities in 2A Part 4.2. The 0 is a reading of that list, not a printed figure.", "rights_m": 22.0225, "as_printed": "TCGAC : PERFORMANCE RIGHTS 22,022,500", "date": "19 November 2026", "doc": "Comps_TCG_Shares_Appendix2A_Nov2026.pdf", "page": 6, "quote": "TCGAC : PERFORMANCE RIGHTS 22,022,500" },
+    "cash": [
+      { "v_m": 47.354, "as_printed": "47,354 ($A'000)", "date": "30 September 2026", "what": "Appendix 5B item 4.6 (item 5.1 bank balances 4,402 + item 5.2 call deposits 42,952, $A'000). Listed investments (Awale Resources, Sante Fe Minerals) were sold during the quarter for 3,218 $A'000 (item 2.2(d)); no remaining listed investments are stated.", "doc": "Comps_TCG_Quarterly_TuracoGold_Sep2026.pdf", "page": 17, "quote": "[table] 4.6 Cash and cash equivalents at end of period 47,354" },
+      { "v_m": 47.4, "as_printed": "$47.4 million", "date": "30 September 2026", "what": "Cash stated in activities report text (p9 says '~$47.4 million')", "doc": "Comps_TCG_Quarterly_TuracoGold_Sep2026.pdf", "page": 2, "quote": "Turaco ended the quarter with cash of $47.4 million" },
+      { "v_m": 51.023, "as_printed": "51,023 ($A'000)", "date": "30 June 2026", "what": "Appendix 5B item 4.1 cash at beginning of quarter", "doc": "Comps_TCG_Quarterly_TuracoGold_Sep2026.pdf", "page": 16, "quote": "[table] 4.1 Cash and cash equivalents at beginning of period 51,023" }
+    ],
+    "debt": [
+      { "v_m": 0, "as_printed": "-", "date": "30 September 2026", "what": "Loan facilities drawn (Appendix 5B items 7.1 to 7.4 all nil; 7.6 'Not applicable'). No convertible notes or leases disclosed.", "doc": "Comps_TCG_Quarterly_TuracoGold_Sep2026.pdf", "page": 18, "quote": "[table] 7.1 Loan facilities - -" }
+    ],
+    "capital_events": [
+      { "what": "Share Purchase Plan shares quoted. The Appendix 3B was updated 18-Nov-2026; no further issues remain under that 3B. Amount raised is not printed (25,049,658 x A$0.60 is about A$15.0m, computed).", "amount_m": null, "shares_m": 25.049658, "price": 0.60, "date": "issued 19 November 2026", "doc": "Comps_TCG_Shares_Appendix2A_Nov2026.pdf", "page": 4, "quote": "Number of +securities to be quoted 25,049,658 Issue currency Issue price or consideration per +security AUD - Australian Dollar AUD 0.60000000" },
+      { "what": "Not a raise: disposal of listed investments (Awale Resources TSXV: ARIC; Sante Fe Minerals ASX: SFM)", "amount_m": 3.2, "as_printed": "$3.2 million (5B item 2.2(d) 3,218 $A'000)", "shares_m": null, "price": null, "date": "during Sep 2026 quarter", "doc": "Comps_TCG_Quarterly_TuracoGold_Sep2026.pdf", "page": 2, "quote": "During the quarter, Turaco disposed of its investments in Awale Resources (TSXV: ARIC) and Sante Fe Minerals (ASX: SFM) generating cash proceeds of $3.2 million." }
+    ],
+    "takeover_status": "None stated in the documents.",
+    "study": {
+      "type": "PFS",
+      "date": "17 June 2026 (ASX announcement 'Afema PFS Confirms Compelling Economics as +200,000ozpa Producer')",
+      "npv_m": null, "npv_currency": null, "rate_pct": null, "tax": null, "irr_pct": null,
+      "capex_m": null, "capex_currency": null, "gold_price": null,
+      "mine_life_years": 10,
+      "annual_production_koz": "approximately 200,000oz per annum (PFS production profile), title '+200,000ozpa'",
+      "aisc": null,
+      "basis_100pct": null,
+      "doc": "Comps_TCG_Quarterly_TuracoGold_Sep2026.pdf", "page": 9,
+      "quote": "The Company expects improvements to the PFS production profile of approximately 200,000oz per annum over an initial mine life of 10 years."
+    },
+    "later_study_status": "Afema MRE update scheduled for the December 2026 quarter, including a maiden Niamienlessa MRE. It will underpin the DFS and an update of the 1.91Moz Probable Ore Reserve (p1, p2, p9). The DFS is expected in the June 2027 quarter (p9). ESIA submission to ANDE is expected 'in the coming weeks' (p2, p9).",
+    "resource": {
+      "date": "17 June 2026 (p12: 'updated on 17 June 2026 as part of a completed Pre-Feasibility Study'). Conflict: p11 cites the 4.65Moz MRE announcement as 18 March 2026.",
+      "cutoff": "0.5g/t gold (open-pit constrained); 1.5g/t gold for Jonction material beneath the optimised pit (underground)",
+      "basis": "100% project basis (Turaco holds 80% of Afema at 30 Sep 2026; attributable figures are not stated)",
+      "metal_unit_printed": "Ounces ('000), i.e. koz; total also printed as 4.65Moz",
+      "rows": [
+        { "deposit": "Afema (OP + UG)", "category": "Measured", "mt": null, "au_gpt": null, "moz": null, "koz": null },
+        { "deposit": "Afema (OP + UG)", "category": "Indicated", "mt": 72.2, "au_gpt": 1.2, "moz": 2.85, "koz": 2850 },
+        { "deposit": "Afema (OP + UG)", "category": "Inferred", "mt": 44.5, "au_gpt": 1.3, "moz": 1.81, "koz": 1810 },
+        { "deposit": "Afema (OP + UG)", "category": "Total", "mt": 116.7, "au_gpt": 1.3, "moz": 4.65, "koz": 4650, "note": "Table Four (p13) prints the same total at 1.2g/t" },
+        { "deposit": "Afema open-pit constrained (incl. heap leach stockpile)", "category": "Indicated", "mt": 71.6, "au_gpt": 1.2, "moz": 2.79, "koz": 2790 },
+        { "deposit": "Afema open-pit constrained (incl. heap leach stockpile)", "category": "Inferred", "mt": 43.1, "au_gpt": 1.2, "moz": 1.67, "koz": 1670 },
+        { "deposit": "Afema open-pit constrained (incl. heap leach stockpile)", "category": "Total", "mt": 114.7, "au_gpt": 1.2, "moz": 4.45, "koz": 4450 },
+        { "deposit": "Jonction underground", "category": "Indicated", "mt": 0.6, "au_gpt": 3.1, "moz": 0.06, "koz": 60 },
+        { "deposit": "Jonction underground", "category": "Inferred", "mt": 1.5, "au_gpt": 3.0, "moz": 0.14, "koz": 140 },
+        { "deposit": "Jonction underground", "category": "Total", "mt": 2.1, "au_gpt": 3.0, "moz": 0.2, "koz": 200 },
+        { "deposit": "Woulo Woulo", "category": "Total", "mt": 53.5, "au_gpt": 1.0, "moz": 1.7, "koz": 1700 },
+        { "deposit": "Herman", "category": "Total", "mt": 2.0, "au_gpt": 1.6, "moz": 0.1, "koz": 100 },
+        { "deposit": "Jonction", "category": "Total", "mt": 9.8, "au_gpt": 2.1, "moz": 0.65, "koz": 650 },
+        { "deposit": "Anuiri", "category": "Total", "mt": 10.2, "au_gpt": 1.8, "moz": 0.57, "koz": 570 },
+        { "deposit": "Asupiri", "category": "Total", "mt": 33.8, "au_gpt": 1.2, "moz": 1.28, "koz": 1280 },
+        { "deposit": "Begnopan", "category": "Total", "mt": 5.1, "au_gpt": 1.5, "moz": 0.26, "koz": 260 },
+        { "deposit": "Heap Leach Stockpile", "category": "Total", "mt": 1.4, "au_gpt": 0.9, "moz": 0.04, "koz": 40 },
+        { "deposit": "Toilesso", "category": "Total", "mt": 1.0, "au_gpt": 1.4, "moz": 0.04, "koz": 40 }
+      ],
+      "doc": "Comps_TCG_Quarterly_TuracoGold_Sep2026.pdf", "page": 12
+    },
+    "reserve": {
+      "date": "17 June 2026 (PFS)",
+      "gold_price_printed": "US$2,000/oz",
+      "basis": "100% project basis",
+      "metal_unit_printed": "Ounces ('000), i.e. koz; total also printed as 1.91Moz",
+      "rows": [
+        { "category": "Proved", "mt": null, "au_gpt": null, "moz": null, "koz": null, "note": "none; the reserve is all Probable" },
+        { "category": "Probable", "deposit": "Woulo Woulo", "mt": 35.6, "au_gpt": 0.8, "moz": 0.962, "koz": 962 },
+        { "category": "Probable", "deposit": "Jonction", "mt": 1.9, "au_gpt": 2.1, "moz": 0.128, "koz": 128 },
+        { "category": "Probable", "deposit": "Anuiri", "mt": 5.0, "au_gpt": 1.9, "moz": 0.309, "koz": 309 },
+        { "category": "Probable", "deposit": "Asupiri", "mt": 12.5, "au_gpt": 1.3, "moz": 0.513, "koz": 513 },
+        { "category": "Total", "mt": 55.1, "au_gpt": 1.1, "moz": 1.912, "koz": 1912 }
+      ],
+      "doc": "Comps_TCG_Quarterly_TuracoGold_Sep2026.pdf", "page": 13
+    },
+    "notes": "Scaling convention: v_m, amount_m and moz hold printed figures moved by a power of ten only; exact printed figures are in as_printed / koz / quote. Quarterly dated 27 October 2026. OWNERSHIP: Afema is 80% at 30 Sep 2026 (exploitation permit PE43, exploration permits PR957-959 and application 1340DMICM), plus an option to acquire 100% of PR1074 (p14). The resource and reserve are on a 100% project basis. No consolidation is described in the supplied files. The SPP in the 19 Nov 2A may belong to the equity financing the manifest mentions, but the 2A does not say so. The 1,272,466,860 count includes all issues to 19 Nov; it cannot be split, because the quarterly gives no share count. The manifest says a further 2A was filed on 1 Dec 2026; it was not supplied. CONFLICTS: MRE date is 17 June 2026 (p12) vs the 18 March 2026 '4.65Moz' announcement (p11). Total MRE grade is 1.3g/t in Table One (p12) vs 1.2g/t in Table Four (p13). Appendix 5B item 3.3 shows 240 $A'000 from exercise of performance rights/options in the quarter. Tongon North (not Afema): Fortuna may earn 80% by spending US$3.5m over 3 years (p14).",
+    "missing": "Afema ownership after the reported consolidation, and the consolidation terms (not in the supplied documents). Terms and size of any placement or equity financing other than the 25.05m SPP shares. Share count at 30 Sep 2026. PFS economics (NPV, discount rate, tax basis, IRR, capex, gold price, AISC). SPP dollar amount (not printed). Royalties not disclosed."
+  },
+  {
+    "ticker": "ASX: AUC",
+    "company": "Ausgold Limited",
+    "docs": ["Comps_AUC_Quarterly_Ausgold_Sep2026.pdf"],
+    "currency": "AUD",
+    "project": "Katanning Gold Project (KGP)",
+    "country": "Australia (Western Australia)",
+    "ownership_pct": { "v": 100, "doc": "Comps_AUC_Quarterly_Ausgold_Sep2026.pdf", "page": 2, "quote": "Katanning Gold Project, WA (AUC: 100%) Ausgold is progressing the development of its 100%-owned Katanning Gold Project (KGP or Project)" },
+    "shares_on_issue": [
+      { "v_m": 551.838466, "as_printed": "551,838,466", "date": "30 September 2026", "what": "at quarter end (report dated 8 October 2026)", "doc": "Comps_AUC_Quarterly_Ausgold_Sep2026.pdf", "page": 12, "quote": "At 30 September 2026, Ausgold had on issue 551,838,466 fully paid ordinary shares" }
+    ],
+    "options_rights": { "options_m": 6.000004, "options_m_note": "unlisted warrants expiring 30 May 2027, strike A$0.30", "rights_m": 14.040489, "as_printed": "6,000,004 unlisted warrants; 14,040,489 performance rights", "date": "30 September 2026", "doc": "Comps_AUC_Quarterly_Ausgold_Sep2026.pdf", "page": 12, "quote": "6,000,004 unlisted warrants expiring 30 May 2027 with a strike price of A$0.30 and 14,040,489 performance rights with various expiry dates." },
+    "cash": [
+      { "v_m": 41.956, "as_printed": "41,956 ($A'000)", "date": "30 September 2026", "what": "Appendix 5B item 4.6. Includes item 5.4 'Other (cash term deposits)' 38,022 plus item 5.1 bank balances 3,934 ($A'000); the term deposits are inside 4.6, not additional. No gold or listed investments stated.", "doc": "Comps_AUC_Quarterly_Ausgold_Sep2026.pdf", "page": 19, "quote": "[table] 4.6 Cash and cash equivalents at end of period 41,956" },
+      { "v_m": 41.956, "as_printed": "$41,956,000", "date": "30 September 2026", "what": "Cash stated in activities report text", "doc": "Comps_AUC_Quarterly_Ausgold_Sep2026.pdf", "page": 11, "quote": "At 30 September 2026, Ausgold held $41,956,000 in cash." },
+      { "v_m": 87.358, "as_printed": "87,358 ($A'000)", "date": "30 June 2026", "what": "Appendix 5B item 4.1 cash at beginning of quarter. The item 5 'Previous quarter' column wrongly repeats current-quarter figures: see notes.", "doc": "Comps_AUC_Quarterly_Ausgold_Sep2026.pdf", "page": 18, "quote": "[table] 4.1 Cash and cash equivalents at beginning of period 87,358" }
+    ],
+    "debt": [
+      { "v_m": 0, "as_printed": "facility 20,000 ($A'000); drawn -", "date": "30 September 2026", "what": "OceanaGold unsecured term loan facility of up to A$20m (facility agreement 9 Sep 2026), undrawn at quarter end. Facility 1: limit A$8m, no interest in the ordinary course, funds the agreed in-fill drilling and studies. Facility 2: 12% p.a., available from the earlier of Scheme approval or 30 Nov 2026. Repayable on the Scheme Implementation Date or at fallback dates (p10-p11). No convertible notes; lease balance not stated (item 3.6 repayment of borrowings (4) $A'000).", "doc": "Comps_AUC_Quarterly_Ausgold_Sep2026.pdf", "page": 20, "quote": "[table] 7.1 Loan facilities 20,000 - ... OceanaGold has agreed to provide Ausgold with an unsecured A$20m term loan facility to assist with funding ordinary course expenditure prior to implementation of the Scheme. No amounts had been drawn at 30 September 2026." }
+    ],
+    "capital_events": [
+      { "what": "Exercise of unlisted options (number of shares not stated; Appendix 5B item 3.3 = 800 $A'000)", "amount_m": 0.8, "as_printed": "$800,000", "shares_m": null, "price": null, "date": "during Sep 2026 quarter", "doc": "Comps_AUC_Quarterly_Ausgold_Sep2026.pdf", "page": 12, "quote": "Materials cash inflows comprised $800,000 from the exercise of unlisted options and $435,000 of interest income." },
+      { "what": "Not a raise: final settlement payment on a land acquisition announced in August 2025, paid in cash in the quarter (inside PPE 20,046 $A'000)", "amount_m": 20, "as_printed": "$20,000,000", "shares_m": null, "price": null, "date": "during Sep 2026 quarter", "doc": "Comps_AUC_Quarterly_Ausgold_Sep2026.pdf", "page": 11, "quote": "$20,046,000 for property, plant and equipment including $20,000,000 for the final settlement payment on a land acquisition announced in August 2025" }
+    ],
+    "takeover_status": "Binding Scheme Implementation Deed with OceanaGold Corporation (TSX: OGC, NYSE: OGC), announced 17 August 2026. A wholly-owned Australian subsidiary of OceanaGold is to acquire 100% of Ausgold by court-approved scheme. Consideration is 0.03365 new OceanaGold shares per Ausgold share, an implied A$1.36 per share at announcement, for total equity value of approximately A$776 million fully diluted. Shareholders may instead elect A$1.36 cash per share, subject to a Maximum Cash Pool of A$194 million (25% of fully diluted equity value), with scale-back to a cash/scrip mix. Ineligible foreign holders receive cash via a nominee sale. The Board recommends it unanimously, subject to no Superior Proposal and the Independent Expert concluding it is in shareholders' best interests. Scheme Booklet expected late October 2026; Scheme Meeting expected late November 2026 (p9-p10). The meeting outcome is not in the supplied document.",
+    "takeover_quote": { "doc": "Comps_AUC_Quarterly_Ausgold_Sep2026.pdf", "page": 9, "quote": "OceanaGold will acquire 100% of the issued fully-paid ordinary shares in Ausgold (Ausgold Shares) for scrip consideration of 0.03365 new common shares in the capital of OceanaGold (OceanaGold Shares) for each Ausgold Share held at the record date for the Scheme (Scheme Consideration), representing an implied offer price of A$1.36 per Ausgold Share at the time of announcement of the SID and a total equity value for Ausgold of approximately A$776 million on a fully diluted basis" },
+    "study": {
+      "type": "DFS",
+      "date": "16 December 2025 (Definitive Feasibility Study Update)",
+      "npv_m": null, "npv_currency": null, "rate_pct": null, "tax": null, "irr_pct": null,
+      "capex_m": null, "capex_currency": null, "gold_price": null,
+      "mine_life_years": null, "annual_production_koz": null, "aisc": null,
+      "basis_100pct": null,
+      "doc": "Comps_AUC_Quarterly_Ausgold_Sep2026.pdf", "page": 2,
+      "quote": "Following release of the Definitive Feasibility Study Update on 16 December 2025, Ausgold continues to progress multiple Project workstreams"
+    },
+    "later_study_status": "No new study. Because of the Scheme, Ausgold no longer expects to reach FID by end-2026 (p10) and no longer intends to update the MRE by end-2026 (p9). A broader in-fill drilling program runs from September to December 2026, set with OceanaGold and funded by OceanaGold Facility 1 (p9). Lycopodium early works, power early works and the accommodation village (handover February 2027) are continuing (p4-p5). WA EPA assessment: Ausgold is preparing its response to public submissions (p5).",
+    "resource": {
+      "date": "December 2025 (ASX announcement 16 December 2025)",
+      "cutoff": null,
+      "metal_unit_printed": "oz",
+      "rows": [
+        { "deposit": "KGP", "category": "Measured", "mt": 41.6, "au_gpt": 1.14, "moz": 1.531, "oz": 1531000 },
+        { "deposit": "KGP", "category": "Indicated", "mt": 21.2, "au_gpt": 1.02, "moz": 0.693, "oz": 693000 },
+        { "deposit": "KGP", "category": "Inferred", "mt": 5.9, "au_gpt": 1.16, "moz": 0.219, "oz": 219000 },
+        { "deposit": "KGP", "category": "Total", "mt": 68.6, "au_gpt": 1.11, "moz": 2.443, "oz": 2443000 }
+      ],
+      "doc": "Comps_AUC_Quarterly_Ausgold_Sep2026.pdf", "page": 16
+    },
+    "reserve": {
+      "date": "December 2025 (ASX announcement 16 December 2025)",
+      "metal_unit_printed": "koz",
+      "rows": [
+        { "deposit": "Central Zone", "category": "Proved", "mt": 29.1, "au_gpt": 1.14, "moz": 1.07, "koz": 1070.0 },
+        { "deposit": "Central Zone", "category": "Probable", "mt": 5.4, "au_gpt": 0.96, "moz": 0.1687, "koz": 168.7 },
+        { "deposit": "Central Zone", "category": "Sub-total", "mt": 32.3, "au_gpt": 1.12, "moz": 1.2387, "koz": 1238.7, "note": "Tonnage as printed; the parts (29.1 + 5.4 = 34.5) and the 37.4 total both imply 34.5" },
+        { "deposit": "South Zone", "category": "Proved", "mt": 1.2, "au_gpt": 0.97, "moz": 0.0365, "koz": 36.5 },
+        { "deposit": "South Zone", "category": "Probable", "mt": 1.7, "au_gpt": 1.01, "moz": 0.0546, "koz": 54.6 },
+        { "deposit": "South Zone", "category": "Sub-total", "mt": 2.9, "au_gpt": 0.99, "moz": 0.091, "koz": 91.0 },
+        { "deposit": "KGP", "category": "Total", "mt": 37.4, "au_gpt": 1.11, "moz": 1.3297, "koz": 1329.7 }
+      ],
+      "doc": "Comps_AUC_Quarterly_Ausgold_Sep2026.pdf", "page": 16
+    },
+    "notes": "Scaling convention: v_m, amount_m and moz hold printed figures moved by a power of ten only; exact printed figures are in as_printed / oz / koz / quote. Report dated 8 October 2026; the manifest's 551,838,466 shares is confirmed (p12). CONFLICTS: (1) Ore Reserve Central Zone sub-total prints 32.3Mt, but Proved 29.1 + Probable 5.4 = 34.5Mt, and the 37.4Mt total and 1.12g/t grade are consistent only with 34.5Mt; the ounces (1,238.7koz) do add up. (2) In Appendix 5B item 5, the 'Previous quarter' column prints 3,934 / 38,002 / 41,956, which repeats current figures and does not add (3,934 + 38,002 = 41,936). Item 4.1 gives the true 30 June 2026 balance of 87,358. (3) Resource categories sum to 68.7Mt against 68.6Mt printed (rounding). Deal value for cross-checks: implied A$1.36/share and about A$776m fully diluted equity value at the 17 Aug 2026 announcement. Figure 3 refers to an 'A$4,500 pit' outline (p8). Tenements: Katanning Gold Project tenure 100%, except L70/32 and L70/33, which went from 100% to 0% this quarter (p14). The Stanley farm-in is 80%.",
+    "missing": "DFS Update economics (NPV, discount rate, tax basis, IRR, capex, gold price, mine life, annual production, AISC) are not quoted. Resource cut-off grade and reserve gold price. Scheme Meeting outcome (expected late Nov 2026). Share count after 30 Sep 2026. Royalties not disclosed."
+  },
+  {
+    "ticker": "ASX: RXL",
+    "company": "Rox Resources Limited",
+    "docs": ["Comps_RXL_Quarterly_RoxResources_Sep2026.pdf"],
+    "currency": "AUD",
+    "project": "Youanmi Gold Mine",
+    "country": "Australia (Western Australia)",
+    "ownership_pct": { "v": 100, "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 19, "quote": "It is the 100% owner of the historic Youanmi Gold Mine near Mt Magnet, approximately 480 kilometres northeast of Perth." },
+    "shares_on_issue": [
+      { "v_m": 1393.8, "as_printed": "1,393.8 million", "date": "30 September 2026", "what": "at quarter end (rounded to 0.1 million in source)", "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 19, "quote": "Shares on issue 1,393.8 million as at 30 September 2026" }
+    ],
+    "options_rights": null,
+    "cash": [
+      { "v_m": 59.26, "as_printed": "59,260 ($A'000)", "date": "30 September 2026", "what": "Appendix 5B item 4.6 (item 5.1 bank balances 58,936 + item 5.2 call deposits 324, $A'000). No term deposits, gold or listed investments stated separately. Excludes the $90.2m debt drawdown of 2 Oct 2026.", "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 24, "quote": "[table] 4.6 Cash and cash equivalents at end of period 59,260" },
+      { "v_m": 59.3, "as_printed": "$59.3 million", "date": "30 September 2026", "what": "Cash stated in activities report text (also p1 and p19)", "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 18, "quote": "As at 30 September 2026, the Company's cash balance was $59.3 million, a decrease of $93.4 million from 30 June 2026." },
+      { "v_m": 152.666, "as_printed": "152,666 ($A'000)", "date": "30 June 2026", "what": "Appendix 5B item 4.1 cash at beginning of quarter", "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 23, "quote": "[table] 4.1 Cash and cash equivalents at beginning of period 152,666" }
+    ],
+    "debt": [
+      { "v_m": 0, "as_printed": "drawn -; facilities 320,000 (loan) + 30,000 (bank guarantee) = 350,000 ($A'000)", "date": "30 September 2026", "what": "Loans drawn at quarter end: nil. Syndicated Debt Facilities: $300m Senior Secured Project Term Loan, $20m Cost Overrun Facility and $30m Bank Guarantee Facility.", "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 25, "quote": "[table] 7.1 Loan facilities 320,000 - ; 7.3 Other (Bank Guarantee Facility) 30,000 - ; 7.4 Total financing facilities 350,000 -" },
+      { "v_m": 90.2, "as_printed": "$90.2 million", "date": "2 October 2026 (after quarter end)", "what": "Loan drawn: first drawdown under the $300m Senior Secured Project Term Loan Facility at Financial Close. $229.8m remains available under the Project Debt Facility and Cost Overrun Facility.", "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 18, "quote": "On 2 October 2026, shortly after the end of the Quarter, the Company achieved Financial Close on its $350 million Debt Facilities ... The first utilisation of $90.2 million was drawn under the $300 million Senior Secured Project Term Loan Facility, whilst the first utilisation of $4 million was drawn under the Bank Guarantee Facility to support construction and operation of the LNG Facility." },
+      { "v_m": 4, "as_printed": "$4 million", "date": "2 October 2026 (after quarter end)", "what": "Bank Guarantee Facility utilisation (supports the LNG facility). A guarantee, not a cash loan; listed separately.", "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 18, "quote": "the first utilisation of $4 million was drawn under the Bank Guarantee Facility to support construction and operation of the LNG Facility" },
+      { "v_m": null, "as_printed": null, "date": "30 September 2026", "what": "Lease liabilities: balance not stated. Item 3.9 'Other (repayment of office lease liability)' (81) $A'000 in the quarter. No convertible notes.", "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 23, "quote": "[table] 3.9 Other (repayment of office lease liability) (81)" }
+    ],
+    "capital_events": [
+      { "what": "Not equity: Financial Close and first drawdown of the debt facilities after quarter end ($90.2m term loan plus $4m bank guarantee)", "amount_m": 90.2, "shares_m": null, "price": null, "date": "2 October 2026", "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 18, "quote": "The first utilisation of $90.2 million was drawn under the $300 million Senior Secured Project Term Loan Facility" },
+      { "what": "Earlier equity funding (before this period; already in the 30 Sep share count): $200m Placement and $18m SPP completed in December 2025. Share numbers and price not stated.", "amount_m": 218, "as_printed": "$200m Placement and $18m Share Purchase Plan", "shares_m": null, "price": null, "date": "completed December 2025", "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 16, "quote": "$200m Placement and $18m Share Purchase Plan completed in December 2025, finalising the equity funding component." }
+    ],
+    "takeover_status": "None stated in the document.",
+    "study": {
+      "type": "DFS",
+      "date": "November 2025",
+      "npv_m": null, "npv_currency": null, "rate_pct": null, "tax": null, "irr_pct": null,
+      "capex_m": null, "capex_currency": null, "gold_price": null,
+      "mine_life_years": null, "annual_production_koz": null, "aisc": null,
+      "basis_100pct": null,
+      "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 16,
+      "quote": "Definitive Feasibility Study released in November 2025 ."
+    },
+    "later_study_status": "In construction. Board FID in March 2026 (p16); processing plant 39% complete at quarter end (p1); first gold targeted mid-CY2027 (p1, p4); stoping to start in the December quarter (p2). Updated MRE and Ore Reserve released 9 Sep 2026 (p6). The company aspires to an expanded mine plan and mine life 'targeting production of 150,000oz per annum' (p2); this is not a study figure. Youanmi Deeps drilling continues into early CY2027 (p11).",
+    "resource": {
+      "date": "9 September 2026 ('Annual Update to Mineral Resources and Ore Reserve at Youanmi Gold Mine')",
+      "cutoff": "Surface (above top of fresh rock) above 0.5 g/t Au; Underground (below top of fresh rock) above 2.5 g/t Au",
+      "metal_unit_printed": "koz Au; total also printed as 2.2Moz (p19)",
+      "rows": [
+        { "deposit": "Surface", "category": "Indicated", "mt": 1.0, "au_gpt": 2.0, "moz": 0.062, "koz": 62 },
+        { "deposit": "Surface", "category": "Inferred", "mt": 0.6, "au_gpt": 1.4, "moz": 0.025, "koz": 25 },
+        { "deposit": "Surface", "category": "Total", "mt": 1.5, "au_gpt": 1.8, "moz": 0.087, "koz": 87 },
+        { "deposit": "Underground", "category": "Indicated", "mt": 7.5, "au_gpt": 6.4, "moz": 1.541, "koz": 1541 },
+        { "deposit": "Underground", "category": "Inferred", "mt": 3.4, "au_gpt": 5.2, "moz": 0.563, "koz": 563 },
+        { "deposit": "Underground", "category": "Total", "mt": 10.9, "au_gpt": 6.0, "moz": 2.105, "koz": 2105 },
+        { "deposit": "Stockpiles", "category": "Indicated", "mt": 0.0, "au_gpt": 3.1, "moz": 0.003, "koz": 3 },
+        { "deposit": "Stockpiles", "category": "Total", "mt": 0.0, "au_gpt": 3.1, "moz": 0.003, "koz": 3 },
+        { "deposit": "Youanmi", "category": "Measured", "mt": null, "au_gpt": null, "moz": null, "koz": null, "as_printed": "-" },
+        { "deposit": "Youanmi", "category": "Indicated", "mt": 8.5, "au_gpt": 5.9, "moz": 1.606, "koz": 1606 },
+        { "deposit": "Youanmi", "category": "Inferred", "mt": 3.9, "au_gpt": 4.7, "moz": 0.588, "koz": 588 },
+        { "deposit": "Youanmi", "category": "Total", "mt": 12.4, "au_gpt": 5.5, "moz": 2.195, "koz": 2195 }
+      ],
+      "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 7
+    },
+    "reserve": {
+      "date": "9 September 2026 (depleted to 30 June 2026)",
+      "gold_price_printed": "cut-off grades calculated on a gold price of A$3,200/oz",
+      "metal_unit_printed": "koz Au",
+      "rows": [
+        { "category": "Proved", "mt": 0, "au_gpt": 0.0, "moz": 0, "koz": 0 },
+        { "category": "Probable", "deposit": "Youanmi", "mt": 4.7, "au_gpt": 4.8, "moz": 0.724, "koz": 724 },
+        { "category": "Probable", "deposit": "ROM & Stockpiles", "mt": 0.0, "au_gpt": 3.1, "moz": 0.003, "koz": 3 },
+        { "category": "Probable", "mt": 4.8, "au_gpt": 4.7, "moz": 0.727, "koz": 727 },
+        { "category": "Total", "mt": 4.8, "au_gpt": 4.7, "moz": 0.727, "koz": 727 }
+      ],
+      "doc": "Comps_RXL_Quarterly_RoxResources_Sep2026.pdf", "page": 7
+    },
+    "notes": "Scaling convention: v_m, amount_m and moz hold printed figures moved by a power of ten only; exact printed figures are in as_printed / koz / quote. Report dated 20 October 2026. The manifest says the updated MRE/Ore Reserve release was 'not yet fetched', but the quarterly reproduces the 9 Sep 2026 tables on p7. Debt after quarter end: $90.2m term loan drawn on 2 Oct 2026, and the 30 Sep cash excludes it (p1: 'Cash balance of $59.3 million at 30 September 2026, followed by a $90.2 million drawdown after quarter end'). CONFLICT: the debt facilities are dated 'March 2026' (p16) and tied to the ASX announcement of 9 March 2026 (p18 footnote 4), but the 5B says they were 'announced on 7 April 2026' (p25). The p19 shareholder table is 'adjusted for shares issued during the quarter ended 30 September 2026', yet the 5B shows no equity or option proceeds; any such issues were non-cash and are not quantified. Royalty: the Badimia Barna native title agreement includes an upfront payment and a production-based royalty, unquantified (p15). JV tenements: Sandstone Youanmi JV is 90% gold rights; Currans JV is 90% gold rights and 45% other minerals (p21). Pre-production mining in the quarter: 20,584t @ 2.75 g/t for 1,818 oz mined; ROM stocks 47,955t @ 3.05 g/t for 4,700 oz (p2).",
+    "missing": "Options and performance rights on issue (not stated). Exact share count (only the rounded 1,393.8 million). DFS economics (NPV, discount rate, tax basis, IRR, capex, gold price, mine life, annual production, AISC) are not quoted. Lease liability balance. Royalty rate."
+  }
+]

@@ -1,0 +1,774 @@
+[
+  {
+    "ticker": "ASX: CVV",
+    "company": "Caravel Minerals Limited",
+    "doc": "Comps_CVV_Resource_CaravelMinerals_AnnualReport2026_Oct2026.pdf",
+    "report_period_end": "2026-06-30",
+    "currency": "AUD",
+    "page_numbering": "PDF page numbers equal printed page numbers in this document",
+    "project": "Caravel Copper Project",
+    "country": "Australia (Western Australia, Wheatbelt, about 150 km north-east of Perth near Wongan Hills)",
+    "ownership_pct": {
+      "v": 100,
+      "page": 9,
+      "quote": "Ownership 100 per cent Caravel Minerals Limited",
+      "caveat": "Tenement schedule (p23) shows retention licence R70/60 at 80% interest, with the note \"Interest in R70/60 and any tenements surrendered or relinquished during the year are to be confirmed before release.\""
+    },
+    "shares_on_issue": {
+      "v_m": 558.762558,
+      "date": "2026-06-30 (unchanged at 1 October 2026)",
+      "page": 61,
+      "quote": "Balance 30 June 2026 558,762,558 98,034,675",
+      "also": [
+        {
+          "date": "2026-10-01",
+          "page": 80,
+          "quote": "Total issued capital 558,762,558 100.00%"
+        },
+        {
+          "page": 28,
+          "quote": "There was no movement in the number of Company’s shares on issue during the year ended 30 June 2026."
+        }
+      ]
+    },
+    "options_rights": {
+      "options_m": 36.3,
+      "rights_m": 1.0,
+      "weighted_exercise_price": 0.28,
+      "date": "2026-06-30",
+      "page": 69,
+      "quote": "Outstanding at the end of the year 36,300,000 0.28 18,400,000 0.33",
+      "rights_quote": {
+        "page": 62,
+        "quote": "PERFORMANCE RIGHTS ... Outstanding at the end of the year 1,000,000 1,000,000"
+      },
+      "at_report_date_2026_09_25": {
+        "page": 32,
+        "tranches": [
+          {
+            "type": "Unlisted options",
+            "number": 26300000,
+            "exercise_price": 0.22,
+            "expiry": "1/11/2027"
+          },
+          {
+            "type": "Unlisted options",
+            "number": 10000000,
+            "exercise_price": 0.42,
+            "expiry": "19/12/2030 (printed; 23/12/2030 on pp28, 50, 70, 81)"
+          },
+          {
+            "type": "Unlisted options",
+            "number": 1000000,
+            "exercise_price": 0.36,
+            "expiry": "25/08/2029"
+          },
+          {
+            "type": "Performance rights",
+            "number": 1000000,
+            "exercise_price": null,
+            "expiry": "30/09/2026"
+          }
+        ],
+        "waep_printed": null
+      },
+      "at_2026_10_01": {
+        "page": 81,
+        "quote": "$0.22 Options expiring 01/11/2027 26,300,000 ... $0.36 Options expiring 25/08/2029 1,000,000 ... $0.42 Options expiring 23/12/2030 10,000,000 ... Total unquoted securities 37,300,000",
+        "options_m": 37.3,
+        "rights_m": null,
+        "note": "No performance rights are listed among unquoted securities at 1 October 2026 (the 1,000,000 rights had a 30/09/2026 expiry per p32); the document does not state whether they lapsed or vested. Share count unchanged at 558,762,558, so none converted into shares."
+      }
+    },
+    "cash": {
+      "v_m": 21.9734,
+      "what": "Cash and cash equivalents A$21,973,400 = cash at bank and in hand A$21,773,400 + short-term deposits A$200,000 (deposits are inside cash and equivalents; no separate term deposits line)",
+      "date": "2026-06-30",
+      "page": 57,
+      "quote": "Cash at bank and in hand 21,773,400 5,545,633 Short-term deposits 200,000 - 21,973,400 5,545,633",
+      "also": [
+        {
+          "page": 44,
+          "quote": "Cash and cash equivalents 5.1 21,973,400 5,545,633"
+        }
+      ]
+    },
+    "debt": {
+      "v_m": 16.286634,
+      "what": "Borrowings (non-current) = Regal Loan Facility at amortised cost A$16,286,634 (contractual loan balance A$16,422,582 = A$15,000,000 drawn + A$1,422,582 capitalised interest, less unamortised borrowing costs A$135,948). Convertible: at the Company's election on or before 31 December 2026 the loan balance is repaid in cash or converted to a 0.75% NSR royalty. Leases: none disclosed. Separate non-debt liability: Royalties payable A$15,000,000 (proceeds of the 0.75% NSR royalty sold to Regal in June 2026), not included in v_m.",
+      "date": "2026-06-30",
+      "page": 44,
+      "quote": "Borrowings 5.5 16,286,634 - Royalties payable 5.5 15,000,000 -",
+      "components": [
+        {
+          "item": "Regal Loan Facility, carrying amount (borrowings)",
+          "amount": 16286634,
+          "page": 59,
+          "quote": "Loan balance 16,422,582 ... Amortised borrowing costs (135,948) Total 16,286,634"
+        },
+        {
+          "item": "Regal loan contractual balance incl. capitalised interest",
+          "amount": 16422582,
+          "page": 59,
+          "quote": "Loan drawdown 15,000,000 Capitalised Interest for the year1 1,422,582 Loan balance 16,422,582"
+        },
+        {
+          "item": "Regal loan total contractual cash flows to maturity",
+          "amount": 19521289,
+          "page": 64,
+          "quote": "Borrowings1 - - 16,422,582 19,521,289"
+        },
+        {
+          "item": "Royalties payable (0.75% NSR royalty liability; contingent on production)",
+          "amount": 15000000,
+          "page": 44,
+          "quote": "Royalties payable 5.5 15,000,000 -"
+        },
+        {
+          "item": "Lease liabilities",
+          "amount": null,
+          "page": null,
+          "quote": null
+        },
+        {
+          "item": "Convertible notes (other than the royalty-convertible Regal loan)",
+          "amount": null,
+          "page": null,
+          "quote": null
+        }
+      ],
+      "terms": {
+        "page": 58,
+        "quote": "Loan Amount: $15,000,000 • Maturity: 31 January 2027, extended to 31 March 2028 upon signing Second Royalty Deed on 12 June 2026 (“Loan modification”) • Interest rate: 10% per annum, compounded quarterly and capitalised until maturity • Security: General security deed over company assets",
+        "election_quote": {
+          "page": 59,
+          "quote": "The Company must make an election on or before 31 December 2026 to either: • Repay Loan Amount and capitalised interest (“Loan Balance”) in cash; or • To convert the Loan Balance to a 0.75% net smelter return royalty on the Caravel Copper Project."
+        }
+      }
+    },
+    "capital_after_period": [
+      {
+        "what": "1,000,000 unlisted options issued to an employee under the Employee Incentive Plan, exercise price $0.36, expiry 25 August 2029 (no cash raised; no shares issued)",
+        "amount_m": null,
+        "securities_m": 1.0,
+        "date": "2026-09-04",
+        "page": 30,
+        "quote": "On 4 September 2026, the Company issued 1,000,000 unlisted options to an employee under the Company’s Employee Incentive Plan. The options have an exercise price of $0.36 each and expire on 25 August 2029"
+      },
+      {
+        "what": "No other conversions, calls, subscriptions or issues of shares or potential shares after the reporting date; shares still 558,762,558 at 1 October 2026 (p80)",
+        "amount_m": null,
+        "date": "to completion of the financial report",
+        "page": 57,
+        "quote": "There have been no other conversions to, calls of, or subscriptions for ordinary shares or issues of potential ordinary shares since the reporting date and before the completion of this financial report."
+      },
+      {
+        "what": "Pending (not yet occurred): election due on or before 31 December 2026 to repay the Regal loan balance in cash or convert it to a 0.75% NSR royalty",
+        "amount_m": null,
+        "date": "on or before 2026-12-31",
+        "page": 29,
+        "quote": "The Company must elect on or before 31 December 2026 either to repay the loan balance in cash or to convert it to a 0.75% net smelter return royalty over the Caravel Copper Project"
+      }
+    ],
+    "study": {
+      "type": "PFS",
+      "date": "12 July 2022 (PFS and Maiden Ore Reserve); PFS Update 20 September 2022; PFS Processing Update 13 April 2023 (listed as previous disclosures only)",
+      "npv_m": null,
+      "npv_currency": null,
+      "rate_pct": null,
+      "tax": null,
+      "real_or_nominal": null,
+      "irr_pct": null,
+      "capex_m": null,
+      "capex_currency": null,
+      "prices": "No study price deck stated. Ore Reserve (not a study economic case) is reported at a copper price of US$4.76/lb (p18).",
+      "fx": null,
+      "mine_life_years": null,
+      "annual_production": "Not stated. Process plant designed for normal throughput of 30 million tonnes a year (p6); production profile to be set out in the Definitive Feasibility Study (p9).",
+      "payback": null,
+      "basis_100pct": null,
+      "page": 10,
+      "quote": "The Company’s announcement of 17 July 2026 did not report a production target or forecast financial information, and none is reported in this Annual Report.",
+      "also": [
+        {
+          "page": 13,
+          "quote": "The Feasibility Study is not complete. Metallurgy, plant capital, and financial modelling are still being closed out. The economic case will be stated when the Study is released."
+        },
+        {
+          "page": 21,
+          "quote": "12 July 2022 — Caravel Copper Project Pre-Feasibility Study and Maiden Ore Reserve • 20 September 2022 — Pre-Feasibility Study Update • 13 April 2023 — PFS Processing Update"
+        },
+        {
+          "page": 9,
+          "quote": "Mine life To be set out in the Definitive Feasibility Study"
+        }
+      ]
+    },
+    "later_study_status": "Definitive Feasibility Study commenced September 2025 (p27); Mining Plus completed the DFS mining component in July 2026 (p10); DFS engineering substantially completed (p7). DFS \"scheduled for release in the fourth quarter of 2026\" (p5, p10; \"expected to be published in late 2026\" p5). Front-end engineering planned to commence early 2027; Ministerial approval under Part IV of the EP Act and a Final Investment Decision targeted for early 2028 (p5, p10, p14). Environmental Review Document submission targeted Q4 2026 (p27).",
+    "resource": {
+      "date": "Reported 13 November 2023 (Bindi, Dasher); Opie reported April 2016; unchanged at 30 June 2026",
+      "cutoff": "0.10% Cu",
+      "inclusive_of_reserves": true,
+      "units_note": "Printed units: Cu contained in tonnes (cu_t), Mo in ppm and tonnes, Au in ppb and ounces, Ag in ppm and Moz. cu_kt and au_koz are the printed tonnes/ounces divided by 1,000 (exact, no rounding); au_gpt/ag_gpt left null because grades are printed in ppb/ppm.",
+      "rows": [
+        {
+          "category": "Measured",
+          "mt": 154.6,
+          "cu_pct": 0.26,
+          "au_gpt": null,
+          "ag_gpt": null,
+          "mo_ppm": 64,
+          "co_ppm": null,
+          "cueq_pct": null,
+          "cu_t": 405600,
+          "cu_kt": 405.6,
+          "mo_t": 9950,
+          "au_koz": null,
+          "cueq_kt": null
+        },
+        {
+          "category": "Indicated",
+          "mt": 544.0,
+          "cu_pct": 0.24,
+          "au_gpt": null,
+          "ag_gpt": null,
+          "mo_ppm": 46,
+          "co_ppm": null,
+          "cueq_pct": null,
+          "cu_t": 1301500,
+          "cu_kt": 1301.5,
+          "mo_t": 24950,
+          "au_koz": null,
+          "cueq_kt": null
+        },
+        {
+          "category": "Inferred",
+          "mt": 577.7,
+          "cu_pct": 0.23,
+          "au_gpt": null,
+          "ag_gpt": null,
+          "mo_ppm": 44,
+          "co_ppm": null,
+          "cueq_pct": null,
+          "cu_t": 1325400,
+          "cu_kt": 1325.4,
+          "mo_t": 25700,
+          "au_koz": null,
+          "cueq_kt": null
+        },
+        {
+          "category": "Total",
+          "mt": 1276.3,
+          "cu_pct": 0.24,
+          "au_gpt": null,
+          "ag_gpt": null,
+          "mo_ppm": 47,
+          "co_ppm": null,
+          "cueq_pct": null,
+          "cu_t": 3032500,
+          "cu_kt": 3032.5,
+          "mo_t": 60600,
+          "au_koz": null,
+          "cueq_kt": null
+        }
+      ],
+      "rows_au_ag": {
+        "page": 17,
+        "note": "Table 3 (Au and Ag) excludes Opie (\"Au and Ag Mineral Resource not estimated for Opie\"); no Measured line is shown, and the Bindi 'Indicated' tonnage (552.8 Mt) equals Bindi Measured + Indicated in Table 2 (154.6 + 398.2).",
+        "rows": [
+          {
+            "category": "Indicated",
+            "mt": 680.7,
+            "au_ppb": 23,
+            "ag_ppm": 1.2,
+            "au_oz": 503300,
+            "au_koz": 503.3,
+            "ag_moz": 27.1
+          },
+          {
+            "category": "Inferred",
+            "mt": 574.1,
+            "au_ppb": 21,
+            "ag_ppm": 1.0,
+            "au_oz": 391800,
+            "au_koz": 391.8,
+            "ag_moz": 19.2
+          },
+          {
+            "category": "Total",
+            "mt": 1254.8,
+            "au_ppb": 22,
+            "ag_ppm": 1.1,
+            "au_oz": 895100,
+            "au_koz": 895.1,
+            "ag_moz": 46.3
+          }
+        ]
+      },
+      "cueq_formula": null,
+      "page": 16,
+      "quote": "Measured 154.6 0.26 64 405,600 9,950 Indicated 544.0 0.24 46 1,301,500 24,950 TOTAL Inferred 577.7 0.23 44 1,325,400 25,700 Total 1,276.3 0.24 47 3,032,500 60,600"
+    },
+    "reserve": {
+      "date": "Effective 1 June 2026, reported 19 June 2026 (0.10% Cu cut-off; copper price US$4.76/lb; point of reference plant feed; Inferred excluded)",
+      "rows": [
+        {
+          "category": "Proved",
+          "mt": 156,
+          "cu_pct": 0.25,
+          "au_gpt": null,
+          "au_ppb": 26.1,
+          "ag_ppm": 1.2,
+          "mo_ppm": 61.8,
+          "cu_kt": 392,
+          "au_koz": null
+        },
+        {
+          "category": "Probable",
+          "mt": 441,
+          "cu_pct": 0.23,
+          "au_gpt": null,
+          "au_ppb": 21.6,
+          "ag_ppm": 1.2,
+          "mo_ppm": 46.2,
+          "cu_kt": 1026,
+          "au_koz": null
+        },
+        {
+          "category": "Total",
+          "mt": 597,
+          "cu_pct": 0.24,
+          "au_gpt": null,
+          "au_ppb": 22.8,
+          "ag_ppm": 1.2,
+          "mo_ppm": 50.3,
+          "cu_kt": 1418,
+          "au_koz": null
+        }
+      ],
+      "page": 12,
+      "quote": "Proved 156 0.25 392 61.8 1.2 26.1 Probable 441 0.23 1,026 46.2 1.2 21.6 Total 597 0.24 1,418 50.3 1.2 22.8",
+      "also": [
+        {
+          "page": 18,
+          "quote": "Ore Reserve reported 19 June 2026. Point of reference is plant feed. Reported at a 0.10% Cu cut-off grade and a copper price of US$4.76/lb."
+        }
+      ],
+      "discrepancy": "Table 4 on p18 prints the TOTAL Proved contained Cu as \"0.28\" (kt column); Table 1 on p12 prints 392 kt, and Table 5 on p18 shows 0.39 Mt for 2026 (0.28 Mt was the 2025 Proved figure)."
+    },
+    "royalties_and_encumbrances": [
+      {
+        "what": "0.75% net smelter return royalty over the Caravel Copper Project sold to Regal Resources Royalties Fund for A$15,000,000 under the Second Royalty Deed dated 12 June 2026; carried as Royalties payable A$15,000,000; payments contingent on production",
+        "page": 29
+      },
+      {
+        "what": "Regal Loan Facility A$15,000,000 (drawn 31 July 2025), 10% p.a. compounded quarterly and capitalised, maturity extended to 31 March 2028; Company must elect by 31 December 2026 to repay in cash or convert the loan balance to a further 0.75% NSR royalty (if converted, Regal would hold this in addition to the June 2026 0.75% NSR; the combined figure is not stated in the document)",
+        "page": 58
+      },
+      {
+        "what": "Security: general security deed over company assets in favour of Regal",
+        "page": 58
+      },
+      {
+        "what": "Regal retains an ongoing first right to participate in any future royalty or stream financing, regardless of repayment method",
+        "page": 59
+      },
+      {
+        "what": "Commitment to pay Regal the 0.75% NSR royalty on future production; amount cannot be reliably estimated",
+        "page": 72
+      },
+      {
+        "what": "Discussions with precious-metals streamers are ongoing (potential future stream)",
+        "page": 12
+      },
+      {
+        "what": "Non-binding MOU with Kutch Copper (Adani Enterprises subsidiary) for possible life-of-mine offtake of up to 100% of copper concentrate and possible investment (not binding)",
+        "page": 12
+      },
+      {
+        "what": "Retention licence R70/60 held at 80% interest (all other listed tenements 100%), interest to be confirmed",
+        "page": 23
+      },
+      {
+        "what": "Water extraction licence obligations under the Dalmeny Option Agreement: prescribed work program A$665,670 for each of FY2027 and FY2028",
+        "page": 71
+      },
+      {
+        "what": "Land purchase option (Whyte Land Acquisition Agreement): A$250,000 cash plus 10,000,000 unlisted options at $0.42 expiring 23 December 2030",
+        "page": 50
+      }
+    ],
+    "notes": "Going concern: the financial statements and BDO's audit report flag a material uncertainty that may cast significant doubt on the Group's ability to continue as a going concern (pp48, 76). Net liabilities (deficiency in equity) of A$(8,398,326) at 30 June 2026 (p44); working capital A$19,312,982 (p47). Net loss A$20,325,146 for FY2026 (p43). Non-binding letters of interest from Finnvera and KfW IPEX-Bank for up to US$220 million of Finnvera-backed senior debt (pp6, 12). Directors' report signed and financial report authorised 25 September 2026 (pp41, 47); ASX additional information is as at 1 October 2026 (pp80-82), which uses a price of $0.25 per security for the unmarketable-parcel calculation (p81). Mine plan: Bindi developed first in stages, Dasher about 15 years later; DFS mining schedule draws on Inferred Resources in later years (p10). Resource tonnage shown as 1,277 Mt and grade 0.245% Cu in the p19 chart versus 1,276.3 Mt and 0.24% Cu in Table 2 (p16). Land-option expiry is printed as 19/12/2030 on p32 but 23/12/2030 on pp28, 50, 70 and 81.",
+    "missing": "No study economics in this report: NPV, discount rate, tax basis, IRR, capex, price deck, FX, mine life, annual production and payback are all absent (company states none is reported, p10; economic case to come with the DFS, p13). No copper-equivalent grade or formula; the resource is reported separately for Cu, Mo, Au and Ag. No lease liabilities disclosed. Au/Ag not reported for Measured separately or for Opie. Reserve contained Au (oz) not printed. No weighted average exercise price printed for the post-period option set (37.3m options)."
+  },
+  {
+    "ticker": "ASX: HCH",
+    "company": "Hot Chili Limited",
+    "doc": "Comps_HCH_Resource_HotChili_AnnualReport2026_Sep2026.pdf",
+    "report_period_end": "2026-06-30",
+    "currency": "AUD",
+    "page_numbering": "\"page\" is the PDF page; the printed page number is PDF page minus 2 (e.g. PDF 69 = printed 67)",
+    "other_listings": "TSXV: HCH; OTCQX: HHLKF (PDF p97)",
+    "project": "Costa Fuego copper-gold project (Productora, Cortadera, San Antonio and the La Verde discovery), plus Huasco Water",
+    "country": "Chile (coastal range, Huasco Valley; Productora hub near Vallenar per Figure 4 map)",
+    "ownership_pct": {
+      "v": null,
+      "page": 93,
+      "printed_page": 91,
+      "quote": "Note. Sociedad Minera El Aguila SpA (“SMEA”) is subsidiary company - 80% owned by Hot Chili Limited, 20% owned by CMP (Compañía Minera del Pacífico)",
+      "components": [
+        {
+          "part": "Productora tenements (held by SMEA)",
+          "pct": 80,
+          "page": 93,
+          "note": "CMP holds the other 20% of SMEA and of Aguas para El Huasco SpA (pp82, 85)"
+        },
+        {
+          "part": "Cortadera tenements (held by Sociedad Minera La Frontera SpA)",
+          "pct": 100,
+          "page": 90,
+          "quote": "Note. Sociedad Minera La Frontera SpA is a 100% owned subsidiary company of Hot Chili Limited"
+        },
+        {
+          "part": "Domeyko, El Fuego / San Antonio and Cordillera tenements",
+          "pct": 100,
+          "page": 94,
+          "note": "Shown as 100% Frontera SpA, mostly in the \"% Earning\" column under purchase option agreements (pp94-96)"
+        },
+        {
+          "part": "Option-earned projects generally",
+          "pct": "90 to 100",
+          "page": 68,
+          "quote": "The mining rights (which vary between 90% to 100%) of the various projects undertaken by Hot Chili will be transferred upon satisfaction of the option payments committed as at year end"
+        },
+        {
+          "part": "La Verde",
+          "pct": null,
+          "page": null,
+          "note": "No La Verde tenements or ownership percentage are listed in this document"
+        }
+      ],
+      "note": "The document gives no single attributable ownership figure for Costa Fuego."
+    },
+    "shares_on_issue": {
+      "v_m": 202.686033,
+      "date": "2026-06-30",
+      "page": 69,
+      "printed_page": 67,
+      "quote": "Ordinary shares – fully paid 202,686,033 347,247,758 151,606,305 297,649,862",
+      "latest": {
+        "v_m": 202.901656,
+        "date": "2026-09-21",
+        "page": 86,
+        "printed_page": 84,
+        "quote": "Total Units on Issue 202,901,656 100",
+        "note": "Increase of 215,623 equals the rights exercised on 14 July 2026 (161,059 + 16,106) and 7 August 2026 (32,500 + 5,958)"
+      }
+    },
+    "options_rights": {
+      "options_m": 3.126121,
+      "rights_m": 4.819996,
+      "rights_breakdown": {
+        "service_rights": 613859,
+        "performance_rights": 4206137,
+        "note": "rights_m is the sum of the two printed totals; service rights all exercisable, 56,275 performance rights exercisable; both have nil exercise price"
+      },
+      "weighted_exercise_price": 1.75,
+      "date": "2026-06-30",
+      "page": 70,
+      "printed_page": 68,
+      "quote": "1,914,000 1,212,121 - - 3,126,121 3,126,121 ... Weighted average exercise price of options on issue is $1.75 (2025: $1.50).",
+      "tranches_at_period_end": [
+        {
+          "type": "Unlisted options",
+          "number": 1914000,
+          "exercise_price": "A$1.50",
+          "expiry": "25 Jul 2026 (expired unexercised 25 July 2026)"
+        },
+        {
+          "type": "Unlisted broker options",
+          "number": 1212121,
+          "exercise_price": "A$2.145",
+          "expiry": "12 Aug 2028 (the p76 valuation table prints 11 Feb 31)"
+        }
+      ],
+      "rights_quotes": [
+        {
+          "page": 70,
+          "printed_page": 68,
+          "quote": "3,043,838 100,147 (2,530,126) - 613,859 613,859"
+        },
+        {
+          "page": 71,
+          "printed_page": 69,
+          "quote": "2,648,270 4,149,863 (458,848) (2,133,148) 4,206,137 56,275"
+        }
+      ],
+      "at_report_date_2026_09_29": {
+        "page": 31,
+        "printed_page": 29,
+        "options": 1212121,
+        "options_exercise_price": "A$2.145",
+        "options_expiry": "12 Aug 2028",
+        "service_rights": 420302,
+        "performance_rights": 4163682,
+        "quote": "There were 1,212,121 unissued ordinary shares under option as at the date of this report."
+      },
+      "at_2026_09_21": {
+        "page": 87,
+        "printed_page": 85,
+        "options": 1212121,
+        "service_rights": 320155,
+        "performance_rights": 4263829,
+        "quote": "As at 21 September 2026 there 8 holders of the 320,155 service rights on issue."
+      },
+      "inconsistency": "Rights totals after the period do not reconcile exactly: 30 June total 4,819,996 less the itemised exercises of 215,623 = 4,604,373, but p31 and p87 both total 4,583,984 (p31 states 236,016 rights exercised since year end, against the itemised 215,623 on pp28 and 84). p31 and p87 also split service versus performance rights differently, by exactly 100,147."
+    },
+    "cash": {
+      "v_m": 25.185761,
+      "what": "Cash and cash equivalents A$24,947,836 (cash at bank A$8,840,526 + short-term deposits A$16,107,310) plus separate non-current term deposits and bonds A$237,925; total A$25,185,761 as printed in the liquidity table",
+      "date": "2026-06-30",
+      "page": 79,
+      "printed_page": 77,
+      "quote": "Total Financial Assets 24,987,836 197,925 25,185,761 25,185,761",
+      "components": [
+        {
+          "item": "Cash and cash equivalents",
+          "amount": 24947836,
+          "page": 64,
+          "printed_page": 62,
+          "quote": "Cash at bank 8,840,526 5,189,090 Short-term deposits 16,107,310 - Total Cash and Cash Equivalents 24,947,836 5,189,090"
+        },
+        {
+          "item": "Term deposits and bonds (non-current other assets)",
+          "amount": 237925,
+          "page": 66,
+          "printed_page": 64,
+          "quote": "Term deposits and bonds 237,925 240,389"
+        }
+      ]
+    },
+    "debt": {
+      "v_m": 0,
+      "what": "Borrowings: none (\"no debt\"); convertible notes: none disclosed; leases separately: lease liabilities A$428,122 (current A$141,076, non-current A$287,046; office leases, 11.0-13.0% rate). Contingent VAT refund repayment exposure A$31,893,657 and option payment commitments A$25,433,106 are not debt and not included.",
+      "date": "2026-06-30",
+      "page": 25,
+      "printed_page": 23,
+      "quote": "As at 30 June 2026, the Company had cash of A$25 million and no debt.",
+      "components": [
+        {
+          "item": "Borrowings",
+          "amount": 0,
+          "page": 78,
+          "printed_page": 76,
+          "quote": "The consolidated entity has no financial liabilities at the year-end other than normal trade and other payables incurred in the general course of business."
+        },
+        {
+          "item": "Lease liabilities",
+          "amount": 428122,
+          "page": 67,
+          "printed_page": 65,
+          "quote": "Current 141,076 133,239 Non-current 287,046 282,060 Total Lease Liabilities 428,122 415,299"
+        },
+        {
+          "item": "Convertible notes",
+          "amount": null,
+          "page": null,
+          "quote": null
+        },
+        {
+          "item": "Contingent: VAT refund payments repayable if Productora/Cortadera export targets are not met (not a recognised liability)",
+          "amount": 31893657,
+          "page": 68,
+          "printed_page": 66,
+          "quote": "Total VAT Recovered by the Group (CLP 20,206,396,535; 2025: CLP16,860,234,875) 31,893,657 27,576,885"
+        },
+        {
+          "item": "Option payment commitments to earn tenements (not recognised)",
+          "amount": 25433106,
+          "page": 68,
+          "printed_page": 66,
+          "quote": "Within one year 4,804,193 3,099,237 Later than one year but not later than five years 20,628,913 26,366,412 More than five years - - 25,433,106 29,465,649"
+        }
+      ],
+      "non_controlling_interest": {
+        "amount": 22654614,
+        "page": 54,
+        "printed_page": 52,
+        "quote": "Non-controlling interests 22 22,654,614 21,850,807",
+        "note": "CMP's 20% of SMEA / Aguas para El Huasco (book value)"
+      }
+    },
+    "capital_after_period": [
+      {
+        "what": "Binding Amended and Restated Investment Agreement with OR Royalties Inc. (formerly Osisko): grant of an NSR royalty over the La Verde Project for a cash payment of US$15 million (approx. A$21.4 million as stated); total OR royalty consideration becomes US$30 million. Report says cash rose to approximately A$46 million following closure.",
+        "amount_m": 15,
+        "amount_currency": "USD",
+        "amount_aud_approx_m_as_stated": 21.4,
+        "date": "2026-07-07 (executed); closing stated as shortly after year end",
+        "page": 84,
+        "printed_page": 82,
+        "quote": "On 7 July 2026, the Company announced the execution of a binding Amended and Restated Investment Agreement (‘the A&R Investment Agreement’) with OR Royalties Inc., formerly Osisko Gold Royalties Ltd (‘OR’) pursuant to which the Company has agreed to grant to OR a Net Smelter Return (‘NSR’) royalty on the Company’s La Verde Project, as part of the broader Costa Fuego Cu-Au Project (‘Costa Fuego’ or ‘the Project’), in consideration for cash payment of US$15 million.",
+        "also": [
+          {
+            "page": 9,
+            "printed_page": 7,
+            "quote": "30 June 2026 cash position of A$25 million and no debt, increasing to approximately A$46 million following closure of the OR transaction."
+          }
+        ]
+      },
+      {
+        "what": "161,059 vested service rights and 16,106 vested performance rights exercised (nil exercise price; shares issued, no cash)",
+        "amount_m": null,
+        "securities": 177165,
+        "date": "2026-07-14",
+        "page": 84,
+        "printed_page": 82,
+        "quote": "On 14 July 2026, 161,059 vested Service Rights and 16,106 vested Performance Rights were exercised."
+      },
+      {
+        "what": "1,914,000 options (A$1.50) expired without exercise or conversion",
+        "amount_m": null,
+        "securities": -1914000,
+        "date": "2026-07-25",
+        "page": 84,
+        "printed_page": 82,
+        "quote": "On 25 July 2026, 1,914,000 Options expired without exercise or conversion."
+      },
+      {
+        "what": "32,500 vested service rights and 5,958 vested performance rights exercised (nil exercise price; shares issued, no cash)",
+        "amount_m": null,
+        "securities": 38458,
+        "date": "2026-08-07",
+        "page": 84,
+        "printed_page": 82,
+        "quote": "On 7 August 2026, 32,500 vested Service Rights and 5,958 vested Performance Rights were exercised."
+      },
+      {
+        "what": "Directors' report total of rights exercised since year end (differs from the itemised 215,623)",
+        "amount_m": null,
+        "securities": 236016,
+        "date": "to 2026-09-29",
+        "page": 31,
+        "printed_page": 29,
+        "quote": "A total of 236,016 unlisted rights have been exercised since the end of the financial year."
+      },
+      {
+        "what": "Option payments falling due after period end under tenement purchase option agreements (cash outflows, not confirmed as paid in the document): US$2,000,000 by 30 September 2026 to exercise the El Fuego Option; US$1,000,000 by 25 October 2026 (Dominoceros); US$100,000 by 14 November 2026 (Cordillera)",
+        "amount_m": null,
+        "date": "2026-09-30 / 2026-10-25 / 2026-11-14",
+        "page": 96,
+        "printed_page": 94,
+        "quote": "US$2,000,000 payable by September 30th 2026 to exercise the El Fuego Option."
+      }
+    ],
+    "study": {
+      "type": "PFS",
+      "date": "Effective 27 March 2025 (released 27 March 2025; NI 43-101 Technical Report dated 9 May 2025, compiled by Wood Australia Pty Ltd)",
+      "npv_m": null,
+      "npv_currency": null,
+      "rate_pct": null,
+      "tax": null,
+      "real_or_nominal": null,
+      "irr_pct": null,
+      "capex_m": null,
+      "capex_currency": null,
+      "prices": null,
+      "fx": null,
+      "mine_life_years": null,
+      "annual_production": null,
+      "payback": null,
+      "basis_100pct": null,
+      "page": 20,
+      "printed_page": 18,
+      "quote": "“Costa Fuego Project, Chile, Preliminary Feasibility Study NI 43-101 Technical Report” dated 9 May 2025 with an effective date of 27 March 2025",
+      "also": [
+        {
+          "page": 12,
+          "printed_page": 10,
+          "quote": "A higher-grade starter pit has the potential to significantly reduce payback and positively impact the key financial metrics of Hot Chili’s March 2025 Pre-Feasibility Study."
+        },
+        {
+          "page": 22,
+          "printed_page": 20,
+          "quote": "All amounts in this report are in U.S. dollars unless otherwise noted."
+        }
+      ],
+      "note": "The report cites the 2025 PFS as the basis of its technical information but prints none of its economic results (no NPV, IRR, capex, prices, mine life or production)."
+    },
+    "later_study_status": "Revised Pre-Feasibility Study (PFS2) workstreams commenced May 2026, incorporating La Verde and assessing a large open-pit scenario at Cortadera instead of the open-pit plus block-cave plan (PDF p18 / printed 16). A maiden La Verde Mineral Resource Estimate is expected later in calendar 2026, followed by PFS2 (pp6, 8, 17). Formal submission of the Costa Fuego EIA (EIA 1B, Stage 1) is targeted for Q2 CY2027 (pp8, 17); the Huasco Water EIA (EIA 1A) is on schedule for end of 2026 (p9). Ausenco was appointed lead engineer to progress the Feasibility Study (p18), and a Feasibility Study is planned after PFS2 to position for a final investment decision (p28). No release date is given for PFS2.",
+    "resource": {
+      "date": null,
+      "cutoff": null,
+      "rows": [],
+      "cueq_formula": null,
+      "page": null,
+      "note": "This annual report does not reproduce the Costa Fuego (Productora, Cortadera, San Antonio) Mineral Resource Estimate. Resource tonnes, grades and contained metal are absent (checked full text and rendered image pages). La Verde has no Mineral Resource yet; its maiden MRE is expected later in calendar 2026.",
+      "cueq_formula_drill_intercepts": {
+        "applies_to": "La Verde drillhole intersections only (Cortadera recoveries used as a proxy); not a resource formula",
+        "formula": "CuEq (%) = Cu(%) + 0.69 x Au(g/t) + 0.00044 x Mo(ppm) + 0.0043 x Ag(g/t)",
+        "prices": "Cu=4.50 USD/lb, Au=3,150 USD/oz, Mo=20 USD/lb, and Ag=30 USD/oz",
+        "recoveries": "83% Cu, 56% Au, 83% Mo and 37% Ag",
+        "page": 10,
+        "printed_page": 8,
+        "quote": "CuEq (%) = Cu(%) + 0.69 x Au(g/t) + 0.00044 x Mo(ppm) + 0.0043 x Ag(g/t)."
+      },
+      "related_thresholds": {
+        "page": 36,
+        "printed_page": 34,
+        "quote": "a) 0.21% Cu equivalent or greater for open-pit resources; and b) 0.3% Cu equivalent or greater for underground resources.",
+        "note": "Vesting thresholds for Resource Growth performance rights; the document does not say these are the MRE reporting cut-offs."
+      }
+    },
+    "reserve": {
+      "date": null,
+      "rows": [],
+      "page": null,
+      "note": "No Ore Reserve / Mineral Reserve figures are printed; Ore Reserves are mentioned only in the Competent Person statement (PDF p21)."
+    },
+    "royalties_and_encumbrances": [
+      {
+        "what": "OR Royalties (formerly Osisko Gold Royalties) NSR, closed July 2023: 1% of payable copper production and 3% of gold payable production; Hot Chili buyback right on a change of control before the 4th anniversary of closing",
+        "page": 69
+      },
+      {
+        "what": "OR A&R Investment Agreement (7 July 2026): NSR royalty extended to La Verde for US$15 million; total consideration US$30 million; company describes the OR royalty as equivalent to a 1.12% CuEq NSR across payable metals; updated change-of-control buyback (before the 4th anniversary of original closing) can reduce the OR NSR to 0.5% on copper and 2.5% on gold",
+        "page": 25
+      },
+      {
+        "what": "CMP (Compañía Minera del Pacífico) holds 20% of SMEA, the holder of the Productora tenements, and 20% of Aguas para El Huasco SpA; NCI A$22,654,614 at 30 June 2026",
+        "page": 93
+      },
+      {
+        "what": "Contingent VAT refund repayment of A$31,893,657 (SMEA A$19,581,638; La Frontera A$12,312,019) if export targets are not met; SMEA extension to 30 June 2033; La Frontera (Cortadera) extension ends 31 December 2026 and a new extension will be required",
+        "page": 68
+      },
+      {
+        "what": "Option payment commitments of A$25,433,106 (A$4,804,193 within one year; A$20,628,913 in 1-5 years) to complete earn-in of tenements",
+        "page": 68
+      },
+      {
+        "what": "Exploration expenditure commitments of A$5,823,264 to maintain tenure",
+        "page": 68
+      },
+      {
+        "what": "Cortadera tenement PURISIMA 1/8 (1/2 Y 5/6): NSR 1.5%",
+        "page": 88
+      },
+      {
+        "what": "Productora tenements: MONTOSA ¼ NSR 3%; ZAPA 1/6 GSR 1%; URANIO 1/70 (0% held) under a 25-year lease agreement at US$250,000 per year (average) plus 2% NSR all but gold, 4% NSR gold, 5% NSR non-metallic",
+        "page": 93
+      },
+      {
+        "what": "Domeyko purchase option: US$320,000 satisfied, US$200,000 payable by 19 April 2027, US$3.480,000 [sic] payable by 19 April 2028, NSR 1%; Dominoceros purchase option: US$1,000,000 satisfied, US$1,000,000 by 25 October 2026, US$6,890,000 by 25 October 2027",
+        "page": 94
+      },
+      {
+        "what": "El Fuego / San Antonio purchase option: USD 2,400,000 paid, US$2,000,000 payable by 30 September 2026 to exercise, plus 2 conditional payments of USD 2,000,000 each by 31 December 2030; Cordillera purchase option: USD 100,000 paid, US$100,000 by 14 November 2026, US$100,000 by 14 November 2027, US$3,700,000 by 14 November 2028, NSR 1% underground / 1.5% open pit",
+        "page": 96
+      }
+    ],
+    "notes": "Financial statements are in Australian dollars (PDF p57: functional and presentation currency AUD; authorised 29 September 2026), but the Qualifying Statements section says \"All amounts in this report are in U.S. dollars unless otherwise noted\" (p22). The directors' report is dated 29 September 2026 (p46) and shareholder information is as at 21 September 2026 (pp86-87). Share price at financial year end is $1.99 (p46). The report puts Hot Chili's market capitalisation at approximately US$230 million at the time of the OR deal (p25). Funding in FY2026: A$14.1m Entitlement Offer (September 2025; 23,648,329 shares at $0.60) and A$40m placement (February 2026; 13,209,698 shares at A$1.65 on ASX and 11,032,727 at CAD$1.56 on TSXV, plus 1,212,121 broker options at A$2.145) (pp24, 69). Net loss FY2026 A$10,599,995, of which A$10,111,664 attributable to owners (p53). E&E asset A$262,466,188 (p54). Going-concern basis with no material uncertainty disclosed (p57). An asset-level Strategic Partnering Process is under way with BMO Capital Markets (non-binding proposals received; p25). Broker-option expiry is printed as 12 Aug 2028 on pp24, 31, 70 and 87 but as 11 Feb 31 in the p76 valuation table.",
+    "missing": "No Costa Fuego Mineral Resource or Ore Reserve figures (tonnes, grades, contained Cu/Au/Mo/Ag, cut-offs, dates) and no resource copper-equivalent formula; the only CuEq formula is for La Verde drill intersections. No PFS economics: NPV, discount rate, tax basis, IRR, capex, price deck, FX, mine life, production, payback. No single attributable ownership percentage for Costa Fuego, and no ownership or tenement listing for La Verde. No confirmed closing date or A$ amount actually received for the US$15m OR payment (only \"approximately A$21.4 million\" and cash of \"approximately A$46 million\"). No convertible notes."
+  }
+]
