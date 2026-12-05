@@ -100,16 +100,29 @@ main.c-main { padding-block: 16px 24px; }
 .c-ov, .c-inputs, .c-tinker, .c-comps, .c-col, .c-dcf2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; min-width: 0; }
 @media (min-width: 980px) {
   .c-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-  .c-ov { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; }
+  .c-ov { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; }
 }
-@media (min-width: 1100px) { .c-dcf2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+@media (min-width: 1100px) { .c-dcf2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .c-ov > .c-col { grid-template-rows: auto minmax(0, 1fr); } }   /* two columns end together */
+@media (min-width: 1100px) { .c-dcf2 > .c-col { grid-template-rows: auto minmax(0, 1fr); } }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; min-width: 0; }
 .c-ph { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 .c-ph h2, details.c-cash > summary h2 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
 .c-foot { padding-block: 0 28px; font-size: 12.5px; color: var(--muted); }
+/* The step button at the foot of each tab: Inputs, then DCF, Comps and the Overview, which leads back to the Inputs */
+.c-next { display: flex; justify-content: flex-end; margin-top: 16px; }
+.c-next.c-prev { justify-content: flex-start; }
+.c-next-b { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-content: stretch; gap: 1px 16px; width: min(100%, 400px); min-height: 56px; padding: 9px 16px; text-align: left; }
+.c-next-b b { grid-row: 1; grid-column: 1; font-size: 14.5px; }
+.c-next-b small { grid-row: 2; grid-column: 1; font-size: 12.5px; font-weight: 500; line-height: 1.35; color: var(--muted); }
+.c-next-a { grid-row: 1 / span 2; grid-column: 2; font-size: 18px; color: var(--der-ink); }
+.c-back-b { grid-template-columns: auto minmax(0, 1fr); }
+.c-back-b b, .c-back-b small { grid-column: 2; }
+.c-back-b .c-next-a { grid-column: 1; }
 
 /* ---------- Folding groups: the inputs and the cash flow ---------- */
 details.c-sec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+.c-grp { margin: 0 2px; font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--muted); }   /* over each column of inputs */
 details.c-sec > summary, details.c-cash > summary { list-style: none; cursor: pointer; }
 details.c-sec > summary::-webkit-details-marker, details.c-cash > summary::-webkit-details-marker { display: none; }
 details.c-sec > summary::after, details.c-cash > summary::after { content: ""; flex: none; width: 7px; height: 7px; margin-right: 4px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); align-self: center; transition: transform .15s ease; }
@@ -353,7 +366,7 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
 .c-ctab tr.c-out td, .c-ctab tr.c-out th { color: var(--muted); }
 .c-meth th[scope="row"] .link-btn { text-align: left; }
 @media (min-width: 561px) { table.c-meth th[scope="row"] { min-width: 140px; } }
-.c-ctab td.c-src { min-width: 240px; max-width: 320px; }   /* wide enough that rows with several filings stay short on a phone */
+.c-ctab td.c-src, .c-xtab td.c-src { min-width: 190px; max-width: 320px; }   /* the sources fold, so the column is narrow until one is opened */
 .c-ctab th, .c-ctab td { padding-left: 7px; padding-right: 7px; }
 .c-ctab td, .c-ctab th[scope="row"] { vertical-align: top; }
 .c-xtab th, .c-xtab td { vertical-align: top; padding-left: 7px; padding-right: 7px; }
@@ -362,6 +375,17 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
 .c-xtab td.wrap-cell { min-width: 150px; max-width: 300px; }
 .c-xtab tr.c-out td, .c-xtab tr.c-out th { color: var(--muted); }
 .c-xtab td.n small { white-space: normal; min-width: 10em; }   /* the study under each ratio wraps, so the sources fit on a laptop */
+.c-jump { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin: 6px 0 12px; }
+.c-jump-b { display: grid; align-content: start; gap: 1px; min-width: 0; min-height: 52px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); color: var(--ink); text-align: left; cursor: pointer; }
+.c-jump-b:hover { border-color: var(--line-strong); }
+.c-jump-b span { font-size: 12.5px; font-weight: 650; color: var(--ink-2); }
+.c-jump-b b { font-size: 14px; font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.c-you { margin-top: 2px; }
+details.c-srcd > summary { cursor: pointer; color: var(--der-ink); font-weight: 650; }
+details.c-srcd[open] > summary { margin-bottom: 4px; }
+details.c-srcd p { margin: 0 0 4px; }
+.c-why { display: block; margin-bottom: 2px; color: var(--muted); }
+details.c-fold { margin-top: 10px; }
 .c-cmp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 .c-cmp-dl { display: inline-flex; align-items: center; gap: 10px; }
 .c-cmp-store { margin-top: 6px; }
@@ -438,10 +462,10 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
       <span>Mining Risk Explorer<small id="brand-asset">Spodumene project</small></span>
     </div>
     <nav class="c-tabs" aria-label="Views"><div role="tablist" aria-label="Views">
-      <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
-      <button type="button" role="tab" id="tab-inputs" data-tab="inputs" aria-controls="panel-inputs" aria-selected="false" tabindex="-1">Inputs</button>
+      <button type="button" role="tab" id="tab-inputs" data-tab="inputs" aria-controls="panel-inputs" aria-selected="true">Inputs</button>
       <button type="button" role="tab" id="tab-dcf" data-tab="dcf" aria-controls="panel-dcf" aria-selected="false" tabindex="-1">DCF</button>
       <button type="button" role="tab" id="tab-comps" data-tab="comps" aria-controls="panel-comps" aria-selected="false" tabindex="-1">Comps</button>
+      <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="false" tabindex="-1">Overview</button>
     </div></nav>
     <select class="c-start" id="start-from" data-role="preset" aria-label="Start from a published study or a new deposit"></select>
   </div>
@@ -449,10 +473,14 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
 </header>
 
 <main class="wrap c-main" id="main">
-  <section class="c-tab" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview"><div class="c-ov" id="overview"></div></section>
-  <section class="c-tab" role="tabpanel" id="panel-inputs" aria-labelledby="tab-inputs" hidden><div class="c-inputs" id="inputs"></div></section>
-  <section class="c-tab" role="tabpanel" id="panel-dcf" aria-labelledby="tab-dcf" hidden><div class="c-tinker" id="tinker"></div></section>
-  <section class="c-tab" role="tabpanel" id="panel-comps" aria-labelledby="tab-comps" hidden><div class="c-comps" id="comps"></div></section>
+  <section class="c-tab" role="tabpanel" id="panel-inputs" aria-labelledby="tab-inputs"><div class="c-inputs" id="inputs"></div>
+    <nav class="c-next" aria-label="Next step"><button type="button" class="btn c-next-b" data-next="dcf"><b>Next: DCF</b><small>Risks, scenarios, sensitivities and debt cover</small><span class="c-next-a" aria-hidden="true">→</span></button></nav></section>
+  <section class="c-tab" role="tabpanel" id="panel-dcf" aria-labelledby="tab-dcf" hidden><div class="c-tinker" id="tinker"></div>
+    <nav class="c-next" aria-label="Next step"><button type="button" class="btn c-next-b" data-next="comps"><b>Next: Comps</b><small>Trading peers, takeovers, experts and build outcomes</small><span class="c-next-a" aria-hidden="true">→</span></button></nav></section>
+  <section class="c-tab" role="tabpanel" id="panel-comps" aria-labelledby="tab-comps" hidden><div class="c-comps" id="comps"></div>
+    <nav class="c-next" aria-label="Next step"><button type="button" class="btn c-next-b" data-next="overview"><b>Next: Overview</b><small>Deal price, range of outcomes and the questions to settle first</small><span class="c-next-a" aria-hidden="true">→</span></button></nav></section>
+  <section class="c-tab" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" hidden><div class="c-ov" id="overview"></div>
+    <nav class="c-next c-prev" aria-label="Start again"><button type="button" class="btn c-next-b c-back-b" data-next="inputs"><b>Back to Inputs</b><small>Change an assumption; every tab follows</small><span class="c-next-a" aria-hidden="true">←</span></button></nav></section>
 </main>
 <div class="c-tip" id="tip" role="tooltip" hidden></div>
 <footer class="wrap c-foot">Valuation date 1 January 2026 · real US$ · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></footer>
@@ -2057,7 +2085,7 @@ const compVal = (r) => (r.kind === 'deal' ? r.perUnit : r.pnav);
 // The 25th, 50th and 75th percentiles of the comparables in use, or null when none is ticked.
 function compQ(c, kind) { const v = compsOf(c, kind).filter(compUsed).map(compVal).filter((x) => x != null && isFinite(x)); return v.length ? quartiles(v) : null; }
 state.comps = { pick: {}, basis: 'study', drv: 'stage' };   // the ticks you changed, what NPV multiples apply to, the charts' driver
-state.tab = 'overview';
+state.tab = 'inputs';   // the tab you start on: the order you work in is Inputs, DCF, Comps, Overview
 // Market value ÷ study NPV by stage: analytical judgement drawn from market practice, not a measured sample
 // (What Drives Mining Project Value, section 1.1, note 5).
 const STAGE_MULT = { scoping: [0.10, 0.25], pfs: [0.25, 0.50], fs: [0.50, 0.85], build: [0.80, 1.0] };
@@ -2272,12 +2300,14 @@ function legsRow(d, D) {
     <div class="table-wrap"><table class="res"><thead><tr><th scope="col">Leg</th><th scope="col">Mode</th><th scope="col">km</th><th scope="col">US$/t-km</th></tr></thead><tbody>${rows}</tbody></table></div>${missing}</div>`;
 }
 
+// Two columns: the project itself, from the ground to the build; then what it sells for, the taxes and the company's money.
+const INPUT_COLS = [['The project', ['deposit', 'plan', 'process', 'logistics', 'capital']], ['Prices, tax and finance', ['price', 'fiscal', 'deal', 'offtake', 'finance']]];
 function renderInputs() {
   const d = state.dep; const D = depositDerived(d);
-  const secs = SECTIONS.map((sec) => `<details class="c-sec" data-open-id="sec-${sec.id}" ${state.open.has(`sec-${sec.id}`) ? 'open' : ''}>
-      <summary id="sum-${sec.id}"><span class="c-sec-t">${esc(sec.title)}</span><span class="c-sec-s">${esc(D.resMt > 0 || sec.id === 'deposit' ? sec.sum(d, D) : '')}</span></summary>
-      <div class="c-sec-b">${sec.keys.map((k) => fieldRow(k, d, D)).join('')}</div></details>`);
-  morph($('#inputs'), `<div class="c-col">${secs.slice(0, 5).join('')}</div><div class="c-col">${secs.slice(5).join('')}</div>`);
+  const sec = (id) => { const s = SECTIONS.find((x) => x.id === id); return `<details class="c-sec" data-open-id="sec-${s.id}" ${state.open.has(`sec-${s.id}`) ? 'open' : ''}>
+      <summary id="sum-${s.id}"><span class="c-sec-t">${esc(s.title)}</span><span class="c-sec-s">${esc(D.resMt > 0 || s.id === 'deposit' ? s.sum(d, D) : '')}</span></summary>
+      <div class="c-sec-b">${s.keys.map((k) => fieldRow(k, d, D)).join('')}</div></details>`; };
+  morph($('#inputs'), INPUT_COLS.map(([t, ids]) => `<div class="c-col"><h2 class="c-grp">${t}</h2>${ids.map(sec).join('')}</div>`).join(''));
 }
 
 // Apply an edited input. Numbers can't go below zero, and percentages stop at 100.
@@ -2624,6 +2654,15 @@ function compX(r, drv) {
 }
 const resText = (c, u) => (c === 'gold' ? `${num1(u / 1e6, 2)} Moz` : c === 'copper' ? `${num1(u / LB_PER_T / 1e6, 2)} Mt Cu` : `${num1(u / 1e6, 2)} Mt LCE`);
 const srcLinks = (r) => (r.src || []).map((x) => (/^https:\/\//.test(x.url || '') ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.what)}</a>` : esc(x.what))).join('; ') || 'web search';   // semicolons: the labels hold commas
+// Sources and the full note fold into one line per row, so each table stays short; a row left out says why in the open.
+function srcCell(r, lead = '', note = r.note || '', noteName = 'note') {
+  const n = (r.src || []).length;
+  if (!n && !note) return `<td class="wrap-cell small c-src">${lead}web search</td>`;
+  const what = `${n > 1 ? `${n} sources` : n ? 'Source' : noteName[0].toUpperCase() + noteName.slice(1)}${n && note ? ` and ${noteName}` : ''}`;
+  return `<td class="wrap-cell small c-src">${lead}<details class="c-srcd"><summary>${what}</summary>${n ? `<p>${srcLinks(r)}</p>` : ''}${note ? `<p class="muted">${esc(note)}</p>` : ''}</details></td>`;
+}
+// US$25.2M and US$35.2M as US$25.2–35.2M, where both share a unit.
+const moneyRange = (lo, hi) => { const a = money(lo); const b = money(hi); const p = /^US\$([\d.,]+)([MB])$/; const x = p.exec(a); const y = p.exec(b); return x && y && x[2] === y[2] ? `US$${x[1]}–${y[1]}${y[2]}` : `${a}–${b}`; };
 let compsCtx = null;   // what the comps charts draw
 function compsHTML(a, an) {
   const c = commodityOf(a); const D = a.derived; const pending = !!an.pending;
@@ -2639,8 +2678,16 @@ function compsHTML(a, an) {
   const seg = opts.length ? `<span><span class="c-ctl-k">Apply NPV multiples to</span>${radios('cmp-basis', 'Apply NPV multiples to', opts, basis)}</span>` : '';
   const drv = `<label class="c-cmp-drv" for="cmp-drv">Chart against <select id="cmp-drv" data-role="cmp-drv">${options(Object.entries(COMP_DRV).map(([k, x]) => [k, x.short || x.label]), state.comps.drv)}</select></label>`;
   const you = `${esc(STAGE_NAME[st])} stage, ${esc(D.juris.country)} (country risk ${pct(D.crp, 1)})${pending ? '' : `, value before risks ${money(an.base.npvAttr)}`}${res > 0 ? `, resource ${resText(c, res)} (owner’s share)` : ''}`;
+  // A tile for each section below: what each set implies for your equity value, and the experts and builds for reference.
+  const tiles = COMP_KINDS.map((K) => { const m = dv && dv.methods.find((x) => x.k === K.method); const n = compsOf(c, K.k).length;
+    return [`cmp-${K.k}`, K.label, m ? moneyRange(m.lo, m.hi) : n ? `${n} listed` : 'none yet']; });
+  if (EXPERTS.length) tiles.splice(2, 0, ['cmp-experts', 'Independent experts', `${EXPERTS.length} reports`]);
+  if (BUILDS.some((x) => x.ratio != null)) tiles.push(['cmp-builds', 'Build outcomes', `capex ${num1(BUILD_Q.r.median, 2)}×`]);   // the median build's final ÷ its estimate
+  const jump = `<p class="small muted">The equity value each set implies for your project; select one to go to it.</p>
+    <nav class="c-jump" aria-label="Sections of the Comps tab">${tiles.map(([id, t, v]) => `<button type="button" class="c-jump-b" data-go="comps#${id}"><span>${esc(t)}</span><b>${esc(v)}</b></button>`).join('')}</nav>`;
   const head = `<section class="panel c-panel" aria-labelledby="cmp-t"><div class="c-ph"><h2 id="cmp-t">Comparables${info('i-cmp', tip, 'About the comparables')}</h2></div>
-    <p class="small">Your project: ${you}.${has ? '' : ' Enter the study NPV under <b>Company and deal</b> to price it as the peers are quoted.'}</p>
+    ${jump}
+    <p class="small c-you">Your project: ${you}.${has ? '' : ' Enter the study NPV under <b>Company and deal</b> to price it as the peers are quoted.'}</p>
     <div class="c-cmp-ctl">${seg}${drv}</div>${compToolsHTML()}</section>`;
   return head + COMP_KINDS.map((K) => compCardHTML(K, c, dv, res, pending) + (K.k === 'takeover' ? expertsHTML(c) : '')).join('') + buildsHTML(a);
 }
@@ -2656,11 +2703,11 @@ function expertsHTML(c) {
       <td class="wrap-cell small">${esc(x.firm)}<br>${esc(x.opinion)}</td><td class="n">${m(x.ccy, x.offer)}</td>
       <td class="n">${m(x.ccy, lo)} – ${m(x.ccy, hi)}<small>mid ${m(x.ccy, mid)}</small></td>
       <td class="n">${r ? `${num1(r[0], 2)} – ${num1(r[2], 2)}×` : '–'}<small>${esc(x.study)}</small></td>
-      <td class="wrap-cell small">${esc(x.rate)}. ${esc(x.prices)}. <span class="muted">${esc(x.method)}</span></td><td class="wrap-cell small c-src">${srcLinks(x)}</td></tr>`;
+      <td class="wrap-cell small">${esc(x.rate)}. ${esc(x.prices)}.</td>${srcCell(x, '', x.method || '', 'method')}</tr>`;
   }).join('');
   return `<section class="panel c-panel" id="cmp-experts" aria-labelledby="cmp-experts-t"><div class="c-ph"><h2 id="cmp-experts-t">Independent experts</h2></div>
     <p class="small muted">What the expert in each takeover concluded, from the scheme booklet. The project value is the expert’s value of 100% of the project (a DCF unless the method says otherwise), at its own discount rate and prices and after its technical adjustments, set against the study NPV.</p>
-    <div class="table-wrap"><table class="cmp c-xtab"><caption class="sr-only">Independent experts’ valuations in recent takeovers</caption><thead><tr><th scope="col">Target</th><th scope="col">Expert and opinion</th><th scope="col">Offer a share</th><th scope="col">Expert’s value a share</th><th scope="col">Project value ÷ study NPV</th><th scope="col">Discount rate, prices and method</th><th scope="col">Source</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
+    <div class="table-wrap"><table class="cmp c-xtab"><caption class="sr-only">Independent experts’ valuations in recent takeovers</caption><thead><tr><th scope="col">Target</th><th scope="col">Expert and opinion</th><th scope="col">Offer a share</th><th scope="col">Expert’s value a share</th><th scope="col">Project value ÷ study NPV</th><th scope="col">Discount rate and prices</th><th scope="col">Method and sources</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
 }
 function compCardHTML(K, c, dv, res, pending) {
   const rs = compsOf(c, K.k); const id = `cmp-${K.k}`;
@@ -2673,15 +2720,14 @@ function compCardHTML(K, c, dv, res, pending) {
     : `<p class="small muted">${pending ? 'Enter the inputs to see what these imply for your project.' : !q ? 'Tick at least one to see what they imply for your project.' : 'Enter the resource to price it per unit.'}</p>`;
   const legend = `<div class="c-legend small" aria-hidden="true"><span><i class="lg-used"></i>Used</span><span><i class="lg-out"></i>Not used</span><span><i class="lg-band"></i>Middle half of those used</span>${compsCtx.you[state.comps.drv] != null ? '<span><i class="lg-you"></i>Your project</span>' : ''}</div>`;
   const rows = [...rs].sort((x, y) => (compVal(x) ?? Infinity) - (compVal(y) ?? Infinity)).map((r) => {
-    const u = compUsed(r); const why = [!u && r.outReason ? r.outReason : '', r.note || ''].filter(Boolean).join('. ');
-    const brief = why.length > 90 ? `${why.slice(0, why.lastIndexOf(' ', 86))}…` : why;
+    const u = compUsed(r);
     return `<tr class="${u ? '' : 'c-out'}"><td class="c-use"><input type="checkbox" id="pick-${esc(r.id)}" data-role="cmp-pick" data-id="${esc(r.id)}" ${u ? 'checked' : ''}></td>
       <th scope="row" class="wrap-cell"><label for="pick-${esc(r.id)}">${esc(r.name)}</label><small>${esc([r.acquirer ? `by ${r.acquirer}` : r.ticker, r.project].filter(Boolean).join(' · '))}</small>${compRowMeta(r)}</th>
       <td class="n"><b>${fv(compVal(r))}</b></td><td>${esc(r.country)}</td><td>${esc(STAGE_SHORT[r.stage] || '–')}</td>
       <td class="n">${r.ev != null ? esc(`US$${num1(r.ev, 0)}M`) : '–'}</td>${K.k === 'deal' ? '' : `<td class="n">${r.nav != null ? esc(`US$${num1(r.nav, 0)}M`) : '–'}</td><td class="wrap-cell small">${esc([r.studyPriceText, r.studyRate != null ? `${r.studyRate}%` : ''].filter(Boolean).join(', ') || '–')}</td>`}
-      <td>${esc(r.date || '–')}</td><td class="wrap-cell small c-src"${why.length > brief.length ? ` title="${esc(why)}"` : ''}>${srcLinks(r)}${brief ? `<span class="muted"> · ${esc(brief)}</span>` : ''}</td></tr>`;
+      <td>${esc(r.date || '–')}</td>${srcCell(r, !u && r.outReason ? `<span class="c-why">${esc(r.outReason)}</span>` : '')}</tr>`;
   }).join('');
-  const thead = `<tr><th scope="col" class="c-use">Use</th><th scope="col">${K.k === 'trading' ? 'Company' : 'Target'}</th><th scope="col">${K.k === 'deal' ? esc(`Per ${PER_UNIT[c].unit}`) : 'P/NAV'}</th><th scope="col">Country</th><th scope="col">Stage</th><th scope="col">${K.k === 'trading' ? 'EV' : 'Value'}</th>${K.k === 'deal' ? '' : '<th scope="col">NAV</th><th scope="col">Study basis</th>'}<th scope="col">Date</th><th scope="col">Source and notes</th></tr>`;
+  const thead = `<tr><th scope="col" class="c-use">Use</th><th scope="col">${K.k === 'trading' ? 'Company' : 'Target'}</th><th scope="col">${K.k === 'deal' ? esc(`Per ${PER_UNIT[c].unit}`) : 'P/NAV'}</th><th scope="col">Country</th><th scope="col">Stage</th><th scope="col">${K.k === 'trading' ? 'EV' : 'Value'}</th>${K.k === 'deal' ? '' : '<th scope="col">NAV</th><th scope="col">Study basis</th>'}<th scope="col">Date</th><th scope="col">Sources and notes</th></tr>`;
   const used = rs.filter(compUsed).length;
   return `<section class="panel c-panel" id="${id}" aria-labelledby="${id}-t">${head}${imp}${legend}<div class="chart c-cmp-chart" id="${id}-chart"></div>
     <div class="table-wrap"><table class="cmp c-ctab"><caption class="sr-only">${esc(K.label)}: tick a row to use it in the ranges</caption><thead>${thead}</thead><tbody>${rows}</tbody></table></div>
@@ -3259,13 +3305,10 @@ function dilInner(a, an) {
       <p class="c-q-s">${bits.join(' · ')} · <button type="button" class="link-btn" data-go="dcf#lvl-${r.d.id}">Set it</button></p></li>`;
   };
   const tip = '<p>The question behind each risk, ranked by the value riding on its answer: the value after risks if diligence puts the risk at Low, less the value if it puts it at High, with the other risks as set. Settle the top ones first.</p><p><b>Takes</b> is what the risk takes from the value now. <b>Of the spread</b> is its share of the range of outcomes. The questions follow your inputs: a study’s testwork, permits and capex basis change them.</p>';
-  const sens = panelSens ? panelSens.rows.slice(0, 3) : [];
-  const swing = (r) => (r.dlo == null ? money(r.dhi, { plus: true }) : `${money(Math.min(r.dlo, r.dhi), { plus: true })} to ${money(Math.max(r.dlo, r.dhi), { plus: true })}`);
   return `<div class="c-ph"><h2 id="dil-t">Questions to settle first${info('i-dil', tip, 'About the questions')}</h2><button type="button" class="link-btn" data-go="dcf">Risks and sensitivities</button></div>
     <p class="small muted">Value at stake on each answer: Low against High.</p>
     <ol class="c-q">${L.slice(0, 5).map(item).join('')}</ol>
-    ${L.length > 5 ? `<details class="more" data-open-id="sec-dil" ${state.open.has('sec-dil') ? 'open' : ''}><summary>The other ${L.length - 5}</summary><ol class="c-q" start="6">${L.slice(5).map(item).join('')}</ol></details>` : ''}
-    ${sens.length ? `<h3 class="c-mv-h">Inputs that swing it most, each ±10%</h3><ul class="c-mv">${sens.map((r) => `<li><span>${esc(r.label)}</span><b>${esc(swing(r))}</b></li>`).join('')}</ul>` : ''}`;
+    ${L.length > 5 ? `<details class="more" data-open-id="sec-dil" ${state.open.has('sec-dil') ? 'open' : ''}><summary>The other ${L.length - 5}</summary><ol class="c-q" start="6">${L.slice(5).map(item).join('')}</ol></details>` : ''}`;
 }
 /* ---------- Build outcomes: how real builds came in against their estimates ---------- */
 const COM_SHORT = { spodumene: 'Lithium', gold: 'Gold', copper: 'Copper' };
@@ -3325,8 +3368,9 @@ function buildsHTML(a) {
     ${sum}${yours}
     <div class="c-legend small" aria-hidden="true"><span><i class="lg-used"></i>A build</span><span><i class="lg-band"></i>Within 40% of the estimate</span><span><i class="lg-you"></i>Your setting</span></div>
     <div class="chart c-cmp-chart" id="cmp-builds-chart"></div>
+    <details class="more c-fold" data-open-id="sec-builds" ${state.open.has('sec-builds') ? 'open' : ''}><summary>Every build, with its notes and sources</summary>
     <div class="table-wrap"><table class="cmp c-ctab c-btab"><caption class="sr-only">Build outcomes: capex and schedule against the estimate</caption><thead><tr><th scope="col">Build</th><th scope="col">Metal</th><th scope="col">Estimate</th><th scope="col">Final or latest</th><th scope="col">÷ estimate</th><th scope="col">First production</th><th scope="col">Notes</th><th scope="col">Sources</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="small muted">Grey rows have no final cost in the documents, so they count for the schedule only. The collector skipped Séguéla (web pages only) and found no outcome document for Goulamina.</p></section>`;
+    <p class="small muted">Grey rows have no final cost in the documents, so they count for the schedule only. The collector skipped Séguéla (web pages only) and found no outcome document for Goulamina.</p></details></section>`;
 }
 // One dot per build on final ÷ estimate, the Low, Medium and High settings marked, your setting dashed.
 function buildsSVG(width) {
@@ -3339,9 +3383,9 @@ function buildsSVG(width) {
   for (let t = 1; t <= hi + 1e-9; t += 0.5) g += `<line x1="${sx(t).toFixed(1)}" x2="${sx(t).toFixed(1)}" y1="${top - 6}" y2="${top + rated.length * rowH}" class="${t === 1 ? 's-axis' : 's-grid'}"/><text x="${sx(t).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" class="t-muted">${num1(t, 1)}×</text>`;
   [['L', 'Low'], ['M', 'Medium'], ['H', 'High']].forEach(([L, name], i) => { const v = 1 + lv[L].fx.capex; const xx = sx(v);
     g += `<line x1="${xx.toFixed(1)}" x2="${xx.toFixed(1)}" y1="${top - 6}" y2="${top + rated.length * rowH}" class="s-before" stroke-width="1" stroke-dasharray="2 3"/><text x="${xx.toFixed(1)}" y="${top - 10 - (i % 2) * 0}" text-anchor="middle" font-size="10.5" class="t-muted t-halo">${name}</text>`; });
+  const xy = sx(you.ratio); g += `<line x1="${xy.toFixed(1)}" x2="${xy.toFixed(1)}" y1="${top - 6}" y2="${top + rated.length * rowH}" class="s-you" stroke-width="2"/>`;   // under the dots and their labels
   rated.forEach((b, i) => { const y = top + i * rowH + rowH / 2; const cx = sx(b.ratio);
     g += `<text x="0" y="${(y + 4).toFixed(1)}" font-size="12" class="t-ink">${esc(b.mine)}</text><circle cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" class="p-used"/><text x="${(cx + 9).toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="11" class="t-muted t-halo">${numFixed(b.ratio, 2)}×</text>`; });
-  const xy = sx(you.ratio); g += `<line x1="${xy.toFixed(1)}" x2="${xy.toFixed(1)}" y1="${top - 6}" y2="${top + rated.length * rowH}" class="s-you" stroke-width="2"/>`;
   const desc = `Final capex ÷ the estimate at the decision to build: ${rated.map((b) => `${b.mine} ${num1(b.ratio, 2)}×`).join(', ')}. Your setting ${num1(you.ratio, 2)}×; Low, Medium and High at ${['L', 'M', 'H'].map((L) => `${num1(1 + lv[L].fx.capex, 2)}×`).join(', ')}.`;
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
 }
@@ -3805,7 +3849,7 @@ const overviewHTML = (a, an) => `<div class="c-col">${dealHTML(a, an)}${dilHTML(
 function renderTinker() {
   const a = assetById('custom'); const an = ANALYSIS.custom;
   if (an.pending) { const p = pendingHTML(an); morph($('#tinker'), p); morph($('#overview'), p); dealChart = null; morph($('#comps'), compsHTML(a, an)); return; }
-  morph($('#tinker'), `<div class="c-dcf2">${risksHTML(a, an)}${whatIfHTML(a, an)}</div>${sensHTML()}${debtHTML(a, an)}${cashHTML(a, an)}`);
+  morph($('#tinker'), `<div class="c-dcf2">${risksHTML(a, an)}<div class="c-col">${whatIfHTML(a, an)}${sensHTML()}</div></div>${debtHTML(a, an)}${cashHTML(a, an)}`);   // the sensitivities sit under the scenarios
   morph($('#overview'), overviewHTML(a, an));
   morph($('#comps'), compsHTML(a, an));
 }
@@ -4594,11 +4638,11 @@ function checksHTML() {
 /* =====================================================================
    7. WIRING
    ===================================================================== */
-/* ---------- Tabs: Overview, Inputs, DCF, Comps ---------- */
-const TABS = ['overview', 'inputs', 'dcf', 'comps'];
+/* ---------- Tabs, in the order you work: Inputs, DCF, Comps, then the Overview that sums them up ---------- */
+const TABS = ['inputs', 'dcf', 'comps', 'overview'];
 const tabScroll = {};   // where you were on each tab
 function setTab(id, o = {}) {
-  if (!TABS.includes(id)) id = 'overview';
+  if (!TABS.includes(id)) id = 'inputs';
   const was = state.tab; if (was !== id) tabScroll[was] = window.scrollY;
   state.tab = id;
   for (const t of TABS) {
@@ -4738,6 +4782,7 @@ document.addEventListener('click', (e) => {
   if (!$('#pop').hidden && !e.target.closest('#pop') && el !== popBtn) hidePop();
   if (!el) return;
   if (el.dataset.tab) { setTab(el.dataset.tab); return; }
+  if (el.dataset.next) { tabScroll[el.dataset.next] = 0; setTab(el.dataset.next, { focus: true }); return; }   // the step buttons at the foot of each tab open the next at its top
   if (el.dataset.go) { go(el.dataset.go); return; }
   if (el.hasAttribute('data-cmp-add')) { openCompForm(null, 'add'); return; }
   if (el.dataset.cmpEdit) { const r = compRowsNow().find((x) => x.id === el.dataset.cmpEdit); if (r) openCompForm(r, 'edit'); return; }
