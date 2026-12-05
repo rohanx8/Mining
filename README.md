@@ -12,16 +12,17 @@ Four tabs under the value bar, in the order you work: **Inputs** (your assumptio
 
 | Part | What it does |
 |---|---|
-| **Value bar** (stays at the top) | Owner's NPV after risks, NPV before risks, IRR and the breakeven price after risks. NPV after risks is the most you could pay at your rate, country risk included. With a scenario on, the bar shows the change against your inputs. |
-| **Start from** | Loads a published study (Manna DFS, Ewoyaa DFS or Finniss DFS) or a blank new deposit, priced today: a study dated 2024 or earlier comes with its costs at November 2025 prices, and Ewoyaa takes Ghana's current royalty and free carry. A message says so and offers **Undo** for ten seconds. |
-| **Inputs** tab (two columns on a laptop) | Ten folding groups in two columns: the project (Deposit, with the commodity; Mine plan; Processing; Haulage and sales; Capital) and prices, tax and finance (Price and rate, Fiscal, Company and deal, Offtake, Financing). Each shows a one-line summary when folded. A blank field uses the value shown in grey; a box that says *enter* has no typical value and needs your figure. |
+| **Value bar** (stays at the top) | Project NPV after risks (the owner's share, unlevered and after tax, before head office, cash and debt), NPV before risks, IRR and the breakeven price after risks. NPV after risks is the most you could pay for the project at your rate, country risk included. With a scenario on, the bar shows the change against your inputs. |
+| **Start from** | Loads one of eight published studies (lithium: Manna, Ewoyaa, Finniss; gold: Diamba Sud, Bankan, Cariboo; copper: Cascabel, Copperwood), each with its year-by-year mine plan, or a blank new deposit, priced today: a study dated 2024 or earlier comes with its costs at November 2025 prices, and Ewoyaa takes Ghana's current royalty and free carry. A message says so and offers **Undo** for ten seconds. |
+| **Inputs** tab (two columns on a laptop) | Ten folding groups in two columns. The project: Deposit, with the commodity; Mine plan, with the year-by-year plan; Processing; Haulage and sales; Capital. Prices, tax and company: Price and rate; Fiscal, with state free carry and dividend withholding tax in a fold of their own, since they are jurisdiction details the country preset fills; Company and deal, which holds the bridge to equity value (head office, cash, debt, other assets). Last, set apart, **Financing analysis**: Funding the build (debt share, loan terms, the discount on new shares, a strategic partner) and Offtake. A standalone project value leaves these out. Each group shows a one-line summary when folded. A blank field uses the value shown in grey; a box that says *enter* has no typical value and needs your figure. |
 | **DCF: Risks** | Ten standard risks, each a slider from Low (left) through Medium to High (right) in quarter steps, nine positions in all. In bold next to each title: the figure it gives this project now (for example capex US$348M, 2 mo late). At the slider ends: the figure at Low and at High. On the right: what it takes. The amounts add up to the gap between value before and after risks. |
 | **DCF: Scenarios** | Seven sliders that each move one driver on top of your inputs. In bold next to each title: the figure the model uses now (the long-term price, the capex, and so on). At the slider ends: the figure at each end of its range. On the right: what that move is worth. The value bar updates while a slider moves. |
 | **DCF: Sensitivities** (under the scenarios) | The eight inputs that move value most when each moves ±10% on its own, as a tornado, centred on the scenario case. **Full view** opens every input, any one sensitivity across its range, and price × capex, each with a table. Every risk and scenario row has a chart button that opens its own chart and table. |
+| **DCF: Production profile** | Output by year as grey bars with the head grade as a line, as planned, before risks, and a table of a typical year in the first years against the life of mine: output, ore, grade, recovery, strip ratio, C1 (gold: cash cost) and AISC. Where the project has a year-by-year plan, grade, recovery, strip and output follow it. |
 | **DCF: Debt cover** | The loan (the debt share of the funding gap) repaid in equal payments, its cover by year on your deck and on the Downside deck, after risks, with the years below the covenant in red, the loan life cover, and the share of the range of outcomes' runs that break the covenant. |
 | **DCF: Annual cash flow** | The year-by-year model, after or before risks. |
 | **Comps** tab | A tile for each section at the top: the equity value each set implies for your project, the experts' reports and the median build's overrun; a tile takes you to its section. Then trading peers (listed developers' EV ÷ their attributable study NPV), takeovers (the offer's value ÷ the target's NPV), the independent experts' valuations in those takeovers, and deals per unit of resource. For each set: the value it implies (the middle half of the comparables you tick), a chart of each multiple against a driver of value (study stage, country risk premium, project size or date) with your project marked, and a table with each comparable's figures and study basis. A row left out says why; **Sources and notes** opens its filings, with pages, and the full note. Tick or untick a row and the Overview's football field follows. NPV multiples apply to your study NPV, the basis peers are quoted on, or to the calculator's value before risks. **Build outcomes** comes last: six real builds' final or latest capex against the estimate at the decision to build, and first production against plan; they set the Capex and schedule risk (below). The chart shows each build; the table of every build, with its notes and announcement pages, folds under it. **Add a comparable**, **Import CSV** and **Export CSV** let people keep the list current (see below). |
-| **Overview: Deal price** | Equity value after and before risks, the funding gap (after any strategic partner's investment) and a fully funded value per share, the partner's shares, the lowest debt cover on the deck and the Downside deck, market cap, price ÷ value, EV per unit of resource, and a football field of methods with the market cap marked. |
+| **Overview: Deal price** | A table that bridges project NPV to equity value, after and before risks: project NPV (owner's share), less head office, plus cash, less debt, plus other assets, and the value a share. Then market cap, price ÷ value, EV per unit of resource and a football field of methods with the market cap marked. Below, set apart as **Financing analysis**: the funding gap (after any strategic partner's investment), the partner's shares, the lowest debt cover on the deck and the Downside deck, and a fully funded value per share. |
 | **Overview: Key numbers** | Output, mine life, C1 (gold: cash cost) and AISC, breakeven price after risks, payback year, value ÷ capex, and the resource with value per unit of it, in each commodity's units (lithium: kt and LCE, US$/t; gold: koz, US$/oz, Moz; copper: kt of payable copper, US$/lb, Mt Cu). **Download** saves an Excel workbook with live formulas, a two-page PDF memo or a CSV. |
 | **Overview: Range of outcomes** | 10,000 runs around your risk settings and the price deck: the 10th percentile, median, 90th percentile and average equity value, a histogram, the share of runs in which a price you type (the market cap when blank) earns your rate, the most to pay to be as sure as you choose (50–95%), every risk and the price at its 1-in-10 bad case at once, and each driver's share of the spread. See below. |
 | **Overview: Questions to settle first** | The question behind each risk, ranked by the value riding on its answer (value at Low less value at High), with what it takes now, what it gains or loses if it proves Low or High, its share of the spread and a **Set it** link to its slider. The five that matter most show; the rest fold. |
@@ -40,11 +41,13 @@ Lithium price decks: **Forecast** (*Resources and Energy Quarterly*, Australian 
 | Group | Inputs | Used when you leave it blank |
 |---|---|---|
 | Deposit | Name; resource by category (Measured, Indicated, Inferred: Mt and % Li₂O); whether Inferred counts; mining method; underground share; strip ratio | Strip ratio 7.3 (median of 5); underground share 30% |
-| Mine plan | Plan tonnes, grade and Inferred share from a study, or the share of the resource mined and dilution; ore per year; mining costs | Plan share 48% (4 studies); dilution 5.75% (4); ore per year from Taylor's rule (life ≈ 0.2 × tonnes^0.25); open pit US$3.38 per tonne moved (4); underground US$51.77 per tonne of ore (2) |
+| Mine plan | Plan tonnes, grade and Inferred share from a study, or the share of the resource mined and dilution; ore per year; mining costs. Or the study's **year-by-year plan**: ore, grade, recovery, strip ratio and underground share for each year, typed into the table or pasted from a spreadsheet or a PDF table (years down the page or across; kt, Mt or t; waste tonnes become a strip ratio; total columns are dropped). **Start from these inputs** fills the table from the flat inputs to edit. | Plan share 48% (4 studies); dilution 5.75% (4); ore per year from Taylor's rule (life ≈ 0.2 × tonnes^0.25); open pit US$3.38 per tonne moved (4); underground US$51.77 per tonne of ore (2) |
 | Processing | Route (DMS only, or DMS + flotation); recovery; concentrate grade; processing cost; site G&A; by-product credit | Recovery 72.3% DMS (6) or 74.7% with flotation (3); processing US$19.85/t (4) or US$21.28/t (2); G&A US$6.25/t (4) |
-| Haulage | Own plant, or truck ore to an existing plant; up to two legs to port (truck, rail, conveyor or barge: km × rate); port and loading; ocean freight; other per-tonne costs; infrastructure capex | Road US$0.137 per t-km (4); ocean freight US$25/t (2); an existing plant costs 41% of building your own (1 case) |
-| Fiscal | Country or state; royalty and what it's charged on (gross revenue or FOB value); income tax; state free carry; private royalty; dividend withholding tax | Presets for Western Australia, Northern Territory, Ghana (the 2025 royalty that slides with the SC6 price, and the 13% free carry in the ratified Ewoyaa lease), Mali (pre-2023 terms) and Quebec (41.7% effective income and mining tax, from the Rose study). Private royalties and withholding tax are zero unless entered. Any other country: Damodaran's corporate tax rate, and you enter the royalty. The country risk premium comes from Damodaran (Jan 2026) for all 178 countries in his table. |
-| Capital | Initial capex; sustaining capex; closure; head office; receivables; years to construction; build time; ramp-up | Capex US$95.0 per tonne of annual ore capacity (6 own-plant studies, November 2025 prices); sustaining US$33.9 per t of concentrate (6); closure US$17.8M (5); head office US$14.9M a year (1: Liontown); receivables 30 days of revenue (an assumption); one year to construction |
+| Haulage | Own plant, or truck ore to an existing plant; up to two legs to port (truck, rail, conveyor or barge: km × rate); port and loading; ocean freight; other per-tonne costs; infrastructure capex. Gold has one line instead: refining, transport and selling, per ounce | Road US$0.137 per t-km (4); ocean freight US$25/t (2); an existing plant costs 41% of building your own (1 case) |
+| Fiscal | Country or state; royalty and what it's charged on (gross revenue or FOB value); income tax; mining tax on profit; private royalty; opening tax losses; and, in a fold of their own, state free carry and dividend withholding tax | Presets for Western Australia, Northern Territory, Ghana (the 2025 royalty that slides with the SC6 price, and the 13% free carry in the ratified Ewoyaa lease), Mali (pre-2023 terms) and Quebec (41.7% effective income and mining tax, from the Rose study). Private royalties and withholding tax are zero unless entered. Any other country: Damodaran's corporate tax rate, and you enter the royalty. The country risk premium comes from Damodaran (Jan 2026) for all 178 countries in his table. |
+| Capital | Initial capex; sustaining capex; closure; receivables; years to construction; build time; ramp-up | Capex US$95.0 per tonne of annual ore capacity (6 own-plant studies, November 2025 prices); sustaining US$33.9 per t of concentrate (6); closure US$17.8M (5); receivables 30 days of revenue (an assumption); one year to construction |
+| Company and deal | Who it is valued for; study stage and published study NPV; currency; share price and shares; cash, debt and other assets; head office | Head office US$14.9M a year (1: Liontown), valued in the bridge to equity value rather than in project NPV |
+| Financing analysis | Funding the build: debt share of the funding gap, interest rate, repayment years, minimum debt cover, discount on new shares, a strategic partner's investment and premium. Offtake: share, term, floor, collar or fixed price | 50% debt at 6% real over 7 years, 1.3× minimum cover, new shares 10% below the price (all assumptions). These set the funding gap, the debt test and the fully funded value a share. Project NPV leaves them out, except an offtake's prices and, with a partner, a lower Funding risk |
 | Price and rate | Price deck; long-term price; discount to the benchmark; discount rate; ownership | Forecast deck; 8% real; price received 4.0% below SC6 (2: Liontown 6.6%, PLS 1.3%, September quarter 2026) |
 
 Each typical value is the median of the study points in `data/lithium_typicals.json`, converted to US$ at each study's own FX assumption. Costs from studies dated 2024 or earlier are brought to November 2025 prices, just before the 1 January 2026 valuation date, with US CPI-U: each study year's BLS annual average to the November 2025 index, 324.122 (2020 ×1.252, 2021 ×1.196, 2023 ×1.064, 2024 ×1.033). Studies from 2025 on stay in their own dollars. A study loaded as your project gets the same factors; prices, ocean freight, by-product credits and tax losses are not escalated. CPI is a floor for mining costs, which rose faster. The own-plant capex median leaves out the Manna–Nova case, which has its own existing-plant ratio. The studies: Ewoyaa DFS (Jun 2023), Bougouni FS (Jan 2020), Shaakichiuwaanaan PEA (Aug 2024) and feasibility studies (Oct 2025, Nov 2026), Finniss Stage 1 DFS (Jul 2021) and restart study (May 2025), Rose FS (Aug 2023), Manna DFS (Dec 2025) and Manna–Nova integration study (Sep 2026), plus PLS and Liontown September 2026 quarterly actuals.
@@ -53,21 +56,27 @@ Each typical value is the median of the study points in `data/lithium_typicals.j
 
 ```
 mine plan        = resource × plan share × (1 + dilution), at resource grade ÷ (1 + dilution)   [or the study's plan]
-grade by year    = the plan grade; or an early grade for the first years, then the grade that keeps the plan's metal
+plan by year     = the study's schedule where given: ore, grade, recovery, strip ratio and underground share each year
+                   (a blank cell takes the life-of-mine input); a faster rate, more tonnes or a slow ramp re-bins it
+grade by year    = without a schedule, the plan grade; or an early grade for the first years, then the grade that
+                   keeps the plan's metal
 concentrate t    = ore × grade % × recovery ÷ concentrate grade %
 price            = SC6 price × concentrate grade ÷ 6 × (1 − price received below the benchmark)
 revenue          = concentrate × price + by-product credit
 royalties        = Σ rate × (gross revenue, or FOB value = revenue − ocean freight)
-mining per t ore = (1 − UG share) × open-pit cost per t moved × (1 + strip) + UG share × UG cost
+mining per t ore = (1 − UG share) × open-pit cost per t moved × (1 + strip) + UG share × UG cost, each year
 site costs       = (mining + processing + G&A) per t ore, 40% fixed during a stoppage
 logistics        = Σ legs (km × rate) + port, per t concentrate; ocean freight per t concentrate; other costs per t
-head office      = overhead per year, from 2026 until the mine stops
+head office      = overhead per year, from 2026 until the mine stops: not a project cash flow; it counts in AISC
 working capital  = receivables (days of revenue) + inventory 30 − payables 45 (days of site costs), released at the end
 capex            = input, or typical intensity × ore per year (× 41% for an existing plant), + infrastructure you must build;
                    the Funding risk adds financing costs
 tax              = max(0, taxable income after losses carried forward) × rate; capex depreciated by units of production;
                    opening tax losses (an input) are used first
 owner's FCF      = FCF × ownership × (1 − free carry) × (1 − withholding tax) when positive; FCF × ownership when negative
+project NPV      = Σ owner's FCF × discount factor: unlevered and after tax
+equity value     = project NPV − head office (present value at the same rate, before tax relief) + cash − debt
+                   + other assets
 pause or close   = if the cash margin (EBITDA − sustaining capex) turns negative and the price never recovers, the mine
                    closes and the rest of the ore stays in the ground; if it recovers, loss years are paused (care and
                    maintenance at the fixed 40% of site costs) and that ore is mined later. The owner takes the better path.
@@ -75,7 +84,7 @@ pause or close   = if the cash margin (EBITDA − sustaining capex) turns negati
 
 The build is spread over calendar years (`BUILD_PHASING`: 1 year 100%; 1.5 years 67/33; 2 years 40/60; 2.5 years 40/40/20; 3 years 25/45/30; 4 years 10/17/39/34, as the Cascabel PFS spends). Production starts when the build ends; a half-year build starts production mid-year. A slow ramp-up runs at 50% then 75% of nameplate.
 
-Outputs: owner's NPV before and after risks, IRR, capex, first production and the annual cash flow. **NPV after risks** is the most you could pay for the project at your rate: the cash flows you expect with the risks applied, discounted at your real rate plus the country premium. It is not combined with a hurdle rate, which would count the risks twice.
+Outputs: project NPV (owner's share, unlevered and after tax) before and after risks, equity value, IRR, capex, first production, the production profile and the annual cash flow. **NPV after risks** is the most you could pay for the project at your rate: the cash flows you expect with the risks applied, discounted at your real rate plus the country premium. It is not combined with a hurdle rate, which would count the risks twice.
 
 ### The calculator against published studies
 
@@ -83,15 +92,30 @@ Each study runs with its own price deck and discount rate, no risks, at 100%:
 
 | Study | Calculator | Study | Gap | IRR: calculator vs study |
 |---|---|---|---|---|
-| Ewoyaa DFS (Jun 2023), Ghana | US$1,540M | US$1,498M (p4) | +2.8% | 124% vs 105% |
-| Finniss DFS (Jul 2021), Northern Territory | US$133M | US$119M (A$170M × 0.70, p2) | +11.6% | 61% vs 47% |
-| Manna DFS (Dec 2025), Western Australia | US$265M | US$317M (A$472.4M × 0.67, p84) | −16.2% | 22% vs 26% |
-| Diamba Sud FS (Jun 2026), Senegal | US$1,004M | US$1,009M (p259) | −0.4% | 44% vs 60% |
-| Bankan DFS (Jun 2025), Guinea | US$1,434M | US$1,445M (p53) | −0.8% | 47% vs 46% |
-| Cariboo FS (Jun 2025), British Columbia | US$672M | US$699M (C$943.5M ÷ 1.35, p604) | −3.8% | 24% vs 22% |
-| Cascabel PFS (Mar 2024), Ecuador | US$2,929M | US$3,221M (p309) | −9.1% | 24% vs 24% |
+| Ewoyaa DFS (Jun 2023), Ghana | US$1,431M | US$1,498M (p4) | −4.5% | 108% vs 105% |
+| Finniss DFS (Jul 2021), Northern Territory | US$129M | US$119M (A$170M × 0.70, p2) | +8.8% | 49% vs 47% |
+| Manna DFS (Dec 2025), Western Australia | US$309M | US$317M (A$472.4M × 0.67, p84) | −2.4% | 27% vs 26% |
+| Diamba Sud FS (Jun 2026), Senegal | US$1,025M | US$1,009M (p259) | +1.6% | 47% vs 60% |
+| Bankan DFS (Jun 2025), Guinea | US$1,395M | US$1,445M (p53) | −3.5% | 45% vs 46% |
+| Cariboo FS (Jun 2025), British Columbia | US$684M | US$699M (C$943.5M ÷ 1.35, p604) | −2.1% | 25% vs 22% |
+| Cascabel PFS (Mar 2024), Ecuador | US$3,069M | US$3,221M (p309) | −4.7% | 25% vs 24% |
+| Copperwood FS (Mar 2023), Michigan | US$98M | US$119M (the study's after-tax rows, p453) | −17.3% | 13% vs 14% |
 
-**Checks** passes each study within ±20%. The band is deliberate. The calculator uses one set of unit costs for every year, and one grade unless you enter an early grade (the four gold and copper studies do: their first years run 6–37% above the average). Real studies schedule higher grade early and costlier mining late (Manna mines 0.93% Li₂O early against a 0.88% average and leaves its underground ore until later), and that timing moves NPV. IRR is more sensitive still to how capex is phased. Treat the calculator as a first pass to decide whether a deposit deserves a study, not a substitute for one.
+**Checks** passes each study within ±20%. Each study now runs on its own year-by-year plan, read from its production schedule: ore and grade every year, and recovery, strip ratio and underground share where the study gives them by year (Bankan gives all five; Manna, Ewoyaa, Finniss and Copperwood give no yearly recovery, Manna and Finniss no yearly strip, and Finniss no yearly underground share, so those take the life-of-mine figure). So the timing of high grade early and costly waste later is the study's own, and six of the eight land within 5% of their published NPV (before the schedules, Manna was 16% under and Finniss 12% over). Mining cost year by year adds up to Bankan's and Diamba Sud's own totals within 1% (a check). What still differs: unit costs per tonne stay flat across the life; capex phasing follows `BUILD_PHASING`, not each study's spend (Ewoyaa's early production plant is entered as a one-year build, so its capex falls a little early); and IRR is more sensitive to that phasing than NPV is (Diamba Sud 47% against 60%). Finniss is 8.8% over. Copperwood is 17% under: its plan has no yearly recovery, and its after-tax rows differ from the US$168M headline by a "with equity" line the study does not explain. Treat the calculator as a first pass to decide whether a deposit deserves a study, not a substitute for one.
+
+
+Where each preset's year-by-year plan comes from (PDF pages; each preset's comment in `index.html` has the detail):
+
+| Study | Read from | By year | Life-of-mine figure used for |
+|---|---|---|---|
+| Manna DFS | Crusher feed chart, Figure 3 (p8), measured from its bars and grade lines | Ore, grade, underground share | Recovery (72.8%) and strip (14.9) |
+| Ewoyaa DFS | Table 10 (p18); year 1 is the 14-month early production phase | Ore processed, grade, strip (waste per tonne processed) | Recovery |
+| Finniss DFS | Table 7 (p24), FY22 to FY29 | Ore crushed, grade | Recovery (71.7%), strip and underground share: the pits and the underground feed through stockpiles |
+| Diamba Sud FS | p261 (ore, grade, recovery) and p188 (waste) | Ore, grade, recovery, strip | – |
+| Bankan DFS | p498 (feed, grade, recovery), p299 (open-pit waste) and p290 (underground ore) | All five | – |
+| Cariboo FS | p605, Years 1–11 | Ore, grade, recovery | – (underground) |
+| Cascabel PFS | p311, Years 1–28, with the pre-production ore in Year 1 | Ore, grade, recovery | The gold and silver credit, at its life-of-mine average per pound |
+| Copperwood FS | p443, 2026–2036 | Ore, grade | Recovery (86%) |
 
 Loading a study under **Start from** makes it your project: it is priced on the deck you choose rather than the study's own, the owner-level costs its NPV leaves out (head office, working capital, price received below the benchmark) return to their typical values, and the risks apply. That is why a loaded study shows a different value from its published NPV.
 
@@ -161,9 +185,10 @@ Output and unit costs are as planned, before risks; breakeven, payback and value
 
 The **Deal price** panel turns the project value into a company value and a rough price.
 
-- **Equity value** = NPV (owner's share, after head office and capex) + cash − debt + other assets, all from **Company and deal** (share price, shares, cash, debt and other assets in A$, C$, £ or US$; exchange rates from the RBA, 26 Nov 2026, the Bank of Canada, 10 Nov 2026, and the market, 25 Nov 2026).
-- **Fully funded value per share**: the funding gap (capex less cash) is raised as debt (50% when blank, an assumption) and new shares issued 10% below the price (an assumption); the value spreads over the new share count.
+- **Project NPV** is unlevered and after tax: the owner's share of the project's cash flows after capex, royalties and tax, with no debt and before the company's head office.
+- **Equity value** bridges from it, line by line in the panel's table: project NPV − the present value of head office (from 2026 until the mine stops, at the same rate, before tax relief) + cash − debt + other assets, all from **Company and deal** (share price, shares, cash, debt and other assets in A$, C$, £ or US$; exchange rates from the RBA, 26 Nov 2026, the Bank of Canada, 10 Nov 2026, and the market, 25 Nov 2026). Head office still counts in AISC. The Funding risk's financing costs stay inside project NPV after risks as a risk cost, for the chance the build is funded late or dear; they are not debt.
 - **Price ÷ value** before and after risks, and **EV per unit of resource** (t LCE, oz, lb Cu).
+- **Financing analysis**, set apart below the football field because a standalone value leaves it out: the funding gap (capex less cash, after any partner's investment), the lowest debt cover, and the **fully funded value per share**: the gap is raised as debt (50% when blank, an assumption) and new shares issued 10% below the price (an assumption), and the value spreads over the new share count.
 
 The football field shows each method's low, mid and high:
 
@@ -218,9 +243,9 @@ The **Range of outcomes** panel asks what the value after risks hides: how wide 
 
 ## Offtake, partner and debt
 
-**Offtake** (Inputs) sells a share of output for a number of years from first production on its own terms: the market price with a **floor**, the market price between a **floor and a cap**, or a **fixed price**, all in today's money like the price decks. The rest sells at the market. A floor below the deck changes nothing in the main case, whose prices are the deck's: its value is in the bad price paths it cuts off, so the range of outcomes runs the same first 2,000 runs with and without it and sets the two side by side (on the Manna DFS, a floor at US$1,200/t on 60% of output for five years lifts the 10th percentile by about US$80M and the average by about US$30M). A fixed price or a cap below the deck lowers the main case; a fixed price above it raises it.
+**Offtake** (Inputs, under Financing analysis) sells a share of output for a number of years from first production on its own terms: the market price with a **floor**, the market price between a **floor and a cap**, or a **fixed price**, all in today's money like the price decks. The rest sells at the market. A floor below the deck changes nothing in the main case, whose prices are the deck's: its value is in the bad price paths it cuts off, so the range of outcomes runs the same first 2,000 runs with and without it and sets the two side by side (on the Manna DFS, a floor at US$1,200/t on 60% of output for five years lifts the 10th percentile by about US$80M and the average by about US$30M). A fixed price or a cap below the deck lowers the main case; a fixed price above it raises it.
 
-**Strategic partner** (Financing): new shares bought by a partner, often the offtaker, at a premium to the share price. Its money cuts the funding gap, and the fully funded value per share counts its shares. An offtake for at least half the output for five years or more, together with a partner's investment, starts **Funding** a step lower (Medium to Low, High to Medium), a judgement rule like the other starting rules.
+**Strategic partner** (Funding the build, under Financing analysis): new shares bought by a partner, often the offtaker, at a premium to the share price. Its money cuts the funding gap, and the fully funded value per share counts its shares. An offtake for at least half the output for five years or more, together with a partner's investment, starts **Funding** a step lower (Medium to Low, High to Medium), a judgement rule like the other starting rules.
 
 **Debt cover** (DCF tab). The loan is the debt share of the funding gap (50% when blank). It is drawn as the build spends; its interest, at a real rate (6% when blank, an assumption), is added to it until the end of the first production year, a ramp-up year that lenders do not test; then it is repaid in equal yearly payments (7 years when blank, an assumption). Each year's cover is the owner's cash from operations after tax, mining tax, sustaining capex and working capital, divided by that year's payment, and a year below the minimum (1.3× when blank, an assumption) breaks the covenant. Tax is the model's own, before any interest deduction, so the cover errs low. Capex overruns in the risk settings fall on equity; the loan stays as planned. The test runs on your deck and on the Downside deck, both after risks; a mine that does not pay to run, or stops while the loan is still owed, has not repaid it. The **loan life cover** is the present value of that cash over the repayment years at the loan's rate, divided by the loan at first production.
 
@@ -338,13 +363,16 @@ Tropicana checks: year-1 production is 420 koz (target 400–430). Year-1 AISC i
 
 ### Running the checks
 
-- In the app: **Checks** in the footer. The two gold mines are test cases only: the engine must rebuild their spreadsheet and published figures before it values a project. There are 130 checks:
+- In the app: **Checks** in the footer. The two gold mines are test cases only: the engine must rebuild their spreadsheet and published figures before it values a project. There are 142 checks:
   - the Tongon spreadsheet match: 15 cases, the 20-cell grid, FCF by year and AISC
   - the brief's Tongon targets
   - the eight studies (three lithium, three gold, two copper), each within ±20% of its published NPV (Copperwood against its own printed cash-flow rows; see Gold and copper)
   - the Tropicana calibration
   - your project: value after risks uses the rate that includes country risk; Funding takes value from deposits only; a loss-making mine closes rather than mining at a loss; value after risks is no more than before; value rises with the price; each year of delay costs value; each what-if moves value the right way; the price what-if matches the engine's own price lever; each risk takes more value as its slider moves from Low to High; a whole step gives exactly the stated setting; a step between settings blends them in a straight line; every input in the full-size view moves value the right way; typical capex excludes the existing-plant case and is escalated to the valuation date
   - gold ounces and copper pounds from tonnes, grade, recovery and payability; copper priced net of TC/RC; a funded buyer's DCF at least the DCF as set; the quartiles behind the market multiples; Quebec's margin slices; a mining tax on profit lowering value and income tax; British Columbia's 2% until capital is recovered; an early grade keeping the plan's metal, and ignored when it holds more than the plan; every build phasing spending all the capex, with four years for Cascabel; British Columbia's opening tax pools delaying the 13% stage; Ecuador's royalty sliding with the copper price
+  - the year-by-year plan: Bankan's first year read from its schedule; blank cells taking the life-of-mine recovery and strip; a faster rate, more tonnes or a slow ramp keeping the plan's ore and metal; a half-year build shifting the plan; mining cost year by year adding up to Bankan's and Diamba Sud's totals within 1%; each year's recovery reaching the model
+  - the bridge: head office moving equity value and AISC but not project NPV; equity value equal to project NPV less head office plus cash, less debt, plus other assets
+  - the inputs: free carry and withholding tax in their fold under Fiscal; partner, offtake and the raise discount in the Financing analysis group; gold's one selling line; the cash table's lines adding up to EBITDA, other costs included
   - risk amounts summing to the change (within US$0.1M) for every asset
   - each asset's value ladder adding up from in-situ value to risk-adjusted value
   - 672 model runs with no NaN and no negative production
@@ -452,16 +480,18 @@ The lithium ones also appear in the app under **Data**.
 - Every risk level and every starting rule is an assumption to calibrate.
 - Offtake: 5 years from first production when the term is blank; floors, caps and fixed prices are in today's money.
 - Debt: 50% of the funding gap, 6% real, 7 equal yearly payments after a ramp-up year whose interest is added to the loan, and a 1.3× minimum cover, when blank. Cover uses tax before any interest deduction; overruns fall on equity.
+- Project NPV is unlevered and after tax. Equity value = project NPV − the present value of head office + cash − debt + other assets. Market multiples of study NPV add cash, debt and other assets only, since the multiple already prices the company's overheads.
+- The Funding risk's financing costs are a risk cost inside project NPV after risks, not debt; the debt test and the fully funded value a share are separate.
 
 **Lithium deposit screener**
-- One grade and one set of unit costs for every year of the plan (flat profiles). Studies schedule grade and cost by year, so expect results within about ±20% of a detailed study.
+- Where a study gives a production schedule, each year's ore, grade, recovery, strip ratio and underground share come from it, and a blank cell takes the life-of-mine input; otherwise one grade (or an early-grade period) with flat recovery and strip. Unit costs per tonne stay flat across the life in both cases.
 - Concentrate is priced pro rata to SC6 by its grade (SC5.5 earns 5.5/6 of the SC6 price). Studies that sell a mix of grades (Ewoyaa: SC6 and SC5.5) are entered at one grade.
 - The mine plan, when not given, is the resource × the typical plan share, plus dilution at zero grade.
 - Ore per year, when not given, comes from Taylor's rule: life ≈ 0.2 × (plan tonnes)^0.25.
 - Capex, when not given, is the median intensity across six own-plant studies at November 2025 prices (US$95.0 per tonne of annual ore capacity). The range is wide (US$73–311), and remote greenfield sites sit at the top.
 - Costs from studies dated 2024 or earlier are escalated to November 2025 prices with US CPI-U; 2025–2026 studies stay in their own dollars. A study loaded as your project is escalated the same way.
 - Price received is 4.0% below the SC6 benchmark (median of Liontown and PLS, September quarter 2026). Studies loaded as examples keep their own pricing.
-- Head-office overhead is US$14.9M a year from 2026 until the mine stops (Liontown's administration and corporate costs, one figure). Examples exclude it, as their studies do.
+- Head-office overhead is US$14.9M a year from 2026 until the mine stops (Liontown's administration and corporate costs, one figure). It is valued in the bridge to equity value, not in project NPV, and counts in AISC. Examples exclude it, as their studies do.
 - Working capital: receivables 30 days of revenue (an assumption); inventory 30 and payables 45 days of site costs (Tongon spreadsheet). Examples exclude it.
 - The Funding risk's financing costs (10% and 20% of capex) and delays (6 and 12 months) are starting assumptions.
 - A risk the inputs say nothing about starts at Medium; a blank capex (the typical value) starts the Capex risk at High.
@@ -503,7 +533,7 @@ The lithium ones also appear in the app under **Data**.
 - Calibration against outcomes (grade reconciliation, recovery shortfalls, overruns), beyond the market check above.
 - Share prices from a dated snapshot (the comps pack's share-price file came empty), the other nine trading peers checked against their filings, and the peers' resources (now in the filings extracts) charted as EV per unit of resource.
 - More gold and copper technical reports read page by page (Copperwood and the other studies in `data/research/` are web-search figures only), and fiscal presets for WA and NSW copper.
-- Grade profiles beyond an early-years grade, cost profiles by year, and by-product credits that follow their own metal's price.
+- Unit-cost profiles by year (mining, processing and G&A per tonne are flat across the life), yearly recovery for the studies whose schedules give none (Manna, Ewoyaa, Finniss, Copperwood), stockpiles (Manna's later open-pit feed is probably stockpiled ore), by-product credits that follow their own metal's price, and a yearly gold credit for Cascabel (now at its life-of-mine average, which puts its C1 below zero).
 - Other commodities (iron ore is the natural next one: haulage already takes rail legs).
 - Several projects side by side.
 - In the debt test: a debt service reserve, cash sweeps, sculpted repayments, cost-overrun facilities and offtake prepayments.

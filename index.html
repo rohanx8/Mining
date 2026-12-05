@@ -133,6 +133,16 @@ details.c-cash[open] > summary { margin-bottom: 10px; }
 .c-sec-t { font-weight: 750; font-size: 15px; }
 .c-sec-s { font-size: 12.5px; color: var(--muted); text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .c-sec-b { padding: 0 14px 10px; }
+details.c-more { border-top: 1px solid var(--line); }
+details.c-more > summary { display: flex; align-items: baseline; gap: 12px; padding: 9px 0; cursor: pointer; font-size: 13.5px; font-weight: 650; color: var(--der-ink); list-style: none; }
+details.c-more > summary::-webkit-details-marker { display: none; }
+details.c-more > summary > span:first-child { flex: 1; min-width: 0; }
+details.c-more > summary::after { content: ""; flex: none; width: 6px; height: 6px; margin-right: 5px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); align-self: center; transition: transform .15s ease; }
+details.c-more[open] > summary::after { transform: rotate(-135deg); }
+details.c-more[open] > summary { padding-bottom: 6px; }
+.c-more-s { font-size: 12.5px; font-weight: 400; color: var(--muted); white-space: nowrap; }
+.c-grp-n { margin: -6px 2px 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.c-col > .c-grp ~ .c-grp { margin-top: 12px; }
 
 /* ---------- Input rows: label, then the box and its unit ---------- */
 .c-f { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 220px); align-items: center; gap: 4px 12px; padding: 6px 0; border-top: 1px solid var(--line); }
@@ -228,6 +238,8 @@ tr.c-now > * { background: var(--accent-soft); font-weight: 700; }
 .c-kn b { font-size: 1.05rem; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.25; }
 .c-kn small { font-size: 11.5px; line-height: 1.3; color: var(--muted); }
 .c-kv2 { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.c-fin-h { margin: 18px 0 2px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; }
+.c-fin-n { margin: 0 0 4px; }
 .c-deal-range { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 2px 0 4px; font-size: 13px; }
 .c-deal-range b { font-size: 1.3rem; font-weight: 750; font-variant-numeric: tabular-nums; }
 .f-band { fill: var(--accent-soft); }
@@ -1511,7 +1523,7 @@ function debtHTML(a, an) {
     <p><b>Debt cover</b> is the owner’s cash from operations after tax, mining tax, sustaining capex and working capital, divided by that year’s payment. Tax is before any interest deduction, so the cover errs low. A year below the minimum breaks the covenant; lenders would then stop dividends or call for more equity. <b>Loan life cover</b> is the present value of that cash over the repayment years, at the loan’s rate, ÷ the loan at first production.</p>
     <p>Both cases are after risks: on your price deck, and on the Downside deck. Capex overruns in the risk settings fall on equity; the loan stays as planned.</p>`;
   const head = `<div class="c-ph"><h2 id="debt-t">Debt cover${info('i-debt', tip, 'About debt cover')}</h2><button type="button" class="link-btn" data-go="inputs#sum-finance">Financing inputs</button></div>`;
-  if (!C) return `<section class="panel c-panel" id="debt" aria-labelledby="debt-t">${head}<p class="small muted">No loan to test: cash${state.dep.partnerM > 0 ? ' and the partner’s investment' : ''} cover the owner’s capex, or the build is funded by shares alone. Set the debt share under <b>Financing</b>.</p></section>`;
+  if (!C) return `<section class="panel c-panel" id="debt" aria-labelledby="debt-t">${head}<p class="small muted">No loan to test: cash${state.dep.partnerM > 0 ? ' and the partner’s investment' : ''} cover the owner’s capex, or the build is funded by shares alone. Set the debt share under <b>Funding the build</b>.</p></section>`;
   const { plan, deck, down, dk } = C; const k = dealInputs(state.dep);
   const line = (T, label) => (!T ? `${label}: no years to test.` : T.closed ? `${label}: the mine does not pay to run, so the loan is not repaid.` : `${label}: lowest cover ${coverText(T.min)} in ${T.minYear}${T.breaks.length ? `, below ${coverText(plan.min)} in ${yearRuns(T.breaks)}` : `, above ${coverText(plan.min)} every year`}${T.llcr != null ? `; loan life cover ${coverText(T.llcr)}` : ''}${T.unpaid ? `; ${money(T.unpaid)} still owed when the mine stops` : ''}.`);
   const base = deck && deck.rows.length ? deck : down && down.rows.length ? down : null;
@@ -1673,7 +1685,8 @@ const RAMPS = { study: [], slow: [0.5, 0.75] };                           // slo
 function liAssumptions() {
   const t = (k) => typical(k);
   return [
-    { label: 'Flat profiles', value: 'One grade and one set of unit costs for every year of the plan', note: 'Studies vary them by year, so expect ±20% against a detailed study.' },
+    { label: 'Year-by-year plan', value: 'Where the study gives one, each year’s ore, grade, recovery, strip ratio and underground share come from its schedule; otherwise one grade (or an early-grade period) with flat recovery and strip', note: 'Unit costs per tonne stay flat across the life. A blank cell in the plan takes the life-of-mine input. All eight study presets carry their schedules. Manna, Ewoyaa, Finniss and Copperwood give no yearly recovery, Manna and Finniss no yearly strip, and Finniss no yearly underground share: those use the life-of-mine figure.' },
+    { label: 'Project NPV and equity value', value: 'Project NPV is the owner’s share of the cash flows, unlevered and after tax; equity value = project NPV − head office (present value) + cash − debt + other assets', note: 'Market multiples apply to the study NPV and add cash, debt and other assets only: the multiple already prices the company’s overheads.' },
     { label: 'Concentrate price', value: 'Pro rata to SC6 by concentrate grade', note: 'SC5.5 earns 5.5/6 of the SC6 price. A study that sells a mix of grades (Ewoyaa) is entered at one grade.' },
     { label: 'Mine plan when not given', value: `Resource × ${t('plan_share_of_resource').median.toFixed(0)}% plan share, plus ${t('dilution_pct').median}% dilution at zero grade`, note: `Medians across ${t('plan_share_of_resource').n} and ${t('dilution_pct').n} studies.` },
     { label: 'Ore per year when not given', value: 'Taylor’s rule: mine life ≈ 0.2 × (plan tonnes)^0.25', note: 'A 1977 rule of thumb. Enter the rate if a study gives it.' },
@@ -1684,7 +1697,7 @@ function liAssumptions() {
     { label: 'Blank inputs', value: 'The median of the published studies in the Data table', note: 'Recovery and processing cost follow the process route. Grey numbers in the inputs are these values.' },
     { label: 'Years until construction', value: 'One year when left blank', note: 'Enter your own from the permitting timetable.' },
     { label: 'Rail, conveyor and barge', value: 'No benchmark rate yet', note: 'A leg without a rate counts as zero.' },
-    { label: 'Fiscal presets', value: 'WA, NT, Ghana (2025 sliding royalty, Ewoyaa lease terms), Mali (pre-2023 terms) and Quebec', note: 'NT uses its 2.5% of gross floor. Quebec mining tax is not modelled. Any other country: Damodaran’s corporate tax rate, and you enter the royalty.' },
+    { label: 'Fiscal presets', value: 'Lithium: WA, NT, Ghana, Mali (pre-2023 terms) and Quebec. Gold: WA, NSW, Ghana, Côte d’Ivoire, Senegal (2016 code and the 2003 convention), Guinea, Ontario, Quebec, British Columbia, Nevada, Ecuador, Chile and Peru. Copper: Ontario, Quebec, British Columbia, Nevada, Ecuador, Chile and Peru', note: 'NT uses its 2.5% of gross floor. Any other country: Damodaran’s corporate tax rate, and you enter the royalty. Free carry and withholding tax sit under Fiscal, in their own fold.' },
     { label: 'State free carry', value: 'Takes its share of positive cash flows and funds nothing', note: 'Negative cash flows fall entirely on the owner.' },
     { label: 'Currency', value: 'Each study converted to US$ at its own FX assumption', note: 'Manna 0.67, Finniss 2021 0.70, Shaakichiuwaanaan 0.76 US$ per local unit.' },
     { label: 'Tax losses', value: 'Carried forward without limit', note: 'A study’s stated opening losses are used where given (Finniss 2021: US$52.7M).' },
@@ -1694,7 +1707,7 @@ function liAssumptions() {
     { label: 'Price received', value: `${t('realisation_discount_pct').median.toFixed(1)}% below the SC6 benchmark`, note: 'Liontown (6.6%) and PLS (1.3%) against the Fastmarkets average, September quarter 2026.' },
     { label: 'Head-office overhead', value: `US$${t('corporate_overhead_usd_m').median.toFixed(1)}M a year, from 2026 until the mine stops`, note: 'Liontown’s administration and corporate costs (Appendix 5B, September quarter 2026). A small junior spends less. Valued in the bridge from project NPV to equity value, not in the project NPV.' },
     { label: 'Working capital', value: '30 days of revenue in receivables; inventory 30 and payables 45 days of site costs', note: 'Receivable days are an estimate; inventory and payables follow the Tongon spreadsheet.' },
-    { label: 'Funding risk', value: 'Medium: financing costs of 10% of initial capex and six months’ delay. High: 20% and a year', note: 'Estimates. Check against recent lithium financings.' },
+    { label: 'Funding risk', value: 'Medium: financing costs of 10% of initial capex and six months’ delay. High: 20% and a year', note: 'Estimates. A risk cost inside project NPV after risks, for the chance the build is funded late or dear; it is not debt, and the project stays unlevered. The debt test and the fully funded value a share are separate, under Financing analysis.' },
     { label: 'Pause or close', value: 'Close when the cash margin turns negative and the deck never recovers; otherwise pause loss years', note: 'A paused mine still pays the fixed 40% of site costs.' },
     { label: 'Quebec tax', value: '41.7% effective rate, income and mining tax together', note: 'From the Rose feasibility study (p3). The Quebec mining tax is not modelled line by line.' },
     { label: 'State actions', value: 'Zimbabwe, Namibia, Mexico, Chile and Mali start the Fiscal risk at High', note: 'From news reports. An export ban hurts more than the dial’s royalty rise.' },
@@ -2333,7 +2346,7 @@ const F = {
   moisture: { label: 'Concentrate moisture', unit: '%', type: 'num', typical: T('moisture_pct'), show: isCuD, help: 'Freight is charged on wet tonnes.' },
   tc: { label: 'Treatment charge', unit: 'US$/dmt', type: 'num', typical: T('tc_per_dmt'), show: isCuD, help: 'Smelter charge per dry tonne of concentrate.' },
   rc: { label: 'Refining charge', unit: 'US$/lb', type: 'num', typical: T('rc_per_lb'), show: isCuD, help: 'Per pound of payable copper.' },
-  refining: { label: 'Refining and transport', unit: 'US$/oz', type: 'num', typical: T('refining_per_oz'), show: isAuD, help: 'Refining, transport and insurance of doré, per ounce.' },
+  refining: { label: 'Refining, transport and selling', unit: 'US$/oz', type: 'num', typical: T('refining_per_oz'), show: isAuD, help: 'Every cost of selling the gold, per ounce: refining, transport and insurance of the doré, and any marketing or other selling costs.' },
   processing: { label: 'Processing cost', unit: 'US$/t ore', type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].procKey[routeOf(d)]) },
   ga: { label: 'Site G&A', unit: 'US$/t ore', type: 'num', typical: T('site_ga_per_t_ore'), help: 'Use 0 if the processing cost includes it.' },
   byproduct: { label: 'By-product credit', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', help: 'Credits for other metals sold, per unit of the main product. Lithium example: tantalite at Rose, about US$66 per tonne of concentrate.' },
@@ -2342,14 +2355,14 @@ const F = {
   oreHaulRate: { label: 'Ore haul rate', unit: 'US$/t-km', type: 'num', typical: T('road_haul_per_t_km'), show: (d) => isLiD(d) && d.plantMode === 'existing' },
   port: { label: 'Port and loading', unit: (d) => UNIT_CONC[comOf(d)], type: 'num', show: (d) => !isAuD(d), help: 'Leave blank if the haul rate includes port charges.' },
   freight: { label: 'Ocean freight', unit: (d) => UNIT_CONC[comOf(d)], type: 'num', typical: T('ocean_freight'), show: (d) => !isAuD(d), help: 'Use 0 if the price is FOB at your port.' },
-  otherPerT: { label: 'Other costs', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', help: 'Carbon costs, marketing fees and the like, per unit sold.' },
+  otherPerT: { label: 'Other costs', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', show: (d) => !isAuD(d) || d.otherPerT > 0, help: 'Carbon costs, marketing fees and the like, per unit sold. For gold, put them in the selling cost above.' },
   infraCapex: { label: 'Infrastructure capex', unit: 'US$M', type: 'num', help: 'Roads, rail or port you must build. Added to capex.' },
   juris: { label: 'Country or state', type: 'juris', help: 'Sets royalty, tax and the country risk premium.' },
   royalty: { label: 'Royalty', unit: '%', type: 'num', help: 'Total rate. Blank: the preset for the country or state.' },
   royaltyBase: { label: 'Royalty on', type: 'sel', opts: OPT.base, show: (d) => d.royalty != null },
   tax: { label: 'Income tax', unit: '%', type: 'num', help: 'Blank: the preset, or Damodaran’s rate for the country. Entering a rate also drops a preset’s tax holiday.' },
   miningTax: { label: 'Mining tax on profit', unit: '%', type: 'num', help: 'A tax on mining profit (revenue less costs and tax depreciation), deductible for income tax, as Ontario charges 10%. Blank: the preset’s; 0 for none.' },
-  freeCarry: { label: 'State free carry', unit: '%', type: 'num', help: 'Share the state holds without paying for it.' },
+  freeCarry: { label: 'State free carry', unit: '%', type: 'num', help: 'Share the state holds without paying for it. Blank: the preset for the country or state.' },
   privateRoyalty: { label: 'Private royalty', unit: '%', type: 'num', help: 'On top of the state royalty, on gross revenue.' },
   wht: { label: 'Dividend withholding tax', unit: '%', type: 'num', help: 'For a foreign owner; depends on tax treaties.' },
   openingLosses: { label: 'Opening tax losses', unit: 'US$M', type: 'num', help: 'Past losses and spending you can deduct from future taxable profit, such as unused exploration and development pools or a tax credit entered at its value in deductions. In British Columbia they also open the mineral-tax account.' },
@@ -2396,15 +2409,16 @@ const SECTIONS = [
       : `${num1(D.planMt, 1)} Mt · ${num1(D.rate)} Mtpa · ${num1(D.life, 1)} yrs${D.early.ok ? '' : ' · early grade ignored: more metal than the plan holds'}`) },
   { id: 'process', title: 'Processing', keys: ['route', 'recovery', 'concGrade', 'concGradeCu', 'payability', 'processing', 'ga', 'byproduct'], sum: (d, D) => `${(CP[comOf(d)].routes.find(([k]) => k === D.route) || ['', ''])[1]} · ${num1(D.recovery, 1)}%${isLiD(d) ? ` · SC${D.concGrade}` : ''}` },
   { id: 'logistics', title: 'Haulage and sales', keys: ['plantMode', 'oreHaulKm', 'oreHaulRate', 'LEGS', 'port', 'freight', 'moisture', 'tc', 'rc', 'refining', 'otherPerT', 'infraCapex'],
-    sum: (d, D) => (isAuD(d) ? `US$${num1(D.refining, 1)}/oz to refine` : isCuD(d) ? `US$${num1(D.logisticsPerT + D.freight, 0)}/wmt to buyer · TC US$${num1(D.tc, 0)}` : `US$${num1(D.logisticsPerT + D.freight, 0)}/t to buyer`) },
-  { id: 'fiscal', title: 'Fiscal', keys: ['juris', 'royalty', 'royaltyBase', 'tax', 'miningTax', 'freeCarry', 'privateRoyalty', 'wht', 'openingLosses'], sum: (d, D) => `${D.juris.label} · tax ${pct(D.tax, 0)}${D.holidayYears ? ` after a ${D.holidayYears}-year holiday` : ''}${D.miningTaxes.length ? ' + mining tax' : ''}` },
+    sum: (d, D) => (isAuD(d) ? `US$${num1(D.refining + D.otherPerT, 1)}/oz to refine and sell` : isCuD(d) ? `US$${num1(D.logisticsPerT + D.freight, 0)}/wmt to buyer · TC US$${num1(D.tc, 0)}` : `US$${num1(D.logisticsPerT + D.freight, 0)}/t to buyer`) },
+  { id: 'fiscal', title: 'Fiscal', keys: ['juris', 'royalty', 'royaltyBase', 'tax', 'miningTax', 'privateRoyalty', 'openingLosses'], sum: (d, D) => `${D.juris.label} · tax ${pct(D.tax, 0)}${D.holidayYears ? ` after a ${D.holidayYears}-year holiday` : ''}${D.miningTaxes.length ? ' + mining tax' : ''}${D.carry > 0 ? ` · carry ${pct(D.carry, 0)}` : ''}`,
+    more: { title: 'Free carry and withholding tax', keys: ['freeCarry', 'wht'], sum: (d, D) => `${pct(D.carry, 0)} · ${num1(d.wht || 0, 0)}%` } },
   { id: 'capital', title: 'Capital', keys: ['capex', 'sustaining', 'closure', 'wcDays', 'decisionYears', 'buildYears', 'ramp'], sum: (d, D) => `US$${num1(D.capexM, 0)}M · first production ${D.firstProd}` },
   { id: 'price', title: 'Price and rate', keys: ['deck', 'lt', 'realisation', 'rateIn', 'ownership'], sum: () => `${myDeck().label} · ${pct(state.rateBy.custom, 1)} real` },
   { id: 'deal', title: 'Company and deal', keys: ['buyer', 'stage', 'studyNpv', 'dealCcy', 'dealFx', 'sharePrice', 'sharesM', 'cashM', 'debtM', 'otherM', 'corporate'],
     sum: (d) => { const k = dealInputs(d); return `${d.buyer === 'buyer' ? 'Funded buyer · ' : ''}${k.price > 0 && k.shares > 0 ? `${k.sym}${num1(k.price, 3)}, ${num1(k.shares, 0)}M shares` : 'no share price'}`; } },
   { id: 'offtake', title: 'Offtake', keys: ['offtakeShare', 'offtakeYears', 'offtakeTerms', 'offtakePrice', 'offtakeCap'],
     sum: (d, D) => (D.offtake ? `${pct(D.offtake.share, 0)} for ${num1(D.offtake.years, 1)} yrs, ${D.offtake.terms === 'fixed' ? 'fixed' : 'floor'} ${fmtPrice(D.offtake.price, D.commodity)}${D.offtake.cap != null ? `, cap ${fmtPrice(D.offtake.cap, D.commodity)}` : ''}` : D.offtakeNeedsPrice ? 'enter the floor or fixed price' : 'none') },
-  { id: 'finance', title: 'Financing', keys: ['fundDebtPct', 'raiseDiscPct', 'partnerM', 'partnerPremium', 'debtRate', 'debtYears', 'dscrMin'],
+  { id: 'finance', title: 'Funding the build', keys: ['fundDebtPct', 'debtRate', 'debtYears', 'dscrMin', 'raiseDiscPct', 'partnerM', 'partnerPremium'],
     sum: (d) => `${num1(d.fundDebtPct ?? FUND_DEBT, 0)}% debt at ${num1(d.debtRate ?? DEBT_RATE, 1)}% real over ${num1(d.debtYears ?? DEBT_YEARS, 0)} yrs${d.partnerM > 0 ? ` · partner US$${num1(d.partnerM, 0)}M` : ''}` }
 ];
 
@@ -2684,13 +2698,17 @@ function schedPreview() {
 }
 
 // Two columns: the project itself, from the ground to the build; then what it sells for, the taxes and the company's money.
-const INPUT_COLS = [['The project', ['deposit', 'plan', 'process', 'logistics', 'capital']], ['Prices, tax and finance', ['price', 'fiscal', 'deal', 'offtake', 'finance']]];
+// Financing analysis comes last and apart: how the build is paid for, which a standalone project value leaves out.
+const INPUT_COLS = [[['The project', ['deposit', 'plan', 'process', 'logistics', 'capital']]],
+  [['Prices, tax and company', ['price', 'fiscal', 'deal']], ['Financing analysis', ['finance', 'offtake'], 'How the build is paid for: the funding gap, dilution and debt cover. Project NPV leaves these out, except an offtake’s prices and, with a partner, a lower Funding risk.']]];
 function renderInputs() {
   const d = state.dep; const D = depositDerived(d);
+  const more = (s) => { const m = s.more; if (!m) return ''; const id = `more-${s.id}`;
+    return `<details class="c-more" data-open-id="${id}" ${state.open.has(id) ? 'open' : ''}><summary><span>${esc(m.title)}</span><span class="c-more-s">${esc(m.sum(d, D))}</span></summary>${m.keys.map((k) => fieldRow(k, d, D)).join('')}</details>`; };
   const sec = (id) => { const s = SECTIONS.find((x) => x.id === id); return `<details class="c-sec" data-open-id="sec-${s.id}" ${state.open.has(`sec-${s.id}`) ? 'open' : ''}>
       <summary id="sum-${s.id}"><span class="c-sec-t">${esc(s.title)}</span><span class="c-sec-s">${esc(D.resMt > 0 || s.id === 'deposit' ? s.sum(d, D) : '')}</span></summary>
-      <div class="c-sec-b">${s.keys.map((k) => fieldRow(k, d, D)).join('')}</div></details>`; };
-  morph($('#inputs'), INPUT_COLS.map(([t, ids]) => `<div class="c-col"><h2 class="c-grp">${t}</h2>${ids.map(sec).join('')}</div>`).join(''));
+      <div class="c-sec-b">${s.keys.map((k) => fieldRow(k, d, D)).join('')}${more(s)}</div></details>`; };
+  morph($('#inputs'), INPUT_COLS.map((groups) => `<div class="c-col">${groups.map(([t, ids, note]) => `<h2 class="c-grp">${t}</h2>${note ? `<p class="c-grp-n">${esc(note)}</p>` : ''}${ids.map(sec).join('')}`).join('')}</div>`).join(''));
 }
 
 // Apply an edited input. Numbers can't go below zero, and percentages stop at 100.
@@ -2977,7 +2995,8 @@ function dealHTML(a, an) {
   const bridge = `<div class="table-wrap"><table class="c-bridge"><thead><tr><th scope="col">Bridge to equity value</th><th scope="col">After risks</th><th scope="col">Before risks</th></tr></thead>
     <tbody>${br.map(([t, x, y]) => `<tr><th scope="row">${esc(t)}</th>${moneyCell(x)}${moneyCell(y)}</tr>`).join('')}</tbody>
     <tfoot><tr><th scope="row">Equity value</th>${moneyCell(v.eqRisk)}${moneyCell(v.eqBase)}</tr>${v.listed ? `<tr><th scope="row">A share</th><td class="n">${esc(usdSh(v.perShare))}${esc(local(v.perShare))}</td><td class="n">${esc(usdSh(v.perShareBase))}${esc(local(v.perShareBase))}</td></tr>` : ''}</tfoot></table></div>`;
-  const rows = [
+  const mkt = [];   // the market's view of the company, beside the value
+  const rows = [   // the financing analysis: how the build is paid for
     ['Funding gap', money(v.gap), v.gap > 0 ? `${num1(k.gear * 100, 0)}% debt, ${num1((1 - k.gear) * 100, 0)}% new shares${v.partner > 0 ? `, after the partner’s ${money(v.partner)}` : ''}` : v.partner > 0 ? 'cash and the partner cover the capex' : 'cash covers the capex']
   ];
   if (v.partner > 0) rows.push(['Strategic partner', money(v.partner), v.listed ? `${num1(v.partnerShares / 1e6, 1)}M new shares at ${k.sym}${num1(k.price * (1 + v.prem), 3)}, ${num1(v.prem * 100, 0)}% above the price` : 'new money that cuts the funding gap']);
@@ -2986,10 +3005,10 @@ function dealHTML(a, an) {
   if (dc && dc.deck) rows.push(['Debt cover, lowest', dc.deck.closed ? 'not repaid' : `${coverText(dc.deck.min)} in ${dc.deck.minYear}`, `${dc.down ? (dc.down.closed ? 'not repaid on the Downside deck; ' : `${coverText(dc.down.min)} on the Downside deck; `) : ''}covenant ${coverText(dc.plan.min)}${broke(dc.deck) || broke(dc.down) ? ', broken' : ', kept'}`]);
   if (v.listed) {
     rows.push(['Fully funded, after risks', `${usdSh(v.funded)}${local(v.funded)}`, `a share, after ${v.partner > 0 ? 'the partner’s shares and ' : ''}${num1(v.newShares / 1e6, 0)}M new shares at ${num1(k.disc * 100, 0)}% below the price`]);
-    rows.push(['Market cap', money(v.mcap), `${num1(k.shares, 1)}M shares at ${k.sym}${num1(k.price, k.price < 1 ? 3 : 2)}`]);
-    rows.push(['Price ÷ value', v.pnavBase == null ? '–' : `${v.pnavBase.toFixed(2)}× before risks`, `${v.pnavRisk == null ? 'value after risks is below zero' : `${v.pnavRisk.toFixed(2)}× after risks`}; ${v.upside >= 0 ? 'upside' : 'downside'} ${pct(Math.abs(v.upside), 0)} to value after risks`]);
+    mkt.push(['Market cap', money(v.mcap), `${num1(k.shares, 1)}M shares at ${k.sym}${num1(k.price, k.price < 1 ? 3 : 2)}`]);
+    mkt.push(['Price ÷ value', v.pnavBase == null ? '–' : `${v.pnavBase.toFixed(2)}× before risks`, `${v.pnavRisk == null ? 'value after risks is below zero' : `${v.pnavRisk.toFixed(2)}× after risks`}; ${v.upside >= 0 ? 'upside' : 'downside'} ${pct(Math.abs(v.upside), 0)} to value after risks`]);
     const cm = a.derived.commodity;
-    if (v.evPerUnit != null) rows.push(cm === 'gold' ? ['EV per resource ounce', `US$${num1(v.evPerUnit, 0)}`, `EV ${money(v.ev)} over ${num1(v.res / 1e6, 2)} Moz (owner’s share)`]
+    if (v.evPerUnit != null) mkt.push(cm === 'gold' ? ['EV per resource ounce', `US$${num1(v.evPerUnit, 0)}`, `EV ${money(v.ev)} over ${num1(v.res / 1e6, 2)} Moz (owner’s share)`]
       : cm === 'copper' ? ['EV per pound of copper', `${num1(v.evPerUnit * 100, 2)}¢`, `EV ${money(v.ev)} over ${num1(v.res / LB_PER_T / 1e6, 2)} Mt Cu in the resource (owner’s share)`]
         : ['EV per tonne of LCE', `US$${num1(v.evPerUnit, 0)}`, `EV ${money(v.ev)} over ${num1(v.res / 1e6, 2)} Mt LCE (owner’s share)`]);
   }
@@ -2997,16 +3016,18 @@ function dealHTML(a, an) {
     <p>The chart sets the methods side by side: the DCF after risks, and again for a funded, experienced buyer (People and Funding at Low), each with price ±10% and the rate ±1 point; what listed peers trade at and takeovers paid, as multiples of study NPV; the stage multiple from <i>What Drives Mining Project Value</i>; and deals per unit of resource. The shaded band runs from the median low to the median high; the dashed line is the market cap.</p>
     <p>Market multiples are quoted against the study NPV as published, so enter it under <b>Company and deal</b>. The <b>Comps</b> tab lists every peer and deal, lets you choose which to use, and sets each against what drives its value. Rows marked Filings were read from the scheme booklets, experts’ reports and company reports, with page references (listed developers: their shares, cash and debt, against a share price from web search); the rest came through web search in November 2026. Takeovers in 2026 paid more than the DCF at the full country premium would allow (Huayou for Atlantic Lithium, in Ghana): a buyer with political-risk cover may set Political to Low.</p>
     <p>Debt ${FUND_DEBT}% of the gap and a ${RAISE_DISC}% discount on new shares are assumptions when left blank. Set the company’s figures under <b>Company and deal</b>.</p>`;
-  const kv = rows.map(([t, val, sub]) => `<div><dt>${esc(t)}</dt><dd><b>${esc(val)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('');
+  const kv = (list) => list.map(([t, val, sub]) => `<div><dt>${esc(t)}</dt><dd><b>${esc(val)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('');
   const GO = { dcf: 'dcf', buyer: 'dcf', trading: 'comps#cmp-trading', takeovers: 'comps#cmp-takeover', deals: 'comps#cmp-deal' };
   const meth = v.methods.map((m) => `<tr><th scope="row">${GO[m.k] ? `<button type="button" class="link-btn" data-go="${GO[m.k]}">${esc(m.label)}</button>` : esc(m.label)}<span class="c-mnote">${esc(m.note)}</span></th>${moneyCell(m.lo)}${moneyCell(m.mid)}${moneyCell(m.hi)}<td class="wrap-cell small c-mbasis">${esc(m.note)}</td></tr>`).join('');
   const missing = ['trading', 'takeovers', 'deals'].filter((x) => !v.methods.some((m) => m.k === x));
   return `<section class="panel c-panel" aria-labelledby="deal-t"><div class="c-ph"><h2 id="deal-t">Deal price${info('i-deal', tip, 'About the deal price')}</h2></div>
     <p class="c-deal-range"><span class="muted">Indicated equity value</span> <b>${money(v.range.lo)} – ${money(v.range.hi)}</b>${v.listed ? ` <span class="muted">${usdSh(v.range.lo / v.shares)}–${usdSh(v.range.hi / v.shares)} a share</span>` : ''}</p>
-    ${bridge}<dl class="c-kn c-kv2">${kv}</dl>
+    ${bridge}${mkt.length ? `<dl class="c-kn c-kv2">${kv(mkt)}</dl>` : ''}
     <div class="chart" id="deal-chart"></div>
     <div class="table-wrap"><table class="cmp c-meth"><thead><tr><th scope="col">Method</th><th scope="col">Low</th><th scope="col">Mid</th><th scope="col">High</th><th scope="col" class="c-mbasis">Basis</th></tr></thead><tbody>${meth}</tbody></table></div>
-    ${!v.listed ? '<p class="small muted">Add the share price and shares outstanding under <b>Company and deal</b> for market cap, P/NAV and value per share.</p>' : ''}${missing.length ? `<p class="small muted">No market data yet for ${missing.map((x) => ({ trading: 'trading peers', takeovers: 'takeovers', deals: 'deals per unit of resource' }[x])).join(', ')} in ${esc(myCP().name.toLowerCase())}.</p>` : ''}</section>`;
+    ${!v.listed ? '<p class="small muted">Add the share price and shares outstanding under <b>Company and deal</b> for market cap, P/NAV and value per share.</p>' : ''}${missing.length ? `<p class="small muted">No market data yet for ${missing.map((x) => ({ trading: 'trading peers', takeovers: 'takeovers', deals: 'deals per unit of resource' }[x])).join(', ')} in ${esc(myCP().name.toLowerCase())}.</p>` : ''}
+    <h3 class="c-fin-h">Financing analysis</h3><p class="small muted c-fin-n">How the build is paid for: these figures sit outside the equity value above. Set them under <b>Funding the build</b>.</p>
+    <dl class="c-kn c-kv2">${kv(rows)}</dl></section>`;
 }
 // Football field: one bar per method across its range, the mid marked, the indicated band shaded, the market cap dashed.
 function fieldSVG(v, width) {
@@ -3845,7 +3866,7 @@ function inputsUsed(a) {
     ...(D.hasSched ? [['Year-by-year plan', D.schedN, 'years entered: ore, grade, recovery, strip ratio and underground share by year (see the cash-flow lines)']] : []),
     ['Plan tonnes', D.planMt.toFixed(2), 'Mt'], ['Plan grade', D.planGrade.toFixed(3), pdfText(CP[D.commodity].grade)],
     ...(D.early.on ? [['Early grade', D.early.grade.toFixed(3), pdfText(CP[D.commodity].grade)], ['Years at early grade', D.early.years, 'years'], ['Grade after', D.early.later.toFixed(3), pdfText(CP[D.commodity].grade)]] : []), ['Ore per year', D.rate.toFixed(3), 'Mtpa'], ['Strip ratio', D.strip.toFixed(2), 'waste : ore'],
-    ['Mining cost', D.miningPerTOre.toFixed(2), 'US$/t ore'], ['Recovery', D.recovery.toFixed(1), '%'], ...(D.commodity === 'gold' ? [['Payability', (D.payability * 100).toFixed(2), '%'], ['Refining and transport', D.refining.toFixed(2), 'US$/oz']] : D.commodity === 'copper' ? [['Concentrate grade', D.concGrade, '% Cu'], ['Payability', (D.payability * 100).toFixed(2), '%'], ['Moisture', (D.moisture * 100).toFixed(1), '%'], ['Treatment charge', D.tc.toFixed(1), 'US$/dmt'], ['Refining charge', D.rc.toFixed(3), 'US$/lb']] : [['Concentrate grade', D.concGrade, '% Li2O']]),
+    ['Mining cost', D.miningPerTOre.toFixed(2), 'US$/t ore'], ['Recovery', D.recovery.toFixed(1), '%'], ...(D.commodity === 'gold' ? [['Payability', (D.payability * 100).toFixed(2), '%'], ['Refining, transport and selling', D.refining.toFixed(2), 'US$/oz']] : D.commodity === 'copper' ? [['Concentrate grade', D.concGrade, '% Cu'], ['Payability', (D.payability * 100).toFixed(2), '%'], ['Moisture', (D.moisture * 100).toFixed(1), '%'], ['Treatment charge', D.tc.toFixed(1), 'US$/dmt'], ['Refining charge', D.rc.toFixed(3), 'US$/lb']] : [['Concentrate grade', D.concGrade, '% Li2O']]),
     ['Processing cost', D.processing.toFixed(2), 'US$/t ore'], ['Site G&A', D.ga.toFixed(2), 'US$/t ore'], ...(D.commodity === 'gold' ? [] : [['Haulage to port', D.logisticsPerT.toFixed(2), UNIT_CONC[D.commodity]], ['Ocean freight', D.freight.toFixed(2), UNIT_CONC[D.commodity]]]),
     ['Other costs', D.otherPerT.toFixed(2), UNIT_SOLD[D.commodity]], ['By-product credit', D.byproduct.toFixed(2), UNIT_SOLD[D.commodity]],
     ...(D.commodity === 'spodumene' ? [['Discount to benchmark', (D.realisation * 100).toFixed(2), '%']] : []), ...D.royalties.map((r) => [r.name, royalty(r), r.bands ? 'by price' : `% of ${r.base === 'fob' ? 'FOB value' : 'revenue'}`]),
@@ -3869,6 +3890,7 @@ function cashLabel(label, c) {
   if (label === 'Head grade') return `Head grade (${pdfText(CP[c].grade)})`;
   if (label === 'Product sold (thousand units)') return c === 'gold' ? 'Gold sold (koz)' : c === 'copper' ? 'Payable copper (thousand lb)' : 'Concentrate (kt)';
   if (label === 'Price') return `Price (${CP[c].price.replace('US$/t SC6', 'US$/t SC6')})`;
+  if (label === 'Haulage, refining and port' && c === 'gold') return 'Refining, transport and selling';
   return label;
 }
 // The cash-flow lines, in US$M unless stated: [label, value(y), kind]. kind 'q' is a quantity, 'm' money, 'x' computed in the workbook.
@@ -4582,8 +4604,9 @@ function cashTable(a, r) {
       ${row('Royalties', neg('royalties'), '', tot('royalties', -1))}
       ${row('Site costs', neg('site'), '', tot('site', -1))}
       ${sum(ys, (y) => y.corporate + y.exploration) ? row('Corporate G&A and exploration', (y) => mnum(-(y.corporate + y.exploration)), '', mnum(-sum(ys, (y) => y.corporate + y.exploration))) : ''}
-      ${sum(ys, (y) => y.logistics || 0) ? row('Haulage to port', neg('logistics'), '', tot('logistics', -1)) : ''}
+      ${sum(ys, (y) => y.logistics || 0) ? row(commodityOf(a) === 'gold' ? 'Refining, transport and selling' : 'Haulage to port', neg('logistics'), '', tot('logistics', -1)) : ''}
       ${sum(ys, (y) => y.freight || 0) ? row('Ocean freight', neg('freight'), '', tot('freight', -1)) : ''}
+      ${sum(ys, (y) => y.other || 0) ? row('Other costs', (y) => mnum(-(y.other || 0)), '', mnum(-sum(ys, (y) => y.other || 0))) : ''}
       ${row('EBITDA', flow('ebitda'), 'strong', tot('ebitda'))}
       ${row('Capex', neg('capex'), '', tot('capex', -1))}
       ${row('Tax depreciation (not cash)', flow('depreciation'), 'muted', tot('depreciation'))}
@@ -4680,7 +4703,7 @@ function runChecks() {
   const p1 = runModel(T, { ...baseO, ext: 1 }).npv - b.npv; const m1 = runModel(T, { ...baseO, trimYears: 1 }).npv - b.npv;
   add('Mine life +1 year ≈ +US$57M', within(p1 / 1e6, 57, tol1(57, 0.5)), money(p1, { plus: true }));
   add('Mine life −1 year ≈ −US$66M', within(m1 / 1e6, -66, tol1(66, 0.5)), money(m1, { plus: true }));
-  group = 'Calculator against published studies (pass band ±20%: flat annual profiles against detailed schedules)';
+  group = 'Calculator against published studies (pass band ±20%: the studies’ own year-by-year plans, with flat unit costs)';
   for (const ex of EXAMPLES) {
     const a = assetById(ex.id); UCTX = commodityOf(a);
     const r = runModel(a, { deck: a.deckOverride, rate: ex.study.rate, levels: state.levels[a.id], enabled: new Set(), ext: 0 });
@@ -5056,6 +5079,26 @@ function runChecks() {
     }
   }
   add('No NaN and no negative production', bad.length === 0, `${runs} model runs${bad.length ? '; ' + bad.slice(0, 3).join('; ') : ''}`);
+  // The inputs a standalone project value needs come first; jurisdiction details and financing sit apart.
+  {
+    renderInputs();
+    const fold = document.querySelector('[data-open-id="more-fiscal"]'); const fiscal = document.querySelector('[data-open-id="sec-fiscal"]');
+    const inFold = fold ? [...fold.querySelectorAll('.c-f')].map((e) => e.id.replace('row-', '')) : [];
+    add('Free carry and withholding tax sit in a fold under Fiscal', inFold.join() === 'freeCarry,wht' && !!fiscal && fiscal.contains(fold), inFold.length ? `in the fold: ${inFold.join(', ')}` : 'no fold');
+    const heads = [...document.querySelectorAll('#inputs .c-grp')]; const fh = heads.find((h) => h.textContent === 'Financing analysis');
+    const after = fh ? [...fh.parentElement.children].slice([...fh.parentElement.children].indexOf(fh)).map((e) => e.dataset.openId).filter(Boolean) : [];
+    add('Partner, offtake and the raise discount sit in a Financing analysis group, after the company', heads.map((h) => h.textContent).join('|') === 'The project|Prices, tax and company|Financing analysis' && after.join() === 'sec-finance,sec-offtake'
+      && SECTIONS.find((x) => x.id === 'finance').keys.includes('partnerM') && SECTIONS.find((x) => x.id === 'finance').keys.includes('raiseDiscPct'), `${heads.map((h) => h.textContent).join(' · ')}; after the last: ${after.join(', ')}`);
+    const gd = EXAMPLES.find((x) => x.id === 'ex-bankan').d; const Dg = depositDerived(gd); const g5 = { ...gd, otherPerT: 5 }; const Dg5 = depositDerived(g5);
+    const li = EXAMPLES.find((x) => x.id === 'ex-manna').d;
+    const rowsOk = fieldRow('otherPerT', gd, Dg) === '' && fieldRow('otherPerT', g5, Dg5) !== '' && fieldRow('otherPerT', li, depositDerived(li)) !== '' && /Refining, transport and selling/.test(fieldRow('refining', gd, Dg));
+    const sumG = SECTIONS.find((x) => x.id === 'logistics').sum(g5, Dg5);
+    add('Gold sells on one line: refining, transport and selling', rowsOk && sumG === `US$${num1(Dg.refining + 5, 1)}/oz to refine and sell`, `other costs hidden at 0, shown when set; with US$5/oz more: ${sumG}`);
+    const Ao = depositAsset({ ...state.dep, otherPerT: 5 }, 'custom', {}); const An = depositAsset({ ...state.dep, otherPerT: 0 }, 'custom', {});
+    const ctlO = { ...ctlFor(Ao), enabled: new Set() }; const ro = runModel(Ao, ctlO); const rn = runModel(An, ctlO);
+    const ebitdaOk = ro.years.every((y) => Math.abs(y.revenue + (y.byproduct || 0) - (y.stream || 0) - y.royalties - y.site - y.corporate - y.exploration - y.logistics - y.freight - y.other - y.ebitda) < 1);
+    add('The cash table shows other costs when there are any, so its lines add up to EBITDA', /Other costs/.test(cashTable(Ao, ro)) && !/Other costs/.test(cashTable(An, rn)) && ebitdaOk, ebitdaOk ? 'revenue less every cost line equals EBITDA in every year' : 'the lines do not add up');
+  }
   // Live update: a risk or what-if change redraws the value and the charts
   const snap = () => $('#valuebar').textContent + '|' + $('#tinker').textContent;
   renderAll(true); const before = snap();
