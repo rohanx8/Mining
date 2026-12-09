@@ -43,7 +43,8 @@ async function fillForm(page, f) {
   }
   if (f.private) await page.check('#cf-private');
 }
-const rowText = (page, kind) => page.evaluate((k) => document.querySelector(`#cmp-${k} tbody`).innerText.replace(/\s+/g, ' '), kind);
+// Every cell's text, the folded row of details under each comparable included.
+const rowText = (page, kind) => page.evaluate((k) => [...document.querySelectorAll(`#cmp-${k} tbody th, #cmp-${k} tbody td`)].map((c) => c.textContent).join(' ').replace(/\s+/g, ' '), kind);
 const tradingLo = (page) => page.evaluate(() => dealValues(assetById('custom'), ANALYSIS.custom).methods.find((x) => x.k === 'trading').lo);
 
 (async () => {
@@ -84,6 +85,12 @@ const tradingLo = (page) => page.evaluate(() => dealValues(assetById('custom'), 
     const gone = !/Test Spodumene Ltd/.test(await rowText(page, 'trading'));
     await page.click('#toast [data-cmp-undo]'); await page.waitForTimeout(150);
     ok('Local: delete removes it, and Undo brings it back', gone && /Test Spodumene Ltd/.test(await rowText(page, 'trading')));
+    // A row's details open under it and close again
+    await page.click('[data-cmp-det="li-wc8"]'); await page.waitForTimeout(60);
+    const det1 = await page.evaluate(() => ({ shown: !document.getElementById('det-li-wc8').hidden, exp: document.querySelector('[data-cmp-det="li-wc8"]').getAttribute('aria-expanded'), text: document.getElementById('det-li-wc8').innerText.replace(/\s+/g, ' ').slice(0, 90) }));
+    await page.click('[data-cmp-det="li-wc8"]'); await page.waitForTimeout(60);
+    const det2 = await page.evaluate(() => document.getElementById('det-li-wc8').hidden);
+    ok('Local: a row’s sources and notes open under it and close again', det1.shown && det1.exp === 'true' && /Project: Tabba Tabba/.test(det1.text) && det2, det1.text);
     // Update a built-in, then revert it
     await page.click('[data-cmp-upd="li-wc8"]'); await page.waitForTimeout(80);
     const pre = await page.inputValue('#cf-form [data-cf="evUsdM"]');

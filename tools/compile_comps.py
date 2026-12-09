@@ -51,8 +51,8 @@ def add(**r):
 # ---------- Lithium: listed developers ----------
 LI = {   # ticker -> (display name, project, country, stage, defaultIn, reason)
     'WC8': ('Wildcat Resources', 'Tabba Tabba', 'Australia', 'fs', True, ''),
-    'GL1': ('Global Lithium', 'Manna', 'Australia', 'fs', False, 'Under a cash takeover offer: trades at the offer price'),
-    'A11 / ALL': ('Atlantic Lithium', 'Ewoyaa', 'Ghana', 'fs', False, 'Under a takeover offer: trades at the offer price'),
+    'GL1': ('Global Lithium', 'Manna', 'Australia', 'fs', False, 'Under offer: a cash takeover offer, so it trades at the offer price'),
+    'A11 / ALL': ('Atlantic Lithium', 'Ewoyaa', 'Ghana', 'fs', False, 'Under offer: a takeover offer, so it trades at the offer price'),
     'PMET / PMT': ('PMET Resources', 'Shaakichiuwaanaan', 'Canada', 'fs', True, ''),
     'CRE': ('Critical Elements', 'Rose', 'Canada', 'fs', True, ''),
     'DLI': ('Delta Lithium', 'Mt Ida', 'Australia', 'scoping', False, 'Scoping study only'),
@@ -162,7 +162,7 @@ for x in dd['deals']:
         country={'Latin Resources': 'Brazil', 'Leo Lithium': 'Mali', 'Liontown Resources': 'Australia'}[t.split(' (')[0]],
         stage={'Latin Resources': None, 'Leo Lithium': 'build', 'Liontown Resources': 'build'}[t.split(' (')[0]], date=x.get('date'),
         ev=x.get('consideration_usd_M'), perUnit=x['usd_per_unit'], perUnitText=f"US${x['usd_per_unit']:,.0f}/t LCE", res=x.get('resource_units'),
-        defaultIn=not failed, outReason='Failed bid at the 2023 price peak' if failed else '', note=(x.get('multiple_basis') or '')[:220], src=src(('Deal', x.get('url'))))
+        defaultIn=not failed, outReason='Failed bid: made at the 2023 price peak' if failed else '', note=(x.get('multiple_basis') or '')[:220], src=src(('Deal', x.get('url'))))
 
 # ---------- From the filings: page-cited facts read from the documents the collectors downloaded (data/research/filings) ----------
 F = R + 'filings/'
@@ -250,7 +250,7 @@ P4 = au_deals['T04-Perseus']; OF4 = 'Deal_T04_Perseus_Predictive_BindingOffer_De
 sh4 = P4['shares_m']['v']; eq4 = P4['consideration']['per_share'] * sh4; cash4 = P4['cash_debt']['cash']; npv4 = P4['target_study']['npv']
 add(id='au-tk-pdi', commodity='gold', kind='takeover', name='Predictive Discovery', acquirer='Perseus Mining', ticker='ASX: PDI', project='Bankan', country='Guinea',
     stage='fs', stageText='DFS (Jun 2025)', date='2025-12-03', ev=(eq4 - cash4) * FX['AUD'], nav=npv4, pnav=(eq4 - cash4) * FX['AUD'] / npv4,
-    studyPrice=2400, studyPriceText='US$2,400/oz, real', studyRate=5, defaultIn=False, outReason='A binding offer, terminated on 16 Dec 2025: not a price paid',
+    studyPrice=2400, studyPriceText='US$2,400/oz, real', studyRate=5, defaultIn=False, outReason='Offer terminated: a binding offer, ended on 16 Dec 2025, not a price paid',
     note=(f'0.1360 Perseus shares a share, A$0.778 at announcement, on {sh4:,.0f}M shares: A${eq4:,.0f}M, less A${cash4:.1f}M cash at 30 Jun 2025 and no debt, '
           f'over the DFS NPV5 of US${npv4:,}M at US$2,400/oz. Perseus already held 17.8%'),
     src=[cite(OF4, 1), cite(RC4, 301), cite(RC4, 409), cite(RC4, 342)])

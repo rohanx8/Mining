@@ -72,7 +72,7 @@
    "studyRate": 8,
    "note": "EV AUD 238.8M (market cap less cash plus debt), x 0.663113; NAV AUD 945.7M x 100% ownership, x 0.663113",
    "defaultIn": false,
-   "outReason": "Under a cash takeover offer: trades at the offer price",
+   "outReason": "Under offer: a cash takeover offer, so it trades at the offer price",
    "src": [
     {
      "what": "NPV",
@@ -107,7 +107,7 @@
    "studyRate": 8,
    "note": "EV AUD 256.8M (market cap less cash plus debt), x 0.663113; NAV USD 1,500M x 40.5% ownership",
    "defaultIn": false,
-   "outReason": "Under a takeover offer: trades at the offer price",
+   "outReason": "Under offer: a takeover offer, so it trades at the offer price",
    "src": [
     {
      "what": "NPV",
@@ -934,7 +934,7 @@
    "perUnitText": "US$796/t LCE",
    "res": 5401032,
    "defaultIn": false,
-   "outReason": "Failed bid at the 2023 price peak",
+   "outReason": "Failed bid: made at the 2023 price peak",
    "note": "Derived: US$4,300M equity value / 5.40 Mt LCE. This was a FAILED bid at the 2023 price peak, so treat it as an upper outlier.",
    "src": [
     {
@@ -1622,7 +1622,7 @@
    "studyPriceText": "US$2,400/oz, real",
    "studyRate": 5,
    "defaultIn": false,
-   "outReason": "A binding offer, terminated on 16 Dec 2025: not a price paid",
+   "outReason": "Offer terminated: a binding offer, ended on 16 Dec 2025, not a price paid",
    "note": "0.1360 Perseus shares a share, A$0.778 at announcement, on 2,625M shares: A$2,042M, less A$69.2M cash at 30 Jun 2025 and no debt, over the DFS NPV5 of US$1,637M at US$2,400/oz. Perseus already held 17.8%",
    "src": [
     {
