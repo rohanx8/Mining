@@ -5,16 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Strike Price</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="A rough deal price for a lithium, gold or copper project: enter what you know, typical values from published studies fill the rest, standard risk settings take their share, and sliders show what moves the value.">
+<meta name="description" content="Valuation of lithium, gold and copper development projects: a risked DCF, comparables and a football field.">
 <style>
-/* VOICE   work: a valuation tool that funds, private equity and banks put in front of colleagues
-   IDEA    a broker's valuation sheet: white pages on warm limestone under a malachite masthead (malachite is
-           copper ore, green spodumene is lithium ore); the mark is a ridge of ore that is also a rising price
-   PICTURE the live result: the value bar under the masthead, then the charts, in their usual forms
-   COLOUR  limestone ground, white sheets, malachite leads (masthead, chosen tab), gold accents; blue is value
-           gained and red value lost, as before
-   TYPE    the system sans for words, tabular figures for numbers (no web fonts: the page calls nothing)
-   LAYOUT  laptop: masthead with the tabs, sticky value bar, panels in two columns; phone: tabs along the bottom */
+/* VOICE   work tool for funds, private equity and banks
+   IDEA    a valuation sheet: white panels on a light ground under a green header
+   PICTURE the value bar and the charts
+   COLOUR  light ground, white panels, green header and selected tab, gold logo; blue for value gained, red for value lost
+   TYPE    system sans for text, tabular figures for numbers; no web fonts, so the page makes no network calls
+   LAYOUT  laptop: header with the tabs, sticky value bar, two columns of panels; phone: tabs along the bottom */
 :root, :root[data-theme] {
   --bg: #f7f5f0;
   --surface: #ffffff;
@@ -24,12 +22,12 @@
   --muted: #646f69;
   --line: #e4e0d7;
   --line-strong: #c8c2b5;
-  --brand: #0d6a50;        /* malachite: the masthead and the chosen tab */
+  --brand: #0d6a50;        /* green: the header and the selected tab */
   --brand-deep: #0a5440;
-  --brand-ink: #0b5e47;    /* malachite as text on a light ground */
+  --brand-ink: #0b5e47;    /* the green as text on a light ground */
   --on-brand: #ffffff;
   --on-brand-2: rgba(255, 255, 255, .8);
-  --mark: #f0b93a;         /* the gold of the mark */
+  --mark: #f0b93a;         /* the logo */
   --accent-fill: #d99a14;  /* gold: the "now" line */
   --accent-soft: #f6ebcf;
   --gain: #2a78d6;
@@ -843,11 +841,11 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
   <section class="c-tab" role="tabpanel" id="panel-comps" aria-labelledby="tab-comps" hidden><div class="c-comps" id="comps"></div>
     <nav class="c-next" aria-label="Next step"><button type="button" class="btn c-next-b" data-next="overview"><b>Next: Overview</b><small>Deal price, diligence priorities and the range of outcomes</small><span class="c-next-a" aria-hidden="true">→</span></button></nav></section>
   <section class="c-tab" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" hidden><div class="c-ov" id="overview"></div>
-    <nav class="c-next c-prev" aria-label="Start again"><button type="button" class="btn c-next-b c-back-b" data-next="inputs"><b>Back to Inputs</b><small>Change an assumption; every tab follows</small><span class="c-next-a" aria-hidden="true">←</span></button></nav></section>
+    <nav class="c-next c-prev" aria-label="Start again"><button type="button" class="btn c-next-b c-back-b" data-next="inputs"><b>Back to Inputs</b><small>Key assumptions, the project, prices, tax and financing</small><span class="c-next-a" aria-hidden="true">←</span></button></nav></section>
 </main>
 <div class="c-tip" id="tip" role="tooltip" hidden></div>
 <footer class="wrap c-foot">
-  <p class="c-made"><svg class="c-mark" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="var(--mark)"/><path d="M5 22.5V18L9.5 12.5L13 16.5L17.5 10L20.5 13.5L23 6.5V22.5Z" fill="var(--brand-deep)" stroke="var(--brand-deep)" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>Strike Price</b> · From ore to offer</span><span class="c-by">Created by <b>Rohan Patel</b> · <a href="https://www.linkedin.com/in/rohan-patel-136562130/" target="_blank" rel="noopener noreferrer" aria-label="Rohan Patel on LinkedIn">LinkedIn</a></span></p>
+  <p class="c-made"><svg class="c-mark" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="var(--mark)"/><path d="M5 22.5V18L9.5 12.5L13 16.5L17.5 10L20.5 13.5L23 6.5V22.5Z" fill="var(--brand-deep)" stroke="var(--brand-deep)" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>Strike Price</b></span><span class="c-by">Created by <b>Rohan Patel</b> · <a href="https://www.linkedin.com/in/rohan-patel-136562130/" target="_blank" rel="noopener noreferrer" aria-label="Rohan Patel on LinkedIn">LinkedIn</a></span></p>
   <p>Cash flows discounted to <span id="foot-asat">1 January 2026</span> · market data and filings to 26 November 2026 · real US$ · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></p>
 </footer>
 <div class="c-pop" id="pop" role="dialog" aria-label="More information" hidden></div>
