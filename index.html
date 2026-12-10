@@ -124,13 +124,63 @@ main.c-main { padding-block: 16px 24px; }
   .c-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
   .c-ov { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; }
 }
-@media (min-width: 1100px) { .c-dcf2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .c-dcf2 { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }   /* the risk table gets the room to keep each risk on one line */
 @media (min-width: 1100px) { .c-dcf2 > .c-col { grid-template-rows: auto minmax(0, 1fr); } }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; min-width: 0; }
 .c-ph { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 .c-ph h2, details.c-cash > summary h2 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
 .c-ph > h2 { margin-right: auto; }   /* the panel's own buttons sit together on the right */
 .c-ph-a { display: inline-flex; align-items: center; gap: 8px; }
+/* Risks: one row each; the switch, the figure it gives and the value it takes. A row opens to its slider. */
+.table-wrap.c-rk-w { border: 0; border-radius: 0; overflow: visible; }
+table.c-rk th, table.c-rk td { padding: 2px 6px; vertical-align: middle; }
+table.c-rk tr > :first-child { padding-left: 0; }
+table.c-rk tr > :last-child { padding-right: 0; }
+table.c-rk thead th { padding-top: 0; font-size: 11.5px; font-weight: 650; color: var(--muted); }
+.c-rk-n { display: flex; align-items: center; gap: 4px; }
+.c-rk-x { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 2px 0 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 650; text-align: left; cursor: pointer; }
+.c-rk-x .c-chev { flex: none; color: var(--muted); transition: transform .15s; }
+.c-rk-x[aria-expanded="true"] .c-chev { transform: rotate(90deg); }
+.c-rk-x:hover span { text-decoration: underline; text-underline-offset: 2px; }
+.c-rk-x:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+table.c-rk td.c-rk-f { width: 100%; white-space: normal; text-align: left; font-size: 13px; line-height: 1.3; }
+table.c-rk td.c-rk-f b { white-space: nowrap; font-weight: 750; }
+table.c-rk td.c-rk-f .muted { font-size: 12px; }
+table.c-rk td.c-sl-v { min-width: 76px; }
+.c-xpv { display: none; }
+table.c-rk td.c-rk-s { width: 1%; }
+fieldset.seg.c-lv3 { display: inline-flex; flex-wrap: nowrap; margin: 0; position: relative; vertical-align: middle; }   /* three equal segments: a fieldset will not lay out as a grid everywhere */
+fieldset.seg.c-lv3 { padding: 2px; }
+.seg.c-lv3 label { flex: none; width: 42px; min-height: 24px; padding: 1px 0; font-size: 12px; }
+.c-lv3 input:checked + label.L { background: var(--ok-bg); color: var(--ok-ink); box-shadow: 0 0 0 1px var(--ok-ink); }
+.c-lv3 input:checked + label.M { background: var(--asm-bg); color: var(--asm-ink); box-shadow: 0 0 0 1px var(--asm-ink); }
+.c-lv3 input:checked + label.H { background: var(--bad-bg); color: var(--bad-ink); box-shadow: 0 0 0 1px var(--bad-ink); }
+.c-lv3 input:disabled + label { opacity: .45; cursor: not-allowed; }
+.c-lvq::after { content: ""; position: absolute; bottom: 1px; width: 12px; height: 3px; border-radius: 2px; background: var(--ink-2); transform: translateX(-50%); }   /* between two settings: where */
+.c-lvq.q1::after { left: 25%; } .c-lvq.q2::after { left: 33.33%; } .c-lvq.q3::after { left: 41.67%; }
+.c-lvq.q5::after { left: 58.33%; } .c-lvq.q6::after { left: 66.67%; } .c-lvq.q7::after { left: 75%; }
+table.c-rk tr.c-rk-d > td { padding: 0 0 10px; white-space: normal; text-align: left; }
+table.c-rk tr.c-rk-r:has(+ tr.c-rk-d:not([hidden])) > * { border-bottom-color: transparent; }
+.c-rk-dd { display: grid; gap: 4px; padding: 8px 12px 10px; border-radius: 8px; background: var(--surface-2); }
+.c-rk-dd .c-track { max-width: 460px; }
+.c-rk-dd p { margin: 0; }
+table.c-rk tfoot th, table.c-rk tfoot td { border-bottom: 0; border-top: 1px solid var(--line-strong); font-weight: 700; }
+table.c-rk tfoot td.c-rk-f .muted { font-weight: 500; }
+/* Cases side by side: a column each, its moves and what it gives; the case in use shaded */
+table.c-cases th, table.c-cases td { padding: 5px 9px; }
+table.c-cases thead th { vertical-align: bottom; white-space: normal; text-align: right; font-size: 12.5px; }
+table.c-cases thead th:first-child { text-align: left; color: var(--muted); font-weight: 650; }
+table.c-cases th.c-case-c { min-width: 88px; max-width: 132px; }
+.c-case-n { display: block; font-weight: 700; color: var(--ink); line-height: 1.25; }
+button.c-case-n { margin: 0 0 0 auto; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--der-ink); text-align: right; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+button.c-case-n[aria-pressed="true"] { color: var(--ink); text-decoration: none; cursor: default; }
+button.c-case-n:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.c-case-tag { display: block; margin-top: 1px; font-size: 11px; font-weight: 650; color: var(--muted); }
+table.c-cases .c-cur { background: var(--accent-soft); }
+table.c-cases tr.c-case-top > * { border-top: 2px solid var(--line-strong); }
+table.c-cases tr.strong > * { font-weight: 750; }
+.c-case-ed > summary .c-case-s { margin-left: 8px; font-weight: 500; color: var(--muted); }
+.c-case-ed .c-case-a { display: flex; justify-content: flex-start; margin: 0 0 6px; }
 /* Export: a small button on each panel, a menu of its charts and tables */
 .c-xp { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink-2); cursor: pointer; }
 .c-xp:hover, .c-xp[aria-expanded="true"] { border-color: var(--line-strong); color: var(--ink); background: var(--surface-2); }
@@ -451,6 +501,20 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
   table.c-meth th[scope="row"] { min-width: 150px; }
   dialog.sheet.wide { width: 100vw; max-width: 100vw; height: 100%; max-height: 100%; margin: 0; border-radius: 0; }
 }
+@media (max-width: 560px) {   /* the risk table stacks: the name and the value, then the figure and the switch */
+  table.c-rk thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  table.c-rk, table.c-rk tbody, table.c-rk tfoot { display: block; }
+  table.c-rk tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  table.c-rk tr > * { display: block; padding: 0; border: 0; position: static; background: none; }
+  table.c-rk tr > :nth-child(2) { grid-row: 2; grid-column: 1; }
+  table.c-rk tr > :nth-child(3) { grid-row: 2; grid-column: 2; }
+  table.c-rk tr > :nth-child(4) { grid-row: 1; grid-column: 2; }
+  table.c-rk tr.c-rk-d { display: block; padding: 0 0 8px; }
+  table.c-rk tr.c-rk-r:has(+ tr.c-rk-d:not([hidden])) { border-bottom-color: transparent; }
+  table.c-rk tfoot tr { border-bottom: 0; border-top: 1px solid var(--line-strong); }
+  table.c-rk tfoot tr > :nth-child(3) { display: none; }
+  table.c-rk td.c-rk-f, table.c-rk td.c-rk-s { width: auto; }
+}
 @media (max-width: 400px) { .c-sec-s { white-space: normal; } }
 /* Touch screens: 16px text stops iPhones zooming in on a field; bigger thumbs are easier to drag */
 @media (pointer: coarse) {
@@ -459,6 +523,8 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
   input.lvl::-webkit-slider-thumb, input.c-range::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -11px; }
   input.c-range::-webkit-slider-thumb { margin-top: -12px; }
   input.lvl::-moz-range-thumb, input.c-range::-moz-range-thumb { width: 28px; height: 28px; }
+  .seg.c-lv3 label { width: 48px; min-height: 34px; }   /* a finger-sized switch */
+  .c-rk-x { min-height: 38px; }
 }
 /* ---------- Tabs: in the header on a laptop, along the bottom on a phone ---------- */
 .c-tabs { flex: 1; display: flex; justify-content: center; min-width: 0; }
@@ -2985,31 +3051,51 @@ function riskFigure(dial, x, a) {
   switch (dial.id) {
     case 'resource': { const g = D.planGrade * (1 + (fx.grade || 0)); const P = CP[D.commodity]; return { fig: `${num1(g)} ${P.grade}`.replace(' %', '%'), end: `${num1(g)}${P.gradeEnd}`, note: `${num1(D.planMt * (1 + (fx.life || 0)), 1)} Mt` }; }
     case 'recovery': { const r = `${num1(Math.max(0, D.recovery + (fx.recPts || 0)), 1)}%`; return { fig: r, end: r, note: '' }; }
-    case 'ground': { const c = D.miningPerTOre * (1 + (fx.mining || 0)); return { fig: money1(c, '/t ore'), end: money1(c), note: join('mining', lost ? `${num1(lost * 100, 2)}% output lost` : '') }; }
-    case 'infra': { const c = (D.processing + D.ga) * (1 + (fx.procGa || 0)); return { fig: money1(c, '/t ore'), end: money1(c), note: join('processing + G&A', lost ? `${num1(lost * 100, 2)}% output lost` : '') }; }
-    case 'people': { const c = site * (1 + (fx.site || 0)); return { fig: money1(c, '/t ore'), end: money1(c), note: join('site costs', late) }; }
+    case 'ground': { const c = D.miningPerTOre * (1 + (fx.mining || 0)); return { fig: money1(c, '/t ore'), end: money1(c), note: join('mining', lost ? `${num1(lost * 100, 2)}% output lost` : ''), brief: lost ? `${num1(lost * 100, 2)}% output lost` : '' }; }
+    case 'infra': { const c = (D.processing + D.ga) * (1 + (fx.procGa || 0)); return { fig: money1(c, '/t ore'), end: money1(c), note: join('processing + G&A', lost ? `${num1(lost * 100, 2)}% output lost` : ''), brief: lost ? `${num1(lost * 100, 2)}% output lost` : '' }; }
+    case 'people': { const c = site * (1 + (fx.site || 0)); return { fig: money1(c, '/t ore'), end: money1(c), note: join('site costs', late), brief: late }; }
     case 'capex': { const c = `US$${num1(D.capexM * (1 + (fx.capex || 0)), 0)}M`; return { fig: c, end: c, note: late }; }
-    case 'funding': { const c = `US$${num1(D.capexM * (fx.finCost || 0), 0)}M`; return { fig: c, end: c, note: join('financing', late) }; }
-    case 'fiscal': { const p = (fx.royaltyProb || 0) * 100; return { fig: `${num1(p, 1)}%`, end: `${num1(p, 0)}%`, note: join(`chance of royalty +${fx.royaltyPts || 2} pts`, fx.stateProb ? `${num1(fx.stateProb * 100, 1)}% chance of a ${pct(fx.stateTo, 0)} state stake` : '') }; }
+    case 'funding': { const c = `US$${num1(D.capexM * (fx.finCost || 0), 0)}M`; return { fig: c, end: c, note: join('financing', late), brief: late }; }
+    case 'fiscal': { const p = (fx.royaltyProb || 0) * 100; return { fig: `${num1(p, 1)}%`, end: `${num1(p, 0)}%`, note: join(`chance of royalty +${fx.royaltyPts || 2} pts`, fx.stateProb ? `${num1(fx.stateProb * 100, 1)}% chance of a ${pct(fx.stateTo, 0)} state stake` : ''), brief: join(`chance of royalty +${fx.royaltyPts || 2} pts`, fx.stateProb ? 'or a state stake' : '') }; }
     case 'community': return { fig: `${num1(lost * 100, 2)}%`, end: `${num1(lost * 100, 1)}%`, note: join('output lost', late) };
-    default: { const r = pct(curRateFor(a) + (fx.crpMult || 0) * D.crp, 1); return { fig: r, end: r, note: D.crp > 0 ? 'discount rate' : 'no country premium: no effect' }; }
+    default: { const r = pct(curRateFor(a) + (fx.crpMult || 0) * D.crp, 1); return { fig: r, end: r, note: D.crp > 0 ? 'discount rate' : 'no country premium: no effect', brief: D.crp > 0 ? 'discount rate' : 'no country premium' }; }
   }
 }
+const CHEV = '<svg class="c-chev" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 1.8 6.7 5 3.5 8.2"/></svg>';
+const LEVEL_SHORT = { L: 'Low', M: 'Med', H: 'High' };
+const riskBrief = (f) => (f.brief != null ? f.brief : f.note);
+// One row a risk: what the setting gives this project, a Low / Medium / High switch, and the value it takes. The name opens
+// the row to its slider in quarter steps, with why it starts where it does and what would settle it.
 function risksHTML(a, an) {
   const lv = state.levels.custom;
   const changed = DIALS.filter((d) => levelNum(lv[d.id]) !== levelNum(a.dialDefaults[d.id].level)).length;
-  const head = '<div class="c-sl c-sl-head" aria-hidden="true"><span></span><span class="c-track"><span class="c-end">Low</span><span class="c-mid">Medium</span><span class="c-end">High</span></span><span class="c-sl-v">Value</span></div>';
   const rows = DIALS.map((d) => {
     const def = a.dialDefaults[d.id]; const x = levelNum(lv[d.id]); const b = an.bridge.find((r) => r.dial.id === d.id);
     const f = riskFigure(d, x, a); const [value, vCls] = worth(b.delta);
     const inert = d.id === 'political' && !(a.derived.crp > 0);   // it scales the country risk premium, and there is none
-    const tip = `<p><b>${esc(d.name)}</b>: ${esc(d.question)}</p><p>${LEVELS.map((L) => `${LEVEL_NAME[L]}: ${esc(d.levels[L].text)}`).join('<br>')}</p><p>The steps between blend two settings in a straight line.</p>
-      <p>Starts at ${levelName(levelNum(def.level))}: ${esc(def.reason)}</p>${def.question ? `<p><b>To settle it:</b> ${esc(def.question)}</p>` : ''}${d.id === 'capex' && BUILDS.length ? `<p>The three settings are the 25th, 50th and 75th percentiles of ${BUILD_Q.r.n} real builds. <button type="button" class="link-btn" data-go="comps#cmp-builds">Build outcomes</button></p>` : ''}`;
-    return sliderRow({ id: `rk-${d.id}`, item: `risk:${d.id}`, label: d.name, name: esc(d.short), info: info(`i-risk-${d.id}`, tip, `About ${d.name}`), fig: f.fig, note: f.note,
-      lo: riskFigure(d, 0, a).end, hi: riskFigure(d, 2, a).end, value, vCls,
-      input: `<input type="range" class="lvl ${LEVELS[Math.round(x)]}" id="lvl-${d.id}" min="0" max="2" step="0.25" value="${x}" data-role="level-slider" data-dial="${d.id}" aria-label="${esc(d.name)}, from low to high" aria-valuetext="${esc(`${levelName(x)}: ${f.fig} ${f.note}`)}"${inert ? ` disabled title="${esc(a.derived.juris.country)} has no country risk premium, so this setting changes nothing"` : ''}>` });
+    const off = inert ? ` disabled title="${esc(a.derived.juris.country)} has no country risk premium, so this setting changes nothing"` : '';
+    const tip = `<p><b>${esc(d.name)}</b>: ${esc(d.question)}</p><p>${LEVELS.map((L) => `${LEVEL_NAME[L]}: ${esc(d.levels[L].text)}`).join('<br>')}</p><p>Open the row for its slider: the steps between blend two settings in a straight line.</p>${d.id === 'capex' && BUILDS.length ? `<p>The three settings are the 25th, 50th and 75th percentiles of ${BUILD_Q.r.n} real builds. <button type="button" class="link-btn" data-go="comps#cmp-builds">Build outcomes</button></p>` : ''}`;
+    const open = state.open.has(`rk-${d.id}`); const q = Math.round(x * 4);   // the setting in quarter steps, 0 to 8
+    const seg = LEVELS.map((L, i) => `<input type="radio" name="lv-${d.id}" id="lv-${d.id}-${L}" value="${i}" data-role="level-pick" data-dial="${d.id}"${q === i * 4 ? ' checked' : ''}${off}><label for="lv-${d.id}-${L}" class="${L}">${LEVEL_SHORT[L]}</label>`).join('');
+    const slider = `<input type="range" class="lvl ${LEVELS[Math.round(x)]}" id="lvl-${d.id}" min="0" max="2" step="0.25" value="${x}" data-role="level-slider" data-dial="${d.id}" aria-label="${esc(d.name)}, from low to high in quarter steps" aria-valuetext="${esc(`${levelName(x)}: ${f.fig} ${f.note}`)}"${off}>`;
+    const big = Math.abs(b.delta) >= 0.05e6;
+    return `<tr class="c-rk-r" id="rk-${d.id}" role="row">
+      <th scope="row" role="rowheader"><span class="c-rk-n"><button type="button" class="c-rk-x" id="rk-x-${d.id}" data-rk="${d.id}" aria-expanded="${open}" aria-controls="rk-d-${d.id}">${CHEV}<span>${esc(d.short)}</span></button>${info(`i-risk-${d.id}`, tip, `About ${d.name}`)}</span></th>
+      <td class="c-rk-f" role="cell"><b id="rk-${d.id}-f">${esc(f.fig)}</b> <span class="muted" id="rk-${d.id}-n">${esc(riskBrief(f))}</span></td>
+      <td class="c-rk-s" role="cell"><span class="c-xpv" aria-hidden="true">${esc(levelName(x))}</span><fieldset class="seg c-lv3${q % 4 ? ` c-lvq q${q}` : ''}" data-xp-skip><legend class="sr-only">${esc(d.name)}: ${esc(levelName(x))}</legend>${seg}</fieldset></td>
+      <td class="n c-sl-v ${vCls}" id="rk-${d.id}-v" role="cell"${big ? ` data-n="${+(b.delta / 1e6).toFixed(3)}"` : ''}>${value}</td></tr>
+    <tr class="c-rk-d c-det" id="rk-d-${d.id}" role="row"${open ? '' : ' hidden'}><td colspan="4" role="cell"><div class="c-rk-dd">
+      <div class="c-track"><span class="c-end">${esc(riskFigure(d, 0, a).end)}</span>${slider}<span class="c-end">${esc(riskFigure(d, 2, a).end)}</span></div>
+      <p class="small"><b id="rk-${d.id}-dl">${esc(levelName(x))}</b>: <span id="rk-${d.id}-df">${esc(f.fig)}</span><span id="rk-${d.id}-dn">${f.note ? ` · ${esc(f.note)}` : ''}</span></p>
+      <p class="small muted">Starts at ${esc(levelName(levelNum(def.level)).toLowerCase())}: ${esc(def.reason)}${def.question ? ` <b>To settle it:</b> ${esc(def.question)}` : ''}</p>
+      <p class="small"><button type="button" class="link-btn" data-sens-item="risk:${d.id}">Chart and table across the range</button></p></div></td></tr>`;
   }).join('');
-  return `<section class="panel c-panel" aria-labelledby="risks-t"><div class="c-ph"><h2 id="risks-t">Risks${info('i-risks', '<p>Standard risk settings, from Low to High in quarter steps. Each changes one part of the model: an input, a delay, a chance of stoppage, or the discount rate. In bold: the figure it gives this project now; at the ends: the figure at Low and at High. Value: what it takes. The amounts add up to the gap between value before and after risks.</p>', 'About the risks')}</h2>${changed ? `<button type="button" class="link-btn" id="reset-risks" data-reset-all>Reset (${changed})</button>` : ''}</div>${head}${rows}</section>`;
+  const total = an.risk.npvAttr - an.base.npvAttr; const [tv, tc] = worth(total);
+  const foot = `<tfoot role="rowgroup"><tr class="c-rk-t" role="row"><th scope="row" role="rowheader">All risks</th><td class="c-rk-f" role="cell"><span class="muted">from ${esc(money(an.base.npvAttr))} to ${esc(money(an.risk.npvAttr))}</span></td><td role="cell"></td><td class="n c-sl-v ${tc}" role="cell" data-n="${+(total / 1e6).toFixed(3)}">${tv}</td></tr></tfoot>`;
+  const tip = '<p>Standard risk settings for this project: pick Low, Medium or High, or open a row for its slider in quarter steps. Each changes one part of the model: an input, a delay, a chance of stoppage, or the discount rate.</p><p><b>Figure</b>: what the setting gives this project now. <b>Value</b>: what it takes, worked out one after another in this order, so the amounts add up to the gap between value before and after risks. The value walk beside shows the same, biggest first.</p>';
+  return `<section class="panel c-panel" id="risks" aria-labelledby="risks-t"><div class="c-ph"><h2 id="risks-t">Risks${info('i-risks', tip, 'About the risks')}</h2>${changed ? `<button type="button" class="link-btn" id="reset-risks" data-reset-all>Reset (${changed})</button>` : ''}${xpBtn('risks', 'the risk table')}</div>
+    <div class="table-wrap c-rk-w"><table class="cmp c-rk" data-xp-name="Risks" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Risk</th><th scope="col" role="columnheader">Figure</th><th scope="col" role="columnheader">Setting</th><th scope="col" class="n" role="columnheader">Value</th></tr></thead>
+    <tbody role="rowgroup">${rows}</tbody>${foot}</table></div></section>`;
 }
 
 /* ---------- Case moves: move a driver, see the value ---------- */
@@ -3025,6 +3111,11 @@ const WHATIF = [
 const wiText = (w, v) => (v ? signed(v, w.unit) : '0');
 // Cases: a name and a set of case moves, kept in this browser. The base case moves nothing.
 const CASE_STORE = 'mre-cases-v1';
+// Two examples to start, until the first case is saved or deleted: illustrative moves, not forecasts.
+const EXAMPLE_CASES = [
+  { id: 'cxdown', name: 'Downside (example)', wi: { price: -20, capex: 20, opex: 10, recovery: 0, grade: 0, delay: 1 } },
+  { id: 'cxup', name: 'Upside (example)', wi: { price: 20, capex: 0, opex: 0, recovery: 0, grade: 0, delay: 0 } }
+];
 const sameMoves = (a, b) => WHATIF.every((w) => (a[w.k] || 0) === (b[w.k] || 0));
 function caseNow() {
   if (!WHATIF.some((w) => state.whatIf[w.k])) return { id: '', name: 'Base case' };
@@ -3033,7 +3124,9 @@ function caseNow() {
 }
 const caseMoves = (wi) => WHATIF.filter((w) => wi[w.k]).map((w) => `${w.label.toLowerCase()} ${wiText(w, wi[w.k])}`).join(', ');
 function loadCases() {
-  let a = null; try { a = JSON.parse(localStorage.getItem(CASE_STORE)); } catch (e) { /* storage unavailable */ }
+  let raw = null; try { raw = localStorage.getItem(CASE_STORE); } catch (e) { /* storage unavailable */ }
+  if (raw == null) { state.cases = EXAMPLE_CASES.map((c) => ({ ...c, wi: { ...c.wi } })); return; }
+  let a = null; try { a = JSON.parse(raw); } catch (e) { /* not ours */ }
   if (!Array.isArray(a)) return;
   state.cases = a.filter((c) => c && typeof c.id === 'string' && /^c[0-9a-z]{1,16}$/.test(c.id) && typeof c.name === 'string' && c.name.trim() && c.wi && typeof c.wi === 'object')
     .slice(0, 20).map((c) => ({ id: c.id, name: c.name.trim().slice(0, 40), wi: Object.fromEntries(WHATIF.map((w) => { const v = Number(c.wi[w.k]); return [w.k, isFinite(v) && v >= w.min && v <= w.max ? v : 0]; })) }));
@@ -3044,14 +3137,15 @@ function setCase(id) {
   const c = state.cases.find((x) => x.id === id); const was = caseNow();
   caseUndo = { ...state.whatIf };
   for (const w of WHATIF) state.whatIf[w.k] = c ? c.wi[w.k] || 0 : 0;
-  state.caseForm = false; rebuildCustom(); renderAll();
+  state.caseFrom = c ? c.id : null; state.caseForm = false; rebuildCustom(); renderAll();
   if (was.id === '~') showToast(`${esc(c ? c.name : 'Base case')}. The unsaved moves are gone. <button type="button" class="link-btn" data-case-undo>Undo</button>`);
 }
 function saveCase(name) {
   const nm = String(name || '').trim().slice(0, 40); if (!nm || !WHATIF.some((w) => state.whatIf[w.k])) return false;
   const same = state.cases.find((x) => x.name.toLowerCase() === nm.toLowerCase());
   const wi = Object.fromEntries(WHATIF.map((w) => [w.k, state.whatIf[w.k] || 0]));
-  if (same) same.wi = wi; else state.cases.push({ id: `c${Date.now().toString(36)}`, name: nm, wi });
+  const id = same ? same.id : `c${Date.now().toString(36)}`; if (same) same.wi = wi; else state.cases.push({ id, name: nm, wi });
+  state.caseFrom = id;
   state.cases = state.cases.slice(-20); state.caseForm = false; saveCases(); renderAll(true);
   showToast(`Saved ${esc(nm)}: ${esc(caseMoves(wi))}. Pick it from Case in the bar on any tab.`);
   return true;
@@ -3067,7 +3161,42 @@ function wiFigure(k, wi, a = depositAsset(state.dep, 'custom', { wi })) {
   if (k === 'delay') { const y = String(MODEL.firstYear + D.decision); return { fig: `build ${y}`, end: y }; }
   const r = pct(Math.max(0, state.rateBy.custom + (wi.rate || 0) / 100), 1); return { fig: `${r} real`, end: r };
 }
-function whatIfHTML(a, an) {
+// The cases side by side: the base case, each saved case and any unsaved moves. Every column is a full run with your inputs,
+// risk settings, deck and rate; the case in use is the value bar's own run.
+function caseRun(wi, cur) {
+  const an = ANALYSIS.custom;
+  if (cur) return { risk: an.risk, base: an.base, be: an.be };
+  const a = depositAsset(state.dep, 'custom', { wi });
+  const ctl = { ...ctlFor(a), deck: scaleDeck(baseDeckFor(a), 1 + (wi.price || 0) / 100), rate: Math.max(0, state.rateBy.custom + (wi.rate || 0) / 100) };
+  return { risk: runModel(a, { ...ctl, enabled: ALL_DIALS() }), base: runModel(a, { ...ctl, enabled: new Set() }), be: breakevenPrice(a, ctl) };
+}
+const cashLine = (r) => { let cum = 0; let pay = null; let low = 0; for (const y of r.years) { cum += y.attrFcf; if (pay == null && y.oz > 0 && cum >= 0) pay = y.year; if (cum < low) low = cum; } return { pay, low }; };
+function caseCols() {
+  const cn = caseNow(); const zero = Object.fromEntries(WHATIF.map((w) => [w.k, 0]));
+  const cols = [{ id: '', name: 'Base case', wi: zero }, ...state.cases.map((c) => ({ id: c.id, name: c.name, wi: c.wi }))];
+  if (cn.id === '~') cols.push({ id: '~', name: 'Unsaved case', wi: { ...zero, ...state.whatIf } });
+  for (const c of cols) { c.cur = c.id === cn.id; c.R = caseRun(c.wi, c.cur); c.C = cashLine(c.R.risk); c.ps = perShare(c.R.risk, c.R.base); }
+  return cols;
+}
+function casesHTML(a, an) {
+  const cols = caseCols(); const cn = caseNow(); const v0 = cols[0].R.risk.npvAttr; const listed = !!cols[0].ps;
+  const dash = '<span class="muted">–</span>';
+  const td = (c, html, n) => `<td class="n${c.cur ? ' c-cur' : ''}"${n != null && isFinite(n) ? ` data-n="${+n.toFixed(3)}"` : ''}>${html}</td>`;
+  const usd = (c, v) => td(c, esc(money(v)), v / 1e6);
+  const head = cols.map((c) => `<th scope="col" class="c-case-c${c.cur ? ' c-cur' : ''}">${c.id === '~' ? `<span class="c-case-n">${esc(c.name)}</span>`
+    : `<button type="button" class="c-case-n" id="case-use-${c.id || 'base'}" data-case-use="${esc(c.id)}" aria-pressed="${c.cur}"${c.cur ? '' : ` aria-label="Use ${esc(c.name)}"`}>${esc(c.name)}</button>`}${c.cur ? '<span class="c-case-tag" data-xp-skip>In use</span>' : ''}</th>`).join('');
+  const moves = WHATIF.map((w) => `<tr><th scope="row">${esc(w.label)}</th>${cols.map((c) => td(c, c.wi[w.k] ? esc(wiText(w, c.wi[w.k])) : dash)).join('')}</tr>`).join('');
+  const res = [
+    ['Risked NAV', (c) => usd(c, c.R.risk.npvAttr), 'strong c-case-top'],
+    ['Change from base', (c) => (c.id === '' ? td(c, dash) : td(c, esc(money(c.R.risk.npvAttr - v0, { plus: true })), (c.R.risk.npvAttr - v0) / 1e6))],
+    ['Unrisked NAV', (c) => usd(c, c.R.base.npvAttr)],
+    ['IRR, risked', (c) => td(c, esc(irrText(c.R.risk.irr)))],
+    ...(listed ? [['NAV a share', (c) => td(c, esc(c.ps.ps))], ['P/NAV', (c) => td(c, esc(c.ps.pnav))]] : []),
+    ['Breakeven price', (c) => td(c, esc(beText(c.R.be)))],
+    ['Payback', (c) => td(c, c.C.pay ? String(c.C.pay) : 'not reached')],
+    ['Peak funding', (c) => (c.C.low < 0 ? usd(c, -c.C.low) : td(c, dash))]
+  ].map(([l, f, cls]) => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${l}</th>${cols.map(f).join('')}</tr>`).join('');
+  // The editor: the six sliders, and saving, updating or deleting a case.
   const rows = WHATIF.map((w) => {
     const v = state.whatIf[w.k] || 0; const f = wiFigure(w.k, state.whatIf, a);
     const [value, vCls] = v ? worth(an.risk.npvAttr - valueWith({ ...state.whatIf, [w.k]: 0 })) : ['–', ''];   // what this one move is worth
@@ -3076,13 +3205,17 @@ function whatIfHTML(a, an) {
       lo: wiFigure(w.k, { ...state.whatIf, [w.k]: w.min }).end, hi: wiFigure(w.k, { ...state.whatIf, [w.k]: w.max }).end,
       input: `<input type="range" class="c-range" id="wi-${w.k}" min="${w.min}" max="${w.max}" step="${w.step}" value="${v}" data-role="wi" data-k="${w.k}" aria-valuetext="${wiText(w, v)}: ${f.fig}">` });
   }).join('');
-  const cn = caseNow(); const saved = state.cases.find((x) => x.id === cn.id);
-  const acts = cn.id === '~' ? (state.caseForm ? '' : '<button type="button" class="btn c-expand" id="case-save" data-case-save>Save as a case</button>')
-    : saved ? `<span class="small"><b>${esc(saved.name)}</b> · <button type="button" class="link-btn" data-case-del="${esc(saved.id)}">Delete case</button></span>` : '';
+  const saved = state.cases.find((x) => x.id === cn.id); const from = cn.id === '~' ? state.cases.find((x) => x.id === state.caseFrom) : null;
+  const acts = cn.id === '~' ? (state.caseForm ? '' : `<button type="button" class="btn c-expand" id="case-save" data-case-save>Save as a case</button>${from ? `<button type="button" class="btn" id="case-update" data-case-update="${esc(from.id)}">Update ${esc(from.name)}</button>` : ''}`)
+    : saved ? `<span class="small"><b>${esc(saved.name)}</b> · <button type="button" class="link-btn" data-case-del="${esc(saved.id)}">Delete case</button></span>` : '<span class="small muted">The base case moves nothing: move a slider to start a case.</span>';
   const form = cn.id === '~' && state.caseForm ? `<form class="c-case-f" id="case-form"><label for="case-name">Name this case</label><input type="text" id="case-name" maxlength="40" autocomplete="off" placeholder="Downside" required>
     <button type="submit" class="btn c-primary">Save</button><button type="button" class="btn" data-case-cancel>Cancel</button><span class="small muted c-case-m">${esc(caseMoves(state.whatIf))}</span></form>` : '';
-  return `<section class="panel c-panel" aria-labelledby="wi-t"><div class="c-ph"><h2 id="wi-t">Cases${info('i-wi', '<p>A case is a set of moves on top of your inputs: price, capex, opex, recovery, grade and a later start. The base case moves nothing. Move a driver to see the value change; your inputs stay as they are. In bold: the figure the model uses now; at the ends: the figure at each end of the slider. Value: what that one move is worth.</p><p>Save the moves under a name, such as Downside, and pick it from <b>Case</b> in the bar on any tab. Cases are kept in this browser and apply to any project. The discount rate and the price deck are set in the bar.</p>', 'About cases')}</h2>
-    <span class="c-case-a">${acts}${whatIfOn() ? '<button type="button" class="link-btn" id="reset-wi" data-wi-reset>Back to the base case</button>' : ''}</span></div>${form}${rows}</section>`;
+  const moved = caseMoves(state.whatIf);
+  const ed = `<details class="more c-fold c-case-ed" id="case-ed" data-open-id="sec-case-ed"${state.open.has('sec-case-ed') ? ' open' : ''}><summary>Edit the moves<span class="c-case-s">${esc(cn.name)}: ${esc(moved || 'none')}</span></summary>
+    <div class="c-case-a">${acts}${whatIfOn() ? '<button type="button" class="link-btn" id="reset-wi" data-wi-reset>Back to the base case</button>' : ''}</div>${form}${rows}</details>`;
+  const tip = '<p>A case is a set of moves on top of your inputs: price, capex, opex, recovery, grade and a later start. The base case moves nothing. Every column is a full run of the model with your risk settings, deck and rate. Pick a case’s name to use it; <b>Case</b> in the bar does the same on any tab.</p><p><b>Edit the moves</b> opens the sliders: in bold the figure the model uses now, at the ends the figure at each end, and what that one move is worth. Save the moves under a name. Cases are kept in this browser and apply to any project. The two examples are illustrative moves, not forecasts: change or delete them.</p>';
+  return `<section class="panel c-panel" id="cases" aria-labelledby="wi-t"><div class="c-ph"><h2 id="wi-t">Cases${info('i-wi', tip, 'About cases')}</h2>${xpBtn('cases', 'the case table')}</div>
+    <div class="table-wrap"><table class="cmp c-cases" data-xp-name="Cases"><thead><tr><th scope="col">Case</th>${head}</tr></thead><tbody>${moves}</tbody><tbody>${res}</tbody></table></div>${ed}</section>`;
 }
 // Value with extra moves on top of the current what-ifs.
 function wiValue(extra = {}, before = false, full = false) {
@@ -4117,12 +4250,18 @@ let panelSens = null;   // what the panel's tornado draws
 function sensHTML() {
   panelSens = inputSens(0.1); const more = panelSens.rows.length - 8;
   return `<section class="panel c-panel" id="sens" aria-labelledby="sens-t"><div class="c-ph"><h2 id="sens-t">Sensitivities${info('i-sens', '<p>Value after risks when each input moves 10% down and up on its own, the biggest first: red, value falls; blue, value rises. Years to construction moves by one year, later only.</p><p><b>Full view</b> has every input at ±10, 20 or 50%, any one sensitivity across its whole range, and two drivers at once, each with a table of the figures. The chart button on each risk and case move opens its own chart.</p>', 'About the sensitivities')}</h2><span class="c-ph-a"><button type="button" class="btn c-expand" data-sens-sheet>${ICON_EXPAND}Full view</button>${xpBtn('sens', 'the sensitivities chart')}</span></div>
-    <p class="small muted">Each input ±10%, biggest first${more > 0 ? `; ${more} more in the full view` : ''}.</p>${basisLine()}<div class="chart" id="sens-chart"></div></section>`;
+    <p class="small muted">Each input ±10%, biggest first<span id="sens-more">${more > 0 ? `; ${more} more in the full view` : ''}</span>.</p>${basisLine()}<div class="chart" id="sens-chart"></div></section>`;
 }
 function drawCharts() {
   drawDeal(); drawRange(); drawProfile(); drawDebt(); drawComps(); drawBuilds(); drawWalk(); drawCash();
   const el = document.getElementById('sens-chart'); if (!el || !el.getClientRects().length || !panelSens) return;
-  el.innerHTML = tornadoSVG({ base: panelSens.base, cases: panelSens.rows.slice(0, 8) }, el.clientWidth || 600);
+  const draw = (n) => { el.innerHTML = tornadoSVG({ base: panelSens.base, cases: panelSens.rows.slice(0, n) }, el.clientWidth || 600); };
+  draw(8);
+  // Beside a taller column the card stretches: the next-biggest inputs fill it, rather than a gap.
+  const card = el.closest('.panel'); const slack = card ? card.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom - parseFloat(getComputedStyle(card).paddingBottom || 0) : 0;
+  const extra = Math.max(0, Math.min(panelSens.rows.length - 8, Math.floor((slack - 4) / 30)));
+  if (extra) draw(8 + extra);
+  const m = document.getElementById('sens-more'); const more = panelSens.rows.length - 8 - extra; if (m) m.textContent = more > 0 ? `; ${more} more in the full view` : '';
 }
 
 /* ---------- Downloads: a CSV of everything, an Excel workbook with live formulas, a one-page PDF memo ---------- */
@@ -4614,7 +4753,7 @@ const overviewHTML = (a, an) => `<div class="c-col">${dealHTML(a, an)}</div><div
 function renderTinker() {
   const a = assetById('custom'); const an = ANALYSIS.custom;
   if (an.pending) { const p = pendingHTML(an); morph($('#tinker'), p); morph($('#overview'), p); dealChart = null; walkChart = null; cashChart = null; gridNow = null; morph($('#comps'), compsHTML(a, an)); return; }
-  morph($('#tinker'), `<div class="c-dcf2">${risksHTML(a, an)}<div class="c-col">${whatIfHTML(a, an)}${sensHTML()}</div></div><div class="c-dcf2 c-dcf-b">${walkHTML(a, an)}${gridHTML()}</div>${profileHTML(a, an)}${debtHTML(a, an)}${cashHTML(a, an)}`);   // the sensitivities sit under the cases; the walk and the table under both
+  morph($('#tinker'), `<div class="c-dcf2"><div class="c-col">${risksHTML(a, an)}${walkHTML(a, an)}</div><div class="c-col">${casesHTML(a, an)}${sensHTML()}</div></div>${gridHTML()}${profileHTML(a, an)}${debtHTML(a, an)}${cashHTML(a, an)}`);   // risks and what they take on the left; cases and sensitivities on the right; the two-driver table across both
   morph($('#overview'), overviewHTML(a, an));
   morph($('#comps'), compsHTML(a, an));
 }
@@ -5392,10 +5531,15 @@ function runChecks() {
     const fH = runModel(C, { ...ctlC, levels: lvH, enabled: ALL_DIALS() }).npvAttr; const fL = runModel(C, { ...ctlC, levels: lvL, enabled: ALL_DIALS() }).npvAttr;
     const ctlT = ctlFor(T); const tH = runModel(T, { ...ctlT, levels: { ...ctlT.levels, funding: 'H' }, enabled: ALL_DIALS() }).npvAttr; const tL = runModel(T, { ...ctlT, levels: { ...ctlT.levels, funding: 'L' }, enabled: ALL_DIALS() }).npvAttr;
     add('Funding takes value from deposits and none from operating mines', fH < fL && Math.abs(tH - tL) < 1, `Your project: High ${money(fH)} vs Low ${money(fL)}; Tongon unchanged (${money(tH)})`);
-    const low = { ...ctlC, enabled: new Set(), flatPrice: 500 };
-    const withFlex = runModel(C, low); const noFlex = runModel(C, { ...low, flex: false });
-    add('A mine that loses cash closes rather than mining at a loss', withFlex.npvAttr >= noFlex.npvAttr && !!withFlex.flex,
-      `At US$500/t: ${money(withFlex.npvAttr)} with the option to close (${withFlex.flex ? 'closes ' + withFlex.flex.closedFrom : 'no stop'}), ${money(noFlex.npvAttr)} without`);
+    // Half the price at which the project's best year breaks even, so every year loses cash; a by-product credit that pays
+    // the running costs on its own is taken off, since no main-metal price would then make the mine lose cash.
+    const bestM = (A, p) => Math.max(...runCore(A, { ...ctlC, enabled: new Set(), flatPrice: p }).years.filter((y) => !y.release && y.ore > 0).map((y) => y.ebitda - y.sustaining));
+    const noBy = bestM(C, 0) >= 0 && C.resolved.byproductPerUnit > 0; const CL = noBy ? depositAsset({ ...state.dep, byproduct: 0 }, 'custom', { wi: state.whatIf }) : C;
+    let pLo = 0; let pHi = Math.max(1, myDeck().flat) * 4; for (let i = 0; i < 40; i++) { const m = (pLo + pHi) / 2; if (bestM(CL, m) < 0) pLo = m; else pHi = m; }
+    const pLoss = pLo / 2; const low = { ...ctlC, enabled: new Set(), flatPrice: pLoss };
+    const withFlex = runModel(CL, low); const noFlex = runModel(CL, { ...low, flex: false });
+    add('A mine that loses cash closes rather than mining at a loss', bestM(CL, 0) < 0 && withFlex.npvAttr >= noFlex.npvAttr && !!withFlex.flex,
+      `At ${fmtPrice(pLoss)} (half the price at which its best year breaks even${noBy ? '; by-product credit off, as it pays the running costs alone' : ''}): ${money(withFlex.npvAttr)} with the option to close (${withFlex.flex ? 'closes ' + withFlex.flex.closedFrom : 'no stop'}), ${money(noFlex.npvAttr)} without`);
     add('After risks ≤ before risks', anC.risk.npvAttr <= anC.base.npvAttr + 1, `${money(anC.risk.npvAttr)} ≤ ${money(anC.base.npvAttr)}`);
     const pc = sensSeries('in:price').pts; const mono = pc.every((q, i) => i === 0 || (q.r >= pc[i - 1].r - 1 && q.b >= pc[i - 1].b - 1));
     add('Value rises with the price', mono, `${money(pc[0].r)} at −50% to ${money(pc[pc.length - 1].r)} at +50%`);
@@ -5444,13 +5588,16 @@ function runChecks() {
     const qs = sliceTax([{ upTo: 0.35, rate: 0.16 }, { upTo: 0.50, rate: 0.22 }, { upTo: null, rate: 0.28 }], 0.60);
     add('Quebec’s mining tax charges each slice of the margin its own rate', Math.abs(qs - (0.35 * 0.16 + 0.15 * 0.22 + 0.10 * 0.28)) < 1e-12, `a 60% margin pays ${pct(qs, 1)} of revenue (${pct(qs / 0.60, 1)} of profit)`);
     const A = assetById('custom'); const ctlA = { ...ctlFor(A), enabled: new Set() };
-    const with10 = { ...A, fiscal: { ...A.fiscal, miningTaxes: [{ name: 'test', rate: 0.10 }] } };
+    const with10 = { ...A, fiscal: { ...A.fiscal, miningTaxes: [...(A.fiscal.miningTaxes || []), { name: 'test', rate: 0.10 }] } };   // on top of the project's own
     const r0 = runModel(A, ctlA); const r1 = runModel(with10, ctlA);
-    const t0 = sum(r0.years, (y) => y.tax); const t1 = sum(r1.years, (y) => y.tax); const m1 = sum(r1.years, (y) => y.miningTax);
-    add('A 10% mining tax on profit cuts value, and is deducted for income tax', r1.npvAttr < r0.npvAttr && m1 > 0 && t1 < t0, `${money(r0.npvAttr)} to ${money(r1.npvAttr)}; income tax ${money(t0)} to ${money(t1)}`);
+    const t0 = sum(r0.years, (y) => y.tax); const t1 = sum(r1.years, (y) => y.tax); const m0 = sum(r0.years, (y) => y.miningTax || 0); const m1 = sum(r1.years, (y) => y.miningTax || 0);
+    add('A 10% mining tax on profit cuts value, and is deducted for income tax', r1.npvAttr < r0.npvAttr && m1 > m0 && t1 < t0, `added to the project’s own: ${money(r0.npvAttr)} to ${money(r1.npvAttr)}; mining taxes ${money(m0)} to ${money(m1)}; income tax ${money(t0)} to ${money(t1)}`);
     const rb = runModel({ ...A, fiscal: { ...A.fiscal, miningTaxes: [{ name: 'BC', kind: 'bc' }] } }, ctlA);
-    const y1 = rb.years.find((y) => y.oz > 0);
-    add('British Columbia: 2% of net current proceeds until capital is recovered', y1 && Math.abs(y1.miningTax - 0.02 * Math.max(0, y1.ebitda)) < 1, y1 ? `first year: ${money(y1.miningTax)} on EBITDA ${money(y1.ebitda)}` : 'no production');
+    let cumB = -(A.fiscal.lossCarryForward ? (A.fiscal.openingLosses || 0) : 0); let y1 = null; let befB = 0;
+    for (const y of rb.years) { befB = cumB; cumB += y.ebitda - y.capex; if (y.oz > 0) { y1 = y; break; } }
+    const owed = cumB <= 0; const wantB = y1 ? (owed ? 0.02 * Math.max(0, y1.ebitda) : 0.13 * Math.max(0, cumB - Math.max(0, befB))) : 0;
+    add('British Columbia: 2% of net current proceeds until capital is recovered, then 13%', y1 && Math.abs(y1.miningTax - wantB) < 1,
+      y1 ? `first year: ${money(y1.miningTax)} on EBITDA ${money(y1.ebitda)}, ${owed ? '2%: capital still owed' : `capital recovered in the year: 13% of the ${money(cumB - Math.max(0, befB))} past it`}` : 'no production');
     const q = quartiles([1, 2, 3, 4, 5]);
     add('Quartiles of the market multiples', q.q1 === 2 && q.median === 3 && q.q3 === 4, `1–5: ${q.q1}, ${q.median}, ${q.q3}`);
     // Early grade: the first years run richer and the plan's metal is unchanged; an early grade holding more metal than the plan is ignored.
@@ -5646,8 +5793,9 @@ function runChecks() {
         const k2 = dealInputs(state.dep);
         add('The loan is the debt share of the funding gap', Math.abs(plan.amount - fundingGap(A2, k2) * k2.gear) < 1, `${money(plan.amount)} = ${pct(k2.gear, 0)} of ${money(fundingGap(A2, k2))}`);
       }
-      const shut = plan && debtTest(runModel(A2, { ...ctlFor(A2), flatPrice: 0, enabled: ALL_DIALS() }), plan);
-      add('A mine that never pays to run counts as a loan not repaid', !plan || (shut && shut.closed && shut.unpaid === plan.amount), shut ? `at a price of zero: ${shut.closed ? 'the mine does not run' : 'it runs'}` : 'no loan');
+      const A2z = A2.resolved.byproductPerUnit > 0 ? depositAsset({ ...state.dep, byproduct: 0 }, 'custom', { wi: state.whatIf }) : A2;   // a by-product credit alone can pay the running costs
+      const shut = plan && debtTest(runModel(A2z, { ...ctlFor(A2z), flatPrice: 0, enabled: ALL_DIALS() }), plan);
+      add('A mine that never pays to run counts as a loan not repaid', !plan || (shut && shut.closed && shut.unpaid === plan.amount), shut ? `at a price of zero${A2z !== A2 ? ' and no by-product credit' : ''}: ${shut.closed ? 'the mine does not run' : 'it runs'}` : 'no loan');
     }
     state.dep = keep; rebuildCustom(); Object.assign(state.levels.custom, keepLv);
   }
@@ -5757,10 +5905,11 @@ function runChecks() {
     const rowsOk = fieldRow('otherPerT', gd, Dg) === '' && fieldRow('otherPerT', g5, Dg5) !== '' && fieldRow('otherPerT', li, depositDerived(li)) !== '' && /Refining, transport and selling/.test(fieldRow('refining', gd, Dg));
     const sumG = SECTIONS.find((x) => x.id === 'logistics').sum(g5, Dg5);
     add('Gold sells on one line: refining, transport and selling', rowsOk && sumG === `US$${num1(Dg.refining + 5, 1)}/oz to refine and sell`, `other costs hidden at 0, shown when set; with US$5/oz more: ${sumG}`);
-    const Ao = depositAsset({ ...state.dep, otherPerT: 5 }, 'custom', {}); const An = depositAsset({ ...state.dep, otherPerT: 0 }, 'custom', {});
-    const ctlO = { ...ctlFor(Ao), enabled: new Set() }; const ro = runModel(Ao, ctlO); const rn = runModel(An, ctlO);
+    const oT = +(Math.max(1e-4, myDeck().flat) * 0.01).toPrecision(2);   // 1% of the long-term price, per unit sold
+    const Ao = depositAsset({ ...state.dep, otherPerT: oT }, 'custom', {}); const An = depositAsset({ ...state.dep, otherPerT: 0 }, 'custom', {});
+    const ctlO = { ...ctlFor(Ao), enabled: new Set(), flex: false }; const ro = runModel(Ao, ctlO); const rn = runModel(An, ctlO);
     const ebitdaOk = ro.years.every((y) => Math.abs(y.revenue + (y.byproduct || 0) - (y.stream || 0) - y.royalties - y.site - y.corporate - y.exploration - y.logistics - y.freight - y.other - y.ebitda) < 1);
-    add('The cash table shows other costs when there are any, so its lines add up to EBITDA', /Other costs/.test(cashTable(Ao, ro)) && !/Other costs/.test(cashTable(An, rn)) && ebitdaOk, ebitdaOk ? 'revenue less every cost line equals EBITDA in every year' : 'the lines do not add up');
+    add('The cash table shows other costs when there are any, so its lines add up to EBITDA', /Other costs/.test(cashTable(Ao, ro)) && !/Other costs/.test(cashTable(An, rn)) && ebitdaOk, ebitdaOk ? `with other costs of ${fmtPrice(oT)} sold: revenue less every cost line equals EBITDA in every year` : 'the lines do not add up');
   }
   // The value bar, cases, the basis line, the sensitivity picker, the football field, the folds and the comps rows
   group = 'Value bar, cases, basis and the football field';
@@ -5881,10 +6030,23 @@ function setTab(id, o = {}) {
   if (o.focus) document.getElementById(`tab-${id}`).focus();
 }
 // Open the tab that holds an element, for a field or a section you are sent to.
-function showTabFor(el) { const p = el && el.closest ? el.closest('[role="tabpanel"]') : null; if (p && p.hidden) setTab(p.id.slice(6), { keepScroll: true }); }
+// A risk's slider sits in its row's fold: open the row.
+function openRiskRow(el) {
+  const rd = el && el.closest ? el.closest('tr.c-rk-d') : null; if (!rd || !rd.hidden) return;
+  const id = rd.id.slice(5); state.open.add(`rk-${id}`); rd.hidden = false; const x = document.getElementById(`rk-x-${id}`); if (x) x.setAttribute('aria-expanded', 'true');
+}
+// Bring an element within reach: its tab, then the risk row and folds it sits in.
+function showTabFor(el) {
+  const p = el && el.closest ? el.closest('[role="tabpanel"]') : null; if (p && p.hidden) setTab(p.id.slice(6), { keepScroll: true });
+  if (!el || !el.closest) return;
+  openRiskRow(el);
+  const own = el.closest('summary');   // a fold's own heading leaves that fold as it is
+  for (let d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) if (!d.open && !(own && own.parentElement === d)) { d.open = true; if (d.dataset.openId) state.open.add(d.dataset.openId); }
+}
 function go(target) {
   const [tab, anchor] = target.split('#'); setTab(tab);
   const el = anchor && document.getElementById(anchor);
+  openRiskRow(el);
   if (el) { for (let d = el.tagName === 'DETAILS' ? el : el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true; el.scrollIntoView({ block: el.matches('input, select') ? 'center' : 'start' }); if (el.matches('input, select')) el.focus({ preventScroll: true }); }
 }
 // Chart dots show a tooltip on hover or tap; the table under each chart holds the same figures for the keyboard and screen readers.
@@ -5969,8 +6131,8 @@ document.addEventListener('input', (e) => {
   if (ds.role === 'level-slider') {   // the figure follows the thumb; the model reruns when it settles
     const x = Number(t.value); const f = riskFigure(DIALS.find((d) => d.id === ds.dial), x, assetById('custom'));
     t.classList.remove('L', 'M', 'H'); t.classList.add(LEVELS[Math.round(x)]); t.setAttribute('aria-valuetext', `${levelName(x)}: ${f.fig} ${f.note}`);
-    const b = document.getElementById(`rk-${ds.dial}-f`); if (b) b.textContent = f.fig;
-    const n = document.getElementById(`rk-${ds.dial}-n`); if (n) n.textContent = f.note;
+    const set = (k, v) => { const el = document.getElementById(`rk-${ds.dial}-${k}`); if (el) el.textContent = v; };
+    set('f', f.fig); set('n', riskBrief(f)); set('df', f.fig); set('dn', f.note ? ` · ${f.note}` : ''); set('dl', levelName(x));
   } else if (ds.role === 'wi') {
     const w = WHATIF.find((x) => x.k === ds.k); const v = Number(t.value); state.whatIf[ds.k] = v;
     const n = document.getElementById(`wi-${ds.k}-n`); if (n) n.textContent = v ? wiText(w, v) : '';
@@ -5985,7 +6147,7 @@ document.addEventListener('input', (e) => {
 });
 document.addEventListener('change', (e) => {
   const t = e.target; const ds = t.dataset || {}; const role = ds.role;
-  if (role === 'level-slider') { state.levels.custom[ds.dial] = Number(t.value); renderAll(); return; }
+  if (role === 'level-slider' || role === 'level-pick') { state.levels.custom[ds.dial] = Number(t.value); renderAll(); return; }
   if (role === 'sheet-view') { openSensSheet(t.value); return; }
   if (role === 'sheet-move') { openSensSheet('all', Number(t.value)); return; }
   if (role === 'sheet-item') { openSensSheet('one', state.sheet.move, t.value); return; }
@@ -6027,6 +6189,16 @@ document.addEventListener('click', (e) => {
   if (el.dataset.tab) { setTab(el.dataset.tab); return; }
   if (el.dataset.next) { tabScroll[el.dataset.next] = 0; setTab(el.dataset.next, { focus: true }); return; }   // the step buttons at the foot of each tab open the next at its top
   if (el.dataset.go) { go(el.dataset.go); return; }
+  if (el.dataset.rk) {   // a risk's row opens to its slider
+    const id = el.dataset.rk; const k = `rk-${id}`; const open = !state.open.has(k); if (open) state.open.add(k); else state.open.delete(k);
+    el.setAttribute('aria-expanded', String(open)); const d = document.getElementById(`rk-d-${id}`); if (d) d.hidden = !open; return;
+  }
+  if (el.hasAttribute('data-case-use')) { if (el.getAttribute('aria-pressed') !== 'true') setCase(el.dataset.caseUse); return; }
+  if (el.dataset.caseUpdate) {
+    const c = state.cases.find((x) => x.id === el.dataset.caseUpdate); if (!c) return;
+    c.wi = Object.fromEntries(WHATIF.map((w) => [w.k, state.whatIf[w.k] || 0])); state.caseFrom = c.id; saveCases(); renderAll(true);
+    showToast(`Updated ${esc(c.name)}: ${esc(caseMoves(c.wi))}.`); const b = document.getElementById(`case-use-${c.id}`); if (b) b.focus({ preventScroll: true }); return;
+  }
   if (el.hasAttribute('data-cmp-add')) { openCompForm(null, 'add'); return; }
   if (el.dataset.cmpEdit) { const r = compRowsNow().find((x) => x.id === el.dataset.cmpEdit); if (r) openCompForm(r, 'edit'); return; }
   if (el.dataset.cmpUpd) { const r = COMPS.find((x) => x.id === el.dataset.cmpUpd); if (r) openCompForm(r, 'update'); return; }
