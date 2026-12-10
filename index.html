@@ -2053,15 +2053,15 @@ function liAssumptions() {
     { label: 'Capex phasing', value: '1-year build 100%; 1.5 years 67/33; 2 years 40/60; 2.5 years 40/40/20; 3 years 25/45/30; 4 years 10/17/39/34', note: 'Share of initial capex spent in each calendar year of construction. Production starts when the build ends; a half-year build starts production mid-year.' },
     { label: 'Slow ramp-up', value: '50% of nameplate in year 1, 75% in year 2', note: 'An option; studies enter their own ramp-up.' },
     { label: 'Fixed costs in ramp-up', value: 'When blank, none: site costs move with the tonnes in ramp-up years', note: 'Enter a share to charge it on the tonnes of the rate the plan then reaches in each ramp-up year: the first years below 95% of that rate, at most three.' },
-    { label: 'Blank inputs', value: 'The median of the published studies in the Data table', note: 'Recovery and processing cost follow the process route; whole-ore flotation takes the DMS + flotation plants’ figures, since no study here uses it. Grey numbers in the inputs are these values.' },
+    { label: 'Blank inputs', value: 'The median of the published studies in the Data table', note: 'Recovery and processing cost follow the process route; whole-ore flotation takes the DMS + flotation plants’ figures, since no study in the table uses it (the Kathleen Valley example enters its own). Grey numbers in the inputs are these values.' },
     { label: 'Years until construction', value: 'One year when left blank, in whole years', note: 'Enter your own from the permitting timetable. To start within a year, enter capex by year and set the first production in quarters.' },
     { label: 'Capex by year', value: 'Development, the part of it committed, expansion and sustaining, a row a year from the valuation date', note: 'The Capex risk moves development and expansion but not the committed part; the Funding risk’s financing costs fall on development, committed or not. A sustaining figure replaces the rate per unit in a producing year. Spending before the valuation date is sunk: what is left to deduct for tax goes in Opening tax base, depreciated with new capex.' },
     { label: 'Your own deck', value: 'A price a year from the valuation date; a blank year takes the year before', note: 'After your last year the price stays at your last, unless you set a long-term price. A case’s price move scales every year.' },
     { label: 'Rail, conveyor and barge', value: 'No benchmark rate yet', note: 'A leg without a rate counts as zero.' },
     { label: 'Fiscal presets', value: 'Lithium: WA, NT, Ghana, Mali (pre-2023 terms) and Quebec. Gold: WA, NSW, Ghana, Côte d’Ivoire, Senegal (2016 code and the 2003 convention), Guinea, Ontario, Quebec, British Columbia, Nevada, Ecuador, Chile and Peru. Copper: Ontario, Quebec, British Columbia, Nevada, Ecuador, Chile and Peru', note: 'NT uses its 2.5% of gross floor. Any other country: Damodaran’s corporate tax rate, and you enter the royalty. Free carry and withholding tax sit under Fiscal, in their own fold.' },
     { label: 'State free carry', value: 'Takes its share of positive cash flows and funds nothing', note: 'Negative cash flows fall entirely on the owner.' },
-    { label: 'Currency', value: 'Each study converted to US$ at its own FX assumption', note: 'Manna 0.67, Finniss 2021 0.70, Shaakichiuwaanaan 0.76 US$ per local unit.' },
-    { label: 'Tax losses', value: 'Carried forward without limit', note: 'A study’s stated opening losses are used where given (Finniss 2021: US$52.7M).' },
+    { label: 'Currency', value: 'Each study converted to US$ at its own FX assumption', note: 'Manna 0.67, Finniss 2021 0.70, Kathleen Valley 0.73, Shaakichiuwaanaan 0.76 US$ per local unit.' },
+    { label: 'Tax losses', value: 'Carried forward without limit', note: 'A study’s stated opening losses are used where given (Finniss 2021: US$52.7M; Kathleen Valley: US$40.2M).' },
     { label: 'Where the risks start', value: 'Rules such as 5% and 20% Inferred, a 12:1 strip ratio, an 800 km haul and the country risk premium', note: 'A risk the inputs say nothing about starts at Medium; capex taken from the typical value starts at High. Estimates: check them against real outcomes.' },
     { label: 'Most you could pay', value: 'The value after risks: expected cash flows at your real rate plus the country premium', note: 'Not combined with a hurdle, which would count the risks twice.' },
     { label: 'Escalation', value: 'Costs from studies dated 2024 or earlier are brought to November 2025 prices, just before 1 January 2026, the default valuation date, with US CPI-U', note: '2020 ×1.252, 2021 ×1.196, 2023 ×1.064, 2024 ×1.033: each study year’s BLS annual average to the November 2025 index (324.122). A study you load as your project comes to the same prices; prices, freight and by-product credits are not escalated. Studies from 2025 on stay in their own dollars, within about 2%. CPI is a floor: mining costs rose faster (Finniss capex doubled from 2021 to 2025).' },
@@ -2290,11 +2290,11 @@ function unitsPerTOre(c, grade, recovery, concGrade, payability) {
 }
 
 // How far a loaded study's capex can move and still count as the study's estimate: the accuracy range the study states, with
-// its page (data/studies: Manna DFS p9, Ewoyaa DFS p41, Diamba Sud FS p246, Cariboo FS p562, Cascabel PFS p283, Copperwood FS
-// p413). A study that states none (Bankan, Finniss 2021) takes its class's usual range among those that do: feasibility ±15%
-// (the median of the five feasibility studies above), pre-feasibility ±25% (Cascabel, AACE Class 4) and scoping ±30% (the
+// its page (data/studies: Manna DFS p9, Ewoyaa DFS p41, Kathleen Valley DFS p33, Diamba Sud FS p246, Cariboo FS p562, Cascabel PFS
+// p283, Copperwood FS p413). A study that states none (Bankan, Finniss 2021) takes its class's usual range among those that do: feasibility
+// ±15% (the median of the six feasibility studies above), pre-feasibility ±25% (Cascabel, AACE Class 4) and scoping ±30% (the
 // Shaakichiuwaanaan PEA's ±25–30% and Finniss's Carlton ±30%). Beyond it, the capex is your own number.
-const CAPEX_ACC = { 'ex-manna': [-0.15, 0.15, '9'], 'ex-ewoyaa': [-0.15, 0.15, '41'], 'ex-diamba': [-0.15, 0.15, '246'], 'ex-cariboo': [-0.20, 0.30, '562'],
+const CAPEX_ACC = { 'ex-manna': [-0.15, 0.15, '9'], 'ex-ewoyaa': [-0.15, 0.15, '41'], 'ex-kathleen': [-0.15, 0.15, '33'], 'ex-diamba': [-0.15, 0.15, '246'], 'ex-cariboo': [-0.20, 0.30, '562'],
   'ex-cascabel': [-0.25, 0.25, '283'], 'ex-copperwood': [-0.10, 0.15, '413'] };
 const CAPEX_ACC_CLASS = { fs: [-0.15, 0.15], pfs: [-0.25, 0.25], scoping: [-0.30, 0.30] };
 function capexBand(d) {
@@ -2383,7 +2383,7 @@ function depositAsset(d, id, opts = {}) {
   };
 }
 
-// Three studies, in US$ at each study's own FX. Each keeps its published NPV so the calculator can be checked against it.
+// Four studies, in US$ at each study's own FX. Each keeps its published NPV so the calculator can be checked against it.
 const LI_EXAMPLES = [
   { id: 'ex-manna', year: 2025,
     // Global Lithium (GL1) on 23 Nov 2026, via web search: A$0.955 a share (Yahoo Finance), 277.49M shares (Morningstar), A$26.2M cash and no debt
@@ -2421,7 +2421,24 @@ const LI_EXAMPLES = [
       royalty: 4.8, royaltyName: 'LRC 2.5% + NT royalty (derived from the study’s US$36/t)', royaltyBase: 'gross', tax: 30, freeCarry: 0, openingLosses: 52.7,
       power: 'diesel', permits: 'progress', operator: 'none', capex: 62.2, capexBasis: 'fs', sustaining: 40.5, closure: 5.6, decisionYears: 0, buildYears: 1, ramp: 'study',
       deck: 'req', deckOverride: { byProdYear: [761, 708, 806, 872, 811, 787, 771, 723, 726], flat: 726, desc: 'Study deck (Roskill Apr 2021, SC6 CIF China, real): US$761 to US$726', source: 'Finniss DFS 2021, p38' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
-    study: { label: 'Finniss DFS (Jul 2021)', npv: 170e6 * 0.70, irr: 0.471, rate: 0.08, npvText: 'post-tax NPV8 A$170M = US$119M at 0.70, IRR 47.1% (p2)' } }
+    study: { label: 'Finniss DFS (Jul 2021)', npv: 170e6 * 0.70, irr: 0.471, rate: 0.08, npvText: 'post-tax NPV8 A$170M = US$119M at 0.70, IRR 47.1% (p2)' } },
+  { id: 'ex-kathleen', year: 2021, d: {
+      // Liontown, Kathleen Valley DFS (11 Nov 2021, data/studies/S01b.json), at the study's A$1 = US$0.73 (p12). Year-by-year plan for calendar 2024-2046, read by
+      // measuring Figure 8 (ore processed, p23) and Figure 9 (SC6 produced and feed grade, p23): 82.8 Mt at 1.30% and 13.98 Mt of SC6, as the study's 82.7 Mt, 1.30% and
+      // A$26.66B of revenue imply. Each year's recovery is its SC6 x 6% / (ore x grade): 78.1% over the life (78%, p12). Open-pit ore is processed in 2024 and part of
+      // 2025 (Figure 8), the rest is underground. Mining A$28/t of open-pit ore (over 1 + the 6.8 strip, per tonne moved) and A$45/t underground (p12); processing and
+      // G&A US$93 and US$37 per tonne of SC6 (Table 12, p34) x 13.98 Mt SC6 / 82.7 Mt ore. Sustaining A$449M and the 4 Mtpa expansion A$65.6M (Tables 10 and 11, p33)
+      // as US$26.9 per tonne of SC6, as Cascabel carries its expansion. Royalties: WA 5%, private 2% and the Tjiwarl royalty (p63) at the study's US$106/t over the
+      // life (p11). The study gives no closure cost, so the typical applies. NPV at FID (Q2 2022, p12), first production H1 2024 (Table 16, p38): an 18-month build.
+      sched: [[2.2, 1.2, 72.9, null, 0], [2.49, 1.36, 78, null, 58], [2.42, 1.59, 80.4, null, 100], [2.48, 1.64, 80.1, null, 100], [2.53, 1.63, 79.4, null, 100], [3.73, 1.39, 78.9, null, 100], [4, 1.4, 79.3, null, 100], [4, 1.35, 78.2, null, 100], [4, 1.33, 78.5, null, 100], [4, 1.25, 77.5, null, 100], [4, 1.25, 78.2, null, 100], [4, 1.32, 78.8, null, 100], [4, 1.31, 78.7, null, 100], [4, 1.24, 77.8, null, 100], [4, 1.23, 77.7, null, 100], [4, 1.31, 78.4, null, 100], [4, 1.36, 78.6, null, 100], [4, 1.31, 77.8, null, 100], [4, 1.15, 76.6, null, 100], [4, 1.13, 76.9, null, 100], [4, 1.14, 76.6, null, 100], [4, 1.12, 76.8, null, 100], [2.97, 1.16, 75.2, null, 100]],
+      name: 'Kathleen Valley (WA): DFS inputs', juris: 'AU-WA', mea: { mt: 20, g: 1.3 }, ind: { mt: 109, g: 1.4 }, inf: { mt: 27, g: 1.3 }, includeInferred: true,
+      method: 'opug', ugShare: 96.1, strip: 6.8, planMt: 82.7, planGrade: 1.30, inferredShare: 17.2, rate: 4, miningOp: 2.62, miningUg: 32.85,
+      route: 'wof', testwork: 'pilot', recovery: 78, concGrade: 6.0, processing: 15.72, ga: 6.26, byproduct: 47,
+      plantMode: 'own', legs: [{ mode: 'truck', km: 0, rate: null }], port: 55, freight: 30, infraCapex: 0,
+      royalty: 7.37, royaltyName: 'WA state 5% + private 2% + Tjiwarl native-title royalty (derived from the study’s US$106/t)', royaltyBase: 'fob', tax: 30, freeCarry: 0, openingLosses: 40.2,
+      permits: 'progress', operator: 'none', capex: 344.9, capexBasis: 'fs', sustaining: 26.9, closure: null, decisionYears: 0, buildYears: 1.5, ramp: 'study',
+      deck: 'req', deckOverride: { byProdYear: [1135, 1164, 1189, 1257, 1239, 1300, 1363, 1427, 1431, 1455, 1458, 1464, 1480, 1486, 1497, 1500, 1513, 1511, 1511, 1511, 1511, 1511, 1511], flat: 1511, desc: 'Study deck (Roskill Nov 2021, SC6 CIF China, real): US$1,135 rising to US$1,511', source: 'Kathleen Valley DFS, p13' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
+    study: { label: 'Kathleen Valley DFS (Nov 2021)', npv: 4.2e9 * 0.73, irr: 0.57, rate: 0.08, npvText: 'post-tax NPV8 A$4.2B = US$3.07B at 0.73, IRR 57% (p11)' } }
 ];
 
 // Gold and copper studies, from the uploaded reports (data/studies/G02.json, G03.json, G07.json and C07.json; pages are the report's own).
@@ -2554,6 +2571,7 @@ const STUDY_PAGES = {
   'ex-manna': { capex: '81', recovery: '44', strip: '63', miningOp: '9', miningUg: '9', processing: '9', ga: '9', freight: '84', royalty: '83', sustaining: '83', closure: '83', planMt: '68', planGrade: '68' },
   'ex-ewoyaa': { capex: '41', recovery: '4', strip: '4', miningOp: '38', processing: '38', ga: '21', freight: '44', tax: '43', sustaining: '21', closure: '42', planGrade: '4', rate: '4' },
   'ex-finniss': { capex: '32', recovery: '2', strip: '23', processing: '34', ga: '34', freight: '38', royalty: '34, 36', tax: '36', sustaining: '33', closure: '33', planMt: '23', planGrade: '2', rate: '2' },
+  'ex-kathleen': { capex: '33', recovery: '12', strip: '12', miningOp: '12', miningUg: '12', processing: '34', ga: '34', byproduct: '34', port: '34', freight: '13', royalty: '11, 63', tax: '12', openingLosses: '12', sustaining: '33', planMt: '12', planGrade: '12', rate: '12' },
   'ex-diamba': { capex: '246', recovery: '141', strip: '32', miningOp: '255', processing: '251', ga: '262', refining: '251', sustaining: '256', closure: '261', planMt: '260', planGrade: '260', rate: '274' },
   'ex-bankan': { capex: '50', recovery: '52', strip: '52', miningOp: '51', miningUg: '51', processing: '51, 498', ga: '51', refining: '400', sustaining: '51, 498', closure: '52, 498', planMt: '498', planGrade: '52', rate: '43' },
   'ex-cariboo': { capex: '601', recovery: '81', miningUg: '600', processing: '601', ga: '601', refining: '605', sustaining: '601', closure: '580', planMt: '605', planGrade: '605' },
@@ -6192,7 +6210,7 @@ function dataHTML() {
 }
 
 /* ---------- Start from a study or a blank deposit ---------- */
-const PRESETS = [['ex-manna', 'Manna DFS (WA)'], ['ex-ewoyaa', 'Ewoyaa DFS (Ghana)'], ['ex-finniss', 'Finniss DFS (NT)'], ...[...AU_EXAMPLES, ...CU_EXAMPLES].map((ex) => [ex.id, ex.label]),
+const PRESETS = [['ex-manna', 'Manna DFS (WA)'], ['ex-ewoyaa', 'Ewoyaa DFS (Ghana)'], ['ex-finniss', 'Finniss DFS (NT)'], ['ex-kathleen', 'Kathleen Valley DFS (WA)'], ...[...AU_EXAMPLES, ...CU_EXAMPLES].map((ex) => [ex.id, ex.label]),
   ['blank', 'New lithium deposit'], ['blank-gold', 'New gold project'], ['blank-copper', 'New copper project']];
 function blankDeposit() {
   return { name: 'New deposit', juris: 'AU-WA', mea: { mt: null, g: null }, ind: { mt: null, g: null }, inf: { mt: null, g: null }, includeInferred: true,

@@ -1,0 +1,879 @@
+{
+ "id": "S01b",
+ "project": "Kathleen Valley Lithium Project",
+ "company": "Liontown Resources Limited (ASX: LTR)",
+ "country": "Australia",
+ "location": "Western Australia: about 680 km north-east of Perth and 400 km north of Kalgoorlie (p7), about 45 km north-north-west of Leinster (p43), next to the sealed Goldfields Highway (p28-29)",
+ "stage": "DFS",
+ "study_date": "2021-11-11 (ASX announcement, p1). Capex and costs are Q3 2021 estimates (p33-34)",
+ "currency": "A$ for cash flows, capex, unit mining, processing and G&A costs and the NPV; US$ for prices and the per-tonne costs of SC6.0 (p11-12, p34)",
+ "fx_assumption": {
+  "value": 0.73,
+  "unit": "US$ per A$",
+  "page": 12,
+  "note": "Long-term A$1 = US$0.73 (p2, p12, p37); the forecasts it came from ranged 0.65-0.80 (p63)"
+ },
+ "real_or_nominal": "real (NPV8% real, post-tax, p11-12; Roskill prices real, p13)",
+ "ownership": [
+  {
+   "holder": "Liontown Resources Limited",
+   "share": {
+    "value": 100,
+    "unit": "%",
+    "page": 1,
+    "note": "'the 100%-owned Kathleen Valley Lithium Project'"
+   }
+  }
+ ],
+ "deposit": {
+  "resource": [
+   {
+    "category": "Measured",
+    "tonnes_Mt": {
+     "value": 20,
+     "unit": "Mt",
+     "page": 10
+    },
+    "grade_Li2O_pct": {
+     "value": 1.3,
+     "unit": "% Li2O",
+     "page": 10
+    },
+    "note": "April 2021 MRE by Optiro, 0.55% Li2O cut-off, reported inclusive of the Ore Reserve; Ta2O5 145 ppm"
+   },
+   {
+    "category": "Indicated",
+    "tonnes_Mt": {
+     "value": 109,
+     "unit": "Mt",
+     "page": 10
+    },
+    "grade_Li2O_pct": {
+     "value": 1.4,
+     "unit": "% Li2O",
+     "page": 10
+    },
+    "note": "Ta2O5 130 ppm"
+   },
+   {
+    "category": "Inferred",
+    "tonnes_Mt": {
+     "value": 27,
+     "unit": "Mt",
+     "page": 10
+    },
+    "grade_Li2O_pct": {
+     "value": 1.3,
+     "unit": "% Li2O",
+     "page": 10
+    },
+    "note": "Ta2O5 113 ppm. Total 156 Mt @ 1.4% Li2O, 130 ppm Ta2O5"
+   }
+  ],
+  "reserve": [
+   {
+    "category": "Proved",
+    "tonnes_Mt": {
+     "value": 2.7,
+     "unit": "Mt",
+     "page": 9
+    },
+    "grade_Li2O_pct": {
+     "value": 1.3,
+     "unit": "% Li2O",
+     "page": 9
+    },
+    "note": "Open pit only; no underground Proved"
+   },
+   {
+    "category": "Probable",
+    "tonnes_Mt": {
+     "value": 65.9,
+     "unit": "Mt",
+     "page": 9
+    },
+    "grade_Li2O_pct": {
+     "value": 1.34,
+     "unit": "% Li2O",
+     "page": 9
+    },
+    "note": "Underground 65.4 Mt @ 1.34% and open pit 0.5 Mt @ 0.93%. Total reserve 68.5 Mt @ 1.34% Li2O, 120 ppm Ta2O5 (Snowden, Nov 2021), at a US$740/dmt FOB SC6.0 price and 0.5% (open pit) and 0.7-1.2% (underground) cut-offs"
+   }
+  ],
+  "inferred_share_of_mine_plan": {
+   "value": 17.2,
+   "unit": "% of production inventory",
+   "page": 11,
+   "note": "Production inventory 82.7 Mt: Proved 3.3%, Probable 79.5%, Inferred 17.2% (p11). The Inferred part is 14.3 Mt @ 1.11% Li2O, under 10% of it mined in the first 10 years (p2)"
+  },
+  "mining_method": "Open pits at Kathleen's Corner and Mount Mann mined first (3.2 Mt of ore, much of it during plant construction), then underground stoping with paste fill at Mount Mann and the North West Flats (79.6 Mt). All contractor mining (p12, p19-24, p34)",
+  "strip_ratio": {
+   "value": 6.8,
+   "unit": "waste:ore, open pits (LOM)",
+   "page": 12
+  },
+  "ore_type_notes": "Spodumene pegmatites with tantalum. A magnetic-gravity circuit takes a ~12% Ta2O5 concentrate ahead of flotation, upgraded off site to 30% (p11, p27)"
+ },
+ "mining": {
+  "ore_mined_Mtpa": {
+   "value": "2.5 rising to 4",
+   "unit": "Mtpa processed",
+   "page": 12,
+   "note": "4 Mtpa from year 6 (p1, p3)"
+  },
+  "total_ore_mined_Mt": {
+   "value": 82.7,
+   "unit": "Mt",
+   "page": 12,
+   "note": "Production inventory 82.7 Mt @ 1.30% Li2O, 117 ppm Ta2O5: 79.6 Mt underground and 3.2 Mt open pit"
+  },
+  "life_of_mine_years": {
+   "value": 23,
+   "unit": "years",
+   "page": 11,
+   "note": "'~23 years' at 2.5 to 4 Mtpa"
+  },
+  "dilution_pct": {
+   "value": "0.5 m skins on stopes plus 1-4% for paste fill exposures",
+   "unit": "underground dilution method",
+   "page": 24
+  },
+  "mining_recovery_pct": null,
+  "mining_cost": {
+   "value": 45,
+   "unit": "A$/dmt underground ore (LOM)",
+   "page": 12,
+   "note": "Open pit A$28/t of open-pit ore incl. ROM rehandle; underground sustaining A$4.7/t; mining G&A A$5.4/t (p12). Average A$44/t of ore excluding mining G&A (p34). Fixed and variable rates by cost centre in Table 14 (p34)"
+  }
+ },
+ "processing": {
+  "route": "Two-stage crushing, SAG milling, low and high intensity magnetic separation with gravity for a tantalum concentrate, then whole-ore flotation, thickening and filtration to SC6.0; paste fill and tailings (p11, p27-28). Lycopodium design",
+  "throughput_Mtpa": {
+   "value": "2.5 to 4",
+   "unit": "Mtpa",
+   "page": 12,
+   "note": "Crushing designed for 4 Mtpa (p27); 91.3% utilisation (p35)"
+  },
+  "head_grade_Li2O_pct": {
+   "value": 1.3,
+   "unit": "% Li2O (LOM, diluted)",
+   "page": 12,
+   "note": "1.40% in years 1-10 (p12); 1.56% in years 2-5 and 1.34% in years 6-10 (p27)"
+  },
+  "recovery_pct": {
+   "value": 78,
+   "unit": "% Li2O (LOM)",
+   "page": 12,
+   "note": "Testwork gave about 81%, cut to 78% in the model to reflect existing operations (p5). 79.5% in years 2-5 and 78.5% in years 6-10 (p27)"
+  },
+  "concentrate_grade_Li2O_pct": {
+   "value": 6.0,
+   "unit": "% Li2O",
+   "page": 12,
+   "note": "All concentrate metrics normalised to 6% (p2); 9% moisture (p12)"
+  },
+  "concentrate_output_ktpa": {
+   "value": "511 / 658",
+   "unit": "kt/y SC6.0",
+   "page": 12,
+   "note": "Years 2-5 / years 6-22 steady state; LOM average 608 kt/y (p27)"
+  },
+  "by_products": "Tantalum: 428 t/y of 30% Ta2O5 concentrate in years 2-5 and 587 t/y after year 6 (p12); 38% overall recovery (p12); US$84/lb contained (weighted average, Roskill, p12, p14). Credit US$47/dmt SC6.0 over the life (US$48 in years 1-10, p34)",
+  "processing_cost": {
+   "value": 22,
+   "unit": "A$/dmt ore processed (LOM)",
+   "page": 12,
+   "note": "Averaged over 6 years at 2.5 Mtpa and 17 at 4 Mtpa (p12). US$93/dmt SC6.0 over the life, US$89 in years 1-10 (p34). Fixed A$24.6M/y + A$14.50/t at 2.5 Mtpa; A$29.2M/y + A$13.62/t at 4 Mtpa (p35)"
+  }
+ },
+ "overheads": {
+  "site_GA": {
+   "value": 8,
+   "unit": "A$/dmt ore processed, including mine G&A",
+   "page": 12,
+   "note": "US$37/dmt SC6.0 over the life, US$38 in years 1-10 (p34)"
+  },
+  "power_source": "Hybrid: a 13 MW+ solar array, wind and batteries, 60% renewable at start (p1-2, p9); the rest of the supply is not described in the pages read. A 132 kV powerline runs 5 km west and the Goldfields gas pipeline 11 km east (p61)",
+  "power_cost": null,
+  "workforce_camp_fifo": "On-site camp (p29)"
+ },
+ "logistics": {
+  "product_route": "Road on the sealed Goldfields Highway from site to the Port of Geraldton, then bulk ship; tantalum trucked to Perth for upgrade and shipped in containers from Fremantle (p29, p35)",
+  "mode": "Road, then sea",
+  "distance_km": null,
+  "haulage_cost": {
+   "value": 69,
+   "unit": "A$/wmt concentrate, including port charges",
+   "page": 12,
+   "note": "US$55/dmt SC6.0 for transport and logistics (p34)"
+  },
+  "port": "Geraldton (Mid West Ports published fees, p35)",
+  "port_cost": null,
+  "ocean_freight": {
+   "value": 30,
+   "unit": "US$/t",
+   "page": 13,
+   "note": "Deducted from Roskill's CIF China prices to give FOB Geraldton"
+  },
+  "sale_basis": "FOB Geraldton (Roskill CIF China less US$30/t)",
+  "infrastructure_built": "Process plant, camp, paste fill plants, mine service areas, tailings storage; no road, rail or port works (p29, p33)",
+  "notes": "Road distance to Geraldton is not stated"
+ },
+ "operating_costs": {
+  "breakdown": [
+   {
+    "item": "Mining",
+    "value": 189,
+    "unit": "US$/dmt SC6.0 (LOM)",
+    "page": 34,
+    "note": "185 in years 1-10"
+   },
+   {
+    "item": "Processing",
+    "value": 93,
+    "unit": "US$/dmt SC6.0 (LOM)",
+    "page": 34,
+    "note": "89 in years 1-10"
+   },
+   {
+    "item": "Transport and logistics",
+    "value": 55,
+    "unit": "US$/dmt SC6.0 (LOM)",
+    "page": 34
+   },
+   {
+    "item": "G&A",
+    "value": 37,
+    "unit": "US$/dmt SC6.0 (LOM)",
+    "page": 34,
+    "note": "38 in years 1-10"
+   },
+   {
+    "item": "Tantalum credit",
+    "value": -47,
+    "unit": "US$/dmt SC6.0 (LOM)",
+    "page": 34,
+    "note": "-48 in years 1-10"
+   }
+  ],
+  "C1_or_FOB_cost": {
+   "value": 327,
+   "unit": "US$/dmt SC6.0 (LOM), FOB Geraldton, excluding royalties",
+   "page": 34,
+   "note": "319 in years 1-10 and 314 in years 1-5 (p11). LOM operating costs A$6.26B (p33)"
+  },
+  "AISC": {
+   "value": 452,
+   "unit": "US$/dmt SC6.0, years 1-10",
+   "page": 11,
+   "note": "Cash costs plus all royalties and sustaining capital; excludes expansion capital"
+  }
+ },
+ "fiscal": {
+  "royalties": [
+   {
+    "name": "WA state royalty",
+    "rate": {
+     "value": 5,
+     "unit": "% of gross sales",
+     "page": 63
+    },
+    "base": "Gross sales"
+   },
+   {
+    "name": "Third-party private royalty",
+    "rate": {
+     "value": 2,
+     "unit": "% of gross sales",
+     "page": 63,
+     "note": "Not on ore from E36/879 (M36/696)"
+    },
+    "base": "Gross sales"
+   },
+   {
+    "name": "Tjiwarl native title royalty",
+    "rate": {
+     "unit": "not disclosed",
+     "page": 63,
+     "note": "Included in the model (p9, p63)"
+    },
+    "base": "Not stated"
+   },
+   {
+    "name": "Total royalties",
+    "rate": {
+     "value": 106,
+     "unit": "US$/dmt SC6.0 (LOM)",
+     "page": 11,
+     "note": "US$88 in years 1-5, US$98 in years 1-10 (p11); A$145/dmt (p12); A$2.03B over the life (p33). Royalties include state and private on lithium and tantalum (p34)"
+    },
+    "base": "All royalties combined"
+   }
+  ],
+  "income_tax": {
+   "value": 30,
+   "unit": "% corporate tax rate",
+   "page": 12,
+   "note": "Opening tax losses A$55M (p12)"
+  },
+  "state_participation": null,
+  "other_levies": "None stated beyond royalties and income tax. LOM corporate tax A$5.20B (p33)"
+ },
+ "capital": {
+  "initial_capex": {
+   "value": 472.5,
+   "unit": "A$M",
+   "page": 33,
+   "note": "Headline A$473M (p1, p11), including A$107.2M pre-production costs, the paste fill plant and A$26.5M contingency; about A$30M of it pre-builds for 4 Mtpa (p3). Excludes working capital, finance costs, sustaining capital and corporate costs (p33)"
+  },
+  "breakdown": [
+   {
+    "item": "Treatment plant",
+    "value": 105.0,
+    "unit": "A$M",
+    "page": 33
+   },
+   {
+    "item": "Reagents and plant services",
+    "value": 38.0,
+    "unit": "A$M",
+    "page": 33
+   },
+   {
+    "item": "Infrastructure (including paste fill plants)",
+    "value": 86.8,
+    "unit": "A$M",
+    "page": 33
+   },
+   {
+    "item": "Mining",
+    "value": 1.2,
+    "unit": "A$M",
+    "page": 33
+   },
+   {
+    "item": "Construction indirects",
+    "value": 36.5,
+    "unit": "A$M",
+    "page": 33
+   },
+   {
+    "item": "Management costs",
+    "value": 36.1,
+    "unit": "A$M",
+    "page": 33
+   },
+   {
+    "item": "Owner's project costs",
+    "value": 35.2,
+    "unit": "A$M",
+    "page": 33
+   },
+   {
+    "item": "Pre-production",
+    "value": 107.2,
+    "unit": "A$M",
+    "page": 33
+   },
+   {
+    "item": "Contingency",
+    "value": 26.5,
+    "unit": "A$M",
+    "page": 33
+   },
+   {
+    "item": "4 Mtpa expansion (in year 6)",
+    "value": 65.6,
+    "unit": "A$M",
+    "page": 33,
+    "note": "Plant 26.4, services 0.9, infrastructure 16.8 (a second paste fill plant), indirects 7.7, management 8.0, owner's 1.2, contingency 4.6"
+   }
+  ],
+  "contingency": {
+   "value": 26.5,
+   "unit": "A$M",
+   "page": 33,
+   "note": "5.6% of the initial A$472.5M (arithmetic); A$4.6M on the expansion"
+  },
+  "sustaining_capex": {
+   "value": 449,
+   "unit": "A$M (LOM)",
+   "page": 33,
+   "note": "About A$19M a year (p33)"
+  },
+  "closure_cost": null,
+  "construction_period_months": {
+   "value": "Q3 2022 to Q4 2023",
+   "unit": "plant construction",
+   "page": 38,
+   "note": "FID by Q2 2022; commissioning Q3 2023 to Q1 2024; nameplate Q2 2024 (Table 16)"
+  },
+  "ramp_up": "First production H1 2024 (p2, p14); 12-month ramp-up excluded from the steady-state figures (p11). 4 Mtpa from year 6 (p3)"
+ },
+ "economics": {
+  "price_deck": [
+   {
+    "period": "LOM weighted average",
+    "price": {
+     "value": 1392,
+     "unit": "US$/dmt SC6.0 FOB Geraldton",
+     "page": 12,
+     "note": "US$1,422 CIF China (p13). US$1,172 in years 1-5 and US$1,287 in years 1-10 (p11)"
+    }
+   },
+   {
+    "period": "Spot case",
+    "price": {
+     "value": 1822,
+     "unit": "US$/dmt SC6.0 FOB",
+     "page": 3,
+     "note": "Platts 3-month average: NPV A$6.6B, IRR 87%"
+    }
+   },
+   {
+    "period": "2024 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1135.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2025 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1164.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2026 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1189.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2027 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1257.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2028 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1239.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2029 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1300.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2030 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1363.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2031 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1427.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2032 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1431.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2033 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1455.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2034 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1458.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2035 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1464.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2036 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1480.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2037 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1486.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2038 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1497.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2039 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1500.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2040 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1513.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2041 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1511.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart"
+    }
+   },
+   {
+    "period": "2042 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1511.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart; the DFS holds the 2041 price from 2042 to 2046"
+    }
+   },
+   {
+    "period": "2043 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1511.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart; the DFS holds the 2041 price from 2042 to 2046"
+    }
+   },
+   {
+    "period": "2044 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1511.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart; the DFS holds the 2041 price from 2042 to 2046"
+    }
+   },
+   {
+    "period": "2045 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1511.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart; the DFS holds the 2041 price from 2042 to 2046"
+    }
+   },
+   {
+    "period": "2046 (Roskill Nov 2021, SC6.0 CIF China, real)",
+    "price": {
+     "value": 1511.0,
+     "unit": "US$/dmt",
+     "page": 13,
+     "note": "Read from Figure 5 by measuring the chart; the DFS holds the 2041 price from 2042 to 2046"
+    }
+   }
+  ],
+  "discount_rate": {
+   "value": 8,
+   "unit": "% (real, post-tax)",
+   "page": 12,
+   "note": "NPV date: FID, Q2 2022 (p12)"
+  },
+  "npv": [
+   {
+    "label": "post-tax",
+    "value": 4.2,
+    "unit": "A$B @8% real",
+    "page": 11,
+    "note": "Also p1-2. A$6.6B at the spot case (p3). Sensitivities in Figure 1 (p4) and to price in Table 13 (p34): A$1.6B at US$800/t to A$7.4B at US$2,000/t"
+   }
+  ],
+  "irr": [
+   {
+    "label": "post-tax",
+    "value": 57,
+    "unit": "%",
+    "page": 11
+   }
+  ],
+  "payback_years": {
+   "value": 2.3,
+   "unit": "years post-production",
+   "page": 11
+  },
+  "lom_revenue": {
+   "value": 26.66,
+   "unit": "A$B (lithium)",
+   "page": 33
+  },
+  "lom_free_cash_flow": {
+   "value": 12.18,
+   "unit": "A$B after tax",
+   "page": 33
+  },
+  "sensitivities": "Table 13 (p34), post-tax NPV by FOB price: US$800 A$1.6B; 1,000 A$2.6B; 1,200 A$3.6B; 1,392 A$4.2B; 1,600 A$5.5B; 1,800 A$6.5B; 2,000 A$7.4B"
+ },
+ "schedule": {
+  "note": "Calendar years 2024-2046, read from Figure 8 (process tonnes, p23), Figure 9 (SC6.0 and feed grade, p23) and Figure 5 (Roskill price, p13) by measuring the embedded chart images. The right axis of Figure 9 runs to 1.70% (labels 0.00-1.60% every 0.20%). Recovery is SC6.0 x 6% / (ore x grade). The readings total 82.77 Mt at 1.298% and 13.977 Mt of SC6.0 (78.1%), against 82.7 Mt, 1.30% and 78% in the study (p12) and the 13.98 Mt its A$26.66B revenue implies at US$1,392 FOB and 0.73. Volume-weighted price US$1,422 CIF, US$1,174 FOB in years 1-5 and US$1,287 FOB in years 1-10, against the study's US$1,422, 1,172 and 1,287 (p11, p13). Open-pit ore: 2.2 Mt in 2024 and about 1.0 Mt in 2025 (Figure 8, mined 2022-2025)",
+  "years": [
+   {
+    "year": 2024,
+    "ore_Mt": 2.196,
+    "grade_pct": 1.2,
+    "conc_kdmt": 320.8,
+    "rec_pct": 73.0,
+    "price_cif": 1135.0
+   },
+   {
+    "year": 2025,
+    "ore_Mt": 2.491,
+    "grade_pct": 1.358,
+    "conc_kdmt": 440.3,
+    "rec_pct": 78.1,
+    "price_cif": 1164.0
+   },
+   {
+    "year": 2026,
+    "ore_Mt": 2.42,
+    "grade_pct": 1.586,
+    "conc_kdmt": 515.3,
+    "rec_pct": 80.5,
+    "price_cif": 1189.0
+   },
+   {
+    "year": 2027,
+    "ore_Mt": 2.475,
+    "grade_pct": 1.639,
+    "conc_kdmt": 543.1,
+    "rec_pct": 80.3,
+    "price_cif": 1257.0
+   },
+   {
+    "year": 2028,
+    "ore_Mt": 2.532,
+    "grade_pct": 1.63,
+    "conc_kdmt": 545.8,
+    "rec_pct": 79.4,
+    "price_cif": 1239.0
+   },
+   {
+    "year": 2029,
+    "ore_Mt": 3.729,
+    "grade_pct": 1.392,
+    "conc_kdmt": 682.2,
+    "rec_pct": 78.9,
+    "price_cif": 1300.0
+   },
+   {
+    "year": 2030,
+    "ore_Mt": 3.994,
+    "grade_pct": 1.402,
+    "conc_kdmt": 740.3,
+    "rec_pct": 79.3,
+    "price_cif": 1363.0
+   },
+   {
+    "year": 2031,
+    "ore_Mt": 3.999,
+    "grade_pct": 1.346,
+    "conc_kdmt": 704.2,
+    "rec_pct": 78.5,
+    "price_cif": 1427.0
+   },
+   {
+    "year": 2032,
+    "ore_Mt": 3.998,
+    "grade_pct": 1.326,
+    "conc_kdmt": 695.8,
+    "rec_pct": 78.8,
+    "price_cif": 1431.0
+   },
+   {
+    "year": 2033,
+    "ore_Mt": 3.998,
+    "grade_pct": 1.247,
+    "conc_kdmt": 645.8,
+    "rec_pct": 77.7,
+    "price_cif": 1455.0
+   },
+   {
+    "year": 2034,
+    "ore_Mt": 3.998,
+    "grade_pct": 1.251,
+    "conc_kdmt": 651.4,
+    "rec_pct": 78.1,
+    "price_cif": 1458.0
+   },
+   {
+    "year": 2035,
+    "ore_Mt": 3.998,
+    "grade_pct": 1.325,
+    "conc_kdmt": 693.1,
+    "rec_pct": 78.5,
+    "price_cif": 1464.0
+   },
+   {
+    "year": 2036,
+    "ore_Mt": 3.998,
+    "grade_pct": 1.306,
+    "conc_kdmt": 687.5,
+    "rec_pct": 79.0,
+    "price_cif": 1480.0
+   },
+   {
+    "year": 2037,
+    "ore_Mt": 4.003,
+    "grade_pct": 1.239,
+    "conc_kdmt": 643.1,
+    "rec_pct": 77.8,
+    "price_cif": 1486.0
+   },
+   {
+    "year": 2038,
+    "ore_Mt": 4.003,
+    "grade_pct": 1.228,
+    "conc_kdmt": 637.5,
+    "rec_pct": 77.8,
+    "price_cif": 1497.0
+   },
+   {
+    "year": 2039,
+    "ore_Mt": 3.999,
+    "grade_pct": 1.309,
+    "conc_kdmt": 684.7,
+    "rec_pct": 78.5,
+    "price_cif": 1500.0
+   },
+   {
+    "year": 2040,
+    "ore_Mt": 3.998,
+    "grade_pct": 1.361,
+    "conc_kdmt": 712.5,
+    "rec_pct": 78.6,
+    "price_cif": 1513.0
+   },
+   {
+    "year": 2041,
+    "ore_Mt": 3.998,
+    "grade_pct": 1.308,
+    "conc_kdmt": 679.2,
+    "rec_pct": 77.9,
+    "price_cif": 1511.0
+   },
+   {
+    "year": 2042,
+    "ore_Mt": 3.998,
+    "grade_pct": 1.153,
+    "conc_kdmt": 587.5,
+    "rec_pct": 76.5,
+    "price_cif": 1511.0
+   },
+   {
+    "year": 2043,
+    "ore_Mt": 3.998,
+    "grade_pct": 1.133,
+    "conc_kdmt": 579.2,
+    "rec_pct": 76.7,
+    "price_cif": 1511.0
+   },
+   {
+    "year": 2044,
+    "ore_Mt": 3.998,
+    "grade_pct": 1.137,
+    "conc_kdmt": 581.9,
+    "rec_pct": 76.8,
+    "price_cif": 1511.0
+   },
+   {
+    "year": 2045,
+    "ore_Mt": 3.979,
+    "grade_pct": 1.122,
+    "conc_kdmt": 573.6,
+    "rec_pct": 77.1,
+    "price_cif": 1511.0
+   },
+   {
+    "year": 2046,
+    "ore_Mt": 2.966,
+    "grade_pct": 1.161,
+    "conc_kdmt": 431.9,
+    "rec_pct": 75.3,
+    "price_cif": 1511.0
+   }
+  ]
+ },
+ "risks_noted": [
+  "Funding of about A$473M not yet arranged; debt and equity options under discussion (p37-38)",
+  "Production 100% uncommitted: no offtake yet (p13, p37)",
+  "Section 18 heritage application and permit submissions still to come; Native Title Agreement with the Tjiwarl being signed 17 Nov 2021 (p5, p9, p33)",
+  "Cost inflation, labour shortages and COVID supply-chain interruptions; the capex assumes low productivity and high labour rates (p39)",
+  "Water sources not all defined at the DFS date: A$7M allowance in the capex for water exploration, plus a water treatment plant (p39)",
+  "Geraldton port landside infrastructure and capacity allocation, expected to be resolved in 12-18 months after FID (p39)"
+ ],
+ "pages_scanned": "Read: pp1-5, 7, 9-14, 23-24, 27, 29, 33-38 and the JORC Table 1 rows on tenure, logistics, costs and royalties (pp43, 61-64); the other pages of the 70 searched by keyword. Figures 5, 8 and 9 measured from the embedded images"
+}
