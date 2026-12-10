@@ -672,11 +672,38 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
 .c-xtab td.wrap-cell { min-width: 150px; max-width: 300px; }
 .c-xtab tr.c-out td, .c-xtab tr.c-out th { color: var(--muted); }
 .c-xtab td.n small { white-space: normal; min-width: 10em; }   /* the study under each ratio wraps, so the sources fit on a laptop */
-.c-jump { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin: 6px 0 12px; }
-.c-jump-b { display: grid; align-content: start; gap: 1px; min-width: 0; min-height: 52px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); color: var(--ink); text-align: left; cursor: pointer; }
-.c-jump-b:hover { border-color: var(--line-strong); }
-.c-jump-b span { font-size: 12.5px; font-weight: 650; color: var(--ink-2); }
-.c-jump-b b { font-size: 14px; font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+/* The Comps summary: one row a set, its multiple, then the equity value it implies in US$M and a share */
+.c-csum-w { margin-top: 12px; }
+table.c-csum thead th { text-align: right; vertical-align: bottom; }
+table.c-csum thead th:first-child { text-align: left; }
+table.c-csum thead th[scope="colgroup"] { text-align: center; padding-bottom: 3px; }
+table.c-csum thead tr + tr th:first-child { position: static; }   /* the second header row starts under Multiple, not at the row labels */
+table.c-csum .c-g { border-left: 1px solid var(--line); }
+table.c-csum th[scope="row"], table.c-csum th[scope="row"] .link-btn { font-weight: 650; text-align: left; }
+.c-csum-u { margin-left: 3px; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+table.c-csum tfoot th, table.c-csum tfoot td { border-top: 2px solid var(--line-strong); border-bottom: 0; }
+table.c-csum td.c-csum-b { text-align: left; font-size: 12px; color: var(--muted); }
+.c-csum-n { margin: 6px 0 0; }
+@media (max-width: 560px) {
+  table.c-csum thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  table.c-csum, table.c-csum tbody, table.c-csum tfoot { display: block; }
+  table.c-csum tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 9px 11px; border-bottom: 1px solid var(--line); }
+  table.c-csum tbody tr:last-child { border-bottom: 0; }
+  table.c-csum tfoot tr { border-top: 2px solid var(--line-strong); border-bottom: 0; }
+  table.cmp.c-csum tr > * { display: block; min-width: 0; padding: 0; border: 0; position: static; background: none; text-align: left; white-space: normal; }
+  table.c-csum tr > th { grid-column: span 2; }
+  table.c-csum tfoot tr > th { grid-column: 1 / -1; }
+  table.cmp.c-csum tbody tr > :nth-child(2) { text-align: right; }
+  table.c-csum tbody tr > :nth-child(4) { grid-column: span 2; }
+  table.c-csum td.c-csum-b { grid-column: 1 / -1; }
+  table.c-csum td[data-l]::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+}
+.c-ctab tfoot th, .c-ctab tfoot td { border-top: 2px solid var(--line-strong); font-weight: 650; }
+.c-ctab tfoot tr + tr > * { border-top: 0; }
+.c-ctab tfoot tr:last-child > * { border-bottom: 0; }
+.c-ctab-n + .c-legend { margin-top: 14px; }
+details.c-xfold { margin-top: 14px; border-top: 1px solid var(--line); }
+details.c-xfold > p { margin: 2px 0 8px; }
 .c-you { margin-top: 2px; }
 details.c-srcd > summary { cursor: pointer; color: var(--der-ink); font-weight: 650; }
 details.c-srcd[open] > summary { margin-bottom: 4px; }
@@ -3775,7 +3802,37 @@ function srcCell(r, lead = '', note = r.note || '', noteName = 'note') {
   return `<td class="wrap-cell small c-src">${lead}<details class="c-srcd"><summary>${what}</summary>${n ? `<p>${srcLinks(r)}</p>` : ''}${note ? `<p class="muted">${esc(note)}</p>` : ''}</details></td>`;
 }
 // US$25.2M and US$35.2M as US$25.2–35.2M, where both share a unit.
-const moneyRange = (lo, hi) => { const a = money(lo); const b = money(hi); const p = /^US\$([\d.,]+)([MB])$/; const x = p.exec(a); const y = p.exec(b); return x && y && x[2] === y[2] ? `US$${x[1]}–${y[1]}${y[2]}` : `${a}–${b}`; };
+// The summary at the top of the Comps tab: for each set, how many are used, their median and middle half, and what the middle
+// half implies for your equity value, in US$M and a share, with the DCF after risks beside them. The football field draws the same figures.
+const COMP_MEASURE = { trading: 'P/NAV', takeover: 'P/NAV', spodumene: 'US$/t LCE', gold: 'US$/oz', copper: '¢/lb Cu' };
+function compSumHTML(c, dv, nb, res, pending) {
+  const k = dealInputs(state.dep); const listed = !!(dv && dv.listed);
+  const dn = (x, dp) => (x != null && isFinite(x) ? ` data-n="${+x.toFixed(dp)}"` : '');
+  const mC = (x, l, g) => `<td class="n${g ? ' c-g' : ''}${x < 0 ? ' neg' : ''}" data-l="${l}"${dn(x == null ? null : x / 1e6, 3)}>${x == null || !isFinite(x) ? '–' : money(x)}</td>`;
+  const sC = (x, l, g) => { const v = x == null || !isFinite(x) ? null : x / dv.shares / k.fx;
+    return `<td class="n${g ? ' c-g' : ''}${v < 0 ? ' neg' : ''}" data-l="${esc(l)}"${dn(v, 4)}>${v == null ? '–' : esc(shareMoney(v, k.sym))}</td>`; };
+  const vals = (m) => `${mC(m && m.lo, 'Low', true)}${mC(m && m.mid, 'Median')}${mC(m && m.hi, 'High')}${listed ? `${sC(m && m.lo, `${k.sym} low`, true)}${sC(m && m.mid, `${k.sym} median`)}${sC(m && m.hi, `${k.sym} high`)}` : ''}`;
+  const mult = (K, x) => (K.k !== 'deal' ? `${num1(x, 2)}×` : PER_UNIT[c].fmt(x));
+  const span = (K, lo, hi) => (K.k !== 'deal' ? `${num1(lo, 2)}–${num1(hi, 2)}×` : c === 'copper' ? `${num1(lo * 100, 1)}–${num1(hi * 100, 1)}¢` : `US$${num1(lo, 0)}–${num1(hi, 0)}`);
+  const rows = COMP_KINDS.map((K) => {
+    const rs = compsOf(c, K.k); const q = compQ(c, K.k); const m = dv && dv.methods.find((x) => x.k === K.method);
+    const qn = q && K.k === 'deal' && c === 'copper' ? q.median * 100 : q && q.median;   // copper per pound in cents, as shown
+    return `<tr data-set="${K.k}"><th scope="row"><button type="button" class="link-btn" data-go="comps#cmp-${K.k}">${esc(K.k === 'deal' ? 'EV/resource' : K.label)}</button> <span class="c-csum-u">${esc(COMP_MEASURE[K.k === 'deal' ? c : K.k])}</span></th>
+      <td class="n" data-l="Used">${rs.length ? `${rs.filter(compUsed).length} of ${rs.length}` : 'none yet'}</td>
+      <td class="n c-g" data-l="Median"${dn(qn, 4)}>${q ? esc(mult(K, q.median)) : '–'}</td><td class="n" data-l="Middle half">${q ? esc(span(K, q.q1, q.q3)) : '–'}</td>${vals(m)}</tr>`;
+  }).join('');
+  const dcf = dv && dv.methods.find((x) => x.k === 'dcf');
+  const foot = dcf ? `<tfoot><tr data-set="dcf"><th scope="row"><button type="button" class="link-btn" data-go="dcf">Risked NAV (DCF)</button> <span class="c-csum-u">for comparison</span></th><td colspan="3" class="c-csum-b" data-l="Range">${esc(dcf.note)}</td>${vals(dcf)}</tr></tfoot>` : '';
+  const thead = `<thead><tr><th scope="col" rowspan="2">Set</th><th scope="col" rowspan="2">Used</th><th scope="colgroup" colspan="2" class="c-g">Multiple</th><th scope="colgroup" colspan="3" class="c-g">Equity value, US$M</th>${listed ? `<th scope="colgroup" colspan="3" class="c-g">A share, ${esc(k.sym)}</th>` : ''}</tr>
+    <tr><th scope="col" class="c-g">Median</th><th scope="col">Middle half</th><th scope="col" class="c-g">Low</th><th scope="col">Median</th><th scope="col">High</th>${listed ? '<th scope="col" class="c-g">Low</th><th scope="col">Median</th><th scope="col">High</th>' : ''}</tr></thead>`;
+  const ref = nb ? `${nb.key === 'study' ? 'the study NPV' : 'value before risks'} of ${money(nb.v)}` : '';
+  const note = pending ? 'Enter the inputs to see what each set implies for your project.'
+    : `Low and high apply the 25th and 75th percentiles of the ones you tick, NPV multiples to ${ref} and per-unit prices to your resource${res > 0 ? ` of ${resText(c, res)}` : ' (none entered yet)'}, plus net cash and other assets. The Overview’s football field draws the same figures.${listed ? '' : ' Enter the share price and shares under Company and deal to see them a share.'}`;
+  const also = [EXPERTS.length ? '<button type="button" class="link-btn" data-go="comps#cmp-experts">independent experts’ valuations</button> (under Takeovers)' : '',
+    BUILDS.some((x) => x.ratio != null) ? `<button type="button" class="link-btn" data-go="comps#cmp-builds">build outcomes</button> (median capex ${num1(BUILD_Q.r.median, 2)}× the estimate)` : ''].filter(Boolean);
+  return `<div class="table-wrap c-csum-w"><table class="cmp c-csum" data-xp-name="Comps summary"><caption class="sr-only">What each set of comparables implies for your equity value, with the DCF for comparison</caption>${thead}<tbody>${rows}</tbody>${foot}</table></div>
+    <p class="small muted c-csum-n">${esc(note)}${also.length ? ` Also here: ${also.join(' and ')}.` : ''}</p>`;
+}
 let compsCtx = null;   // what the comps charts draw
 function compsHTML(a, an) {
   const c = commodityOf(a); const D = a.derived; const pending = !!an.pending;
@@ -3784,25 +3841,18 @@ function compsHTML(a, an) {
   compsCtx = { c, you: { stage: COMP_DRV.stage.cat.indexOf(st), crp: D.crp * 100, size: nb && nb.v > 0 ? nb.v / 1e6 : null, date: null } };
   const has = state.dep.studyNpv > 0;
   const tip = `<p>Three ways the market has priced projects like yours. <b>Trading peers</b>: what listed developers are worth (enterprise value: market cap less cash plus debt) against their study NPV, owner’s share. <b>Takeovers</b>: what buyers paid against the target’s study NPV. <b>Deals per resource</b>: what buyers paid per unit of contained resource.</p>
-    <p>Each range is the middle half (25th to 75th percentile) of the comparables you tick, applied to your project: NPV multiples to the study NPV or the value before risks, per-unit prices to the resource you hold. The Overview’s football field uses the same picks.</p>
+    <p>Each range is the middle half (25th to 75th percentile) of the comparables you tick, applied to your project: NPV multiples to the study NPV or the value before risks, per-unit prices to the resource you hold. The Overview’s football field uses the same picks. The summary at the top sets the three side by side, with the risked NAV from the DCF for comparison; the median and mean under each table are of the ones you tick.</p>
     <p>Study NPVs sit at each study’s own price deck and discount rate, so a peer whose NPV assumes high prices looks cheap on P/NAV. The charts set each multiple against a driver of value, with your project marked. Rows marked Filings were read from the deal documents and company reports, with page references; for listed developers that means the shares, cash and debt (and the NPV where the filings print one), with the share price from web search. The rest came through web search in November 2026.</p>`;
   const basis = has && state.comps.basis !== 'value' ? 'study' : 'value';
   const opts = (has ? [['study', `Study NPV ${money(state.dep.studyNpv * 1e6 * a.ownerShare)}`]] : []).concat(pending ? [] : [['value', `Value before risks ${money(an.base.npvAttr)}`]]);
   const seg = opts.length ? `<span><span class="c-ctl-k">Apply NPV multiples to</span>${radios('cmp-basis', 'Apply NPV multiples to', opts, basis)}</span>` : '';
   const drv = `<label class="c-cmp-drv" for="cmp-drv">Chart against <select id="cmp-drv" data-role="cmp-drv">${options(Object.entries(COMP_DRV).map(([k, x]) => [k, x.short || x.label]), state.comps.drv)}</select></label>`;
   const you = `${esc(STAGE_NAME[st])} stage, ${esc(D.juris.country)} (country risk ${pct(D.crp, 1)})${pending ? '' : `, value before risks ${money(an.base.npvAttr)}`}${res > 0 ? `, resource ${resText(c, res)} (owner’s share)` : ''}`;
-  // A tile for each section below: what each set implies for your equity value, and the experts and builds for reference.
-  const tiles = COMP_KINDS.map((K) => { const m = dv && dv.methods.find((x) => x.k === K.method); const n = compsOf(c, K.k).length;
-    return [`cmp-${K.k}`, K.label, m ? moneyRange(m.lo, m.hi) : n ? `${n} listed` : 'none yet']; });
-  if (EXPERTS.length) tiles.splice(2, 0, ['cmp-experts', 'Independent experts', `${EXPERTS.length} reports`]);
-  if (BUILDS.some((x) => x.ratio != null)) tiles.push(['cmp-builds', 'Build outcomes', `capex ${num1(BUILD_Q.r.median, 2)}×`]);   // the median build's final ÷ its estimate
-  const jump = `<p class="small muted">The equity value each set implies for your project; select one to go to it.</p>
-    <nav class="c-jump" aria-label="Sections of the Comps tab">${tiles.map(([id, t, v]) => `<button type="button" class="c-jump-b" data-go="comps#${id}"><span>${esc(t)}</span><b>${esc(v)}</b></button>`).join('')}</nav>`;
-  const head = `<section class="panel c-panel" aria-labelledby="cmp-t"><div class="c-ph"><h2 id="cmp-t">Comparables${info('i-cmp', tip, 'About the comparables')}</h2></div>
-    ${jump}
+  // The summary first: each set's count, median and middle half, and what they imply for you, beside the DCF after risks.
+  const head = `<section class="panel c-panel" id="cmp-sum" aria-labelledby="cmp-t"><div class="c-ph"><h2 id="cmp-t">Comparables${info('i-cmp', tip, 'About the comparables')}</h2>${xpBtn('cmp-sum', 'the comps summary')}</div>
     <p class="small c-you">Your project: ${you}.${has ? '' : ' Enter the study NPV under <b>Company and deal</b> to price it as the peers are quoted.'}</p>
-    <div class="c-cmp-ctl">${seg}${drv}</div>${compToolsHTML()}</section>`;
-  return head + COMP_KINDS.map((K) => compCardHTML(K, c, dv, res, pending) + (K.k === 'takeover' ? expertsHTML(c) : '')).join('') + buildsHTML(a);
+    <div class="c-cmp-ctl">${seg}${drv}</div>${compSumHTML(c, dv, nb, res, pending)}${compToolsHTML()}</section>`;
+  return head + COMP_KINDS.map((K) => compCardHTML(K, c, dv, res, pending, K.k === 'takeover' ? expertsHTML(c) : '')).join('') + buildsHTML(a);
 }
 // What the independent experts in recent takeovers concluded: their value a share against the offer, and their DCF of the
 // project against the study NPV (both for 100%, at the expert's own discount rate and prices). This commodity's first.
@@ -3818,15 +3868,16 @@ function expertsHTML(c) {
       <td class="n">${r ? `${num1(r[0], 2)} – ${num1(r[2], 2)}×` : '–'}<small>${esc(x.study)}</small></td>
       <td class="wrap-cell small">${esc(x.rate)}. ${esc(x.prices)}.</td>${srcCell(x, '', x.method || '', 'method')}</tr>`;
   }).join('');
-  return `<section class="panel c-panel" id="cmp-experts" aria-labelledby="cmp-experts-t"><div class="c-ph"><h2 id="cmp-experts-t">Independent experts</h2>${xpBtn('cmp-experts', 'the experts’ valuations')}</div>
+  const ours = rows.filter((x) => x.commodity === c).length;
+  return `<details class="c-more c-xfold" id="cmp-experts" data-open-id="cmp-experts" ${state.open.has('cmp-experts') ? 'open' : ''}><summary><span>Independent experts’ valuations</span><span class="c-more-s">${rows.length} ${rows.length === 1 ? 'report' : 'reports'}${ours ? `, ${ours} for ${esc(CP[c].name.toLowerCase())}` : ''}</span></summary>
     <p class="small muted">What the expert in each takeover concluded, from the scheme booklet. The project value is the expert’s value of 100% of the project (a DCF unless the method says otherwise), at its own discount rate and prices and after its technical adjustments, set against the study NPV.</p>
-    <div class="table-wrap"><table class="cmp c-xtab"><caption class="sr-only">Independent experts’ valuations in recent takeovers</caption><thead><tr><th scope="col">Target</th><th scope="col">Expert and opinion</th><th scope="col">Offer a share</th><th scope="col">Expert’s value a share</th><th scope="col">Project value ÷ study NPV</th><th scope="col">Discount rate and prices</th><th scope="col">Method and sources</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
+    <div class="table-wrap"><table class="cmp c-xtab"><caption class="sr-only">Independent experts’ valuations in recent takeovers</caption><thead><tr><th scope="col">Target</th><th scope="col">Expert and opinion</th><th scope="col">Offer a share</th><th scope="col">Expert’s value a share</th><th scope="col">Project value ÷ study NPV</th><th scope="col">Discount rate and prices</th><th scope="col">Method and sources</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
 }
-function compCardHTML(K, c, dv, res, pending) {
+function compCardHTML(K, c, dv, res, pending, extra = '') {
   const rs = compsOf(c, K.k); const id = `cmp-${K.k}`;
   const unitNote = K.k === 'deal' ? `, US$ per ${PER_UNIT[c].unit}` : '';
   const head = `<div class="c-ph"><h2 id="${id}-t">${esc(K.label)}</h2>${rs.length ? xpBtn(id, `the ${K.label.toLowerCase()} chart and table`) : ''}</div><p class="small muted">${esc(K.what)}${esc(unitNote)}.</p>`;
-  if (!rs.length) return `<section class="panel c-panel" id="${id}" aria-labelledby="${id}-t">${head}<p class="small muted">None collected yet for ${esc(CP[c].name.toLowerCase())}. DATA_GAPS.md lists the deal documents that would fill this.</p></section>`;
+  if (!rs.length) return `<section class="panel c-panel" id="${id}" aria-labelledby="${id}-t">${head}<p class="small muted">None collected yet for ${esc(CP[c].name.toLowerCase())}. DATA_GAPS.md lists the deal documents that would fill this.</p>${extra}</section>`;
   const q = compQ(c, K.k); const m = dv && dv.methods.find((x) => x.k === K.method);
   const fv = (x) => (x == null || !isFinite(x) ? '–' : K.k === 'deal' ? PER_UNIT[c].fmt(x) : `${num1(x, 2)}×`);
   const imp = m ? `<p class="c-deal-range"><span class="muted">Implied equity value</span> <b>${money(m.lo)} – ${money(m.hi)}</b> <span class="muted">median ${money(m.mid)}: ${esc(m.note)}</span></p>`
@@ -3844,9 +3895,15 @@ function compCardHTML(K, c, dv, res, pending) {
   }).join('');
   const thead = `<tr><th scope="col" class="c-use">Use</th><th scope="col">${K.k === 'trading' ? 'Company' : 'Target'}</th><th scope="col">${K.k === 'deal' ? esc(`Per ${PER_UNIT[c].unit}`) : 'P/NAV'}</th><th scope="col">Country</th><th scope="col">Stage</th><th scope="col">${K.k === 'trading' ? 'EV' : 'Value'}</th>${K.k === 'deal' ? '' : '<th scope="col">NAV</th><th scope="col">Study basis</th>'}<th scope="col">Date</th><th scope="col">Sources and notes</th></tr>`;
   const used = rs.filter(compUsed).length;
-  return `<section class="panel c-panel" id="${id}" aria-labelledby="${id}-t">${head}${imp}${legend}<div class="chart c-cmp-chart" id="${id}-chart"></div>
-    <div class="table-wrap"><table class="cmp c-ctab"><caption class="sr-only">${esc(K.label)}: tick a row to use it in the ranges</caption><thead>${thead}</thead><tbody>${rows}</tbody></table></div>
-    <p class="small muted">${used} of ${rs.length} used${q ? `; 25th, 50th and 75th percentiles ${fv(q.q1)}, ${fv(q.median)} and ${fv(q.q3)}` : ''}. <button type="button" class="link-btn" data-cmp-reset="${K.k}">Back to the default picks</button></p></section>`;
+  // At the foot, the median and mean of the ones ticked: the multiple, and the EV and NAV behind it (the mean from three, as two have it at the median).
+  const uv = rs.filter(compUsed); const stat = (f, xs) => { const v = xs.filter((x) => x != null && isFinite(x)); return v.length ? f(v) : null; };
+  const usdM = (x) => (x == null ? '' : esc(`US$${num1(x, 0)}M`));
+  const footRow = (t, f) => `<tr><td></td><th scope="row">${t}</th><td class="n"><b>${fv(stat(f, uv.map(compVal)))}</b></td><td></td><td></td><td class="n">${usdM(stat(f, uv.map((r) => r.ev)))}</td>${K.k === 'deal' ? '' : `<td class="n">${usdM(stat(f, uv.map((r) => r.nav)))}</td><td></td>`}<td></td><td></td></tr>`;
+  const foot = uv.length ? `<tfoot>${footRow(`Median of the ${uv.length} used`, (v) => quartiles(v).median)}${uv.length > 2 ? footRow(`Mean of the ${uv.length} used`, (v) => sum(v) / v.length) : ''}</tfoot>` : '';
+  return `<section class="panel c-panel" id="${id}" aria-labelledby="${id}-t">${head}${imp}
+    <div class="table-wrap"><table class="cmp c-ctab"><caption class="sr-only">${esc(K.label)}: tick a row to use it in the ranges</caption><thead>${thead}</thead><tbody>${rows}</tbody>${foot}</table></div>
+    <p class="small muted c-ctab-n">${used} of ${rs.length} used${q ? `; 25th, 50th and 75th percentiles ${fv(q.q1)}, ${fv(q.median)} and ${fv(q.q3)}` : ''}. <button type="button" class="link-btn" data-cmp-reset="${K.k}">Back to the default picks</button></p>
+    ${legend}<div class="chart c-cmp-chart" id="${id}-chart"></div>${extra}</section>`;
 }
 // One multiple against one driver: a dot per comparable (filled if used), the middle half of those used, your project dashed.
 function compChartSVG(K, width) {
@@ -6280,6 +6337,22 @@ function runChecks() {
     const rowsC = [...document.querySelectorAll('#comps .c-ctab tbody tr')].filter((r) => r.querySelector('[data-cmp-det]'));
     const paired = rowsC.every((r) => { const d = document.getElementById(r.querySelector('[data-cmp-det]').getAttribute('aria-controls')); return !!d && d.classList.contains('c-det') && d.previousElementSibling === r && !r.querySelector('details'); });
     add('Comps: one line a row, its project, basis, sources and notes in a row of their own under it', rowsC.length > 0 && paired, `${rowsC.length} comparables`);
+    // The comps summary: each set's count, median and middle half, and the values the football field draws; each table's foot
+    const cS = commodityOf(assetById('custom')); const anS = ANALYSIS.custom; const dvS = anS && !anS.pending ? dealChart : null; const kS = dealInputs(state.dep);
+    const nN = (td, x, dp) => (!td ? false : x == null || !isFinite(x) ? !td.hasAttribute('data-n') : Number(td.dataset.n) === +x.toFixed(dp));
+    const sumBad = COMP_KINDS.filter((K) => {
+      const tr = document.querySelector(`#cmp-sum tbody tr[data-set="${K.k}"]`); const td = tr ? [...tr.children] : [];
+      const rs = compsOf(cS, K.k); const q = compQ(cS, K.k); const m = dvS && dvS.methods.find((x) => x.k === K.method);
+      const qn = q && K.k === 'deal' && cS === 'copper' ? q.median * 100 : q && q.median;
+      const fvS = (x) => (K.k === 'deal' ? PER_UNIT[cS].fmt(x) : `${num1(x, 2)}×`); const ft = document.querySelector(`#cmp-${K.k} .c-ctab tfoot tr`);
+      return !(tr && td[1].textContent === (rs.length ? `${rs.filter(compUsed).length} of ${rs.length}` : 'none yet') && nN(td[2], qn, 4)
+        && nN(td[4], m ? m.lo / 1e6 : null, 3) && nN(td[5], m ? m.mid / 1e6 : null, 3) && nN(td[6], m ? m.hi / 1e6 : null, 3)
+        && (!dvS || !dvS.listed || nN(td[8], m ? m.mid / dvS.shares / kS.fx : null, 4)) && (q ? !!ft && ft.children[2].textContent === fvS(q.median) : !ft));
+    }).map((K) => K.label);
+    const dcfS = dvS && dvS.methods.find((x) => x.k === 'dcf'); const trD = document.querySelector('#cmp-sum tr[data-set="dcf"]');
+    const dcfOk = !dvS || (!!trD && nN(trD.children[3], dcfS.mid / 1e6, 3) && nN(trD.children[2], dcfS.lo / 1e6, 3));
+    add('Comps summary: each set’s count, median and middle half, and the equity value they imply as the football field draws it; each table ends with its median', sumBad.length === 0 && dcfOk,
+      sumBad.length ? `Wrong for ${sumBad.join(', ')}` : !dcfOk ? 'The DCF row is off' : `${COMP_KINDS.length} sets and the DCF${dvS && dvS.listed ? ', in US$M and a share' : ''}`);
     const fe = findEntries(); const noBox = fe.filter((x) => !document.getElementById(x.target)).map((x) => x.label); const fm = findMatches('closure');
     add('Find an input: every input on the tab can be found by its name, and leads to its box', noBox.length === 0 && fm.length > 0 && fm[0].target === 'dep-closure',
       noBox.length ? `No box for ${noBox.join(', ')}` : `${fe.length} inputs; “closure” finds ${fm.length ? fm[0].label : 'nothing'} first`);
