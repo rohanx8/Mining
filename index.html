@@ -320,6 +320,7 @@ table.res.c-sched-t input { min-width: 50px; padding: 4px 5px; appearance: textf
 .c-x { width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
 .c-x:hover { color: var(--bad-ink); background: var(--surface-2); }
 .c-sched-b { margin: 6px 0 2px; font-size: 13px; color: var(--muted); }
+.c-mydeck { max-width: 20rem; }
 .c-sp-t td { font-variant-numeric: tabular-nums; }
 .c-prof { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 10px 22px; align-items: start; }
 .c-prof-t { width: 100%; }
@@ -2488,13 +2489,14 @@ const state = {
   caseForm: false,                        // the Save as a case form is open
   ffUnit: 'm',                            // the football field in US$M ('m') or a share ('share')
   grid: { row: 'price', col: 'drate', metric: 'nav' },   // the sensitivity table: its rows, columns and figure
+  myDeck: { gold: null, spodumene: null, copper: null },   // your own decks: { p: [a price a year from the valuation date], src: where it comes from }
   mc: { conf: 80, offer: null, price: {} }   // range of outcomes: the share of runs that must earn the rate (%), the price you test (US$M, null = the default) and your own price spread by commodity
 };
 const assetById = (id) => ASSETS.find((a) => a.id === id);
-// A long-term price, if set, replaces the deck's flat tail (the near-term forecast years stay as they are).
+// A long-term price, if set, replaces the deck's flat tail (the near-term forecast years stay as they are; every year of your own deck stays).
 function withLongTerm(deck, lt) {
   if (lt == null || !deck) return deck;
-  const prices = {}; for (const [y, p] of Object.entries(deck.prices || {})) if (p !== deck.flat) prices[y] = p;
+  const prices = {}; for (const [y, p] of Object.entries(deck.prices || {})) if (deck.keep || p !== deck.flat) prices[y] = p;
   return { ...deck, prices, flat: lt, byProdYear: deck.byProdYear ? deck.byProdYear.map((p) => (p === deck.flat ? lt : p)) : deck.byProdYear, ltSet: true };
 }
 // Every year of a deck scaled by one factor (the price what-if).
@@ -2505,11 +2507,33 @@ function scaleDeck(deck, f) {
 }
 const keyFor = (a) => (a.id === 'custom' ? 'custom' : commodityOf(a));
 const firstDeck = (c) => Object.values(DECKS[c])[0];
-const baseDeckFor = (a) => { const c = commodityOf(a); const id = state.deckBy[keyFor(a)]; return withLongTerm(id === 'studydeck' ? (a.deckOverride || firstDeck(c)) : (DECKS[c][id] || firstDeck(c)), state.lt[keyFor(a)]); };
+// Year labels: the model's years from the valuation date.
+const yearOff = () => 0;
+const yearLabel = (y) => y + yearOff();
+// Your own deck: a price for each year from the valuation date, up to 30 years. A blank year takes the year before (blanks at the
+// start, the first price); after the last year, the long-term price if you set one, else the last year's price.
+const MYDECK_MAX = 30;
+function myDeckPrices(m) {
+  const p = (m && Array.isArray(m.p) ? m.p : []).slice(0, MYDECK_MAX).map((x) => (x != null && x !== '' && isFinite(x) && Number(x) > 0 ? Number(x) : null));
+  const first = p.find((x) => x != null); if (first == null) return null;
+  let last = first; return p.map((x) => (last = x ?? last));
+}
+function yourDeck(c) {
+  const m = state.myDeck[c]; const r = myDeckPrices(m); if (!r) return null;
+  const y0 = MODEL.firstYear; const n = r.length; const end = r[n - 1];
+  return { id: 'mydeck', label: 'Your deck', prices: Object.fromEntries(r.map((p, i) => [y0 + i, p])), flat: end, keep: true,
+    desc: n === 1 ? `${fmtPrice(end, c)} flat` : `${fmtPrice(r[0], c)} (${yearLabel(y0)}) to ${fmtPrice(end, c)} (${yearLabel(y0 + n - 1)}), then flat`,
+    source: String((m && m.src) || 'Your own prices'), url: '', flag: 'yours' };
+}
+// A deck by its id: the study's own, yours (your project only) or a built-in one; an id no longer offered falls back to the first.
+const deckRaw = (a, id) => { const c = commodityOf(a);
+  return (id === 'studydeck' ? a.deckOverride : id === 'mydeck' ? (a.id === 'custom' ? yourDeck(c) : null) : DECKS[c][id]) || firstDeck(c); };
+const baseDeckFor = (a) => withLongTerm(deckRaw(a, state.deckBy[keyFor(a)]), state.lt[keyFor(a)]);
 // A deposit loaded from a study keeps that study's prices: a deck to set beside the market's, to see how far the price alone moves the value.
 const studyDeckOk = (s) => !!(s && isFinite(s.flat) && s.flat > 0 && (s.byProdYear == null || (Array.isArray(s.byProdYear) && s.byProdYear.every((x) => isFinite(x) && x > 0))));
-const myDecks = () => { const c = comOf(state.dep); const s = state.dep.studyDeck;
-  return studyDeckOk(s) ? { ...DECKS[c], studydeck: { id: 'studydeck', label: 'Your study', prices: {}, flat: s.flat, byProdYear: s.byProdYear || undefined, desc: String(s.desc || `${fmtPrice(s.flat, c)} flat`), source: String(s.source || 'the study'), flag: 'sourced' } } : DECKS[c]; };
+const myDecks = () => { const c = comOf(state.dep); const s = state.dep.studyDeck; const yd = yourDeck(c);
+  return { ...DECKS[c], ...(studyDeckOk(s) ? { studydeck: { id: 'studydeck', label: 'Your study', prices: {}, flat: s.flat, byProdYear: s.byProdYear || undefined, desc: String(s.desc || `${fmtPrice(s.flat, c)} flat`), source: String(s.source || 'the study'), flag: 'sourced' } } : {}),
+    ...(yd ? { mydeck: yd } : {}) }; };
 const myDeck = () => myDecks()[state.deckBy.custom] || Object.values(myDecks())[0];
 // Your project carries the price and discount-rate what-ifs; the reference assets do not.
 const curDeckFor = (a) => (a.id === 'custom' ? scaleDeck(baseDeckFor(a), 1 + (state.whatIf.price || 0) / 100) : baseDeckFor(a));
@@ -2724,7 +2748,7 @@ const F = {
   buildYears: { label: 'Build time', type: 'sel', opts: OPT.build, num: true },
   ramp: { label: 'Ramp-up', type: 'sel', opts: (d) => (hasSchedD(d) ? [['study', 'As in the year-by-year plan'], OPT.ramp[1]] : OPT.ramp) },
   deck: { label: 'Price deck', type: 'deck' },
-  lt: { label: 'Long-term price', unit: (d) => CP[comOf(d)].price, type: 'lt', help: 'Replaces the long-run price; the near-term years stay.' },
+  lt: { label: 'Long-term price', unit: (d) => CP[comOf(d)].price, type: 'lt', help: 'Replaces the long-run price; the near-term years stay. With your own deck, it applies after your last year.' },
   realisation: { label: 'Discount to benchmark', unit: '%', type: 'num', typical: T('realisation_discount_pct'), show: isLiD, help: 'Price received below SC6 for grade, impurities and contract terms.' },
   rateIn: { label: 'Discount rate', unit: '% real', type: 'rate', help: 'Before country risk; the Political risk adds the country premium. Industry norm: 8% real for base metals and lithium, 5% for gold (KPMG, 2014, cited in What Drives Mining Project Value); the lithium studies’ median is 8%. Changing the commodity resets it to the norm.' },
   ownership: { label: 'Ownership', unit: '%', type: 'pct' },
@@ -2762,7 +2786,7 @@ const SECTIONS = [
   { id: 'fiscal', title: 'Fiscal', keys: ['juris', 'royalty', 'royaltyBase', 'tax', 'miningTax', 'privateRoyalty', 'openingLosses'], sum: (d, D) => `${D.juris.label} · tax ${pct(D.tax, 0)}${D.holidayYears ? ` after a ${D.holidayYears}-year holiday` : ''}${D.miningTaxes.length ? ' + mining tax' : ''}${D.carry > 0 ? ` · carry ${pct(D.carry, 0)}` : ''}`,
     more: { title: 'Free carry and withholding tax', keys: ['freeCarry', 'wht'], sum: (d, D) => `${pct(D.carry, 0)} · ${num1(d.wht || 0, 0)}%` } },
   { id: 'capital', title: 'Capital', keys: ['capex', 'sustaining', 'closure', 'wcDays', 'decisionYears', 'buildYears', 'ramp'], sum: (d, D) => `US$${num1(D.capexM, 0)}M · first production ${D.firstProd}` },
-  { id: 'price', title: 'Price and rate', keys: ['deck', 'lt', 'realisation', 'rateIn', 'ownership'], sum: () => `${myDeck().label} · ${pct(state.rateBy.custom, 1)} real` },
+  { id: 'price', title: 'Price and rate', keys: ['deck', 'MYDECK', 'lt', 'realisation', 'rateIn', 'ownership'], sum: () => `${myDeck().label} · ${pct(state.rateBy.custom, 1)} real` },
   { id: 'deal', title: 'Company and deal', keys: ['buyer', 'stage', 'studyNpv', 'dealCcy', 'dealFx', 'sharePrice', 'sharesM', 'cashM', 'debtM', 'otherM', 'corporate'],
     sum: (d) => { const k = dealInputs(d); return `${d.buyer === 'buyer' ? 'Funded buyer · ' : ''}${k.price > 0 && k.shares > 0 ? `${k.sym}${num1(k.price, 3)}, ${num1(k.shares, 0)}M shares` : 'no share price'}`; } },
   { id: 'offtake', title: 'Offtake', keys: ['offtakeShare', 'offtakeYears', 'offtakeTerms', 'offtakePrice', 'offtakeCap'],
@@ -2824,7 +2848,7 @@ function fieldControl(key, d, D, id = `dep-${key}`) {
     control = `<select id="${id}" data-dep="juris" data-type="sel">${jurisList(comOf(d)).length ? `<optgroup label="Presets">${options(jurisList(comOf(d)).map((j) => [j.id, j.label]), v)}</optgroup>` : ''}<optgroup label="Other countries">${options(COUNTRY_RISK.map((r) => [r[0], r[0]]), v)}</optgroup></select>`;
   } else if (f.type === 'deck') control = `<select id="${id}" data-dep-deck="1">${options(Object.values(myDecks()).map((k) => [k.id, k.label]), myDeck().id)}</select>`;
   else if (f.type === 'rate') control = number('data-dep-rate="1" step="0.5" max="20"', (state.rateBy.custom * 100).toFixed(1));
-  else if (f.type === 'lt') control = number('data-dep-lt="1" step="any"', state.lt.custom ?? '', Math.round(myDeck().flat));
+  else if (f.type === 'lt') control = number('data-dep-lt="1" step="any"', state.lt.custom ?? '', +myDeck().flat.toFixed(CP[comOf(d)].priceDp));
   else if (f.type === 'pct') control = number(`data-dep="${key}" data-type="pct" step="any" max="100"`, v != null ? +(v * 100).toFixed(4) : '');
   else control = number(`data-dep="${key}" data-type="num" step="any"`, v ?? '', f.typical && !t && v == null ? 'enter' : blankValue(key, d, D, t));
   const unit = control.startsWith('<input') && f.type !== 'text' ? `<span class="u">${esc(unitText || '')}</span>` : '';
@@ -2833,6 +2857,7 @@ function fieldControl(key, d, D, id = `dep-${key}`) {
 function fieldRow(key, d, D) {
   if (key === 'RESOURCE') return resourceRow(d);
   if (key === 'SCHED') return schedRow(d, D);
+  if (key === 'MYDECK') return myDeckRow(d);
   if (key === 'LEGS' && isAuD(d)) return '';
   if (key === 'LEGS') return legsRow(d, D);
   const f = F[key]; if (!f || (f.show && !f.show(d))) return '';
@@ -2885,6 +2910,137 @@ function schedRow(d, D) {
     <div class="table-wrap c-sched"><table class="res c-sched-t"><thead><tr><th scope="col">Year</th>${cols.map(([, name, u]) => `<th scope="col">${name} <span class="u">${esc(u)}</span></th>`).join('')}<th scope="col"><span class="sr-only">Delete</span></th></tr></thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>
     <p class="c-sched-b">${btn('data-sched-add', 'Add a year')} · ${btn('data-sched-paste', 'Paste from a spreadsheet')} · ${btn('data-sched-clear', 'Clear')}</p></div>`;
 }
+// Your own deck: a price a year from the valuation date, in the commodity's real price. Blank years take the year before, shown in grey.
+function myDeckRow(d) {
+  const c = comOf(d); const m = state.myDeck[c]; const P = m && Array.isArray(m.p) ? m.p : []; const r = myDeckPrices(m);
+  const u = CP[c].price; const dp = CP[c].priceDp || 0; const y0 = MODEL.firstYear; const on = state.deckBy.custom === 'mydeck' && !!r;
+  const tip = `<p>Your own forecast, such as a broker’s consensus or your investment committee’s deck: a price for each year from ${yearLabel(y0)}, the first year after the valuation date, in ${esc(u)}, real (today’s money, like every figure here). A blank year takes the year before. After the last year the price stays flat at that year’s, or at the long-term price below if you set one.</p>
+    <p>It joins the deck menu as <b>Your deck</b>, and the price case move, the NAV on each price deck and the exports use it like any other deck. It is kept in this browser and stays when you load another study.</p>`;
+  const btn = (attr, label) => `<button type="button" class="link-btn" ${attr}="">${label}</button>`;
+  const head = `<div class="c-fl">Your own deck${info('i-mydeck', tip, 'About your own deck')}</div>`;
+  if (!P.length) return `<div class="c-f wide" id="row-MYDECK">${head}<p class="small muted">None yet: the decks above are the built-in ones. Type or paste a price for each year to value the project on your own deck.</p>
+    <p class="c-sched-b">${btn('data-mydeck-seed', `Start from the ${esc(myDeck().label)} deck`)} · ${btn('data-mydeck-paste', 'Paste from a spreadsheet')}</p></div>`;
+  const body = P.map((x, i) => `<tr><th scope="row">${yearLabel(y0 + i)}</th><td><input id="md-${i}" data-mydeck="${i}" type="number" step="any" min="0" inputmode="decimal" value="${x ?? ''}"${r ? ` placeholder="${+r[i].toFixed(dp)}"` : ''} aria-label="${yearLabel(y0 + i)} price, ${esc(u)}"></td><td><button type="button" class="c-x" data-mydeck-del="${i}" aria-label="Delete ${yearLabel(y0 + i)}">×</button></td></tr>`).join('');
+  const lt = state.lt.custom; const tail = r ? (lt ?? r[r.length - 1]) : null;
+  const foot = `<tr><th scope="row">Then</th><td>${tail == null ? '–' : esc(num1(tail, dp))}${lt != null ? ' <span class="u">long term</span>' : ''}</td><td></td></tr>`;
+  return `<div class="c-f wide" id="row-MYDECK">${head}
+    <div class="table-wrap c-sched c-mydeck"><table class="res c-sched-t"><thead><tr><th scope="col">Year</th><th scope="col">Price <span class="u">${esc(u)}</span></th><th scope="col"><span class="sr-only">Delete</span></th></tr></thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>
+    <p class="c-sched-b">${on ? '<span class="pill flag-sourced">In use</span>' : r ? btn('data-mydeck-use', 'Use this deck') : 'Enter a price to use it'} · ${P.length < MYDECK_MAX ? `${btn('data-mydeck-add', 'Add a year')} · ` : ''}${btn('data-mydeck-paste', 'Paste from a spreadsheet')} · ${btn('data-mydeck-clear', 'Clear')}</p></div>
+    <div class="c-f" id="row-MYDECK-src"><div class="c-fl"><label for="md-src">Your deck’s source</label></div><div class="c-in"><input id="md-src" data-mydeck-src="1" type="text" maxlength="120" value="${esc((m && m.src) || '')}" placeholder="Broker consensus, Sep 2023"></div></div>`;
+}
+// A deck's prices by year from the valuation date, as the model reads them: to its last stated year, and at least five years.
+function deckYears(deck, A) {
+  const y0 = MODEL.firstYear; const fp = A && A.derived ? A.derived.firstProd : null; const by = deck.byProdYear && fp != null ? deck.byProdYear : null;
+  const end = Math.min(y0 + MYDECK_MAX - 1, Math.max(y0 + 4, ...Object.keys(deck.prices || {}).map(Number).filter((y) => y >= y0), by ? fp + by.length - 1 : y0));
+  const out = []; for (let y = y0; y <= end; y++) out.push(by && y >= fp ? (by[y - fp] ?? deck.flat) : deckPrice(deck, y));
+  return out;
+}
+// Replace your whole deck (and, from a pasted long-term row, the long-term price), with Undo in the message. A deck with a price goes into use.
+function setMyDeck(p, msg, lt) {
+  const c = comOf(state.dep);
+  state.undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, myDeck: JSON.parse(JSON.stringify(state.myDeck)) };
+  const src = (state.myDeck[c] && state.myDeck[c].src) || '';
+  state.myDeck[c] = p && p.length ? { p: p.slice(0, MYDECK_MAX).map((x) => (x != null && isFinite(x) && x > 0 ? x : null)), src } : null;
+  if (lt !== undefined) state.lt.custom = lt;
+  if (yourDeck(c)) state.deckBy.custom = 'mydeck'; else if (state.deckBy.custom === 'mydeck') state.deckBy.custom = CP[c].deck;
+  renderAll(true);
+  const sec = document.querySelector('[data-open-id="sec-price"]'); if (sec && !sec.open) { sec.open = true; state.open.add('sec-price'); }
+  showToast(`${esc(msg)} <button type="button" class="link-btn" data-undo-load>Undo</button>`);
+}
+function seedMyDeck() {
+  const A = assetById('custom'); const dk = myDeck(); const p = deckYears(baseDeckFor(A), A).map((x) => +x.toFixed(4));
+  setMyDeck(p, `Your deck started from the ${dk.label} deck: ${p.length} years. Edit any year.`);
+}
+function onMyDeckInput(t) {
+  const c = comOf(state.dep); const i = Number(t.dataset.mydeck); const v = t.value === '' ? null : Number(t.value);
+  if (v != null && !(isFinite(v) && v >= 0)) return;
+  const m = state.myDeck[c]; if (!m || !Array.isArray(m.p) || i >= m.p.length) return;
+  m.p = m.p.slice(); m.p[i] = v > 0 ? v : null;
+  if (!yourDeck(c) && state.deckBy.custom === 'mydeck') state.deckBy.custom = CP[c].deck;   // every year blank: back to the commodity's deck
+  state.undo = null; hideToast(); renderAll();
+}
+// Read a price deck pasted from a spreadsheet or a report: years and prices down the page or across it, or prices alone from the
+// first year. A row or column named long term (LT, thereafter) sets the long-term price. The text is only read, never run.
+function parseDeckPaste(txt, c = comOf(state.dep)) {
+  const res = { p: [], lt: null, note: '', warn: [], error: '' };
+  const lines = String(txt || '').replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ').split('\n').map((l) => l.trim()).filter(Boolean);
+  if (!lines.length) return res;
+  if (lines.length > 200) { res.error = 'Over 200 lines: paste the prices on their own.'; return res; }
+  const sep = lines.some((l) => l.includes('\t')) ? '\t' : lines.some((l) => l.includes(';')) ? ';' : null;
+  const cellsOf = (l) => (sep ? l.split(sep) : l.split(/\s{2,}|\s+(?=[-(]?\$?\d)|(?<=\d)\s+(?=[A-Za-z])/)).map((x) => x.trim()).filter((x, i, a) => x !== '' || (sep && i < a.length - 1));
+  const num = (t) => { let x = String(t || '').trim().replace(/US\$|A\$|C\$|\$|,|\s/g, '').replace(/\/(t|oz|lb|dmt|wmt)$/i, ''); if (x === '' || /^[-–—]+$/.test(x)) return null; const v = Number(x); return isFinite(v) ? v : NaN; };
+  const yearOf = (t) => { const m = String(t || '').trim().match(/^(?:(FY|CY)\s*'?|')?(\d{4}|\d{2})\s*[EFABP]?$/i); if (!m) return null;
+    if (m[2].length === 2) return m[1] || /^'/.test(String(t).trim()) ? 2000 + Number(m[2]) : null; const y = Number(m[2]); return y >= 1990 && y <= 2100 ? y : null; };
+  const isLT = (t) => /long[\s-]*(term|run)|\blt\b|thereafter|terminal|real\s+long|flat\s+after|onwards?/i.test(String(t || ''));
+  const rows = lines.map(cellsOf);
+  const ok = (v) => v != null && !Number.isNaN(v);
+  const pairs = []; let lt = null; const skipped = [];
+  // Rows with a number (headings are skipped); a row named long term gives the long-term price, whatever the layout.
+  const numRows = rows.filter((r) => r.some((x) => ok(num(x))));
+  const ltRow = (r) => isLT(r[0]) || (r.length > 1 && isLT(r.slice(0, -1).join(' ')));
+  for (const r of numRows) if (ltRow(r)) lt = r.map(num).filter(ok).pop();
+  const data = numRows.filter((r) => !ltRow(r));
+  // Down the page: each row a year and one price. Across: a row of years in order (perhaps with a long-term column), then a row of prices.
+  const pairOf = (r) => { const y = yearOf(r[0]); const rest = r.slice(1).map(num).filter(ok); return y != null && rest.length === 1 ? [y, rest[0]] : null; };
+  const body = (r) => r.slice(r.length && yearOf(r[0]) == null && !isLT(r[0]) && !ok(num(r[0])) ? 1 : 0);   // without a leading label
+  const ySeq = (ys) => ys.length >= 2 && ys.every((y, i) => y != null && (i === 0 || (y - ys[i - 1] >= 1 && y - ys[i - 1] <= 5)));
+  const isYears = (r) => ySeq(body(r).filter((x) => x !== '' && !isLT(x)).map(yearOf));
+  const yi = rows.findIndex(isYears); const vi = yi < 0 ? -1 : rows.findIndex((r, i) => i > yi && !ltRow(r) && body(r).filter((x) => ok(num(x))).length >= 2);
+  const mode = data.length && data.every(pairOf) ? 'down' : vi > yi && yi >= 0 ? 'across' : 'bare';
+  if (mode === 'down') data.forEach((r) => pairs.push(pairOf(r)));
+  else if (mode === 'across') {
+    const H = body(rows[yi]); const V = body(rows[vi]);
+    H.forEach((h, j) => { const v = num(V[j]); if (!ok(v)) return; const y = yearOf(h); if (y != null) pairs.push([y, v]); else if (isLT(h)) lt = v; });
+  } else {
+    const bare = []; for (const r of data) { if (r.every((x) => x === '' || ok(num(x)))) bare.push(...r.map(num).filter(ok)); else skipped.push(r.join(' ').slice(0, 30)); }
+    if (bare.length > 1 && bare.every((x) => yearOf(String(x)) != null) && bare.every((x, i) => i === 0 || x === bare[i - 1] + 1)) { res.error = 'Only years found: add a price beside each one.'; return res; }
+    bare.forEach((v, i) => pairs.push([yearLabel(MODEL.firstYear) + i, v]));
+  }
+  if (!pairs.every((x, i) => i === 0 || x[0] > pairs[i - 1][0])) { res.error = 'The years are out of order: paste them earliest first.'; return res; }
+  if (!pairs.length && lt == null) { res.error = 'No prices found: paste years and prices, or a column of prices.'; return res; }
+  // copper in US$ a tonne goes to US$ a pound
+  const all = [...pairs.map((x) => x[1]), ...(lt != null ? [lt] : [])]; const mid = all.slice().sort((x, y) => x - y)[Math.floor(all.length / 2)];
+  let f = 1; if (c === 'copper' && mid > 100) { f = 1 / LB_PER_T; res.warn.push('Read as US$ a tonne and turned into US$ a pound.'); }
+  const bad = all.filter((v) => !(v > 0)); if (bad.length) res.warn.push(`${bad.length} price${bad.length === 1 ? '' : 's'} of zero or below left blank.`);
+  const y0 = yearLabel(MODEL.firstYear); const before = []; const after = [];
+  for (const [y, v] of pairs) {
+    const i = y - y0; if (i < 0) { before.push(y); continue; } if (i >= MYDECK_MAX) { after.push(y); continue; }
+    while (res.p.length <= i) res.p.push(null); res.p[i] = v > 0 ? +(v * f).toFixed(4) : null;
+  }
+  if (lt != null && lt > 0) res.lt = +(lt * f).toFixed(4);
+  if (before.length) res.warn.push(`${before.length === 1 ? before[0] : `${before[0]}–${before[before.length - 1]}`} left out: the model starts in ${y0}, the first year after the valuation date.`);
+  if (after.length) res.warn.push(`Years after ${y0 + MYDECK_MAX - 1} left out: the deck holds ${MYDECK_MAX} years; the long-term price runs after them.`);
+  if (skipped.length) res.warn.push(`Not read: ${skipped.slice(0, 3).join('; ')}.`);
+  const ref = firstDeck(c).flat; const typed = res.p.filter((x) => x != null);
+  if (typed.length && (Math.max(...typed) > ref * 5 || Math.min(...typed) < ref / 5)) res.warn.push(`These are far from the ${firstDeck(c).label} deck’s ${fmtPrice(ref, c)}: check they are in ${CP[c].price}${c === 'spodumene' ? ', the price of spodumene concentrate, not lithium carbonate' : ''}.`);
+  const n = res.p.length;
+  if (!n && res.lt == null) { res.error = `No year from ${y0} on found.`; return res; }
+  res.note = `Read ${n ? `${n} year${n === 1 ? '' : 's'} (${y0}${n > 1 ? `–${y0 + n - 1}` : ''})` : ''}${res.lt != null ? `${n ? ' and' : ''} a long-term price of ${fmtPrice(res.lt, c)}` : ''}${n ? `, ${mode === 'across' ? 'across the page' : mode === 'down' ? 'down the page' : 'as prices alone'}` : ''}.`;
+  return res;
+}
+let deckPasted = null;   // the prices read from the paste box, until “Use these prices”
+function openDeckPaste() {
+  deckPasted = null; const c = comOf(state.dep); const y0 = yearLabel(MODEL.firstYear);
+  openSheet('Paste your price deck', `<p class="small">Copy a price forecast from a spreadsheet or a report and paste it here: years and prices down the page or across it, or a column of prices from ${y0}. Years such as FY27 or 2027E are read. A row or column named long term (or LT) sets the long-term price. Prices in ${esc(CP[c].price)}, real.</p>
+    <label class="c-ff c-ff-wide"><span>Prices</span><textarea id="dp-text" rows="7" spellcheck="false" placeholder="${y0}&#9;2,400&#10;${y0 + 1}&#9;2,250&#10;${y0 + 2}&#9;2,100&#10;Long term&#9;1,500"></textarea></label>
+    <div id="dp-out" aria-live="polite"></div>
+    <div class="c-cf-actions"><button type="button" class="btn c-primary" data-mydeck-apply="" disabled>Use these prices</button><button type="button" class="btn" data-sched-cancel="">Cancel</button></div>`);
+  const t = $('#dp-text'); if (t) t.focus();
+}
+function deckPreview() {
+  const out = $('#dp-out'); const text = $('#dp-text'); if (!out || !text) return;
+  const c = comOf(state.dep); const r = parseDeckPaste(text.value, c); const ok = !r.error && (r.p.some((x) => x != null) || r.lt != null);
+  deckPasted = ok ? r : null;
+  const b = document.querySelector('[data-mydeck-apply]'); if (b) b.disabled = !deckPasted;
+  if (!text.value.trim()) { out.innerHTML = ''; return; }
+  if (!ok) { out.innerHTML = `<p class="small c-warn"><b>${esc(r.error || 'No prices found.')}</b></p>`; return; }
+  const dp = CP[c].priceDp || 0; const y0 = yearLabel(MODEL.firstYear); const R = myDeckPrices({ p: r.p }) || [];
+  const show = r.p.length > 10 ? r.p.slice(0, 8) : r.p;
+  out.innerHTML = `<p class="small">${esc(r.note)}</p>${r.warn.length ? `<p class="small">${esc(r.warn.join(' '))}</p>` : ''}
+    <div class="table-wrap"><table class="res c-sp-t"><thead><tr><th scope="col">Year</th><th scope="col">Price ${esc(CP[c].price)}</th></tr></thead>
+    <tbody>${show.map((x, i) => `<tr><th scope="row">${y0 + i}</th><td>${x == null ? `<span class="muted">${R[i] != null ? esc(num1(R[i], dp)) : '–'}</span>` : esc(num1(x, dp))}</td></tr>`).join('')}${r.p.length > show.length ? `<tr><th scope="row">…</th><td class="muted">${r.p.length - show.length} more years</td></tr>` : ''}${r.lt != null ? `<tr><th scope="row">Then</th><td>${esc(num1(r.lt, dp))} <span class="u">long term</span></td></tr>` : ''}</tbody></table></div>`;
+}
+
 // Replace the whole plan, with Undo in the message.
 function setSched(rows, msg) {
   state.undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf } };
@@ -3176,6 +3332,7 @@ function findEntries(d = state.dep) {
     const sec = sc.more && sc.more.keys.includes(k) ? `${sc.title} · ${sc.more.title}` : sc.title;
     if (k === 'RESOURCE') { out.push({ label: 'Resource: Measured, Indicated and Inferred', sec, target: 'dep-ind-mt', help: 'tonnes grade' }); continue; }
     if (k === 'SCHED') { out.push({ label: 'Year-by-year plan', sec, target: 'row-SCHED', help: 'schedule production ore grade recovery' }); continue; }
+    if (k === 'MYDECK') { out.push({ label: 'Your own price deck', sec, target: 'row-MYDECK', help: 'prices year by year forecast broker consensus' }); continue; }
     if (k === 'LEGS') { if (!isAuD(d)) out.push({ label: 'Concentrate to port: haulage legs', sec, target: 'dep-leg0-km', help: 'truck rail road haul distance rate' }); continue; }
     const f = F[k]; if (!f || (f.show && !f.show(d))) continue;
     out.push({ label: f.label, sec, target: `dep-${k}`, help: f.help || '' });
@@ -4672,12 +4829,18 @@ function exportFile(kind) {
 }
 
 // The inputs the model used, with the case moves applied: [label, value, unit].
+// The deck in use for the exports: its name and description; for your own deck, its source and a line a year.
+function deckUsed(c) {
+  const dk = myDeck(); const u = CP[c].price; const yd = dk.id === 'mydeck' ? myDeckPrices(state.myDeck[c]) : null; const m = state.myDeck[c];
+  return [['Price deck', dk.label, pdfText(dk.desc)], ...(yd ? [['Your deck’s source', (m && m.src) || 'not given', ''], ...yd.map((x, i) => [`Your deck, ${yearLabel(MODEL.firstYear + i)}`, +x.toFixed(4), `${u}, real${i === yd.length - 1 ? (state.lt.custom != null ? '; the long-term price after' : '; flat after') : ''}`])] : []),
+    ...(state.lt.custom != null ? [['Long-term price', +state.lt.custom.toFixed(4), `${u}, real`]] : [])];
+}
 function inputsUsed(a) {
   const D = a.derived; const d = state.dep; const pick = (list, k) => (list.find((o) => o[0] === k) || [k, k])[1];
   const royalty = (r) => (r.bands ? r.bands.map((b) => `${(b.rate * 100).toFixed(1)}% ${b.upTo ? `to US$${b.upTo}${CP[D.commodity].priceSuffix}` : 'above'}`).join('; ') : (r.rate * 100).toFixed(2));
   return [
     ['Jurisdiction', D.juris.label || D.juris.country, ''], ['Mining method', pick(OPT.method, d.method), ''], ['Process route', pick(OPT.route, d.route), ''],
-    ['Commodity', CP[D.commodity].name, ''],
+    ['Commodity', CP[D.commodity].name, ''], ...deckUsed(D.commodity),
     ['Resource', D.resMt.toFixed(2), 'Mt'], ['Resource grade', D.resGrade.toFixed(3), pdfText(CP[D.commodity].grade)], ['Inferred share of the plan', (D.inferredShare * 100).toFixed(1), '%'],
     ...(D.hasSched ? [['Year-by-year plan', D.schedN, 'years entered: ore, grade, recovery, strip ratio and underground share by year (see the cash-flow lines)']] : []),
     ['Plan tonnes', D.planMt.toFixed(2), 'Mt'], ['Plan grade', D.planGrade.toFixed(3), pdfText(CP[D.commodity].grade)],
@@ -5259,10 +5422,9 @@ function drawWalk() { const el = document.getElementById('walk-chart'); if (!el 
 
 /* ---------- NAV on each price deck: every deck in the menu, with your inputs, risks and case ---------- */
 function deckRows() {
-  const A = assetById('custom'); const an = ANALYSIS.custom; const c = commodityOf(A); const k = dealInputs(state.dep); const listed = k.price > 0 && k.shares > 0; const cur = myDeck().id;
+  const A = assetById('custom'); const an = ANALYSIS.custom; const k = dealInputs(state.dep); const listed = k.price > 0 && k.shares > 0; const cur = myDeck().id;
   return Object.values(myDecks()).map((d) => {
-    const raw = d.id === 'studydeck' ? (A.deckOverride || firstDeck(c)) : (DECKS[c][d.id] || firstDeck(c));
-    const deck = scaleDeck(withLongTerm(raw, state.lt.custom), 1 + (state.whatIf.price || 0) / 100); const ctl = { ...ctlFor(A), deck };
+    const deck = scaleDeck(withLongTerm(deckRaw(A, d.id), state.lt.custom), 1 + (state.whatIf.price || 0) / 100); const ctl = { ...ctlFor(A), deck };
     const now = d.id === cur && an && !an.pending;   // the deck in use is the value bar's own run
     const risk = now ? an.risk : runModel(A, { ...ctl, enabled: ALL_DIALS() }); const base = now ? an.base : runModel(A, { ...ctl, enabled: new Set() });
     const eq = gridEq(risk);
@@ -5616,8 +5778,10 @@ function loadPreset(v) {
   if (v === 'blank-gold' || v === 'blank-copper') { switchCommodity(v.slice(6), p[1]); return; }
   const ex = EXAMPLES.find((x) => x.id === v);
   state.undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom };   // one step back
+  const mine = state.deckBy.custom === 'mydeck' ? comOf(state.dep) : null;   // your own deck in use stays in use for a study of the same metal
   state.dep = ex ? withStudy(ex, p[1]) : { ...blankDeposit(), name: 'New lithium deposit' };
-  { const c = comOf(state.dep); state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; state.lt.custom = null; }   // the commodity's own deck and rate
+  { const c = comOf(state.dep); const keepMine = mine === c && !!yourDeck(c);   // the commodity's own deck and rate
+    state.deckBy.custom = keepMine ? 'mydeck' : CP[c].deck; state.rateBy.custom = CP[c].rate; if (!keepMine) state.lt.custom = null; }
   for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0;
   rebuildCustom();
   const a = assetById('custom'); for (const d of DIALS) state.levels.custom[d.id] = a.dialDefaults[d.id].level;
@@ -5636,6 +5800,7 @@ function undoLoad() {
   const u = state.undo; if (!u) return;
   state.undo = null; hideToast();
   state.dep = u.dep; Object.assign(state.whatIf, u.whatIf);
+  if (u.myDeck) state.myDeck = u.myDeck;
   if (u.deck) { state.deckBy.custom = u.deck; state.rateBy.custom = u.rate; state.lt.custom = u.lt; }
   rebuildCustom(); Object.assign(state.levels.custom, u.levels);
   renderAll(true);
@@ -5652,13 +5817,15 @@ function rebuildCustom() {
 // Risk levels, what-ifs, deck and rate are kept in this browser with the inputs.
 const SET_STORE = 'mre-settings-v1';
 function saveSettings() {
-  try { localStorage.setItem(SET_STORE, JSON.stringify({ levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, tableMode: state.tableMode, comps: state.comps, tab: state.tab, mc: state.mc, ffUnit: state.ffUnit, grid: state.grid })); } catch (e) { /* storage unavailable */ }
+  try { localStorage.setItem(SET_STORE, JSON.stringify({ levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, myDeck: state.myDeck, tableMode: state.tableMode, comps: state.comps, tab: state.tab, mc: state.mc, ffUnit: state.ffUnit, grid: state.grid })); } catch (e) { /* storage unavailable */ }
 }
 function loadSettings() {
   let o = null; try { o = JSON.parse(localStorage.getItem(SET_STORE)); } catch (e) { /* storage unavailable */ }
   if (!o || typeof o !== 'object') { const c = comOf(state.dep); state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; return; }   // none saved: the project's own commodity's deck and rate
   for (const d of DIALS) { const v = o.levels && o.levels[d.id]; if (LEVELS.includes(v) || (typeof v === 'number' && v >= 0 && v <= 2)) state.levels.custom[d.id] = v; }
   for (const w of WHATIF) { const v = Number(o.whatIf && o.whatIf[w.k]); if (isFinite(v) && v >= w.min && v <= w.max) state.whatIf[w.k] = v; }
+  if (o.myDeck && typeof o.myDeck === 'object') for (const c of Object.keys(state.myDeck)) { const m = o.myDeck[c];
+    if (m && Array.isArray(m.p) && m.p.length && m.p.length <= MYDECK_MAX && m.p.every((x) => x == null || (typeof x === 'number' && isFinite(x) && x > 0))) state.myDeck[c] = { p: m.p.slice(), src: typeof m.src === 'string' ? m.src.slice(0, 120) : '' }; }
   if (myDecks()[o.deck]) state.deckBy.custom = o.deck;
   if (isFinite(o.rate) && o.rate >= 0 && o.rate <= 0.2) state.rateBy.custom = o.rate;
   { const wr = Number(o.whatIf && o.whatIf.rate); if (isFinite(wr) && wr && Math.abs(wr) <= 5) state.rateBy.custom = Math.max(0, Math.min(0.2, state.rateBy.custom + wr / 100)); }   // the old rate scenario, now part of the rate
@@ -6242,6 +6409,26 @@ function runChecks() {
         `Bankan ${rng(gG, (x) => x.t / 1000, 0)} kt copper equivalent a year, ${rng(gG, (x) => x.rate * 100, 1)}% of operating income; Copperwood ${rng(gC, (x) => x.t / 1000, 0)} kt, ${rng(gC, (x) => x.rate * 100, 1)}%`);
     }
   }
+  group = 'Your own price deck';
+  {
+    const keep = { my: JSON.parse(JSON.stringify(state.myDeck)), deck: state.deckBy.custom, lt: state.lt.custom, price: state.whatIf.price };
+    const c = comOf(state.dep); const A = assetById('custom'); const navWith = () => analyse(A, ctlFor(A)).base;
+    if (A.derived.resMt > 0 && !A.derived.missing.length) {
+      state.whatIf.price = 0; state.lt.custom = null;
+      const fc = DECKS[c][CP[c].deck] || firstDeck(c); state.deckBy.custom = fc.id; const f0 = navWith();
+      state.myDeck[c] = { p: deckYears(fc, A), src: '' }; state.deckBy.custom = 'mydeck'; const f1 = navWith();
+      add(`Your deck typed from the ${fc.label} deck gives the ${fc.label} NAV`, Math.abs(f1.npvAttr - f0.npvAttr) < 1, `${money(f0.npvAttr)} and ${money(f1.npvAttr)}, unrisked, ${state.myDeck[c].p.length} years`);
+      const p3 = [fc.flat * 1.3, fc.flat * 1.2, fc.flat * 1.1]; state.myDeck[c] = { p: p3, src: '' }; state.lt.custom = fc.flat * 0.8; const L = navWith();
+      const sold = L.years.filter((y) => y.ore > 0); const y0 = MODEL.firstYear;
+      const okL = sold.length > 0 && sold.every((y) => Math.abs(y.price - (y.year - y0 < 3 ? p3[y.year - y0] : fc.flat * 0.8)) < 1e-6);
+      state.whatIf.price = 10; const W = analyse(A, ctlFor(A)).base; state.whatIf.price = 0;
+      const okW = W.years.filter((y) => y.ore > 0).every((y) => Math.abs(y.price - 1.1 * (y.year - y0 < 3 ? p3[y.year - y0] : fc.flat * 0.8)) < 1e-6);
+      add('Each year of your deck stays; the long-term price runs after the last; the price move scales every year', okL && okW, `${sold.slice(0, 4).map((y) => `${y.year}: ${fmtPrice(y.price, c)}`).join(', ')}; +10% ${okW ? 'on each' : 'missed a year'}`);
+      const tp = parseDeckPaste(`${y0}\t${fc.flat}\n${y0 + 1}\t${fc.flat}\nLong term\t${fc.flat}`, c); const ta = parseDeckPaste(`Year\t${y0}\t${y0 + 1}\tLT\nPrice\t1\t2\t3`, c);
+      add('A pasted deck is read down the page or across it, with its long-term row', tp.p.length === 2 && tp.lt === +fc.flat.toFixed(4) && JSON.stringify(ta.p) === '[1,2]' && ta.lt === 3, `${tp.note} ${ta.note}`);
+    }
+    state.myDeck = keep.my; state.deckBy.custom = keep.deck; state.lt.custom = keep.lt; state.whatIf.price = keep.price; recompute();
+  }
   group = 'Risk amounts, value ladder and robustness';
   for (const a of ASSETS) {
     const an = ANALYSIS[a.id]; if (an.pending) continue;
@@ -6533,6 +6720,7 @@ function applyField(t) {
   const ds = t.dataset;
   if (ds.dep) { onDepInput(t); return; }
   if (ds.sched) { onSchedInput(t); return; }
+  if (ds.mydeck) { onMyDeckInput(t); return; }
   if (ds.depDeck) { state.deckBy.custom = t.value; renderAll(); return; }
   if (ds.depRate) { const v = Number(t.value); if (t.value !== '' && isFinite(v)) { state.rateBy.custom = Math.max(0, Math.min(0.2, v / 100)); renderAll(); } return; }
   if (ds.depLt) { const v = t.value === '' ? null : Number(t.value); if (v == null || (isFinite(v) && v > 0)) { state.lt.custom = v; renderAll(); } }
@@ -6549,6 +6737,7 @@ document.addEventListener('input', (e) => {
   if (t.id === 'ka-find') { findQ = t.value; findAt = 0; findSync(); return; }
   if (t.closest && t.closest('#cf-form')) { syncCompForm(); return; }
   if (t.id === 'sp-text') { clearTimeout(pasteTimer); pasteTimer = setTimeout(schedPreview, 200); return; }
+  if (t.id === 'dp-text') { clearTimeout(pasteTimer); pasteTimer = setTimeout(deckPreview, 200); return; }
   if (ds.role === 'level-slider') {   // the figure follows the thumb; the model reruns when it settles
     const x = Number(t.value); const f = riskFigure(DIALS.find((d) => d.id === ds.dial), x, assetById('custom'));
     t.classList.remove('L', 'M', 'H'); t.classList.add(LEVELS[Math.round(x)]); t.setAttribute('aria-valuetext', `${levelName(x)}: ${f.fig} ${f.note}`);
@@ -6562,7 +6751,7 @@ document.addEventListener('input', (e) => {
     state.mc.conf = Number(t.value); renderRange(); saveSettings();
   } else if (ds.role === 'mc-offer') {
     const v = t.value === '' ? null : Number(t.value); if (v == null || isFinite(v)) { state.mc.offer = v; renderRange(); drawDeal(); saveSettings(); }
-  } else if (t.tagName === 'INPUT' && (ds.dep || ds.depRate || ds.depLt || ds.sched)) {
+  } else if (t.tagName === 'INPUT' && (ds.dep || ds.depRate || ds.depLt || ds.sched || ds.mydeck)) {
     clearTimeout(typeTimer); typeTimer = setTimeout(() => applyField(t), 450);
   }
 });
@@ -6596,7 +6785,9 @@ document.addEventListener('change', (e) => {
   if (role === 'cmp-basis') { state.comps.basis = t.value; renderAll(); return; }
   if (role === 'cmp-drv') { state.comps.drv = t.value; saveSettings(); renderAll(); return; }
   if (t.id === 'sp-unit' || t.id === 'sp-text') { clearTimeout(pasteTimer); schedPreview(); return; }
-  if (ds.dep || ds.depDeck || ds.depRate || ds.depLt || ds.sched) { clearTimeout(typeTimer); applyField(t); }
+  if (t.id === 'dp-text') { clearTimeout(pasteTimer); deckPreview(); return; }
+  if (ds.mydeckSrc) { const m = state.myDeck[comOf(state.dep)]; if (m) { m.src = t.value.trim().slice(0, 120); renderAll(true); } return; }
+  if (ds.dep || ds.depDeck || ds.depRate || ds.depLt || ds.sched || ds.mydeck) { clearTimeout(typeTimer); applyField(t); }
 });
 document.addEventListener('toggle', (e) => {
   const d = e.target; if (!d.dataset || !d.dataset.openId) return;
@@ -6672,6 +6863,18 @@ document.addEventListener('click', (e) => {
   if (el.dataset.depTyp) { state.undo = null; hideToast(); setPath(state.dep, el.dataset.depTyp, null); rebuildCustom(); renderAll(true); return; }
   if (el.dataset.depSrc) { hidePop(); evidenceSheet(el.dataset.depSrc); return; }
   if (el.hasAttribute('data-sched-paste')) { openSchedPaste(); return; }
+  if (el.hasAttribute('data-mydeck-paste')) { openDeckPaste(); return; }
+  if (el.hasAttribute('data-mydeck-seed')) { seedMyDeck(); const f = document.getElementById('md-0'); if (f) f.focus(); return; }
+  if (el.hasAttribute('data-mydeck-apply')) { const r = deckPasted; if (!r) return; deckPasted = null; closeSheet(); const n = r.p.length;
+    const keep = !n ? ((state.myDeck[comOf(state.dep)] || {}).p || []) : r.p;   // a long-term price alone keeps your years
+    setMyDeck(keep, `Your deck: ${n ? `${n} year${n === 1 ? '' : 's'}` : 'long-term price'}${n && r.lt != null ? ' and a long-term price' : ''} pasted.`, r.lt != null ? r.lt : undefined);
+    const f = document.getElementById('md-0'); if (f) f.focus(); return; }
+  if (el.hasAttribute('data-mydeck-use')) { state.deckBy.custom = 'mydeck'; renderAll(true); const f = document.getElementById('md-0'); if (f) f.focus({ preventScroll: true }); return; }
+  if (el.hasAttribute('data-mydeck-clear')) { setMyDeck(null, 'Your deck cleared: the project is back on a built-in deck.'); const f = document.querySelector('[data-mydeck-paste]'); if (f) f.focus(); return; }
+  if (el.hasAttribute('data-mydeck-add')) { const c = comOf(state.dep); const m = state.myDeck[c]; if (!m || m.p.length >= MYDECK_MAX) return; const r = myDeckPrices(m);
+    m.p = [...m.p, r ? r[r.length - 1] : null]; state.undo = null; hideToast(); renderAll(true); const f = document.getElementById(`md-${m.p.length - 1}`); if (f) f.focus(); return; }
+  if (el.dataset.mydeckDel != null) { const i = Number(el.dataset.mydeckDel); const c = comOf(state.dep); const m = state.myDeck[c]; if (!m) return; const p = m.p.filter((_, k) => k !== i);
+    setMyDeck(p, `${yearLabel(MODEL.firstYear + i)} deleted${p.length ? '; later years move a year earlier' : ''}.`); const f = document.querySelector(`[data-mydeck-del="${Math.min(i, p.length - 1)}"]`) || document.querySelector('[data-mydeck-paste]'); if (f) f.focus(); return; }
   if (el.hasAttribute('data-sched-seed')) { seedSched(); return; }
   if (el.hasAttribute('data-sched-cancel')) { closeSheet(); return; }
   if (el.hasAttribute('data-sched-apply')) { const rows = schedPasted; if (!rows) return; schedPasted = null; closeSheet(); setSched(rows, `Year-by-year plan: ${rows.length} years, ${num1(sum(rows, (r) => r[0]), 1)} Mt.`); const f = document.getElementById('sch-0-ore'); if (f) f.focus(); return; }
