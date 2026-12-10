@@ -1122,16 +1122,17 @@ function extendLife(rows, frac) {
 // One year made of parts of others, [[share of the row's tonnes, row], ...]: tonnes add, grade is weighted by tonnes,
 // recovery by metal, and the underground share and waste per tonne of ore by tonnes, so totals of ore, metal and waste are kept.
 function blendRows(parts, year) {
-  let ore = 0; let metal = 0; let rm = 0; let rt = 0; let ug = 0; let wst = 0; let hasRec = false; let hasMine = false;
+  let ore = 0; let metal = 0; let rm = 0; let rt = 0; let ug = 0; let wst = 0; let gap = 0; let hasRec = false; let hasMine = false;
   for (const [w, r] of parts) {
     const t = w * r.ore; if (!(t > 0)) continue;
-    ore += t; metal += t * r.grade;
+    ore += t; metal += t * r.grade; if (r.rampGap > 0) gap += w * r.rampGap;
     if (r.rec != null) { hasRec = true; rm += t * Math.max(r.grade, 1e-9) * r.rec; rt += t * Math.max(r.grade, 1e-9); }
     if (r.ug != null) { hasMine = true; ug += t * r.ug; wst += t * (r.wst || 0); }
   }
   const out = { year, ore, grade: ore > 0 ? metal / ore : 0 };
   if (hasRec) out.rec = rt > 0 ? rm / rt : null;
   if (hasMine && ore > 0) { out.ug = ug / ore; out.wst = wst / ore; }
+  if (gap > 0) out.rampGap = gap;
   return out;
 }
 
@@ -1259,7 +1260,7 @@ function runCore(asset, o) {
   // Pausing: loss years go into care and maintenance (the fixed share of site costs continues) and their ore is mined later.
   if (o.pause && o.pause.size) {
     const moved = [];
-    rows = rows.map((r) => { if (o.pause.has(r.year) && r.ore > 0) { moved.push({ ...r }); return { ...r, ore: 0, cmOre: r.ore }; } return r; });
+    rows = rows.map((r) => { if (o.pause.has(r.year) && r.ore > 0) { moved.push({ ...r, rampGap: 0 }); return { ...r, ore: 0, cmOre: r.ore, rampGap: 0 }; } return r; });
     let y = rows.length ? rows[rows.length - 1].year : MODEL.firstYear;
     for (const m of moved) rows.push({ ...m, year: ++y });
   }
@@ -1317,7 +1318,8 @@ function runCore(asset, o) {
     const royalties = sum(f.royalties, (q) => royaltyRate(q, price) * (q.base === 'fob' ? gross - freight : gross)) + extraPts * gross;
     const royaltyShare = gross > 0 ? royalties / gross : 0;
     const unitSite = unitSiteOf(r);
-    const site = unitSite * 1e6 * (r.ore * MODEL.fixedShare + milled * (1 - MODEL.fixedShare)) + (r.cmOre ? unitSite * 1e6 * r.cmOre * MODEL.fixedShare : 0);
+    const site = unitSite * 1e6 * (r.ore * MODEL.fixedShare + milled * (1 - MODEL.fixedShare)) + (r.cmOre ? unitSite * 1e6 * r.cmOre * MODEL.fixedShare : 0)
+      + (r.rampGap > 0 && c.rampFixed > 0 ? unitSite * 1e6 * r.rampGap * c.rampFixed : 0);   // ramp-up: the fixed share is also charged on the tonnes short of the full rate
     const corporate = oz * c.corporatePerOz;   // a producer's corporate cost per unit, as its AISC reports it
     const headOffice = c.corporateFixed && r.year <= endYear ? c.corporateFixed : 0;   // the company's head office: in the bridge to equity value, not in the project's cash flow
     const exploration = oz * c.explorationPerOz;
@@ -1897,7 +1899,7 @@ const TYPICALS = { spodumene: LI_TYPICALS, gold: AU_TYPICALS, copper: CU_TYPICAL
 // What differs by commodity: units, process routes and the typical values behind them, the default deck and rate.
 const CP = {
   spodumene: { name: 'Lithium (spodumene)', grade: '% Li₂O', gradeEnd: '%', unit: 't', unitLong: 'tonne of concentrate', per: 'US$/t conc', price: 'US$/t SC6', priceDp: 0, priceSuffix: '/t',
-    routes: [['dms', 'DMS only'], ['flot', 'DMS + flotation']], recKey: { dms: 'recovery_dms', flot: 'recovery_flotation' }, procKey: { dms: 'processing_cost_dms', flot: 'processing_cost_flotation' },
+    routes: [['dms', 'DMS only'], ['flot', 'DMS + flotation'], ['wof', 'Whole-ore flotation']], recKey: { dms: 'recovery_dms', flot: 'recovery_flotation', wof: 'recovery_flotation' }, procKey: { dms: 'processing_cost_dms', flot: 'processing_cost_flotation', wof: 'processing_cost_flotation' },
     sustKey: 'sustaining_capex_per_t_conc', deck: 'req', rate: 0.08, resUnit: 't LCE', beMax: 10000 },
   gold: { name: 'Gold', grade: 'g/t Au', gradeEnd: ' g/t', unit: 'oz', unitLong: 'ounce', per: 'US$/oz', price: 'US$/oz', priceDp: 0, priceSuffix: '/oz',
     routes: [['cil', 'Mill and CIL'], ['flot', 'Mill, gravity and flotation'], ['heap', 'Heap leach']], recKey: { cil: 'recovery_cil', flot: 'recovery_flot', heap: 'recovery_heap' }, procKey: { cil: 'processing_cost_cil', flot: 'processing_cost_flot', heap: 'processing_cost_heap' },
@@ -2018,6 +2020,7 @@ function liAssumptions() {
     { label: 'Using an existing plant', value: `${t('existing_plant_capex_ratio').median.toFixed(0)}% of the capex of building your own`, note: 'One case (Manna–Nova against the Manna DFS), and that study also buys the plant at an undisclosed price.' },
     { label: 'Capex phasing', value: '1-year build 100%; 1.5 years 67/33; 2 years 40/60; 2.5 years 40/40/20; 3 years 25/45/30', note: 'Share of initial capex spent in each calendar year of construction. Production starts when the build ends; a half-year build starts production mid-year.' },
     { label: 'Slow ramp-up', value: '50% of nameplate in year 1, 75% in year 2', note: 'An option; studies enter their own ramp-up.' },
+    { label: 'Fixed costs in ramp-up', value: 'When blank, none: site costs move with the tonnes in ramp-up years', note: 'Enter a share to charge it on the tonnes of the rate the plan then reaches in each ramp-up year: the first years below 95% of that rate, at most three.' },
     { label: 'Blank inputs', value: 'The median of the published studies in the Data table', note: 'Recovery and processing cost follow the process route. Grey numbers in the inputs are these values.' },
     { label: 'Years until construction', value: 'One year when left blank', note: 'Enter your own from the permitting timetable.' },
     { label: 'Rail, conveyor and barge', value: 'No benchmark rate yet', note: 'A leg without a rate counts as zero.' },
@@ -2030,7 +2033,7 @@ function liAssumptions() {
     { label: 'Escalation', value: 'Costs from studies dated 2024 or earlier are brought to November 2025 prices, just before 1 January 2026, the default valuation date, with US CPI-U', note: '2020 ×1.252, 2021 ×1.196, 2023 ×1.064, 2024 ×1.033: each study year’s BLS annual average to the November 2025 index (324.122). A study you load as your project comes to the same prices; prices, freight and by-product credits are not escalated. Studies from 2025 on stay in their own dollars, within about 2%. CPI is a floor: mining costs rose faster (Finniss capex doubled from 2021 to 2025).' },
     { label: 'Price received', value: `${t('realisation_discount_pct').median.toFixed(1)}% below the SC6 benchmark`, note: 'Liontown (6.6%) and PLS (1.3%) against the Fastmarkets average, September quarter 2026.' },
     { label: 'Head-office overhead', value: `US$${t('corporate_overhead_usd_m').median.toFixed(1)}M a year, from the valuation date until the mine stops`, note: 'Liontown’s administration and corporate costs (Appendix 5B, September quarter 2026). A small junior spends less. Valued in the bridge from project NPV to equity value, not in the project NPV.' },
-    { label: 'Working capital', value: '30 days of revenue in receivables; inventory 30 and payables 45 days of site costs', note: 'Receivable days are an estimate; inventory and payables follow the Tongon spreadsheet.' },
+    { label: 'Working capital', value: 'When blank: 30 days of revenue in receivables, and inventory of 30 and payables of 45 days of site costs (none when receivables are 0)', note: 'Receivable days are an estimate; inventory and payables follow the Tongon spreadsheet. Each can be entered.' },
     { label: 'Funding risk', value: 'Medium: financing costs of 10% of initial capex and six months’ delay. High: 20% and a year', note: 'Estimates. A risk cost inside project NPV after risks, for the chance the build is funded late or dear; it is not debt, and the project stays unlevered. The debt test and the fully funded value a share are separate, under Financing analysis.' },
     { label: 'Pause or close', value: 'Close when the cash margin turns negative and the deck never recovers; otherwise pause loss years', note: 'A paused mine still pays the fixed 40% of site costs.' },
     { label: 'Quebec tax', value: '41.7% effective rate, income and mining tax together', note: 'From the Rose feasibility study (p3). The Quebec mining tax is not modelled line by line.' },
@@ -2155,6 +2158,11 @@ function depositDerived(d, wi = {}) {
     let left = planMt; let y = firstProd; let i = 0;
     while (left > 1e-9 && rows.length < 60) { const f = i < ramp.length ? ramp[i] : 1; const ore = Math.min(left, rate * f); rows.push({ year: y, ore, grade: planGrade, rec: rec0, ug: ugIn, wst: wst0 }); left -= ore; y++; i++; }
   }
+  // Ramp-up: the first years below 95% of the rate the plan ramps up to (its highest of the first four years, so a phased plan ramps
+  // up to its first phase), at most three and never the last. rampGap is the tonnes short of that rate, so a fixed share of site
+  // costs (rampFixed) can be charged on them as well: a plant at part load costs much the same to run.
+  const rampTo = Math.max(0, ...rows.slice(0, 4).map((r) => r.ore));
+  for (let k = 0; k < Math.min(3, rows.length - 1) && rows[k].ore < rampTo * 0.95; k++) rows[k].rampGap = rampTo - rows[k].ore;
   // Life-of-mine averages: recovery weighted by metal; underground share, strip ratio and mining cost by tonnes.
   const oreT = sum(rows, (r) => r.ore); const metT = sum(rows, (r) => r.ore * r.grade); const opT = sum(rows, (r) => r.ore * (1 - r.ug));
   const recovery = metT > 0 ? sum(rows, (r) => r.ore * r.grade * r.rec) / metT * 100 : recPct(recIn);
@@ -2177,6 +2185,10 @@ function depositDerived(d, wi = {}) {
   const realisation = isLi ? (d.realisation != null ? d.realisation : typ('realisation_discount_pct').median) / 100 * sc('realisation') : 0;   // lithium: price received below the SC6 benchmark
   const corporateM = (d.corporate != null ? d.corporate : typicalIn('spodumene', 'corporate_overhead_usd_m').median) * sc('corporate');   // head office, US$M a year: not commodity-specific
   const wcDays = (d.wcDays != null ? d.wcDays : 30) * sc('wcDays');                                                                    // receivables, days of revenue (assumption)
+  const invDays = (d.invDays != null ? d.invDays : wcDays > 0 ? 30 : 0) * sc('invDays');   // stores and product, days of site costs: the Tongon spreadsheet's 30
+  const payDays = (d.payDays != null ? d.payDays : wcDays > 0 ? 45 : 0) * sc('payDays');   // suppliers, days of site costs: its 45
+  const rampFixed = Math.max(0, Math.min(100, d.rampFixed || 0)) / 100;
+  const rampYears = rows.filter((r) => r.rampGap > 1e-9).map((r) => ({ year: r.year, share: r.ore / (r.ore + r.rampGap) }));
   const tax = (d.tax != null ? d.tax / 100 : (juris.tax != null ? juris.tax : 0.30)) * sc('tax');
   const holidayYears = d.tax == null ? juris.taxHoliday || 0 : 0;   // a preset's income tax holiday, unless you enter the tax rate
   const miningTaxes = d.miningTax != null ? (d.miningTax > 0 ? [{ name: 'Mining tax on profit (your input)', rate: d.miningTax / 100 * sc('tax') }] : [])
@@ -2200,7 +2212,7 @@ function depositDerived(d, wi = {}) {
   return { commodity: c, depletion, offtake, offtakeNeedsPrice: d.offtakeShare > 0 && !(d.offtakePrice > 0), route, juris, resMt, resGrade, infMt, planMt, planGrade, inferredShare, taylorLife, rate, life: rate > 0 ? planMt / rate : 0, strip, ug, miningPerTOre, miningOp: mOp, miningUg: mUg,
     mineOp: mOp * ox, mineUg: mUg * ox, hasSched: hasS, schedN: S.length, nameplate, stripIn, recIn, ugIn, flatGrade: flatGrade * gradeF,
     recovery, processing, ga, sustaining, freight, concGrade, payability, moisture, tc, rc, refining, perUnit, closureM, otherPerT, byproduct, logisticsPerT, oreHaulPerT, missingRates, capexTypical, capexM, capexRisky, hasCT, ctN: CT.length, devFixed, expCapex, sustYear, decision, build, firstProd, devCapex, rows, early, royalties, miningTaxes, tax, holidayYears, carry, realisation, corporateM, wcDays,
-    crp: cr ? cr[2] : 0, crpBasis: cr ? cr[1] : 'not in Damodaran’s table', concLom: conc, concPerYear: perYear, missing: [...new Set(missing)],
+    invDays, payDays, rampFixed, rampYears, rampTo, crp: cr ? cr[2] : 0, crpBasis: cr ? cr[1] : 'not in Damodaran’s table', concLom: conc, concPerYear: perYear, missing: [...new Set(missing)],
     logisticsShare: isLi && priceSC6 > 0 ? (logisticsPerT + freight) / (priceSC6 * concGrade / 6) : NaN };
 }
 // Capex by year: d.capexSched holds a row a year from the valuation date, [development, of it committed, expansion, sustaining] in
@@ -2323,10 +2335,10 @@ function depositAsset(d, id, opts = {}) {
     schedule: { kind: 'fixed', rows: D.rows },
     processing: { recovery: D.recovery / 100, concGrade: D.concGrade, payability: D.payability, realisation: 1 - D.realisation, tc: D.tc, rc: D.rc },
     resolved: { split: { mining: D.miningPerTOre, processing: D.processing, transport: D.oreHaulPerT, ga: D.ga }, mineOp: D.mineOp, mineUg: D.mineUg, sustainingPerT: 0, sustainingPerUnit: D.sustaining,
-      growthCapex: {}, devCapex: D.devCapex, devFixed: D.devFixed, expCapex: D.expCapex, sustYear: D.sustYear, corporatePerOz: 0, corporateFixed: D.corporateM * 1e6, explorationPerOz: 0, haulagePerT: 0, logisticsPerUnit: D.logisticsPerT * D.perUnit, otherPerUnit: D.otherPerT,
+      growthCapex: {}, devCapex: D.devCapex, devFixed: D.devFixed, expCapex: D.expCapex, sustYear: D.sustYear, corporatePerOz: 0, corporateFixed: D.corporateM * 1e6, rampFixed: D.rampFixed, explorationPerOz: 0, haulagePerT: 0, logisticsPerUnit: D.logisticsPerT * D.perUnit, otherPerUnit: D.otherPerT,
       freightPerUnit: D.freight * D.perUnit, byproductPerUnit: D.byproduct, calibration: null },
     fiscal: { royalties: D.royalties, miningTaxes: D.miningTaxes, depletion: D.depletion, taxRate: D.tax, holidayYears: D.holidayYears, taxBase: Math.max(0, d.taxBaseM || 0) * 1e6, closure: D.closureM * 1e6,
-      wc: D.wcDays > 0 ? { receivableDays: D.wcDays, inventoryDays: 30, payableDays: 45 } : { receivableDays: 0, inventoryDays: 0, payableDays: 0 }, wcReleaseHorizon: null, lossCarryForward: true, openingLosses: (d.openingLosses || 0) * 1e6 },
+      wc: { receivableDays: D.wcDays, inventoryDays: D.invDays, payableDays: D.payDays }, wcReleaseHorizon: null, lossCarryForward: true, openingLosses: (d.openingLosses || 0) * 1e6 },
     wht: (d.wht || 0) / 100,
     stream: null, transaction: null, offtake: D.offtake,
     crp: { value: D.crp },
@@ -2768,7 +2780,7 @@ const routeOf = (d) => (CP[comOf(d)].routes.some(([k]) => k === d.route) ? d.rou
 const OPT = {
   yesno: [['yes', 'Yes'], ['no', 'No']],
   method: [['op', 'Open pit'], ['ug', 'Underground'], ['opug', 'Open pit + underground']],
-  route: [['dms', 'DMS only'], ['flot', 'DMS + flotation']],
+  route: [['dms', 'DMS only'], ['flot', 'DMS + flotation'], ['wof', 'Whole-ore flotation']],
   conc: [['5.5', 'SC5.5'], ['6', 'SC6']],
   plant: [['own', 'Own plant on site'], ['existing', 'Existing plant']],
   mode: [['truck', 'Truck'], ['rail', 'Rail'], ['conveyor', 'Conveyor'], ['barge', 'Barge']],
@@ -2799,7 +2811,7 @@ const F = {
   rate: { label: 'Ore per year', unit: 'Mtpa', type: 'num', show: (d) => !hasSchedD(d), help: 'Blank: Taylor’s rule (1977), which sets mine life from deposit size: life ≈ 0.2 × tonnes^0.25.' },
   miningOp: { label: 'Open-pit cost', unit: 'US$/t moved', type: 'num', typical: T('mining_cost_op_per_t_material'), show: (d) => d.method !== 'ug', help: 'Per tonne of ore and waste moved.' },
   miningUg: { label: 'Underground cost', unit: 'US$/t ore', type: 'num', typical: T('mining_cost_ug_per_t_ore'), show: (d) => d.method !== 'op' },
-  route: { label: 'Process route', type: 'sel', opts: (d) => CP[comOf(d)].routes },
+  route: { label: 'Process route', type: 'sel', opts: (d) => CP[comOf(d)].routes, help: 'For lithium, whole-ore flotation has no benchmarks of its own here: its typical recovery and processing cost are those of the DMS + flotation plants, so enter the study’s figures.' },
   recovery: { label: 'Recovery', unit: '%', type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].recKey[routeOf(d)]), help: 'Share of the metal in the ore that ends up in the product sold. Blank cells in a year-by-year plan use it.' },
   concGrade: { label: 'Concentrate grade', type: 'sel', opts: OPT.conc, num: true, oddLabel: (v) => `SC${v}`, show: isLiD },
   concGradeCu: { label: 'Concentrate grade', unit: '% Cu', type: 'num', typical: T('conc_grade_cu_pct'), show: isCuD },
@@ -2834,6 +2846,9 @@ const F = {
   closure: { label: 'Closure', unit: 'US$M', type: 'num', typical: T('closure_usd_m') },
   corporate: { label: 'Head office', unit: 'US$M/yr', type: 'num', typical: () => typicalIn('spodumene', 'corporate_overhead_usd_m'), help: 'The company’s overhead, from 2026 until the mine stops. It is valued in the bridge from project NPV to equity value, not in the project NPV, and counts in AISC. Use 0 if an existing company would run the mine.' },
   wcDays: { label: 'Receivables', unit: 'days', type: 'num', help: 'Days of revenue until buyers pay. Blank: 30. Use 0 for none.' },
+  invDays: { label: 'Inventory', unit: 'days', type: 'num', help: 'Days of site costs held as stores and product on hand. Blank: 30, or 0 when receivables are 0.' },
+  payDays: { label: 'Payables', unit: 'days', type: 'num', help: 'Days of site costs until the mine pays its suppliers. Blank: 45, or 0 when receivables are 0.' },
+  rampFixed: { label: 'Fixed costs in ramp-up', unit: '%', type: 'num', help: 'The share of site costs that stays the same however much ore goes through. In each ramp-up year (the first years below 95% of the rate the plan then reaches, at most three) it is charged on that rate’s tonnes, and the rest on the tonnes mined. Blank: 0, so every site cost moves with the tonnes. For comparison, the model keeps 40% of site costs through a stoppage.' },
   asAt: { label: 'Valuation date', type: 'date', help: 'Cash flows are discounted to this date and the model’s years run from it, each labelled by the year it ends in. Blank: 1 January 2026. Values do not change with it, except that the Capex and schedule risk then counts only the builds whose outcomes were public by that date. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026.' },
   decisionYears: { label: 'Years to construction', unit: 'yrs', type: 'num', step: 1, show: (d) => !hasCapexD(d), help: 'Whole years from the valuation date until construction starts. To start within a year, enter capex by year and set the first production in quarters.' },
   buildYears: { label: 'Build time', type: 'sel', opts: OPT.build, num: true, show: (d) => !hasCapexD(d) },
@@ -2876,7 +2891,7 @@ const SECTIONS = [
     sum: (d, D) => (isAuD(d) ? `US$${num1(D.refining + D.otherPerT, 1)}/oz to refine and sell` : isCuD(d) ? `US$${num1(D.logisticsPerT + D.freight, 0)}/wmt to buyer · TC US$${num1(D.tc, 0)}` : `US$${num1(D.logisticsPerT + D.freight, 0)}/t to buyer`) },
   { id: 'fiscal', title: 'Fiscal', keys: ['juris', 'royalty', 'royaltyBase', 'tax', 'miningTax', 'privateRoyalty', 'openingLosses', 'taxBaseM'], sum: (d, D) => `${D.juris.label} · tax ${pct(D.tax, 0)}${D.holidayYears ? ` after a ${D.holidayYears}-year holiday` : ''}${D.miningTaxes.length ? ' + mining tax' : ''}${D.carry > 0 ? ` · carry ${pct(D.carry, 0)}` : ''}`,
     more: { title: 'Free carry and withholding tax', keys: ['freeCarry', 'wht'], sum: (d, D) => `${pct(D.carry, 0)} · ${num1(d.wht || 0, 0)}%` } },
-  { id: 'capital', title: 'Capital', keys: ['capex', 'CAPEX', 'firstProdIn', 'sustaining', 'closure', 'wcDays', 'decisionYears', 'buildYears', 'ramp'],
+  { id: 'capital', title: 'Capital', keys: ['capex', 'CAPEX', 'firstProdIn', 'sustaining', 'closure', 'wcDays', 'invDays', 'payDays', 'decisionYears', 'buildYears', 'ramp', 'rampFixed'],
     sum: (d, D) => (D.hasCT ? `US$${num1(D.capexM, 0)}M by year · first production ${fpWhen(D.build + D.decision)}` : `US$${num1(D.capexM, 0)}M · first production ${yearLabel(D.firstProd)}`) },
   { id: 'price', title: 'Price and rate', keys: ['asAt', 'deck', 'MYDECK', 'lt', 'LTSOLVE', 'realisation', 'rateIn', 'ownership'], sum: () => `${asAtSet() ? `${asAtText()} · ` : ''}${myDeck().label} · ${pct(state.rateBy.custom, 1)} real` },
   { id: 'deal', title: 'Company and deal', keys: ['buyer', 'stage', 'studyNpv', 'dealCcy', 'dealFx', 'sharePrice', 'sharesM', 'cashM', 'debtM', 'otherM', 'corporate'],
@@ -2909,7 +2924,7 @@ function blankValue(key, d, D, t) {
   const m = { capex: Math.round(D.capexTypical), rate: num1(D.rate), planMt: num1(D.planMt, 1), planGrade: num1(D.planGrade), inferredShare: num1(D.inferredShare * 100, 0), ugShare: 30,
     dealFx: num1(FX_DEFAULT[CCY_SYM[d.dealCcy] ? d.dealCcy : 'USD'], 4), freight: '', studyNpv: '',
     miningTax: (J.miningTaxes || []).length ? (J.miningTaxes[0].rate != null ? num1(J.miningTaxes[0].rate * 100, 1) : 'preset') : 0, fundDebtPct: FUND_DEBT, raiseDiscPct: RAISE_DISC, sharePrice: '', sharesM: '', offtakeShare: 0, offtakeYears: OFFTAKE_YEARS, offtakePrice: 'enter', offtakeCap: '', partnerM: 0, partnerPremium: 0, debtRate: DEBT_RATE, debtYears: DEBT_YEARS, dscrMin: DSCR_MIN,
-    decisionYears: D.decision, firstProdIn: D.build, taxBaseM: 0, wcDays: 30, royalty: num1(sum(J.royalties || [], (r) => r.rate) * 100, 2), tax: num1(D.tax * 100, 1), freeCarry: num1((J.carry || 0) * 100, 0) };
+    decisionYears: D.decision, firstProdIn: D.build, taxBaseM: 0, wcDays: 30, invDays: num1(D.invDays, 0), payDays: num1(D.payDays, 0), rampFixed: 0, royalty: num1(sum(J.royalties || [], (r) => r.rate) * 100, 2), tax: num1(D.tax * 100, 1), freeCarry: num1((J.carry || 0) * 100, 0) };
   return key in m ? m[key] : 0;
 }
 
@@ -2957,7 +2972,7 @@ function fieldRow(key, d, D) {
   if (key === 'LEGS') return legsRow(d, D);
   const f = F[key]; if (!f || (f.show && !f.show(d))) return '';
   const { control, unit, t, v } = fieldControl(key, d, D);
-  const note = key === 'asAt' && asAtSet() ? `<p class="c-warn c-f-note">Years now run to ${esc(yearEndText())}, the first ${yearLabel(MODEL.firstYear)}. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026: ${state.deckBy.custom === 'mydeck' ? 'your deck is in use; enter' : 'use your own deck below, and enter'} the study’s costs and the exchange rate of the day. Capex and schedule risk counts the ${buildQ().r.n} build${buildQ().r.n === 1 ? '' : 's'} with a final cost public by then.</p>` : '';
+  const note = key === 'rampFixed' ? rampNote() : key === 'asAt' && asAtSet() ? `<p class="c-warn c-f-note">Years now run to ${esc(yearEndText())}, the first ${yearLabel(MODEL.firstYear)}. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026: ${state.deckBy.custom === 'mydeck' ? 'your deck is in use; enter' : 'use your own deck below, and enter'} the study’s costs and the exchange rate of the day. Capex and schedule risk counts the ${buildQ().r.n} build${buildQ().r.n === 1 ? '' : 's'} with a final cost public by then.</p>` : '';
   return `<div class="c-f" id="row-${key}"><div class="c-fl"><label for="dep-${key}">${esc(f.label)}</label>${fieldInfo(key, f, d, t, v)}</div><div class="c-in">${control}${unit}</div>${note}</div>`;
 }
 
@@ -3724,6 +3739,11 @@ function keysHTML(d, D) {
 }
 
 // Apply an edited input. Numbers can't go below zero, and percentages stop at 100.
+// Which years the fixed share is charged in: shown under Fixed costs in ramp-up.
+function rampNote() {
+  const D = assetById('custom').derived; const R = D.rampYears || [];
+  return `<p class="small muted c-f-note">${R.length ? `Ramp-up years: ${andList(R.map((x) => `${yearLabel(x.year)} at ${num1(x.share * 100, 0)}%`))} of the ${num1(D.rampTo, 2)} Mt a year the plan then reaches.` : 'This plan runs at its full rate from the first year, so this changes nothing. Choose a slow ramp-up, or enter a plan whose first years ramp up.'}</p>`;
+}
 function onDepInput(t) {
   const path = t.dataset.dep; const ty = t.dataset.type; const raw = t.value;
   let v;
@@ -3733,7 +3753,7 @@ function onDepInput(t) {
   else if (ty === 'sel') v = raw === 'custom' ? getPath(state.dep, path) : raw;
   else if (ty === 'numsel') v = raw === 'custom' ? getPath(state.dep, path) : Number(raw);
   else if (ty === 'pct') v = raw === '' ? null : Math.max(0, Math.min(100, Number(raw))) / 100;
-  else { v = raw === '' ? null : Math.max(0, Number(raw)); if (v != null && (F[path] || {}).unit === '%') v = Math.min(v, 100); if (v != null && path === 'moisture') v = Math.min(v, 50); }
+  else { v = raw === '' ? null : Math.max(0, Number(raw)); if (v != null && (F[path] || {}).unit === '%') v = Math.min(v, 100); if (v != null && path === 'moisture') v = Math.min(v, 50); if (v != null && /^(wc|inv|pay)Days$/.test(path)) v = Math.min(v, 365); }
   if (typeof v === 'number' && !isFinite(v)) return;
   if (path === 'decisionYears' && v != null) v = Math.min(30, Math.round(v));   // whole years
   if (path === 'firstProdIn' && v != null) v = Math.min(CAPEX_MAX_Y, Math.round(v * 4) / 4);   // quarters
@@ -5214,7 +5234,8 @@ function inputsUsed(a) {
     ...(D.commodity === 'spodumene' ? [['Discount to benchmark', (D.realisation * 100).toFixed(2), '%']] : []), ...D.royalties.map((r) => [r.name, royalty(r), r.bands ? 'by price' : `% of ${r.base === 'fob' ? 'FOB value' : 'revenue'}`]),
     ['Income tax', (D.tax * 100).toFixed(1), '%'], ['Opening tax losses', (d.openingLosses || 0).toFixed(1), 'US$M'], ...(D.holidayYears ? [['Income tax holiday', D.holidayYears, 'years from first production']] : []), ...D.miningTaxes.map(miningTaxRow), ['State free carry', (D.carry * 100).toFixed(1), '%'], ['Initial capex', D.capexM.toFixed(1), 'US$M, 100%'],
     ['Sustaining capex', D.sustaining.toFixed(2), UNIT_SOLD[D.commodity]], ['Closure', D.closureM.toFixed(1), 'US$M'], ['Head office', D.corporateM.toFixed(1), 'US$M a year, in the bridge to equity value'],
-    ['Receivables', D.wcDays.toFixed(0), 'days of revenue'], ...(D.hasCT ? [...capexTableOf(state.dep).flatMap((r, i) => [['dev', 'development'], ['com', 'of it committed'], ['exp', 'expansion'], ['sus', 'sustaining']].filter(([k]) => r[k] != null).map(([k, t]) => [`Capex ${yearLabel(MODEL.firstYear + i)}, ${t}`, r[k], 'US$M, 100%'])),
+    ['Receivables', D.wcDays.toFixed(0), 'days of revenue'], ['Inventory', D.invDays.toFixed(0), 'days of site costs'], ['Payables', D.payDays.toFixed(0), 'days of site costs'],
+    ...(D.rampFixed > 0 ? [['Fixed costs in ramp-up', `${num1(D.rampFixed * 100, 0)}%`, `of site costs, charged at ${num1(D.rampTo, 2)} Mt a year in ${D.rampYears.length} ramp-up year${D.rampYears.length === 1 ? '' : 's'}`]] : []), ...(D.hasCT ? [...capexTableOf(state.dep).flatMap((r, i) => [['dev', 'development'], ['com', 'of it committed'], ['exp', 'expansion'], ['sus', 'sustaining']].filter(([k]) => r[k] != null).map(([k, t]) => [`Capex ${yearLabel(MODEL.firstYear + i)}, ${t}`, r[k], 'US$M, 100%'])),
       ['First production', D.decision + D.build, `years from the valuation date (${fpWhen(D.decision + D.build)})`]]
       : [['Construction starts', yearLabel(MODEL.firstYear + D.decision), 'year'], ['Build time', D.build, 'years'], ['First production', yearLabel(D.firstProd), 'year']]),
     ['Opening tax base', (d.taxBaseM || 0).toFixed(1), 'US$M'], ['Ownership', (d.ownership * 100).toFixed(1), '%'],
@@ -6019,6 +6040,8 @@ const SENS_INPUTS = [
   { k: 'sustaining', label: 'Sustaining capex', unit: (a) => UNIT_SOLD[commodityOf(a)], now: (a) => a.derived.sustaining },
   { k: 'closure', label: 'Closure', unit: 'US$M', now: (a) => a.derived.closureM },
   { k: 'wcDays', label: 'Receivables', unit: 'days', now: (a) => a.derived.wcDays },
+  { k: 'invDays', label: 'Inventory', unit: 'days', now: (a) => a.derived.invDays },
+  { k: 'payDays', label: 'Payables', unit: 'days', now: (a) => a.derived.payDays },
   { k: 'byproduct', label: 'By-product credit', unit: (a) => UNIT_SOLD[commodityOf(a)], now: (a) => a.derived.byproduct },
   { k: 'otherPerT', label: 'Other costs', unit: (a) => UNIT_SOLD[commodityOf(a)], now: (a) => a.derived.otherPerT }
 ];
@@ -6482,7 +6505,7 @@ function runChecks() {
     const mid = (k) => (capD.levels.M.fx[k] + capD.levels.H.fx[k]) / 2;
     add('A step between settings blends them in a straight line', Math.abs(half.capex - mid('capex')) < 1e-12 && Math.abs(half.depositDelay - mid('depositDelay')) < 1e-12 && Math.abs(halfF.royaltyProb - 0.375) < 1e-12 && halfF.royaltyPts === 2,
       `Capex halfway from Medium to High: +${pct(half.capex, 1)}, ${half.depositDelay * 12} months late; fiscal: ${pct(halfF.royaltyProb, 1)} chance of +${halfF.royaltyPts} pts`);
-    const IS = inputSens(0.1); const more = new Set(['price', 'recovery', 'grade', 'byproduct']);   // more of these is worth more
+    const IS = inputSens(0.1); const more = new Set(['price', 'recovery', 'grade', 'byproduct', 'payDays']);   // more of these is worth more
     const wrong = IS.rows.filter((r) => !r.one && !['tonnes', 'rate'].includes(r.k) && (more.has(r.k) ? r.vHi < r.vLo - 1 : r.vHi > r.vLo + 1)).map((r) => r.label);
     add('Every input moves value the right way', wrong.length === 0, wrong.length ? `Wrong way: ${wrong.join(', ')}` : `${IS.rows.length} inputs, ±10% each; biggest: ${IS.rows[0].label}`);
     const capT = typicalIn('spodumene', 'capex_per_annual_t_ore');
@@ -6855,6 +6878,24 @@ function runChecks() {
       add('Each year is labelled by the year it ends in; a bad date is ignored', e1[0] === 2026 && e1[1] === '30 Dec' && e2[0] === 2027 && e2[1] === '1 Jan' && e3[0] === 2026 && e3[1] === '1 Jan 2026', `31 Dec 2025: ${e1.join(', ')}; 2 Jan 2026: ${e2.join(', ')}; bad: ${e3.join(', ')}`);
       state.dep.asAt = keep;
     }
+  }
+  group = 'Ramp-up costs, working capital and the process route';
+  {
+    const d0 = JSON.parse(JSON.stringify(state.dep)); const lv = state.levels.custom;
+    const val = (d) => runModel(depositAsset(d, 'chk-rw'), { ...ctlFor(assetById('custom')), levels: lv, enabled: new Set() });
+    const one = { ...d0, sched: null, buildYears: 2, ramp: 'slow' }; const D1 = depositDerived({ ...one, rampFixed: 40 });
+    const r0 = val(one); const r1 = val({ ...one, rampFixed: 40 }); const y0 = r0.years.filter((y) => y.ore > 0); const y1 = r1.years.filter((y) => y.ore > 0);
+    const want = D1.rows.slice(0, 2).map((r, k) => y0[k].site / y0[k].ore * r.rampGap * 0.4); const got = [0, 1].map((k) => y1[k].site - y0[k].site);
+    const flat = val({ ...one, ramp: 'study', rampFixed: 40 }).npvAttr === val({ ...one, ramp: 'study' }).npvAttr;
+    add('Fixed costs in ramp-up: the share is also charged on the tonnes short of the rate the plan reaches', D1.rampYears.length === 2 && got.every((g, k) => Math.abs(g - want[k]) < 1) && r1.npvAttr < r0.npvAttr && flat,
+      `slow ramp-up at 40%: ${D1.rampYears.map((x) => `${yearLabel(x.year)} at ${num1(x.share * 100, 0)}%`).join(', ')}; site costs +${got.map((g) => money(g)).join(' and +')}; a plan at full rate from year 1 is unchanged`);
+    const Dr = depositDerived({ ...d0, wcDays: 30, invDays: null, payDays: null }); const Dn = depositDerived({ ...d0, wcDays: 0, invDays: null, payDays: null }); const De = depositDerived({ ...d0, wcDays: 0, invDays: 20, payDays: 60 });
+    const A = depositAsset({ ...d0, wcDays: 30, invDays: 10, payDays: 90 }, 'chk-wc');
+    add('Inventory and payables: blank is 30 and 45 days with receivables and none without; entered days are used', [Dr.invDays, Dr.payDays, Dn.invDays, Dn.payDays, De.invDays, De.payDays].join() === '30,45,0,0,20,60' && A.fiscal.wc.inventoryDays === 10 && A.fiscal.wc.payableDays === 90,
+      `with receivables ${Dr.invDays} and ${Dr.payDays}; without, ${Dn.invDays} and ${Dn.payDays}; entered 20 and 60 are kept`);
+    const W = depositDerived({ ...d0, commodity: 'spodumene', route: 'wof', recovery: null, processing: null }); const Fl = depositDerived({ ...d0, commodity: 'spodumene', route: 'flot', recovery: null, processing: null });
+    add('Whole-ore flotation takes the flotation plants’ typical recovery and processing cost', CP.spodumene.routes.some(([k]) => k === 'wof') && W.recovery === Fl.recovery && W.processing === Fl.processing,
+      `${num1(W.recovery, 1)}% and US$${num1(W.processing, 2)}/t ore, as DMS + flotation`);
   }
   group = 'The long-term price a price needs';
   {
