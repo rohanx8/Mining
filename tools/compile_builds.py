@@ -10,12 +10,22 @@ and the flags say where they do not.
 
 Usage: python3 tools/compile_builds.py"""
 import json, os, re
+from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = {}
 for f in ('outcomes_li.json', 'outcomes_au_cu.json'):
     for r in json.load(open(os.path.join(ROOT, 'data', 'research', 'build_outcomes', f), encoding='utf-8')):
         RAW[r['id']] = r
+
+DOC_DATES = {d['id']: d['date'] for d in json.load(open(os.path.join(ROOT, 'data', 'research', 'build_outcomes', 'documents.json'), encoding='utf-8'))}
+
+
+def known(src):
+    """The date the cited document was published, as YYYY-MM-DD: when its figure became known. None without a dated document."""
+    d = DOC_DATES.get((src or {}).get('doc'))
+    return datetime.strptime(d, '%d %b %Y').strftime('%Y-%m-%d') if d else None
+
 
 COMMODITY = {'lithium': 'spodumene', 'gold': 'gold', 'copper': 'copper'}
 SHORT = {'O01': 'Kathleen Valley', 'O02': 'Finniss', 'O03': 'Mt Holland', 'O04': 'Goulamina', 'O06': 'Koné', 'O07': 'Bellevue',
@@ -102,6 +112,9 @@ for oid in sorted(RAW):
         'slipBasis': None if not ch['slip'] else ('commercial production' if ch['slip'][1] == 'commercial' else 'first production'),
         'slip': slip, 'flags': ch['flags'], 'scope': r.get('scope_changes'), 'missing': r.get('missing'),
     })
+    b = rows[-1]   # when each outcome became public: the date of the document that gives it, so a valuation at an earlier date can leave it out
+    b['finalKnown'] = known(b['finalSrc']) if b['ratio'] is not None else None
+    b['slipKnown'] = known(b['actualSrc']) if b['slip'] is not None else None
 
 
 def q(xs, p):
@@ -117,7 +130,7 @@ json.dump(out, open(os.path.join(ROOT, 'data', 'build_outcomes.json'), 'w', enco
 
 # The app's copy: what the page draws, with the citations (no quotes: they stay in data/research/).
 keep = ['id', 'mine', 'name', 'company', 'commodity', 'country', 'ccy', 'est', 'estStage', 'estDate', 'estSrc', 'study', 'final', 'finalLow', 'finalHigh', 'finalStatus',
-        'finalDate', 'finalSrc', 'ratio', 'planned', 'plannedSrc', 'actual', 'actualSrc', 'slipBasis', 'slip', 'flags']
+        'finalDate', 'finalSrc', 'ratio', 'planned', 'plannedSrc', 'actual', 'actualSrc', 'slipBasis', 'slip', 'flags', 'finalKnown', 'slipKnown']
 line = 'const BUILDS = ' + json.dumps([{k: b[k] for k in keep} for b in rows], ensure_ascii=False, separators=(',', ':')) + ';'
 docs = {d['id']: {'t': d['title'], 'd': d['date'], 'u': d['url']} for d in json.load(open(os.path.join(ROOT, 'data', 'research', 'build_outcomes', 'documents.json'), encoding='utf-8'))}
 used = {s['doc'] for b in rows for s in [b['estSrc'], b['finalSrc'], b['plannedSrc'], b['actualSrc'], (b['study'] or {}).get('src')] if s and s.get('doc')}
@@ -133,4 +146,4 @@ for pat, ln in ((r'^const BUILDS = .*;$', line), (r'^const BUILD_DOCS = .*;$', l
 open(P, 'w', encoding='utf-8').write(html)
 print(json.dumps(summary, indent=1))
 for b in rows:
-    print(f"{b['id']} {b['mine']:18s} {b['ccy'] or '':4s} est {b['est']} ({b['estStage']}) final {b['final']} ratio {b['ratio']} slip {b['slip']} ({b['slipBasis']})")
+    print(f"{b['id']} {b['mine']:18s} {b['ccy'] or '':4s} est {b['est']} ({b['estStage']}) final {b['final']} ratio {b['ratio']} known {b['finalKnown']} slip {b['slip']} ({b['slipBasis']}) known {b['slipKnown']}")
