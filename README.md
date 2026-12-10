@@ -1,10 +1,12 @@
-# Mining Risk Explorer
+# Strike Price
+
+*From ore to offer.* A strike is a find of ore; the price is what you would pay for it. Created by Rohan Patel ([LinkedIn](https://www.linkedin.com/in/rohan-patel-136562130/)).
 
 A calculator for a rough deal price on a mining project: lithium (spodumene), gold or copper concentrate. It is built for small-cap funds, private equity and investment banks. Enter what you know about the deposit and the company. Blank inputs take a typical value from published studies where the studies give one; ten standard risk settings take their share of the value. A football field then sets the DCF beside what listed peers trade at, what takeovers paid and what deals paid per unit of resource; the Comps tab shows each peer and deal, what drives its multiple, and lets you choose which count. Pick the price deck, the discount rate and the case in the value bar, move the drivers (price, capex, operating cost, recovery, grade, a later start) and watch the value change; save a set of moves as a named case.
 
 The engine is tested against three published feasibility studies, and it reconciles to the Tongon gold mine's spreadsheet to the cent. Those tests run under **Checks** at the foot of the page.
 
-Everything lives in one file, `index.html`: inline CSS and JavaScript, SVG charts, no libraries and no network calls. Open it in any browser, on a phone or a laptop. It follows the system's light or dark setting. Inputs apply as you type. Your inputs, risk settings, case moves and saved cases, deck and rate are saved in this browser only (`localStorage`), and nothing leaves the page. **Save inputs** writes a run to a file you can open again on any computer (see *Saving a run*).
+Everything lives in one file, `index.html`: inline CSS and JavaScript, SVG charts, no libraries and no network calls. Open it in any browser, on a phone or a laptop. It opens in a light theme, whatever the system or the viewer app is set to; the moon button at the top right switches to a dark one, and this browser remembers the choice. Inputs apply as you type. Your inputs, risk settings, case moves and saved cases, deck and rate are saved in this browser only (`localStorage`), and nothing leaves the page. **Save inputs** writes a run to a file you can open again on any computer (see *Saving a run*).
 
 ## The page
 

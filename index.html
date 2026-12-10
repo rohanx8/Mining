@@ -3,52 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mining Risk Explorer</title>
+<title>Strike Price</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="A rough deal price for a lithium, gold or copper project: enter what you know, typical values from published studies fill the rest, standard risk settings take their share, and sliders show what moves the value.">
 <style>
-:root {
-  --bg: #f3f5f7;
+/* VOICE   work: a valuation tool that funds, private equity and banks put in front of colleagues
+   IDEA    a broker's valuation sheet: white pages on warm limestone under a malachite masthead (malachite is
+           copper ore, green spodumene is lithium ore); the mark is a ridge of ore that is also a rising price
+   PICTURE the live result: the value bar under the masthead, then the charts, in their usual forms
+   COLOUR  limestone ground, white sheets, malachite leads (masthead, chosen tab), gold accents; blue is value
+           gained and red value lost, as before
+   TYPE    the system sans for words, tabular figures for numbers (no web fonts: the page calls nothing)
+   LAYOUT  laptop: masthead with the tabs, sticky value bar, panels in two columns; phone: tabs along the bottom */
+:root, :root[data-theme] {
+  --bg: #f7f5f0;
   --surface: #ffffff;
-  --surface-2: #eaeef2;
-  --ink: #111519;
-  --ink-2: #434d58;
-  --muted: #66707b;
-  --line: #d9dfe5;
-  --line-strong: #b6c0ca;
-  --accent-fill: #d99a14;   /* gold: the "now" line, the logo */
+  --surface-2: #f1eee7;
+  --ink: #16201c;
+  --ink-2: #3f4b45;
+  --muted: #646f69;
+  --line: #e4e0d7;
+  --line-strong: #c8c2b5;
+  --brand: #0d6a50;        /* malachite: the masthead and the chosen tab */
+  --brand-deep: #0a5440;
+  --brand-ink: #0b5e47;    /* malachite as text on a light ground */
+  --on-brand: #ffffff;
+  --on-brand-2: rgba(255, 255, 255, .8);
+  --mark: #f0b93a;         /* the gold of the mark */
+  --accent-fill: #d99a14;  /* gold: the "now" line */
   --accent-soft: #f6ebcf;
   --gain: #2a78d6;
   --loss: #e34948;
-  --total: #5d6874;
-  --ok-ink: #0a6b0a;  --ok-bg: #e2f2e2;
+  --total: #4f6a60;
+  --ok-ink: #0f6b3e;  --ok-bg: #e0f1e7;
   --der-ink: #1d5fae; --der-bg: #e1ecfa;
   --asm-ink: #7f4c00; --asm-bg: #fbecca;
   --bad-ink: #b3261e; --bad-bg: #fbe3e1;
   --focus: #2a78d6;
-  --shadow: 0 1px 2px rgba(17, 21, 25, .06), 0 6px 18px rgba(17, 21, 25, .06);
+  --shadow: 0 1px 2px rgba(22, 32, 28, .06), 0 6px 18px rgba(22, 32, 28, .08);
+  --lift: 0 1px 2px rgba(22, 32, 28, .04), 0 3px 10px rgba(22, 32, 28, .04);
   --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-num: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
-  --radius: 10px;
+  --radius: 12px;
+  color-scheme: light;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e1114; --surface: #161a1f; --surface-2: #1f252b; --ink: #eef1f4; --ink-2: #b9c1ca; --muted: #8d97a1;
-    --line: #2a3138; --line-strong: #3d4650; --accent-fill: #d9a12a; --accent-soft: #3a2f17;
-    --gain: #3987e5; --loss: #e66767; --total: #8f9aa6;
-    --ok-ink: #6fd56f; --ok-bg: #15301a; --der-ink: #8fbcf2; --der-bg: #16263a; --asm-ink: #f2c564; --asm-bg: #362912;
-    --bad-ink: #ff9e95; --bad-bg: #3b1a18; --focus: #6aa8f0; --shadow: 0 1px 2px rgba(0, 0, 0, .5);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0e1114; --surface: #161a1f; --surface-2: #1f252b; --ink: #eef1f4; --ink-2: #b9c1ca; --muted: #8d97a1;
-  --line: #2a3138; --line-strong: #3d4650; --accent-fill: #d9a12a; --accent-soft: #3a2f17;
-  --gain: #3987e5; --loss: #e66767; --total: #8f9aa6;
-  --ok-ink: #6fd56f; --ok-bg: #15301a; --der-ink: #8fbcf2; --der-bg: #16263a; --asm-ink: #f2c564; --asm-bg: #362912;
-  --bad-ink: #ff9e95; --bad-bg: #3b1a18; --focus: #6aa8f0; --shadow: 0 1px 2px rgba(0, 0, 0, .5);
+/* Dark only when the viewer picks it with the moon button; otherwise light, whatever the system or the viewer app says */
+:root[data-mre-theme="dark"] {
+  --bg: #0f1916; --surface: #15221e; --surface-2: #1d2d28; --ink: #ecf3ef; --ink-2: #bccac3; --muted: #93a59d;
+  --line: #273933; --line-strong: #3a5048;
+  --brand: #0e4a3a; --brand-deep: #0a3a2d; --brand-ink: #6fcfa6; --on-brand: #ffffff; --on-brand-2: rgba(255, 255, 255, .76);
+  --mark: #f0b93a; --accent-fill: #e0a93a; --accent-soft: #3a3019;
+  --gain: #4b93ea; --loss: #ec6a6a; --total: #86a097;
+  --ok-ink: #74d48f; --ok-bg: #173425; --der-ink: #93c0f3; --der-bg: #17293d; --asm-ink: #f2c564; --asm-bg: #372a13;
+  --bad-ink: #ff9e95; --bad-bg: #3d1c1a; --focus: #6aa8f0;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 6px 18px rgba(0, 0, 0, .3); --lift: none;
   color-scheme: dark;
 }
 
@@ -58,7 +68,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h, 132px) + 12px); }
 html.c-barfocus { scroll-padding: 0; }   /* focus in the sticky header or value bar: they are always in view, so nothing scrolls */
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 15px; line-height: 1.5; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--surface); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--brand); }
 a { color: var(--der-ink); }
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -79,13 +89,20 @@ p { margin: 0; }
 .flag-derived { background: var(--der-bg); color: var(--der-ink); }
 
 /* ---------- Top bar and value bar ---------- */
-.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--brand); color: var(--on-brand); border-bottom: 1px solid var(--brand-deep); }
+.topbar .c-top > select:focus-visible, .c-theme:focus-visible { outline-color: var(--on-brand); }
 .c-top { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
-.brand { display: flex; align-items: center; gap: 9px; min-width: 0; font-weight: 750; font-size: 15.5px; letter-spacing: -.01em; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 750; font-size: 16.5px; letter-spacing: -.015em; }
 .brand svg { flex: none; }
-.brand > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.brand small { display: block; overflow: hidden; text-overflow: ellipsis; font-weight: 500; font-size: 11.5px; color: var(--muted); letter-spacing: 0; }
-select.c-start { margin-left: auto; flex: none; min-height: 36px; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 650; cursor: pointer; }
+.brand > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.3; }
+.brand small { display: block; overflow: hidden; text-overflow: ellipsis; font-weight: 500; font-size: 11.5px; color: var(--on-brand-2); letter-spacing: 0; }
+/* The theme button: a moon in the light theme, a sun in the dark one */
+.c-theme { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; background: none; color: var(--on-brand); cursor: pointer; }
+.c-theme:hover { background: rgba(255, 255, 255, .12); }
+.c-theme svg { display: block; }
+.c-theme .c-sun, :root[data-mre-theme="dark"] .c-theme .c-moon { display: none; }
+:root[data-mre-theme="dark"] .c-theme .c-sun { display: block; }
+select.c-start { margin-left: auto; flex: none; min-height: 36px; padding: 4px 8px; border: 1px solid var(--brand-deep); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 650; cursor: pointer; }
 .c-valuebar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--top-h, 57px)); z-index: 29; background: var(--surface); border-bottom: 1px solid var(--line); }
 .c-vb { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 22px; padding-block: 8px 10px; }
 .c-kpis { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 22px; min-width: 0; }
@@ -126,7 +143,7 @@ main.c-main { padding-block: 16px 24px; }
 }
 @media (min-width: 1100px) { .c-dcf2 { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }   /* the risk table gets the room to keep each risk on one line */
 @media (min-width: 1100px) { .c-dcf2 > .c-col { grid-template-rows: auto minmax(0, 1fr); } }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; min-width: 0; box-shadow: var(--lift); }
 .c-ph { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 .c-ph h2, details.c-cash > summary h2 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
 .c-ph > h2 { margin-right: auto; }   /* the panel's own buttons sit together on the right */
@@ -197,14 +214,20 @@ table.c-cases tr.strong > * { font-weight: 750; }
 .c-xp-host { position: absolute; left: -12000px; top: 0; width: 960px; visibility: hidden; pointer-events: none; }
 .c-xp-ta { position: fixed; left: -9999px; top: 0; opacity: 0; }
 .c-sheet-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.c-foot { padding-block: 0 28px; font-size: 12.5px; color: var(--muted); }
+.c-foot { display: grid; gap: 8px; margin-top: 20px; padding-block: 0 28px; font-size: 12.5px; color: var(--muted); }
+.c-made { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); }
+.c-made .c-mark { flex: none; }
+.c-made b { color: var(--ink); font-weight: 750; }
+.c-by a { font-weight: 650; }
+@media (min-width: 641px) { .c-by { margin-left: auto; } }
 /* The step button at the foot of each tab: Inputs, then DCF, Comps and the Overview, which leads back to the Inputs */
 .c-next { display: flex; justify-content: flex-end; margin-top: 16px; }
 .c-next.c-prev { justify-content: flex-start; }
 .c-next-b { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-content: stretch; gap: 1px 16px; width: min(100%, 400px); min-height: 56px; padding: 9px 16px; text-align: left; }
 .c-next-b b { grid-row: 1; grid-column: 1; font-size: 14.5px; }
 .c-next-b small { grid-row: 2; grid-column: 1; font-size: 12.5px; font-weight: 500; line-height: 1.35; color: var(--muted); }
-.c-next-a { grid-row: 1 / span 2; grid-column: 2; font-size: 18px; color: var(--der-ink); }
+.c-next-a { grid-row: 1 / span 2; grid-column: 2; font-size: 18px; color: var(--brand-ink); }
+.c-next-b:hover { border-color: var(--brand-ink); }
 .c-back-b { grid-template-columns: auto minmax(0, 1fr); }
 .c-back-b b, .c-back-b small { grid-column: 2; }
 .c-back-b .c-next-a { grid-column: 1; }
@@ -259,7 +282,7 @@ details.c-chg > summary:focus-visible { outline: 2px solid var(--focus); outline
 .c-file-a { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
 
 /* ---------- Folding groups: the inputs and the cash flow ---------- */
-details.c-sec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+details.c-sec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; box-shadow: var(--lift); }
 .c-grp { margin: 0 2px; font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--muted); }   /* over each column of inputs */
 details.c-sec > summary, details.c-cash > summary { list-style: none; cursor: pointer; }
 details.c-sec > summary::-webkit-details-marker, details.c-cash > summary::-webkit-details-marker { display: none; }
@@ -603,10 +626,11 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
 }
 /* ---------- Tabs: in the header on a laptop, along the bottom on a phone ---------- */
 .c-tabs { flex: 1; display: flex; justify-content: center; min-width: 0; }
-.c-tabs [role="tablist"] { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface-2); }
-.c-tabs [role="tab"] { min-height: 34px; padding: 4px 14px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); font-size: 13.5px; font-weight: 650; cursor: pointer; white-space: nowrap; }
-.c-tabs [role="tab"]:hover { color: var(--ink); }
-.c-tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgba(0, 0, 0, .06); }
+.c-tabs [role="tablist"] { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(0, 0, 0, .18); }
+.c-tabs [role="tab"] { min-height: 34px; padding: 4px 14px; border: 0; border-radius: 8px; background: none; color: var(--on-brand-2); font-size: 13.5px; font-weight: 650; cursor: pointer; white-space: nowrap; }
+.c-tabs [role="tab"]:hover { color: var(--on-brand); background: rgba(255, 255, 255, .1); }
+.c-tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--brand-ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
+@media (min-width: 641px) { .c-tabs [role="tab"]:focus-visible { outline-color: var(--on-brand); } }
 @media (max-width: 999px) and (min-width: 641px) {
   .c-top { flex-wrap: wrap; }
   .c-tabs { order: 3; flex-basis: 100%; justify-content: flex-start; }
@@ -620,8 +644,10 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
   select.c-pick { width: 100%; padding: 4px 1px 4px 6px; font-size: 12.5px; }
   .c-vb-exp { flex: none; padding-inline: 9px; }
   .c-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 6px max(10px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)); background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -2px 10px rgba(0, 0, 0, .06); }
-  .c-tabs [role="tablist"] { flex: 1; }
-  .c-tabs [role="tab"] { flex: 1; min-height: 42px; padding: 4px 6px; font-size: 14px; }
+  .c-tabs [role="tablist"] { flex: 1; background: var(--surface-2); }
+  .c-tabs [role="tab"] { flex: 1; min-height: 42px; padding: 4px 6px; font-size: 14px; color: var(--ink-2); }
+  .c-tabs [role="tab"]:hover { color: var(--ink); background: none; }
+  .c-tabs [role="tab"][aria-selected="true"] { background: var(--brand); color: var(--on-brand); box-shadow: none; }
   body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
   html { scroll-padding-bottom: 76px; }
   .c-toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
@@ -788,13 +814,14 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
 }
 .c-tip { position: absolute; z-index: 70; max-width: 260px; padding: 6px 9px; border-radius: 7px; background: var(--ink); color: var(--surface); font-size: 12.5px; line-height: 1.35; pointer-events: none; box-shadow: var(--shadow); }
 </style>
+<script>try { if (localStorage.getItem('mre-theme') === 'dark') document.documentElement.setAttribute('data-mre-theme', 'dark'); } catch (e) { /* no storage: the light theme */ }</script>
 </head>
 <body>
 <header class="topbar" id="topbar">
   <div class="wrap c-top">
     <div class="brand">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 18 L9 8 H17 L21 18 Z" fill="var(--accent-fill)"/><path d="M9 8 H17 L15.5 11 H10.5 Z" fill="var(--accent-soft)" opacity=".9"/><rect x="3" y="19" width="20" height="2.4" rx="1.2" fill="var(--ink)"/></svg>
-      <span>Mining Risk Explorer<small id="brand-asset">Spodumene project</small></span>
+      <svg class="c-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="var(--mark)"/><path d="M5 22.5V18L9.5 12.5L13 16.5L17.5 10L20.5 13.5L23 6.5V22.5Z" fill="var(--brand-deep)" stroke="var(--brand-deep)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>Strike Price<small id="brand-asset">Spodumene project</small></span>
     </div>
     <nav class="c-tabs" aria-label="Views"><div role="tablist" aria-label="Views">
       <button type="button" role="tab" id="tab-inputs" data-tab="inputs" aria-controls="panel-inputs" aria-selected="true">Inputs</button>
@@ -803,6 +830,7 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
       <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="false" tabindex="-1">Overview</button>
     </div></nav>
     <select class="c-start" id="start-from" data-role="preset" aria-label="Start from a published study or a new deposit"></select>
+    <button type="button" class="c-theme" id="theme-btn" aria-label="Dark theme" aria-pressed="false" title="Switch to the dark theme"><svg class="c-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><svg class="c-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></g></svg></button>
   </div>
 </header>
 <div class="c-valuebar" id="valuebar"></div>
@@ -818,7 +846,10 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
     <nav class="c-next c-prev" aria-label="Start again"><button type="button" class="btn c-next-b c-back-b" data-next="inputs"><b>Back to Inputs</b><small>Change an assumption; every tab follows</small><span class="c-next-a" aria-hidden="true">←</span></button></nav></section>
 </main>
 <div class="c-tip" id="tip" role="tooltip" hidden></div>
-<footer class="wrap c-foot">Cash flows discounted to <span id="foot-asat">1 January 2026</span> · market data and filings to 26 November 2026 · real US$ · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></footer>
+<footer class="wrap c-foot">
+  <p class="c-made"><svg class="c-mark" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="var(--mark)"/><path d="M5 22.5V18L9.5 12.5L13 16.5L17.5 10L20.5 13.5L23 6.5V22.5Z" fill="var(--brand-deep)" stroke="var(--brand-deep)" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>Strike Price</b> · From ore to offer</span><span class="c-by">Created by <b>Rohan Patel</b> · <a href="https://www.linkedin.com/in/rohan-patel-136562130/" target="_blank" rel="noopener noreferrer" aria-label="Rohan Patel on LinkedIn">LinkedIn</a></span></p>
+  <p>Cash flows discounted to <span id="foot-asat">1 January 2026</span> · market data and filings to 26 November 2026 · real US$ · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></p>
+</footer>
 <div class="c-pop" id="pop" role="dialog" aria-label="More information" hidden></div>
 <div class="c-toast" id="toast" role="status" hidden></div>
 
@@ -5316,7 +5347,7 @@ function buildCSV() {
   const line = (...cells) => cells.map(q).join(',');
   const m2 = (x) => (x == null || !isFinite(x) ? '' : (x / 1e6).toFixed(2));
   const deck = myDeck();
-  const out = [line('Mining Risk Explorer', d.name || 'Project'), line(`Cash flows discounted to ${asAtText(true)}; years to ${yearEndText()}; market data and filings to 26 November 2026; real US$; owner’s share unless stated`), line('Basis', basisText()), ''];
+  const out = [line('Strike Price', d.name || 'Project'), line(`Cash flows discounted to ${asAtText(true)}; years to ${yearEndText()}; market data and filings to 26 November 2026; real US$; owner’s share unless stated`), line('Basis', basisText()), ''];
   out.push(line('Result', 'Value', 'Unit'), line('Risked NAV', m2(an.risk.npvAttr), 'US$M'), line('Unrisked NAV', m2(an.base.npvAttr), 'US$M'),
     line('IRR after risks', an.risk.irr == null ? '' : (an.risk.irr * 100).toFixed(1), '%'), line('Discount rate used', (an.risk.rate * 100).toFixed(2), '% real, with country risk'), '');
   out.push(line('Key number', 'Value', 'Unit'), ...keyNumbers(a, an).map((k) => line(k.label, k.csv, k.unit)), '');
@@ -5456,7 +5487,7 @@ function buildXLSX() {
   const risk = cashSheet('Cash flow after risks', an.risk, 'Summary!$B$4'); const base = cashSheet('Cash flow before risks', an.base, 'Summary!$B$5'); const rr = rangeRows(a, an);
   const X = extraTables(a, an);
   const S = [
-    [{ v: `Mining Risk Explorer: ${state.dep.name || 'Project'}`, s: 1 }],
+    [{ v: `Strike Price: ${state.dep.name || 'Project'}`, s: 1 }],
     [`Cash flows discounted to ${asAtText(true)}; market data and filings to 26 November 2026; real US$; owner’s share unless stated. The rates below drive both cash-flow sheets.`],
     [],
     ['Discount rate after risks (real, with country risk)', { v: an.risk.rate, s: 3 }],
@@ -5557,7 +5588,7 @@ function buildPDF() {
   const heading = (t) => { y -= 16; text(M, y, t, 10.5, true); y -= 4; rule(y); y -= 11; };
   const table = (cols, rows, size = 8.2) => { for (const r of rows) { r.forEach((c, i) => { const col = cols[i]; const t = fit(c.t ?? c, size, !!c.b, col.w - 4); text(col.align === 'right' ? col.x + col.w : col.x, y, t, size, !!c.b, col.align || 'left', c.g ?? 0.1); }); y -= size + 3.6; } };
   const usd = (x) => money(x); const name = state.dep.name || 'Project';
-  text(M, y, `Mining Risk Explorer: ${name}`, 15, true); y -= 15;
+  text(M, y, `Strike Price: ${name}`, 15, true); y -= 15;
   para(`Valuation memo · ${basisText()}`, 8.5, 0.38); y += 3.9; rule(y, 0.6); y -= 20;
   const head = [['Risked NAV', usd(an.risk.npvAttr)], ['Unrisked NAV', usd(an.base.npvAttr)], ['IRR, risked', irrText(an.risk.irr)], ['Breakeven', beText(an.be)]];
   head.forEach(([t, v], i) => { const x = M + i * (Wp - 2 * M) / 4; text(x, y + 11, t, 8, false, 'left', 0.4); text(x, y - 4, v, 14, true); }); y -= 18;
@@ -5608,7 +5639,7 @@ function buildPDF() {
   }
   text(Wp - M, M + 2, 'Page 1 of 2', 7, false, 'right', 0.45);
   newPage();
-  text(M, y, `Mining Risk Explorer: ${name}, continued`, 9.5, true, 'left', 0.35); y -= 6;
+  text(M, y, `Strike Price: ${name}, continued`, 9.5, true, 'left', 0.35); y -= 6;
   heading('Diligence priorities, by the value riding on the answer (Low against High)');
   for (const r of questionRows(a, an).slice(0, 6)) {
     const lines = wrap(`${r[0]}. ${r[1]}`, 8.6, Wp - 2 * M - 92, true);
@@ -5626,14 +5657,14 @@ function buildPDF() {
   table(sc, [[{ t: 'Input', b: true }, { t: 'At −10%', b: true }, { t: 'At +10%', b: true }], ...inputSens(0.1).rows.slice(0, 6).map((r) => [r.label, r.dlo == null ? '–' : money(r.dlo, { plus: true }), money(r.dhi, { plus: true })])]);
   y = Math.max(y, M + 36); rule(M + 30, 0.75);
   wrap('A screening tool, not investment advice. Blank inputs use medians of published studies (page references in the app’s Data sheet); risk settings are estimates. Market multiples are from public data.', 7, Wp - 2 * M).slice(0, 2).forEach((l, i) => text(M, M + 20 - i * 9, l, 7, false, 'left', 0.45));
-  text(M, M + 2,`Generated ${new Date().toISOString().slice(0, 10)} by Mining Risk Explorer.`, 7, false, 'left', 0.45);
+  text(M, M + 2,`Generated ${new Date().toISOString().slice(0, 10)} with Strike Price, a valuation tool created by Rohan Patel.`, 7, false, 'left', 0.45);
   text(Wp - M, M + 2, 'Page 2 of 2', 7, false, 'right', 0.45);
   pages.push(ops);
   // 1 catalog, 2 page tree, 3 and 4 the fonts, 5 the document's details, then each page and its contents
   const pageObj = (i) => 6 + i * 2;
   const objs = ['<< /Type /Catalog /Pages 2 0 R >>', `<< /Type /Pages /Kids [${pages.map((_, i) => `${pageObj(i)} 0 R`).join(' ')}] /Count ${pages.length} >>`,
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
-    `<< /Title ${pdfStr(`${name}: valuation memo`)} /Producer (Mining Risk Explorer) >>`];
+    `<< /Title ${pdfStr(`${name}: valuation memo`)} /Producer (Strike Price) >>`];
   pages.forEach((p, i) => { const content = p.join('\n');
     objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${Wp} ${Hp}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${pageObj(i) + 1} 0 R >>`, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`); });
   let pdf = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const offs = [];
@@ -5970,7 +6001,7 @@ function wrapText(t, px, maxW) {
 function chartFile(id, name) {
   const C = chartMaker(id); const html = C && C.make(XP_W); if (!html) return null;
   const host = document.createElement('div'); host.className = 'c-xp-host'; host.setAttribute('aria-hidden', 'true'); host.innerHTML = html; document.body.appendChild(host);
-  const root = document.documentElement; const theme = root.getAttribute('data-theme'); root.setAttribute('data-theme', 'light');
+  const root = document.documentElement; const theme = root.getAttribute('data-mre-theme'); root.removeAttribute('data-mre-theme');
   try {
     const svg = host.querySelector('svg'); if (!svg) return null;
     const W = Number(svg.getAttribute('width')) || XP_W; const H = Number(svg.getAttribute('height')) || 300;
@@ -5998,11 +6029,11 @@ function chartFile(id, name) {
     const lines = wrapText(`Basis: ${basisText()}`, 11, W); let fy = top + H + 22; let foot = '';
     for (const l of lines) { foot += `<text x="${pad}" y="${fy}" font-size="11" fill="${muted}">${esc(l)}</text>`; fy += 15; }
     const day = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-    foot += `<text x="${pad}" y="${fy}" font-size="11" fill="${muted}">${esc(`Mining Risk Explorer, exported ${day}`)}</text>`;
+    foot += `<text x="${pad}" y="${fy}" font-size="11" fill="${muted}">${esc(`Strike Price, exported ${day}`)}</text>`;
     const TW = W + pad * 2; const TH = Math.ceil(fy + pad - 6);
     const out = `<svg xmlns="http://www.w3.org/2000/svg" width="${TW}" height="${TH}" viewBox="0 0 ${TW} ${TH}" font-family="${esc(fam)}"><rect width="${TW}" height="${TH}" fill="#ffffff"/>${head}${new XMLSerializer().serializeToString(svg)}${foot}</svg>`;
     return { svg: out, w: TW, h: TH };
-  } finally { if (theme == null) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', theme); host.remove(); }
+  } finally { if (theme != null) root.setAttribute('data-mre-theme', theme); host.remove(); }
 }
 function svgToPng(svg, w, h) {
   return new Promise((ok, bad) => {
@@ -6222,7 +6253,7 @@ const equityNow = () => { const an = ANALYSIS.custom; return an && !an.pending ?
 function inputsFileText() {
   const an = ANALYSIS.custom; const eq = equityNow();
   return JSON.stringify({ format: INPUTS_FORMAT, version: INPUTS_VERSION, saved: localStamp(), project: state.dep.name || '',
-    note: 'Every input and setting of one Mining Risk Explorer run. Open it again with Open inputs, under Key assumptions on the Inputs tab.',
+    note: 'Every input and setting of one Strike Price run. Open it again with Open inputs, under Key assumptions on the Inputs tab.',
     result: eq == null ? null : { basis: basisText(), riskedNavUsdM: +(an.risk.npvAttr / 1e6).toFixed(3), equityUsdM: +(eq / 1e6).toFixed(3) },
     deposit: state.dep,
     settings: { levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, myDeck: state.myDeck,
@@ -7255,7 +7286,7 @@ function runChecks() {
 function checksHTML() {
   const res = runChecks(); const pass = res.filter((r) => r.ok).length;
   const log = res.map((r) => `${r.ok ? 'PASS' : 'FAIL'}  ${r.name}  →  ${r.detail}`).join('\n');
-  try { console.log('Mining Risk Explorer checks\n' + log); } catch (e) { /* console unavailable */ }
+  try { console.log('Strike Price checks\n' + log); } catch (e) { /* console unavailable */ }
   const groups = [...new Set(res.map((r) => r.group))];
   return `<p><b>${pass} of ${res.length} checks pass.</b> The two gold mines, Tongon and Tropicana, are test cases only: the engine must rebuild their spreadsheet and published figures before it values a spodumene project, and they play no part in your valuation. Spreadsheet cases must match to US$0.01M. The brief’s targets allow 1% of the target or half the last digit it is stated to, whichever is larger.</p>
     ${groups.map((g) => `<h3>${esc(g)}</h3><ul class="checks-list">${res.filter((r) => r.group === g).map((r) => `<li><span class="res ${r.ok ? 'res-pass' : 'res-fail'}">${r.ok ? 'PASS' : 'FAIL'}</span><span><b>${esc(r.name)}</b><br><span class="muted">${esc(r.detail)}</span></span></li>`).join('')}</ul>`).join('')}
@@ -7588,6 +7619,17 @@ window.addEventListener('resize', () => {
   resizeTimer = setTimeout(() => { syncBar(); if (window.innerWidth === lastWidth) return; lastWidth = window.innerWidth; hidePop(); drawCharts(); drawSheetChart(); }, 120);
 });
 $('#sheet').addEventListener('click', (e) => { if (e.target === $('#sheet')) closeSheet(); });
+// Light for everyone unless the viewer picks dark; the choice stays in this browser only. Charts take their colours from
+// the stylesheet, so nothing needs redrawing.
+function setTheme(dark) {
+  const root = document.documentElement; if (dark) root.setAttribute('data-mre-theme', 'dark'); else root.removeAttribute('data-mre-theme');
+  const b = $('#theme-btn'); b.setAttribute('aria-pressed', dark ? 'true' : 'false'); b.title = dark ? 'Switch to the light theme' : 'Switch to the dark theme';
+}
+$('#theme-btn').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-mre-theme') !== 'dark'; setTheme(dark);
+  try { localStorage.setItem('mre-theme', dark ? 'dark' : 'light'); } catch (e) { /* no storage: the choice lasts this visit */ }
+});
+setTheme(document.documentElement.getAttribute('data-mre-theme') === 'dark');
 
 (function start() {
   attachStudy(state.dep);
