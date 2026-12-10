@@ -129,6 +129,24 @@ main.c-main { padding-block: 16px 24px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; min-width: 0; }
 .c-ph { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 .c-ph h2, details.c-cash > summary h2 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
+.c-ph > h2 { margin-right: auto; }   /* the panel's own buttons sit together on the right */
+.c-ph-a { display: inline-flex; align-items: center; gap: 8px; }
+/* Export: a small button on each panel, a menu of its charts and tables */
+.c-xp { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.c-xp:hover, .c-xp[aria-expanded="true"] { border-color: var(--line-strong); color: var(--ink); background: var(--surface-2); }
+.c-xp:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.c-xp-l { list-style: none; margin: 0; padding: 0; display: grid; }
+.c-xp-l li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--line); }
+.c-xp-l li:last-child { border-bottom: 0; }
+.c-xp-n { display: grid; gap: 1px; min-width: 0; }
+.c-xp-n b { font-size: 13px; }
+.c-xp-n small { font-size: 11.5px; color: var(--muted); }
+.c-xp-b { display: inline-flex; gap: 6px; flex: none; }
+.btn.c-xp-x { min-height: 32px; padding: 3px 10px; font-size: 12.5px; }
+.c-xp-note { margin: 6px 0 0; }
+.c-xp-host { position: absolute; left: -12000px; top: 0; width: 960px; visibility: hidden; pointer-events: none; }
+.c-xp-ta { position: fixed; left: -9999px; top: 0; opacity: 0; }
+.c-sheet-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .c-foot { padding-block: 0 28px; font-size: 12.5px; color: var(--muted); }
 /* The step button at the foot of each tab: Inputs, then DCF, Comps and the Overview, which leads back to the Inputs */
 .c-next { display: flex; justify-content: flex-end; margin-top: 16px; }
@@ -263,6 +281,7 @@ input.lvl::-moz-range-thumb, input.c-range::-moz-range-thumb { box-sizing: borde
 .c-pick { font-size: 13px; font-weight: 650; }
 .c-pick-sel { min-height: 36px; max-width: 100%; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 14px; }
 tr.c-now > * { background: var(--accent-soft); font-weight: 700; }
+tr.c-now > :first-child { background: var(--accent-soft); }
 .c-expand { gap: 6px; min-height: 32px; padding: 3px 10px; font-size: 13px; }
 .c-kn { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 14px; margin: 6px 0 0; }
 .c-kn > div { display: grid; align-content: start; gap: 1px; min-width: 0; padding-top: 8px; border-top: 1px solid var(--line); }
@@ -332,6 +351,35 @@ td.wrap-cell, th.wrap-cell { white-space: normal; min-width: 150px; text-align: 
 table.mv-grid th[scope="colgroup"] { text-align: center; }
 table.mv-grid td.neg { color: var(--bad-ink); }
 table.mv-grid td.cur { outline: 2px solid var(--ink); outline-offset: -2px; font-weight: 750; }
+table.mv-grid thead tr + tr th:first-child { position: static; }   /* the corner cell spans both header rows */
+/* The sensitivity table: a heat map against the cell for now, in five steps */
+.c-gbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 14px; margin: 4px 0 8px; }
+.c-gsel { display: grid; gap: 3px; font-size: 12px; font-weight: 650; color: var(--muted); }
+.c-gsel select { min-height: 34px; }
+.c-gswap { font-size: 12.5px; margin-bottom: 8px; }
+table.c-grid th, table.c-grid td { padding: 6px 7px; }
+table.c-grid thead th .u, table.c-grid tbody th .u { display: block; font-weight: 500; }
+table.c-grid th.c-gk { text-align: left; font-size: 11.5px; line-height: 1.35; }
+table.c-grid tbody th { text-align: left; }
+table.c-grid td.dn.h1 { background: color-mix(in srgb, var(--loss) 8%, var(--surface)); }
+table.c-grid td.dn.h2 { background: color-mix(in srgb, var(--loss) 14%, var(--surface)); }
+table.c-grid td.dn.h3 { background: color-mix(in srgb, var(--loss) 20%, var(--surface)); }
+table.c-grid td.dn.h4 { background: color-mix(in srgb, var(--loss) 27%, var(--surface)); }
+table.c-grid td.dn.h5 { background: color-mix(in srgb, var(--loss) 34%, var(--surface)); }
+table.c-grid td.up.h1 { background: color-mix(in srgb, var(--gain) 7%, var(--surface)); }
+table.c-grid td.up.h2 { background: color-mix(in srgb, var(--gain) 12%, var(--surface)); }
+table.c-grid td.up.h3 { background: color-mix(in srgb, var(--gain) 18%, var(--surface)); }
+table.c-grid td.up.h4 { background: color-mix(in srgb, var(--gain) 24%, var(--surface)); }
+table.c-grid td.up.h5 { background: color-mix(in srgb, var(--gain) 30%, var(--surface)); }
+/* NAV on each price deck */
+.c-dk-h { margin-top: 14px; }
+table.c-decks { margin-top: 0; }
+table.c-decks th[scope="row"] { white-space: normal; min-width: 120px; }
+table.c-decks th[scope="row"] .link-btn { text-align: left; }
+.c-dk-lt { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+.c-dk-in { font-size: 11.5px; font-weight: 650; color: var(--asm-ink); }
+.c-dk-n { margin-top: 6px; }
+.f-total { fill: var(--total); }
 
 /* ---------- Sheet (Data, Checks, Sources) ---------- */
 dialog.sheet { border: 1px solid var(--line-strong); border-radius: 14px; padding: 0; width: min(760px, calc(100vw - 24px)); max-height: min(86vh, 900px); background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0, 0, 0, .35); }
@@ -374,6 +422,19 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
   .c-track { grid-column: 1 / -1; grid-row: 2; grid-template-columns: 64px minmax(0, 1fr) 64px; }
   .c-sl-v { grid-column: 2; grid-row: 1; }
   table.res td, table.res th, table.mv-grid th, table.mv-grid td { padding-left: 5px; padding-right: 5px; }
+  table.c-grid th, table.c-grid td { padding: 5px 3px; font-size: 12px; }
+  table.c-grid thead th .u, table.c-grid tbody th .u { font-size: 10.5px; }
+  table.c-grid th.c-gk { font-size: 10.5px; white-space: normal; }
+  table.c-decks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }   /* the labels move into the cells */
+  table.c-decks, table.c-decks tbody { display: block; }
+  table.c-decks tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+  table.c-decks tbody tr:last-child { border-bottom: 0; }
+  table.c-decks tr.c-now { background: var(--accent-soft); }
+  table.c-decks tr > * { display: block; position: static; padding: 0; border: 0; background: transparent; text-align: left; min-width: 0; }
+  table.c-decks th[scope="row"] { grid-column: 1 / -1; }
+  table.c-decks tr > td.n { text-align: left; }
+  table.c-decks .c-dk-lt { display: inline; margin-left: 6px; }
+  table.c-decks td::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 600; color: var(--muted); white-space: normal; }
   table.res input, table.res select { min-width: 58px; padding: 4px 6px; }
   table.res.c-sched-t input { min-width: 36px; padding: 4px 3px; }
   .c-sched-t th, .c-sched-t td { padding-left: 1px; padding-right: 1px; }
@@ -1537,9 +1598,9 @@ function profileHTML(a, an) {
   const row = (label, f) => `<tr><th scope="row">${label}</th><td class="n">${f(s5)}</td><td class="n">${f(sL)}</td></tr>`;
   const tip = `<p>The mine plan year by year, as planned (before risks): ${esc(O.label.toLowerCase())} as bars, head grade as the line. ${D.hasSched ? 'It follows the year-by-year plan under Inputs, Mine plan.' : 'There is one grade for the whole life: add the study’s year-by-year plan under Inputs, Mine plan, to see grade, recovery and strip ratio change.'}</p>
     <p>The table sets the first five years against the whole life. Lenders and buyers look hardest at the first years: they repay the build.</p><p><b>${c === 'gold' ? 'Cash cost' : 'C1'}</b> and <b>AISC</b> are worked out as in the key numbers, per ${esc(CP[c].unitLong)}.</p>`;
-  return `<section class="panel c-panel" id="prof" aria-labelledby="prof-t"><div class="c-ph"><h2 id="prof-t">Production profile${info('i-prof', tip, 'About the production profile')}</h2><button type="button" class="link-btn" data-go="inputs#sum-plan">Mine plan inputs</button></div>
+  return `<section class="panel c-panel" id="prof" aria-labelledby="prof-t"><div class="c-ph"><h2 id="prof-t">Production profile${info('i-prof', tip, 'About the production profile')}</h2><span class="c-ph-a"><button type="button" class="link-btn" data-go="inputs#sum-plan">Mine plan inputs</button>${xpBtn('prof', 'the production profile')}</span></div>
     <div class="c-prof"><div class="chart" id="prof-chart"></div>
-    <div class="table-wrap"><table class="c-prof-t"><thead><tr><th scope="col">A year</th><th scope="col">First ${s5.n === 1 ? 'year' : `${s5.n} years`}</th><th scope="col">Life of mine</th></tr></thead><tbody>
+    <div class="table-wrap"><table class="c-prof-t" data-xp-name="Production profile: first years and life of mine"><thead><tr><th scope="col">A year</th><th scope="col">First ${s5.n === 1 ? 'year' : `${s5.n} years`}</th><th scope="col">Life of mine</th></tr></thead><tbody>
       ${row(`${O.label}, ${O.u}`, (x) => num1(O.f(x.out), outDp))}
       ${row('Ore processed, Mt', (x) => num1(x.ore, 2))}
       ${row(`Head grade, ${esc(gu)}`, (x) => num1(x.grade, 2))}
@@ -1590,13 +1651,13 @@ function debtHTML(a, an) {
   const rows = (base ? base.rows : []).map((x) => { const dn = down && down.rows.find((q) => q.year === x.year);
     const cell = (v, bad) => `<td class="n ${bad ? 'neg' : ''}">${v}</td>`;
     return `<tr><th scope="row">${x.year}</th>${moneyCell(x.cfads)}${x.grace ? '<td class="n muted">interest added</td>' : `<td class="n">${money(x.service)}</td>`}${cell(x.grace ? '–' : coverText(x.dscr), x.dscr != null && x.dscr < plan.min)}${cell(dn ? coverText(dn.dscr) : '–', dn && dn.dscr != null && dn.dscr < plan.min)}${moneyCell(x.bal)}</tr>`; }).join('');
-  const sum = `<summary id="sum-debt"><span class="c-sum-h"><h2 id="debt-t">Debt cover${info('i-debt', tip, 'About debt cover')}</h2><span class="c-sum-l">Loan <b>${money(plan.amount)}</b> · lowest cover ${low(deck)} on the ${esc(myDeck().label)} deck, ${low(down)} on the Downside · covenant ${coverText(plan.min)}</span></span></summary>`;
+  const sum = `<summary id="sum-debt"><span class="c-sum-h"><h2 id="debt-t">Debt cover${info('i-debt', tip, 'About debt cover')}</h2><span class="c-sum-l">Loan <b>${money(plan.amount)}</b> · lowest cover ${low(deck)} on the ${esc(myDeck().label)} deck, ${low(down)} on the Downside · covenant ${coverText(plan.min)}</span></span>${xpBtn('debt', 'the debt cover chart and table')}</summary>`;
   return `<details class="panel c-panel c-cash" id="debt" data-open-id="sec-debt" aria-labelledby="debt-t" ${state.open.has('sec-debt') ? 'open' : ''}>${sum}
     <p class="small">Loan ${money(plan.amount)}: ${num1(k.gear * 100, 0)}% of the ${money(fundingGap(a, k))} funding gap, at ${num1(plan.rate * 100, 1)}% real, repaid in ${plan.years} equal payments${base ? ` from ${base.start}${base.peak > plan.amount * 1.005 ? `; with interest added during the build and the first production year, it peaks at ${money(base.peak)}` : ''}` : ''}.</p>
     <ul class="c-mv c-debt-l"><li><span>${esc(line(deck, `${myDeck().label} deck`))}</span></li><li><span>${esc(line(down, `Downside deck (${fmtPrice(dk.flat)} flat)`))}</span></li></ul>
     <p class="small" id="debt-mc">${esc(debtMcText())}</p>
     <div class="chart" id="debt-chart"></div>
-    <div class="table-wrap"><table class="c-debt-t"><thead><tr><th scope="col">Year</th><th scope="col">Cash for debt</th><th scope="col">Payment</th><th scope="col">Cover</th><th scope="col">Downside</th><th scope="col">Debt left</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="table-wrap"><table class="c-debt-t" data-xp-name="Debt cover by year"><thead><tr><th scope="col">Year</th><th scope="col">Cash for debt</th><th scope="col">Payment</th><th scope="col">Cover</th><th scope="col">Downside</th><th scope="col">Debt left</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="small muted">${esc(myDeck().label)} deck, risked, unless marked. Red: below the ${coverText(plan.min)} covenant. <button type="button" class="link-btn" data-go="inputs#sum-finance">Financing inputs</button></p></details>`;
 }
 function drawDebt() {
@@ -2220,6 +2281,7 @@ const state = {
   cases: [],                              // your named cases: sets of case moves, kept in this browser
   caseForm: false,                        // the Save as a case form is open
   ffUnit: 'm',                            // the football field in US$M ('m') or a share ('share')
+  grid: { row: 'price', col: 'drate', metric: 'nav' },   // the sensitivity table: its rows, columns and figure
   mc: { conf: 80, offer: null, price: {} }   // range of outcomes: how sure you want to be (%), the price you test (US$M, null = the default) and your own price spread by commodity
 };
 const assetById = (id) => ASSETS.find((a) => a.id === id);
@@ -3073,8 +3135,8 @@ function keyNumbersHTML(a, an) {
   const tip = `<p><b>Output</b> is ${cm === 'gold' ? 'payable gold' : cm === 'copper' ? 'payable copper' : `concentrate, and its lithium carbonate equivalent (LCE = Li₂O × ${LCE_PER_LI2O})`}, a year at full rate.</p>
     <p><b>${cm === 'gold' ? 'Cash cost' : 'C1'}</b> is mining, processing, site G&amp;A, ${cm === 'gold' ? 'refining' : cm === 'copper' ? 'transport, freight and treatment and refining charges' : 'haulage to the ship'} and other costs, less by-product credits, per ${esc(CP[cm].unitLong)}${cm === 'spodumene' ? ', free on board' : ''}. <b>AISC</b> adds royalties, sustaining capex and head office.</p>
     <p>Output and costs are as planned, before risks. <b>Breakeven</b> is the flat price at which value after risks is zero. <b>Payback</b> is the year the owner’s cash after risks, undiscounted, has repaid the build. <b>Value per unit of resource</b> divides value after risks by the owner’s share of the resource (${cm === 'gold' ? 'ounces' : cm === 'copper' ? 'pounds of copper' : 'tonnes of LCE'}), the yardstick deals are often quoted in.</p>`;
-  return `<section class="panel c-panel" aria-labelledby="kn-t"><div class="c-ph"><h2 id="kn-t">Key numbers${info('i-kn', tip, 'About the key numbers')}</h2></div>
-    <dl class="c-kn">${keyNumbers(a, an).map((k) => `<div><dt>${esc(k.label)}</dt><dd><b>${esc(k.value)}</b><small>${esc(k.sub)}</small></dd></div>`).join('')}</dl></section>`;
+  return `<section class="panel c-panel" id="kn" aria-labelledby="kn-t"><div class="c-ph"><h2 id="kn-t">Key numbers${info('i-kn', tip, 'About the key numbers')}</h2>${xpBtn('kn', 'the key numbers')}</div>
+    <dl class="c-kn" data-xp-name="Key numbers">${keyNumbers(a, an).map((k) => `<div><dt>${esc(k.label)}</dt><dd><b>${esc(k.value)}</b><small>${esc(k.sub)}</small></dd></div>`).join('')}</dl></section>`;
 }
 
 /* ---------- Deal price: equity value, value per share, P/NAV, and the methods side by side ---------- */
@@ -3154,7 +3216,7 @@ function dealHTML(a, an) {
   const usdM = (x) => x * 1e6 * k.fx;
   const br = [['Project NAV, owner’s share', v.npvRisk, v.npvBase, true], ['Corporate G&A', -v.hoRisk, -v.hoBase, true], ['Cash', usdM(k.cash), usdM(k.cash)], ['Debt', -usdM(k.debt), -usdM(k.debt)], ['Other assets', usdM(k.other), usdM(k.other)]]
     .filter(([, x, , keep]) => keep || x);
-  const bridge = `<div class="table-wrap"><table class="c-bridge"><thead><tr><th scope="col">Bridge to equity NAV</th><th scope="col">Risked</th><th scope="col">Unrisked</th></tr></thead>
+  const bridge = `<div class="table-wrap"><table class="c-bridge" data-xp-name="Bridge to equity NAV"><thead><tr><th scope="col">Bridge to equity NAV</th><th scope="col">Risked</th><th scope="col">Unrisked</th></tr></thead>
     <tbody>${br.map(([t, x, y]) => `<tr><th scope="row">${esc(t)}</th>${moneyCell(x)}${moneyCell(y)}</tr>`).join('')}</tbody>
     <tfoot><tr><th scope="row">Equity NAV</th>${moneyCell(v.eqRisk)}${moneyCell(v.eqBase)}</tr>${v.listed ? `<tr><th scope="row">NAV a share</th>${[v.perShare, v.perShareBase].map((x) => `<td class="n">${esc(usdSh(x))}${k.ccy === 'USD' ? '' : `<small class="c-loc">${esc(sh(x / k.fx, k.sym))}</small>`}</td>`).join('')}</tr>` : ''}</tfoot></table></div>`;
   const mkt = [];   // the market's view of the company, beside the value
@@ -3182,16 +3244,17 @@ function dealHTML(a, an) {
   const GO = { dcf: 'dcf', buyer: 'dcf', trading: 'comps#cmp-trading', takeovers: 'comps#cmp-takeover', deals: 'comps#cmp-deal' };
   const meth = v.methods.map((m) => `<tr><th scope="row">${GO[m.k] ? `<button type="button" class="link-btn" data-go="${GO[m.k]}">${esc(m.label)}</button>` : esc(m.label)}<span class="c-mnote">${esc(m.note)}</span></th>${moneyCell(m.lo)}${moneyCell(m.mid)}${moneyCell(m.hi)}<td class="wrap-cell small c-mbasis">${esc(m.note)}</td></tr>`).join('');
   const missing = ['trading', 'takeovers', 'deals'].filter((x) => !v.methods.some((m) => m.k === x));
-  return `<section class="panel c-panel" aria-labelledby="deal-t"><div class="c-ph"><h2 id="deal-t">Deal price${info('i-deal', tip, 'About the deal price')}</h2></div>${basisLine()}
+  return `<section class="panel c-panel" id="deal" aria-labelledby="deal-t"><div class="c-ph"><h2 id="deal-t">Deal price${info('i-deal', tip, 'About the deal price')}</h2>${xpBtn('deal', 'the deal price charts and tables')}</div>${basisLine()}
     <p class="c-deal-range"><span class="muted">Indicated equity value</span> <b>${money(v.range.lo)} – ${money(v.range.hi)}</b>${v.listed ? ` <span class="muted">${usdSh(v.range.lo / v.shares)}–${usdSh(v.range.hi / v.shares)} a share</span>` : ''}</p>
-    ${bridge}${mkt.length ? `<dl class="c-kn c-kv2">${kv(mkt)}</dl>` : ''}
+    ${bridge}${mkt.length ? `<dl class="c-kn c-kv2" data-xp-name="Market cap and P/NAV">${kv(mkt)}</dl>` : ''}
     <div class="c-fhead"><h3 class="c-fhead-t">Equity value by method</h3>${v.listed ? `<fieldset class="seg c-fseg"><legend class="sr-only">Draw the football field in</legend><input type="radio" name="ffunit" id="ff-m" value="m" data-role="ffunit" ${state.ffUnit !== 'share' ? 'checked' : ''}><label for="ff-m">US$M</label><input type="radio" name="ffunit" id="ff-s" value="share" data-role="ffunit" ${state.ffUnit === 'share' ? 'checked' : ''}><label for="ff-s">A share (${esc(k.sym)})</label></fieldset>` : ''}</div>
     <div class="chart" id="deal-chart"></div>
     <details class="more c-fold" data-open-id="sec-meth" ${state.open.has('sec-meth') ? 'open' : ''}><summary>Low, mid and high by method, with the basis</summary>
-      <div class="table-wrap"><table class="cmp c-meth"><thead><tr><th scope="col">Method</th><th scope="col">Low</th><th scope="col">Mid</th><th scope="col">High</th><th scope="col" class="c-mbasis">Basis</th></tr></thead><tbody>${meth}</tbody></table></div></details>
+      <div class="table-wrap"><table class="cmp c-meth" data-xp-name="Equity value by method"><thead><tr><th scope="col">Method</th><th scope="col">Low</th><th scope="col">Mid</th><th scope="col">High</th><th scope="col" class="c-mbasis">Basis</th></tr></thead><tbody>${meth}</tbody></table></div></details>
     ${!v.listed ? '<p class="small muted">Add the share price and shares outstanding under <b>Company and deal</b> for market cap, P/NAV and value per share.</p>' : ''}${missing.length ? `<p class="small muted">No market data yet for ${missing.map((x) => ({ trading: 'trading peers', takeovers: 'takeovers', deals: 'precedent EV/resource' }[x])).join(', ')} in ${esc(myCP().name.toLowerCase())}.</p>` : ''}
+    ${decksHTML()}
     <h3 class="c-fin-h">Financing analysis</h3><p class="small muted c-fin-n">How the build is paid for: these figures sit outside the equity value above. Set them under <b>Funding the build</b>.</p>
-    <dl class="c-kn c-kv2">${kv(rows)}</dl></section>`;
+    <dl class="c-kn c-kv2" data-xp-name="Financing analysis">${kv(rows)}</dl></section>`;
 }
 // Football field: one bar per method across its range, labelled at both ends, the mid marked, the indicated band shaded, the
 // market cap dashed and the price you pay solid. In US$M, or a share in the currency the shares trade in.
@@ -3337,14 +3400,14 @@ function expertsHTML(c) {
       <td class="n">${r ? `${num1(r[0], 2)} – ${num1(r[2], 2)}×` : '–'}<small>${esc(x.study)}</small></td>
       <td class="wrap-cell small">${esc(x.rate)}. ${esc(x.prices)}.</td>${srcCell(x, '', x.method || '', 'method')}</tr>`;
   }).join('');
-  return `<section class="panel c-panel" id="cmp-experts" aria-labelledby="cmp-experts-t"><div class="c-ph"><h2 id="cmp-experts-t">Independent experts</h2></div>
+  return `<section class="panel c-panel" id="cmp-experts" aria-labelledby="cmp-experts-t"><div class="c-ph"><h2 id="cmp-experts-t">Independent experts</h2>${xpBtn('cmp-experts', 'the experts’ valuations')}</div>
     <p class="small muted">What the expert in each takeover concluded, from the scheme booklet. The project value is the expert’s value of 100% of the project (a DCF unless the method says otherwise), at its own discount rate and prices and after its technical adjustments, set against the study NPV.</p>
     <div class="table-wrap"><table class="cmp c-xtab"><caption class="sr-only">Independent experts’ valuations in recent takeovers</caption><thead><tr><th scope="col">Target</th><th scope="col">Expert and opinion</th><th scope="col">Offer a share</th><th scope="col">Expert’s value a share</th><th scope="col">Project value ÷ study NPV</th><th scope="col">Discount rate and prices</th><th scope="col">Method and sources</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
 }
 function compCardHTML(K, c, dv, res, pending) {
   const rs = compsOf(c, K.k); const id = `cmp-${K.k}`;
   const unitNote = K.k === 'deal' ? `, US$ per ${PER_UNIT[c].unit}` : '';
-  const head = `<div class="c-ph"><h2 id="${id}-t">${esc(K.label)}</h2></div><p class="small muted">${esc(K.what)}${esc(unitNote)}.</p>`;
+  const head = `<div class="c-ph"><h2 id="${id}-t">${esc(K.label)}</h2>${rs.length ? xpBtn(id, `the ${K.label.toLowerCase()} chart and table`) : ''}</div><p class="small muted">${esc(K.what)}${esc(unitNote)}.</p>`;
   if (!rs.length) return `<section class="panel c-panel" id="${id}" aria-labelledby="${id}-t">${head}<p class="small muted">None collected yet for ${esc(CP[c].name.toLowerCase())}. DATA_GAPS.md lists the deal documents that would fill this.</p></section>`;
   const q = compQ(c, K.k); const m = dv && dv.methods.find((x) => x.k === K.method);
   const fv = (x) => (x == null || !isFinite(x) ? '–' : K.k === 'deal' ? PER_UNIT[c].fmt(x) : `${num1(x, 2)}×`);
@@ -3856,7 +3919,7 @@ function rangeInner(a, an) {
   const job = mcJob; const R = job && (job.res || job.prev); const busy = !job || !job.res;
   const pp = mcPrice(commodityOf(a), mcPriceSet());
   const status = busy ? `${R ? 'Updating' : 'Running'}: <span id="mc-prog">${job ? Math.round(job.s.done / job.s.runs * 100) : 0}%</span>` : `${num1(R.n, 0)} runs`;
-  const head = (line) => `<summary id="sum-range"><span class="c-sum-h"><h2 id="range-t">Range of outcomes${info('i-range', RANGE_TIP(pp), 'About the range of outcomes')}</h2>${line ? `<span class="c-sum-l">${line}</span>` : ''}</span><span class="c-sum-st${busy ? ' c-busy' : ''}" id="mc-status">${status}</span></summary>`;
+  const head = (line) => `<summary id="sum-range"><span class="c-sum-h"><h2 id="range-t">Range of outcomes${info('i-range', RANGE_TIP(pp), 'About the range of outcomes')}</h2>${line ? `<span class="c-sum-l">${line}</span>` : ''}</span><span class="c-sum-st${busy ? ' c-busy' : ''}" id="mc-status">${status}</span>${xpBtn('range', 'the range of outcomes')}</summary>`;
   if (!R) return `${head('')}<p class="small muted">Running ${num1(MC.runs, 0)} cases around your risk settings and the price deck…</p>`;
   const b = mcBid(R, an); const net = b.net; const rate = pct(an.risk.rate, 1);
   const line = `<span>P10 <b>${money(R.p[10] + net)}</b></span> · <span>median <b>${money(R.p[50] + net)}</b></span> · <span>P90 <b>${money(R.p[90] + net)}</b></span> · <b>${pct(b.chance, 0)}</b> of runs earn ${rate} at <span>${money(b.offer.v)}${b.offer.own ? ', your price' : ''}</span>`;
@@ -3874,7 +3937,7 @@ function rangeInner(a, an) {
   const bar = (s) => `<svg class="c-bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="8" rx="2" class="f-track"/><rect width="${Math.max(1, s * 100).toFixed(1)}" height="8" rx="2" class="f-after"/></svg>`;
   const set = mcPriceSet(); const changed = set.vol != null || set.half != null;
   return `${head(line)}<div class="${busy ? 'c-stale' : ''}">
-    <dl class="c-kn c-mc-kn">${kv}</dl>
+    <dl class="c-kn c-mc-kn" data-xp-name="Range of outcomes: percentiles">${kv}</dl>
     <div class="legend c-mc-legend"><span><i class="sw sw-ok"></i>Earns ${rate} at your price</span><span><i class="sw sw-no"></i>Falls short</span><span><i class="sw sw-band"></i>10th to 90th percentile</span></div>
     <div class="chart" id="range-chart"></div>
     <div class="c-bid">
@@ -4017,7 +4080,7 @@ function buildsHTML(a) {
   }).join('');
   const sum = rated.length ? `<p class="c-deal-range"><span class="muted">Final ÷ estimate</span> <b>${num1(Q.r.median, 2)}× median</b> <span class="muted">${num1(Q.r.q1, 2)}–${num1(Q.r.q3, 2)}× for the middle half; ${Q.within40} of ${rated.length} finished within 40% of the estimate${slips.length ? `; first production a median ${monthsText(Q.s.median)} (${slips.length} builds)` : ''}</span></p>` : '';
   const yours = `<p class="small">Your capex setting, ${esc(levelName(you.x).toLowerCase())}: ${pct(you.ratio - 1, 0, true)} on ${money(D.capexM * 1e6)} and ${num1(you.slip, 1)} months late. ${you.under} of ${you.n} builds came in at or under ${num1(you.ratio, 2)}×. <button type="button" class="link-btn" data-go="dcf#lvl-capex">Capex and schedule risk</button></p>`;
-  return `<section class="panel c-panel" id="cmp-builds" aria-labelledby="cmp-builds-t"><div class="c-ph"><h2 id="cmp-builds-t">Build outcomes${info('i-builds', tip, 'About the build outcomes')}</h2></div>
+  return `<section class="panel c-panel" id="cmp-builds" aria-labelledby="cmp-builds-t"><div class="c-ph"><h2 id="cmp-builds-t">Build outcomes${info('i-builds', tip, 'About the build outcomes')}</h2>${xpBtn('cmp-builds', 'the build outcomes chart and table')}</div>
     <p class="small muted">Real builds’ final or latest capex against the estimate at the decision to build, and their first production against the plan. They set the Capex and schedule risk.</p>
     ${sum}${yours}
     <div class="c-legend small" aria-hidden="true"><span><i class="lg-used"></i>A build</span><span><i class="lg-band"></i>Within 40% of the estimate</span><span><i class="lg-you"></i>Your setting</span></div>
@@ -4053,11 +4116,11 @@ function drawDeal() {
 let panelSens = null;   // what the panel's tornado draws
 function sensHTML() {
   panelSens = inputSens(0.1); const more = panelSens.rows.length - 8;
-  return `<section class="panel c-panel" aria-labelledby="sens-t"><div class="c-ph"><h2 id="sens-t">Sensitivities${info('i-sens', '<p>Value after risks when each input moves 10% down and up on its own, the biggest first: red, value falls; blue, value rises. Years to construction moves by one year, later only.</p><p><b>Full view</b> has every input at ±10, 20 or 50%, any one sensitivity across its whole range, and price × capex, each with a table of the figures. The chart button on each risk and case move opens its own chart.</p>', 'About the sensitivities')}</h2><button type="button" class="btn c-expand" data-sens-sheet>${ICON_EXPAND}Full view</button></div>
+  return `<section class="panel c-panel" id="sens" aria-labelledby="sens-t"><div class="c-ph"><h2 id="sens-t">Sensitivities${info('i-sens', '<p>Value after risks when each input moves 10% down and up on its own, the biggest first: red, value falls; blue, value rises. Years to construction moves by one year, later only.</p><p><b>Full view</b> has every input at ±10, 20 or 50%, any one sensitivity across its whole range, and two drivers at once, each with a table of the figures. The chart button on each risk and case move opens its own chart.</p>', 'About the sensitivities')}</h2><span class="c-ph-a"><button type="button" class="btn c-expand" data-sens-sheet>${ICON_EXPAND}Full view</button>${xpBtn('sens', 'the sensitivities chart')}</span></div>
     <p class="small muted">Each input ±10%, biggest first${more > 0 ? `; ${more} more in the full view` : ''}.</p>${basisLine()}<div class="chart" id="sens-chart"></div></section>`;
 }
 function drawCharts() {
-  drawDeal(); drawRange(); drawProfile(); drawDebt(); drawComps(); drawBuilds();
+  drawDeal(); drawRange(); drawProfile(); drawDebt(); drawComps(); drawBuilds(); drawWalk(); drawCash();
   const el = document.getElementById('sens-chart'); if (!el || !el.getClientRects().length || !panelSens) return;
   el.innerHTML = tornadoSVG({ base: panelSens.base, cases: panelSens.rows.slice(0, 8) }, el.clientWidth || 600);
 }
@@ -4161,6 +4224,18 @@ function rangeRows(a, an) {
 const questionRows = (a, an) => diligence(a, an).map((r, i) => { const d = mcJob && mcJob.res && mcJob.res.drivers.list.find((x) => x.id === r.d.id);
   return [i + 1, r.q, r.d.name, levelName(r.x), r.stake, r.now, r.gain, r.loss, d ? d.share : null]; });
 
+// The value walk, NAV on each deck and the sensitivity table, as rows for the CSV and the workbook: [label, ...cells], numbers raw.
+function extraTables(a, an) {
+  const Wd = walkData(a, an); let cw = 0;
+  const walk = Wd.steps.map((st) => { if (st.total) cw = st.v; else cw += st.d; return { t: st.t, total: !!st.total, d: st.total ? null : st.d / 1e6, v: cw / 1e6 }; });
+  const k = dealInputs(state.dep); const listed = k.price > 0 && k.shares > 0; const c = comOf(state.dep);
+  const decks = deckRows().map((r) => ({ t: `${r.label}${r.cur ? ' (in use)' : ''}`, lt: fmtPrice(r.lt, c), nav: r.risk.npvAttr / 1e6, base: r.base.npvAttr / 1e6, irr: r.risk.irr, eq: r.eq / 1e6, ps: r.ps, pnav: r.pnav }));
+  const G = gridData(); const met = GRID_METRICS[G.M]; const A = GRID_AXES;
+  const grid = { title: `Sensitivity table: ${met.label}${G.M === 'irr' ? '' : `, ${met.unit(G.k)}`}; rows ${A[G.rk].label.toLowerCase()}, columns ${A[G.ck].label.toLowerCase()}; each move on top of the case in use`,
+    corner: `${A[G.rk].label} ↓  ${A[G.ck].label} →`, cols: G.cs.map((x) => `${gridMove(G.ck, x)} (${gridFig(G.ck, x)})`),
+    rows: G.rs.map((x, i) => ({ t: `${gridMove(G.rk, x)} (${gridFig(G.rk, x)})`, vals: G.vals[i] })), M: G.M };
+  return { walk, mcap: Wd.mcap == null ? null : Wd.mcap / 1e6, none: Wd.none, decks, listed, sym: k.sym, grid };
+}
 function buildCSV() {
   const a = assetById('custom'); const an = ANALYSIS.custom; const D = a.derived; const d = state.dep;
   const q = (v) => { const t = v == null ? '' : String(v); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
@@ -4198,6 +4273,12 @@ function buildCSV() {
   out.push(line('Setting', 'Value', 'Note'), line('Price deck', deck.label, deck.desc), line('Long-term price you set', state.lt.custom ?? '', `${myCP().price}; blank uses the deck`),
     line('Discount rate before country risk', (curRateFor(a) * 100).toFixed(2), '% real'), line('Country risk premium', (D.crp * 100).toFixed(2), `% (${D.crpBasis})`), '');
   out.push(line('Risk', 'Setting', 'Figure', 'Value taken (US$M)'), ...riskRows(a, an).map((r) => line(r[0], r[1], r[2], m2(r[3]))), '');
+  const X = extraTables(a, an); const f2 = (x, dp = 2) => (x == null || !isFinite(x) ? '' : x.toFixed(dp));
+  out.push(line('Value walk', 'Change (US$M)', 'Value (US$M)'), ...X.walk.map((w) => line(w.t, f2(w.d), f2(w.v))), ...(X.mcap != null ? [line('Market cap', '', f2(X.mcap))] : []), '');
+  out.push(line('NAV on each price deck', 'Long-term price', 'Risked NAV (US$M)', 'Unrisked NAV (US$M)', 'IRR, risked (%)', 'Equity NAV, risked (US$M)', ...(X.listed ? [`NAV a share, risked (${X.sym})`, 'P/NAV, risked (×)'] : [])),
+    ...X.decks.map((r) => line(r.t, r.lt, f2(r.nav), f2(r.base), r.irr == null ? '' : f2(r.irr * 100, 1), f2(r.eq), ...(X.listed ? [f2(r.ps, 3), f2(r.pnav)] : []))), '');
+  const gv = (x) => (x == null || !isFinite(x) ? '' : X.grid.M === 'irr' ? f2(x * 100, 1) : X.grid.M === 'ps' ? f2(x, 3) : f2(x));
+  out.push(line(`${X.grid.title}${X.grid.M === 'irr' ? ' (IRR in %)' : ''}`), line(X.grid.corner, ...X.grid.cols), ...X.grid.rows.map((r) => line(r.t, ...r.vals.map(gv))), '');
   out.push(line('Case move', 'Move', 'Figure'), ...WHATIF.map((w) => line(w.label, wiText(w, state.whatIf[w.k] || 0), wiFigure(w.k, state.whatIf, a).fig)), '');
   out.push(line('Input used (with the case moves)', 'Value', 'Unit'), ...inputsUsed(a).map((u) => line(...u)), '');
   const after = state.tableMode === 'risk'; const ys = (after ? an.risk : an.base).years;
@@ -4296,6 +4377,7 @@ function cashSheet(name, r, rateCell) {
 function buildXLSX() {
   const a = assetById('custom'); const an = ANALYSIS.custom; const D = a.derived; const dv = dealValues(a, an); const k = dv.k;
   const risk = cashSheet('Cash flow after risks', an.risk, 'Summary!$B$4'); const base = cashSheet('Cash flow before risks', an.base, 'Summary!$B$5'); const rr = rangeRows(a, an);
+  const X = extraTables(a, an);
   const S = [
     [{ v: `Mining Risk Explorer: ${state.dep.name || 'Project'}`, s: 1 }],
     ['Valuation date 1 January 2026; real US$; owner’s share unless stated. The rates below drive both cash-flow sheets.'],
@@ -4331,6 +4413,12 @@ function buildXLSX() {
     { name: 'Summary', widths: [48, 16, 34], rows: S },
     risk.sheet, base.sheet,
     { name: 'Risks', widths: [30, 18, 44, 18], rows: [[{ v: 'Risk', s: 1 }, { v: 'Setting', s: 1 }, { v: 'Figure', s: 1 }, { v: 'Value taken (US$M)', s: 1 }], ...riskRows(a, an).map((r) => [r[0], r[1], r[2], { v: r[3] / 1e6, s: 9 }])] },
+    { name: 'Walk', widths: [34, 16, 16], rows: [[{ v: 'Value walk: from unrisked project NAV, through what each risk takes, to equity NAV. Owner’s share, US$M.', s: 1 }], [],
+      [{ v: 'Step', s: 1 }, { v: 'Change (US$M)', s: 1 }, { v: 'Value (US$M)', s: 1 }], ...X.walk.map((w) => [w.total ? { v: w.t, s: 1 } : w.t, w.d == null ? '' : { v: w.d, s: 2 }, { v: w.v, s: w.total ? 6 : 2 }]),
+      ...(X.mcap != null ? [[], ['Market cap', '', { v: X.mcap, s: 2 }]] : []), ...(X.none.length ? [[], [`Taking nothing at these settings: ${X.none.join(', ')}.`]] : [])] },
+    { name: 'Decks', widths: [26, 22, 16, 16, 12, 18, 16, 12], rows: [[{ v: 'NAV on each price deck, with your inputs, risk settings and case. Owner’s share.', s: 1 }], [],
+      [{ v: 'Deck', s: 1 }, { v: 'Long-term price', s: 1 }, { v: 'Risked NAV (US$M)', s: 1 }, { v: 'Unrisked NAV (US$M)', s: 1 }, { v: 'IRR, risked', s: 1 }, { v: 'Equity NAV, risked (US$M)', s: 1 }, ...(X.listed ? [{ v: `NAV a share (${X.sym})`, s: 1 }, { v: 'P/NAV, risked', s: 1 }] : [])],
+      ...X.decks.map((r) => [r.t, r.lt, { v: r.nav, s: 2 }, { v: r.base, s: 2 }, r.irr == null ? 'n/a' : { v: r.irr, s: 3 }, { v: r.eq, s: 2 }, ...(X.listed ? [r.ps == null || !isFinite(r.ps) ? '' : { v: r.ps, s: 7 }, r.pnav == null ? 'n/m' : { v: r.pnav, s: 9 }] : [])])] },
     ...(rr ? [{ name: 'Range', widths: [52, 16, 40], rows: [[{ v: 'Range of outcomes', s: 1 }, { v: 'Value', s: 1 }, { v: 'Unit', s: 1 }],
       ...rr.rows.map(([t, v, u]) => [t, { v, s: u === '%' || u.startsWith('% real') ? 3 : u.startsWith('US$M') ? 9 : 0 }, u.startsWith('% real') ? 'real, with country risk' : u === '%' ? '' : u]),
       [], [{ v: 'Driver', s: 1 }, { v: 'Share of the spread', s: 1 }], ...rr.drivers.map((x) => [x.name, { v: x.share, s: 3 }]),
@@ -4350,8 +4438,10 @@ function buildXLSX() {
       [], [{ v: 'Case move', s: 1 }, { v: 'Move', s: 1 }, { v: 'Figure', s: 1 }], ...WHATIF.map((w) => [w.label, wiText(w, state.whatIf[w.k] || 0), wiFigure(w.k, state.whatIf, a).fig])] },
     { name: 'Comps', widths: [36, 18, 12, 16, 8, 60, 30], rows: [[{ v: 'Comparable', s: 1 }, { v: 'Kind', s: 1 }, { v: 'Multiple', s: 1 }, { v: 'Unit', s: 1 }, { v: 'Used', s: 1 }, { v: 'Note', s: 1 }, { v: 'Origin', s: 1 }],
       ...compRows(a.derived.commodity).map((r) => [r[0], r[1], r[2] === '' ? '' : { v: r[2], s: 0 }, r[3], r[4], r[5], r[6]])] },
-    { name: 'Sensitivities', widths: [30, 14, 14, 14, 16, 16], rows: [[{ v: 'Each input ±10% on its own: value after risks', s: 1 }], [{ v: 'Input', s: 1 }, { v: 'Now', s: 1 }, { v: '−10%', s: 1 }, { v: '+10%', s: 1 }, { v: 'Value at −10% (US$M)', s: 1 }, { v: 'Value at +10% (US$M)', s: 1 }],
-      ...inputSens(0.1).rows.map((r) => [`${r.label} (${r.unit})`, { v: r.now, s: 7 }, r.lo == null ? '' : { v: r.lo, s: 7 }, { v: r.hi, s: 7 }, r.vLo == null ? '' : { v: r.vLo / 1e6, s: 9 }, { v: r.vHi / 1e6, s: 9 }])] }
+    { name: 'Sensitivities', widths: [30, 18, 18, 18, 18, 18, 18, 18], rows: [[{ v: 'Each input ±10% on its own: value after risks', s: 1 }], [{ v: 'Input', s: 1 }, { v: 'Now', s: 1 }, { v: '−10%', s: 1 }, { v: '+10%', s: 1 }, { v: 'Value at −10% (US$M)', s: 1 }, { v: 'Value at +10% (US$M)', s: 1 }],
+      ...inputSens(0.1).rows.map((r) => [`${r.label} (${r.unit})`, { v: r.now, s: 7 }, r.lo == null ? '' : { v: r.lo, s: 7 }, { v: r.hi, s: 7 }, r.vLo == null ? '' : { v: r.vLo / 1e6, s: 9 }, { v: r.vHi / 1e6, s: 9 }]),
+      [], [{ v: X.grid.title, s: 1 }], [{ v: X.grid.corner, s: 1 }, ...X.grid.cols.map((t) => ({ v: t, s: 1 }))],
+      ...X.grid.rows.map((r) => [r.t, ...r.vals.map((x) => (x == null || !isFinite(x) ? '' : { v: x, s: X.grid.M === 'irr' ? 3 : X.grid.M === 'ps' ? 7 : X.grid.M === 'pnav' ? 9 : 2 }))])] }
   ];
   return xlsxPack(sheets);
 }
@@ -4506,9 +4596,11 @@ function curveSVG(pts, width, o = {}) {
 
 function cashHTML(a, an) {
   const mode = (k, t) => `<input type="radio" name="tablemode" id="tm-${k}" value="${k}" data-role="tablemode" ${state.tableMode === k ? 'checked' : ''}><label for="tm-${k}">${t}</label>`;
-  return `<details class="panel c-panel c-cash" data-open-id="sec-cash" ${state.open.has('sec-cash') ? 'open' : ''}><summary id="sum-cash"><h2>Annual cash flow</h2></summary>
+  const C = cashData(an); cashChart = C;
+  const line = `Owner’s cash, ${C.risked ? 'risked' : 'unrisked'}: ${C.low < 0 ? `<span>peak funding <b>${money(-C.low)}</b>${C.lowYear ? ` (${C.lowYear})` : ''}</span> · ` : ''}<span>payback <b>${C.pay || 'not reached'}</b></span> · <span>total <b>${money(C.total)}</b></span>`;
+  return `<details class="panel c-panel c-cash" id="cash" data-open-id="sec-cash" aria-labelledby="cash-t" ${state.open.has('sec-cash') ? 'open' : ''}><summary id="sum-cash"><span class="c-sum-h"><h2 id="cash-t">Annual cash flow</h2><span class="c-sum-l">${line}</span></span>${xpBtn('cash', 'the cash flow chart and table')}</summary>
     <fieldset class="seg"><legend class="sr-only">Which case</legend>${mode('risk', 'Risked')}${mode('base', 'Unrisked')}</fieldset>
-    ${basisLine()}${cashTable(a, state.tableMode === 'risk' ? an.risk : an.base)}</details>`;
+    ${basisLine()}<div class="chart" id="cash-chart"></div>${cashTable(a, state.tableMode === 'risk' ? an.risk : an.base)}</details>`;
 }
 
 function pendingHTML(an) {
@@ -4521,13 +4613,343 @@ function pendingHTML(an) {
 const overviewHTML = (a, an) => `<div class="c-col">${dealHTML(a, an)}</div><div class="c-col">${keyNumbersHTML(a, an)}${dilHTML(a, an)}${rangeHTML(a, an)}</div>`;
 function renderTinker() {
   const a = assetById('custom'); const an = ANALYSIS.custom;
-  if (an.pending) { const p = pendingHTML(an); morph($('#tinker'), p); morph($('#overview'), p); dealChart = null; morph($('#comps'), compsHTML(a, an)); return; }
-  morph($('#tinker'), `<div class="c-dcf2">${risksHTML(a, an)}<div class="c-col">${whatIfHTML(a, an)}${sensHTML()}</div></div>${profileHTML(a, an)}${debtHTML(a, an)}${cashHTML(a, an)}`);   // the sensitivities sit under the scenarios
+  if (an.pending) { const p = pendingHTML(an); morph($('#tinker'), p); morph($('#overview'), p); dealChart = null; walkChart = null; cashChart = null; gridNow = null; morph($('#comps'), compsHTML(a, an)); return; }
+  morph($('#tinker'), `<div class="c-dcf2">${risksHTML(a, an)}<div class="c-col">${whatIfHTML(a, an)}${sensHTML()}</div></div><div class="c-dcf2 c-dcf-b">${walkHTML(a, an)}${gridHTML()}</div>${profileHTML(a, an)}${debtHTML(a, an)}${cashHTML(a, an)}`);   // the sensitivities sit under the cases; the walk and the table under both
   morph($('#overview'), overviewHTML(a, an));
   morph($('#comps'), compsHTML(a, an));
 }
 
-/* ---------- Sensitivities, full size: every input, any one sensitivity, price × capex ---------- */
+/* ---------- Sensitivity table: two drivers at once, one figure in every cell ---------- */
+// Each axis moves one driver on top of the case in use: price, capex, opex and grade in %, recovery and the real rate in
+// points, the start in years. Every cell is a full run of the model with your risk settings.
+const GRID_AXES = {
+  price: { label: 'Price', steps: [-30, -20, -10, 0, 10, 20, 30] },
+  drate: { label: 'Discount rate', steps: [-3, -2, -1, 0, 1, 2, 3] },
+  capex: { label: 'Capex', steps: [-20, -10, 0, 10, 20, 35, 50] },
+  opex: { label: 'Opex', steps: [-30, -20, -10, 0, 10, 20, 30] },
+  grade: { label: 'Grade', steps: [-15, -10, -5, 0, 5, 10, 15] },
+  recovery: { label: 'Recovery', steps: [-6, -4, -2, 0, 2, 4, 6] },
+  delay: { label: 'Start delay', steps: [0, 1, 2, 3, 4] }
+};
+const gridEq = (r) => r.npvAttr - (r.pvHeadOffice || 0) + netCash();   // equity NAV from a run
+const fM = (x) => (x == null || !isFinite(x) ? '–' : `${x < 0 ? MINUS : ''}${num1(Math.abs(x), Math.abs(x) < 100 ? 1 : 0)}`);
+const GRID_METRICS = {
+  nav: { label: 'Risked NAV', unit: () => 'US$M', f: (r) => r.npvAttr / 1e6, fmt: fM },
+  eq: { label: 'Equity NAV, risked', unit: () => 'US$M', f: (r) => gridEq(r) / 1e6, fmt: fM },
+  ps: { label: 'NAV a share, risked', listed: true, unit: (k) => `${k.sym} a share`, f: (r, k) => gridEq(r) / (k.shares * 1e6) / k.fx, fmt: (x) => (x == null || !isFinite(x) ? '–' : `${x < 0 ? MINUS : ''}${numFixed(Math.abs(x), Math.abs(x) < 1 ? 3 : 2)}`) },
+  pnav: { label: 'P/NAV, risked', listed: true, lowerBetter: true, unit: () => 'market cap ÷ equity NAV', f: (r, k) => { const e = gridEq(r); return e > 0 ? k.price * k.shares * 1e6 * k.fx / e : null; }, fmt: (x) => (x == null ? 'n/m' : `${x.toFixed(2)}×`) },
+  irr: { label: 'IRR, risked', unit: () => '%', f: (r) => r.irr, fmt: (x) => (x == null ? 'n/a' : num1(x * 100, 1)) }
+};
+const gridWi = (wi, k, s) => { const w = { ...wi }; if (k === 'drate') w.rate = (w.rate || 0) + s; else w[k] = (w[k] || 0) + s; return w; };
+function gridSteps(k) {   // the rate never goes below zero: steps that would are moved to the top
+  const S = GRID_AXES[k].steps; if (k !== 'drate') return S;
+  const r = curRateFor(assetById('custom')) * 100; const out = S.filter((s) => r + s >= -1e-9);
+  while (out.length < S.length) out.push(out[out.length - 1] + 1);
+  return out;
+}
+const gridMove = (k, s) => (s === 0 ? 'Now' : k === 'delay' ? `+${s} yr` : k === 'drate' || k === 'recovery' ? signed(s, Math.abs(s) === 1 ? ' pt' : ' pts') : signed(s, '%'));
+const gridFig = (k, s) => (k === 'drate' ? pct(Math.max(0, curRateFor(assetById('custom')) + s / 100), 1) : wiFigure(k, gridWi(state.whatIf, k, s)).end);
+let gridNow = null;   // the table on the page, for the checks and the exports
+function gridData() {
+  const g = state.grid; const k = dealInputs(state.dep); const listed = k.price > 0 && k.shares > 0;
+  const M = GRID_METRICS[g.metric] && (!GRID_METRICS[g.metric].listed || listed) ? g.metric : 'nav';
+  const rk = GRID_AXES[g.row] ? g.row : 'price'; const ck = GRID_AXES[g.col] && g.col !== rk ? g.col : rk === 'drate' ? 'price' : 'drate';
+  const rs = gridSteps(rk); const cs = gridSteps(ck); const met = GRID_METRICS[M];
+  const vals = rs.map((r) => cs.map((c) => met.f(valueWith(gridWi(gridWi(state.whatIf, rk, r), ck, c), false, true), k)));
+  return { rk, ck, M, rs, cs, vals, i0: rs.indexOf(0), j0: cs.indexOf(0), k, listed };
+}
+function gridTableHTML(G, pre) {
+  const met = GRID_METRICS[G.M]; const A = GRID_AXES; const base = G.i0 >= 0 && G.j0 >= 0 ? G.vals[G.i0][G.j0] : null; const sgn = met.lowerBetter ? -1 : 1;
+  const ds = G.vals.flat().map((v) => (v == null || base == null ? 0 : (v - base) * sgn)); const dmax = Math.max(1e-12, ...ds.map(Math.abs));
+  const head = (k, s) => `${esc(gridMove(k, s))}<span class="u">${esc(gridFig(k, s))}</span>`;
+  const name = `${met.label} by ${A[G.rk].label.toLowerCase()} and ${A[G.ck].label.toLowerCase()}`;
+  return `<div class="table-wrap"><table class="mv-grid c-grid" id="${pre}-tbl" data-xp-name="Sensitivity table: ${esc(name)}" data-xp-unit="${esc(`${met.label}, ${met.unit(G.k)}`)}">
+    <caption class="sr-only">${esc(`${name}, ${met.unit(G.k)}; rows ${A[G.rk].label.toLowerCase()}, columns ${A[G.ck].label.toLowerCase()}`)}</caption>
+    <thead><tr><th scope="col" rowspan="2" class="c-gk">${esc(A[G.rk].label)} <span aria-hidden="true">↓</span><br>${esc(A[G.ck].label)} <span aria-hidden="true">→</span></th><th scope="colgroup" colspan="${G.cs.length}">${esc(A[G.ck].label)}</th></tr>
+    <tr>${G.cs.map((s) => `<th scope="col">${head(G.ck, s)}</th>`).join('')}</tr></thead>
+    <tbody>${G.rs.map((r, i) => `<tr><th scope="row">${head(G.rk, r)}</th>${G.cs.map((c, j) => { const v = G.vals[i][j]; const d = v == null || base == null ? 0 : (v - base) * sgn;
+      const h = Math.abs(d) < 1e-9 ? 0 : Math.max(1, Math.ceil(Math.abs(d) / dmax * 5));
+      return `<td class="n c-hm${h ? ` ${d < 0 ? 'dn' : 'up'} h${h}` : ''}${i === G.i0 && j === G.j0 ? ' cur' : ''}" data-n="${v == null || !isFinite(v) ? '' : +v.toFixed(4)}">${esc(met.fmt(v))}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function gridCtlHTML(G, pre) {
+  const opt = (obj, cur, skip) => Object.entries(obj).filter(([k, x]) => !(skip && skip(k, x))).map(([k, x]) => `<option value="${k}"${k === cur ? ' selected' : ''}>${esc(x.label)}</option>`).join('');
+  return `<div class="c-gbar"><label class="c-gsel" for="${pre}-row"><span>Rows</span><select id="${pre}-row" class="c-pick-sel" data-role="grid-row">${opt(GRID_AXES, G.rk)}</select></label>
+    <label class="c-gsel" for="${pre}-col"><span>Columns</span><select id="${pre}-col" class="c-pick-sel" data-role="grid-col">${opt(GRID_AXES, G.ck, (k) => k === G.rk)}</select></label>
+    <label class="c-gsel" for="${pre}-metric"><span>Figure</span><select id="${pre}-metric" class="c-pick-sel" data-role="grid-metric">${opt(GRID_METRICS, G.M, (k, x) => x.listed && !G.listed)}</select></label>
+    <button type="button" class="link-btn c-gswap" data-grid-swap>Swap rows and columns</button></div>`;
+}
+const gridNote = (G) => { const met = GRID_METRICS[G.M]; return `${esc(met.label)}, ${esc(met.unit(G.k))}. Each move sits on top of the case in use; the outlined cell is now. Blue, ${met.lowerBetter ? 'lower' : 'higher'}; red, ${met.lowerBetter ? 'higher' : 'lower'}.${G.M === 'irr' && (G.rk === 'drate' || G.ck === 'drate') ? ' The IRR does not depend on the discount rate.' : ''}`; };
+function gridHTML() {
+  const G = gridData(); gridNow = G;
+  const tip = `<p>Two drivers at once. Pick the rows, the columns and the figure. Each step moves its driver on top of the case in use: price, capex, opex and grade in per cent, recovery and the real discount rate in points, the start in years. Under each move: the figure it gives (the long-term price, the rate, the capex and so on).</p>
+    <p>Every cell is a full run of the model with your risk settings. <b>Risked NAV</b> is the project’s NPV after risks, the owner’s share; <b>equity NAV</b> adds the bridge (corporate G&amp;A, cash, debt, other assets); <b>NAV a share</b> and <b>P/NAV</b> use the share price and shares under Company and deal. The rate is real, before the country premium the model adds.</p>`;
+  return `<section class="panel c-panel" id="grid" aria-labelledby="grid-t"><div class="c-ph"><h2 id="grid-t">Sensitivity table${info('i-grid', tip, 'About the sensitivity table')}</h2>${xpBtn('grid', 'the sensitivity table')}</div>
+    ${gridCtlHTML(G, 'grid')}${basisLine()}${gridTableHTML(G, 'grid')}<p class="small muted">${gridNote(G)}</p></section>`;
+}
+
+/* ---------- Value walk: from unrisked project NAV, through each risk's take, to equity NAV ---------- */
+let walkChart = null;
+function walkData(a, an) {
+  const v = dealValues(a, an); const k = v.k; const usdM = (x) => x * 1e6 * k.fx; const big = (d) => Math.abs(d) >= 0.05e6;
+  const risks = an.bridge.filter((b) => big(b.delta)).map((b) => ({ t: b.dial.name, s: b.dial.short, d: b.delta })).sort((x, y) => x.d - y.d);   // the biggest take first
+  const tail = [['Corporate G&A', 'G&A', -v.hoRisk], ['Cash', 'Cash', usdM(k.cash)], ['Debt', 'Debt', -usdM(k.debt)], ['Other assets', 'Other', usdM(k.other)]]
+    .filter(([, , d]) => big(d)).map(([t, s, d]) => ({ t, s, d, bridge: true }));
+  return { steps: [{ t: 'Unrisked project NAV', s: 'Unrisked NAV', v: an.base.npvAttr, total: true }, ...risks, { t: 'Risked project NAV', s: 'Risked NAV', v: an.risk.npvAttr, total: true },
+    ...tail, { t: 'Equity NAV, risked', s: 'Equity NAV', v: v.eqRisk, total: true, end: true }],
+  none: an.bridge.filter((b) => !big(b.delta)).map((b) => b.dial.short), mcap: v.listed ? v.mcap : null };
+}
+function walkSVG(Wd, width) {   // the steps as rows; the figures in a column of their own on the right, so no bar can push them off
+  const W = Math.max(300, width); const narrow = W < 520;
+  let cum = 0; const rows = Wd.steps.map((s) => { if (s.total) { cum = s.v; return { ...s, a: 0, b: s.v }; } const a0 = cum; cum += s.d; return { ...s, a: a0, b: cum }; });
+  const name = (r) => (narrow ? r.s : r.t); const lab = (r) => (r.total ? money(r.v) : money(r.d, { plus: true }));
+  const labelW = Math.min(narrow ? 112 : 190, Math.max(...rows.map((r) => textW(name(r), 12.5) * (r.total ? 1.07 : 1))) + 10);
+  const valW = Math.max(...rows.map((r) => textW(lab(r), 11.5) * (r.total ? 1.07 : 1))) + 12;
+  const rowH = 28; const barH = 16; const top = Wd.mcap != null ? 26 : 8; const yAx = top + rows.length * rowH; const H = yAx + 24;
+  const vals = rows.flatMap((r) => [r.a, r.b]).concat(Wd.mcap != null ? [Wd.mcap] : []);
+  const lo = Math.min(0, ...vals); const hi = Math.max(0, ...vals);
+  const x0 = labelW; const x1 = W - valW; const sx = (v) => x0 + (v - lo) / ((hi - lo) || 1) * Math.max(40, x1 - x0);
+  let g = ''; let lastR = -Infinity;
+  for (const t of niceTicks(lo, hi, narrow ? 3 : 5)) {
+    const x = sx(t); const tl = axisMoney(t); const hw = textW(tl, 11) / 2;
+    g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${top - 2}" y2="${yAx}" class="${t === 0 ? 's-axis' : 's-grid'}"/>`;
+    if (x - hw > lastR + 6 && x + hw <= W) { g += `<text x="${x.toFixed(1)}" y="${yAx + 16}" text-anchor="middle" font-size="11" class="t-muted">${esc(tl)}</text>`; lastR = x + hw; }
+  }
+  rows.forEach((r, i) => {
+    const yM = top + i * rowH + rowH / 2; const yb = yM - barH / 2;
+    const xa = sx(Math.min(r.a, r.b)); const w = Math.max(1.5, Math.abs(sx(r.b) - sx(r.a)));
+    const cls = r.total ? (r.end ? 'f-after' : 'f-total') : r.d < 0 ? 'f-loss' : 'f-gain'; const bold = r.total ? ' font-weight="700"' : '';
+    g += `<text x="0" y="${yM + 4}" font-size="12.5" class="t-ink"${bold}>${esc(name(r))}</text>`;
+    g += `<rect x="${xa.toFixed(1)}" y="${yb.toFixed(1)}" width="${w.toFixed(1)}" height="${barH}" rx="2" class="${cls}"/>`;
+    g += `<text x="${W}" y="${yM + 4}" text-anchor="end" font-size="11.5" class="${r.total ? 't-ink' : 't-muted'}"${bold}>${esc(lab(r))}</text>`;
+    if (i < rows.length - 1) { const xe = sx(r.b).toFixed(1); g += `<line x1="${xe}" x2="${xe}" y1="${(yb + barH).toFixed(1)}" y2="${(yb + rowH).toFixed(1)}" class="s-axis" stroke-dasharray="2 2"/>`; }
+  });
+  if (Wd.mcap != null) {
+    const x = sx(Wd.mcap); const t = `Market cap ${money(Wd.mcap)}`; const right = x + 5 + textW(t, 11) <= W;
+    g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${top - 6}" y2="${yAx}" class="s-gold" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${(right ? x + 5 : x - 5).toFixed(1)}" y="${top - 10}" text-anchor="${right ? 'start' : 'end'}" font-size="11" class="t-ink">${esc(t)}</text>`;
+  }
+  const desc = `Value walk: ${rows.map((r) => `${r.t} ${lab(r)}`).join('; ')}${Wd.mcap != null ? `; market cap ${money(Wd.mcap)}` : ''}.`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
+}
+function walkHTML(a, an) {
+  const Wd = walkData(a, an); walkChart = Wd; let cum = 0;
+  const trs = Wd.steps.map((s) => { if (s.total) cum = s.v; else cum += s.d; return `<tr class="${s.total ? 'strong' : ''}"><th scope="row">${esc(s.t)}</th>${s.total ? '<td class="n"></td>' : moneyCell(s.d)}${moneyCell(cum)}</tr>`; }).join('');
+  const tip = '<p>How value moves from the project’s NPV with every risk off to the equity NAV: what each risk takes (the amounts in the Risks panel, the biggest first), then the bridge on the Overview: corporate G&amp;A, cash, debt and other assets. For a listed company the dashed line is the market cap.</p><p>The takes are worked out one after another, in the order of the Risks panel, so they add up exactly to the gap between unrisked and risked NAV.</p>';
+  return `<section class="panel c-panel" id="walk" aria-labelledby="walk-t"><div class="c-ph"><h2 id="walk-t">Value walk${info('i-walk', tip, 'About the value walk')}</h2>${xpBtn('walk', 'the value walk')}</div>
+    <p class="small muted">From unrisked project NAV, through what each risk takes, to equity NAV.</p>${basisLine()}
+    <div class="chart" id="walk-chart"></div>
+    <details class="more c-fold" data-open-id="sec-walkt" ${state.open.has('sec-walkt') ? 'open' : ''}><summary>The walk as a table</summary>
+      <div class="table-wrap"><table class="cmp c-walk-t" data-xp-name="Value walk"><thead><tr><th scope="col">Step</th><th scope="col">Change</th><th scope="col">Value</th></tr></thead><tbody>${trs}</tbody></table></div></details>
+    ${Wd.none.length ? `<p class="small muted">Taking nothing at these settings: ${esc(Wd.none.join(', '))}.</p>` : ''}</section>`;
+}
+function drawWalk() { const el = document.getElementById('walk-chart'); if (!el || !walkChart || !el.getClientRects().length) return; el.innerHTML = walkSVG(walkChart, el.clientWidth || 600); }
+
+/* ---------- NAV on each price deck: every deck in the menu, with your inputs, risks and case ---------- */
+function deckRows() {
+  const A = assetById('custom'); const an = ANALYSIS.custom; const c = commodityOf(A); const k = dealInputs(state.dep); const listed = k.price > 0 && k.shares > 0; const cur = myDeck().id;
+  return Object.values(myDecks()).map((d) => {
+    const raw = d.id === 'studydeck' ? (A.deckOverride || firstDeck(c)) : (DECKS[c][d.id] || firstDeck(c));
+    const deck = scaleDeck(withLongTerm(raw, state.lt.custom), 1 + (state.whatIf.price || 0) / 100); const ctl = { ...ctlFor(A), deck };
+    const now = d.id === cur && an && !an.pending;   // the deck in use is the value bar's own run
+    const risk = now ? an.risk : runModel(A, { ...ctl, enabled: ALL_DIALS() }); const base = now ? an.base : runModel(A, { ...ctl, enabled: new Set() });
+    const eq = gridEq(risk);
+    return { id: d.id, label: d.label, lt: deck.flat, risk, base, eq, ps: listed ? eq / (k.shares * 1e6) / k.fx : null, pnav: listed && eq > 0 ? k.price * k.shares * 1e6 * k.fx / eq : null, cur: d.id === cur };
+  });
+}
+function decksHTML() {
+  const rows = deckRows(); const k = dealInputs(state.dep); const listed = k.price > 0 && k.shares > 0; const c = comOf(state.dep);
+  const L = ['Risked NAV', 'Unrisked', 'IRR', ...(listed ? [`NAV a share, ${k.sym}`, 'P/NAV'] : ['Equity NAV'])];
+  const hd = `<tr role="row"><th scope="col" role="columnheader">Deck</th>${L.map((l) => `<th scope="col" role="columnheader">${esc(l)}</th>`).join('')}</tr>`;
+  const td = (i, html, n, neg) => `<td role="cell" class="n${neg ? ' neg' : ''}" data-l="${esc(L[i])}"${n != null && isFinite(n) ? ` data-n="${+n.toFixed(4)}"` : ''}>${html}</td>`;
+  const m = (i, v) => td(i, money(v), v / 1e6, v < 0);
+  const trs = rows.map((r) => `<tr role="row" class="${r.cur ? 'c-now' : ''}"><th scope="row" role="rowheader">${r.cur ? `${esc(r.label)} <span class="c-dk-in" data-xp-skip>in use</span>` : `<button type="button" class="link-btn" data-deck-use="${esc(r.id)}" aria-label="Use the ${esc(r.label)} deck">${esc(r.label)}</button>`}<span class="c-dk-lt">${esc(fmtPrice(r.lt, c))} long term</span></th>
+    ${m(0, r.risk.npvAttr)}${m(1, r.base.npvAttr)}${td(2, irrText(r.risk.irr))}${listed ? `${td(3, esc(shareMoney(r.ps, k.sym)), r.ps, r.ps < 0)}${td(4, r.pnav == null ? 'n/m' : `${r.pnav.toFixed(2)}×`)}` : m(3, r.eq)}</tr>`).join('');
+  return `<h3 class="c-fhead-t c-dk-h" id="decks-t">NAV on each price deck</h3>
+    <div class="table-wrap"><table class="cmp c-decks" role="table" aria-labelledby="decks-t" data-xp-name="NAV on each price deck"><thead role="rowgroup">${hd}</thead><tbody role="rowgroup">${trs}</tbody></table></div>
+    <p class="small muted c-dk-n">Each deck with your inputs, risk settings and case${state.lt.custom ? `, your long-term price of ${esc(fmtPrice(state.lt.custom, c))} in place of each deck’s long run` : ''}. Pick a deck’s name to use it.</p>`;
+}
+
+/* ---------- Annual cash flow as a chart: the owner's free cash flow by year and its running total ---------- */
+let cashChart = null;
+function cashData(an) {
+  const risked = state.tableMode === 'risk'; const r = risked ? an.risk : an.base; let cum = 0; let pay = null; let low = 0; let lowYear = null;
+  const years = r.years.map((y) => { cum += y.attrFcf; if (pay == null && y.oz > 0 && cum >= 0) pay = y.year; if (cum < low - 1) { low = cum; lowYear = y.year; } return { year: y.year, v: y.attrFcf, cum, release: !!y.release }; });
+  return { years, pay, low, lowYear, total: cum, risked };
+}
+function cashSVG(C, width) {
+  const W = Math.max(300, width); const narrow = W < 520; const H = narrow ? 220 : 250; const m = { l: 52, r: 10, t: 22, b: 26 };
+  const ys = C.years; const n = Math.max(1, ys.length); const bw = (W - m.l - m.r) / n;
+  const vals = ys.flatMap((y) => [y.v, y.cum]).concat([0]); const t0 = niceTicks(Math.min(...vals), Math.max(...vals), narrow ? 4 : 5);
+  const st = t0.length > 1 ? t0[1] - t0[0] : Math.max(1, Math.abs(t0[0])); const lo = Math.floor(Math.min(...vals) / st - 1e-9) * st; const hi = Math.ceil(Math.max(...vals) / st + 1e-9) * st;
+  const ticks = []; for (let v = lo; v <= hi + st / 2; v += st) ticks.push(Math.abs(v) < st / 1e6 ? 0 : v);
+  const sy = (v) => m.t + (hi - v) / ((hi - lo) || 1) * (H - m.t - m.b); const cx = (i) => m.l + (i + 0.5) * bw;
+  let g = '';
+  for (const t of ticks) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(t).toFixed(1)}" y2="${sy(t).toFixed(1)}" class="${t === 0 ? 's-axis' : 's-grid'}"/><text x="${m.l - 6}" y="${(sy(t) + 4).toFixed(1)}" text-anchor="end" font-size="11" class="t-muted">${esc(axisMoney(t))}</text>`;
+  ys.forEach((y, i) => { const h = Math.abs(sy(0) - sy(y.v)); if (h > 0.2) g += `<rect x="${(cx(i) - bw * 0.36).toFixed(1)}" y="${sy(Math.max(0, y.v)).toFixed(1)}" width="${(bw * 0.72).toFixed(1)}" height="${h.toFixed(1)}" class="${y.v < 0 ? 'f-loss' : 'f-gain'}"/>`; });
+  g += `<path d="${ys.map((y, i) => `${i ? 'L' : 'M'}${cx(i).toFixed(1)},${sy(y.cum).toFixed(1)}`).join(' ')}" fill="none" class="s-after" stroke-width="2.2"/>`;
+  const pi = ys.findIndex((y) => y.year === C.pay && !y.release);
+  if (pi >= 0) {
+    const x = cx(pi); const yv = sy(ys[pi].cum); const t = `Payback ${C.pay}`; const left = x - 6 - textW(t, 11.5) >= m.l + 4; const yt = m.t + 2;
+    g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${(yt + 4).toFixed(1)}" y2="${(yv - 5).toFixed(1)}" class="s-axis" stroke-dasharray="2 2"/>`;
+    g += `<circle cx="${x.toFixed(1)}" cy="${yv.toFixed(1)}" r="4.5" class="f-after"/><text x="${(left ? x - 6 : x + 6).toFixed(1)}" y="${(yt + 8).toFixed(1)}" text-anchor="${left ? 'end' : 'start'}" font-size="11.5" class="t-ink t-halo">${esc(t)}</text>`;
+  }
+  const step = Math.ceil(n / (narrow ? 5 : 10)); ys.forEach((y, i) => { if (i % step === 0) g += `<text x="${cx(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" class="t-muted">${y.year}</text>`; });
+  const desc = `Owner’s free cash flow by year, ${C.risked ? 'risked' : 'unrisked'}, and its running total: ${ys.map((y) => `${y.year} ${money(y.v)}`).join('; ')}. ${C.pay ? `Payback ${C.pay}.` : 'No payback.'}`;
+  return `<div class="legend"><span><i class="sw sw-ok"></i>Cash in</span><span><i class="sw sw-down"></i>Cash out</span><span><i class="sw sw-line"></i>Running total</span></div>
+    <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
+}
+function drawCash() { const el = document.getElementById('cash-chart'); if (!el || !cashChart || !el.getClientRects().length) return; el.innerHTML = cashSVG(cashChart, el.clientWidth || 600); }
+
+/* ---------- Export one chart or table: PNG or SVG with the basis as its footnote; a table copied or as CSV ---------- */
+const XP_W = 960;   // charts export at a laptop's width, whatever the screen
+const xpBtn = (id, what) => `<button type="button" class="c-xp" data-info="xp:${id}" aria-controls="pop" aria-expanded="false" aria-label="Export ${esc(what)}" title="Export">${ICON_DOWNLOAD}</button>`;
+function chartMaker(id) {
+  const K = COMP_KINDS.find((x) => `cmp-${x.k}-chart` === id);
+  if (K) return compsCtx ? { name: `${K.label}: multiples`, make: (w) => compChartSVG(K, w), legend: `#cmp-${K.k} .c-legend` } : null;
+  const an = ANALYSIS.custom; const R = mcJob && (mcJob.res || mcJob.prev); const ok = an && !an.pending;
+  const sheetMake = (w) => (sheetData.kind === 'tornado' ? tornadoSVG(sheetData, w, { labelW: 200 }) : curveSVG(sheetData.pts, w, { now: sheetData.now, xTitle: sheetData.xTitle, fmtX: sheetData.fmtX }));
+  const M = {
+    'deal-chart': ok && dealChart ? { name: 'Equity value by method', make: (w) => fieldSVG(dealChart, w) } : null,
+    'range-chart': ok && R ? { name: 'Range of outcomes', make: (w) => rangeSVG(R, mcBid(R, an), w), legend: '#range .c-mc-legend' } : null,
+    'sens-chart': ok && panelSens ? { name: 'Sensitivities: each input ±10%', make: (w) => tornadoSVG({ base: panelSens.base, cases: panelSens.rows.slice(0, 8) }, w) } : null,
+    'walk-chart': ok && walkChart ? { name: 'Value walk', make: (w) => walkSVG(walkChart, w) } : null,
+    'prof-chart': ok && profChart ? { name: 'Production profile', make: (w) => profileSVG(profChart, w) } : null,
+    'debt-chart': ok && debtChart ? { name: 'Debt cover', make: (w) => debtSVG(debtChart, w) } : null,
+    'cash-chart': ok && cashChart ? { name: 'Owner’s free cash flow', make: (w) => cashSVG(cashChart, w) } : null,
+    'cmp-builds-chart': buildsChart ? { name: 'Build outcomes', make: (w) => buildsSVG(w), legend: '#cmp-builds .c-legend' } : null,
+    'sheet-chart': sheetData ? { name: sheetData.kind === 'tornado' ? 'Sensitivities: every input' : `Sensitivity: ${sheetData.label}`, make: sheetMake } : null
+  };
+  return M[id] || null;
+}
+// What a panel can export, in page order: its charts, then its tables (or a list of key numbers).
+function xpItems(panel) {
+  const out = [];
+  for (const el of panel.querySelectorAll('.chart[id], table, dl.c-kn')) {
+    if (el.closest('.c-det, [hidden]')) continue;
+    if (el.matches('.chart')) { const C = chartMaker(el.id); if (C) out.push({ kind: 'chart', id: el.id, name: C.name }); continue; }
+    const h = panel.querySelector('h2'); const cap = el.querySelector('caption');
+    out.push({ kind: 'table', el, name: el.dataset.xpName || (cap && cap.textContent.split(':')[0].trim()) || (h ? cellText(h) : 'Table') });
+  }
+  return out;
+}
+function xpMenuHTML(pid) {
+  const panel = document.getElementById(pid); const items = panel ? xpItems(panel) : [];
+  if (!items.length) return '<p class="small">Nothing to export here yet.</p>';
+  const dis = canExport ? '' : ' disabled';
+  return `<p class="c-menu-h">Export</p><ul class="c-xp-l">${items.map((x, i) => `<li><span class="c-xp-n"><b>${esc(x.name)}</b><small>${x.kind === 'chart' ? 'Chart, with the basis as a footnote' : 'Table'}</small></span><span class="c-xp-b">${x.kind === 'chart'
+    ? `<button type="button" class="btn c-xp-x" data-xp="png:${pid}:${i}"${dis}>PNG</button><button type="button" class="btn c-xp-x" data-xp="svg:${pid}:${i}"${dis}>SVG</button>`
+    : `<button type="button" class="btn c-xp-x" data-xp="copy:${pid}:${i}">Copy</button><button type="button" class="btn c-xp-x" data-xp="csv:${pid}:${i}"${dis}>CSV</button>`}</span></li>`).join('')}</ul>
+    <p class="small muted c-xp-note">Copy pastes a table into Excel or a slide. SVG stays sharp in slides; PNG is twice screen size.</p>`;
+}
+// A table cell as plain text: the info buttons, chart buttons and edit links left out; a number where the cell carries one.
+const XP_SKIP = '.c-i, .c-chart, .c-acts, .sr-only, [data-xp-skip], .c-mnote';
+function cellText(c) {
+  if (!c) return ''; const k = c.cloneNode(true);
+  for (const x of k.querySelectorAll(XP_SKIP)) x.remove();
+  for (const x of k.querySelectorAll('br')) x.replaceWith(' ');
+  for (const x of k.querySelectorAll('*')) x.before(' ');
+  return k.textContent.replace(/\s+/g, ' ').trim().replace(/−/g, '-');
+}
+function tableRows(t) {
+  if (t.tagName === 'DL') return [...t.children].map((d) => [...d.querySelectorAll('dt, dd > b, dd > small')].map(cellText));
+  const out = []; const carry = [];
+  for (const tr of t.querySelectorAll('tr')) {
+    if (tr.closest('table') !== t || tr.hidden || tr.classList.contains('c-det')) continue;
+    const row = []; let col = 0;
+    const fill = () => { while (carry[col] > 0) { row.push(''); carry[col]--; col++; } };
+    for (const c of tr.children) {
+      fill();
+      row.push(c.dataset.n != null && c.dataset.n !== '' ? Number(c.dataset.n) : cellText(c));
+      const cs = Number(c.getAttribute('colspan')) || 1; const rs = Number(c.getAttribute('rowspan')) || 1;
+      for (let i = 1; i < cs; i++) row.push('');
+      if (rs > 1) for (let i = 0; i < cs; i++) carry[col + i] = rs - 1;
+      col += cs;
+    }
+    fill(); out.push(row);
+  }
+  return out;
+}
+function xpTableLines(x) {
+  const unit = x.el.dataset.xpUnit || (x.el.querySelector('td[data-n]') ? 'Money in US$M unless stated' : '');
+  return [[`${state.dep.name || 'Project'}: ${x.name}`], [`Basis: ${basisText()}`], ...(unit ? [[unit]] : []), [], ...tableRows(x.el)];
+}
+const slugOf = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'export';
+function legacyCopy(t) {
+  const prev = document.activeElement; const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.className = 'c-xp-ta';
+  document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove(); if (prev && prev.focus) prev.focus({ preventScroll: true }); return ok;
+}
+function copyText(t, msg) {
+  const done = () => showToast(esc(msg)); const fail = () => showToast('Copying is blocked here: use CSV instead.');
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, () => (legacyCopy(t) ? done() : fail())); return; } } catch (e) { /* fall back below */ }
+  if (legacyCopy(t)) done(); else fail();
+}
+function wrapText(t, px, maxW) {
+  const out = []; let line = '';
+  for (const w of String(t).split(' ')) { const next = line ? `${line} ${w}` : w; if (line && textW(next, px) > maxW) { out.push(line); line = w; } else line = next; }
+  if (line) out.push(line); return out;
+}
+// The chart drawn afresh at the export width in the light theme, its colours written onto each shape so the file needs no
+// stylesheet, with a title, the project, the legend and the basis around it.
+function chartFile(id, name) {
+  const C = chartMaker(id); const html = C && C.make(XP_W); if (!html) return null;
+  const host = document.createElement('div'); host.className = 'c-xp-host'; host.setAttribute('aria-hidden', 'true'); host.innerHTML = html; document.body.appendChild(host);
+  const root = document.documentElement; const theme = root.getAttribute('data-theme'); root.setAttribute('data-theme', 'light');
+  try {
+    const svg = host.querySelector('svg'); if (!svg) return null;
+    const W = Number(svg.getAttribute('width')) || XP_W; const H = Number(svg.getAttribute('height')) || 300;
+    const PROPS = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linejoin', 'opacity', 'font-size', 'font-weight', 'paint-order'];
+    for (const el of svg.querySelectorAll('*')) { const cs = getComputedStyle(el); for (const p of PROPS) { const v = cs.getPropertyValue(p); if (v && v !== 'normal') el.setAttribute(p, v.replace(/px/g, '')); } el.removeAttribute('class'); }
+    let spans = [...host.querySelectorAll('.legend > span')]; if (!spans.length && C.legend) spans = [...document.querySelectorAll(`${C.legend} > span`)];
+    const items = spans.map((s) => { const sw = s.querySelector('i'); const cs = sw ? getComputedStyle(sw) : null; const bg = cs ? cs.backgroundColor : '';
+      const filled = bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg);
+      return { t: s.textContent.replace(/\s+/g, ' ').trim(), c: filled ? bg : cs ? cs.borderLeftColor || cs.borderTopColor : '#000', filled, round: cs && cs.borderRadius === '50%', h: cs ? Math.max(2, Math.min(12, parseFloat(cs.height) || 12)) : 12, o: cs ? cs.opacity : '1' }; }).filter((x) => x.t);
+    const rs = getComputedStyle(root); const ink = rs.getPropertyValue('--ink').trim() || '#111519'; const muted = rs.getPropertyValue('--muted').trim() || '#66707b';
+    const fam = getComputedStyle(document.body).fontFamily.replace(/"/g, "'"); const pad = 24;
+    let y = pad + 16; let head = `<text x="${pad}" y="${y}" font-size="17" font-weight="700" fill="${ink}">${esc(name)}</text>`;
+    y += 19; head += `<text x="${pad}" y="${y}" font-size="12" fill="${muted}">${esc(state.dep.name || 'Project')}</text>`;
+    if (items.length) {
+      y += 24; let lx = pad;
+      for (const it of items) {
+        const w = textW(it.t, 12); if (lx > pad && lx + 18 + w > pad + W) { lx = pad; y += 18; }
+        const sy = y - 10 + (12 - it.h) / 2;
+        head += it.round ? `<circle cx="${lx + 5}" cy="${y - 4}" r="4.5" fill="${it.filled ? it.c : '#ffffff'}" stroke="${it.c}" stroke-width="${it.filled ? 0 : 1.5}" opacity="${it.o}"/>`
+          : `<rect x="${lx}" y="${sy}" width="12" height="${it.h}" rx="2" fill="${it.filled ? it.c : 'none'}" stroke="${it.filled ? 'none' : it.c}" opacity="${it.o}"/>`;
+        head += `<text x="${lx + 18}" y="${y}" font-size="12" fill="${ink}">${esc(it.t)}</text>`; lx += 18 + w + 18;
+      }
+    }
+    const top = y + 14; svg.setAttribute('x', pad); svg.setAttribute('y', top); svg.removeAttribute('role');
+    const lines = wrapText(`Basis: ${basisText()}`, 11, W); let fy = top + H + 22; let foot = '';
+    for (const l of lines) { foot += `<text x="${pad}" y="${fy}" font-size="11" fill="${muted}">${esc(l)}</text>`; fy += 15; }
+    const day = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    foot += `<text x="${pad}" y="${fy}" font-size="11" fill="${muted}">${esc(`Mining Risk Explorer, exported ${day}`)}</text>`;
+    const TW = W + pad * 2; const TH = Math.ceil(fy + pad - 6);
+    const out = `<svg xmlns="http://www.w3.org/2000/svg" width="${TW}" height="${TH}" viewBox="0 0 ${TW} ${TH}" font-family="${esc(fam)}"><rect width="${TW}" height="${TH}" fill="#ffffff"/>${head}${new XMLSerializer().serializeToString(svg)}${foot}</svg>`;
+    return { svg: out, w: TW, h: TH };
+  } finally { if (theme == null) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', theme); host.remove(); }
+}
+function svgToPng(svg, w, h) {
+  return new Promise((ok, bad) => {
+    const img = new Image();
+    img.onload = () => { try { const c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2; const g = c.getContext('2d'); g.scale(2, 2); g.drawImage(img, 0, 0, w, h);
+      c.toBlob((b) => { if (!b) { bad(new Error('no png')); return; } b.arrayBuffer().then((buf) => ok(new Uint8Array(buf)), bad); }, 'image/png'); } catch (e) { bad(e); } };
+    img.onerror = () => bad(new Error('the chart did not load as an image'));
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  });
+}
+async function runExport(kind, pid, i) {
+  const panel = document.getElementById(pid); const x = panel && xpItems(panel)[i]; if (!x) return;
+  const base = `${fileBase()}-${slugOf(x.name)}`;
+  if (x.kind === 'table') {
+    const lines = xpTableLines(x);
+    if (kind === 'copy') { copyText(lines.map((r) => r.map((c) => String(c).replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n'), 'Table copied: paste it into Excel or a slide.'); return; }
+    saveFile(`${base}.csv`, '﻿' + lines.map(csvLine).join('\r\n'), 'text/csv;charset=utf-8'); return;
+  }
+  const f = chartFile(x.id, x.name); if (!f) return;
+  if (kind === 'svg') { saveFile(`${base}.svg`, f.svg, 'image/svg+xml'); return; }
+  try { saveFile(`${base}.png`, await svgToPng(f.svg, f.w, f.h), 'image/png'); } catch (e) { showToast('This browser could not draw the PNG. Save the SVG: slides and Excel take it too.'); }
+}
+
+/* ---------- Sensitivities, full size: every input, any one sensitivity, two drivers at once ---------- */
 // Each input moved on its own around the current case (your inputs, what-ifs and risks).
 const SENS_INPUTS = [
   { k: 'price', label: 'Price, long term', unit: (a) => CP[commodityOf(a)].price, now: (a) => curDeckFor(a).flat },
@@ -4605,16 +5027,16 @@ function sensSeries(id) {
 }
 
 const ICON_EXPAND = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8.5 1.5h4v4M12.5 1.5 8 6M5.5 12.5h-4v-4M1.5 12.5 6 8"/></svg>';
-const moneyCell = (v, cls = '') => `<td class="n ${cls} ${v != null && v < 0 ? 'neg' : ''}">${v == null ? '–' : money(v)}</td>`;
+const moneyCell = (v, cls = '') => `<td class="n ${cls} ${v != null && v < 0 ? 'neg' : ''}"${v != null && isFinite(v) ? ` data-n="${+(v / 1e6).toFixed(3)}"` : ''}>${v == null ? '–' : money(v)}</td>`;
 const radios = (name, legend, list, cur) => `<fieldset class="seg"><legend class="sr-only">${legend}</legend>${list.map(([k, t]) => `<input type="radio" name="${name}" id="${name}-${k}" value="${k}" data-role="${name}" ${String(cur) === String(k) ? 'checked' : ''}><label for="${name}-${k}">${t}</label>`).join('')}</fieldset>`;
 let sheetData = null;   // what the open view's chart draws
 function sensSheetHTML(view, move, item) {
-  const tabs = radios('sheet-view', 'Which view', [['all', 'Every input'], ['one', 'One at a time'], ['grid', 'Price × capex']], view);
+  const tabs = `<div class="c-sheet-top">${radios('sheet-view', 'Which view', [['all', 'Every input'], ['one', 'One at a time'], ['grid', 'Two drivers']], view)}${xpBtn('sheet-body', 'this view')}</div>`;
   if (view === 'all') {
     const S = inputSens(move / 100); sheetData = { kind: 'tornado', base: S.base, cases: S.rows };
     return `${tabs}<div class="c-sheet-bar">${radios('sheet-move', 'How far each input moves', [['10', '±10%'], ['20', '±20%'], ['50', '±50%']], move)}<span class="small muted">Value after risks as each input moves on its own: red, value falls; blue, value rises. Now ${money(S.base)}. Pick an input for its own chart.</span></div>
       <div class="chart" id="sheet-chart"></div>
-      <div class="table-wrap c-st-wrap"><table class="c-st"><thead><tr><th scope="col">Input</th><th scope="col">Now</th><th scope="col">−${move}%</th><th scope="col">+${move}%</th><th scope="col">Value at −${move}%</th><th scope="col">Value at +${move}%</th><th scope="col">Swing</th></tr></thead>
+      <div class="table-wrap c-st-wrap"><table class="c-st" data-xp-name="Sensitivities: every input ±${move}%"><thead><tr><th scope="col">Input</th><th scope="col">Now</th><th scope="col">−${move}%</th><th scope="col">+${move}%</th><th scope="col">Value at −${move}%</th><th scope="col">Value at +${move}%</th><th scope="col">Swing</th></tr></thead>
       <tbody>${S.rows.map((r) => `<tr><th scope="row"><button type="button" class="link-btn" data-sens-item="${r.item}">${esc(r.label)}</button> <span class="u">${esc(r.unit)}</span></th><td>${fmtRaw(r.now)}</td><td>${r.one ? '–' : fmtRaw(r.lo)}</td><td>${fmtRaw(r.hi)}</td>${moneyCell(r.vLo)}${moneyCell(r.vHi)}<td>${money(r.mag)}</td></tr>`).join('')}</tbody></table></div>`;
   }
   if (view === 'one') {
@@ -4625,18 +5047,12 @@ function sensSheetHTML(view, move, item) {
     const hasB = S.pts.some((q) => q.b != null);
     return `${tabs}<div class="c-sheet-bar"><label class="c-pick" for="sheet-item">Sensitivity</label><select id="sheet-item" class="c-pick-sel" data-role="sheet-item">${groups}</select><span class="small muted">Value against ${esc(S.label.toLowerCase())} across its range, everything else as it is now.</span></div>
       <div class="chart" id="sheet-chart"></div>
-      <div class="table-wrap c-st-wrap"><table class="c-st"><thead><tr><th scope="col">Setting</th><th scope="col">Figure</th><th scope="col">Risked NAV</th>${hasB ? '<th scope="col">Unrisked</th>' : ''}<th scope="col">Change</th></tr></thead>
+      <div class="table-wrap c-st-wrap"><table class="c-st" data-xp-name="Sensitivity: ${esc(S.label)}"><thead><tr><th scope="col">Setting</th><th scope="col">Figure</th><th scope="col">Risked NAV</th>${hasB ? '<th scope="col">Unrisked</th>' : ''}<th scope="col">Change</th></tr></thead>
       <tbody>${S.pts.map((q) => { const cur = Math.abs(q.x - S.now) < 1e-9 ? 'cur' : '';
         return `<tr class="${cur ? 'c-now' : ''}"><th scope="row">${esc(q.move)}</th><td class="wrap-cell">${esc(q.raw)}</td>${moneyCell(q.r)}${hasB ? moneyCell(q.b) : ''}<td>${nowR == null ? '–' : money(q.r - nowR, { plus: true })}</td></tr>`; }).join('')}</tbody></table></div>`;
   }
-  const cols = [-30, -20, -10, 0, 10, 20, 30]; const rows = [-20, -10, 0, 10, 20, 35, 50];
-  const lt = (p) => num1(baseDeckFor(assetById('custom')).flat * (1 + ((state.whatIf.price || 0) + p) / 100), myCP().priceDp);
-  const cap = (r) => num1(depositDerived(state.dep, { ...state.whatIf, capex: (state.whatIf.capex || 0) + r }).capexM, 0);
-  const lbl = (x) => (x === 0 ? 'Now' : signed(x, '%')); sheetData = null;
-  return `${tabs}<p class="small muted">Value after risks, US$M, as price and capex move together. Under each move: the long-term price (${esc(myCP().price)}) or the capex (US$M).</p>
-    <div class="table-wrap c-st-wrap"><table class="mv-grid"><thead><tr><th scope="col" rowspan="2"></th><th scope="colgroup" colspan="${cols.length}">Price</th></tr>
-    <tr>${cols.map((c) => `<th scope="col">${lbl(c)}<br><span class="u">${lt(c)}</span></th>`).join('')}</tr></thead>
-    <tbody>${rows.map((r) => `<tr><th scope="row">Capex ${lbl(r).toLowerCase()} <span class="u">${cap(r)}</span></th>${cols.map((c) => { const v = wiValue({ price: c, capex: r }); return `<td class="n ${v < 0 ? 'neg' : ''} ${r === 0 && c === 0 ? 'cur' : ''}">${num1(v / 1e6, 0)}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const G = gridData(); sheetData = null;
+  return `${tabs}${gridCtlHTML(G, 'sg')}${gridTableHTML(G, 'sg')}<p class="small muted">${gridNote(G)}</p>`;
 }
 function openSensSheet(view = state.sheet.view, move = state.sheet.move, item = state.sheet.item) {
   state.sheet = { view, move, item };
@@ -4722,7 +5138,7 @@ function rebuildCustom() {
 // Risk levels, what-ifs, deck and rate are kept in this browser with the inputs.
 const SET_STORE = 'mre-settings-v1';
 function saveSettings() {
-  try { localStorage.setItem(SET_STORE, JSON.stringify({ levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, tableMode: state.tableMode, comps: state.comps, tab: state.tab, mc: state.mc, ffUnit: state.ffUnit })); } catch (e) { /* storage unavailable */ }
+  try { localStorage.setItem(SET_STORE, JSON.stringify({ levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, tableMode: state.tableMode, comps: state.comps, tab: state.tab, mc: state.mc, ffUnit: state.ffUnit, grid: state.grid })); } catch (e) { /* storage unavailable */ }
 }
 function loadSettings() {
   let o = null; try { o = JSON.parse(localStorage.getItem(SET_STORE)); } catch (e) { /* storage unavailable */ }
@@ -4735,6 +5151,7 @@ function loadSettings() {
   if (o.lt == null || (isFinite(o.lt) && o.lt > 0)) state.lt.custom = o.lt ?? null;
   if (['risk', 'base'].includes(o.tableMode)) state.tableMode = o.tableMode;
   if (['m', 'share'].includes(o.ffUnit)) state.ffUnit = o.ffUnit;
+  if (o.grid && typeof o.grid === 'object') { if (GRID_AXES[o.grid.row]) state.grid.row = o.grid.row; if (GRID_AXES[o.grid.col]) state.grid.col = o.grid.col; if (GRID_METRICS[o.grid.metric]) state.grid.metric = o.grid.metric; }
   if (o.comps && typeof o.comps === 'object') {
     const ids = new Set(COMPS.map((r) => r.id));
     for (const [k, v] of Object.entries(o.comps.pick || {})) if (ids.has(k) && typeof v === 'boolean') state.comps.pick[k] = v;
@@ -4833,7 +5250,7 @@ function cashTable(a, r) {
   const flow = (k) => (y) => mnum(y[k]);
   const neg = (k) => (y) => mnum(-y[k]);
   const tot = (k, s = 1) => mnum(s * sum(ys, (y) => y[k]));
-  return `<div class="table-wrap"><table>
+  return `<div class="table-wrap"><table data-xp-name="Annual cash flow" data-xp-unit="US$M unless stated">
     <thead><tr><th scope="col">US$M unless stated</th>${cols}<th scope="col">Total</th></tr></thead>
     <tbody>
       ${row('Ore scheduled (Mt)', (y) => y.release ? '' : y.ore.toFixed(2), '', sum(ys, (y) => y.ore).toFixed(2))}
@@ -5383,6 +5800,35 @@ function runChecks() {
       const rh = rangeHTML(a, an); const dh = debtHTML(a, an); const hasLoan = !!debtCases(a, an);
       add('The range of outcomes and debt cover fold to a summary line', /^<details[^>]*id="range"[^>]*data-open-id="sec-range"/.test(rh) && rh.includes('<summary id="sum-range">')
         && (!hasLoan || (/^<details[^>]*id="debt"[^>]*data-open-id="sec-debt"/.test(dh) && /lowest cover/.test(dh))), hasLoan ? 'both fold' : 'no loan to test: the range folds');
+      // The sensitivity table, the value walk, NAV on each deck, the cash chart and the exports
+      const g0 = { ...state.grid }; state.grid = { row: 'price', col: 'drate', metric: 'nav' };
+      const G = gridData(); const mid = G.vals[G.i0][G.j0]; const colP = G.vals.map((r) => r[G.j0]); const rowR = G.vals[G.i0];
+      const upP = colP.every((x, i) => i === 0 || x > colP[i - 1]); const dnR = rowR.every((x, i) => i === 0 || x < rowR[i - 1]);
+      state.grid = { row: 'capex', col: 'drate', metric: 'irr' }; const GI = gridData();
+      const flatI = GI.vals.every((r) => r.every((x) => (x == null && r[0] == null) || Math.abs(x - r[0]) < 1e-9));
+      const r0 = state.rateBy.custom; state.rateBy.custom = 0.01; const stp = gridSteps('drate'); state.rateBy.custom = r0;
+      state.grid = g0;
+      add('Sensitivity table: the cell for now is the risked NAV; NAV rises with price and falls as the rate rises', Math.abs(mid - an.risk.npvAttr / 1e6) < 1e-6 && upP && dnR,
+        `now ${fM(mid)}; down the price rows ${colP.map(fM).join(', ')}; across the rate ${rowR.map(fM).join(', ')} (US$M)`);
+      add('Sensitivity table: the rate never steps below zero, and the IRR does not move with it', stp.length === 7 && stp.every((x) => 1 + x >= -1e-9) && flatI,
+        `steps from a 1% rate: ${stp.join(', ')} points; IRR the same across every rate`);
+      const Wd = walkData(a, an); const takes = an.bridge.reduce((t, b) => t + b.delta, 0);
+      const small = an.bridge.filter((b) => Math.abs(b.delta) < 0.05e6).reduce((t, b) => t + Math.abs(b.delta), 0);
+      const runR = Wd.steps.filter((x) => !x.total && !x.bridge).reduce((t, x) => t + x.d, Wd.steps[0].v); const endW = Wd.steps[Wd.steps.length - 1];
+      add('Value walk: unrisked NAV and each risk’s take make risked NAV; the bridge then gives risked equity NAV', Math.abs(an.base.npvAttr + takes - an.risk.npvAttr) < 1
+        && Math.abs(runR - an.risk.npvAttr) <= small + 1 && endW.end && Math.abs(endW.v - v.eqRisk) < 1, `${money(an.base.npvAttr)} ${money(takes, { plus: true })} = ${money(an.risk.npvAttr)}; equity NAV ${money(endW.v)}`);
+      const DR = deckRows(); const inUse = DR.find((r) => r.cur);
+      add('NAV on each price deck: a row for every deck; the deck in use gives the value bar’s figure', DR.length === Object.keys(myDecks()).length && !!inUse
+        && Math.abs(inUse.risk.npvAttr - an.risk.npvAttr) < 1 && DR.every((r) => isFinite(r.risk.npvAttr) && isFinite(r.base.npvAttr)), DR.map((r) => `${r.label} ${money(r.risk.npvAttr)}`).join(' · '));
+      const C = cashData(an); const yrs = (C.risked ? an.risk : an.base).years; let cumC = 0; let payC = null;
+      for (const y of yrs) { cumC += y.attrFcf; if (payC == null && y.oz > 0 && cumC >= 0) payC = y.year; }
+      add('Cash-flow chart: a bar a year; its running total and payback match the cash table', C.years.length === yrs.length && C.pay === payC && Math.abs(C.total - cumC) < 1,
+        `${C.years.length} years, payback ${C.pay || 'not reached'}, total ${money(C.total)}`);
+      const files = ['walk-chart', 'cash-chart', 'deal-chart'].map((id) => { const M = chartMaker(id); return M ? chartFile(id, M.name) : null; });
+      const clean = files.every((f) => f && /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/.test(f.svg) && !/ class=|var\(--/.test(f.svg) && f.svg.includes('Basis: ') && f.svg.includes(esc(state.dep.name || 'Project')));
+      const wt = document.querySelector('#walk table'); const rowsW = wt ? tableRows(wt) : [];
+      add('Export: each chart a file of its own, colours written in, with its title, project and basis; a table gives its numbers', clean && rowsW.length === Wd.steps.length + 1 && typeof rowsW[1][2] === 'number',
+        `${files.filter(Boolean).length} charts as SVG files; the walk as ${rowsW.length} rows`);
     }
     const rowsC = [...document.querySelectorAll('#comps .c-ctab tbody tr')].filter((r) => r.querySelector('[data-cmp-det]'));
     const paired = rowsC.every((r) => { const d = document.getElementById(r.querySelector('[data-cmp-det]').getAttribute('aria-controls')); return !!d && d.classList.contains('c-det') && d.previousElementSibling === r && !r.querySelector('details'); });
@@ -5473,7 +5919,7 @@ let popBtn = null;
 function showPop(btn) {
   const pop = $('#pop'); pop.innerHTML = INFO.get(btn.dataset.info) || '';
   const sum = btn.closest('summary');
-  const host = sum ? sum.parentElement : btn.closest('.c-f, .c-sl, .c-kpi, .c-ph') || btn.parentElement;
+  const host = sum ? (sum.parentElement.open ? sum : sum.parentElement) : btn.closest('.c-f, .c-sl, .c-kpi, .c-ph') || btn.parentElement;   // in an open fold, straight after its heading
   host.after(pop); pop.hidden = false;
   const vw = document.documentElement.clientWidth; const w = vw < 480 ? vw - 32 : 320;
   pop.style.width = w + 'px';
@@ -5547,6 +5993,10 @@ document.addEventListener('change', (e) => {
   if (role === 'tablemode') { state.tableMode = t.value; renderAll(); return; }
   if (role === 'ffunit') { state.ffUnit = t.value === 'share' ? 'share' : 'm'; saveSettings(); drawDeal(); return; }
   if (role === 'case') { if (t.value !== '~') setCase(t.value); return; }
+  if (role === 'grid-row' || role === 'grid-col' || role === 'grid-metric') {   // the table follows; rows and columns never match
+    const g = state.grid; g[role.slice(5)] = t.value; if (g.row === g.col) g.col = g.row === 'price' ? 'drate' : 'price';
+    saveSettings(); renderAll(); if (t.id.startsWith('sg-')) openSensSheet('grid'); return;
+  }
   if (role === 'mc-vol' || role === 'mc-half') {   // your own price spread: the runs start again
     const v = Number(t.value); const [lo, hi] = role === 'mc-vol' ? [0, 150] : [0.5, 50]; const c = comOf(state.dep);
     if (t.value !== '' && isFinite(v) && v >= lo && v <= hi) { state.mc.price[c] = { ...(state.mc.price[c] || {}), [role === 'mc-vol' ? 'vol' : 'half']: v }; saveSettings(); mcEnsure(); renderRange(); }
@@ -5601,7 +6051,12 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (el.dataset.cmpReset) { for (const r of COMPS) if (r.kind === el.dataset.cmpReset) delete state.comps.pick[r.id]; renderAll(true); return; }
+  if (el.dataset.xp) { const [kind, pid, i] = el.dataset.xp.split(':'); const b = popBtn; hidePop(); runExport(kind, pid, Number(i)); if (b) b.focus(); return; }
+  if (el.dataset.info && el.dataset.info.startsWith('xp:')) INFO.set(el.dataset.info, xpMenuHTML(el.dataset.info.slice(3)));   // what the panel holds now
   if (el.dataset.info) { if (el.closest('summary')) e.preventDefault(); if (popBtn === el) hidePop(); else showPop(el); return; }
+  if (el.hasAttribute('data-grid-swap')) { const g = state.grid; [g.row, g.col] = [g.col, g.row]; saveSettings(); const sheet = !!el.closest('#sheet'); renderAll(true); if (sheet) openSensSheet('grid');
+    const f = document.querySelector(`${sheet ? '#sheet' : '#grid'} [data-grid-swap]`); if (f) f.focus({ preventScroll: true }); return; }
+  if (el.dataset.deckUse) { state.deckBy.custom = el.dataset.deckUse; renderAll(true); const f = document.getElementById('vb-deck'); if (f) f.focus({ preventScroll: true }); return; }
   if (el.hasAttribute('data-mc-price-reset')) { delete state.mc.price[comOf(state.dep)]; saveSettings(); mcEnsure(); renderRange(); $('#mc-vol') && $('#mc-vol').focus(); return; }
   if (el.hasAttribute('data-wi-reset')) { for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0; rebuildCustom(); renderAll(true); return; }
   if (el.hasAttribute('data-undo-load')) { undoLoad(); return; }
