@@ -209,6 +209,52 @@ table.c-cases tr.strong > * { font-weight: 750; }
 .c-back-b b, .c-back-b small { grid-column: 2; }
 .c-back-b .c-next-a { grid-column: 1; }
 
+/* ---------- Key assumptions: the inputs that move value, where each comes from, and what you changed ---------- */
+.c-inputs > .c-keys { grid-column: 1 / -1; }
+.c-keys-b { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 24px; align-items: start; }
+@media (min-width: 980px) { .c-keys-b { grid-template-columns: minmax(0, 1fr) minmax(250px, 290px); } }
+.c-keys-m { min-width: 0; display: grid; gap: 6px; align-content: start; }
+.table-wrap.c-ka-w { border: 0; border-radius: 0; }
+table.c-ka th, table.c-ka td { padding: 3px 8px; vertical-align: middle; }
+table.c-ka tr > :first-child { padding-left: 0; white-space: normal; min-width: 8.5rem; font-size: 13.5px; font-weight: 600; }
+table.c-ka tr > :last-child { padding-right: 0; }
+table.c-ka thead th { padding-top: 0; font-size: 11.5px; }
+table.c-ka td.c-ka-v { width: 1%; text-align: left; }
+table.c-ka .c-in { grid-template-columns: 100px minmax(56px, auto); gap: 6px; }
+table.c-ka .c-in input { min-height: 30px; padding: 2px 8px; }
+table.c-ka td.c-ka-s { text-align: left; white-space: normal; min-width: 10rem; line-height: 1.5; }
+.c-ka-was { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.c-ka-ro { font-weight: 650; white-space: nowrap; }
+.c-ka-from { font-size: 12.5px; color: var(--muted); }
+.c-ka-note { display: block; font-size: 12px; line-height: 1.35; color: var(--asm-ink); }
+@media (max-width: 979px) { .c-keys-side { order: -1; } }   /* stacked: find an input and the changes come first */
+.pill.c-you { background: var(--accent-soft); color: var(--ink); }
+.c-keys-side { display: grid; gap: 12px; min-width: 0; align-content: start; }
+.c-find { display: grid; gap: 4px; }
+.c-find-l { font-size: 12.5px; font-weight: 650; color: var(--ink-2); }
+.c-find-w { position: relative; }
+.c-find-i { width: 100%; min-height: 36px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 14px; }
+.c-find-i::placeholder { color: var(--muted); opacity: 1; }
+.c-find-list { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; box-shadow: var(--shadow); max-height: 320px; overflow-y: auto; }
+.c-find-list li { display: grid; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 13.5px; line-height: 1.3; }
+.c-find-list li small { font-size: 12px; color: var(--muted); }
+.c-find-list li.on, .c-find-list li[data-find]:hover { background: var(--accent-soft); }
+.c-find-list li.c-find-none { cursor: default; color: var(--muted); }
+details.c-chg > summary { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 3px 12px 3px 5px; border: 1px solid var(--line-strong); border-radius: 999px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 650; }
+details.c-chg > summary::-webkit-details-marker { display: none; }
+details.c-chg > summary::after { content: ""; width: 6px; height: 6px; margin-left: 2px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); transition: transform .15s ease; }
+details.c-chg[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+details.c-chg > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.c-chg-c { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--accent-soft); font-variant-numeric: tabular-nums; }
+.c-chg-l { margin: 8px 0 0; padding: 0; list-style: none; max-height: 320px; overflow-y: auto; }
+.c-chg-l li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.35; }
+.c-chg-k { font-weight: 650; }
+.c-chg-v { grid-row: 2; grid-column: 1; color: var(--ink-2); font-size: 12.5px; overflow-wrap: anywhere; }
+.c-chg-l li .link-btn { grid-row: 1 / span 2; grid-column: 2; font-size: 13px; }
+.c-chg-a { margin-top: 8px; }
+.c-chg0 { font-size: 13px; }
+.c-keys-src { line-height: 1.45; }
+
 /* ---------- Folding groups: the inputs and the cash flow ---------- */
 details.c-sec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
 .c-grp { margin: 0 2px; font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--muted); }   /* over each column of inputs */
@@ -515,6 +561,23 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
   table.c-rk tfoot tr > :nth-child(3) { display: none; }
   table.c-rk td.c-rk-f, table.c-rk td.c-rk-s { width: auto; }
 }
+@media (max-width: 560px) {   /* each key assumption on two lines: its name and source, then its box and what ±10% is worth */
+  table.c-ka thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  table.c-ka, table.c-ka tbody { display: block; }
+  table.c-ka tr { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  table.c-ka tr > * { display: block; padding: 0; border: 0; position: static; background: none; }
+  table.c-ka tr > :nth-child(1) { grid-row: 1; grid-column: 1; min-width: 0; }
+  table.c-ka tr > :nth-child(3) { grid-row: 1; grid-column: 2 / -1; min-width: 0; text-align: right; }
+  table.c-ka tr > :nth-child(2) { grid-row: 2; grid-column: 1; width: auto; }
+  table.c-ka tr > :nth-child(4) { grid-row: 2; grid-column: 2; }
+  table.c-ka tr > :nth-child(5) { grid-row: 2; grid-column: 3; }
+  table.c-ka td[data-l]::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+  table.c-ka td[data-hi] .u { display: none; }
+  table.c-ka td.c-ka-v { min-width: 0; }
+  table.c-ka .c-in { grid-template-columns: 84px minmax(0, 1fr); }
+  table.c-ka .c-in .u { overflow-wrap: anywhere; }
+  table.c-ka tr:has(.c-ka-was, .c-ka-note) > :nth-child(3) { grid-row: 3; grid-column: 1 / -1; text-align: left; }   /* a changed figure: its source on a line of its own */
+}
 @media (max-width: 400px) { .c-sec-s { white-space: normal; } }
 /* Touch screens: 16px text stops iPhones zooming in on a field; bigger thumbs are easier to drag */
 @media (pointer: coarse) {
@@ -525,6 +588,8 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
   input.lvl::-moz-range-thumb, input.c-range::-moz-range-thumb { width: 28px; height: 28px; }
   .seg.c-lv3 label { width: 48px; min-height: 34px; }   /* a finger-sized switch */
   .c-rk-x { min-height: 38px; }
+  table.c-ka .c-in input { min-height: 36px; }
+  .c-find-i { font-size: 16px; }
 }
 /* ---------- Tabs: in the header on a laptop, along the bottom on a phone ---------- */
 .c-tabs { flex: 1; display: flex; justify-content: center; min-width: 0; }
@@ -2308,9 +2373,34 @@ function toMyDeposit(ex, name) {
   return { ...d, ...(ex.mine || {}), ...(ex.company || {}), name, deckOverride: null, corporate: null, wcDays: null, realisation: null, capexStudy: d.capex,
     studyDeck: sd && sd.flat > 0 ? { flat: sd.flat, byProdYear: sd.byProdYear || null, desc: sd.desc || '', source: sd.source || '' } : null, studyNpv: ex.study ? +(ex.study.npv / 1e6).toFixed(1) : null, stage: ex.stage || 'fs' };
 }
+// Where each example's key inputs sit in its study, by the report's own page numbers (data/studies, and the notes above). A figure turned
+// into the model's units (another currency, a total spread per tonne or per ounce) cites the page of the figure it comes from; an input
+// with no page here is the example's own setting, or worked out from figures on several pages.
+const STUDY_PAGES = {
+  'ex-manna': { capex: '81', recovery: '44', strip: '63', miningOp: '9', miningUg: '9', processing: '9', ga: '9', freight: '84', royalty: '83', sustaining: '83', closure: '83', planMt: '68', planGrade: '68' },
+  'ex-ewoyaa': { capex: '41', recovery: '4', strip: '4', miningOp: '38', processing: '38', ga: '21', freight: '44', tax: '43', sustaining: '21', closure: '42', planGrade: '4', rate: '4' },
+  'ex-finniss': { capex: '32', recovery: '2', strip: '23', processing: '34', ga: '34', freight: '38', royalty: '34, 36', tax: '36', sustaining: '33', closure: '33', planMt: '23', planGrade: '2', rate: '2' },
+  'ex-diamba': { capex: '246', recovery: '141', strip: '32', miningOp: '255', processing: '251', ga: '262', refining: '251', sustaining: '256', closure: '261', planMt: '260', planGrade: '260', rate: '274' },
+  'ex-bankan': { capex: '50', recovery: '52', strip: '52', miningOp: '51', miningUg: '51', processing: '51, 498', ga: '51', refining: '400', sustaining: '51, 498', closure: '52, 498', planMt: '498', planGrade: '52', rate: '43' },
+  'ex-cariboo': { capex: '601', recovery: '81', miningUg: '600', processing: '601', ga: '601', refining: '605', sustaining: '601', closure: '580', planMt: '605', planGrade: '605' },
+  'ex-cascabel': { capex: '290', recovery: '221', miningUg: '299', processing: '299', ga: '299', tax: '306', sustaining: '291, 311', closure: '308', byproduct: '306', planMt: '214', rate: '220' },
+  'ex-copperwood': { capex: '446', recovery: '443', miningUg: '430', processing: '430', ga: '430', royalty: '448, 450', tax: '449', sustaining: '446, 443', closure: '447', byproduct: '448', planMt: '443', planGrade: '443', rate: '443' }
+};
+// A study loaded as your project keeps a copy of itself as loaded, so the page can show what you changed and put any of it back.
+function withStudy(ex, name) {
+  const d = toMyDeposit(ex, name);
+  d.loaded = { id: ex.id, label: ex.study ? ex.study.label : name, year: ex.year, d: JSON.parse(JSON.stringify(d)) };
+  return d;
+}
+// A project saved before the page kept its study: if it still has a study's name and commodity, that study is the one.
+function attachStudy(d) {
+  if (!d || d.loaded) return;
+  const p = PRESETS.find(([, l]) => l === d.name); const ex = p && EXAMPLES.find((x) => x.id === p[0]);
+  if (ex && comOf(ex.d) === comOf(d)) d.loaded = withStudy(ex, d.name).loaded;
+}
 function loadDep() {
   try { const t = localStorage.getItem(DEP_STORE); if (t) return JSON.parse(t); } catch (e) { /* storage unavailable */ }
-  return toMyDeposit(LI_EXAMPLES[0], 'Manna DFS (WA)');
+  return withStudy(LI_EXAMPLES[0], 'Manna DFS (WA)');
 }
 function saveDep(d) { try { localStorage.setItem(DEP_STORE, JSON.stringify(d)); } catch (e) { /* storage unavailable */ } }
 
@@ -2339,7 +2429,7 @@ const state = {
   levels: Object.fromEntries(ASSETS.map((a) => [a.id, Object.fromEntries(DIALS.map((d) => [d.id, a.dialDefaults[d.id].level]))])),
   ext: Object.fromEntries(ASSETS.map((a) => [a.id, 0])),
   tableMode: 'risk',
-  open: new Set(window.matchMedia && window.matchMedia('(min-width: 980px)').matches ? ['sec-deposit'] : []),
+  open: new Set(),                        // folds you opened: the input groups start folded under the key assumptions
   whatIf: { price: 0, capex: 0, opex: 0, recovery: 0, grade: 0, delay: 0, rate: 0 },   // what-if moves on top of your inputs (your project only)
   sheet: { view: 'all', move: 10, item: 'wi:price' },   // the full-size sensitivity view
   undo: null,                             // the inputs before a study was loaded, for one step back
@@ -2668,13 +2758,9 @@ function fieldInfo(key, f, d, t, v) {
   return parts.length ? info(`i-${key}`, parts.join(''), `About ${f.label}`) : '';
 }
 
-function fieldRow(key, d, D) {
-  if (key === 'RESOURCE') return resourceRow(d);
-  if (key === 'SCHED') return schedRow(d, D);
-  if (key === 'LEGS' && isAuD(d)) return '';
-  if (key === 'LEGS') return legsRow(d, D);
-  const f = F[key]; if (!f || (f.show && !f.show(d))) return '';
-  const id = `dep-${key}`; const v = getPath(d, key); const t = f.typical ? f.typical(d) : null;
+// A field's box and unit: in its group (id dep-...) and in the key assumptions (ka-...), both feeding the same input.
+function fieldControl(key, d, D, id = `dep-${key}`) {
+  const f = F[key]; const v = getPath(d, key); const t = f.typical ? f.typical(d) : null;
   const unitText = typeof f.unit === 'function' ? f.unit(d) : f.unit; const opts = typeof f.opts === 'function' ? f.opts(d) : f.opts;
   const number = (attrs, value, ph) => `<input id="${id}" ${attrs} type="number" min="0" inputmode="decimal" value="${value}"${ph != null ? ` placeholder="${esc(String(ph))}"` : ''}>`;
   let control;
@@ -2692,7 +2778,16 @@ function fieldRow(key, d, D) {
   else if (f.type === 'pct') control = number(`data-dep="${key}" data-type="pct" step="any" max="100"`, v != null ? +(v * 100).toFixed(4) : '');
   else control = number(`data-dep="${key}" data-type="num" step="any"`, v ?? '', f.typical && !t && v == null ? 'enter' : blankValue(key, d, D, t));
   const unit = control.startsWith('<input') && f.type !== 'text' ? `<span class="u">${esc(unitText || '')}</span>` : '';
-  return `<div class="c-f" id="row-${key}"><div class="c-fl"><label for="${id}">${esc(f.label)}</label>${fieldInfo(key, f, d, t, v)}</div><div class="c-in">${control}${unit}</div></div>`;
+  return { control, unit, t, v };
+}
+function fieldRow(key, d, D) {
+  if (key === 'RESOURCE') return resourceRow(d);
+  if (key === 'SCHED') return schedRow(d, D);
+  if (key === 'LEGS' && isAuD(d)) return '';
+  if (key === 'LEGS') return legsRow(d, D);
+  const f = F[key]; if (!f || (f.show && !f.show(d))) return '';
+  const { control, unit, t, v } = fieldControl(key, d, D);
+  return `<div class="c-f" id="row-${key}"><div class="c-fl"><label for="dep-${key}">${esc(f.label)}</label>${fieldInfo(key, f, d, t, v)}</div><div class="c-in">${control}${unit}</div></div>`;
 }
 
 function resourceRow(d) {
@@ -2917,7 +3012,197 @@ function renderInputs() {
   const sec = (id) => { const s = SECTIONS.find((x) => x.id === id); return `<details class="c-sec" data-open-id="sec-${s.id}" ${state.open.has(`sec-${s.id}`) ? 'open' : ''}>
       <summary id="sum-${s.id}"><span class="c-sec-t">${esc(s.title)}</span><span class="c-sec-s">${esc(D.resMt > 0 || s.id === 'deposit' ? s.sum(d, D) : '')}</span></summary>
       <div class="c-sec-b">${s.keys.map((k) => fieldRow(k, d, D)).join('')}${more(s)}</div></details>`; };
-  morph($('#inputs'), INPUT_COLS.map((groups) => `<div class="c-col">${groups.map(([t, ids, note]) => `<h2 class="c-grp">${t}</h2>${note ? `<p class="c-grp-n">${esc(note)}</p>` : ''}${ids.map(sec).join('')}`).join('')}</div>`).join(''));
+  morph($('#inputs'), keysHTML(d, D) + INPUT_COLS.map((groups) => `<div class="c-col">${groups.map(([t, ids, note]) => `<h2 class="c-grp">${t}</h2>${note ? `<p class="c-grp-n">${esc(note)}</p>` : ''}${ids.map(sec).join('')}`).join('')}</div>`).join(''));
+}
+
+/* ---------- Key assumptions: the inputs that move value most, where each comes from, and every change from the study ---------- */
+// The field that sets each sensitivity's input. Haulage has no one field, and a year-by-year plan sets the grade, tonnes and rate.
+const SENS_FIELD = { price: 'lt', drate: 'rateIn', carry: 'freeCarry', delay: 'decisionYears', grade: 'planGrade', tonnes: 'planMt' };
+const KEY_N = 12;
+let sens10 = null;   // each input ±10% on its own, worked out once a redraw for the card and the DCF tab's chart
+const sensNow = () => sens10 || (sens10 = inputSens(0.1));
+const sameIn = (x, y) => (x == null && y == null) || (typeof x === 'number' && typeof y === 'number' ? Math.abs(x - y) < 1e-9 : JSON.stringify(x) === JSON.stringify(y));
+const SEL_BLANK = { buyer: 'junior', offtakeTerms: 'floor' };   // what a blank choice shows
+const unitOf = (key, d) => { const u = (F[key] || {}).unit; return (typeof u === 'function' ? u(d) : u) || ''; };
+// An input's figure as text, with its unit.
+function inText(key, v, d) {
+  const f = F[key] || {}; if (v == null && SEL_BLANK[key]) v = SEL_BLANK[key];
+  if (v == null || v === '') return 'blank';
+  if (f.type === 'pct') return `${num1(v * 100, 2)}%`;
+  if (f.type === 'bool') return v ? 'Yes' : 'No';
+  if (f.type === 'juris') return jurisOf(v, comOf(d)).label;
+  if (f.type === 'sel') { const o = ((typeof f.opts === 'function' ? f.opts(d) : f.opts) || []).find(([k]) => String(k) === String(v)); return o ? o[1] : String(v); }
+  if (typeof v === 'number') { const u = unitOf(key, d); return u === '%' ? `${num1(v, 4)}%` : `${num1(v, 4)}${u ? ` ${u}` : ''}`; }   // as entered
+  return String(v);
+}
+// Where an input's figure comes from: the study as loaded, with its page; for a blank box, a typical value, the country's terms or the
+// model's own; or you, with the study's figure beside it.
+function keySource(key, d = state.dep) {
+  const L = d.loaded; const c = comOf(d); const f = F[key] || {};
+  if (key === 'lt') { const dk = myDeck();
+    return state.lt.custom == null ? { k: 'deck', text: dk.label, title: `The ${dk.label} deck’s long-term price: ${dk.desc}` } : { k: 'yours', text: 'Yours', was: `the deck’s ${fmtPrice(dk.flat)}` }; }
+  if (key === 'rateIn') { const r0 = CP[c].rate;
+    return Math.abs(state.rateBy.custom - r0) < 5e-6 ? { k: 'industry', text: 'Industry', title: 'The industry norm, before country risk: 8% real for base metals and lithium, 5% for gold (KPMG, 2014)' } : { k: 'yours', text: 'Yours', was: pct(r0, 1) }; }
+  const v = getPath(d, key); const s0 = L ? getPath(L.d, key) : undefined; const same = !!L && sameIn(v ?? null, s0 ?? null);
+  if (v == null || v === '') {   // a blank box
+    const t = f.typical ? f.typical(d) : null;
+    const src = t ? { k: 'typical', text: 'Typical', title: `Median of ${t.n} ${t.n === 1 ? 'study' : 'studies'}: ${num1(t.median, dpFor(t.median))} ${t.unit}` }
+      : key === 'capex' ? { k: 'typical', text: 'Typical', title: 'Typical capex for the plant’s yearly ore capacity' }
+        : ['royalty', 'tax', 'freeCarry', 'miningTax'].includes(key) ? { k: 'preset', text: 'Preset', title: `${jurisOf(d.juris, c).label}: the country or state’s terms` }
+          : { k: 'default', text: 'Default', title: 'The model’s own figure for a blank box' };
+    if (L && !same) src.was = inText(key, s0, L.d);
+    return src;
+  }
+  if (same) { const pg = (STUDY_PAGES[L.id] || {})[key];
+    return { k: 'study', text: pg ? `Study p${pg}` : 'Study', title: `${L.label}${pg ? `, page ${pg}` : ': the example’s own setting, or worked out from figures on several pages'}` }; }
+  return { k: 'yours', text: 'Yours', was: L ? inText(key, s0, L.d) : null };
+}
+const SRC_CLASS = { study: 'flag-sourced', typical: 'flag-derived', preset: 'flag-derived', yours: 'c-you' };
+function sourceHTML(key, src, label) {
+  const back = src.was != null ? ` <span class="c-ka-was">study ${esc(src.was)}</span> <button type="button" class="link-btn" data-ka-reset="${key}" data-xp-skip aria-label="Reset ${esc(label)} to the study’s ${esc(src.was)}">Reset</button>` : '';
+  return `<span class="pill ${SRC_CLASS[src.k] || ''}"${src.title ? ` title="${esc(src.title)}"` : ''}>${esc(src.text)}</span>${back}`;
+}
+// Every input that now differs from the study as loaded, group by group, then the deck, the long-term price and the rate.
+function studyChanges(d = state.dep) {
+  const L = d.loaded; if (!L) return null;
+  const S = L.d; const c = comOf(d); const out = [];
+  const push = (path, label, sec, now, was) => out.push({ path, label, sec, now, was });
+  for (const sc of SECTIONS) for (const k of [...sc.keys, ...(sc.more ? sc.more.keys : [])]) {
+    if (k === 'RESOURCE') {
+      for (const [p, n] of [['mea', 'Measured'], ['ind', 'Indicated'], ['inf', 'Inferred']]) for (const [q, u] of [['mt', 'Mt'], ['g', CP[c].grade]]) {
+        const path = `${p}.${q}`; const v = getPath(d, path) || null; const w = getPath(S, path) || null;
+        if (!sameIn(v, w)) push(path, `${n} ${q === 'mt' ? 'tonnes' : 'grade'}`, sc.title, v ? `${num1(v, dpFor(v))} ${u}` : 'blank', w ? `${num1(w, dpFor(w))} ${u}` : 'blank');
+      }
+      continue;
+    }
+    if (k === 'SCHED' || k === 'LEGS') {
+      const path = k === 'SCHED' ? 'sched' : 'legs'; const v = d[path] || null; const w = S[path] || null;
+      if (!sameIn(v, w)) {
+        const t = k === 'SCHED' ? (x) => (Array.isArray(x) && x.length ? `${x.length} years, ${num1(sum(x, (r) => (Array.isArray(r) ? r[0] || 0 : 0)), 1)} Mt` : 'none')
+          : (x) => (Array.isArray(x) && x.length ? x.map((l) => `${l.mode} ${num1(l.km || 0, 0)} km`).join(' + ') : 'none');
+        const now = t(v); const was = t(w);
+        push(path, k === 'SCHED' ? 'Year-by-year plan' : 'Haulage legs', sc.title, now === was ? `${now}, edited` : now, was);
+      }
+      continue;
+    }
+    if (['name', 'deck', 'lt', 'rateIn'].includes(k) || !F[k]) continue;
+    const v = getPath(d, k); const w = getPath(S, k);
+    if (!sameIn(v ?? SEL_BLANK[k] ?? null, w ?? SEL_BLANK[k] ?? null)) push(k, F[k].label, sc.title, inText(k, v, d), inText(k, w, S));
+  }
+  if (state.deckBy.custom !== CP[c].deck) push('deck', 'Price deck', 'Price and rate', myDeck().label, (myDecks()[CP[c].deck] || {}).label || CP[c].deck);
+  if (state.lt.custom != null) push('lt', 'Long-term price', 'Price and rate', fmtPrice(state.lt.custom), `the deck’s ${fmtPrice(myDeck().flat)}`);
+  if (Math.abs(state.rateBy.custom - CP[c].rate) > 5e-6) push('rateIn', 'Discount rate', 'Price and rate', pct(state.rateBy.custom, 1), pct(CP[c].rate, 1));
+  return out;
+}
+// One input back to the study as loaded; the deck, long-term price and rate back to the commodity's own.
+function resetPath(path) {
+  const d = state.dep; const c = comOf(d);
+  if (path === 'deck') state.deckBy.custom = CP[c].deck;
+  else if (path === 'lt') state.lt.custom = null;
+  else if (path === 'rateIn') state.rateBy.custom = CP[c].rate;
+  else if (d.loaded) { const w = getPath(d.loaded.d, path); setPath(d, path, w == null ? null : JSON.parse(JSON.stringify(w))); }
+}
+function resetToStudy(path, btn) {
+  const list = btn && btn.closest('.c-chg-l'); const i = list ? [...list.querySelectorAll('[data-ka-reset]')].indexOf(btn) : -1;
+  resetPath(path); state.undo = null; hideToast(); rebuildCustom(); renderAll(true);
+  let f;   // focus stays in the list, on the next change, or on the box just reset
+  if (list) { const bs = document.querySelectorAll('#ka-chg .c-chg-l [data-ka-reset]'); f = bs[Math.min(i, bs.length - 1)] || document.querySelector('#ka-chg > summary'); } else f = document.getElementById(`ka-${path}`);
+  (f || document.getElementById('ka-find')).focus({ preventScroll: true });
+}
+function resetAllToStudy() {
+  const d = state.dep; const L = d.loaded; if (!L) return; const c = comOf(d);
+  state.undo = { dep: JSON.parse(JSON.stringify(d)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom };
+  state.dep = { ...JSON.parse(JSON.stringify(L.d)), loaded: L };
+  state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; state.lt.custom = null;
+  rebuildCustom(); renderAll(true);
+  showToast(`Inputs back to ${esc(L.label)} as loaded; your cases and risk settings stay. <button type="button" class="link-btn" data-undo-load>Undo</button>`);
+  const f = document.getElementById('ka-find'); if (f) f.focus({ preventScroll: true });
+}
+// Find an input: every field on the tab by its name, its group and its note; Enter or a click opens its group at the box.
+let findQ = ''; let findAt = 0;
+function findEntries(d = state.dep) {
+  const out = [];
+  for (const sc of SECTIONS) for (const k of [...sc.keys, ...(sc.more ? sc.more.keys : [])]) {
+    const sec = sc.more && sc.more.keys.includes(k) ? `${sc.title} · ${sc.more.title}` : sc.title;
+    if (k === 'RESOURCE') { out.push({ label: 'Resource: Measured, Indicated and Inferred', sec, target: 'dep-ind-mt', help: 'tonnes grade' }); continue; }
+    if (k === 'SCHED') { out.push({ label: 'Year-by-year plan', sec, target: 'row-SCHED', help: 'schedule production ore grade recovery' }); continue; }
+    if (k === 'LEGS') { if (!isAuD(d)) out.push({ label: 'Concentrate to port: haulage legs', sec, target: 'dep-leg0-km', help: 'truck rail road haul distance rate' }); continue; }
+    const f = F[k]; if (!f || (f.show && !f.show(d))) continue;
+    out.push({ label: f.label, sec, target: `dep-${k}`, help: f.help || '' });
+  }
+  return out;
+}
+function findMatches(q) {
+  const words = String(q).toLowerCase().split(/\s+/).filter(Boolean); if (!words.length) return [];
+  const scored = findEntries().map((e) => {
+    const l = e.label.toLowerCase(); const ls = `${l} ${e.sec.toLowerCase()}`;
+    if (!words.every((w) => `${ls} ${e.help.toLowerCase()}`.includes(w))) return null;
+    return { e, s: (l.startsWith(words[0]) ? 4 : 0) + (words.every((w) => l.includes(w)) ? 2 : 0) + (words.every((w) => ls.includes(w)) ? 1 : 0) };
+  }).filter(Boolean);
+  return scored.sort((x, y) => y.s - x.s).slice(0, 8).map((x) => x.e);
+}
+function findListHTML() {
+  if (!findQ.trim()) return '';
+  const M = findMatches(findQ); if (findAt >= M.length) findAt = 0;
+  if (!M.length) return '<li class="c-find-none" role="option" aria-disabled="true" aria-selected="false" id="ka-o-none">No input by that name</li>';
+  return M.map((e, i) => `<li role="option" id="ka-o-${i}" data-find="${esc(e.target)}" aria-selected="${i === findAt}"${i === findAt ? ' class="on"' : ''}><span>${esc(e.label)}</span><small>${esc(e.sec)}</small></li>`).join('');
+}
+const findLive = () => !!findQ.trim() && findMatches(findQ).length > 0;
+function findSync() {   // the list follows the box as you type
+  const box = document.getElementById('ka-find'); const list = document.getElementById('ka-find-list'); if (!box || !list) return;
+  list.innerHTML = findListHTML(); const open = !!findQ.trim(); list.hidden = !open; box.setAttribute('aria-expanded', String(open));
+  if (findLive()) box.setAttribute('aria-activedescendant', `ka-o-${findAt}`); else box.removeAttribute('aria-activedescendant');
+  const on = document.getElementById(`ka-o-${findAt}`); if (on && findLive()) on.scrollIntoView({ block: 'nearest' });
+}
+function findPick(target) {
+  findQ = ''; findAt = 0; const box = document.getElementById('ka-find'); if (box) box.value = ''; findSync();
+  go(`inputs#${target}`);
+}
+function keysSideHTML(d, L) {
+  const ch = studyChanges(d); const open = !!findQ.trim();
+  const find = `<div class="c-find"><label for="ka-find" class="c-find-l">Find an input</label><div class="c-find-w">
+    <input id="ka-find" class="c-find-i" type="search" role="combobox" aria-autocomplete="list" aria-controls="ka-find-list" aria-expanded="${open}"${findLive() ? ` aria-activedescendant="ka-o-${findAt}"` : ''} autocomplete="off" spellcheck="false" placeholder="Royalty, freight, strip ratio…" value="${esc(findQ)}">
+    <ul class="c-find-list" id="ka-find-list" role="listbox" aria-label="Inputs found"${open ? '' : ' hidden'}>${findListHTML()}</ul></div></div>`;
+  if (!L) return `<div class="c-keys-side">${find}<p class="small muted c-keys-src">Your own project: no study to compare with. Pick a study in the menu at the top for its pages and your changes from it.</p></div>`;
+  const f = cpiFactor(L.year);
+  const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${f !== 1 ? `, its ${L.year} costs at November 2025 prices (×${f.toFixed(3)})` : ''}. Pages are the report’s own.</p>`;
+  const list = ch.length ? `<details class="c-chg" id="ka-chg" data-open-id="ka-chg" ${state.open.has('ka-chg') ? 'open' : ''}><summary><span class="c-chg-c">${ch.length}</span> ${ch.length === 1 ? 'change' : 'changes'} from the study</summary>
+    <ul class="c-chg-l">${ch.map((x) => `<li><span class="c-chg-k">${esc(x.label)}</span><span class="c-chg-v"><b>${esc(x.now)}</b> · study ${esc(x.was)}</span><button type="button" class="link-btn" data-ka-reset="${esc(x.path)}" aria-label="Reset ${esc(x.label)} to the study’s ${esc(x.was)}">Reset</button></li>`).join('')}</ul>
+    ${ch.length > 1 ? '<p class="c-chg-a"><button type="button" class="btn" data-ka-reset-all>Reset all to the study</button></p>' : ''}</details>`
+    : '<p class="c-chg0"><span class="pill flag-sourced">No changes</span> from the study</p>';
+  return `<div class="c-keys-side">${find}${list}${src}</div>`;
+}
+function keyRowHTML(r, d, D) {
+  const fk = SENS_FIELD[r.k] || r.k; const f = F[fk];
+  const live = !!f && !(f.show && !f.show(d)) && r.k !== 'logistics';
+  let name; let now; let src;
+  if (live) {
+    const { control, unit } = fieldControl(fk, d, D, `ka-${fk}`);
+    name = `<label for="ka-${fk}">${esc(f.label)}</label>`;
+    now = `<div class="c-in" data-xp-skip>${control}${unit}</div><span class="c-xpv">${esc(fmtRaw(r.now))} ${esc(r.unit)}</span>`;
+    src = sourceHTML(fk, keySource(fk, d), f.label);
+    const was = { fs: 'L', pfs: 'M' }[d.capexBasis] || 'H'; const lv = (assetById('custom').dialDefaults.capex || {}).level;
+    if (fk === 'capex' && d.capexBasis && d.capexStudy != null && d.capex !== d.capexStudy && lv && lv !== was) src += `<span class="c-ka-note">No longer the study’s estimate, so the Capex risk starts at ${LEVEL_NAME[lv]}, not ${LEVEL_NAME[was]}.</span>`;
+  } else {   // set by several boxes: haulage by its legs and charges, grade and tonnes by the year-by-year plan or the resource
+    const [to, where] = r.k === 'logistics' ? ['sum-logistics', 'Haulage and sales'] : hasSchedD(d) ? ['row-SCHED', 'the year-by-year plan'] : ['sum-deposit', 'the resource'];
+    name = esc(r.label);
+    now = `<span class="c-ka-ro">${esc(fmtRaw(r.now))} <span class="u">${esc(r.unit)}</span></span>`;
+    src = `<span class="c-ka-from">From <button type="button" class="link-btn" data-go="inputs#${to}">${esc(where)}</button></span>`;
+  }
+  const cell = (v, at, l, extra = '') => `<td class="n ${v != null && v < 0 ? 'neg' : ''}" data-${at}="" data-l="${l}"${v != null && isFinite(v) ? ` data-n="${+(v / 1e6).toFixed(3)}"` : ''}>${v == null ? '–' : money(v, { plus: true })}${extra}</td>`;
+  return `<tr data-k="${r.k}"><th scope="row">${name}</th><td class="c-ka-v">${now}</td><td class="c-ka-s">${src}</td>${cell(r.dlo, 'lo', 'If −10%')}${cell(r.dhi, 'hi', r.one ? 'A year later' : 'If +10%', r.one ? ' <span class="u" data-xp-skip>a year later</span>' : '')}</tr>`;
+}
+function keysHTML(d, D) {
+  const an = ANALYSIS.custom; const L = d.loaded;
+  const tip = '<p>The inputs that move value most, biggest first: each moved 10% down and up on its own, with value after risks, as in the DCF tab’s sensitivities (years to construction moves a year later). Change one here or in its group below. The rest are in the groups: type a name in <b>Find an input</b> to go to one.</p><p><b>Source.</b> <b>Study</b>: the loaded study’s figure, with its page in the report; a figure turned into the model’s units, such as a total spread per tonne, cites the page of the figure it comes from. <b>Typical</b>: a blank box, which takes the median of published studies. <b>Preset</b>: the country or state’s fiscal terms. <b>Default</b>: the model’s own figure for a blank box. <b>Yours</b>: a figure you entered, with the study’s beside it and Reset.</p><p>Every change from the study is listed with the search box, each with its own Reset. The ±10% figures keep the risk settings as they are; a capex you change is no longer the study’s estimate, so the Capex risk’s starting setting can rise with it (the row says so).</p>';
+  const ok = an && !an.pending;
+  const head = `<div class="c-ph"><h2 id="keys-t">Key assumptions${info('i-keys', tip, 'About the key assumptions')}</h2>${ok ? xpBtn('keys', 'the key assumptions') : ''}</div>`;
+  const side = keysSideHTML(d, L);
+  if (!ok) return `<section class="panel c-keys" id="keys" aria-labelledby="keys-t">${head}<div class="c-keys-b"><p class="small muted c-keys-m">The inputs that move value most show here once the project can be valued: ${an && an.noResource ? 'enter the resource under Deposit' : `enter ${esc(((an && an.missing) || []).join(', ') || 'the missing inputs')}`}.</p>${side}</div></section>`;
+  const rows = sensNow().rows.slice(0, KEY_N);
+  return `<section class="panel c-keys" id="keys" aria-labelledby="keys-t">${head}<div class="c-keys-b"><div class="c-keys-m">
+    <div class="table-wrap c-ka-w"><table class="cmp c-ka" data-xp-name="Key assumptions"><thead><tr><th scope="col">Input</th><th scope="col">Now</th><th scope="col">Source</th><th scope="col">If −10%</th><th scope="col">If +10%</th></tr></thead><tbody>${rows.map((r) => keyRowHTML(r, d, D)).join('')}</tbody></table></div>
+    <p class="small muted">If −10% and If +10%: the change in value after risks when that input alone moves.</p>${basisLine()}</div>${side}</div></section>`;
 }
 
 // Apply an edited input. Numbers can't go below zero, and percentages stop at 100.
@@ -4248,7 +4533,7 @@ function drawDeal() {
 /* ---------- Sensitivities: each input ±10% on its own; the full view has the rest ---------- */
 let panelSens = null;   // what the panel's tornado draws
 function sensHTML() {
-  panelSens = inputSens(0.1); const more = panelSens.rows.length - 8;
+  panelSens = sensNow(); const more = panelSens.rows.length - 8;
   return `<section class="panel c-panel" id="sens" aria-labelledby="sens-t"><div class="c-ph"><h2 id="sens-t">Sensitivities${info('i-sens', '<p>Value after risks when each input moves 10% down and up on its own, the biggest first: red, value falls; blue, value rises. Years to construction moves by one year, later only.</p><p><b>Full view</b> has every input at ±10, 20 or 50%, any one sensitivity across its whole range, and two drivers at once, each with a table of the figures. The chart button on each risk and case move opens its own chart.</p>', 'About the sensitivities')}</h2><span class="c-ph-a"><button type="button" class="btn c-expand" data-sens-sheet>${ICON_EXPAND}Full view</button>${xpBtn('sens', 'the sensitivities chart')}</span></div>
     <p class="small muted">Each input ±10%, biggest first<span id="sens-more">${more > 0 ? `; ${more} more in the full view` : ''}</span>.</p>${basisLine()}<div class="chart" id="sens-chart"></div></section>`;
 }
@@ -5241,7 +5526,7 @@ function loadPreset(v) {
   if (v === 'blank-gold' || v === 'blank-copper') { switchCommodity(v.slice(6), p[1]); return; }
   const ex = EXAMPLES.find((x) => x.id === v);
   state.undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom };   // one step back
-  state.dep = ex ? toMyDeposit(ex, p[1]) : { ...blankDeposit(), name: 'New lithium deposit' };
+  state.dep = ex ? withStudy(ex, p[1]) : { ...blankDeposit(), name: 'New lithium deposit' };
   { const c = comOf(state.dep); state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; state.lt.custom = null; }   // the commodity's own deck and rate
   for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0;
   rebuildCustom();
@@ -5281,7 +5566,7 @@ function saveSettings() {
 }
 function loadSettings() {
   let o = null; try { o = JSON.parse(localStorage.getItem(SET_STORE)); } catch (e) { /* storage unavailable */ }
-  if (!o || typeof o !== 'object') return;
+  if (!o || typeof o !== 'object') { const c = comOf(state.dep); state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; return; }   // none saved: the project's own commodity's deck and rate
   for (const d of DIALS) { const v = o.levels && o.levels[d.id]; if (LEVELS.includes(v) || (typeof v === 'number' && v >= 0 && v <= 2)) state.levels.custom[d.id] = v; }
   for (const w of WHATIF) { const v = Number(o.whatIf && o.whatIf[w.k]); if (isFinite(v) && v >= w.min && v <= w.max) state.whatIf[w.k] = v; }
   if (myDecks()[o.deck]) state.deckBy.custom = o.deck;
@@ -5978,10 +6263,26 @@ function runChecks() {
       const wt = document.querySelector('#walk table'); const rowsW = wt ? tableRows(wt) : [];
       add('Export: each chart a file of its own, colours written in, with its title, project and basis; a table gives its numbers', clean && rowsW.length === Wd.steps.length + 1 && typeof rowsW[1][2] === 'number',
         `${files.filter(Boolean).length} charts as SVG files; the walk as ${rowsW.length} rows`);
+      // Key assumptions, and the changes from the study
+      const kt = document.querySelector('#keys table.c-ka'); const KS = inputSens(0.1).rows.slice(0, KEY_N); const kr = kt ? [...kt.querySelectorAll('tbody tr')] : [];
+      const near = (el, x) => !!el && (x == null ? !el.dataset.n : Math.abs(Number(el.dataset.n) - x / 1e6) < 2e-3);
+      const kOk = kr.length === KS.length && kr.every((tr, i) => tr.dataset.k === KS[i].k && near(tr.querySelector('[data-lo]'), KS[i].dlo) && near(tr.querySelector('[data-hi]'), KS[i].dhi) && !!tr.querySelector('.pill, .c-ka-from'));
+      add('Key assumptions: the inputs that move value most, biggest first, each with its source and what ±10% is worth', kOk, `${kr.length} rows, first ${KS.length ? KS[0].label : '–'}; the sensitivities’ own figures`);
+      const Ld = state.dep.loaded;
+      if (Ld) {
+        const was = JSON.stringify(getPath(state.dep, 'capex') ?? null);
+        state.dep.capex = 12345; const c1 = studyChanges().find((x) => x.path === 'capex'); const s1 = keySource('capex');
+        resetPath('capex'); const back = sameIn(getPath(state.dep, 'capex') ?? null, getPath(Ld.d, 'capex') ?? null) && !studyChanges().some((x) => x.path === 'capex');
+        state.dep.capex = JSON.parse(was);
+        add('Changes from the study: an edit is listed with the study’s figure, its source says Yours, and Reset puts the study’s back', !!c1 && s1.k === 'yours' && s1.was === c1.was && back, c1 ? `capex ${c1.now}, study ${c1.was}` : 'not listed');
+      } else add('Changes from the study: none to list for a project of your own', studyChanges() === null, 'no study loaded');
     }
     const rowsC = [...document.querySelectorAll('#comps .c-ctab tbody tr')].filter((r) => r.querySelector('[data-cmp-det]'));
     const paired = rowsC.every((r) => { const d = document.getElementById(r.querySelector('[data-cmp-det]').getAttribute('aria-controls')); return !!d && d.classList.contains('c-det') && d.previousElementSibling === r && !r.querySelector('details'); });
     add('Comps: one line a row, its project, basis, sources and notes in a row of their own under it', rowsC.length > 0 && paired, `${rowsC.length} comparables`);
+    const fe = findEntries(); const noBox = fe.filter((x) => !document.getElementById(x.target)).map((x) => x.label); const fm = findMatches('closure');
+    add('Find an input: every input on the tab can be found by its name, and leads to its box', noBox.length === 0 && fm.length > 0 && fm[0].target === 'dep-closure',
+      noBox.length ? `No box for ${noBox.join(', ')}` : `${fe.length} inputs; “closure” finds ${fm.length ? fm[0].label : 'nothing'} first`);
   }
   // Live update: a risk or what-if change redraws the value and the charts
   const snap = () => $('#valuebar').textContent + '|' + $('#tinker').textContent;
@@ -6068,7 +6369,7 @@ function renderAll(silent) {
   const a = assetById('custom'); UCTX = commodityOf(a);
   ANALYSIS.custom = a.derived.resMt > 0 && !a.derived.missing.length ? analyse(a, ctlFor(a)) : { pending: true, missing: a.derived.missing, noResource: !(a.derived.resMt > 0) };
   if (!ANALYSIS.custom.pending) ANALYSIS.custom.be = breakevenPrice(a, ctlFor(a));
-  inputsValue = null;
+  inputsValue = null; sens10 = null;
   hidePop(); INFO.clear();
   mcEnsure();   // the range of outcomes for these inputs: the runs finish after the redraw
   renderTop(); renderInputs(); renderTinker(); drawCharts();
@@ -6126,6 +6427,7 @@ document.addEventListener('submit', (e) => {
 });
 document.addEventListener('input', (e) => {
   const t = e.target; const ds = t.dataset || {};
+  if (t.id === 'ka-find') { findQ = t.value; findAt = 0; findSync(); return; }
   if (t.closest && t.closest('#cf-form')) { syncCompForm(); return; }
   if (t.id === 'sp-text') { clearTimeout(pasteTimer); pasteTimer = setTimeout(schedPreview, 200); return; }
   if (ds.role === 'level-slider') {   // the figure follows the thumb; the model reruns when it settles
@@ -6182,7 +6484,9 @@ document.addEventListener('toggle', (e) => {
   if (d.open) state.open.add(d.dataset.openId); else state.open.delete(d.dataset.openId);
   if (d.open && d.querySelector('.chart')) drawCharts();
 }, true);
+document.addEventListener('mousedown', (e) => { if (e.target.closest && e.target.closest('#ka-find-list li')) e.preventDefault(); });   // the box keeps focus
 document.addEventListener('click', (e) => {
+  const fo = e.target.closest && e.target.closest('[data-find]'); if (fo) { findPick(fo.dataset.find); return; }
   const el = e.target.closest('button, a');
   if (!$('#pop').hidden && !e.target.closest('#pop') && el !== popBtn) hidePop();
   if (!el) return;
@@ -6232,6 +6536,8 @@ document.addEventListener('click', (e) => {
   if (el.hasAttribute('data-mc-price-reset')) { delete state.mc.price[comOf(state.dep)]; saveSettings(); mcEnsure(); renderRange(); $('#mc-vol') && $('#mc-vol').focus(); return; }
   if (el.hasAttribute('data-wi-reset')) { for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0; rebuildCustom(); renderAll(true); return; }
   if (el.hasAttribute('data-undo-load')) { undoLoad(); return; }
+  if (el.dataset.kaReset) { resetToStudy(el.dataset.kaReset, el); return; }
+  if (el.hasAttribute('data-ka-reset-all')) { resetAllToStudy(); return; }
   if (el.hasAttribute('data-sens-sheet')) { openSensSheet(); return; }
   if (el.dataset.export) { const b = el.closest('#pop') ? popBtn : null; hidePop(); exportFile(el.dataset.export); if (b) b.focus(); return; }
   if (el.hasAttribute('data-case-save')) { state.caseForm = true; renderAll(true); const f = document.getElementById('case-name'); if (f) f.focus(); return; }
@@ -6259,6 +6565,12 @@ document.addEventListener('click', (e) => {
   if (el.id === 'sheet-close') closeSheet();
 });
 document.addEventListener('keydown', (e) => {
+  if (e.target && e.target.id === 'ka-find') {   // the search list: arrows move, Enter goes, Escape clears
+    const n = findMatches(findQ).length;
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && n) { e.preventDefault(); findAt = (findAt + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; findSync(); return; }
+    if (e.key === 'Enter') { e.preventDefault(); const M = findMatches(findQ); if (M[findAt]) findPick(M[findAt].target); return; }
+    if (e.key === 'Escape' && findQ) { e.preventDefault(); e.stopPropagation(); findQ = ''; findAt = 0; e.target.value = ''; findSync(); return; }
+  }
   if (e.key === 'Escape' && popBtn) { const b = popBtn; hidePop(); b.focus(); }
   if (e.key === 'Escape' && state.caseForm && e.target && e.target.id === 'case-name') { state.caseForm = false; renderAll(true); const f = document.getElementById('case-save'); if (f) f.focus(); }
   const tab = e.target.closest && e.target.closest('[role="tab"]');   // arrows, Home and End move between the tabs
@@ -6285,6 +6597,7 @@ window.addEventListener('resize', () => {
 $('#sheet').addEventListener('click', (e) => { if (e.target === $('#sheet')) closeSheet(); });
 
 (function start() {
+  attachStudy(state.dep);
   initDeposits();
   loadSettings(); loadCases(); rebuildCustom();
   const h = location.hash.slice(1); if (TABS.includes(h)) state.tab = h;   // a link to a tab opens it
