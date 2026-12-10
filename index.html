@@ -299,7 +299,8 @@ details.c-more[open] > summary { padding-bottom: 6px; }
 .c-fl { font-size: 13.5px; line-height: 1.35; }
 .c-fl .c-i { margin-left: 6px; vertical-align: -3px; }
 .c-in { display: grid; grid-template-columns: minmax(0, 1fr) 62px; align-items: center; gap: 6px; }
-.c-in > select, .c-in > input[type="text"] { grid-column: 1 / -1; }
+.c-in > select, .c-in > input[type="text"], .c-in > input[type="date"] { grid-column: 1 / -1; }
+.c-f > .c-f-note { grid-column: 1 / -1; margin: 2px 0 0; }
 .c-in.c-pay { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
 .c-in.c-pay > select { grid-column: auto; }
 .c-f > .c-lts { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.45; }
@@ -814,7 +815,7 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
     <nav class="c-next c-prev" aria-label="Start again"><button type="button" class="btn c-next-b c-back-b" data-next="inputs"><b>Back to Inputs</b><small>Change an assumption; every tab follows</small><span class="c-next-a" aria-hidden="true">←</span></button></nav></section>
 </main>
 <div class="c-tip" id="tip" role="tooltip" hidden></div>
-<footer class="wrap c-foot">Cash flows discounted to 1 January 2026 · market data and filings to 26 November 2026 · real US$ · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></footer>
+<footer class="wrap c-foot">Cash flows discounted to <span id="foot-asat">1 January 2026</span> · market data and filings to 26 November 2026 · real US$ · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></footer>
 <div class="c-pop" id="pop" role="dialog" aria-label="More information" hidden></div>
 <div class="c-toast" id="toast" role="status" hidden></div>
 
@@ -1718,7 +1719,7 @@ function debtTest(res, plan) {
     unpaid: rows.length && rows[rows.length - 1].year < y0 + n && bal > 1 ? bal : 0 };   // still owed when the mine stops
 }
 // The years a covenant breaks, as ranges: 2029–2031, 2034.
-const yearRuns = (ys) => { const out = []; for (const y of ys) { const l = out[out.length - 1]; if (l && y === l[1] + 1) l[1] = y; else out.push([y, y]); } return out.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', '); };
+const yearRuns = (ys) => { const out = []; for (const y of ys) { const l = out[out.length - 1]; if (l && y === l[1] + 1) l[1] = y; else out.push([y, y]); } return out.map(([a, b]) => (a === b ? `${yearLabel(a)}` : `${yearLabel(a)}–${yearLabel(b)}`)).join(', '); };
 const downsideDeck = (a) => DECKS[commodityOf(a)].downside || firstDeck(commodityOf(a));
 const coverText = (x) => (x == null || !isFinite(x) ? '–' : `${x < 0 ? MINUS : ''}${numFixed(Math.abs(x), 2)}×`);
 // The debt test on the deck and the downside deck, both after risks.
@@ -1737,12 +1738,12 @@ function debtSVG(C, width) {
   const sy = (v) => m.t + (top - Math.max(bot, Math.min(top, v))) / ((top - bot) || 1) * (H - m.t - m.b);
   let g = '';
   for (const t of niceTicks(bot, top, 4)) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(t).toFixed(1)}" y2="${sy(t).toFixed(1)}" class="${t === 0 ? 's-axis' : 's-grid'}"/><text x="${m.l - 6}" y="${(sy(t) + 4).toFixed(1)}" text-anchor="end" font-size="11" class="t-muted">${num1(t, 1)}×</text>`;
-  const nShow = narrow ? 4 : 7; yearsAll.forEach((y, i) => { if (yearsAll.length <= nShow || i % Math.ceil(yearsAll.length / nShow) === 0) g += `<text x="${sx(y).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" class="t-muted">${y}</text>`; });
+  const nShow = narrow ? 4 : 7; yearsAll.forEach((y, i) => { if (yearsAll.length <= nShow || i % Math.ceil(yearsAll.length / nShow) === 0) g += `<text x="${sx(y).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" class="t-muted">${yearLabel(y)}</text>`; });
   g += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(C.plan.min).toFixed(1)}" y2="${sy(C.plan.min).toFixed(1)}" class="s-gold" stroke-width="2" stroke-dasharray="5 4"/><text x="${W - m.r}" y="${(sy(C.plan.min) - 5).toFixed(1)}" text-anchor="end" font-size="11" class="t-ink t-halo">Covenant ${coverText(C.plan.min)}</text>`;
   const line = (T, cls, dash) => { const pts = yearsAll.map((y) => [y, val(T, y)]).filter((p) => p[1] != null); if (!pts.length) return '';
     return `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ')}" fill="none" class="${cls}" stroke-width="2.4"${dash ? ' stroke-dasharray="6 4"' : ''}/>${pts.map((p) => `<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="2.8" class="${p[1] < C.plan.min ? 'f-loss' : cls === 's-after' ? 'f-after' : 'f-down'}"/>`).join('')}`; };
   g += line(C.down, 's-down', true) + line(C.deck, 's-after', false);
-  const desc = `Debt cover by year: ${yearsAll.map((y) => `${y} ${coverText(val(C.deck, y))} on the deck, ${coverText(val(C.down, y))} in the downside`).join('; ')}. Covenant ${coverText(C.plan.min)}.`;
+  const desc = `Debt cover by year: ${yearsAll.map((y) => `${yearLabel(y)} ${coverText(val(C.deck, y))} on the deck, ${coverText(val(C.down, y))} in the downside`).join('; ')}. Covenant ${coverText(C.plan.min)}.`;
   return `<div class="legend"><span><i class="sw sw-after"></i>${esc(myDeck().label)} deck</span><span><i class="sw sw-down"></i>Downside deck${C.down && C.down.closed ? ': the mine does not run' : ''}</span><span><i class="sw sw-cov"></i>Covenant</span></div>
     <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
 }
@@ -1775,7 +1776,7 @@ function profileHTML(a, an) {
       ${D.method !== 'ug' && isFinite(sL.strip) ? row('Strip ratio, w:o', (x) => (isFinite(x.strip) ? num1(x.strip, 1) : '–')) : ''}
       ${row(`${c === 'gold' ? 'Cash cost' : 'C1'}, US$${per}`, (x) => cost(x.c1))}
       ${row(`AISC, US$${per}`, (x) => cost(x.aisc))}
-    </tbody></table><p class="small muted">As planned, before risks: ${ys.length} years of output from ${ys[0].year}${D.hasSched ? `, from the ${D.schedN}-year plan` : ', one grade for the whole life'}.</p></div></div></section>`;
+    </tbody></table><p class="small muted">As planned, before risks: ${ys.length} years of output from ${yearLabel(ys[0].year)}${D.hasSched ? `, from the ${D.schedN}-year plan` : ', one grade for the whole life'}.</p></div></div></section>`;
 }
 function profileSVG(P, width) {
   const W = Math.max(300, width); const narrow = W < 520; const H = narrow ? 210 : 240; const m = { l: 42, r: 40, t: 18, b: 26 };
@@ -1790,8 +1791,8 @@ function profileSVG(P, width) {
   for (const t of gT) g += `<text x="${W - m.r + 6}" y="${(sg(t) + 4).toFixed(1)}" font-size="11" class="t-muted">${num1(t, dpOf(gT))}</text>`;
   ys.forEach((y, i) => { g += `<rect x="${(cx(i) - bw * 0.36).toFixed(1)}" y="${sy(y.out).toFixed(1)}" width="${(bw * 0.72).toFixed(1)}" height="${Math.max(0, sy(0) - sy(y.out)).toFixed(1)}" class="f-prof"/>`; });
   g += `<path d="${ys.map((y, i) => `${i ? 'L' : 'M'}${cx(i).toFixed(1)},${sg(y.grade).toFixed(1)}`).join(' ')}" fill="none" class="s-after" stroke-width="2.2"/>${n <= 30 ? ys.map((y, i) => `<circle cx="${cx(i).toFixed(1)}" cy="${sg(y.grade).toFixed(1)}" r="2.5" class="f-after"/>`).join('') : ''}`;
-  const step = Math.ceil(n / (narrow ? 5 : 10)); ys.forEach((y, i) => { if (i % step === 0) g += `<text x="${cx(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" class="t-muted">${y.year}</text>`; });
-  const desc = `${P.O.label} by year in ${P.O.u}, with head grade in ${P.gu}: ${ys.map((y) => `${y.year} ${num1(y.out, 1)} at ${num1(y.grade, 2)}`).join('; ')}.`;
+  const step = Math.ceil(n / (narrow ? 5 : 10)); ys.forEach((y, i) => { if (i % step === 0) g += `<text x="${cx(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" class="t-muted">${yearLabel(y.year)}</text>`; });
+  const desc = `${P.O.label} by year in ${P.O.u}, with head grade in ${P.gu}: ${ys.map((y) => `${yearLabel(y.year)} ${num1(y.out, 1)} at ${num1(y.grade, 2)}`).join('; ')}.`;
   return `<div class="legend"><span><i class="sw sw-prof"></i>${esc(P.O.label)}, ${P.O.u} (left)</span><span><i class="sw sw-line"></i>Head grade, ${esc(P.gu)} (right)</span></div>
     <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
 }
@@ -1810,14 +1811,14 @@ function debtHTML(a, an) {
     <p><b>Debt cover</b> is the owner’s cash from operations after tax, mining tax, sustaining capex and working capital, divided by that year’s payment. Tax is before any interest deduction, so the cover errs low. A year below the minimum breaks the covenant; lenders would then stop dividends or call for more equity. <b>Loan life cover</b> is the present value of that cash over the repayment years, at the loan’s rate, ÷ the loan at first production.</p>
     <p>Both cases are after risks: on your price deck, and on the Downside deck. Capex overruns in the risk settings fall on equity; the loan stays as planned.</p>`;
   const head = `<div class="c-ph"><h2 id="debt-t">Debt cover${info('i-debt', tip, 'About debt cover')}</h2><button type="button" class="link-btn" data-go="inputs#sum-finance">Financing inputs</button></div>`;
-  const low = (T) => (!T || !T.rows.length ? 'no years to test' : T.closed ? 'not repaid' : `<b>${coverText(T.min)}</b> (${T.minYear})`);
+  const low = (T) => (!T || !T.rows.length ? 'no years to test' : T.closed ? 'not repaid' : `<b>${coverText(T.min)}</b> (${yearLabel(T.minYear)})`);
   if (!C) return `<section class="panel c-panel" id="debt" aria-labelledby="debt-t">${head}<p class="small muted">No loan to test: cash${state.dep.partnerM > 0 ? ' and the partner’s investment' : ''} cover the owner’s capex, or the build is funded by shares alone. Set the debt share under <b>Funding the build</b>.</p></section>`;
   const { plan, deck, down, dk } = C; const k = dealInputs(state.dep);
-  const line = (T, label) => (!T ? `${label}: no years to test.` : T.closed ? `${label}: the mine does not pay to run, so the loan is not repaid.` : `${label}: lowest cover ${coverText(T.min)} in ${T.minYear}${T.breaks.length ? `, below ${coverText(plan.min)} in ${yearRuns(T.breaks)}` : `, above ${coverText(plan.min)} every year`}${T.llcr != null ? `; loan life cover ${coverText(T.llcr)}` : ''}${T.unpaid ? `; ${money(T.unpaid)} still owed when the mine stops` : ''}.`);
+  const line = (T, label) => (!T ? `${label}: no years to test.` : T.closed ? `${label}: the mine does not pay to run, so the loan is not repaid.` : `${label}: lowest cover ${coverText(T.min)} in ${yearLabel(T.minYear)}${T.breaks.length ? `, below ${coverText(plan.min)} in ${yearRuns(T.breaks)}` : `, above ${coverText(plan.min)} every year`}${T.llcr != null ? `; loan life cover ${coverText(T.llcr)}` : ''}${T.unpaid ? `; ${money(T.unpaid)} still owed when the mine stops` : ''}.`);
   const base = deck && deck.rows.length ? deck : down && down.rows.length ? down : null;
   const rows = (base ? base.rows : []).map((x) => { const dn = down && down.rows.find((q) => q.year === x.year);
     const cell = (v, bad) => `<td class="n ${bad ? 'neg' : ''}">${v}</td>`;
-    return `<tr><th scope="row">${x.year}</th>${moneyCell(x.cfads)}${x.grace ? '<td class="n muted">interest added</td>' : `<td class="n">${money(x.service)}</td>`}${cell(x.grace ? '–' : coverText(x.dscr), x.dscr != null && x.dscr < plan.min)}${cell(dn ? coverText(dn.dscr) : '–', dn && dn.dscr != null && dn.dscr < plan.min)}${moneyCell(x.bal)}</tr>`; }).join('');
+    return `<tr><th scope="row">${yearLabel(x.year)}</th>${moneyCell(x.cfads)}${x.grace ? '<td class="n muted">interest added</td>' : `<td class="n">${money(x.service)}</td>`}${cell(x.grace ? '–' : coverText(x.dscr), x.dscr != null && x.dscr < plan.min)}${cell(dn ? coverText(dn.dscr) : '–', dn && dn.dscr != null && dn.dscr < plan.min)}${moneyCell(x.bal)}</tr>`; }).join('');
   const sum = `<summary id="sum-debt"><span class="c-sum-h"><h2 id="debt-t">Debt cover${info('i-debt', tip, 'About debt cover')}</h2><span class="c-sum-l">Loan <b>${money(plan.amount)}</b> · lowest cover ${low(deck)} on the ${esc(myDeck().label)} deck, ${low(down)} on the Downside · covenant ${coverText(plan.min)}</span></span>${xpBtn('debt', 'the debt cover chart and table')}</summary>`;
   return `<details class="panel c-panel c-cash" id="debt" data-open-id="sec-debt" aria-labelledby="debt-t" ${state.open.has('sec-debt') ? 'open' : ''}>${sum}
     <p class="small">Loan ${money(plan.amount)}: ${num1(k.gear * 100, 0)}% of the ${money(fundingGap(a, k))} funding gap, at ${num1(plan.rate * 100, 1)}% real, repaid in ${plan.years} equal payments${base ? ` from ${base.start}${base.peak > plan.amount * 1.005 ? `; with interest added during the build and the first production year, it peaks at ${money(base.peak)}` : ''}` : ''}.</p>
@@ -1992,9 +1993,9 @@ function liAssumptions() {
     { label: 'Tax losses', value: 'Carried forward without limit', note: 'A study’s stated opening losses are used where given (Finniss 2021: US$52.7M).' },
     { label: 'Where the risks start', value: 'Rules such as 5% and 20% Inferred, a 12:1 strip ratio, an 800 km haul and the country risk premium', note: 'A risk the inputs say nothing about starts at Medium; capex taken from the typical value starts at High. Estimates: check them against real outcomes.' },
     { label: 'Most you could pay', value: 'The value after risks: expected cash flows at your real rate plus the country premium', note: 'Not combined with a hurdle, which would count the risks twice.' },
-    { label: 'Escalation', value: 'Costs from studies dated 2024 or earlier are brought to November 2025 prices, just before the 1 January 2026 valuation date, with US CPI-U', note: '2020 ×1.252, 2021 ×1.196, 2023 ×1.064, 2024 ×1.033: each study year’s BLS annual average to the November 2025 index (324.122). A study you load as your project comes to the same prices; prices, freight and by-product credits are not escalated. Studies from 2025 on stay in their own dollars, within about 2%. CPI is a floor: mining costs rose faster (Finniss capex doubled from 2021 to 2025).' },
+    { label: 'Escalation', value: 'Costs from studies dated 2024 or earlier are brought to November 2025 prices, just before 1 January 2026, the default valuation date, with US CPI-U', note: '2020 ×1.252, 2021 ×1.196, 2023 ×1.064, 2024 ×1.033: each study year’s BLS annual average to the November 2025 index (324.122). A study you load as your project comes to the same prices; prices, freight and by-product credits are not escalated. Studies from 2025 on stay in their own dollars, within about 2%. CPI is a floor: mining costs rose faster (Finniss capex doubled from 2021 to 2025).' },
     { label: 'Price received', value: `${t('realisation_discount_pct').median.toFixed(1)}% below the SC6 benchmark`, note: 'Liontown (6.6%) and PLS (1.3%) against the Fastmarkets average, September quarter 2026.' },
-    { label: 'Head-office overhead', value: `US$${t('corporate_overhead_usd_m').median.toFixed(1)}M a year, from 2026 until the mine stops`, note: 'Liontown’s administration and corporate costs (Appendix 5B, September quarter 2026). A small junior spends less. Valued in the bridge from project NPV to equity value, not in the project NPV.' },
+    { label: 'Head-office overhead', value: `US$${t('corporate_overhead_usd_m').median.toFixed(1)}M a year, from the valuation date until the mine stops`, note: 'Liontown’s administration and corporate costs (Appendix 5B, September quarter 2026). A small junior spends less. Valued in the bridge from project NPV to equity value, not in the project NPV.' },
     { label: 'Working capital', value: '30 days of revenue in receivables; inventory 30 and payables 45 days of site costs', note: 'Receivable days are an estimate; inventory and payables follow the Tongon spreadsheet.' },
     { label: 'Funding risk', value: 'Medium: financing costs of 10% of initial capex and six months’ delay. High: 20% and a year', note: 'Estimates. A risk cost inside project NPV after risks, for the chance the build is funded late or dear; it is not debt, and the project stays unlevered. The debt test and the fully funded value a share are separate, under Financing analysis.' },
     { label: 'Pause or close', value: 'Close when the cash margin turns negative and the deck never recovers; otherwise pause loss years', note: 'A paused mine still pays the fixed 40% of site costs.' },
@@ -2009,7 +2010,7 @@ function liAssumptions() {
     { label: 'Tax depreciation', value: 'Units of production', note: 'Whatever is left is deducted in the final year.' },
     { label: 'Mining taxes on profit', value: 'Charged each year on mining profit (EBITDA less tax depreciation) and deducted for income tax', note: 'Flat (Ontario 10%, Nevada 5%), by profit-margin slice (Quebec 16/22/28%; Peru’s regalía, with its 1% of sales floor, and IEM), BC’s 2% then 13% once capital is recovered, or Chile’s Ley 21.591 by tonnes sold, copper share and margin, with its cap. Peru’s workers’ 8% is charged on profit after its regalía and IEM. No loss carry-forward for the mining tax; other exemptions and minimum taxes are not modelled.' },
     { label: 'Income tax holiday', value: 'A preset’s holiday (Côte d’Ivoire: five years) charges no income tax from the year of first production for that many years', note: 'Profits made in the holiday use up tax losses carried from before it, an assumption: the codes do not say. Entering an income tax rate drops the holiday.' },
-    { label: 'Discounting', value: 'Cash flows dated 31 December and discounted from 1 January 2026 by actual days', note: 'As Excel’s XNPV and XIRR do.' },
+    { label: 'Discounting', value: `Cash flows dated ${yearEndText()} each year and discounted from the valuation date, ${asAtText()}, by actual days`, note: 'As Excel’s XNPV and XIRR do. A later or earlier date relabels the years; it does not change the value.' },
     { label: 'Cases', value: 'A case moves the price, capex, operating cost, recovery, grade or start date on top of your inputs, which stay as entered. The base case has no moves; a case you save keeps its name and moves in this browser', note: 'The sensitivities are centred on the case in use, so they show what moves the value from there. The discount rate and the price deck are set in the value bar, not as case moves.' },
     { label: 'Range of outcomes', value: `${num1(MC.runs, 0)} runs, each risk drawn around its setting and the price around the deck`, note: 'A risk’s draws average its setting; its middle four runs in five span one setting either side (Low to High at Medium). Risks are independent of each other and of the price; costs do not follow the price. A run pauses a year that loses more than its fixed costs.' },
     { label: 'Price spread', value: Object.entries(PRICE_RISK).map(([k, p]) => `${CP[k].name.replace(/ \(.*\)$/, '')} ${p.vol}% a year, halving in ${p.half} years`).join('; '), note: 'Fitted to the World Bank Pink Sheet (gold and copper, annual averages 1990–2025) and REQ quarterly spodumene prices (2018–2026); half-lives anchored on the fits and, for gold, Carpantier (2020). Spodumene rests on one boom and bust.' },
@@ -2185,7 +2186,7 @@ function firstProdYears(d, CT = capexTableOf(d)) {
   let last = -1; CT.forEach((r, i) => { if (r.dev > 0) last = i; }); return last + 1;
 }
 // When that is: the month it falls in, counted from the valuation date.
-function fpWhen(fp) { const t = new Date(MODEL.valuationUTC + Math.round(fp * 365.25) * 86400000); return `${MONTHS[t.getUTCMonth()]} ${yearLabel(t.getUTCFullYear())}`; }
+function fpWhen(fp) { const t = new Date(asAtUTC() + Math.round(fp * 365.25) * 86400000); return `${MONTHS[t.getUTCMonth()]} ${t.getUTCFullYear()}`; }
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 // The year-by-year plan: d.sched holds one row per production year, [ore Mt, grade, recovery %, strip ratio, underground share %],
 // with null for a blank cell (it takes the life-of-mine input). Rows without ore are left out; the rest keep their order.
@@ -2550,7 +2551,18 @@ function scaleDeck(deck, f) {
 const keyFor = (a) => (a.id === 'custom' ? 'custom' : commodityOf(a));
 const firstDeck = (c) => Object.values(DECKS[c])[0];
 // Year labels: the model's years from the valuation date.
-const yearOff = () => 0;
+// The valuation date: cash flows are discounted to it, and the model's first year is the year after it. Blank: 1 January 2026.
+// Each model year is labelled by the calendar year it ends in (a year to 28 Sep 2024 is 2024); the engine's own years, and so
+// every value, stay as they are.
+const ASAT_MIN = '2000-01-01'; const ASAT_MAX = '2040-12-31';
+const asAtOk = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && s >= ASAT_MIN && s <= ASAT_MAX && !isNaN(Date.parse(`${s}T00:00:00Z`));
+const asAtUTC = () => (state.dep && asAtOk(state.dep.asAt) ? Date.parse(`${state.dep.asAt}T00:00:00Z`) : MODEL.valuationUTC);
+const asAtSet = () => asAtUTC() !== MODEL.valuationUTC;
+const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const dateText = (t, long) => { const d = new Date(t); return `${d.getUTCDate()} ${(long ? MONTHS_LONG : MONTHS)[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+const asAtText = (long) => dateText(asAtUTC(), long);
+const yearEndText = () => { const d = new Date(asAtUTC() - 86400000); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`; };   // the day before the date comes round
+const yearOff = () => { const d = new Date(asAtUTC()); return d.getUTCFullYear() + (d.getUTCMonth() === 0 && d.getUTCDate() === 1 ? 0 : 1) - MODEL.firstYear; };
 const yearLabel = (y) => y + yearOff();
 // Your own deck: a price for each year from the valuation date, up to 30 years. A blank year takes the year before (blanks at the
 // start, the first price); after the last year, the long-term price if you set one, else the last year's price.
@@ -2788,7 +2800,8 @@ const F = {
   closure: { label: 'Closure', unit: 'US$M', type: 'num', typical: T('closure_usd_m') },
   corporate: { label: 'Head office', unit: 'US$M/yr', type: 'num', typical: () => typicalIn('spodumene', 'corporate_overhead_usd_m'), help: 'The company’s overhead, from 2026 until the mine stops. It is valued in the bridge from project NPV to equity value, not in the project NPV, and counts in AISC. Use 0 if an existing company would run the mine.' },
   wcDays: { label: 'Receivables', unit: 'days', type: 'num', help: 'Days of revenue until buyers pay. Blank: 30. Use 0 for none.' },
-  decisionYears: { label: 'Years to construction', unit: 'yrs', type: 'num', step: 1, show: (d) => !hasCapexD(d), help: 'Whole years from 2026 until construction starts. To start within a year, enter capex by year and set the first production in quarters.' },
+  asAt: { label: 'Valuation date', type: 'date', help: 'Cash flows are discounted to this date and the model’s years run from it, each labelled by the year it ends in. Blank: 1 January 2026. Values do not change with it: it dates them. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026.' },
+  decisionYears: { label: 'Years to construction', unit: 'yrs', type: 'num', step: 1, show: (d) => !hasCapexD(d), help: 'Whole years from the valuation date until construction starts. To start within a year, enter capex by year and set the first production in quarters.' },
   buildYears: { label: 'Build time', type: 'sel', opts: OPT.build, num: true, show: (d) => !hasCapexD(d) },
   ramp: { label: 'Ramp-up', type: 'sel', opts: (d) => (hasSchedD(d) ? [['study', 'As in the year-by-year plan'], OPT.ramp[1]] : OPT.ramp) },
   deck: { label: 'Price deck', type: 'deck' },
@@ -2831,7 +2844,7 @@ const SECTIONS = [
     more: { title: 'Free carry and withholding tax', keys: ['freeCarry', 'wht'], sum: (d, D) => `${pct(D.carry, 0)} · ${num1(d.wht || 0, 0)}%` } },
   { id: 'capital', title: 'Capital', keys: ['capex', 'CAPEX', 'firstProdIn', 'sustaining', 'closure', 'wcDays', 'decisionYears', 'buildYears', 'ramp'],
     sum: (d, D) => (D.hasCT ? `US$${num1(D.capexM, 0)}M by year · first production ${fpWhen(D.build + D.decision)}` : `US$${num1(D.capexM, 0)}M · first production ${yearLabel(D.firstProd)}`) },
-  { id: 'price', title: 'Price and rate', keys: ['deck', 'MYDECK', 'lt', 'LTSOLVE', 'realisation', 'rateIn', 'ownership'], sum: () => `${myDeck().label} · ${pct(state.rateBy.custom, 1)} real` },
+  { id: 'price', title: 'Price and rate', keys: ['asAt', 'deck', 'MYDECK', 'lt', 'LTSOLVE', 'realisation', 'rateIn', 'ownership'], sum: () => `${asAtSet() ? `${asAtText()} · ` : ''}${myDeck().label} · ${pct(state.rateBy.custom, 1)} real` },
   { id: 'deal', title: 'Company and deal', keys: ['buyer', 'stage', 'studyNpv', 'dealCcy', 'dealFx', 'sharePrice', 'sharesM', 'cashM', 'debtM', 'otherM', 'corporate'],
     sum: (d) => { const k = dealInputs(d); return `${d.buyer === 'buyer' ? 'Funded buyer · ' : ''}${k.price > 0 && k.shares > 0 ? `${k.sym}${num1(k.price, 3)}, ${num1(k.shares, 0)}M shares` : 'no share price'}`; } },
   { id: 'offtake', title: 'Offtake', keys: ['offtakeShare', 'offtakeYears', 'offtakeTerms', 'offtakePrice', 'offtakeCap'],
@@ -2884,6 +2897,7 @@ function fieldControl(key, d, D, id = `dep-${key}`) {
   const number = (attrs, value, ph) => `<input id="${id}" ${attrs} type="number" min="0" inputmode="decimal" value="${value}"${ph != null ? ` placeholder="${esc(String(ph))}"` : ''}>`;
   let control;
   if (f.type === 'text') control = `<input id="${id}" data-dep="${key}" data-type="text" type="text" value="${esc(v || '')}">`;
+  else if (f.type === 'date') control = `<input id="${id}" data-dep="${key}" data-type="date" type="date" min="${ASAT_MIN}" max="${ASAT_MAX}" value="${asAtOk(v) ? v : ''}">`;
   else if (f.type === 'bool') control = `<select id="${id}" data-dep="${key}" data-type="bool">${options(OPT.yesno, v ? 'yes' : 'no')}</select>`;
   else if (f.type === 'sel') {
     const cur = Array.isArray(v) ? 'custom' : key === 'stage' && v == null ? stageOf(d) : key === 'buyer' && v == null ? 'junior' : key === 'offtakeTerms' && v == null ? 'floor' : String(v);
@@ -2909,7 +2923,8 @@ function fieldRow(key, d, D) {
   if (key === 'LEGS') return legsRow(d, D);
   const f = F[key]; if (!f || (f.show && !f.show(d))) return '';
   const { control, unit, t, v } = fieldControl(key, d, D);
-  return `<div class="c-f" id="row-${key}"><div class="c-fl"><label for="dep-${key}">${esc(f.label)}</label>${fieldInfo(key, f, d, t, v)}</div><div class="c-in">${control}${unit}</div></div>`;
+  const note = key === 'asAt' && asAtSet() ? `<p class="c-warn c-f-note">Years now run to ${esc(yearEndText())}, the first ${yearLabel(MODEL.firstYear)}. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026: ${state.deckBy.custom === 'mydeck' ? 'your deck is in use; enter' : 'use your own deck below, and enter'} the study’s costs and the exchange rate of the day.</p>` : '';
+  return `<div class="c-f" id="row-${key}"><div class="c-fl"><label for="dep-${key}">${esc(f.label)}</label>${fieldInfo(key, f, d, t, v)}</div><div class="c-in">${control}${unit}</div>${note}</div>`;
 }
 
 function resourceRow(d) {
@@ -3483,6 +3498,7 @@ const unitOf = (key, d) => { const u = (F[key] || {}).unit; return (typeof u ===
 // An input's figure as text, with its unit.
 function inText(key, v, d) {
   const f = F[key] || {}; if (v == null && SEL_BLANK[key]) v = SEL_BLANK[key];
+  if (f.type === 'date') return dateText(asAtOk(v) ? Date.parse(`${v}T00:00:00Z`) : MODEL.valuationUTC);
   if (v == null || v === '') return 'blank';
   if (f.type === 'pct') return `${num1(v * 100, 2)}%`;
   if (f.type === 'bool') return v ? 'Yes' : 'No';
@@ -3678,6 +3694,7 @@ function onDepInput(t) {
   const path = t.dataset.dep; const ty = t.dataset.type; const raw = t.value;
   let v;
   if (ty === 'text') v = raw;
+  else if (ty === 'date') { v = raw === '' ? null : raw; if (v != null && !asAtOk(v)) return; }
   else if (ty === 'bool') v = raw === 'yes';
   else if (ty === 'sel') v = raw === 'custom' ? getPath(state.dep, path) : raw;
   else if (ty === 'numsel') v = raw === 'custom' ? getPath(state.dep, path) : Number(raw);
@@ -3726,7 +3743,7 @@ function basisText() {
   const a = assetById('custom'); const an = ANALYSIS.custom; const r = state.rateBy.custom; const cn = caseNow();
   const risked = an && !an.pending && an.risk.rate - r > 5e-5 ? `; ${pct(an.risk.rate, 1)} risked, with the country premium` : '';
   const kase = cn.id === '' ? 'base case' : `${cn.id === '~' ? 'unsaved case' : `case ${cn.name}`} (${caseMoves(state.whatIf)})`;
-  return `${myDeck().label} deck · ${pct(r, 1)} real, ${nominalText(r)}${risked} · ${kase} · ${num1(a.ownerShare * 100, 1)}% owner’s share · 1 Jan 2026, real US$`;
+  return `${myDeck().label} deck · ${pct(r, 1)} real, ${nominalText(r)}${risked} · ${kase} · ${num1(a.ownerShare * 100, 1)}% owner’s share · ${asAtText()}, real US$`;
 }
 const basisLine = () => `<p class="c-basis">${esc(basisText())}</p>`;
 // Equity NAV a share and P/NAV for a listed company, risked and unrisked, in the currency the shares trade in.
@@ -3774,7 +3791,7 @@ function renderTop() {
   if (an.pending) { morph($('#valuebar'), `<div class="wrap c-vb"><span class="muted c-vb-wait">${an.missing && an.missing.length ? `Enter ${an.missing.length} more input${an.missing.length > 1 ? 's' : ''} to see a value.` : 'Enter the resource to see a value.'}</span>${barControls(true)}</div>`); return; }
   const ps = perShare(an.risk, an.base); const rr = an.risk.rate; const cn = caseNow();
   morph($('#valuebar'), `<div class="wrap c-vb"><div class="c-kpis">
-    <div class="c-kpi c-kpi-main"><span class="k">Risked NAV${info('i-npv', `<p><b>Risked NAV</b> is the project’s NPV after the risk settings: the owner’s share, unlevered and after tax, at ${pct(rr, 1)} real (about ${nominalText(rr)} at ${pct(INFLATION, 0)} inflation; the country premium is in that rate). <b>Unrisked</b> is the same with every risk off. Head office, cash and debt are left out here: the Overview’s bridge adds them to reach equity NAV.</p><p>${esc(myDeck().label)} deck, ${esc(cn.name.toLowerCase())}, cash flows discounted to 1 January 2026, in real US$; share prices and filings run to 26 November 2026.</p>`, 'About risked NAV')}</span><b id="kpi-risk" aria-live="polite">${money(an.risk.npvAttr)}</b><span class="c-delta" id="kpi-delta"></span></div>
+    <div class="c-kpi c-kpi-main"><span class="k">Risked NAV${info('i-npv', `<p><b>Risked NAV</b> is the project’s NPV after the risk settings: the owner’s share, unlevered and after tax, at ${pct(rr, 1)} real (about ${nominalText(rr)} at ${pct(INFLATION, 0)} inflation; the country premium is in that rate). <b>Unrisked</b> is the same with every risk off. Head office, cash and debt are left out here: the Overview’s bridge adds them to reach equity NAV.</p><p>${esc(myDeck().label)} deck, ${esc(cn.name.toLowerCase())}, cash flows discounted to ${asAtText(true)}, in real US$; share prices and filings run to 26 November 2026.</p>`, 'About risked NAV')}</span><b id="kpi-risk" aria-live="polite">${money(an.risk.npvAttr)}</b><span class="c-delta" id="kpi-delta"></span></div>
     <div class="c-kpi"><span class="k">Unrisked</span><b id="kpi-base">${money(an.base.npvAttr)}</b></div>
     ${ps ? `<div class="c-kpi c-kpi-x"><span class="k">NAV/share${info('i-nps', `<p><b>NAV a share</b> is equity NAV after risks (project NAV less head office, plus cash, less debt, plus other assets) over the shares on issue, before any new shares for the build. Unrisked: ${esc(ps.psB)}.</p><p><b>P/NAV</b> is the market cap over that equity NAV: ${esc(ps.pnav)} risked, ${esc(ps.pnavB)} unrisked, at a share price of ${esc(ps.price)}. n/m: equity NAV is below zero.</p>`, 'About NAV a share and P/NAV')}</span><b id="kpi-ps">${ps.ps}</b></div>
     <div class="c-kpi c-kpi-x"><span class="k">P/NAV</span><b id="kpi-pnav">${ps.pnav}</b></div>` : ''}
@@ -3948,7 +3965,7 @@ function casesHTML(a, an) {
     ['IRR, risked', (c) => td(c, esc(irrText(c.R.risk.irr)))],
     ...(listed ? [['NAV a share', (c) => td(c, esc(c.ps.ps))], ['P/NAV', (c) => td(c, esc(c.ps.pnav))]] : []),
     ['Breakeven price', (c) => td(c, esc(beText(c.R.be)))],
-    ['Payback', (c) => td(c, c.C.pay ? String(c.C.pay) : 'not reached')],
+    ['Payback', (c) => td(c, c.C.pay ? String(yearLabel(c.C.pay)) : 'not reached')],
     ['Peak funding', (c) => (c.C.low < 0 ? usd(c, -c.C.low) : td(c, dash))]
   ].map(([l, f, cls]) => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${l}</th>${cols.map(f).join('')}</tr>`).join('');
   // The editor: the six sliders, and saving, updating or deleting a case.
@@ -4012,7 +4029,7 @@ function keyNumbers(a, an) {
     { label: c === 'gold' ? 'Cash cost' : 'C1 cost', value: `${cost(c1)}${per}`, sub: c === 'gold' ? 'mine, plant, site, refining' : c === 'copper' ? 'mine, plant, site, freight, TC/RC' : 'FOB: mine, plant, site, haul to ship', csv: c1.toFixed(c === 'copper' ? 2 : 0), unit: `${UNIT_SOLD[c]}${c === 'spodumene' ? ', FOB' : ''}, before risks` },
     { label: 'AISC', value: `${cost(aisc)}${per}`, sub: 'C1 + royalties, sustaining, head office', csv: aisc.toFixed(c === 'copper' ? 2 : 0), unit: `${UNIT_SOLD[c]}${c === 'spodumene' ? ', FOB' : ''}, before risks` },
     { label: 'Breakeven price', value: be == null ? `over ${fmtPrice(P.beMax, c)}` : fmtPrice(be, c), sub: `flat, risked; long term ${fmtPrice(lt, c)}`, csv: be == null ? '' : be.toFixed(P.priceDp), unit: `${P.price}, flat, real, after risks` },
-    { label: 'Payback', value: payback ? String(payback) : 'not reached', sub: payback ? `year ${payback - an.risk.firstProdYear + 1} of output, risked` : 'risked', csv: payback || '', unit: 'calendar year, undiscounted, after risks' },
+    { label: 'Payback', value: payback ? String(yearLabel(payback)) : 'not reached', sub: payback ? `year ${payback - an.risk.firstProdYear + 1} of output, risked` : 'risked', csv: payback ? yearLabel(payback) : '', unit: `${asAtSet() ? `year to ${yearEndText()}` : 'calendar year'}, undiscounted, after risks` },
     { label: 'NPV ÷ capex', value: `${v < 0 ? MINUS : ''}${num1(Math.abs(v / capex), 2)}×`, sub: 'risked NAV ÷ initial capex', csv: (v / capex).toFixed(2), unit: 'owner’s share of each' },
     { label: 'Resource', ...resRow }
   ];
@@ -4114,7 +4131,7 @@ function dealHTML(a, an) {
   if (v.partner > 0) rows.push(['Strategic partner', money(v.partner), v.listed ? `${num1(v.partnerShares / 1e6, 1)}M new shares at ${k.sym}${num1(k.price * (1 + v.prem), 3)}, ${num1(v.prem * 100, 0)}% above the price` : 'new money that cuts the funding gap']);
   const dc = debtCases(a, an);
   const broke = (T) => T && (T.closed || T.unpaid > 0 || T.breaks.length > 0);
-  if (dc && dc.deck) rows.push(['Debt cover, lowest', dc.deck.closed ? 'not repaid' : `${coverText(dc.deck.min)} in ${dc.deck.minYear}`, `${dc.down ? (dc.down.closed ? 'not repaid on the Downside deck; ' : `${coverText(dc.down.min)} on the Downside deck; `) : ''}covenant ${coverText(dc.plan.min)}${broke(dc.deck) || broke(dc.down) ? ', broken' : ', kept'}`]);
+  if (dc && dc.deck) rows.push(['Debt cover, lowest', dc.deck.closed ? 'not repaid' : `${coverText(dc.deck.min)} in ${yearLabel(dc.deck.minYear)}`, `${dc.down ? (dc.down.closed ? 'not repaid on the Downside deck; ' : `${coverText(dc.down.min)} on the Downside deck; `) : ''}covenant ${coverText(dc.plan.min)}${broke(dc.deck) || broke(dc.down) ? ', broken' : ', kept'}`]);
   if (v.listed) {
     rows.push(['Fully funded NAV, risked', `${usdSh(v.funded)}${local(v.funded)}`, `a share, after ${v.partner > 0 ? 'the partner’s shares and ' : ''}${num1(v.newShares / 1e6, 0)}M new shares at ${num1(k.disc * 100, 0)}% below the price`]);
     mkt.push(['Market cap', money(v.mcap), `${num1(k.shares, 1)}M shares at ${k.sym}${num1(k.price, k.price < 1 ? 3 : 2)}`]);
@@ -5142,6 +5159,7 @@ function inputsUsed(a) {
   const D = a.derived; const d = state.dep; const pick = (list, k) => (list.find((o) => o[0] === k) || [k, k])[1];
   const royalty = (r) => (r.bands ? r.bands.map((b) => `${(b.rate * 100).toFixed(1)}% ${b.upTo ? `to US$${b.upTo}${CP[D.commodity].priceSuffix}` : 'above'}`).join('; ') : (r.rate * 100).toFixed(2));
   return [
+    ['Valuation date', asAtText(true), `years to ${yearEndText()}`],
     ['Jurisdiction', D.juris.label || D.juris.country, ''], ['Mining method', pick(OPT.method, d.method), ''], ['Process route', pick(OPT.route, d.route), ''],
     ['Commodity', CP[D.commodity].name, ''], ...deckUsed(D.commodity),
     ['Resource', D.resMt.toFixed(2), 'Mt'], ['Resource grade', D.resGrade.toFixed(3), pdfText(CP[D.commodity].grade)], ['Inferred share of the plan', (D.inferredShare * 100).toFixed(1), '%'],
@@ -5225,7 +5243,7 @@ function buildCSV() {
   const line = (...cells) => cells.map(q).join(',');
   const m2 = (x) => (x == null || !isFinite(x) ? '' : (x / 1e6).toFixed(2));
   const deck = myDeck();
-  const out = [line('Mining Risk Explorer', d.name || 'Project'), line('Cash flows discounted to 1 January 2026; market data and filings to 26 November 2026; real US$; owner’s share unless stated'), line('Basis', basisText()), ''];
+  const out = [line('Mining Risk Explorer', d.name || 'Project'), line(`Cash flows discounted to ${asAtText(true)}; years to ${yearEndText()}; market data and filings to 26 November 2026; real US$; owner’s share unless stated`), line('Basis', basisText()), ''];
   out.push(line('Result', 'Value', 'Unit'), line('Risked NAV', m2(an.risk.npvAttr), 'US$M'), line('Unrisked NAV', m2(an.base.npvAttr), 'US$M'),
     line('IRR after risks', an.risk.irr == null ? '' : (an.risk.irr * 100).toFixed(1), '%'), line('Discount rate used', (an.risk.rate * 100).toFixed(2), '% real, with country risk'), '');
   out.push(line('Key number', 'Value', 'Unit'), ...keyNumbers(a, an).map((k) => line(k.label, k.csv, k.unit)), '');
@@ -5243,7 +5261,7 @@ function buildCSV() {
     ...BUILDS.map((b) => line(b.mine, COM_SHORT[b.commodity] || b.commodity, b.ccy, b.est, [b.estStage, b.estDate].filter(Boolean).join(' '), b.finalLow != null ? `${b.finalLow}–${b.finalHigh}` : b.final ?? (b.ratio != null ? 'on budget' : ''),
       b.ratio == null ? '' : b.ratio.toFixed(3), b.planned || '', b.actual || '', b.slip ?? '', b.flags.join('; '), [b.estSrc, b.finalSrc, b.actualSrc].filter(Boolean).map((x) => `${x.doc} p${x.page}`).join(', '))), '');
   const dcv = debtCases(a, an);
-  if (dcv && dcv.deck && dcv.deck.rows.length) out.push(line('Debt cover (owner’s share, after risks)', ...dcv.deck.rows.map((x) => x.year)),
+  if (dcv && dcv.deck && dcv.deck.rows.length) out.push(line('Debt cover (owner’s share, after risks)', ...dcv.deck.rows.map((x) => yearLabel(x.year))),
     line('Cash for debt, deck', ...(dcv.deck ? dcv.deck.rows.map((x) => m2(x.cfads)) : [])), line('Payment, deck', ...(dcv.deck ? dcv.deck.rows.map((x) => m2(x.service)) : [])),
     line('Cover, deck (×)', ...dcv.deck.rows.map((x) => (x.dscr == null ? '' : x.dscr.toFixed(2)))), line('Cover, Downside deck (×)', ...dcv.deck.rows.map((x) => { const q = dcv.down && dcv.down.rows.find((r) => r.year === x.year); return q && q.dscr != null ? q.dscr.toFixed(2) : (dcv.down && dcv.down.closed ? 'not run' : ''); })),
     line('Debt left, deck', ...(dcv.deck ? dcv.deck.rows.map((x) => m2(x.bal)) : [])), line('Loan (US$M)', m2(dcv.plan.amount)), line('Minimum cover (×)', dcv.plan.min), '');
@@ -5268,7 +5286,7 @@ function buildCSV() {
   const after = state.tableMode === 'risk'; const ys = (after ? an.risk : an.base).years;
   const fmt = (v, kind) => (v == null || !isFinite(v) ? '' : kind === 'q0' ? Math.round(v) : kind === 'q1' ? v.toFixed(1) : kind === 'q3' ? v.toFixed(3) : kind === 'q2' ? v.toFixed(D.commodity === 'copper' ? 3 : 0) : v.toFixed(2));
   const row = (label, f) => line(label, ...ys.map(f));
-  out.push(line(`Annual cash flow, ${after ? 'after' : 'before'} risks (US$M, 100%, unless stated)`, ...ys.map((y) => (y.release ? `${y.year} (working capital back)` : y.year))),
+  out.push(line(`Annual cash flow, ${after ? 'after' : 'before'} risks (US$M, 100%, unless stated)`, ...ys.map((y) => (y.release ? `${yearLabel(y.year)} (working capital back)` : yearLabel(y.year)))),
     ...CASH_LINES.map(([label, f, kind]) => row(cashLabel(label, D.commodity), (y) => fmt(f(y), kind))),
     row('EBITDA', (y) => m2(y.ebitda)), row('Capex', (y) => m2(-y.capex)), row('Development capex', (y) => m2(-(y.development || 0))), row('Expansion capex', (y) => m2(-(y.growth || 0))), row('Sustaining capex', (y) => m2(-(y.sustaining || 0))), row('Tax', (y) => m2(-y.tax)),
     row('Mining tax on profit', (y) => m2(-(y.miningTax || 0))), row('Working capital', (y) => m2(-y.dWC)), row('Closure', (y) => m2(-y.closure)), row('Free cash flow', (y) => m2(y.fcf)),
@@ -5326,13 +5344,13 @@ function xlsxPack(sheets) {
 // One cash-flow sheet; returns the sheet and the cells the summary points at.
 function cashSheet(name, r, rateCell) {
   const ys = r.years; const n = ys.length; const c0 = 2; const last = xcol(c0 + n - 1); const span = (row) => `${xcol(c0)}${row}:${last}${row}`;
-  const serial = (y) => (Date.UTC(y.release ? y.year : y.year, 11, 31) - Date.UTC(1899, 11, 30)) / 86400000;
+  const serial = (y) => (Date.UTC(y.year, 11, 31) - MODEL.valuationUTC + asAtUTC() - Date.UTC(1899, 11, 30)) / 86400000;   // the same days from the valuation date
   const rows = [
     [{ v: `${name} (US$M, 100% of the project unless stated)`, s: 1 }],
     ['Lines come from the model. Totals, the owner’s share, discounting, NPV and IRR are formulas: change the rates on the Summary sheet and they recalculate.'],
-    [{ v: 'Year', s: 1 }, { v: 'Total', s: 1 }, ...ys.map((y) => ({ v: y.release ? `${y.year} WC back` : y.year, s: 1 }))],
+    [{ v: 'Year', s: 1 }, { v: 'Total', s: 1 }, ...ys.map((y) => ({ v: y.release ? `${yearLabel(y.year)} WC back` : yearLabel(y.year), s: 1 }))],
     ['Cash flow date', '', ...ys.map((y) => ({ v: serial(y), s: 5 }))],
-    ['Years from 1 Jan 2026', '', ...ys.map((_, i) => ({ f: `(${xcol(c0 + i)}4-DATE(2026,1,1))/365`, s: 4 }))]
+    [`Years from ${asAtText()}`, '', ...ys.map((_, i) => { const a = new Date(asAtUTC()); return { f: `(${xcol(c0 + i)}4-DATE(${a.getUTCFullYear()},${a.getUTCMonth() + 1},${a.getUTCDate()}))/365`, s: 4 }; })]
   ];
   const style = { q3: 7, q1: 2, q0: 8, q2: commodityOf(assetById('custom')) === 'copper' ? 4 : 8, m: 9 };
   const first = rows.length + 1;
@@ -5366,7 +5384,7 @@ function buildXLSX() {
   const X = extraTables(a, an);
   const S = [
     [{ v: `Mining Risk Explorer: ${state.dep.name || 'Project'}`, s: 1 }],
-    ['Cash flows discounted to 1 January 2026; market data and filings to 26 November 2026; real US$; owner’s share unless stated. The rates below drive both cash-flow sheets.'],
+    [`Cash flows discounted to ${asAtText(true)}; market data and filings to 26 November 2026; real US$; owner’s share unless stated. The rates below drive both cash-flow sheets.`],
     [],
     ['Discount rate after risks (real, with country risk)', { v: an.risk.rate, s: 3 }],
     ['Discount rate before risks (real)', { v: an.base.rate, s: 3 }],
@@ -5413,7 +5431,7 @@ function buildXLSX() {
       const dn = (y) => { const x = C.down && C.down.rows.find((q) => q.year === y); return x && x.dscr != null ? { v: x.dscr, s: 9 } : ''; };
       return [{ name: 'Debt', widths: [10, 16, 14, 14, 16, 16, 16], rows: [[{ v: `Loan US$${num1(C.plan.amount / 1e6, 1)}M at ${num1(C.plan.rate * 100, 1)}% real over ${C.plan.years} years; minimum cover ${C.plan.min}×. Owner’s share, after risks.`, s: 1 }], [],
         [{ v: 'Year', s: 1 }, { v: 'Cash for debt (US$M)', s: 1 }, { v: 'Interest', s: 1 }, { v: 'Principal', s: 1 }, { v: 'Cover', s: 1 }, { v: 'Cover, downside', s: 1 }, { v: 'Debt left (US$M)', s: 1 }],
-        ...T.rows.map((x) => [{ v: x.year, s: 0 }, { v: x.cfads / 1e6, s: 9 }, { v: x.interest / 1e6, s: 9 }, { v: x.principal / 1e6, s: 9 }, x.dscr == null ? '' : { v: x.dscr, s: 9 }, dn(x.year), { v: x.bal / 1e6, s: 9 }])] }]; })()),
+        ...T.rows.map((x) => [{ v: yearLabel(x.year), s: 0 }, { v: x.cfads / 1e6, s: 9 }, { v: x.interest / 1e6, s: 9 }, { v: x.principal / 1e6, s: 9 }, x.dscr == null ? '' : { v: x.dscr, s: 9 }, dn(x.year), { v: x.bal / 1e6, s: 9 }])] }]; })()),
     ...(BUILDS.length ? [{ name: 'Builds', widths: [20, 9, 7, 13, 18, 16, 12, 14, 13, 10, 60, 30], rows: [[{ v: 'Build', s: 1 }, { v: 'Metal', s: 1 }, { v: 'Currency', s: 1 }, { v: 'Estimate (M)', s: 1 }, { v: 'Estimate basis', s: 1 }, { v: 'Final or latest (M)', s: 1 }, { v: 'Final ÷ estimate', s: 1 }, { v: 'Planned first production', s: 1 }, { v: 'Actual', s: 1 }, { v: 'Months late', s: 1 }, { v: 'Notes', s: 1 }, { v: 'Sources', s: 1 }],
       ...BUILDS.map((b) => [b.mine, COM_SHORT[b.commodity] || b.commodity, b.ccy, { v: b.est, s: 2 }, [b.estStage, b.estDate].filter(Boolean).join(' '), b.finalLow != null ? `${b.finalLow}–${b.finalHigh}` : b.final != null ? { v: b.final, s: 2 } : (b.ratio != null ? 'on budget' : ''),
         b.ratio == null ? '' : { v: b.ratio, s: 9 }, b.planned || '', b.actual || '', b.slip == null ? '' : { v: b.slip, s: 0 }, b.flags.join('; '), [b.estSrc, b.finalSrc, b.actualSrc].filter(Boolean).map((x) => `${x.doc} p${x.page}`).join(', ')]),
@@ -5476,8 +5494,8 @@ function buildPDF() {
   if (dv.listed) lines.push(`Market cap ${usd(dv.mcap)} (${num1(k.shares, 1)}M shares at ${shareMoney(k.price, k.sym)}); P/NAV ${dv.pnavRisk == null ? 'n/m' : dv.pnavRisk.toFixed(2) + '×'} risked, ${dv.pnavBase == null ? 'n/m' : dv.pnavBase.toFixed(2) + '×'} unrisked; fully funded NAV ${shareMoney(dv.funded, 'US$')} a share, risked.`);
   { const s = ltSolveNow(); const r = s && s.res; if (r && r.lt != null) lines.push(`${s.t.own ? `The price you pay, ${usd(s.t.v)}${s.t.what ? ` (${s.t.what})` : ''},` : `The market cap, ${usd(s.t.v)},`} needs a long-term price of ${fmtPrice(r.lt)} for equity value after risks to match it; ${ltNowText(r, comOf(state.dep))}.`); }
   const dcp = debtCases(a, an);
-  if (dcp && dcp.deck) { const dn = dcp.down; const dnText = !dn ? '' : dn.closed ? '; on the Downside deck the mine does not pay to run, so the loan is not repaid' : `, ${coverText(dn.min)} (${dn.minYear}) on the Downside deck${dn.breaks.length ? `, below the covenant in ${yearRuns(dn.breaks)}` : ''}`;
-    lines.push(`Loan ${usd(dcp.plan.amount)} at ${num1(dcp.plan.rate * 100, 1)}% real over ${dcp.plan.years} years: ${dcp.deck.closed ? 'not repaid on the deck' : `lowest debt cover ${coverText(dcp.deck.min)} (${dcp.deck.minYear}) on the deck${dcp.deck.breaks.length ? `, below the ${coverText(dcp.plan.min)} covenant in ${yearRuns(dcp.deck.breaks)}` : ` against a ${coverText(dcp.plan.min)} covenant`}`}${dnText}.`); }
+  if (dcp && dcp.deck) { const dn = dcp.down; const dnText = !dn ? '' : dn.closed ? '; on the Downside deck the mine does not pay to run, so the loan is not repaid' : `, ${coverText(dn.min)} (${yearLabel(dn.minYear)}) on the Downside deck${dn.breaks.length ? `, below the covenant in ${yearRuns(dn.breaks)}` : ''}`;
+    lines.push(`Loan ${usd(dcp.plan.amount)} at ${num1(dcp.plan.rate * 100, 1)}% real over ${dcp.plan.years} years: ${dcp.deck.closed ? 'not repaid on the deck' : `lowest debt cover ${coverText(dcp.deck.min)} (${yearLabel(dcp.deck.minYear)}) on the deck${dcp.deck.breaks.length ? `, below the ${coverText(dcp.plan.min)} covenant in ${yearRuns(dcp.deck.breaks)}` : ` against a ${coverText(dcp.plan.min)} covenant`}`}${dnText}.`); }
   if (dv.partner > 0) lines.push(`Strategic partner: ${usd(dv.partner)}${dv.listed ? ` for ${num1(dv.partnerShares / 1e6, 1)}M shares, ${num1(dv.prem * 100, 0)}% above the price` : ''}.`);
   for (const l of lines) para(l, 8.4);
   // football field
@@ -5584,7 +5602,7 @@ function curveSVG(pts, width, o = {}) {
 function cashHTML(a, an) {
   const mode = (k, t) => `<input type="radio" name="tablemode" id="tm-${k}" value="${k}" data-role="tablemode" ${state.tableMode === k ? 'checked' : ''}><label for="tm-${k}">${t}</label>`;
   const C = cashData(an); cashChart = C;
-  const line = `Owner’s cash, ${C.risked ? 'risked' : 'unrisked'}: ${C.low < 0 ? `<span>peak funding <b>${money(-C.low)}</b>${C.lowYear ? ` (${C.lowYear})` : ''}</span> · ` : ''}<span>payback <b>${C.pay || 'not reached'}</b></span> · <span>total <b>${money(C.total)}</b></span>`;
+  const line = `Owner’s cash, ${C.risked ? 'risked' : 'unrisked'}: ${C.low < 0 ? `<span>peak funding <b>${money(-C.low)}</b>${C.lowYear ? ` (${yearLabel(C.lowYear)})` : ''}</span> · ` : ''}<span>payback <b>${C.pay ? yearLabel(C.pay) : 'not reached'}</b></span> · <span>total <b>${money(C.total)}</b></span>`;
   return `<details class="panel c-panel c-cash" id="cash" data-open-id="sec-cash" aria-labelledby="cash-t" ${state.open.has('sec-cash') ? 'open' : ''}><summary id="sum-cash"><span class="c-sum-h"><h2 id="cash-t">Annual cash flow</h2><span class="c-sum-l">${line}</span></span>${xpBtn('cash', 'the cash flow chart and table')}</summary>
     <fieldset class="seg"><legend class="sr-only">Which case</legend>${mode('risk', 'Risked')}${mode('base', 'Unrisked')}</fieldset>
     ${basisLine()}<div class="chart" id="cash-chart"></div>${cashTable(a, state.tableMode === 'risk' ? an.risk : an.base)}</details>`;
@@ -5774,12 +5792,12 @@ function cashSVG(C, width) {
   g += `<path d="${ys.map((y, i) => `${i ? 'L' : 'M'}${cx(i).toFixed(1)},${sy(y.cum).toFixed(1)}`).join(' ')}" fill="none" class="s-after" stroke-width="2.2"/>`;
   const pi = ys.findIndex((y) => y.year === C.pay && !y.release);
   if (pi >= 0) {
-    const x = cx(pi); const yv = sy(ys[pi].cum); const t = `Payback ${C.pay}`; const left = x - 6 - textW(t, 11.5) >= m.l + 4; const yt = m.t + 2;
+    const x = cx(pi); const yv = sy(ys[pi].cum); const t = `Payback ${yearLabel(C.pay)}`; const left = x - 6 - textW(t, 11.5) >= m.l + 4; const yt = m.t + 2;
     g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${(yt + 4).toFixed(1)}" y2="${(yv - 5).toFixed(1)}" class="s-axis" stroke-dasharray="2 2"/>`;
     g += `<circle cx="${x.toFixed(1)}" cy="${yv.toFixed(1)}" r="4.5" class="f-after"/><text x="${(left ? x - 6 : x + 6).toFixed(1)}" y="${(yt + 8).toFixed(1)}" text-anchor="${left ? 'end' : 'start'}" font-size="11.5" class="t-ink t-halo">${esc(t)}</text>`;
   }
-  const step = Math.ceil(n / (narrow ? 5 : 10)); ys.forEach((y, i) => { if (i % step === 0) g += `<text x="${cx(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" class="t-muted">${y.year}</text>`; });
-  const desc = `Owner’s free cash flow by year, ${C.risked ? 'risked' : 'unrisked'}, and its running total: ${ys.map((y) => `${y.year} ${money(y.v)}`).join('; ')}. ${C.pay ? `Payback ${C.pay}.` : 'No payback.'}`;
+  const step = Math.ceil(n / (narrow ? 5 : 10)); ys.forEach((y, i) => { if (i % step === 0) g += `<text x="${cx(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" class="t-muted">${yearLabel(y.year)}</text>`; });
+  const desc = `Owner’s free cash flow by year, ${C.risked ? 'risked' : 'unrisked'}, and its running total: ${ys.map((y) => `${yearLabel(y.year)} ${money(y.v)}`).join('; ')}. ${C.pay ? `Payback ${yearLabel(C.pay)}.` : 'No payback.'}`;
   return `<div class="legend"><span><i class="sw sw-ok"></i>Cash in</span><span><i class="sw sw-down"></i>Cash out</span><span><i class="sw sw-line"></i>Running total</span></div>
     <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
 }
@@ -6238,13 +6256,13 @@ function niceTicks(lo, hi, n) {
 
 function cashTable(a, r) {
   const ys = r.years;
-  const cols = ys.map((y) => `<th scope="col">${y.year}${y.release ? '<br><span class="muted">WC release</span>' : ''}</th>`).join('');
+  const cols = ys.map((y) => `<th scope="col">${yearLabel(y.year)}${y.release ? '<br><span class="muted">WC release</span>' : ''}</th>`).join('');
   const row = (label, f, cls = '', total = null) => `<tr class="${cls}"><th scope="row">${label}</th>${ys.map((y) => `<td>${f(y)}</td>`).join('')}<td>${total == null ? '' : total}</td></tr>`;
   const flow = (k) => (y) => mnum(y[k]);
   const neg = (k) => (y) => mnum(-y[k]);
   const tot = (k, s = 1) => mnum(s * sum(ys, (y) => y[k]));
   return `<div class="table-wrap"><table data-xp-name="Annual cash flow" data-xp-unit="US$M unless stated">
-    <thead><tr><th scope="col">US$M unless stated</th>${cols}<th scope="col">Total</th></tr></thead>
+    <thead><tr><th scope="col">${asAtSet() ? `Years to ${esc(yearEndText())}; US$M unless stated` : 'US$M unless stated'}</th>${cols}<th scope="col">Total</th></tr></thead>
     <tbody>
       ${row('Ore scheduled (Mt)', (y) => y.release ? '' : y.ore.toFixed(2), '', sum(ys, (y) => y.ore).toFixed(2))}
       ${row('Ore milled after stoppages (Mt)', (y) => y.release ? '' : y.milled.toFixed(2), '', sum(ys, (y) => y.milled).toFixed(2))}
@@ -6773,6 +6791,21 @@ function runChecks() {
       add('Years to construction are whole years: 0.25 counts as 0 and 0.5 as 1, never a project with no output', yv.every((v) => isFinite(v) && v !== 0) && Math.abs(yv[1] - yv[0]) < 1 && Math.abs(yv[2] - yv[3]) < 1, yv.map((v) => money(v)).join(', '));
     }
   }
+  group = 'Valuation date';
+  {
+    const A = assetById('custom');
+    if (A.derived.resMt > 0 && !A.derived.missing.length) {
+      const keep = state.dep.asAt; const v0 = valueWith(state.whatIf, false, true); const fp0 = fpWhen(1.5);
+      state.dep.asAt = '2023-09-29'; const v1 = valueWith(state.whatIf, false, true);
+      const lab = [yearOff(), yearLabel(MODEL.firstYear), yearEndText(), fpWhen(1.5), asAtText()];
+      add('A valuation date relabels the years and dates first production, and leaves the value alone', Math.abs(v1.npvAttr - v0.npvAttr) < 1 && lab[0] === -2 && lab[1] === 2024 && lab[2] === '28 Sep' && lab[3] === 'Mar 2025' && fp0 === 'Jul 2027',
+        `${money(v0.npvAttr)} and ${money(v1.npvAttr)}; at 29 Sep 2023 the first year is ${lab[1]}, years to ${lab[2]}, 1.5 years on is ${lab[3]} (from 1 Jan 2026: ${fp0})`);
+      state.dep.asAt = '2025-12-31'; const e1 = [yearLabel(MODEL.firstYear), yearEndText()]; state.dep.asAt = '2026-01-02'; const e2 = [yearLabel(MODEL.firstYear), yearEndText()];
+      state.dep.asAt = 'nonsense'; const e3 = [yearLabel(MODEL.firstYear), asAtText()];
+      add('Each year is labelled by the year it ends in; a bad date is ignored', e1[0] === 2026 && e1[1] === '30 Dec' && e2[0] === 2027 && e2[1] === '1 Jan' && e3[0] === 2026 && e3[1] === '1 Jan 2026', `31 Dec 2025: ${e1.join(', ')}; 2 Jan 2026: ${e2.join(', ')}; bad: ${e3.join(', ')}`);
+      state.dep.asAt = keep;
+    }
+  }
   group = 'The long-term price a price needs';
   {
     const A = assetById('custom');
@@ -6860,7 +6893,7 @@ function runChecks() {
     state.cases = cases0; for (const w of WHATIF) state.whatIf[w.k] = wi0[w.k] || 0;
     add('Cases: no moves is the base case, moves that match a saved case are that case, anything else is unsaved', c0.id === '' && c1.id === 'cchk' && c2.id === '~' && /price −10%/.test(m1) && /capex \+15%/.test(m1), `${c0.name} · ${c1.name} (${m1}) · ${c2.name}`);
     const bt = basisText();
-    add('The basis line names the deck, the real rate, the case, the share and the date', bt.startsWith(`${myDeck().label} deck · ${pct(state.rateBy.custom, 1)} real`) && bt.includes(caseNow().id === '' ? ' · base case · ' : ' case ') && /owner’s share · 1 Jan 2026, real US\$$/.test(bt), bt);
+    add('The basis line names the deck, the real rate, the case, the share and the date', bt.startsWith(`${myDeck().label} deck · ${pct(state.rateBy.custom, 1)} real`) && bt.includes(caseNow().id === '' ? ' · base case · ' : ' case ') && bt.endsWith(`owner’s share · ${asAtText()}, real US$`), bt);
     const si = sensItems();
     add('The sensitivity picker lists every case move, input and risk under its heading; the rate is not a case move', si.every((x) => SENS_GROUPS.includes(x.group)) && si.filter((x) => x.group === 'Case moves').length === WHATIF.length && !WHATIF.some((w) => w.k === 'rate'),
       SENS_GROUPS.map((g) => `${g} ${si.filter((x) => x.group === g).length}`).join(', '));
@@ -7046,6 +7079,7 @@ function renderAll(silent) {
   mcEnsure();   // the range of outcomes for these inputs: the runs finish after the redraw
   renderTop(); renderInputs(); renderTinker(); drawCharts();
   syncBar(); saveSettings();
+  { const fa = document.getElementById('foot-asat'); if (fa && fa.textContent !== asAtText(true)) fa.textContent = asAtText(true); }
   if (active && !silent) { const el = document.getElementById(active); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); }
 }
 
