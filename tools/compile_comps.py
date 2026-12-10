@@ -1,8 +1,9 @@
 """Compile the benchmarking data behind the Comps tab: listed developers (trading peers), takeovers, and deals priced
 per unit of resource. Read from data/research (web-search results, November 2026; each figure keeps the URL and quote
 the search returned, not a page read), from data/research/filings (facts read from the deal documents and company
-filings, each with its page) and, for the Alta Copper and SolGold deals, from *What Drives Mining Project Value*
-(Ren and Patel, Nov 2026). Writes data/comps.json. Run: python3 -I tools/compile_comps.py
+filings, each with its page), from data/research/comps_web_dec2026.json (twelve rows and one replacement from company
+releases, filings and press coverage, December 2026, each with its sources) and, for the Alta Copper and SolGold deals,
+from *What Drives Mining Project Value* (Ren and Patel, Nov 2026). Writes data/comps.json. Run: python3 -I tools/compile_comps.py
 
 Definitions, as in the research files:
   EV  = market cap - cash + debt, in US$ at the FX the research used
@@ -43,8 +44,8 @@ def add(**r):
     d = r.get('date')
     r['date'] = d if d and re.fullmatch(r'\d{4}(-\d{2}){0,2}', d) else None
     for k in ('ev', 'nav', 'pnav', 'perUnit', 'studyPrice'):
-        if r.get(k) is not None:
-            r[k] = round(r[k], 4 if k in ('pnav', 'perUnit') else 1)
+        if r.get(k) is not None:   # copper decks are quoted to the cent a pound (US$3.68/lb), so their price keeps two places
+            r[k] = round(r[k], 4 if k in ('pnav', 'perUnit') else 2 if k == 'studyPrice' and r['commodity'] == 'copper' else 1)
     recs.append(r)
 
 
@@ -431,6 +432,22 @@ FILING_URLS = {link(d['url']) for d in DOCS.values() if d['url']}
 for x in recs:
     if any(s.get('url') in FILING_URLS for s in x.get('src') or []):
         x['checked'] = 'filings'
+
+# ---------- Web search, December 2026 (data/research/comps_web_dec2026.json) ----------
+# Five gold, three copper and one lithium takeover, and three copper deals per pound, collected on 9 Dec 2026, already in the
+# page's shape: EV and NAV in US$M at the FX each note states, P/NAV = EV / the target's share of the study NPV, copper per unit
+# in US$/lb. Each figure is the arithmetic of the inputs its note gives. None was read from the filings here, so they come after
+# the marking above and none is marked checked. New World's row is replaced in place: Kinterra's winning A$0.067 cash, in place
+# of the A$0.05 Central Asia Metals had agreed.
+wd = json.load(open(R + 'comps_web_dec2026.json', encoding='utf-8'))
+for x in wd['replace']:
+    i = next(i for i, r in enumerate(recs) if r['id'] == x['id'])
+    add(**{k: v for k, v in x['row'].items() if k != 'checked'})
+    recs[i] = recs.pop()
+clash = {r['id'] for r in recs} & {r['id'] for r in wd['add']}
+assert not clash, f'already in the list: {clash}'
+for x in wd['add']:
+    add(**{k: v for k, v in x.items() if k != 'checked'})
 
 out = {'about': __doc__.strip(), 'fx': FX, 'records': recs, 'experts': experts}
 json.dump(out, open('data/comps.json', 'w'), indent=1, ensure_ascii=False)

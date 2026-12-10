@@ -1,5 +1,5 @@
 {
- "about": "Compile the benchmarking data behind the Comps tab: listed developers (trading peers), takeovers, and deals priced\nper unit of resource. Read from data/research (web-search results, November 2026; each figure keeps the URL and quote\nthe search returned, not a page read), from data/research/filings (facts read from the deal documents and company\nfilings, each with its page) and, for the Alta Copper and SolGold deals, from *What Drives Mining Project Value*\n(Ren and Patel, Nov 2026). Writes data/comps.json. Run: python3 -I tools/compile_comps.py\n\nDefinitions, as in the research files:\n  EV  = market cap - cash + debt, in US$ at the FX the research used\n  NAV = the study's post-tax NPV x the company's ownership, in US$, at the study's own price deck and discount rate\n  P/NAV = EV / NAV (takeovers: the offer's EV, or its equity value where stated, / NAV)\n  per unit = deal value / contained resource (lithium: t LCE; copper: lb copper equivalent; gold: oz)\nRecords with defaultIn false stay in the table but out of the ranges until you tick them, each with its reason.",
+ "about": "Compile the benchmarking data behind the Comps tab: listed developers (trading peers), takeovers, and deals priced\nper unit of resource. Read from data/research (web-search results, November 2026; each figure keeps the URL and quote\nthe search returned, not a page read), from data/research/filings (facts read from the deal documents and company\nfilings, each with its page), from data/research/comps_web_dec2026.json (twelve rows and one replacement from company\nreleases, filings and press coverage, December 2026, each with its sources) and, for the Alta Copper and SolGold deals,\nfrom *What Drives Mining Project Value* (Ren and Patel, Nov 2026). Writes data/comps.json. Run: python3 -I tools/compile_comps.py\n\nDefinitions, as in the research files:\n  EV  = market cap - cash + debt, in US$ at the FX the research used\n  NAV = the study's post-tax NPV x the company's ownership, in US$, at the study's own price deck and discount rate\n  P/NAV = EV / NAV (takeovers: the offer's EV, or its equity value where stated, / NAV)\n  per unit = deal value / contained resource (lithium: t LCE; copper: lb copper equivalent; gold: oz)\nRecords with defaultIn false stay in the table but out of the ranges until you tick them, each with its reason.",
  "fx": {
   "AUD": 0.663113,
   "CAD": 0.7026,
@@ -591,7 +591,7 @@
    "ev": 241.2,
    "nav": 2776.0,
    "pnav": 0.0869,
-   "studyPrice": 3.7,
+   "studyPrice": 3.68,
    "studyPriceText": "US$3.68/lb",
    "studyRate": 8,
    "note": "EV CAD 343.3M (market cap less cash plus debt), x 0.7026; NAV US$2,776M x 100% ownership",
@@ -623,7 +623,7 @@
    "ev": 48.6,
    "nav": 168.0,
    "pnav": 0.2891,
-   "studyPrice": 4.0,
+   "studyPrice": 4.02,
    "studyPriceText": "US$4.02/lb",
    "studyRate": 8,
    "note": "EV CAD 69.1M (market cap less cash plus debt), x 0.7026; NAV US$168M x 100% ownership",
@@ -746,7 +746,7 @@
    "ev": 1200.0,
    "nav": 3200.0,
    "pnav": 0.375,
-   "studyPrice": 3.9,
+   "studyPrice": 3.85,
    "studyRate": 8,
    "note": "Scheme effective 4 Mar 2026 at 28p a share",
    "src": [
@@ -768,32 +768,38 @@
    "commodity": "copper",
    "kind": "takeover",
    "name": "New World Resources",
-   "acquirer": "Central Asia Metals",
+   "short": "NWC",
+   "acquirer": "Kinterra Capital",
    "ticker": "ASX: NWC",
    "project": "Antler",
    "country": "United States",
    "stage": "pfs",
-   "stageText": "PFS",
-   "date": "2025-05",
-   "ev": 119.0,
+   "date": "2025-07-21",
+   "ev": 159.3,
    "nav": 498.0,
-   "pnav": 0.239,
-   "studyPrice": null,
+   "pnav": 0.3198,
    "studyRate": 7,
-   "note": "Agreed at A$0.05 a share (announced May 2025)",
+   "defaultIn": true,
+   "note": "Kinterra won a bidding war with Central Asia Metals at A$0.067 cash (CAML had agreed A$0.05 in May 2025, raised to A$0.065 and declined to match; it took a A$2.4M break fee). 3,789M fully diluted shares (3,573M shares, 158M options and 58M rights at 30 Jun 2025) at A$0.067 is A$254M, less A$10.0M cash: A$244M, over the Antler PFS (Jul 2024) post-tax NPV7 of US$498M. A$1 = US$0.653, approximate. Replaces the CAML row at A$0.05",
    "src": [
     {
-     "what": "Deal",
-     "url": "https://www.investegate.co.uk/announcement/rns/central-asia-metals--caml/proposed-acquisition-of-new-world-resources-/8888759"
+     "what": "Kinterra wins; CAML withdraws (MINING.COM, 22 Jul 2025)",
+     "url": "https://www.mining.com/new-world-backing-kinterra-takeover-as-caml-drops-out/"
     },
     {
-     "what": "NPV",
-     "url": "https://www.globalminingreview.com/mining/23052025/caml-to-acquire-new-world-resources/"
+     "what": "NWC quarterly (Jun 2025): cash A$10.0M; shares, options, rights",
+     "url": "https://announcements.asx.com.au/asxpdf/20250729/pdf/06m7n96bj5t3yc.pdf"
+    },
+    {
+     "what": "Target's statement: A$0.067 cash (25 Jul 2025)",
+     "url": "https://announcements.asx.com.au/asxpdf/20250725/pdf/06m4blvmp332wn.pdf"
+    },
+    {
+     "what": "Antler PFS NPV7 US$498M (Northern Miner, Jul 2025)",
+     "url": "https://northernminer.com/news/copper-ma-sees-kinterra-buy-new-world/1003880818/"
     }
    ],
-   "defaultIn": true,
-   "outReason": "",
-   "short": "NWC"
+   "outReason": ""
   },
   {
    "id": "cu-tk-alta",
@@ -1962,6 +1968,426 @@
    "outReason": "",
    "short": "A11",
    "checked": "filings"
+  },
+  {
+   "id": "au-tk-deg",
+   "commodity": "gold",
+   "kind": "takeover",
+   "name": "De Grey Mining",
+   "short": "DEG",
+   "acquirer": "Northern Star Resources",
+   "ticker": "ASX: DEG",
+   "project": "Hemi",
+   "country": "Australia",
+   "stage": "fs",
+   "date": "2024-12-02",
+   "ev": 2707.6,
+   "nav": 1882.1,
+   "pnav": 1.4386,
+   "studyPrice": 1752.3,
+   "studyPriceText": "A$2,700/oz",
+   "studyRate": 5,
+   "defaultIn": true,
+   "note": "0.119 Northern Star shares a share, A$2.08 at announcement: about A$5.0B equity, less A$828M cash at 30 Sep 2024 and no drawn debt, over the Sep 2023 DFS post-tax NPV5 of A$2.9B at A$2,700/oz (De Grey's Sep 2024 quarterly put spot near A$3,950/oz). Scheme implemented 5 May 2025. US$ at A$1 = US$0.649, the rate in the deal coverage (A$2.08 = US$1.35)",
+   "src": [
+    {
+     "what": "Deal terms (E&MJ, Dec 2024)",
+     "url": "https://www.e-mj.com/news/australia-and-oceania/northern-star-to-acquire-de-grey-and-the-hemi-project/"
+    },
+    {
+     "what": "De Grey quarterly (Sep 2024): cash A$828M; NPV5 A$2.9B at A$2,700/oz",
+     "url": "https://announcements.asx.com.au/asxpdf/20241017/pdf/0696kb5nvfzvq8.pdf"
+    },
+    {
+     "what": "Hemi DFS (28 Sep 2023)",
+     "url": "https://minedocs.com/28/Hemi-FS-09282023.pdf"
+    },
+    {
+     "what": "Completion (Northern Star, Hemi page)",
+     "url": "https://www.nsrltd.com/our-assets/hemi-development-project/"
+    }
+   ],
+   "outReason": ""
+  },
+  {
+   "id": "au-tk-osk",
+   "commodity": "gold",
+   "kind": "takeover",
+   "name": "Osisko Mining",
+   "short": "OSK",
+   "acquirer": "Gold Fields",
+   "ticker": "TSX: OSK",
+   "project": "Windfall (50%)",
+   "country": "Canada",
+   "stage": "fs",
+   "date": "2024-08-12",
+   "ev": 1080.0,
+   "nav": 437.8,
+   "pnav": 2.4667,
+   "studyPrice": 1600,
+   "studyPriceText": "US$1,600/oz, C$1.30/US$",
+   "studyRate": 5,
+   "defaultIn": true,
+   "note": "C$4.90 cash: C$2.16B fully diluted equity; EV C$1.48B (US$1.08B) as Gold Fields states it, net of cash, securities, in-the-money proceeds and the C$300M deferred payment Gold Fields owed Osisko. Over Osisko's 50% of the Windfall FS (Nov 2022) after-tax NPV5 of C$1.2B at US$1,600/oz and C$1.30/US$. Bought out by its 50% JV partner, exploration district included; completed Q4 2024",
+   "src": [
+    {
+     "what": "Deal: equity C$2.16B, EV C$1.48B (Gold Fields, 12 Aug 2024)",
+     "url": "https://www.newswire.ca/news-releases/gold-fields-acquires-osisko-mining-consolidating-ownership-of-the-windfall-project-and-surrounding-exploration-district-859039153.html"
+    },
+    {
+     "what": "Windfall FS results (28 Nov 2022)",
+     "url": "https://www.globenewswire.com/news-release/2022/11/28/2563547/0/en/osisko-mining-delivers-positive-feasibility-study-for-windfall.html"
+    },
+    {
+     "what": "FS filing: base case US$1,600/oz, US$1 = C$1.30",
+     "url": "https://www.globenewswire.com/news-release/2023/01/10/2586082/0/en/Osisko-Mining-Files-Feasibility-Study-for-Windfall.html"
+    },
+    {
+     "what": "NPV at a 5% rate (Osisko Gold Royalties MD&A)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1627272/000106299323008101/exhibit99-3.htm"
+    }
+   ],
+   "outReason": ""
+  },
+  {
+   "id": "au-tk-sbb",
+   "commodity": "gold",
+   "kind": "takeover",
+   "name": "Sabina Gold & Silver",
+   "short": "SBB",
+   "acquirer": "B2Gold",
+   "ticker": "TSX: SBB",
+   "project": "Back River (Goose)",
+   "country": "Canada",
+   "stage": "build",
+   "date": "2023-02-13",
+   "ev": 834.9,
+   "nav": 821.7,
+   "pnav": 1.0161,
+   "studyPrice": 1600,
+   "studyPriceText": "US$1,600/oz, C$1.31/US$",
+   "studyRate": 5,
+   "defaultIn": true,
+   "note": "0.3867 B2Gold shares a share, C$1.87 fully diluted: about C$1.1B equity, less C$65.8M cash and short-term investments at 31 Dec 2022, plus the US$62.3M of Wheaton stream deposit drawn by then (about C$83M, a claim ahead of shareholders), over the Feb 2021 Goose UFS post-tax NPV5 of C$1.1B (US$860M) at US$1,600/oz and C$1.31/US$. Construction decision Sep 2022, so Building. Without the stream deposit 0.94x. Orion's US$300M of debt and prepay came after the stream in the drawdown order, so they are taken as undrawn. Completed Apr 2023. C$1 = US$0.747, approximate",
+   "src": [
+    {
+     "what": "Deal: C$1.87 a share, C$1.1B (B2Gold, 13 Feb 2023)",
+     "url": "https://www.miningnorth.com/news/b2gold-corp-announces-acquisition-of-sabina-gold-silver-corp/"
+    },
+    {
+     "what": "Sabina 2022 results: cash C$65.8M; Wheaton draws US$62.3M",
+     "url": "https://www.globenewswire.com/news-release/2023/04/01/2639112/0/en/Sabina-Gold-Silver-Announces-Financial-Results-for-the-Year-Ended-December-31-2022.html"
+    },
+    {
+     "what": "Goose UFS (24 Feb 2021): NPV5 C$1.1B at US$1,600/oz",
+     "url": "https://www.globenewswire.com/news-release/2021/02/24/2181920/0/en/Sabina-Gold-Silver-Announces-Updated-Feasibility-Study-on-Goose-Property-at-the-Back-River-Gold-District-Nunavut.html"
+    }
+   ],
+   "outReason": ""
+  },
+  {
+   "id": "au-tk-vgz",
+   "commodity": "gold",
+   "kind": "takeover",
+   "name": "Vista Gold",
+   "short": "VGZ",
+   "acquirer": "Artemis Gold",
+   "ticker": "NYSE American: VGZ",
+   "project": "Mt Todd",
+   "country": "Australia",
+   "stage": "fs",
+   "date": "2026-09-21",
+   "ev": 377.5,
+   "nav": 1060.0,
+   "pnav": 0.3561,
+   "studyPrice": 2500,
+   "studyPriceText": "US$2,500/oz",
+   "studyRate": 5,
+   "defaultIn": true,
+   "note": "0.0966 Artemis shares a share, US$2.83: about US$427M on 150.6M fully diluted shares, less US$49.5M cash at 30 Jun 2026 and no debt, over the Mt Todd 15,000 t/d FS (Jul 2025) after-tax NPV5 of US$1,060M at US$2,500/oz (headline US$1.1B). All shares; closing expected Jan 2027",
+   "src": [
+    {
+     "what": "Deal: 0.0966 Artemis shares, about US$427M (Skillings, Sep 2026)",
+     "url": "https://www.skillings.net/gold-mining-news-2026-artemis-buys-vista-in-427m-deal/"
+    },
+    {
+     "what": "Vista 10-Q (30 Jun 2026): cash US$49.5M, no debt, NPV5 US$1,060M",
+     "url": "https://www.sec.gov/Archives/edgar/data/783324/000078332426000036/vgz-20260630x10q.htm"
+    },
+    {
+     "what": "Vista presentation (Sep 2026): 150.6M fully diluted shares",
+     "url": "https://www.vistagold.com/images/pdf/presentation/2026/Vista_Gold_Investor_Presentation_September_2026_WEBSITE_090726_AC.pdf"
+    }
+   ],
+   "outReason": ""
+  },
+  {
+   "id": "au-tk-orr",
+   "commodity": "gold",
+   "kind": "takeover",
+   "name": "OreCorp",
+   "short": "ORR",
+   "acquirer": "Perseus Mining",
+   "ticker": "ASX: ORR",
+   "project": "Nyanzaga",
+   "country": "Tanzania",
+   "stage": "fs",
+   "date": "2024-01-22",
+   "ev": 155.0,
+   "nav": 519.1,
+   "pnav": 0.2986,
+   "studyPrice": 1750,
+   "studyPriceText": "US$1,750/oz",
+   "studyRate": 5,
+   "defaultIn": true,
+   "note": "A$0.55 cash on 469.4M shares: about A$258M, less net cash of about A$23M (late 2023, from a market note: check OreCorp's Dec 2023 quarterly), over OreCorp's 84% of the Nyanzaga DFS (Aug 2022) post-tax NPV5 of US$618M at US$1,750/oz, stated on a 100% basis (Tanzania holds a 16% free carry). Outbid Silvercorp; Perseus already held 19.9%; completed Apr 2024. A$1 = US$0.6597, the offer release's rate",
+   "src": [
+    {
+     "what": "Perseus offer: A$0.55, about A$258M (22 Jan 2024)",
+     "url": "https://www.globenewswire.com/news-release/2024/1/22/2812645/0/en/perseus-mining-announces-intention-to-make-takeover-bid-for-orecorp-ltd.html"
+    },
+    {
+     "what": "Offer notes: 469,408,892 shares; A$1 = US$0.6597",
+     "url": "https://www.listcorp.com/asx/orr/orecorp-limited/news/pru-perseus-announces-intention-to-make-takeover-bid-for-o-2984535.html"
+    },
+    {
+     "what": "Nyanzaga DFS (22 Aug 2022): NPV5 US$618M at US$1,750/oz",
+     "url": "https://perseusmining.com/wp-content/uploads/2024/04/Nyanzaga-DFS-Delivers-Robust-Results.pdf"
+    },
+    {
+     "what": "DFS presentation: metrics on a 100% project basis",
+     "url": "https://announcements.asx.com.au/asxpdf/20220822/pdf/45d316btf57srv.pdf"
+    },
+    {
+     "what": "Net cash about A$23M (market note, Dec 2023): to verify",
+     "url": "https://www.specialsituationinvestments.com/2023/12/quick-pitch-orecorp-orrax/"
+    }
+   ],
+   "outReason": ""
+  },
+  {
+   "id": "cu-tk-jose",
+   "commodity": "copper",
+   "kind": "takeover",
+   "name": "Josemaria Resources",
+   "short": "JOSE",
+   "acquirer": "Lundin Mining",
+   "ticker": "TSX: JOSE",
+   "project": "Josemaria",
+   "country": "Argentina",
+   "stage": "fs",
+   "date": "2021-12-20",
+   "ev": 485.0,
+   "nav": 1530.0,
+   "pnav": 0.317,
+   "studyPrice": 3.0,
+   "studyPriceText": "US$3.00/lb Cu, US$1,500/oz Au",
+   "studyRate": 8,
+   "defaultIn": true,
+   "note": "C$1.60 a share (cash or 0.1487 Lundin shares, cash capped at 30%): C$625M (US$485M) fully diluted. Cash C$11.0M against a working-capital deficit of C$0.1M at 30 Sep 2021, so no net cash is taken off. Over the Oct 2020 FS after-tax NPV8 of US$1.53B at US$3.00/lb Cu and US$1,500/oz Au. Completed Apr 2022; the project is now Stage 1 of Vicuña",
+   "src": [
+    {
+     "what": "Deal: C$625M (US$485M) (Lundin Mining, 20 Dec 2021)",
+     "url": "https://www.lundinmining.com/news/lundin-mining-to-acquire-josemaria-resources-meaningfully-increasing-copper-and-gold-growth-profile"
+    },
+    {
+     "what": "Josemaria FS (19 Oct 2020): NPV8 US$1.53B",
+     "url": "https://www.newswire.ca/news-releases/josemaria-resources-announces-positive-feasibility-study-showcasing-a-conventional-robust-and-rapid-pay-back-open-pit-copper-gold-project-813904503.html"
+    },
+    {
+     "what": "Q3 2021 results: cash C$11.0M, working capital -C$0.1M",
+     "url": "https://www.newswire.ca/news-releases/josemaria-reports-third-quarter-2021-results-815829625.html"
+    }
+   ],
+   "outReason": ""
+  },
+  {
+   "id": "cu-tk-ascu",
+   "commodity": "copper",
+   "kind": "takeover",
+   "name": "Arizona Sonoran Copper",
+   "short": "ASCU",
+   "acquirer": "Hudbay Minerals",
+   "ticker": "TSX: ASCU",
+   "project": "Cactus",
+   "country": "United States",
+   "stage": "pfs",
+   "date": "2026-03-02",
+   "ev": 1425.9,
+   "nav": 2300.0,
+   "pnav": 0.6199,
+   "studyPrice": 4.25,
+   "studyPriceText": "US$4.25/lb Cu",
+   "studyRate": 8,
+   "defaultIn": true,
+   "note": "0.242 Hudbay shares a share, C$9.35: US$1,480M equity. Hudbay states EV net of its 9.99% stake as US$1,278M, which implies net cash of about US$54M, so EV for 100% is about US$1,426M. Over the Cactus PFS (Oct 2025) after-tax NPV8 of US$2.30B at US$4.25/lb Cu. Heap leach and SX-EW cathode, a route the page's model does not price; the multiple still compares like for like. Completed 24 Jun 2026",
+   "src": [
+    {
+     "what": "Deal: US$1,480M equity, EV net of stake US$1,278M (Hudbay, 2 Mar 2026)",
+     "url": "https://hudbayminerals.com/investors/press-releases/press-release-details/2026/Hudbay-to-Acquire-Arizona-Sonoran-Creating-the-Third-Largest-Copper-District-in-North-America/default.aspx"
+    },
+    {
+     "what": "Completion (Hudbay, 24 Jun 2026)",
+     "url": "https://hudbayminerals.com/investors/press-releases/press-release-details/2026/Hudbay-Completes-Acquisition-of-Arizona-Sonoran-to-Create-the-Third-Largest-Copper-District-in-North-America/default.aspx"
+    },
+    {
+     "what": "Cactus PFS technical report: NPV8 US$2.30B at US$4.25/lb",
+     "url": "https://www.businesswire.com/news/home/20251118049406/en/Arizona-Sonoran-Cactus-Project-PFS-Technical-Report-Reporting-Post-Tax-NPV8-of-US$2.30-Billion-and-IRR-of-22.8-is-now-Filed"
+    }
+   ],
+   "outReason": ""
+  },
+  {
+   "id": "cu-tk-cw30",
+   "commodity": "copper",
+   "kind": "takeover",
+   "name": "Copper World (30%)",
+   "short": "CW 30%",
+   "acquirer": "Mitsubishi Corporation",
+   "ticker": "NYSE: HBM",
+   "project": "Copper World",
+   "country": "United States",
+   "stage": "pfs",
+   "date": "2025-08-14",
+   "ev": 600.0,
+   "nav": 330.0,
+   "pnav": 1.8182,
+   "studyPrice": 3.75,
+   "studyPriceText": "US$3.75/lb Cu",
+   "studyRate": 8,
+   "defaultIn": false,
+   "outReason": "A 30% project stake with offtake rights and a development contribution, not a takeover of a company: shown for reference",
+   "note": "Mitsubishi paid US$600M for 30% of Copper World: US$420M for the equity and a US$180M development contribution to the build. Over 30% of the Phase I PFS (Sep 2023) after-tax NPV8 of US$1.1B at US$3.75/lb, US$330M; 1.27x on the US$420M alone. The Oct 2026 DFS came after the deal",
+   "src": [
+    {
+     "what": "US$600M for 30% (Hudbay DFS and FID release, 21 Oct 2026)",
+     "url": "https://hudbayminerals.com/investors/press-releases/press-release-details/2026/Hudbay-and-Mitsubishi-Approve-Copper-World-Project-Construction-Advancing-Next-Major-U-S--Copper-Mine-Towards-First-Production-in-2029/default.aspx"
+    },
+    {
+     "what": "Split: US$420M equity plus US$180M development contribution",
+     "url": "https://discoveryalert.com/news/copper-world-arizona-hudbay-mitsubishi-fid-october-2026/"
+    },
+    {
+     "what": "Phase I PFS (8 Sep 2023): NPV8 US$1.1B at US$3.75/lb",
+     "url": "https://www.globenewswire.com/news-release/2023/09/08/2739939/0/en/hudbay-de-risks-copper-world-phase-i-with-enhanced-pre-feasibility-study.html"
+    }
+   ]
+  },
+  {
+   "id": "li-tk-lrs",
+   "commodity": "spodumene",
+   "kind": "takeover",
+   "name": "Latin Resources",
+   "short": "LRS",
+   "acquirer": "Pilbara Minerals",
+   "ticker": "ASX: LRS",
+   "project": "Salinas (Colina)",
+   "country": "Brazil",
+   "stage": "scoping",
+   "date": "2024-08-15",
+   "ev": 387.1,
+   "nav": 2379.6,
+   "pnav": 0.1627,
+   "studyPriceText": "US$1,699/t SC5.5 (weighted), A$1 = US$0.70",
+   "studyRate": 8,
+   "defaultIn": true,
+   "note": "0.07 Pilbara Minerals shares a share, A$0.20 at A$2.85: about 205.5M new shares for all shares, rights and options, A$586M (headline A$560M), over the Colina PEA (Sep 2023) after-tax NPV8 of A$3.6B (US$2.5B at the PEA's A$0.70). Latin's cash not taken off (not checked). The PEA rested on a 45.2 Mt resource; by the deal it was 77.7 Mt, so on a study of the larger deposit the multiple would be lower. A$1 = US$0.661, approximate",
+   "src": [
+    {
+     "what": "Deal: 0.07 PLS shares; about 205.5M new shares (PLS, 15 Aug 2024)",
+     "url": "https://announcements.asx.com.au/asxpdf/20240815/pdf/066mpcs6zd41jz.pdf"
+    },
+    {
+     "what": "Colina PEA (28 Sep 2023): NPV8 A$3.6B (US$2.5B)",
+     "url": "https://www.listcorp.com/asx/lrs/latin-resources-limited/news/robust-results-for-colina-lithium-project-pea-2931820.html"
+    },
+    {
+     "what": "PEA price deck US$1,699/t SC5.5, A$0.70 (Latin quarterly, Oct 2023)",
+     "url": "https://www.listcorp.com/asx/lrs/latin-resources-limited/news/quarterly-activities-appendix-5b-cash-flow-report-2948946.html"
+    }
+   ],
+   "outReason": ""
+  },
+  {
+   "id": "cu-dl-nwc",
+   "commodity": "copper",
+   "kind": "deal",
+   "name": "New World Resources",
+   "short": "NWC",
+   "acquirer": "Kinterra Capital",
+   "project": "Antler (11.4 Mt)",
+   "country": "United States",
+   "stage": "pfs",
+   "date": "2025-07-21",
+   "ev": 159.3,
+   "perUnit": 0.1546,
+   "defaultIn": true,
+   "note": "Kinterra's EV of A$244M (US$159M) over 11.4 Mt at 4.1% CuEq, the resource behind the 2024 PFS (467 kt CuEq): EV over contained copper equivalent, as the other copper deals. A May 2025 resource update exists: check it before relying on the per-pound figure",
+   "src": [
+    {
+     "what": "Resource 11.4 Mt at 4.1% CuEq (MINING.COM, 22 Jul 2025)",
+     "url": "https://www.mining.com/new-world-backing-kinterra-takeover-as-caml-drops-out/"
+    },
+    {
+     "what": "NWC quarterly (Jun 2025): cash and share count",
+     "url": "https://announcements.asx.com.au/asxpdf/20250729/pdf/06m7n96bj5t3yc.pdf"
+    }
+   ],
+   "outReason": ""
+  },
+  {
+   "id": "cu-dl-ascu",
+   "commodity": "copper",
+   "kind": "deal",
+   "name": "Arizona Sonoran Copper",
+   "short": "ASCU",
+   "acquirer": "Hudbay Minerals",
+   "project": "Cactus (11 Blb Cu)",
+   "country": "United States",
+   "stage": "pfs",
+   "date": "2026-03-02",
+   "ev": 1425.9,
+   "perUnit": 0.1296,
+   "defaultIn": true,
+   "note": "EV of about US$1,426M for 100% over about 11 billion lb (5.0 Mt) of contained copper in the Measured and Indicated resource, as the company headlined its updated Cactus estimate. Copper only; heap leach and SX-EW. Check the Inferred tonnage and add it if the other copper rows include Inferred",
+   "src": [
+    {
+     "what": "Deal (Hudbay, 2 Mar 2026)",
+     "url": "https://hudbayminerals.com/investors/press-releases/press-release-details/2026/Hudbay-to-Acquire-Arizona-Sonoran-Creating-the-Third-Largest-Copper-District-in-North-America/default.aspx"
+    },
+    {
+     "what": "Cactus PFS release, which links the 11 Blb resource update (20 Oct 2025)",
+     "url": "https://www.nasdaq.com/press-release/arizona-sonoran-pre-feasibility-study-delivers-exceptional-results-cactus-project"
+    }
+   ],
+   "outReason": ""
+  },
+  {
+   "id": "cu-dl-cw30",
+   "commodity": "copper",
+   "kind": "deal",
+   "name": "Copper World (30%)",
+   "short": "CW 30%",
+   "acquirer": "Mitsubishi Corporation",
+   "project": "Copper World (1.2 Bt M&I)",
+   "country": "United States",
+   "stage": "pfs",
+   "date": "2025-08-14",
+   "ev": 600.0,
+   "perUnit": 0.18,
+   "defaultIn": false,
+   "outReason": "A 30% project stake with offtake rights and a development contribution: shown for reference",
+   "note": "US$600M for 30% over 30% of the Measured and Indicated resource of 1.2 Bt at 0.42% Cu inclusive of reserves (5.04 Mt Cu at 100%), per the 2023 PFS",
+   "src": [
+    {
+     "what": "US$600M for 30% (Hudbay, 21 Oct 2026)",
+     "url": "https://hudbayminerals.com/investors/press-releases/press-release-details/2026/Hudbay-and-Mitsubishi-Approve-Copper-World-Project-Construction-Advancing-Next-Major-U-S--Copper-Mine-Towards-First-Production-in-2029/default.aspx"
+    },
+    {
+     "what": "M&I 1.2 Bt at 0.42% Cu (2023 PFS release)",
+     "url": "https://www.globenewswire.com/news-release/2023/09/08/2739939/0/en/hudbay-de-risks-copper-world-phase-i-with-enhanced-pre-feasibility-study.html"
+    }
+   ]
   }
  ],
  "experts": [
