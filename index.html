@@ -2165,6 +2165,23 @@ function unitsPerTOre(c, grade, recovery, concGrade, payability) {
   return grade / 100 * (recovery / 100) / (concGrade / 100);
 }
 
+// How far a loaded study's capex can move and still count as the study's estimate: the accuracy range the study states, with
+// its page (data/studies: Manna DFS p9, Ewoyaa DFS p41, Diamba Sud FS p246, Cariboo FS p562, Cascabel PFS p283, Copperwood FS
+// p413). A study that states none (Bankan, Finniss 2021) takes its class's usual range among those that do: feasibility ±15%
+// (the median of the five feasibility studies above), pre-feasibility ±25% (Cascabel, AACE Class 4) and scoping ±30% (the
+// Shaakichiuwaanaan PEA's ±25–30% and Finniss's Carlton ±30%). Beyond it, the capex is your own number.
+const CAPEX_ACC = { 'ex-manna': [-0.15, 0.15, '9'], 'ex-ewoyaa': [-0.15, 0.15, '41'], 'ex-diamba': [-0.15, 0.15, '246'], 'ex-cariboo': [-0.20, 0.30, '562'],
+  'ex-cascabel': [-0.25, 0.25, '283'], 'ex-copperwood': [-0.10, 0.15, '413'] };
+const CAPEX_ACC_CLASS = { fs: [-0.15, 0.15], pfs: [-0.25, 0.25], scoping: [-0.30, 0.30] };
+function capexBand(d) {
+  if (!d.capexBasis || d.capexStudy == null || !(d.capexStudy > 0)) return null;
+  const own = d.loaded && CAPEX_ACC[d.loaded.id]; const r = own || CAPEX_ACC_CLASS[d.capexBasis]; if (!r) return null;
+  const lo = d.capexStudy * (1 + r[0]); const hi = d.capexStudy * (1 + r[1]);
+  return { r, pg: own ? own[2] : null, stated: !!own, changed: d.capex !== d.capexStudy, inside: d.capex != null && d.capex >= lo - 1e-6 && d.capex <= hi + 1e-6 };
+}
+const accText = (r) => (r[0] === -r[1] ? `±${num1(r[1] * 100, 0)}%` : `−${num1(-r[0] * 100, 0)}% to +${num1(r[1] * 100, 0)}%`);
+const bandText = (b) => `${b.stated ? 'stated' : 'usual'} accuracy of ${accText(b.r)}${b.pg ? ` (p${b.pg})` : ''}`;
+
 // Starting risk levels for a deposit, set by stated rules from its inputs. Thresholds are starting assumptions to calibrate.
 // An input that is not known starts at Medium; capex taken from the typical value starts at High.
 function depositDialDefaults(d, D) {
@@ -2185,9 +2202,15 @@ function depositDialDefaults(d, D) {
     'Who supplies power and water, on what terms, and what happens to the plant if the haul route or power is cut?');
   out.people = pick(!d.operator ? 'M' : d.operator === 'similar' ? 'L' : d.operator === 'other' ? 'M' : 'H', !d.operator ? STD : { similar: 'The team has built and run a similar mine.', other: `The team has built a mine, but not a ${{ spodumene: 'spodumene operation', gold: 'gold mine', copper: 'copper mine' }[comOf(d)]}.`, none: 'The team has not built a mine before.' }[d.operator],
     'Who will build and run the mine, and what is their record on similar projects?');
-  const basis = d.capexBasis && (d.capexStudy == null || d.capex === d.capexStudy) ? d.capexBasis : null;   // a capex you changed no longer comes from the study
-  out.capex = pick(!basis ? (d.capex == null ? 'H' : 'M') : basis === 'fs' ? 'L' : basis === 'pfs' ? 'M' : 'H',
-    !basis ? (d.capex == null ? 'Capex is the typical value from studies, not an estimate for this deposit.' : STD) : `Capex from ${{ own: 'your own estimate or the typical value', scoping: 'a scoping study', pfs: 'a pre-feasibility study', fs: 'a feasibility study' }[basis]}.`,
+  // A loaded study's capex keeps its basis while it stays within the study's accuracy; beyond it, it is your own number, which
+  // starts at Medium but never below the study it replaced (a scoping study's stays High).
+  const band = capexBand(d);
+  const basis = d.capexBasis && (d.capexStudy == null || d.capex === d.capexStudy || (band && band.inside)) ? d.capexBasis : null;
+  const ownLv = d.capexBasis === 'scoping' && d.capexStudy != null ? 'H' : 'M';
+  const stName = { own: 'your own estimate or the typical value', scoping: 'a scoping study', pfs: 'a pre-feasibility study', fs: 'a feasibility study' };
+  out.capex = pick(!basis ? (d.capex == null ? 'H' : ownLv) : basis === 'fs' ? 'L' : basis === 'pfs' ? 'M' : 'H',
+    !basis ? (d.capex == null ? 'Capex is the typical value from studies, not an estimate for this deposit.' : band ? `Your capex is outside the study’s ${bandText(band)} around its ${money(d.capexStudy * 1e6)}, so it counts as your own number.` : STD)
+      : `Capex from ${stName[basis]}${band && band.changed ? `, moved within its ${bandText(band)}` : ''}.`,
     'How mature is the capex estimate, how much contingency does it carry, and what has the contractor delivered before?');
   out.fiscal = pick(D.crp >= 0.08 ? 'H' : D.crp >= 0.03 ? 'M' : 'L', `${D.juris.country}’s country risk premium is ${pct(D.crp, 2)} (Low below 3%, High above 8%).`,
     'Is there a stability agreement fixing royalty, tax and the state’s stake, and for how long?');
@@ -3208,8 +3231,12 @@ function keyRowHTML(r, d, D) {
     name = `<label for="ka-${fk}">${esc(f.label)}</label>`;
     now = `<div class="c-in" data-xp-skip>${control}${unit}</div><span class="c-xpv">${esc(fmtRaw(r.now))} ${esc(r.unit)}</span>`;
     src = sourceHTML(fk, keySource(fk, d), f.label);
-    const was = { fs: 'L', pfs: 'M' }[d.capexBasis] || 'H'; const lv = (assetById('custom').dialDefaults.capex || {}).level;
-    if (fk === 'capex' && d.capexBasis && d.capexStudy != null && d.capex !== d.capexStudy && lv && lv !== was) src += `<span class="c-ka-note">No longer the study’s estimate, so the Capex risk starts at ${LEVEL_NAME[lv]}, not ${LEVEL_NAME[was]}.</span>`;
+    const band = fk === 'capex' ? capexBand(d) : null;
+    if (band && band.changed && d.capex != null) {
+      const was = { fs: 'L', pfs: 'M' }[d.capexBasis] || 'H'; const lv = (assetById('custom').dialDefaults.capex || {}).level;
+      src += band.inside ? `<span class="c-ka-note">Within the study’s ${esc(bandText(band))}, so the Capex risk still starts at ${LEVEL_NAME[was]}.</span>`
+        : `<span class="c-ka-note">Outside the study’s ${esc(bandText(band))}, so the Capex risk starts at ${LEVEL_NAME[lv] || 'Medium'}${lv && lv !== was ? `, not ${LEVEL_NAME[was]}` : ''}.</span>`;
+    }
   } else {   // set by several boxes: haulage by its legs and charges, grade and tonnes by the year-by-year plan or the resource
     const [to, where] = r.k === 'logistics' ? ['sum-logistics', 'Haulage and sales'] : hasSchedD(d) ? ['row-SCHED', 'the year-by-year plan'] : ['sum-deposit', 'the resource'];
     name = esc(r.label);
@@ -3221,7 +3248,7 @@ function keyRowHTML(r, d, D) {
 }
 function keysHTML(d, D) {
   const an = ANALYSIS.custom; const L = d.loaded;
-  const tip = '<p>The inputs that move value most, biggest first: each moved 10% down and up on its own, with value after risks, as in the DCF tab’s sensitivities (years to construction moves a year later). Change one here or in its group below. The rest are in the groups: type a name in <b>Find an input</b> to go to one.</p><p><b>Source.</b> <b>Study</b>: the loaded study’s figure, with its page in the report; a figure turned into the model’s units, such as a total spread per tonne, cites the page of the figure it comes from. <b>Typical</b>: a blank box, which takes the median of published studies. <b>Preset</b>: the country or state’s fiscal terms. <b>Default</b>: the model’s own figure for a blank box. <b>Yours</b>: a figure you entered, with the study’s beside it and Reset.</p><p>Every change from the study is listed with the search box, each with its own Reset. The ±10% figures keep the risk settings as they are; a capex you change is no longer the study’s estimate, so the Capex risk’s starting setting can rise with it (the row says so).</p>';
+  const tip = '<p>The inputs that move value most, biggest first: each moved 10% down and up on its own, with value after risks, as in the DCF tab’s sensitivities (years to construction moves a year later). Change one here or in its group below. The rest are in the groups: type a name in <b>Find an input</b> to go to one.</p><p><b>Source.</b> <b>Study</b>: the loaded study’s figure, with its page in the report; a figure turned into the model’s units, such as a total spread per tonne, cites the page of the figure it comes from. <b>Typical</b>: a blank box, which takes the median of published studies. <b>Preset</b>: the country or state’s fiscal terms. <b>Default</b>: the model’s own figure for a blank box. <b>Yours</b>: a figure you entered, with the study’s beside it and Reset.</p><p>Every change from the study is listed with the search box, each with its own Reset. The ±10% figures keep the risk settings as they are. A capex you change still counts as the study’s estimate while it stays within the accuracy the study states (±15% for most feasibility studies); beyond that it is your own number, and the Capex risk starts at Medium rather than Low. The capex row says which.</p>';
   const ok = an && !an.pending;
   const head = `<div class="c-ph"><h2 id="keys-t">Key assumptions${info('i-keys', tip, 'About the key assumptions')}</h2>${ok ? xpBtn('keys', 'the key assumptions') : ''}</div>`;
   const side = keysSideHTML(d, L);
@@ -6334,6 +6361,14 @@ function runChecks() {
         add('Changes from the study: an edit is listed with the study’s figure, its source says Yours, and Reset puts the study’s back', !!c1 && s1.k === 'yours' && s1.was === c1.was && back, c1 ? `capex ${c1.now}, study ${c1.was}` : 'not listed');
       } else add('Changes from the study: none to list for a project of your own', studyChanges() === null, 'no study loaded');
     }
+    // Capex risk: a loaded study's capex keeps its basis within the study's accuracy, and is your own number beyond it
+    const Dc = assetById('custom').derived; const cx0 = { ...state.dep, capexBasis: 'fs', capexStudy: 300, loaded: null };
+    const lvAt = (o, cx) => depositDialDefaults({ ...cx0, ...o, capex: cx }, Dc).capex.level;
+    const capexOk = lvAt({}, 300) === 'L' && lvAt({}, 340) === 'L' && lvAt({}, 260) === 'L' && lvAt({}, 350) === 'M' && lvAt({}, 250) === 'M' && lvAt({}, null) === 'H'
+      && lvAt({ loaded: { id: 'ex-cariboo' } }, 380) === 'L' && lvAt({ loaded: { id: 'ex-cariboo' } }, 230) === 'M'
+      && lvAt({ capexBasis: 'pfs' }, 360) === 'M' && lvAt({ capexBasis: 'scoping' }, 500) === 'H' && lvAt({ capexStudy: null }, 500) === 'L';
+    add('Capex risk: a study’s capex moved within the accuracy it states keeps its starting setting; beyond it, it counts as your own number (Medium, a scoping study’s High)', capexOk,
+      'feasibility ±15%: +13% Low, +17% Medium; Cariboo −20% to +30%: +27% Low, −23% Medium');
     const rowsC = [...document.querySelectorAll('#comps .c-ctab tbody tr')].filter((r) => r.querySelector('[data-cmp-det]'));
     const paired = rowsC.every((r) => { const d = document.getElementById(r.querySelector('[data-cmp-det]').getAttribute('aria-controls')); return !!d && d.classList.contains('c-det') && d.previousElementSibling === r && !r.querySelector('details'); });
     add('Comps: one line a row, its project, basis, sources and notes in a row of their own under it', rowsC.length > 0 && paired, `${rowsC.length} comparables`);
