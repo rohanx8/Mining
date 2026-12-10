@@ -448,6 +448,10 @@ clash = {r['id'] for r in recs} & {r['id'] for r in wd['add']}
 assert not clash, f'already in the list: {clash}'
 for x in wd['add']:
     add(**{k: v for k, v in x.items() if k != 'checked'})
+# Osisko is shown but not used: Gold Fields already owned half of Windfall and bought out its partner, so the price buys full
+# control and the district, as Ganfeng's 5% of Goulamina (left out above) came from a buyer that already held 55%.
+next(r for r in recs if r['id'] == 'au-tk-osk').update(
+    defaultIn=False, outReason='Bought by its 50% partner: Gold Fields already owned half of Windfall, so the price buys full control and the district')
 
 out = {'about': __doc__.strip(), 'fx': FX, 'records': recs, 'experts': experts}
 json.dump(out, open('data/comps.json', 'w'), indent=1, ensure_ascii=False)

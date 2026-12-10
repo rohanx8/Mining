@@ -2027,7 +2027,7 @@
    "studyPrice": 1600,
    "studyPriceText": "US$1,600/oz, C$1.30/US$",
    "studyRate": 5,
-   "defaultIn": true,
+   "defaultIn": false,
    "note": "C$4.90 cash: C$2.16B fully diluted equity; EV C$1.48B (US$1.08B) as Gold Fields states it, net of cash, securities, in-the-money proceeds and the C$300M deferred payment Gold Fields owed Osisko. Over Osisko's 50% of the Windfall FS (Nov 2022) after-tax NPV5 of C$1.2B at US$1,600/oz and C$1.30/US$. Bought out by its 50% JV partner, exploration district included; completed Q4 2024",
    "src": [
     {
@@ -2047,7 +2047,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1627272/000106299323008101/exhibit99-3.htm"
     }
    ],
-   "outReason": ""
+   "outReason": "Bought by its 50% partner: Gold Fields already owned half of Windfall, so the price buys full control and the district"
   },
   {
    "id": "au-tk-sbb",
