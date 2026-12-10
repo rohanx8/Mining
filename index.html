@@ -254,6 +254,9 @@ details.c-chg > summary:focus-visible { outline: 2px solid var(--focus); outline
 .c-chg-a { margin-top: 8px; }
 .c-chg0 { font-size: 13px; }
 .c-keys-src { line-height: 1.45; }
+.c-file { border-top: 1px solid var(--line); padding-top: 10px; }
+.c-file-n { margin: 0; line-height: 1.45; }
+.c-file-a { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
 
 /* ---------- Folding groups: the inputs and the cash flow ---------- */
 details.c-sec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
@@ -3001,6 +3004,7 @@ function legsRow(d, D) {
 
 // The year-by-year plan: one row a year from first production. Blank cells show, in grey, the life-of-mine input they take.
 const hasSchedD = (d) => schedOf(d).length > 0;
+const numCell = (x) => (finNum(x) ? x : '');   // a table box holds a number or nothing
 const SCHED_J = { ore: 0, grade: 1, rec: 2, strip: 3, ug: 4 };
 function schedRow(d, D) {
   const S = Array.isArray(d.sched) ? d.sched : [];
@@ -3015,7 +3019,7 @@ function schedRow(d, D) {
   const cols = [['ore', 'Ore', 'Mt', 'ore processed, Mt'], ['grade', 'Grade', gu, `head grade, ${gu}`], ['rec', '<abbr title="Recovery">Rec.</abbr>', '%', 'recovery, %'],
     ...(showStrip ? [['strip', 'Strip', 'w:o', 'strip ratio, tonnes of waste per tonne of open-pit ore']] : []), ...(showUg ? [['ug', '<abbr title="Underground share">UG</abbr>', '%', 'share of ore mined underground, %']] : [])];
   const body = S.map((r, i) => { const row = Array.isArray(r) ? r : [];
-    return `<tr><th scope="row">${i + 1}</th>${cols.map(([k, , , lbl]) => `<td><input id="sch-${i}-${k}" data-sched="${i}.${SCHED_J[k]}" type="number" step="any" min="0" inputmode="decimal" value="${row[SCHED_J[k]] ?? ''}"${k === 'ore' ? '' : ` placeholder="${ph[k]}"`} aria-label="Year ${i + 1} ${lbl}"></td>`).join('')}<td><button type="button" class="c-x" data-sched-del="${i}" aria-label="Delete year ${i + 1}">×</button></td></tr>`; }).join('');
+    return `<tr><th scope="row">${i + 1}</th>${cols.map(([k, , , lbl]) => `<td><input id="sch-${i}-${k}" data-sched="${i}.${SCHED_J[k]}" type="number" step="any" min="0" inputmode="decimal" value="${numCell(row[SCHED_J[k]])}"${k === 'ore' ? '' : ` placeholder="${ph[k]}"`} aria-label="Year ${i + 1} ${lbl}"></td>`).join('')}<td><button type="button" class="c-x" data-sched-del="${i}" aria-label="Delete year ${i + 1}">×</button></td></tr>`; }).join('');
   const foot = `<tr><th scope="row">Life</th><td>${num1(D.planMt, 1)}</td><td>${num1(D.planGrade, 2)}</td><td>${num1(D.recovery, 1)}</td>${showStrip ? `<td>${num1(D.strip, 1)}</td>` : ''}${showUg ? `<td>${num1(D.ug * 100, 0)}</td>` : ''}<td></td></tr>`;
   return `<div class="c-f wide" id="row-SCHED">${head}
     <div class="table-wrap c-sched"><table class="res c-sched-t"><thead><tr><th scope="col">Year</th>${cols.map(([, name, u]) => `<th scope="col">${name} <span class="u">${esc(u)}</span></th>`).join('')}<th scope="col"><span class="sr-only">Delete</span></th></tr></thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>
@@ -3114,7 +3118,7 @@ function capexRow(d, D) {
   const cols = [['dev', 'Dev.', 'development'], ['com', '<abbr title="Of the development, committed">Com.</abbr>', 'of the development, committed'], ['exp', 'Exp.', 'expansion'], ['sus', 'Sust.', 'sustaining']];
   const sustPh = (i) => { const y = y0 + i; const yr = (ANALYSIS.custom && ANALYSIS.custom.base && ANALYSIS.custom.base.years || []).find((x) => x.year === y); return yr && yr.ore > 0 && !(D.sustYear[y] != null) ? num1(yr.sustaining / 1e6, 1) : ''; };
   const body = P.map((r, i) => { const row = Array.isArray(r) ? r : [];
-    return `<tr><th scope="row">${yearLabel(y0 + i)}</th>${cols.map(([k, , lbl], j) => `<td><input id="cx-${i}-${k}" data-capex="${i}.${j}" type="number" step="any" min="0" inputmode="decimal" value="${row[j] ?? ''}"${k === 'sus' && row[j] == null && sustPh(i) ? ` placeholder="${sustPh(i)}"` : ''} aria-label="${yearLabel(y0 + i)} ${lbl}, US$M"></td>`).join('')}<td><button type="button" class="c-x" data-capex-del="${i}" aria-label="Delete ${yearLabel(y0 + i)}">×</button></td></tr>`; }).join('');
+    return `<tr><th scope="row">${yearLabel(y0 + i)}</th>${cols.map(([k, , lbl], j) => `<td><input id="cx-${i}-${k}" data-capex="${i}.${j}" type="number" step="any" min="0" inputmode="decimal" value="${numCell(row[j])}"${k === 'sus' && row[j] == null && sustPh(i) ? ` placeholder="${sustPh(i)}"` : ''} aria-label="${yearLabel(y0 + i)} ${lbl}, US$M"></td>`).join('')}<td><button type="button" class="c-x" data-capex-del="${i}" aria-label="Delete ${yearLabel(y0 + i)}">×</button></td></tr>`; }).join('');
   const tot = (k) => num1(sum(R, (r) => r[k] || 0), 1);
   const foot = `<tr><th scope="row">Total</th><td>${tot('dev')}</td><td>${tot('com')}</td><td>${tot('exp')}</td><td>${R.some((r) => r.sus != null) ? tot('sus') : ''}</td><td></td></tr>`;
   return `<div class="c-f wide" id="row-CAPEX">${head}
@@ -3687,19 +3691,21 @@ function findPick(target) {
   findQ = ''; findAt = 0; const box = document.getElementById('ka-find'); if (box) box.value = ''; findSync();
   go(`inputs#${target}`);
 }
+const inputsFileHTML = () => `<div class="c-file"><p class="small muted c-file-n">Keep this run in a file: every input, risk setting and deck, and the price you pay. Open it again here, on any computer.</p>
+  <p class="c-file-a"><button type="button" class="btn" data-inputs-save${canExport ? '' : ' hidden'}>Save inputs</button><button type="button" class="btn" data-inputs-open>Open inputs</button><input type="file" id="inputs-file" accept=".json,application/json" aria-label="Open an inputs file" hidden></p></div>`;
 function keysSideHTML(d, L) {
   const ch = studyChanges(d); const open = !!findQ.trim();
   const find = `<div class="c-find"><label for="ka-find" class="c-find-l">Find an input</label><div class="c-find-w">
     <input id="ka-find" class="c-find-i" type="search" role="combobox" aria-autocomplete="list" aria-controls="ka-find-list" aria-expanded="${open}"${findLive() ? ` aria-activedescendant="ka-o-${findAt}"` : ''} autocomplete="off" spellcheck="false" placeholder="Royalty, freight, strip ratio…" value="${esc(findQ)}">
     <ul class="c-find-list" id="ka-find-list" role="listbox" aria-label="Inputs found"${open ? '' : ' hidden'}>${findListHTML()}</ul></div></div>`;
-  if (!L) return `<div class="c-keys-side">${find}<p class="small muted c-keys-src">Your own project: no study to compare with. Pick a study in the menu at the top for its pages and your changes from it.</p></div>`;
+  if (!L) return `<div class="c-keys-side">${find}<p class="small muted c-keys-src">Your own project: no study to compare with. Pick a study in the menu at the top for its pages and your changes from it.</p>${inputsFileHTML()}</div>`;
   const f = cpiFactor(L.year);
   const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${f !== 1 ? `, its ${L.year} costs at November 2025 prices (×${f.toFixed(3)})` : ''}. Pages are the report’s own.</p>`;
   const list = ch.length ? `<details class="c-chg" id="ka-chg" data-open-id="ka-chg" ${state.open.has('ka-chg') ? 'open' : ''}><summary><span class="c-chg-c">${ch.length}</span> ${ch.length === 1 ? 'change' : 'changes'} from the study</summary>
     <ul class="c-chg-l">${ch.map((x) => `<li><span class="c-chg-k">${esc(x.label)}</span><span class="c-chg-v"><b>${esc(x.now)}</b> · study ${esc(x.was)}</span><button type="button" class="link-btn" data-ka-reset="${esc(x.path)}" aria-label="Reset ${esc(x.label)} to the study’s ${esc(x.was)}">Reset</button></li>`).join('')}</ul>
     ${ch.length > 1 ? '<p class="c-chg-a"><button type="button" class="btn" data-ka-reset-all>Reset all to the study</button></p>' : ''}</details>`
     : '<p class="c-chg0"><span class="pill flag-sourced">No changes</span> from the study</p>';
-  return `<div class="c-keys-side">${find}${list}${src}</div>`;
+  return `<div class="c-keys-side">${find}${list}${src}${inputsFileHTML()}</div>`;
 }
 function keyRowHTML(r, d, D) {
   const fk = r.k === 'delay' && hasCapexD(d) ? 'firstProdIn' : SENS_FIELD[r.k] || r.k; const f = F[fk];
@@ -3825,7 +3831,8 @@ const RATE_STEPS = Array.from({ length: 31 }, (_, i) => i / 200);   // 0% to 15%
 const EXPORT_MENU = `<p class="c-menu-h">Export this valuation</p><div class="c-menu">
   <button type="button" class="c-menu-b" data-export="xlsx"><b>Excel model</b><small>Inputs, the yearly cash flow and the bridge, with live formulas</small></button>
   <button type="button" class="c-menu-b" data-export="pdf"><b>PDF memo</b><small>Deal price, key numbers, risks and the range of outcomes</small></button>
-  <button type="button" class="c-menu-b" data-export="csv"><b>CSV</b><small>Every figure, for your own model</small></button></div>`;
+  <button type="button" class="c-menu-b" data-export="csv"><b>CSV</b><small>Every figure, for your own model</small></button>
+  <button type="button" class="c-menu-b" data-export="inputs"><b>Inputs file</b><small>Every input and setting, to open this run again</small></button></div>`;
 function barControls(pending) {
   const cur = myDeck().id; const r = state.rateBy.custom; const on = (x) => Math.abs(x - r) < 5e-5;
   const steps = RATE_STEPS.some(on) ? RATE_STEPS : [...RATE_STEPS, r].sort((x, y) => x - y);
@@ -5181,7 +5188,7 @@ function drawCharts() {
 /* ---------- Downloads: a CSV of everything, an Excel workbook with live formulas, a one-page PDF memo ---------- */
 // Inside claude.ai the viewer confirms each save; a page of its own downloads directly. A page framed elsewhere offers nothing.
 let saver = null; let canExport = window.self === window.top;
-const syncExport = () => { const b = document.getElementById('export'); if (b) b.hidden = !canExport || !!(ANALYSIS.custom && ANALYSIS.custom.pending); for (const el of document.querySelectorAll('.c-cmp-dl')) el.hidden = !canExport; };
+const syncExport = () => { const b = document.getElementById('export'); if (b) b.hidden = !canExport || !!(ANALYSIS.custom && ANALYSIS.custom.pending); for (const el of document.querySelectorAll('.c-cmp-dl, [data-inputs-save]')) el.hidden = !canExport; };
 function initExport() {
   if (!window.claude || typeof window.claude.use !== 'function') return;
   window.claude.use('downloads').then((d) => { saver = d; canExport = !!d || window.self === window.top; syncExport(); }, () => {});
@@ -5207,6 +5214,7 @@ function exportFile(kind) {
   if (ANALYSIS.custom.pending) return;
   if (kind === 'xlsx') saveFile(`${fileBase()}-valuation.xlsx`, buildXLSX(), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
   else if (kind === 'pdf') saveFile(`${fileBase()}-memo.pdf`, buildPDF(), 'application/pdf');
+  else if (kind === 'inputs') saveFile(`${fileBase()}-inputs.json`, inputsFileText(), 'application/json');
   else saveFile(`${fileBase()}-valuation.csv`, '﻿' + buildCSV(), 'text/csv;charset=utf-8');   // the byte-order mark tells Excel the file is UTF-8
 }
 
@@ -6192,12 +6200,130 @@ function loadPreset(v) {
 }
 function undoLoad() {
   const u = state.undo; if (!u) return;
-  state.undo = null; hideToast();
+  state.undo = null; hideToast(); restoreRun(u);
+}
+function restoreRun(u) {
   state.dep = u.dep; Object.assign(state.whatIf, u.whatIf);
   if (u.myDeck) state.myDeck = u.myDeck;
   if (u.deck) { state.deckBy.custom = u.deck; state.rateBy.custom = u.rate; state.lt.custom = u.lt; }
+  if (u.mc) state.mc = u.mc;
+  if (u.comps) state.comps = u.comps;
+  if (u.ffUnit) state.ffUnit = u.ffUnit;
   rebuildCustom(); Object.assign(state.levels.custom, u.levels);
   renderAll(true);
+}
+
+/* ---------- Inputs file: one run's inputs and settings, saved to a file and opened again ---------- */
+const INPUTS_FORMAT = 'mining-risk-explorer-inputs'; const INPUTS_VERSION = 1;
+const localStamp = () => { const t = new Date(); const p2 = (x) => String(x).padStart(2, '0'); return `${t.getFullYear()}-${p2(t.getMonth() + 1)}-${p2(t.getDate())} ${p2(t.getHours())}:${p2(t.getMinutes())}`; };
+const equityNow = () => { const an = ANALYSIS.custom; return an && !an.pending ? an.risk.npvAttr - (an.risk.pvHeadOffice || 0) + netCash() : null; };
+function inputsFileText() {
+  const an = ANALYSIS.custom; const eq = equityNow();
+  return JSON.stringify({ format: INPUTS_FORMAT, version: INPUTS_VERSION, saved: localStamp(), project: state.dep.name || '',
+    note: 'Every input and setting of one Mining Risk Explorer run. Open it again with Open inputs, under Key assumptions on the Inputs tab.',
+    result: eq == null ? null : { basis: basisText(), riskedNavUsdM: +(an.risk.npvAttr / 1e6).toFixed(3), equityUsdM: +(eq / 1e6).toFixed(3) },
+    deposit: state.dep,
+    settings: { levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, myDeck: state.myDeck,
+      comps: { pick: state.comps.pick, basis: state.comps.basis, drv: state.comps.drv }, mc: { conf: state.mc.conf, offer: state.mc.offer, offerUnit: state.mc.offerUnit, price: state.mc.price }, ffUnit: state.ffUnit } }, null, 2);
+}
+// A file's JSON kept to plain data: objects, arrays, finite numbers, short strings, true, false and null, with plain keys and at most
+// nine levels deep. Nothing in it runs. The project's fields are then checked one by one against what each input accepts.
+function cleanJSON(v, depth = 0) {
+  if (v == null) return null;
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  if (typeof v === 'boolean') return v;
+  if (typeof v === 'string') return v.slice(0, 2000);
+  if (depth > 8 || typeof v !== 'object') return null;
+  if (Array.isArray(v)) return v.slice(0, 500).map((x) => cleanJSON(x, depth + 1));
+  const o = {}; for (const [k, x] of Object.entries(v)) if (/^[A-Za-z][A-Za-z0-9_-]{0,40}$/.test(k)) o[k] = cleanJSON(x, depth + 1);
+  return o;
+}
+// The study's own notes and its figures as loaded come from the page's copy of that study, never from a file.
+const STUDY_META = ['testwork', 'royaltyName', 'power', 'permits', 'operator', 'capexBasis', 'deckOverride', 'capexStudy', 'studyDeck'];
+const hasOwn = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
+const finNum = (v) => typeof v === 'number' && isFinite(v);
+// The haulage legs: at most two, each a mode the page offers with a distance and a rate of at least 0.
+const cleanLegs = (v) => (Array.isArray(v) && v.length <= 2 && v.every((l) => l && typeof l === 'object' && !Array.isArray(l) && (l.mode == null || OPT.mode.some(([m]) => m === l.mode)))
+  ? v.map((l) => Object.fromEntries(['mode', 'km', 'rate'].filter((q) => hasOwn(l, q)).map((q) => [q, q === 'mode' ? l.mode ?? null : finNum(l[q]) && l[q] >= 0 ? l[q] : null]))) : null);
+// A table of figures: at most `rows` rows of at most `cols` cells, each blank or a number of at least 0.
+const numGrid = (t, cols, rows) => (Array.isArray(t) && t.length <= rows && t.every((r) => Array.isArray(r) && r.length <= cols && r.every((x) => x == null || (finNum(x) && x >= 0))) ? t : null);
+// An input kept only when it is what its box accepts: a number in range, one of the choices offered, a date the page can use.
+function fieldOk(k, v, ctx) {
+  const f = F[k]; const c = comOf(ctx);
+  switch (f.type) {
+    case 'num': return finNum(v) && v >= 0 && (unitOf(k, ctx) !== '%' || v <= 100);
+    case 'pct': return finNum(v) && v >= 0 && v <= 1;
+    case 'bool': return typeof v === 'boolean';
+    case 'date': return asAtOk(v);
+    case 'text': return typeof v === 'string';
+    case 'lt': return finNum(v) && v > 0;
+    case 'rate': return finNum(v) && v >= 0 && v <= 100;
+    case 'deck': return typeof v === 'string' && Object.keys(CP).some((x) => hasOwn(DECKS[x], v)) && (c !== 'spodumene' || hasOwn(DECKS.spodumene, v));   // lithium reads its deck by this name
+    case 'juris': return typeof v === 'string' && (Object.keys(CP).some((x) => jurisList(x).some((j) => j.id === v)) || COUNTRY_RISK.some((r) => r[0] === v));
+    case 'sel':
+      if (k === 'ramp' && Array.isArray(v)) return v.length <= 6 && v.every((x) => finNum(x) && x >= 0 && x <= 1);
+      if (k === 'concGrade') return finNum(v) && v > 0 && v <= 10;
+      if (k === 'buildYears') return finNum(v) && hasOwn(BUILD_PHASING, String(v));
+      return (typeof f.opts === 'function' ? Object.keys(CP).flatMap((x) => f.opts({ commodity: x }) || []) : f.opts || []).some(([o]) => o === v);   // another metal's route is kept: the page reads it as this metal's default
+    default: return false;
+  }
+}
+// A file's project, field by field in the file's order. Anything the page does not ask for is left out.
+function cleanDeposit(x) {
+  const s = cleanJSON(x); if (!s || typeof s !== 'object' || Array.isArray(s)) return null;
+  const ctx = { commodity: OPT.commodity.some(([k]) => k === s.commodity) ? s.commodity : null };
+  const d = {};
+  for (const k of Object.keys(s)) {
+    const v = s[k];
+    if (hasOwn(F, k)) d[k] = v == null ? null : !fieldOk(k, v, ctx) ? null : F[k].type === 'text' ? v.slice(0, 200) : v;
+    else if (k === 'sched') d[k] = numGrid(v, SCHED_COLS.length, 100);
+    else if (k === 'capexSched') d[k] = numGrid(v, CAPEX_COLS.length, CAPEX_MAX_Y);
+    else if (k === 'mea' || k === 'ind' || k === 'inf') d[k] = v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(['mt', 'g'].filter((q) => hasOwn(v, q)).map((q) => [q, finNum(v[q]) && v[q] >= 0 ? v[q] : null])) : null;
+    else if (k === 'legs') d[k] = cleanLegs(v);
+    else if (k === 'buildsOut') d[k] = Array.isArray(v) && v.every((id) => BUILDS.some((b) => b.id === id)) ? v : null;
+    else if (k === 'loaded' || STUDY_META.includes(k)) d[k] = null;   // filled from the study below
+  }
+  const L = s.loaded && typeof s.loaded === 'object' && !Array.isArray(s.loaded) ? s.loaded : null;
+  const id = L ? (typeof L.id === 'string' ? L.id : null) : (PRESETS.find(([, l]) => l === s.name) || [])[0];
+  const ex = id ? EXAMPLES.find((e) => e.id === id) : null;
+  if (ex && comOf(ex.d) === comOf(d)) {
+    const w = withStudy(ex, (PRESETS.find(([p]) => p === ex.id) || [])[1] || ex.label || ex.id);
+    if (hasOwn(d, 'loaded')) d.loaded = w.loaded;
+    for (const k of STUDY_META) if (hasOwn(d, k)) d[k] = s[k] == null ? null : w[k] ?? null;
+  } else { delete d.loaded; for (const k of STUDY_META) if (hasOwn(d, k)) d[k] = null; }   // no study: its notes stay blank
+  return d;
+}
+// Open a saved run: the project and its settings replace the ones here, with one step back. A file the page cannot value is not opened.
+function openInputs(txt, name) {
+  const no = (why) => showToast(`<b>${esc(name)}</b> was not opened: ${why}.`);
+  let o = null; try { o = JSON.parse(txt); } catch (e) { /* not JSON */ }
+  if (!o || typeof o !== 'object' || o.format !== INPUTS_FORMAT) return no('it is not an inputs file from this page');
+  if (!(Number(o.version) >= 1)) return no('it has no version');
+  if (Number(o.version) > INPUTS_VERSION) return no('it comes from a newer version of this page');
+  const dep = cleanDeposit(o.deposit); if (!dep) return no('it holds no project');
+  const raw = cleanJSON(o.deposit); const NAMES = { sched: 'Year-by-year plan', capexSched: 'Capex by year', legs: 'Haulage legs', mea: 'Measured resource', ind: 'Indicated resource', inf: 'Inferred resource', buildsOut: 'Builds left out' };
+  const dropped = Object.keys(raw).filter((k) => raw[k] != null && hasOwn(dep, k) && dep[k] == null && !STUDY_META.includes(k) && k !== 'loaded').map((k) => (F[k] ? F[k].label : NAMES[k] || k));   // what the file held that the page could not use
+  const set = cleanJSON(o.settings) || {};
+  const undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom,
+    myDeck: JSON.parse(JSON.stringify(state.myDeck)), mc: JSON.parse(JSON.stringify(state.mc)), comps: JSON.parse(JSON.stringify(state.comps)), ffUnit: state.ffUnit };
+  try {
+    attachStudy(dep); state.dep = dep;
+    const c = comOf(dep); state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; state.lt.custom = null;   // then the file's own, where the page can use them
+    for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0;
+    state.comps.pick = {}; state.mc.price = {}; state.mc.offer = null; state.mc.offerUnit = 'm';
+    rebuildCustom(); const a = assetById('custom'); for (const dl of DIALS) state.levels.custom[dl.id] = a.dialDefaults[dl.id].level;
+    applySettings(set);
+    rebuildCustom(); renderAll(true);
+  } catch (e) {
+    restoreRun(undo); return no('its inputs could not be valued');
+  }
+  state.undo = undo;
+  const was = o.result && typeof o.result.equityUsdM === 'number' ? o.result.equityUsdM * 1e6 : null; const now = equityNow();
+  const same = was == null || now == null ? '' : Math.abs(now - was) < 5e4 ? `; equity value ${money(now)}, as when it was saved` : `; equity value ${money(now)}, against ${money(was)} when it was saved${dropped.length ? '' : ': the file was edited, or the page’s built-in data has changed since'}`;
+  const nm = dropped.length > 4 ? [...dropped.slice(0, 3), `${dropped.length - 3} more`] : dropped;
+  const lost = dropped.length ? ` ${dropped.length === 1 ? 'One of its inputs' : `${dropped.length} of its inputs`} could not be used and ${dropped.length === 1 ? 'is' : 'are'} left blank: ${esc(andList(nm))}.` : '';
+  const when = typeof o.saved === 'string' && /^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(o.saved) ? `, saved ${o.saved}` : '';
+  showToast(`Opened <b>${esc(dep.name || name)}</b>${when}${same}.${lost} <button type="button" class="link-btn" data-undo-load>Undo</button>`);
 }
 function rebuildCustom() {
   const old = assetById('custom');
@@ -6216,6 +6342,10 @@ function saveSettings() {
 function loadSettings() {
   let o = null; try { o = JSON.parse(localStorage.getItem(SET_STORE)); } catch (e) { /* storage unavailable */ }
   if (!o || typeof o !== 'object') { const c = comOf(state.dep); state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; return; }   // none saved: the project's own commodity's deck and rate
+  applySettings(o);
+}
+// Settings from this browser's own store or from an inputs file: each is kept only if the page can use it.
+function applySettings(o) {
   for (const d of DIALS) { const v = o.levels && o.levels[d.id]; if (LEVELS.includes(v) || (typeof v === 'number' && v >= 0 && v <= 2)) state.levels.custom[d.id] = v; }
   for (const w of WHATIF) { const v = Number(o.whatIf && o.whatIf[w.k]); if (isFinite(v) && v >= w.min && v <= w.max) state.whatIf[w.k] = v; }
   if (o.myDeck && typeof o.myDeck === 'object') for (const c of Object.keys(state.myDeck)) { const m = o.myDeck[c];
@@ -6897,6 +7027,26 @@ function runChecks() {
     add('Whole-ore flotation takes the flotation plants’ typical recovery and processing cost', CP.spodumene.routes.some(([k]) => k === 'wof') && W.recovery === Fl.recovery && W.processing === Fl.processing,
       `${num1(W.recovery, 1)}% and US$${num1(W.processing, 2)}/t ore, as DMS + flotation`);
   }
+  group = 'Saving and opening inputs';
+  {
+    const blanks = [{ ...blankDeposit(), name: 'New lithium deposit' }, ...['gold', 'copper'].map((c) => ({ ...blankDeposit(), commodity: c, juris: defaultJuris(c) }))];
+    const same = [...PRESETS.filter(([id]) => EXAMPLES.some((e) => e.id === id)).map(([id, label]) => withStudy(EXAMPLES.find((e) => e.id === id), label)), ...blanks]
+      .map((d0) => { const d = JSON.parse(JSON.stringify(d0)); return JSON.stringify(cleanDeposit(JSON.parse(JSON.stringify(d)))) === JSON.stringify(d); });
+    const f = JSON.parse(inputsFileText()); const back = cleanDeposit(f.deposit); const set = cleanJSON(f.settings);
+    add('Every example and this run come back from an inputs file unchanged', same.every(Boolean) && JSON.stringify(back) === JSON.stringify(state.dep) && f.format === INPUTS_FORMAT && f.version === INPUTS_VERSION
+      && JSON.stringify(set.levels) === JSON.stringify(state.levels.custom) && JSON.stringify(set.comps.pick) === JSON.stringify(state.comps.pick),
+      `${same.filter(Boolean).length} of ${same.length} examples and blank projects, and this run’s ${Object.keys(back || {}).length} project fields, risk levels and comparables`);
+    const bad = { ...JSON.parse(JSON.stringify(state.dep)), juris: '<b>x</b>', route: 'magic', stage: 'pfs ', capex: -5, recovery: '90', asAt: '1800-01-01', buildYears: 7, ramp: [2], deck: 'constructor',
+      buildsOut: ['O01', 'nope'], sched: [[1, 'x', null, null, null]], capexSched: [[10, null, null, null, 5]], operator: '<i>x</i>', loaded: { id: 'nope' }, extra: 1, mea: { mt: 5, g: -1, note: '<i>x</i>' }, legs: [{ mode: '<b>x</b>', km: 5 }] };
+    const cd = cleanDeposit(JSON.parse(JSON.stringify(bad).replace('{', '{"__proto__":{"polluted":1},')));
+    const gone = ['juris', 'route', 'stage', 'capex', 'recovery', 'asAt', 'buildYears', 'ramp', 'deck', 'buildsOut', 'sched', 'capexSched', 'legs'].filter((k) => cd[k] !== null);
+    add('A crafted file is cleaned: unknown choices, bad figures and dates, and anything the page does not ask for are left out', !gone.length && cd.operator === null && !hasOwn(cd, 'loaded') && !hasOwn(cd, 'extra')
+      && JSON.stringify(cd.mea) === '{"mt":5,"g":null}' && ({}).polluted === undefined && Object.getPrototypeOf(cd) === Object.prototype && cd.name === state.dep.name,
+      gone.length ? `kept ${gone.join(', ')}` : '13 bad values and the study’s notes blank; the unknown study and the extra key left out; the name kept');
+    const dx = { ...state.dep, sched: [['"><b id="x">', 1, null, null, null]], capexSched: [['"><b id="x">', null, null, null]] }; const Dx = depositDerived(dx);
+    const html = schedRow(dx, Dx) + capexRow(dx, Dx);
+    add('Schedule and capex boxes take only numbers, whatever the project holds', !/<b id="x">/.test(html) && /id="sch-0-ore"[^>]*value=""/.test(html) && /id="cx-0-dev"[^>]*value=""/.test(html), 'a cell of text shows as a blank box');
+  }
   group = 'The long-term price a price needs';
   {
     const A = assetById('custom');
@@ -7270,6 +7420,12 @@ document.addEventListener('change', (e) => {
   }
   if (role === 'preset') { if (t.value) loadPreset(t.value); return; }
   if (role === 'cf-kind' || (t.closest && t.closest('#cf-form'))) { syncCompForm(); return; }
+  if (t.id === 'inputs-file' && t.files && t.files[0]) {   // read the chosen file as text; nothing in it runs
+    const f = t.files[0]; t.value = '';
+    if (f.size > 2e6) { showToast(`<b>${esc(f.name)}</b> was not opened: it is over 2 MB, too big for an inputs file.`); return; }
+    f.text().then((txt) => openInputs(txt, f.name), () => showToast(`<b>${esc(f.name)}</b> could not be read.`));
+    return;
+  }
   if (t.id === 'ci-file' && t.files && t.files[0]) {   // read the chosen file as text and check it; nothing in it runs
     const f = t.files[0]; if (f.size > 2e6) { $('#ci-out').innerHTML = '<p class="small"><b>That file is over 2 MB: split it.</b></p>'; return; }
     f.text().then((txt) => { $('#ci-text').value = txt; checkCompImport(); }, () => { $('#ci-out').innerHTML = '<p class="small"><b>The file could not be read.</b></p>'; });
@@ -7341,6 +7497,8 @@ document.addEventListener('click', (e) => {
     const f = document.querySelector(`${sheet ? '#sheet' : '#grid'} [data-grid-swap]`); if (f) f.focus({ preventScroll: true }); return; }
   if (el.dataset.deckUse) { state.deckBy.custom = el.dataset.deckUse; renderAll(true); const f = document.getElementById('vb-deck'); if (f) f.focus({ preventScroll: true }); return; }
   if (el.hasAttribute('data-lt-use')) { useLtSolve(); return; }
+  if (el.hasAttribute('data-inputs-save')) { saveFile(`${fileBase()}-inputs.json`, inputsFileText(), 'application/json'); return; }
+  if (el.hasAttribute('data-inputs-open')) { const f = $('#inputs-file'); if (f) f.click(); return; }
   if (el.hasAttribute('data-builds-all')) { state.dep.buildsOut = null; rebuildCustom(); renderAll(); const f = $('#bu-' + BUILDS[0].id); if (f) f.focus({ preventScroll: true }); return; }
   if (el.hasAttribute('data-mc-price-reset')) { delete state.mc.price[comOf(state.dep)]; saveSettings(); mcEnsure(); renderRange(); $('#mc-vol') && $('#mc-vol').focus(); return; }
   if (el.hasAttribute('data-wi-reset')) { for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0; rebuildCustom(); renderAll(true); return; }
