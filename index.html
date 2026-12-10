@@ -300,6 +300,10 @@ details.c-more[open] > summary { padding-bottom: 6px; }
 .c-fl .c-i { margin-left: 6px; vertical-align: -3px; }
 .c-in { display: grid; grid-template-columns: minmax(0, 1fr) 62px; align-items: center; gap: 6px; }
 .c-in > select, .c-in > input[type="text"] { grid-column: 1 / -1; }
+.c-in.c-pay { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+.c-in.c-pay > select { grid-column: auto; }
+.c-f > .c-lts { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.45; }
+@media (max-width: 560px) { .c-f.c-f-pay { grid-template-columns: minmax(0, 1fr); } }
 .c-in input, .c-in select, table.res input, table.res select { width: 100%; min-width: 0; min-height: 34px; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 14px; }
 .c-in input::placeholder, table.res input::placeholder { color: var(--muted); opacity: 1; }
 .u { font-size: 11.5px; line-height: 1.2; color: var(--muted); }
@@ -395,6 +399,7 @@ tr.c-now > :first-child { background: var(--accent-soft); }
 .c-fhead fieldset.seg { margin: 0; }
 .c-deal-range { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 2px 0 4px; font-size: 13px; }
 .c-deal-range b { font-size: 1.3rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.c-deal-lt { margin: 10px 0 2px; font-size: 13.5px; line-height: 1.45; }
 .f-band { fill: var(--accent-soft); }
 .f-range { fill: var(--total); opacity: .5; }
 .c-mnote { display: none; }
@@ -582,7 +587,7 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
 @media (max-width: 400px) { .c-sec-s { white-space: normal; } }
 /* Touch screens: 16px text stops iPhones zooming in on a field; bigger thumbs are easier to drag */
 @media (pointer: coarse) {
-  .c-in input, .c-in select, table.res input, table.res select, select.c-start, .c-pick-sel { font-size: 16px; }
+  .c-in input, .c-in select, .c-bid-in input, .c-bid-in select, table.res input, table.res select, select.c-start, .c-pick-sel { font-size: 16px; }
   input.lvl, input.c-range { height: 36px; }
   input.lvl::-webkit-slider-thumb, input.c-range::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -11px; }
   input.c-range::-webkit-slider-thumb { margin-top: -12px; }
@@ -754,6 +759,7 @@ details.c-fold { margin-top: 10px; }
 .c-bid-r { display: grid; grid-template-columns: 168px minmax(0, 1fr); align-items: center; gap: 4px 12px; }
 .c-bid-k { font-size: 13px; font-weight: 700; }
 .c-bid-in { display: grid; grid-template-columns: minmax(0, 150px) auto; align-items: center; gap: 8px; }
+.c-bid-in select { min-width: 0; min-height: 34px; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 14px; }
 .c-bid-in input { width: 100%; min-width: 0; min-height: 34px; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 14px; }
 .c-bid-out { grid-column: 2; font-size: 13.5px; line-height: 1.4; }
 .c-bid-out b { font-variant-numeric: tabular-nums; }
@@ -2526,7 +2532,7 @@ const state = {
   ffUnit: 'm',                            // the football field in US$M ('m') or a share ('share')
   grid: { row: 'price', col: 'drate', metric: 'nav' },   // the sensitivity table: its rows, columns and figure
   myDeck: { gold: null, spodumene: null, copper: null },   // your own decks: { p: [a price a year from the valuation date], src: where it comes from }
-  mc: { conf: 80, offer: null, price: {} }   // range of outcomes: the share of runs that must earn the rate (%), the price you test (US$M, null = the default) and your own price spread by commodity
+  mc: { conf: 80, offer: null, offerUnit: 'm', price: {} }   // range of outcomes: the share of runs that must earn the rate (%), the price you pay (null = the default) for the equity in US$M ('m') or a share ('share'), and your own price spread by commodity
 };
 const assetById = (id) => ASSETS.find((a) => a.id === id);
 // A long-term price, if set, replaces the deck's flat tail (the near-term forecast years stay as they are; every year of your own deck stays).
@@ -2786,7 +2792,7 @@ const F = {
   buildYears: { label: 'Build time', type: 'sel', opts: OPT.build, num: true, show: (d) => !hasCapexD(d) },
   ramp: { label: 'Ramp-up', type: 'sel', opts: (d) => (hasSchedD(d) ? [['study', 'As in the year-by-year plan'], OPT.ramp[1]] : OPT.ramp) },
   deck: { label: 'Price deck', type: 'deck' },
-  lt: { label: 'Long-term price', unit: (d) => CP[comOf(d)].price, type: 'lt', help: 'Replaces the long-run price; the near-term years stay. With your own deck, it applies after your last year.' },
+  lt: { label: 'Long-term price', unit: (d) => CP[comOf(d)].price, type: 'lt', help: 'Replaces the long-run price; the near-term years stay. With your own deck, it applies after your last year. Price you pay, below, finds the long-term price a price needs.' },
   realisation: { label: 'Discount to benchmark', unit: '%', type: 'num', typical: T('realisation_discount_pct'), show: isLiD, help: 'Price received below SC6 for grade, impurities and contract terms.' },
   rateIn: { label: 'Discount rate', unit: '% real', type: 'rate', help: 'Before country risk; the Political risk adds the country premium. Industry norm: 8% real for base metals and lithium, 5% for gold (KPMG, 2014, cited in What Drives Mining Project Value); the lithium studies’ median is 8%. Changing the commodity resets it to the norm.' },
   ownership: { label: 'Ownership', unit: '%', type: 'pct' },
@@ -2825,7 +2831,7 @@ const SECTIONS = [
     more: { title: 'Free carry and withholding tax', keys: ['freeCarry', 'wht'], sum: (d, D) => `${pct(D.carry, 0)} · ${num1(d.wht || 0, 0)}%` } },
   { id: 'capital', title: 'Capital', keys: ['capex', 'CAPEX', 'firstProdIn', 'sustaining', 'closure', 'wcDays', 'decisionYears', 'buildYears', 'ramp'],
     sum: (d, D) => (D.hasCT ? `US$${num1(D.capexM, 0)}M by year · first production ${fpWhen(D.build + D.decision)}` : `US$${num1(D.capexM, 0)}M · first production ${yearLabel(D.firstProd)}`) },
-  { id: 'price', title: 'Price and rate', keys: ['deck', 'MYDECK', 'lt', 'realisation', 'rateIn', 'ownership'], sum: () => `${myDeck().label} · ${pct(state.rateBy.custom, 1)} real` },
+  { id: 'price', title: 'Price and rate', keys: ['deck', 'MYDECK', 'lt', 'LTSOLVE', 'realisation', 'rateIn', 'ownership'], sum: () => `${myDeck().label} · ${pct(state.rateBy.custom, 1)} real` },
   { id: 'deal', title: 'Company and deal', keys: ['buyer', 'stage', 'studyNpv', 'dealCcy', 'dealFx', 'sharePrice', 'sharesM', 'cashM', 'debtM', 'otherM', 'corporate'],
     sum: (d) => { const k = dealInputs(d); return `${d.buyer === 'buyer' ? 'Funded buyer · ' : ''}${k.price > 0 && k.shares > 0 ? `${k.sym}${num1(k.price, 3)}, ${num1(k.shares, 0)}M shares` : 'no share price'}`; } },
   { id: 'offtake', title: 'Offtake', keys: ['offtakeShare', 'offtakeYears', 'offtakeTerms', 'offtakePrice', 'offtakeCap'],
@@ -2897,6 +2903,7 @@ function fieldRow(key, d, D) {
   if (key === 'RESOURCE') return resourceRow(d);
   if (key === 'SCHED') return schedRow(d, D);
   if (key === 'MYDECK') return myDeckRow(d);
+  if (key === 'LTSOLVE') return ltSolveRow(d);
   if (key === 'CAPEX') return capexRow(d, D);
   if (key === 'LEGS' && isAuD(d)) return '';
   if (key === 'LEGS') return legsRow(d, D);
@@ -2967,6 +2974,68 @@ function myDeckRow(d) {
     <div class="table-wrap c-sched c-mydeck"><table class="res c-sched-t"><thead><tr><th scope="col">Year</th><th scope="col">Price <span class="u">${esc(u)}</span></th><th scope="col"><span class="sr-only">Delete</span></th></tr></thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>
     <p class="c-sched-b">${on ? '<span class="pill flag-sourced">In use</span>' : r ? btn('data-mydeck-use', 'Use this deck') : 'Enter a price to use it'} · ${P.length < MYDECK_MAX ? `${btn('data-mydeck-add', 'Add a year')} · ` : ''}${btn('data-mydeck-paste', 'Paste from a spreadsheet')} · ${btn('data-mydeck-clear', 'Clear')}</p></div>
     <div class="c-f" id="row-MYDECK-src"><div class="c-fl"><label for="md-src">Your deck’s source</label></div><div class="c-in"><input id="md-src" data-mydeck-src="1" type="text" maxlength="120" value="${esc((m && m.src) || '')}" placeholder="Broker consensus, Sep 2023"></div></div>`;
+}
+// The price you pay, and the long-term price it needs: the answer, with a button that puts it in Long-term price.
+const ltRowShown = () => { const D = assetById('custom').derived; return D.resMt > 0 && !D.missing.length; };
+function ltSolveRow(d) {
+  if (!ltRowShown()) return '';
+  const tip = `<p>What a price assumes about the long run: the long-term price at which equity value after risks, at this discount rate and with the case’s moves, equals the price you pay. The deck’s near-term years stay as they are; with your own deck, the price runs after its last year. <b>Use this price</b> puts it in Long-term price above.</p>
+    <p>Type the price for the whole equity in US$M, or a price a share in the currency the shares trade in (with the shares outstanding under <b>Company and deal</b>). Left blank, it is the market cap. It is the same price you pay as in the range of outcomes and on the football field.</p>`;
+  return `<div class="c-f c-f-pay" id="row-LTSOLVE"><div class="c-fl"><label for="lts-pay">Price you pay</label>${info('i-lts', tip, 'About the price you pay')}</div>
+    <div class="c-in c-pay">${payInput('lts-pay', 'lts-out')}${payUnitCtl('lts-unit')}</div><p class="c-lts" id="lts-out">${ltSolveText()}</p></div>`;
+}
+// The price you pay as an input, its placeholder the market cap in the unit it is typed in; and that unit, as a menu when there are shares.
+function payInput(id, desc) {
+  const k = dealInputs(state.dep); const mc = k.price > 0 && k.shares > 0 ? k.price * k.shares * 1e6 * k.fx : null;
+  return `<input type="number" id="${id}" inputmode="decimal" step="any" min="0" data-role="mc-offer" value="${state.mc.offer == null ? '' : state.mc.offer}"${mc != null ? ` placeholder="${payIn(mc)}"` : ''} aria-describedby="${desc}">`;
+}
+function payUnitCtl(id) {
+  const k = dealInputs(state.dep); const per = state.mc.offerUnit === 'share';
+  if (!(k.shares > 0)) return `<span class="u">${per ? `${esc(k.sym)} a share` : 'US$M for the equity'}</span>`;
+  return `<select id="${id}" data-role="mc-unit" aria-label="Unit of the price you pay"><option value="m"${per ? '' : ' selected'}>US$M, equity</option><option value="share"${per ? ' selected' : ''}>${esc(k.sym)} a share</option></select>`;
+}
+// The solver's answer in a sentence.
+const ltNowText = (r, c) => (state.lt.custom != null ? `your long-term price is ${fmtPrice(state.lt.custom, c)}`
+  : `${r.raw.id === 'mydeck' ? 'your deck ends at' : r.raw.id === 'studydeck' ? 'the study’s deck has' : `the ${r.raw.label} deck has`} ${fmtPrice(r.raw.flat, c)}`);
+function ltKeepText(raw) {
+  if (raw.byProdYear) return 'The study’s years away from its flat price stay.';
+  const ys = Object.keys(withLongTerm(raw, 1).prices || {}).map(Number).filter((y) => isFinite(y) && y >= MODEL.firstYear);
+  return ys.length ? `Years to ${yearLabel(Math.max(...ys))} stay as the deck has them.` : 'It is the price in every year.';
+}
+function ltSolveText() {
+  const c = comOf(state.dep); const k = dealInputs(state.dep);
+  if (state.mc.offer != null && state.mc.offerUnit === 'share' && !(k.shares > 0)) return 'Enter the shares outstanding under <b>Company and deal</b> to use a price a share.';
+  const s = ltSolveNow();
+  if (!s) return 'Type the price you pay, or the share price and shares under <b>Company and deal</b>, to see the long-term price it needs.';
+  const r = s.res; if (!r) return '';
+  const tg = s.t.own ? `${money(s.t.v)}${s.t.what ? ` (${esc(s.t.what)})` : ''}` : `the market cap, ${money(s.t.v)}`; const tgMid = s.t.own ? tg : `${tg},`;
+  if (r.none) return `The long-term price reaches no year of this mine’s life: ${r.raw.id === 'mydeck' ? 'your deck' : 'the deck'} sets every year. Change the deck’s prices instead.`;
+  if (r.below) return `Equity value after risks is above ${tg} even with a long-term price of zero: the deck’s near-term years cover it.`;
+  if (r.above) return `No long-term price up to ${fmtPrice(r.hi, c)} takes equity value after risks to ${tg}: it reaches ${money(r.vHi)}.`;
+  const cur = state.lt.custom; const same = cur != null && Math.abs(cur - r.lt) < Math.pow(10, -CP[c].priceDp) / 2;
+  const mv = state.whatIf.price ? `, before the case’s ${state.whatIf.price > 0 ? '+' : MINUS}${Math.abs(state.whatIf.price)}% price move` : '';
+  return `Equity value after risks matches ${tgMid} at a long-term price of <b>${fmtPrice(r.lt, c)}</b>${mv}${same ? ', the price in use.' : `; ${ltNowText(r, c)}.`} ${ltKeepText(r.raw)}${same ? '' : ' <button type="button" class="link-btn" data-lt-use="1">Use this price</button>'}`;
+}
+function useLtSolve() {
+  const s = ltSolveNow(); const r = s && s.res; if (!r || r.lt == null) return;
+  state.undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, myDeck: JSON.parse(JSON.stringify(state.myDeck)) };
+  state.lt.custom = r.lt; renderAll(true);
+  const el = document.getElementById('dep-lt'); if (el) el.focus({ preventScroll: true });
+  showToast(`Long-term price set to ${esc(fmtPrice(r.lt))}. <button type="button" class="link-btn" data-undo-load>Undo</button>`);
+}
+// After the price you pay changes: the range, the football field and the answer at once, the rest of the page once typing stops.
+function payChanged() {
+  renderRange(); drawDeal(); saveSettings();
+  const o = document.getElementById('lts-out'); if (o) o.innerHTML = ltSolveText();
+  for (const id of ['mc-offer', 'lts-pay']) { const el = document.getElementById(id); if (el && el !== document.activeElement) el.value = state.mc.offer == null ? '' : state.mc.offer; }
+  clearTimeout(typeTimer); typeTimer = setTimeout(() => renderAll(), 450);
+}
+// A new unit keeps the price: US$M to a price a share and back.
+function setPayUnit(u) {
+  const k = dealInputs(state.dep); if (!['m', 'share'].includes(u) || (u === 'share' && !(k.shares > 0))) return;
+  const usd = payUsd(); state.mc.offerUnit = u;
+  if (usd != null) state.mc.offer = payIn(usd);
+  saveSettings(); renderAll();
 }
 // Capex by year: a row a year from the valuation date. Blank sustaining cells take the rate per unit, shown in grey.
 function capexRow(d, D) {
@@ -3519,6 +3588,7 @@ function findEntries(d = state.dep) {
     if (k === 'RESOURCE') { out.push({ label: 'Resource: Measured, Indicated and Inferred', sec, target: 'dep-ind-mt', help: 'tonnes grade' }); continue; }
     if (k === 'SCHED') { out.push({ label: 'Year-by-year plan', sec, target: 'row-SCHED', help: 'schedule production ore grade recovery' }); continue; }
     if (k === 'MYDECK') { out.push({ label: 'Your own price deck', sec, target: 'row-MYDECK', help: 'prices year by year forecast broker consensus' }); continue; }
+    if (k === 'LTSOLVE') { if (ltRowShown()) out.push({ label: 'Price you pay: the long-term price it needs', sec, target: 'lts-pay', help: 'long-term price implied solve bid offer market cap share price target' }); continue; }
     if (k === 'CAPEX') { out.push({ label: 'Capex by year', sec, target: 'row-CAPEX', help: 'development committed expansion sustaining schedule phasing spend' }); continue; }
     if (k === 'LEGS') { if (!isAuD(d)) out.push({ label: 'Concentrate to port: haulage legs', sec, target: 'dep-leg0-km', help: 'truck rail road haul distance rate' }); continue; }
     const f = F[k]; if (!f || (f.show && !f.show(d))) continue;
@@ -4054,6 +4124,10 @@ function dealHTML(a, an) {
       : cm === 'copper' ? ['EV per pound of copper', `${num1(v.evPerUnit * 100, 2)}¢`, `EV ${money(v.ev)} over ${num1(v.res / LB_PER_T / 1e6, 2)} Mt Cu in the resource (owner’s share)`]
         : ['EV per tonne of LCE', `US$${num1(v.evPerUnit, 0)}`, `EV ${money(v.ev)} over ${num1(v.res / 1e6, 2)} Mt LCE (owner’s share)`]);
   }
+  const ltLine = (() => { const s = ltSolveNow(); const r = s && s.res; const c = comOf(state.dep); if (!r || r.none) return '';   // what the price assumes about the long run
+    const who = s.t.own ? `Your price, ${money(s.t.v)}${s.t.what ? ` (${s.t.what})` : ''},` : `The market cap, ${money(s.t.v)},`;
+    const what = r.lt != null ? `needs a long-term price of <b>${esc(fmtPrice(r.lt, c))}</b> after risks` : r.below ? 'is covered at any long-term price' : `needs a long-term price over <b>${esc(fmtPrice(r.hi, c))}</b>`;
+    return `<p class="c-deal-lt">${esc(who)} ${what}; ${esc(ltNowText(r, c))}. <button type="button" class="link-btn" data-go="inputs#lts-pay">Set the price you pay</button></p>`; })();
   const tip = `<p>For a rough deal price. The project is valued unlevered and after tax: <b>project NPV</b> is the owner’s share of its cash flows after capex, royalties and tax, with no debt. <b>Equity value</b> bridges from it: less the present value of the company’s head office (from 2026 until the mine stops, at the same rate, before tax relief), plus cash, less debt, plus other assets. <b>Fully funded</b> raises the funding gap (capex less cash) as debt and new shares issued below the price, and spreads the value over the new share count.</p>
     <p>The chart sets the methods side by side: the DCF after risks, and again for a funded, experienced buyer (People and Funding at Low), each with price ±10% and the rate ±1 point; what listed peers trade at and takeovers paid, as multiples of study NPV; the stage multiple from <i>What Drives Mining Project Value</i>; and deals per unit of resource. Each bar is labelled at its low and high ends; the black tick is its mid. The shaded band runs from the median low to the median high; the dashed line is the market cap (the share price when drawn a share), and a solid line marks the price you pay once you enter one under the range of outcomes.</p>
     <p>Market multiples are quoted against the study NPV as published, so enter it under <b>Company and deal</b>. The <b>Comps</b> tab lists every peer and deal, lets you choose which to use, and sets each against what drives its value. Rows marked Filings were read from the scheme booklets, experts’ reports and company reports, with page references (listed developers: their shares, cash and debt, against a share price from web search); the rest came through web search in November and December 2026. Takeovers in 2026 paid more than the DCF at the full country premium would allow (Huayou for Atlantic Lithium, in Ghana): a buyer with political-risk cover may set Political to Low.</p>
@@ -4064,7 +4138,7 @@ function dealHTML(a, an) {
   const missing = ['trading', 'takeovers', 'deals'].filter((x) => !v.methods.some((m) => m.k === x));
   return `<section class="panel c-panel" id="deal" aria-labelledby="deal-t"><div class="c-ph"><h2 id="deal-t">Deal price${info('i-deal', tip, 'About the deal price')}</h2>${xpBtn('deal', 'the deal price charts and tables')}</div>${basisLine()}
     <p class="c-deal-range"><span class="muted">Indicated equity value</span> <b>${money(v.range.lo)} – ${money(v.range.hi)}</b>${v.listed ? ` <span class="muted">${usdSh(v.range.lo / v.shares)}–${usdSh(v.range.hi / v.shares)} a share</span>` : ''}</p>
-    ${bridge}${mkt.length ? `<dl class="c-kn c-kv2" data-xp-name="Market cap and P/NAV">${kv(mkt)}</dl>` : ''}
+    ${bridge}${mkt.length ? `<dl class="c-kn c-kv2" data-xp-name="Market cap and P/NAV">${kv(mkt)}</dl>` : ''}${ltLine}
     <div class="c-fhead"><h3 class="c-fhead-t">Equity value by method</h3>${v.listed ? `<fieldset class="seg c-fseg"><legend class="sr-only">Draw the football field in</legend><input type="radio" name="ffunit" id="ff-m" value="m" data-role="ffunit" ${state.ffUnit !== 'share' ? 'checked' : ''}><label for="ff-m">US$M</label><input type="radio" name="ffunit" id="ff-s" value="share" data-role="ffunit" ${state.ffUnit === 'share' ? 'checked' : ''}><label for="ff-s">A share (${esc(k.sym)})</label></fieldset>` : ''}</div>
     <div class="chart" id="deal-chart"></div>
     <details class="more c-fold" data-open-id="sec-meth" ${state.open.has('sec-meth') ? 'open' : ''}><summary>Low, mid and high by method, with the basis</summary>
@@ -4085,7 +4159,7 @@ function fieldSVG(v, width) {
   const tw = (t) => textW(t, 11);
   const labelW = narrow ? 92 : 168; const rowH = narrow ? 46 : 34; const axisH = 24;
   const rows = v.methods.map((m) => { const lo = cv(Math.min(m.lo, m.hi)); const hi = cv(Math.max(m.lo, m.hi)); return { ...m, lo, hi, mid: cv(m.mid), tl: lab(lo), th: lab(hi) }; });
-  const offerUsd = state.mc.offer != null && isFinite(state.mc.offer) ? state.mc.offer * 1e6 : null;
+  const offerUsd = payUsd();
   const lines = [v.mcap != null ? { x: cv(v.mcap), t: per ? `Share price ${shareMoney(cv(v.mcap), k.sym)}` : `Market cap ${money(v.mcap)}`, cls: 's-gold', dash: '5 4' } : null,
     offerUsd != null ? { x: cv(offerUsd), t: `You pay ${per ? shareMoney(cv(offerUsd), k.sym) : money(offerUsd)}`, cls: 's-after', dash: '' } : null].filter(Boolean);
   const vals = rows.flatMap((m) => [m.lo, m.hi]).concat(lines.map((l) => l.x), [0]);
@@ -4722,6 +4796,46 @@ async function addCompImport() {
 let mcJob = null;   // { key, s: the sampler, res: the result, prev: the last result, shown while these run }
 const mcPriceSet = () => state.mc.price[comOf(state.dep)] || {};
 const netCash = () => { const k = dealInputs(state.dep); return (k.cash - k.debt + k.other) * 1e6 * k.fx; };   // as the deal price adds it
+// The price you pay for the equity: typed in US$M, or as a price a share in the currency the shares trade in (which needs the
+// shares outstanding). null when blank.
+const payPerShare = () => state.mc.offerUnit === 'share' && dealInputs(state.dep).shares > 0;
+function payUsd() {
+  const o = state.mc.offer; if (o == null || !isFinite(o)) return null;
+  if (state.mc.offerUnit !== 'share') return o * 1e6;
+  const k = dealInputs(state.dep); return k.shares > 0 ? o * k.shares * 1e6 * k.fx : null;
+}
+// A figure in US$ in the unit the price you pay is typed in.
+const payIn = (usd) => { const k = dealInputs(state.dep); return payPerShare() ? +(usd / (k.shares * 1e6 * k.fx)).toFixed(3) : +(usd / 1e6).toFixed(1); };
+// What the long-term price solver aims at: the price you pay, else the market cap when the company is listed.
+function ltTarget() {
+  const k = dealInputs(state.dep); const p = payUsd();
+  if (p != null) return { v: p, own: true, what: payPerShare() ? `${shareMoney(state.mc.offer, k.sym)} a share` : '' };
+  if (k.price > 0 && k.shares > 0) return { v: k.price * k.shares * 1e6 * k.fx, own: false, what: 'the market cap' };
+  return null;
+}
+// The long-term price at which equity value after risks, with the case's moves, equals a target in US$. The deck's near-term
+// years stay; with your own deck, the price runs after its last year. The value rises with the price, so bisection finds it.
+function ltSolve(target) {
+  const wi = state.whatIf; const a = depositAsset(state.dep, 'custom', { wi }); const D = a.derived;
+  if (!(D.resMt > 0) || D.missing.length || !isFinite(target)) return null;
+  const c = commodityOf(a); const raw = deckRaw(a, state.deckBy.custom); const f = 1 + (wi.price || 0) / 100;
+  const ctl = { ...ctlFor(a), rate: Math.max(0, state.rateBy.custom + (wi.rate || 0) / 100), enabled: ALL_DIALS() }; const net = netCash();
+  const at = (lt) => { const r = runModel(a, { ...ctl, deck: scaleDeck(withLongTerm(raw, lt), f) }); return r.npvAttr - (r.pvHeadOffice || 0) + net; };
+  const dp = CP[c].priceDp + 2; let lo = 0; let hi = CP[c].beMax; const vLo = at(lo); const vHi = at(hi);
+  const out = { target, vLo, vHi, hi, raw };
+  if (!(vHi - vLo > 1e5)) return { ...out, none: true };   // the long-term price reaches no year of the mine's life
+  if (target <= vLo) return { ...out, below: true };
+  if (target > vHi) return { ...out, above: true };
+  for (let i = 0; i < 60 && hi - lo > Math.pow(10, -dp); i++) { const mid = (lo + hi) / 2; if (at(mid) >= target) hi = mid; else lo = mid; }
+  const lt = +hi.toFixed(dp); return { ...out, lt, v: at(lt) };
+}
+let ltMemo = null;   // the last answer, keyed by what it rests on, so a redraw solves once
+function ltSolveNow() {
+  const t = ltTarget(); if (!t) return null;
+  const key = JSON.stringify([state.dep, state.levels.custom, state.ext.custom || null, state.whatIf, state.deckBy.custom, state.rateBy.custom, state.myDeck[comOf(state.dep)], t.v]);
+  if (!ltMemo || ltMemo.key !== key) ltMemo = { key, t, res: ltSolve(t.v) };
+  return ltMemo;
+}
 function mcEnsure() {
   const a = assetById('custom'); const an = ANALYSIS.custom;
   if (!an || an.pending) { mcJob = null; return; }
@@ -4753,7 +4867,7 @@ function mcFinish(job) {
 }
 // The default price to test: the market cap when the company is listed, otherwise the equity value after risks.
 function mcOffer(an) {
-  if (state.mc.offer != null) return { v: state.mc.offer * 1e6, own: true };
+  const p = payUsd(); if (p != null) return { v: p, own: true };
   const k = dealInputs(state.dep);
   if (k.price > 0 && k.shares > 0) return { v: k.price * k.shares * 1e6 * k.fx, own: false, what: 'the market cap' };
   return { v: an.risk.npvAttr - (an.risk.pvHeadOffice || 0) + netCash(), own: false, what: 'the risked equity NAV' };
@@ -4794,8 +4908,8 @@ function rangeInner(a, an) {
     <div class="legend c-mc-legend"><span><i class="sw sw-ok"></i>Earns ${rate} at your price</span><span><i class="sw sw-no"></i>Falls short</span><span><i class="sw sw-band"></i>10th to 90th percentile</span></div>
     <div class="chart" id="range-chart"></div>
     <div class="c-bid">
-      <div class="c-bid-r"><label for="mc-offer" class="c-bid-k">Price you pay</label><span class="c-bid-in"><input type="number" id="mc-offer" inputmode="decimal" step="any" data-role="mc-offer" value="${state.mc.offer == null ? '' : state.mc.offer}" placeholder="${(b.offer.v / 1e6).toFixed(1)}" aria-describedby="mc-chance"><span class="u">US$M for the equity</span></span>
-        <p class="c-bid-out" id="mc-chance"><b>${pct(b.chance, 0)}</b> of runs earn ${rate} or more at ${money(b.offer.v)}${b.offer.own ? '' : `, ${b.offer.what}`}.</p></div>
+      <div class="c-bid-r"><label for="mc-offer" class="c-bid-k">Price you pay</label><span class="c-bid-in"><input type="number" id="mc-offer" inputmode="decimal" step="any" data-role="mc-offer" value="${state.mc.offer == null ? '' : state.mc.offer}" placeholder="${payIn(b.offer.v)}" aria-describedby="mc-chance">${payUnitCtl('mc-unit')}</span>
+        <p class="c-bid-out" id="mc-chance"><b>${pct(b.chance, 0)}</b> of runs earn ${rate} or more at ${money(b.offer.v)}${b.offer.own ? (payPerShare() ? ` (${esc(shareMoney(state.mc.offer, dealInputs(state.dep).sym))} a share)` : '') : `, ${b.offer.what}`}.</p></div>
       <div class="c-bid-r"><label for="mc-conf" class="c-bid-k">Share of runs that must earn the rate</label><input type="range" class="c-range" id="mc-conf" min="50" max="95" step="5" value="${state.mc.conf}" data-role="mc-conf" aria-valuetext="${state.mc.conf}% of runs" aria-describedby="mc-walk">
         <p class="c-bid-out" id="mc-walk">${walk}</p></div>
       <p class="small muted c-mc-note">Runs use your inputs and risk settings, with the price varying at ${num1(pp.vol, 0)}% volatility a year and swings halving in ${num1(pp.half, 1)} year${pp.half === 1 ? '' : 's'}; ${num1(R.n, 0)} runs. These are shares of simulated outcomes, not measured odds.</p>
@@ -5122,6 +5236,7 @@ function buildCSV() {
     line('Currency', dk.ccy, `US$${dk.fx.toFixed(4)} per unit`), line('Share price', dk.price ?? '', dk.ccy), line('Shares outstanding', dk.shares ?? '', 'M'),
     line('Risked NAV a share', n2(dv.perShare), 'US$'), line('Fully funded NAV a share, risked', n2(dv.funded), 'US$'), line('Market cap', m2(dv.mcap), 'US$M'),
     line('P/NAV unrisked', n2(dv.pnavBase, 2), '×'), line('P/NAV risked', n2(dv.pnavRisk, 2), '×'), line(`EV per ${CP[D.commodity].resUnit} of resource (owner’s share)`, n2(dv.evPerUnit, D.commodity === 'copper' ? 4 : 0), 'US$'),
+    ...(() => { const s = ltSolveNow(); const r = s && s.res; return r && r.lt != null ? [line(s.t.own ? 'Long-term price the price you pay needs, after risks' : 'Long-term price the market cap needs, after risks', r.lt.toFixed(CP[D.commodity].priceDp), `${CP[D.commodity].price}, real; for ${m2(s.t.v)} US$M`)] : []; })(),
     ...dv.methods.map((m) => line(`Method: ${m.label}`, `${m2(m.lo)} to ${m2(m.hi)}`, `US$M; mid ${m2(m.mid)}; ${m.note}`)), '');
   out.push(line('Comparable', 'Kind', 'Multiple', 'Unit', 'Used', 'Note', 'Origin'), ...compRows(D.commodity).map((r) => line(...r)), '');
   if (BUILDS.length) out.push(line('Build outcome', 'Metal', 'Currency', 'Estimate (M)', 'Estimate basis', 'Final or latest (M)', 'Final ÷ estimate', 'Planned first production', 'Actual', 'Months late', 'Notes', 'Sources'),
@@ -5359,13 +5474,14 @@ function buildPDF() {
   text(M, y, `Indicated equity value ${usd(dv.range.lo)} to ${usd(dv.range.hi)}${dv.listed ? ` (${perSh(dv.range.lo / dv.shares)} to ${perSh(dv.range.hi / dv.shares)} a share)` : ''}`, 9.5, true); y -= 14;
   const lines = [`Risked equity NAV ${usd(dv.eqRisk)}: project NAV, owner’s share ${usd(dv.npvRisk)}, less corporate G&A ${usd(dv.hoRisk)}${dv.net ? `, ${dv.net >= 0 ? 'plus' : 'less'} net cash and other assets ${usd(Math.abs(dv.net))}` : ''}; unrisked ${usd(dv.eqBase)}. Funding gap ${usd(dv.gap)} (${num1(k.gear * 100, 0)}% debt, the rest new shares at ${num1(k.disc * 100, 0)}% below the price).`];
   if (dv.listed) lines.push(`Market cap ${usd(dv.mcap)} (${num1(k.shares, 1)}M shares at ${shareMoney(k.price, k.sym)}); P/NAV ${dv.pnavRisk == null ? 'n/m' : dv.pnavRisk.toFixed(2) + '×'} risked, ${dv.pnavBase == null ? 'n/m' : dv.pnavBase.toFixed(2) + '×'} unrisked; fully funded NAV ${shareMoney(dv.funded, 'US$')} a share, risked.`);
+  { const s = ltSolveNow(); const r = s && s.res; if (r && r.lt != null) lines.push(`${s.t.own ? `The price you pay, ${usd(s.t.v)}${s.t.what ? ` (${s.t.what})` : ''},` : `The market cap, ${usd(s.t.v)},`} needs a long-term price of ${fmtPrice(r.lt)} for equity value after risks to match it; ${ltNowText(r, comOf(state.dep))}.`); }
   const dcp = debtCases(a, an);
   if (dcp && dcp.deck) { const dn = dcp.down; const dnText = !dn ? '' : dn.closed ? '; on the Downside deck the mine does not pay to run, so the loan is not repaid' : `, ${coverText(dn.min)} (${dn.minYear}) on the Downside deck${dn.breaks.length ? `, below the covenant in ${yearRuns(dn.breaks)}` : ''}`;
     lines.push(`Loan ${usd(dcp.plan.amount)} at ${num1(dcp.plan.rate * 100, 1)}% real over ${dcp.plan.years} years: ${dcp.deck.closed ? 'not repaid on the deck' : `lowest debt cover ${coverText(dcp.deck.min)} (${dcp.deck.minYear}) on the deck${dcp.deck.breaks.length ? `, below the ${coverText(dcp.plan.min)} covenant in ${yearRuns(dcp.deck.breaks)}` : ` against a ${coverText(dcp.plan.min)} covenant`}`}${dnText}.`); }
   if (dv.partner > 0) lines.push(`Strategic partner: ${usd(dv.partner)}${dv.listed ? ` for ${num1(dv.partnerShares / 1e6, 1)}M shares, ${num1(dv.prem * 100, 0)}% above the price` : ''}.`);
   for (const l of lines) para(l, 8.4);
   // football field
-  const youPay = state.mc.offer != null && isFinite(state.mc.offer) ? state.mc.offer * 1e6 : null;
+  const youPay = payUsd();
   const vals = dv.methods.flatMap((m) => [m.lo, m.hi]).concat(dv.mcap != null ? [dv.mcap] : [], youPay != null ? [youPay] : [], [0]); const lo = Math.min(...vals); const hi = Math.max(...vals);
   const fx0 = M + 150; const fx1 = Wp - M - 52; const sx = (v) => fx0 + (v - lo) / ((hi - lo) || 1) * (fx1 - fx0);
   y -= 14; const top = y + 6;
@@ -6038,6 +6154,7 @@ function loadSettings() {
   if (o.mc && typeof o.mc === 'object') {
     const c = Number(o.mc.conf); if (c >= 50 && c <= 95 && c % 5 === 0) state.mc.conf = c;
     if (o.mc.offer == null || isFinite(o.mc.offer)) state.mc.offer = o.mc.offer ?? null;
+    if (['m', 'share'].includes(o.mc.offerUnit)) state.mc.offerUnit = o.mc.offerUnit;
     for (const k of Object.keys(PRICE_RISK)) { const p = o.mc.price && o.mc.price[k]; if (!p || typeof p !== 'object') continue; const q = {};
       if (isFinite(p.vol) && p.vol >= 0 && p.vol <= 150) q.vol = p.vol; if (isFinite(p.half) && p.half >= 0.5 && p.half <= 50) q.half = p.half; if (Object.keys(q).length) state.mc.price[k] = q; }
   }
@@ -6656,6 +6773,28 @@ function runChecks() {
       add('Years to construction are whole years: 0.25 counts as 0 and 0.5 as 1, never a project with no output', yv.every((v) => isFinite(v) && v !== 0) && Math.abs(yv[1] - yv[0]) < 1 && Math.abs(yv[2] - yv[3]) < 1, yv.map((v) => money(v)).join(', '));
     }
   }
+  group = 'The long-term price a price needs';
+  {
+    const A = assetById('custom');
+    if (A.derived.resMt > 0 && !A.derived.missing.length) {
+      const keep = { lt: state.lt.custom, offer: state.mc.offer, unit: state.mc.offerUnit, rate: state.rateBy.custom, sh: state.dep.sharesM };
+      const eqNow = () => { const r = valueWith(state.whatIf, false, true); return r.npvAttr - (r.pvHeadOffice || 0) + netCash(); };
+      const e0 = eqNow(); const T = Math.max(e0 * 1.4, e0 + 50e6);   // a price above the value now
+      state.mc.offerUnit = 'm'; state.mc.offer = T / 1e6; const r1 = (ltSolveNow() || {}).res;
+      let hit = null; if (r1 && r1.lt != null) { state.lt.custom = r1.lt; hit = eqNow(); state.lt.custom = keep.lt; }
+      add('The long-term price found makes equity value after risks the price you pay, within US$1M', hit != null && Math.abs(hit - T) < 1e6,
+        r1 && r1.lt != null ? `${fmtPrice(r1.lt)} gives ${money(hit)} against ${money(T)}` : `no answer ${JSON.stringify(r1 && { below: r1.below, above: r1.above, none: r1.none })}`);
+      state.rateBy.custom = keep.rate + 0.01; const r2 = (ltSolveNow() || {}).res; state.rateBy.custom = keep.rate;
+      add('A higher discount rate needs a higher long-term price for the same price', !!(r1 && r2 && r1.lt != null && r2.lt != null && r2.lt > r1.lt),
+        r1 && r2 && r1.lt != null && r2.lt != null ? `${fmtPrice(r1.lt)} at ${pct(keep.rate, 1)}, ${fmtPrice(r2.lt)} at ${pct(keep.rate + 0.01, 1)}` : 'no answer');
+      if (!(state.dep.sharesM > 0)) state.dep.sharesM = 100;
+      const k = dealInputs(state.dep); state.mc.offerUnit = 'share'; state.mc.offer = T / (k.shares * 1e6 * k.fx); const r3 = (ltSolveNow() || {}).res;
+      const usd3 = payUsd(); state.mc.offerUnit = 'm'; const back = payIn(usd3);
+      add('A price a share is the same price for the equity, and changing the unit keeps it', !!(r1 && r3 && r1.lt != null && r3.lt != null && Math.abs(r3.lt - r1.lt) < Math.pow(10, -CP[comOf(state.dep)].priceDp)) && Math.abs(back - T / 1e6) < 0.1,
+        `${shareMoney(T / (k.shares * 1e6 * k.fx), k.sym)} × ${num1(k.shares, 2)}M shares × ${k.fx.toFixed(4)} = ${money(T)}; back in US$M ${back}; ${r3 && r3.lt != null ? fmtPrice(r3.lt) : 'no answer'}`);
+      state.lt.custom = keep.lt; state.mc.offer = keep.offer; state.mc.offerUnit = keep.unit; state.rateBy.custom = keep.rate; state.dep.sharesM = keep.sh; ltMemo = null; recompute();
+    }
+  }
   group = 'Risk amounts, value ladder and robustness';
   for (const a of ASSETS) {
     const an = ANALYSIS[a.id]; if (an.pending) continue;
@@ -6728,7 +6867,7 @@ function runChecks() {
     if (an && !an.pending) {
       const v = dealValues(a, an); const u0 = state.ffUnit; const o0 = state.mc.offer;
       const txt = (svg) => [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
-      state.ffUnit = 'm'; state.mc.offer = null;
+      state.ffUnit = 'm'; state.mc.offer = null; const un0 = state.mc.offerUnit; state.mc.offerUnit = 'm';
       const tw = txt(fieldSVG(v, 900)); const tn = txt(fieldSVG(v, 360));
       const endsW = v.methods.every((m) => tw.includes(money(Math.min(m.lo, m.hi))) && tw.includes(money(Math.max(m.lo, m.hi))));
       const endsN = v.methods.every((m) => tn.includes(`${money(Math.min(m.lo, m.hi))} – ${money(Math.max(m.lo, m.hi))}`));
@@ -6738,7 +6877,7 @@ function runChecks() {
         state.ffUnit = 'share'; state.mc.offer = null; const ts = txt(fieldSVG(v, 900)); const px = shareMoney(v.mcap / v.shares / v.k.fx, v.k.sym);
         per = ts.includes(`Share price ${px}`) && v.methods.every((m) => ts.includes(shareMoney(Math.max(m.lo, m.hi) / v.shares / v.k.fx, v.k.sym))); perTxt = `a share: share price ${px}`;
       }
-      state.ffUnit = u0; state.mc.offer = o0;
+      state.ffUnit = u0; state.mc.offer = o0; state.mc.offerUnit = un0;
       add('Football field: each bar labelled at both ends (under the bar on a phone), the price you pay drawn, a share when listed', endsW && endsN && youPay && per, `${v.methods.length} methods; ${perTxt}`);
       const rh = rangeHTML(a, an); const dh = debtHTML(a, an); const hasLoan = !!debtCases(a, an);
       add('The range of outcomes and debt cover fold to a summary line', /^<details[^>]*id="range"[^>]*data-open-id="sec-range"/.test(rh) && rh.includes('<summary id="sum-range">')
@@ -6979,7 +7118,7 @@ document.addEventListener('input', (e) => {
   } else if (ds.role === 'mc-conf') {   // the most to pay follows the slider; the runs stay as they are
     state.mc.conf = Number(t.value); renderRange(); saveSettings();
   } else if (ds.role === 'mc-offer') {
-    const v = t.value === '' ? null : Number(t.value); if (v == null || isFinite(v)) { state.mc.offer = v; renderRange(); drawDeal(); saveSettings(); }
+    const v = t.value === '' ? null : Number(t.value); if (v == null || (isFinite(v) && v >= 0)) { state.mc.offer = v; payChanged(); }
   } else if (t.tagName === 'INPUT' && (ds.dep || ds.depRate || ds.depLt || ds.sched || ds.mydeck || ds.capex)) {
     clearTimeout(typeTimer); typeTimer = setTimeout(() => applyField(t), 450);
   }
@@ -6993,6 +7132,7 @@ document.addEventListener('change', (e) => {
   if (role === 'wi') { state.whatIf[ds.k] = Number(t.value); rebuildCustom(); renderAll(); return; }
   if (role === 'tablemode') { state.tableMode = t.value; renderAll(); return; }
   if (role === 'ffunit') { state.ffUnit = t.value === 'share' ? 'share' : 'm'; saveSettings(); drawDeal(); return; }
+  if (role === 'mc-unit') { setPayUnit(t.value); return; }
   if (role === 'case') { if (t.value !== '~') setCase(t.value); return; }
   if (role === 'grid-row' || role === 'grid-col' || role === 'grid-metric') {   // the table follows; rows and columns never match
     const g = state.grid; g[role.slice(5)] = t.value; if (g.row === g.col) g.col = g.row === 'price' ? 'drate' : 'price';
@@ -7073,6 +7213,7 @@ document.addEventListener('click', (e) => {
   if (el.hasAttribute('data-grid-swap')) { const g = state.grid; [g.row, g.col] = [g.col, g.row]; saveSettings(); const sheet = !!el.closest('#sheet'); renderAll(true); if (sheet) openSensSheet('grid');
     const f = document.querySelector(`${sheet ? '#sheet' : '#grid'} [data-grid-swap]`); if (f) f.focus({ preventScroll: true }); return; }
   if (el.dataset.deckUse) { state.deckBy.custom = el.dataset.deckUse; renderAll(true); const f = document.getElementById('vb-deck'); if (f) f.focus({ preventScroll: true }); return; }
+  if (el.hasAttribute('data-lt-use')) { useLtSolve(); return; }
   if (el.hasAttribute('data-mc-price-reset')) { delete state.mc.price[comOf(state.dep)]; saveSettings(); mcEnsure(); renderRange(); $('#mc-vol') && $('#mc-vol').focus(); return; }
   if (el.hasAttribute('data-wi-reset')) { for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0; rebuildCustom(); renderAll(true); return; }
   if (el.hasAttribute('data-undo-load')) { undoLoad(); return; }
