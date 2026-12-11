@@ -2,7 +2,7 @@
 import json, re
 
 P = 'index.html'
-KEEP = ('id', 'commodity', 'kind', 'name', 'short', 'acquirer', 'ticker', 'project', 'country', 'stage', 'date', 'ev', 'nav', 'pnav', 'perUnit',
+KEEP = ('id', 'commodity', 'kind', 'name', 'short', 'acquirer', 'ticker', 'project', 'country', 'stage', 'date', 'ev', 'nav', 'pnav', 'perUnit', 'asPaid', 'normDate',
         'studyPrice', 'studyPriceText', 'studyRate', 'defaultIn', 'outReason', 'note', 'src', 'checked')
 data = json.load(open('data/comps.json', encoding='utf-8'))
 recs = [{k: r[k] for k in KEEP if r.get(k) not in (None, '', [])} | {'defaultIn': r['defaultIn']} for r in data['records']]

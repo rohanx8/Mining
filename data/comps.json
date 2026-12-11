@@ -964,6 +964,8 @@
    "ev": 5.3,
    "perUnit": 16.0938,
    "res": 0.776,
+   "asPaid": 6.83669503,
+   "normDate": "2026-08-17",
    "perUnitText": "A$24/oz at Aug 2026 gold; A$10/oz as paid",
    "note": "Andy Well Mining Pty Ltd (from Silver Lake Resources Ltd): A$8.00M for 0.78 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.35); converted at A$1 = US$0.663113",
    "src": [
@@ -991,6 +993,8 @@
    "ev": 11.3,
    "perUnit": 16.6972,
    "res": 1.156184,
+   "asPaid": 9.747761099999998,
+   "normDate": "2026-08-17",
    "perUnitText": "A$25/oz at Aug 2026 gold; A$15/oz as paid",
    "note": "Citadel Project (remaining 32% from Antipa Minerals Limited): A$17.00M for 1.16 Moz of resources and reserves (32% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.71); converted at A$1 = US$0.663113",
    "src": [
@@ -1018,6 +1022,8 @@
    "ev": 8.0,
    "perUnit": 25.2911,
    "res": 0.7843,
+   "asPaid": 10.17878455,
+   "normDate": "2026-08-17",
    "perUnitText": "A$38/oz at Aug 2026 gold; A$15/oz as paid",
    "note": "Sandstone Operations Pty Ltd (from Middle Island Resources Limited): A$12.04M for 0.78 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.49); converted at A$1 = US$0.663113",
    "src": [
@@ -1045,6 +1051,8 @@
    "ev": 10.3,
    "perUnit": 31.047,
    "res": 0.5371,
+   "asPaid": 19.23690813,
+   "normDate": "2026-08-17",
    "perUnitText": "A$47/oz at Aug 2026 gold; A$29/oz as paid",
    "note": "Glenburgh and Egerton Gold Projects (from Spartan Resources Limited): A$15.58M for 0.54 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.61); converted at A$1 = US$0.663113",
    "src": [
@@ -1072,6 +1080,8 @@
    "ev": 9.3,
    "perUnit": 31.8692,
    "res": 0.526,
+   "asPaid": 17.652068059999998,
+   "normDate": "2026-08-17",
    "perUnitText": "A$48/oz at Aug 2026 gold; A$27/oz as paid",
    "note": "Rights of Eastern Montague Project (from Gateway Mining Limited): A$14.00M for 0.53 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.81); converted at A$1 = US$0.663113",
    "src": [
@@ -1099,6 +1109,8 @@
    "ev": 36.4,
    "perUnit": 36.9288,
    "res": 1.3,
+   "asPaid": 27.989999729999997,
+   "normDate": "2026-08-17",
    "perUnitText": "A$56/oz at Aug 2026 gold; A$42/oz as paid",
    "note": "Central Tanami Project 50% (from Northern Star Resources Limited): A$54.87M for 1.30 Moz of resources and reserves (50% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.32); converted at A$1 = US$0.663113",
    "src": [
@@ -1126,6 +1138,8 @@
    "ev": 29.4,
    "perUnit": 50.8077,
    "res": 1.046,
+   "asPaid": 28.135884589999996,
+   "normDate": "2026-08-17",
    "perUnitText": "A$77/oz at Aug 2026 gold; A$42/oz as paid",
    "note": "Alto Metals Limited: A$44.39M for 1.05 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.81); converted at A$1 = US$0.663113",
    "src": [
@@ -1153,6 +1167,8 @@
    "ev": 165.8,
    "perUnit": 55.6087,
    "res": 3.9397,
+   "asPaid": 42.08115098,
+   "normDate": "2026-08-17",
    "perUnitText": "A$84/oz at Aug 2026 gold; A$63/oz as paid",
    "note": "Laverton Project (from Focus Minerals Limited): A$250.00M for 3.94 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.32); converted at A$1 = US$0.663113",
    "src": [
@@ -1180,6 +1196,8 @@
    "ev": 45.6,
    "perUnit": 60.9003,
    "res": 1.002115,
+   "asPaid": 45.549231969999994,
+   "normDate": "2026-08-17",
    "perUnitText": "A$92/oz at Aug 2026 gold; A$69/oz as paid",
    "note": "Aurumin Limited (ASX: AUN): A$68.83M for 1.00 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.34); converted at A$1 = US$0.663113",
    "src": [
@@ -1207,6 +1225,8 @@
    "ev": 25.2,
    "perUnit": 67.6375,
    "res": 0.945,
+   "asPaid": 26.66377373,
+   "normDate": "2026-08-17",
    "perUnitText": "A$102/oz at Aug 2026 gold; A$40/oz as paid",
    "note": "DC Mines Pty Ltd: A$38.00M for 0.94 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.54); converted at A$1 = US$0.663113",
    "src": [
@@ -1234,6 +1254,8 @@
    "ev": 77.9,
    "perUnit": 74.7328,
    "res": 2.4836,
+   "asPaid": 31.37187603,
+   "normDate": "2026-08-17",
    "perUnitText": "A$113/oz at Aug 2026 gold; A$47/oz as paid",
    "note": "Tulla Resources Plc: A$117.49M for 2.48 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.38); converted at A$1 = US$0.663113",
    "src": [
@@ -1261,6 +1283,8 @@
    "ev": 111.0,
    "perUnit": 79.6133,
    "res": 2.3,
+   "asPaid": 48.254733009999995,
+   "normDate": "2026-08-17",
    "perUnitText": "A$120/oz at Aug 2026 gold; A$73/oz as paid",
    "note": "Bullabulling Gold Pty Ltd (from Zijin Mining Group): A$167.38M for 2.30 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x1.65); converted at A$1 = US$0.663113",
    "src": [
@@ -1288,6 +1312,8 @@
    "ev": 82.1,
    "perUnit": 81.6093,
    "res": 2.517995,
+   "asPaid": 32.61189734,
+   "normDate": "2026-08-17",
    "perUnitText": "A$123/oz at Aug 2026 gold; A$49/oz as paid",
    "note": "Dacian Gold Limited (relevant interest of 80.08%): A$123.85M for 2.52 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.5); converted at A$1 = US$0.663113",
    "src": [
@@ -1315,6 +1341,8 @@
    "ev": 103.7,
    "perUnit": 82.2724,
    "res": 3.108201,
+   "asPaid": 33.34795277,
+   "normDate": "2026-08-17",
    "perUnitText": "A$124/oz at Aug 2026 gold; A$50/oz as paid",
    "note": "Bardoc Gold Limited: A$156.31M for 3.11 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.47); converted at A$1 = US$0.663113",
    "src": [
@@ -1342,6 +1370,8 @@
    "ev": 22.5,
    "perUnit": 92.3319,
    "res": 0.626215,
+   "asPaid": 35.861151039999996,
+   "normDate": "2026-08-17",
    "perUnitText": "A$139/oz at Aug 2026 gold; A$54/oz as paid",
    "note": "Alt Resources Ltd: A$33.87M for 0.63 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.57); converted at A$1 = US$0.663113",
    "src": [
@@ -1369,6 +1399,8 @@
    "ev": 42.4,
    "perUnit": 99.4669,
    "res": 1.002,
+   "asPaid": 42.273453749999994,
+   "normDate": "2026-08-17",
    "perUnitText": "A$150/oz at Aug 2026 gold; A$64/oz as paid",
    "note": "Vango Mining Limited: A$63.88M for 1.00 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.35); converted at A$1 = US$0.663113",
    "src": [
@@ -1396,6 +1428,8 @@
    "ev": 424.0,
    "perUnit": 101.2971,
    "res": 3.701576,
+   "asPaid": 114.53287735999999,
+   "normDate": "2026-08-17",
    "perUnitText": "A$153/oz at Aug 2026 gold; A$173/oz as paid",
    "note": "Magnetic Resources NL (ASX: MAU): A$639.35M for 3.70 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x0.88); converted at A$1 = US$0.663113",
    "src": [
@@ -1423,6 +1457,8 @@
    "ev": 53.7,
    "perUnit": 101.4099,
    "res": 1.1591,
+   "asPaid": 46.33833643999999,
+   "normDate": "2026-08-17",
    "perUnitText": "A$153/oz at Aug 2026 gold; A$70/oz as paid",
    "note": "Millennium Minerals Ltd (from IMC Pan Asia Alliance Pte Ltd): A$81.00M for 1.16 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.19); converted at A$1 = US$0.663113",
    "src": [
@@ -1450,6 +1486,8 @@
    "ev": 87.8,
    "perUnit": 111.3831,
    "res": 1.759,
+   "asPaid": 49.905884379999996,
+   "normDate": "2026-08-17",
    "perUnitText": "A$168/oz at Aug 2026 gold; A$75/oz as paid",
    "note": "Breaker Resources NL: A$132.37M for 1.76 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.23); converted at A$1 = US$0.663113",
    "src": [
@@ -1477,6 +1515,8 @@
    "ev": 28.4,
    "perUnit": 138.027,
    "res": 0.5052,
+   "asPaid": 56.20545788,
+   "normDate": "2026-08-17",
    "perUnitText": "A$208/oz at Aug 2026 gold; A$85/oz as paid",
    "note": "Kingwest Resources Ltd: A$42.82M for 0.51 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.46); converted at A$1 = US$0.663113",
    "src": [
@@ -1504,6 +1544,8 @@
    "ev": 45.4,
    "perUnit": 192.4884,
    "res": 0.542621,
+   "asPaid": 83.6848606,
+   "normDate": "2026-08-17",
    "perUnitText": "A$290/oz at Aug 2026 gold; A$126/oz as paid",
    "note": "Dacian Gold Limited (remaining 19.92%): A$68.48M for 0.54 Moz of resources and reserves (19.92% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.3); converted at A$1 = US$0.663113",
    "src": [
@@ -1531,6 +1573,8 @@
    "ev": 60.8,
    "perUnit": 209.3779,
    "res": 0.6787,
+   "asPaid": 89.52025499999999,
+   "normDate": "2026-08-17",
    "perUnitText": "A$316/oz at Aug 2026 gold; A$135/oz as paid",
    "note": "NTM Gold Ltd: A$91.62M for 0.68 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.34); converted at A$1 = US$0.663113",
    "src": [
@@ -1558,6 +1602,8 @@
    "ev": 121.5,
    "perUnit": 276.5977,
    "res": 1.1,
+   "asPaid": 110.50115031999998,
+   "normDate": "2026-08-17",
    "perUnitText": "A$417/oz at Aug 2026 gold; A$167/oz as paid",
    "note": "Apollo Consolidated Ltd: A$183.30M for 1.10 Moz of resources and reserves (100% interest, as printed). MinVal's multiple normalised to the gold price on 17 Aug 2026 (x2.5); converted at A$1 = US$0.663113",
    "src": [
@@ -1665,6 +1711,8 @@
    "ev": 5.3,
    "perUnit": 23.036,
    "res": 225043.0,
+   "asPaid": 23.57228622321067,
+   "normDate": "2026-10-01",
    "perUnitText": "A$86/t Li2O at Oct 2026 prices; A$88/t as paid",
    "note": "Dakota Minerals Limited to Pilbara Minerals Limited: 91,000 t Li2O of resources acquired at A$87.91/t as paid (A$8M, implied); A$85.91/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
    "src": [
@@ -1691,6 +1739,8 @@
    "ev": 24.7,
    "perUnit": 8.4947,
    "res": 2273923.5,
+   "asPaid": 10.85167129397493,
+   "normDate": "2026-10-01",
    "perUnitText": "A$32/t Li2O at Oct 2026 prices; A$40/t as paid",
    "note": "Kidman Resources Limited to Sociedad Quimica y Minera de Chile S.A.: 919,500 t Li2O of resources acquired at A$40.47/t as paid (A$37M, implied); A$31.68/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
    "src": [
@@ -1717,6 +1767,8 @@
    "ev": 1255.0,
    "perUnit": 485.0244,
    "res": 3750057.1999999997,
+   "asPaid": 334.6535299838253,
+   "normDate": "2026-10-01",
    "perUnitText": "A$1,809/t Li2O at Oct 2026 prices; A$1,248/t as paid",
    "note": "Mineral Resources Limited to Albemarle Corporation: 1,516,400 t Li2O of resources acquired at A$1,248.05/t as paid (A$1,893M, implied); A$1,808.84/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
    "src": [
@@ -1743,6 +1795,8 @@
    "ev": 68.8,
    "perUnit": 299.5029,
    "res": 333083.424,
+   "asPaid": 206.6483201415285,
+   "normDate": "2026-10-01",
    "perUnitText": "A$1,117/t Li2O at Oct 2026 prices; A$771/t as paid",
    "note": "Neometals Limited to Investor group: 134,688 t Li2O of resources acquired at A$770.67/t as paid (A$104M, implied); A$1,116.96/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
    "src": [
@@ -1769,6 +1823,8 @@
    "ev": 494.2,
    "perUnit": 202.1596,
    "res": 3514998.55,
+   "asPaid": 140.6051612656692,
+   "normDate": "2026-10-01",
    "perUnitText": "A$754/t Li2O at Oct 2026 prices; A$524/t as paid",
    "note": "Kidman Resources Ltd to Wesfarmers Ltd: 1,421,350 t Li2O of resources acquired at A$524.37/t as paid (A$745M, implied); A$753.93/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
    "src": [
@@ -1795,6 +1851,8 @@
    "ev": 39.8,
    "perUnit": 48.8687,
    "res": 161734.19999999998,
+   "asPaid": 246.00071152042054,
+   "normDate": "2026-10-01",
    "perUnitText": "A$182/t Li2O at Oct 2026 prices; A$917/t as paid",
    "note": "Breaker Resources NL to Global Lithium Resources Limited: 65,400 t Li2O of resources acquired at A$917.43/t as paid (A$60M for 20%); A$182.25/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
    "src": [
@@ -1821,6 +1879,8 @@
    "ev": 778.0,
    "perUnit": 314.9881,
    "res": 3078538.78,
+   "asPaid": 252.7230095026284,
+   "normDate": "2026-10-01",
    "perUnitText": "A$1,175/t Li2O at Oct 2026 prices; A$942/t as paid",
    "note": "Mineral Resources Limited to POSCO Holdings Inc: 1,244,860 t Li2O of resources acquired at A$942.50/t as paid (A$1,173M, implied); A$1,174.71/t normalised by SRK to the October 2026 lithium carbonate price. In US$ per t LCE at A$1 = US$0.663113 and 2.473 t LCE per t Li2O",
    "src": [
@@ -1846,6 +1906,8 @@
    "date": "2024-01-17",
    "ev": 65,
    "perUnit": 198.0671,
+   "asPaid": 181.71295866922395,
+   "normDate": "2026-10-01",
    "perUnitText": "US$490/t Li2O of resource at Oct 2026 prices",
    "defaultIn": false,
    "outReason": "Not at arm’s length: the buyer already held 55% (Snowden, p337); Leo’s sale of the rest is in the list",
@@ -1871,6 +1933,8 @@
    "date": "2026-08-12",
    "ev": 30.0,
    "perUnit": 57.3676,
+   "asPaid": 61.68555887455487,
+   "normDate": "2026-10-01",
    "perUnitText": "US$142/t Li2O of resource at Oct 2026 prices",
    "defaultIn": true,
    "outReason": "",

@@ -232,6 +232,7 @@ for r in T03['comparable_transactions']:
     add(id='au-dl-' + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-'), commodity='gold', kind='deal', name=name, acquirer=acq, project=r['project'],
         country='Australia', stage=None, stageText='Non-operating, with a resource', date=f'{y}-{int(m):02d}-{int(d):02d}',
         ev=r['value'] * FX['AUD'], perUnit=r['multiple_normalised'] * FX['AUD'], res=oz / 1e6,
+        asPaid=r['multiple'] * FX['AUD'], normDate='2026-08-17',
         perUnitText=f"A${r['multiple_normalised']:,.0f}/oz at Aug 2026 gold; A${r['multiple']:,.0f}/oz as paid",
         note=(f"{r['target']}: A${r['value']:,.2f}M for {oz / 1e6:.2f} Moz of resources and reserves ({r['interest_pct']:g}% interest, as printed). "
               f"MinVal's multiple normalised to the gold price on 17 Aug 2026 (x{r['normalisation_ratio']}); converted at A$1 = US${FX['AUD']}"),
@@ -278,6 +279,7 @@ for r in T01['comparable_transactions']:
     value = r['value'] if r['value'] is not None else r['multiple'] * t / 1e6
     add(id=f"li-dl-{re.sub(r'[^a-z0-9]+', '-', short.lower()).strip('-')}", commodity='spodumene', kind='deal', name=name, acquirer=acq, project=proj, short=short,
         country='Australia', stage=None, date=r['date'], ev=value * FX['AUD'], perUnit=norm * FX['AUD'] / LCE, res=t * LCE,
+        asPaid=r['multiple'] * FX['AUD'] / LCE, normDate='2026-10-01',
         perUnitText=f'A${norm:,.0f}/t Li2O at Oct 2026 prices; A${r["multiple"]:,.0f}/t as paid',
         note=(f"{r['target']} to {r['acquirer']}: {t:,.0f} t Li2O of resources acquired at A${r['multiple']:,.2f}/t as paid "
               f"({'A$' + format(value, ',.0f') + 'M' + (' for 20%' if r['value'] is not None else ', implied')}); A${norm:,.2f}/t normalised by SRK to the October 2026 "
@@ -291,6 +293,7 @@ for r in T02['comparable_transactions']:
     add(id='li-dl-' + ('goulamina-5' if gou else 'baixa-grande'), commodity='spodumene', kind='deal', short='Goulamina 5%' if gou else 'Baixa Grande',
         name='Leo Lithium (5%)' if gou else 'Lithium Iconic', acquirer='Ganfeng (GIC)' if gou else 'PLS', project=r['project'], country=r['country'],
         stage='build' if gou else None, date=r['date'], ev=r['value'] if gou else r['value_100pct'], perUnit=r['multiple'] / LCE,
+        asPaid=r['multiple'] / LCE / float(re.search(r'factor applied (\d+(?:\.\d+)?)', r['note']).group(1)), normDate='2026-10-01',
         perUnitText=f"US${r['multiple']:,.0f}/t Li2O of resource at Oct 2026 prices",
         defaultIn=not gou, outReason='Not at arm’s length: the buyer already held 55% (Snowden, p337); Leo’s sale of the rest is in the list' if gou else '',
         note=(('US$65M for 5% (US$1,300M for 100%) on 2.89 Mt Li2O of resource; ' if gou else 'US$30.0M at close (Snowden leaves out US$7.5M due at a decision to build, and a 2% royalty) on 0.20 Mt Li2O of resource; ')
