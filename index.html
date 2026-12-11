@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Strike Price</title>
+<title>Mine Valuation Tool</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Valuation of lithium, gold and copper development projects: a risked DCF, comparables and a football field.">
 <style>
@@ -543,7 +543,10 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
   .c-vb { gap: 4px 18px; }
   .c-kpi-main b { font-size: 1.4rem; }
   .brand { font-size: 14.5px; }
-  select.c-start { width: 138px; }
+  /* The name on a row of its own, so it is never cut short; Start from and the theme button below it, in their reading order */
+  .c-top { flex-wrap: wrap; row-gap: 8px; }
+  .brand { flex: 1 1 100%; }
+  select.c-start { flex: 1 1 0; min-width: 0; margin-left: 0; }
   .c-f { grid-template-columns: minmax(0, 1fr) minmax(136px, 50%); }
   .c-sl { grid-template-columns: minmax(0, 1fr) auto; }
   .c-track { grid-column: 1 / -1; grid-row: 2; grid-template-columns: 64px minmax(0, 1fr) 64px; }
@@ -819,7 +822,7 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
   <div class="wrap c-top">
     <div class="brand">
       <svg class="c-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="var(--mark)"/><path d="M5 22.5V18L9.5 12.5L13 16.5L17.5 10L20.5 13.5L23 6.5V22.5Z" fill="var(--brand-deep)" stroke="var(--brand-deep)" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <span>Strike Price<small id="brand-asset">Spodumene project</small></span>
+      <span>Mine Valuation Tool<small id="brand-asset">Spodumene project</small></span>
     </div>
     <nav class="c-tabs" aria-label="Views"><div role="tablist" aria-label="Views">
       <button type="button" role="tab" id="tab-inputs" data-tab="inputs" aria-controls="panel-inputs" aria-selected="true">Inputs</button>
@@ -845,7 +848,7 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
 </main>
 <div class="c-tip" id="tip" role="tooltip" hidden></div>
 <footer class="wrap c-foot">
-  <p class="c-made"><svg class="c-mark" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="var(--mark)"/><path d="M5 22.5V18L9.5 12.5L13 16.5L17.5 10L20.5 13.5L23 6.5V22.5Z" fill="var(--brand-deep)" stroke="var(--brand-deep)" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>Strike Price</b></span><span class="c-by">Created by <b>Rohan Patel</b> · <a href="https://www.linkedin.com/in/rohan-patel-136562130/" target="_blank" rel="noopener noreferrer" aria-label="Rohan Patel on LinkedIn">LinkedIn</a></span></p>
+  <p class="c-made"><svg class="c-mark" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="var(--mark)"/><path d="M5 22.5V18L9.5 12.5L13 16.5L17.5 10L20.5 13.5L23 6.5V22.5Z" fill="var(--brand-deep)" stroke="var(--brand-deep)" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>Mine Valuation Tool</b></span><span class="c-by">Created by <b>Rohan Patel</b> · <a href="https://www.linkedin.com/in/rohan-patel-136562130/" target="_blank" rel="noopener noreferrer" aria-label="Rohan Patel on LinkedIn">LinkedIn</a></span></p>
   <p>Cash flows discounted to <span id="foot-asat">1 January 2026</span> · market data and filings to 26 November 2026 · real US$ · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></p>
 </footer>
 <div class="c-pop" id="pop" role="dialog" aria-label="More information" hidden></div>
@@ -5364,7 +5367,7 @@ function buildCSV() {
   const line = (...cells) => cells.map(q).join(',');
   const m2 = (x) => (x == null || !isFinite(x) ? '' : (x / 1e6).toFixed(2));
   const deck = myDeck();
-  const out = [line('Strike Price', d.name || 'Project'), line(`Cash flows discounted to ${asAtText(true)}; years to ${yearEndText()}; market data and filings to 26 November 2026; real US$; owner’s share unless stated`), line('Basis', basisText()), ''];
+  const out = [line('Mine Valuation Tool', d.name || 'Project'), line(`Cash flows discounted to ${asAtText(true)}; years to ${yearEndText()}; market data and filings to 26 November 2026; real US$; owner’s share unless stated`), line('Basis', basisText()), ''];
   out.push(line('Result', 'Value', 'Unit'), line('Risked NAV', m2(an.risk.npvAttr), 'US$M'), line('Unrisked NAV', m2(an.base.npvAttr), 'US$M'),
     line('IRR after risks', an.risk.irr == null ? '' : (an.risk.irr * 100).toFixed(1), '%'), line('Discount rate used', (an.risk.rate * 100).toFixed(2), '% real, with country risk'), '');
   out.push(line('Key number', 'Value', 'Unit'), ...keyNumbers(a, an).map((k) => line(k.label, k.csv, k.unit)), '');
@@ -5504,7 +5507,7 @@ function buildXLSX() {
   const risk = cashSheet('Cash flow after risks', an.risk, 'Summary!$B$4'); const base = cashSheet('Cash flow before risks', an.base, 'Summary!$B$5'); const rr = rangeRows(a, an);
   const X = extraTables(a, an);
   const S = [
-    [{ v: `Strike Price: ${state.dep.name || 'Project'}`, s: 1 }],
+    [{ v: `Mine Valuation Tool: ${state.dep.name || 'Project'}`, s: 1 }],
     [`Cash flows discounted to ${asAtText(true)}; market data and filings to 26 November 2026; real US$; owner’s share unless stated. The rates below drive both cash-flow sheets.`],
     [],
     ['Discount rate after risks (real, with country risk)', { v: an.risk.rate, s: 3 }],
@@ -5605,7 +5608,7 @@ function buildPDF() {
   const heading = (t) => { y -= 16; text(M, y, t, 10.5, true); y -= 4; rule(y); y -= 11; };
   const table = (cols, rows, size = 8.2) => { for (const r of rows) { r.forEach((c, i) => { const col = cols[i]; const t = fit(c.t ?? c, size, !!c.b, col.w - 4); text(col.align === 'right' ? col.x + col.w : col.x, y, t, size, !!c.b, col.align || 'left', c.g ?? 0.1); }); y -= size + 3.6; } };
   const usd = (x) => money(x); const name = state.dep.name || 'Project';
-  text(M, y, `Strike Price: ${name}`, 15, true); y -= 15;
+  text(M, y, `Mine Valuation Tool: ${name}`, 15, true); y -= 15;
   para(`Valuation memo · ${basisText()}`, 8.5, 0.38); y += 3.9; rule(y, 0.6); y -= 20;
   const head = [['Risked NAV', usd(an.risk.npvAttr)], ['Unrisked NAV', usd(an.base.npvAttr)], ['IRR, risked', irrText(an.risk.irr)], ['Breakeven', beText(an.be)]];
   head.forEach(([t, v], i) => { const x = M + i * (Wp - 2 * M) / 4; text(x, y + 11, t, 8, false, 'left', 0.4); text(x, y - 4, v, 14, true); }); y -= 18;
@@ -5656,7 +5659,7 @@ function buildPDF() {
   }
   text(Wp - M, M + 2, 'Page 1 of 2', 7, false, 'right', 0.45);
   newPage();
-  text(M, y, `Strike Price: ${name}, continued`, 9.5, true, 'left', 0.35); y -= 6;
+  text(M, y, `Mine Valuation Tool: ${name}, continued`, 9.5, true, 'left', 0.35); y -= 6;
   heading('Diligence priorities, by the value riding on the answer (Low against High)');
   for (const r of questionRows(a, an).slice(0, 6)) {
     const lines = wrap(`${r[0]}. ${r[1]}`, 8.6, Wp - 2 * M - 92, true);
@@ -5674,14 +5677,14 @@ function buildPDF() {
   table(sc, [[{ t: 'Input', b: true }, { t: 'At −10%', b: true }, { t: 'At +10%', b: true }], ...inputSens(0.1).rows.slice(0, 6).map((r) => [r.label, r.dlo == null ? '–' : money(r.dlo, { plus: true }), money(r.dhi, { plus: true })])]);
   y = Math.max(y, M + 36); rule(M + 30, 0.75);
   wrap('A screening tool, not investment advice. Blank inputs use medians of published studies (page references in the app’s Data sheet); risk settings are estimates. Market multiples are from public data.', 7, Wp - 2 * M).slice(0, 2).forEach((l, i) => text(M, M + 20 - i * 9, l, 7, false, 'left', 0.45));
-  text(M, M + 2,`Generated ${new Date().toISOString().slice(0, 10)} with Strike Price, a valuation tool created by Rohan Patel.`, 7, false, 'left', 0.45);
+  text(M, M + 2,`Generated ${new Date().toISOString().slice(0, 10)} with the Mine Valuation Tool, created by Rohan Patel.`, 7, false, 'left', 0.45);
   text(Wp - M, M + 2, 'Page 2 of 2', 7, false, 'right', 0.45);
   pages.push(ops);
   // 1 catalog, 2 page tree, 3 and 4 the fonts, 5 the document's details, then each page and its contents
   const pageObj = (i) => 6 + i * 2;
   const objs = ['<< /Type /Catalog /Pages 2 0 R >>', `<< /Type /Pages /Kids [${pages.map((_, i) => `${pageObj(i)} 0 R`).join(' ')}] /Count ${pages.length} >>`,
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
-    `<< /Title ${pdfStr(`${name}: valuation memo`)} /Producer (Strike Price) >>`];
+    `<< /Title ${pdfStr(`${name}: valuation memo`)} /Producer (Mine Valuation Tool) >>`];
   pages.forEach((p, i) => { const content = p.join('\n');
     objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${Wp} ${Hp}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${pageObj(i) + 1} 0 R >>`, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`); });
   let pdf = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const offs = [];
@@ -6046,7 +6049,7 @@ function chartFile(id, name) {
     const lines = wrapText(`Basis: ${basisText()}`, 11, W); let fy = top + H + 22; let foot = '';
     for (const l of lines) { foot += `<text x="${pad}" y="${fy}" font-size="11" fill="${muted}">${esc(l)}</text>`; fy += 15; }
     const day = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-    foot += `<text x="${pad}" y="${fy}" font-size="11" fill="${muted}">${esc(`Strike Price, exported ${day}`)}</text>`;
+    foot += `<text x="${pad}" y="${fy}" font-size="11" fill="${muted}">${esc(`Mine Valuation Tool, exported ${day}`)}</text>`;
     const TW = W + pad * 2; const TH = Math.ceil(fy + pad - 6);
     const out = `<svg xmlns="http://www.w3.org/2000/svg" width="${TW}" height="${TH}" viewBox="0 0 ${TW} ${TH}" font-family="${esc(fam)}"><rect width="${TW}" height="${TH}" fill="#ffffff"/>${head}${new XMLSerializer().serializeToString(svg)}${foot}</svg>`;
     return { svg: out, w: TW, h: TH };
@@ -6270,7 +6273,7 @@ const equityNow = () => { const an = ANALYSIS.custom; return an && !an.pending ?
 function inputsFileText() {
   const an = ANALYSIS.custom; const eq = equityNow();
   return JSON.stringify({ format: INPUTS_FORMAT, version: INPUTS_VERSION, saved: localStamp(), project: state.dep.name || '',
-    note: 'Every input and setting of one Strike Price run. Open it again with Open inputs, under Key assumptions on the Inputs tab.',
+    note: 'Every input and setting of one run of the Mine Valuation Tool. Open it again with Open inputs, under Key assumptions on the Inputs tab.',
     result: eq == null ? null : { basis: basisText(), riskedNavUsdM: +(an.risk.npvAttr / 1e6).toFixed(3), equityUsdM: +(eq / 1e6).toFixed(3) },
     deposit: state.dep,
     settings: { levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, myDeck: state.myDeck,
@@ -7305,7 +7308,7 @@ function runChecks() {
 function checksHTML() {
   const res = runChecks(); const pass = res.filter((r) => r.ok).length;
   const log = res.map((r) => `${r.ok ? 'PASS' : 'FAIL'}  ${r.name}  →  ${r.detail}`).join('\n');
-  try { console.log('Strike Price checks\n' + log); } catch (e) { /* console unavailable */ }
+  try { console.log('Mine Valuation Tool checks\n' + log); } catch (e) { /* console unavailable */ }
   const groups = [...new Set(res.map((r) => r.group))];
   return `<p><b>${pass} of ${res.length} checks pass.</b> The two gold mines, Tongon and Tropicana, are test cases only: the engine must rebuild their spreadsheet and published figures before it values a spodumene project, and they play no part in your valuation. Spreadsheet cases must match to US$0.01M. The brief’s targets allow 1% of the target or half the last digit it is stated to, whichever is larger.</p>
     ${groups.map((g) => `<h3>${esc(g)}</h3><ul class="checks-list">${res.filter((r) => r.group === g).map((r) => `<li><span class="res ${r.ok ? 'res-pass' : 'res-fail'}">${r.ok ? 'PASS' : 'FAIL'}</span><span><b>${esc(r.name)}</b><br><span class="muted">${esc(r.detail)}</span></span></li>`).join('')}</ul>`).join('')}

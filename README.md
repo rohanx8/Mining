@@ -1,4 +1,4 @@
-# Strike Price
+# Mine Valuation Tool
 
 Created by Rohan Patel ([LinkedIn](https://www.linkedin.com/in/rohan-patel-136562130/)).
 
@@ -10,7 +10,7 @@ Everything lives in one file, `index.html`: inline CSS and JavaScript, SVG chart
 
 ## The page
 
-Four tabs under the value bar, in the order you work: **Inputs** (your assumptions), **DCF** (the risks, cases, sensitivities, production profile, debt cover and cash flow), **Comps** (trading peers, takeovers, experts' valuations and build outcomes) and the **Overview** (deal price, diligence priorities and the range of outcomes). The page opens on Inputs, and a button at the foot of each tab leads to the next; the Overview's leads back to Inputs. On a laptop the tabs sit in the header; on a tablet, on a row of their own; on a phone, along the bottom of the screen. The value bar stays at the top on every tab, so an edit on the Inputs tab shows its effect at once. Arrow keys, Home and End move between the tabs; the page remembers the tab you were on, and a link can open one (`#inputs`, `#dcf`, `#comps`, `#overview`). The football field's method names lead to the tab behind them.
+Four tabs under the value bar, in the order you work: **Inputs** (your assumptions), **DCF** (the risks, cases, sensitivities, production profile, debt cover and cash flow), **Comps** (trading peers, takeovers, experts' valuations and build outcomes) and the **Overview** (deal price, diligence priorities and the range of outcomes). The page opens on Inputs, and a button at the foot of each tab leads to the next; the Overview's leads back to Inputs. On a laptop the tabs sit in the header; on a tablet, on a row of their own; on a phone, along the bottom of the screen, and the header's first row holds the name alone, with Start from and the theme button below it. The value bar stays at the top on every tab, so an edit on the Inputs tab shows its effect at once. Arrow keys, Home and End move between the tabs; the page remembers the tab you were on, and a link can open one (`#inputs`, `#dcf`, `#comps`, `#overview`). The football field's method names lead to the tab behind them.
 
 | Part | What it does |
 |---|---|
