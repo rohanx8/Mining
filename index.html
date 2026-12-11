@@ -250,52 +250,6 @@ table.c-ka td.c-ka-s { text-align: left; white-space: normal; min-width: 10rem; 
 .c-ka-note { display: block; font-size: 12px; line-height: 1.35; color: var(--asm-ink); }
 @media (max-width: 979px) { .c-keys-side { order: -1; } }   /* stacked: find an input and the changes come first */
 .pill.c-you { background: var(--accent-soft); color: var(--ink); }
-
-/* ---------- The opening question: would you have paid Albemarle's price for Liontown? ---------- */
-.c-inputs > .c-ask { grid-column: 1 / -1; }
-.panel.c-ask { padding: 20px 20px 14px; border-top: 4px solid var(--brand); }
-.c-ask-eye { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--brand-ink); }
-h2.c-ask-t { font-size: clamp(27px, 3.3vw, 40px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; }
-.c-ask-lede { margin: 10px 0 0; max-width: 74ch; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
-.c-ask-b { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 32px; margin-top: 16px; align-items: start; }
-@media (min-width: 900px) { .c-ask-b { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
-.c-ask-q, .c-ask-fig { min-width: 0; display: grid; gap: 14px; align-content: start; }
-fieldset.c-ask-opts { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.c-ask-opts legend { padding: 0; margin: 0 0 4px; font-size: 16.5px; font-weight: 750; line-height: 1.3; color: var(--ink); }
-.c-ask-h { grid-column: 1 / -1; margin: 0 0 2px; font-size: 13px; line-height: 1.45; color: var(--muted); }
-.c-ask-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
-.c-ask-opts label { display: grid; gap: 3px; align-content: start; min-height: 64px; padding: 9px 11px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); cursor: pointer; }
-.c-ask-opts label b { font-size: 14.5px; line-height: 1.25; }
-.c-ask-opts label span { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
-.c-ask-opts label:hover { border-color: var(--brand-ink); }
-.c-ask-opts input:checked + label { border-color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); background: var(--ok-bg); }
-.c-ask-opts input:checked + label span { color: var(--ink-2); }
-.c-ask-opts input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 2px; }
-.c-ask-res { display: grid; gap: 5px; padding: 12px 14px 13px; border-radius: 10px; background: var(--surface-2); }
-.c-ask-res p { margin: 0; }
-.c-ask-k { font-size: 13.5px; font-weight: 650; color: var(--ink-2); }
-.c-ask-big { font-size: clamp(36px, 4.4vw, 52px); line-height: 1.02; font-weight: 800; letter-spacing: -0.02em; color: var(--brand-ink); font-variant-numeric: tabular-nums; }
-.c-ask-big small { margin-left: 2px; font-size: .42em; font-weight: 700; letter-spacing: 0; color: var(--ink-2); }
-.c-ask-s { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
-.c-ask-d { font-size: 14.5px; font-weight: 750; color: var(--ink); }
-.c-ask-fig figure { margin: 0; min-width: 0; }
-.c-ask-fig figcaption { margin-bottom: 4px; font-size: 14px; font-weight: 700; color: var(--ink); }
-.c-ask-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
-.c-ask-key li { display: inline-flex; align-items: center; gap: 6px; }
-.c-ask-key i { flex: none; width: 20px; border-top: 2px solid var(--total); }
-.c-ask-key i.k-spot { border-top-color: var(--accent-fill); }
-.c-ask-key i.k-fc { border-top-style: dashed; }
-.c-ask-key i.k-late { border-top: 2px dotted var(--loss); }
-.c-ask-next { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
-details.c-ask-more { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--line); }
-details.c-ask-more > summary { cursor: pointer; font-size: 13.5px; font-weight: 650; color: var(--brand-ink); }
-.c-ask-n p { margin: 8px 0 0; max-width: 110ch; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
-.f-ask { fill: var(--total); opacity: .32; }
-.f-ask-on { fill: var(--brand-ink); }
-.s-spot { stroke: var(--accent-fill); }
-.s-fc { stroke: var(--total); }
-.s-late { stroke: var(--loss); }
-@media (max-width: 560px) { .panel.c-ask { padding: 16px 14px 12px; } .c-ask-lede { font-size: 15px; } .c-ask-opts legend { font-size: 15.5px; } }
 .c-keys-side { display: grid; gap: 12px; min-width: 0; align-content: start; }
 .c-find { display: grid; gap: 4px; }
 .c-find-l { font-size: 12.5px; font-weight: 650; color: var(--ink-2); }
@@ -2573,41 +2527,7 @@ const LI_EXAMPLES = [
       royalty: 7.37, royaltyName: 'WA state 5% + private 2% + Tjiwarl native-title royalty (derived from the study’s US$106/t)', royaltyBase: 'fob', tax: 30, freeCarry: 0, openingLosses: 40.2,
       permits: 'progress', operator: 'none', capex: 344.9, capexBasis: 'fs', sustaining: 26.9, closure: null, decisionYears: 0, buildYears: 1.5, ramp: 'study',
       deck: 'req', deckOverride: { byProdYear: [1135, 1164, 1189, 1257, 1239, 1300, 1363, 1427, 1431, 1455, 1458, 1464, 1480, 1486, 1497, 1500, 1513, 1511, 1511, 1511, 1511, 1511, 1511], flat: 1511, desc: 'Study deck (Roskill Nov 2021, SC6 CIF China, real): US$1,135 rising to US$1,511', source: 'Kathleen Valley DFS, p13' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
-    study: { label: 'Kathleen Valley DFS (Nov 2021)', npv: 4.2e9 * 0.73, irr: 0.57, rate: 0.08, npvText: 'post-tax NPV8 A$4.2B = US$3.07B at 0.73, IRR 57% (p11)' } },
-  { id: 'ex-liontown', year: 2023, asAt: '2023-09-29', stage: 'build',
-    // Liontown and Kathleen Valley as public on 29 Sep 2023, the day Albemarle's A$3.00 a share was on the table (data/research/liontown_ic_2023-09-29.json):
-    // the FY23 Annual Report (AR23, released that day), the Project Updates of 29 Sep 2023 (UPD0923) and 20 Jan 2023, and the Kathleen Valley DFS
-    // (Nov 2021, data/studies/S01b.json) for what the 2023 documents do not give. In 2023 money, at A$1 = US$0.6456, the rate in Albemarle's release
-    // of 1 Sep 2023 (the RBA rate for 29 Sep is not sourced). Nothing is escalated to 2026.
-    // Plan: the DFS's ore in its mining order (82.8 Mt at 1.30%) laid again at the 2023 plan's rates: 3 Mt a year from first production and 4 Mt
-    // from the fourth year, 2027 (UPD0923 p1, p3; the 4 Mtpa plant works are subject to a decision). The 2023 year-by-year plan is not in these
-    // documents, so the underground's ramp-up is the reader's answer on the opening panel.
-    // Costs: underground mining A$73/dmt (UPD0923 p2). The DFS's other site costs (open-pit mining, processing, G&A, transport and port) are scaled
-    // by one factor, x1.389, so the plan's first ten production years average the update's C1 of A$651/t SC6 excluding royalties (UPD0923 p2);
-    // the tantalum credit stays at the DFS's US$47/t; sustaining capital and the 4 Mtpa expansion (DFS A$449M + A$65.6M, p33) per tonne of SC6 by the
-    // same factor. Royalties and tax as the DFS. Ramp-up years carry 40% of site costs on the tonnes short, as the model keeps through a stoppage.
-    // Capital: A$951M to first production (UPD0923 p1) less A$310.8M of assets under construction at 30 Jun 2023 (AR23 p84), plus A$26M of early
-    // development and 4 Mtpa acceleration outside the 951 (UPD0923 p1-2): A$666.2M, of it A$211.6M under contract (AR23 p84). The A$37M for the ROM
-    // stockpiles is left out: the model charges the mining of that ore when it is processed. First production mid-2024 (UPD0923 p1), 0.75 years on.
-    // Tax: the A$310.8M spent as the opening tax base (its written-down value is not given); revenue losses about A$83M ((24.249 + 0.655) / 30%, AR23 p77).
-    // Bridge at 30 Jun 2023, the date the remaining capital runs from: cash A$305.4M (AR23 p67); the Ford facility drawn A$118.7M (p69) and trade
-    // payables A$73.5M (p67), mostly unpaid construction bills, as claims ahead of shareholders. Shares 2,202,255,586 at 20 Sep 2023 (p110); the
-    // undisturbed price A$2.62 on 1 Sep 2023 (Albemarle's release, via the sourcing pack). Head office 0: a buyer would run the mine. Price received:
-    // the benchmark less freight, as the DFS. Deck: the REQ of June 2023 (current on the day) forecast US$2,740/t for 2024 and US$2,149/t for 2025,
-    // via press reports, basis not checked; 2025's held flat. No published NPV for this plan, so it has no study check.
-    company: { dealCcy: 'AUD', dealFx: 0.6456, sharePrice: 2.62, sharesM: 2202.256, cashM: 305.438, debtM: 192.238 },
-    keep: { corporate: 0, realisation: 0 },
-    open: { deck: 'studydeck', offer: 3, offerUnit: 'share' },   // what loading it sets: its own deck, and Albemarle's A$3.00 a share as the price you pay
-    d: {
-      sched: [[3, 1.243, 74.4, null, 15.5], [3, 1.46, 79.1, null, 76.3], [3, 1.621, 80.2, null, 100], [4, 1.579, 79.4, null, 100], [4, 1.393, 79, null, 100], [4, 1.386, 79, null, 100], [4, 1.344, 78.3, null, 100], [4, 1.307, 78.2, null, 100], [4, 1.25, 77.7, null, 100], [4, 1.27, 78.4, null, 100], [4, 1.317, 78.8, null, 100], [4, 1.29, 78.5, null, 100], [4, 1.237, 77.8, null, 100], [4, 1.253, 77.9, null, 100], [4, 1.324, 78.5, null, 100], [4, 1.346, 78.4, null, 100], [4, 1.264, 77.5, null, 100], [4, 1.144, 76.7, null, 100], [4, 1.133, 76.8, null, 100], [4, 1.134, 76.7, null, 100], [4, 1.132, 76.3, null, 100], [1.82, 1.16, 75.2, null, 100]],
-      name: 'Kathleen Valley (WA): as at 29 Sep 2023', juris: 'AU-WA', asAt: '2023-09-29', mea: { mt: 20, g: 1.3 }, ind: { mt: 109, g: 1.4 }, inf: { mt: 27, g: 1.3 }, includeInferred: true,
-      method: 'opug', ugShare: 96.1, strip: 6.8, planMt: 82.7, planGrade: 1.30, inferredShare: 17.2, rate: 4, miningOp: 3.22, miningUg: 47.13,
-      route: 'wof', testwork: 'pilot', recovery: 78, concGrade: 6.0, processing: 19.31, ga: 7.69, byproduct: 47,
-      plantMode: 'own', legs: [{ mode: 'truck', km: 0, rate: null }], port: 67.57, freight: 30, infraCapex: 0,
-      royalty: 7.37, royaltyName: 'WA state 5% + private 2% + Tjiwarl native-title royalty (derived from the DFS’s US$106/t)', royaltyBase: 'fob', tax: 30, freeCarry: 0, openingLosses: 53.6,
-      permits: 'granted', operator: 'none', capex: null, capexBasis: 'fs', capexSched: [[430.1, 136.6, null, null]], firstProdIn: 0.75, taxBaseM: 200.7,
-      sustaining: 33.02, closure: null, decisionYears: 0, ramp: 'study', rampFixed: 40,
-      deck: 'req', deckOverride: { byProdYear: null, flat: 2149, label: 'Jun 2023 forecast', desc: 'June 2023 forecast (REQ): US$2,149/t for 2025, held flat; it had US$2,740/t for 2024', source: 'Resources and Energy Quarterly, June 2023, via press reports; real or nominal not checked' }, ownership: 1 } }
+    study: { label: 'Kathleen Valley DFS (Nov 2021)', npv: 4.2e9 * 0.73, irr: 0.57, rate: 0.08, npvText: 'post-tax NPV8 A$4.2B = US$3.07B at 0.73, IRR 57% (p11)' } }
 ];
 
 // Gold and copper studies, from the uploaded reports (data/studies/G02.json, G03.json, G07.json and C07.json; pages are the report's own).
@@ -2725,15 +2645,14 @@ const CPI_TO = 336.040;   // November 2026, the latest index
 const cpiFactor = (year) => (CPI_U[year] ? CPI_TO / CPI_U[year] : 1);
 const COST_KEYS = ['miningOp', 'miningUg', 'processing', 'ga', 'port', 'oreHaulRate', 'capex', 'infraCapex', 'sustaining', 'closure', 'otherPerT'];
 function toMyDeposit(ex, name) {
-  const d = JSON.parse(JSON.stringify(ex.d)); const f = ex.asAt ? 1 : cpiFactor(ex.year);   // a dated case is in the money of its date
+  const d = JSON.parse(JSON.stringify(ex.d)); const f = cpiFactor(ex.year);
   if (f !== 1) {
     for (const k of COST_KEYS) if (d[k] != null) d[k] = +(d[k] * f).toFixed(2);
     for (const l of d.legs || []) if (l.rate != null) l.rate = +(l.rate * f).toFixed(4);
   }
   const sd = ex.d.deckOverride;   // the study's own prices, kept as a deck you can pick
   return { ...d, ...(ex.mine || {}), ...(ex.company || {}), name, deckOverride: null, corporate: null, wcDays: null, realisation: null, capexStudy: d.capex,
-    studyDeck: sd && sd.flat > 0 ? { flat: sd.flat, byProdYear: sd.byProdYear || null, desc: sd.desc || '', source: sd.source || '', ...(sd.label ? { label: sd.label } : {}) } : null,
-    studyNpv: ex.study ? +(ex.study.npv / 1e6).toFixed(1) : null, stage: ex.stage || 'fs', ...(ex.keep || {}) };
+    studyDeck: sd && sd.flat > 0 ? { flat: sd.flat, byProdYear: sd.byProdYear || null, desc: sd.desc || '', source: sd.source || '' } : null, studyNpv: ex.study ? +(ex.study.npv / 1e6).toFixed(1) : null, stage: ex.stage || 'fs' };
 }
 // Where each example's key inputs sit in its study, by the report's own page numbers (data/studies, and the notes above). A figure turned
 // into the model's units (another currency, a total spread per tonne or per ounce) cites the page of the figure it comes from; an input
@@ -2761,10 +2680,9 @@ function attachStudy(d) {
   const p = PRESETS.find(([, l]) => l === d.name); const ex = p && EXAMPLES.find((x) => x.id === p[0]);
   if (ex && comOf(ex.d) === comOf(d)) d.loaded = withStudy(ex, d.name).loaded;
 }
-const FIRST_VISIT = { id: 'ex-liontown', label: 'Liontown bid, 29 Sep 2023' };   // what a first visit opens: the Liontown case
 function loadDep() {
   try { const t = localStorage.getItem(DEP_STORE); if (t) return JSON.parse(t); } catch (e) { /* storage unavailable */ }
-  return withStudy(EXAMPLES.find((x) => x.id === FIRST_VISIT.id), FIRST_VISIT.label);
+  return withStudy(LI_EXAMPLES[0], 'Manna DFS (WA)');
 }
 function saveDep(d) { try { localStorage.setItem(DEP_STORE, JSON.stringify(d)); } catch (e) { /* storage unavailable */ } }
 
@@ -2858,7 +2776,7 @@ const baseDeckFor = (a) => withLongTerm(deckRaw(a, state.deckBy[keyFor(a)]), sta
 // A deposit loaded from a study keeps that study's prices: a deck to set beside the market's, to see how far the price alone moves the value.
 const studyDeckOk = (s) => !!(s && isFinite(s.flat) && s.flat > 0 && (s.byProdYear == null || (Array.isArray(s.byProdYear) && s.byProdYear.every((x) => isFinite(x) && x > 0))));
 const myDecks = () => { const c = comOf(state.dep); const s = state.dep.studyDeck; const yd = yourDeck(c);
-  return { ...DECKS[c], ...(studyDeckOk(s) ? { studydeck: { id: 'studydeck', label: String(s.label || 'Your study'), prices: {}, flat: s.flat, byProdYear: s.byProdYear || undefined, desc: String(s.desc || `${fmtPrice(s.flat, c)} flat`), source: String(s.source || 'the study'), flag: 'sourced' } } : {}),
+  return { ...DECKS[c], ...(studyDeckOk(s) ? { studydeck: { id: 'studydeck', label: 'Your study', prices: {}, flat: s.flat, byProdYear: s.byProdYear || undefined, desc: String(s.desc || `${fmtPrice(s.flat, c)} flat`), source: String(s.source || 'the study'), flag: 'sourced' } } : {}),
     ...(yd ? { mydeck: yd } : {}) }; };
 const myDeck = () => myDecks()[state.deckBy.custom] || Object.values(myDecks())[0];
 const deckName = (dk) => (dk.id === 'mydeck' ? dk.label : `${dk.label} deck`);   // "Forecast deck", but "Your deck"
@@ -3186,7 +3104,7 @@ function fieldControl(key, d, D, id = `dep-${key}`) {
   else if (f.type === 'bool') control = `<select id="${id}" data-dep="${key}" data-type="bool">${options(OPT.yesno, v ? 'yes' : 'no')}</select>`;
   else if (f.type === 'sel') {
     const cur = Array.isArray(v) ? 'custom' : key === 'stage' && v == null ? stageOf(d) : key === 'buyer' && v == null ? 'junior' : key === 'offtakeTerms' && v == null ? 'floor' : String(v);
-    const extra = cur === 'custom' ? [['custom', key === 'ramp' ? rampText(v, d) : 'From the study']] : opts.some(([o]) => o === cur) ? [] : key === 'route' || key === 'commodity' ? [] : [[cur, f.oddLabel ? f.oddLabel(cur) : cur]];   // a study value outside the options, e.g. SC5.8
+    const extra = cur === 'custom' ? [['custom', 'From the study']] : opts.some(([o]) => o === cur) ? [] : key === 'route' || key === 'commodity' ? [] : [[cur, f.oddLabel ? f.oddLabel(cur) : cur]];   // a study value outside the options, e.g. SC5.8
     control = `<select id="${id}" data-dep="${key}" data-type="${f.num ? 'numsel' : 'sel'}">${options(opts.concat(extra), key === 'route' ? routeOf(d) : key === 'commodity' ? comOf(d) : cur)}</select>`;
   } else if (f.type === 'juris') {
     control = `<select id="${id}" data-dep="juris" data-type="sel">${jurisList(comOf(d)).length ? `<optgroup label="Presets">${options(jurisList(comOf(d)).map((j) => [j.id, j.label]), v)}</optgroup>` : ''}<optgroup label="Other countries">${options(COUNTRY_RISK.map((r) => [r[0], r[0]]), v)}</optgroup></select>`;
@@ -3762,182 +3680,6 @@ function schedPreview() {
 // Financing analysis comes last and apart: how the build is paid for, which a standalone project value leaves out.
 const INPUT_COLS = [[['The project', ['deposit', 'plan', 'process', 'logistics', 'capital']]],
   [['Prices, tax and company', ['price', 'fiscal', 'deal']], ['Financing analysis', ['finance', 'offtake'], 'How the build is paid for: the funding gap, dilution and debt cover. Project NPV leaves these out, except an offtake’s prices and, with a partner, a lower Funding risk.']]];
-/* ---------- The opening question: would you have paid Albemarle's price for Liontown? ---------- */
-// How quickly the underground mine delivers enough suitable ore, as the mill's ore in each production year, a share of the plan's
-// full rate (4 Mt a year). On plan: 3 Mt a year from first production and 4 Mt from the fourth year, as the 29 Sep 2023 update has
-// it. Each year late reaches 3 Mt a year that much later, in even steps from first production, and 4 Mt that much later too: the
-// same ore and metal over more years, with the plan's 40% of site costs still charged on the tonnes short in ramp-up years.
-const ASK_ANSWERS = [
-  { id: 'plan', ramp: 'study', label: 'On plan', late: 0 },
-  { id: 'late1', ramp: [0.375, 0.75, 0.75, 0.75], label: 'A year late', late: 1 },
-  { id: 'late2', ramp: [0.25, 0.5, 0.75, 0.75, 0.75], label: 'Two years late', late: 2 },
-  { id: 'late3', ramp: [0.1875, 0.375, 0.5625, 0.75, 0.75, 0.75], label: 'Three years late', late: 3 }
-];
-// Prices to read an answer against, US$/t SC6 CIF China. On the day: spot, the Jul–Sep 2023 average (REQ September 2026, Table 30,
-// nominal), and the official forecast then current, US$2,149 for 2025 (REQ June 2023, via press reports; basis not checked). What
-// came next: the 2024 and 2025 averages (Table 6, nominal) and the Apr–Jun 2026 quarter (Table 30).
-const ASK_REFS = [
-  { v: 3349, cls: 's-spot', key: 'k-spot', text: 'Spot then, the Jul–Sep 2023 average' },
-  { v: 2149, cls: 's-fc', dash: '7 4', key: 'k-fc', text: 'Official June 2023 forecast for 2025' },
-  { v: 970, cls: 's-late', dash: '2 3', key: 'k-late', text: 'In hindsight: the 2024 average' }
-];
-const ASK_AFTER = { y2025: 804, q2026: 2431 };
-const ASK_NOUN = { trading: ['trading peer', 'trading peers'], takeover: ['takeover', 'takeovers'], deal: ['precedent deal', 'precedent deals'] };
-const askRampOf = (d) => (d.ramp == null || (Array.isArray(d.ramp) && !d.ramp.length) ? 'study' : d.ramp);
-const askAnswerOf = (d) => ASK_ANSWERS.find((b) => sameIn(askRampOf(d), b.ramp)) || null;
-// Shown for the Liontown example while it keeps the bid's valuation date and its year-by-year plan.
-function askOn(d = state.dep) { const ex = exOf(d); return !!(ex && ex.id === 'ex-liontown' && d.asAt === ex.asAt && comOf(d) === 'spodumene' && hasSchedD(d)); }
-// A ramp-up typed as shares of the full rate, in words.
-function rampText(v, d = state.dep) {
-  const b = askOn(d) ? askAnswerOf({ ramp: v }) : null;
-  return b ? `${b.label}, your answer to the opening question` : `Custom: ${v.map((f) => `${num1(f * 100, 0)}%`).join(', ')} of the full rate, then full`;
-}
-// The price paid, in US$ and a share: yours, else Albemarle's A$3.00.
-function askOffer() {
-  const k = dealInputs(state.dep); if (!(k.shares > 0 && k.fx > 0)) return null;
-  const own = payUsd(); const usd = own != null ? own : (((exOf(state.dep) || {}).open || {}).offer || 0) * k.shares * 1e6 * k.fx;
-  return usd > 0 && isFinite(usd) ? { usd, share: usd / (k.shares * 1e6 * k.fx), sym: k.sym, fx: k.fx } : null;
-}
-const flatDeck = (p) => ({ id: 'flat', prices: {}, flat: p });
-// The price, the same in every year of the mine's life, at which equity value equals the price paid. Value rises with the price,
-// so bisection finds it, to within a cent. null: no price up to the top of the scale gets there.
-function askSolve(A, ctl, target) {
-  const net = netCash(); const at = (p) => { const r = runModel(A, { ...ctl, deck: flatDeck(p) }); return r.npvAttr - (r.pvHeadOffice || 0) + net; };
-  let lo = 0; let hi = CP.spodumene.beMax; if (at(hi) < target) return null; if (at(lo) >= target) return 0;
-  for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (at(m) >= target) hi = m; else lo = m; }
-  return hi;
-}
-const askOre = (A, ctl, p) => runModel(A, { ...ctl, deck: flatDeck(p ?? 2000) }).years.filter((y) => y.ore > 0).map((y) => ({ year: y.year, ore: y.ore }));
-// Each answer's price with nothing else changed (no risk settings, the deck set aside), and the price at the ramp-up now set, before
-// and after the risk settings. Worked out again only when an input it uses changes.
-let askMemo = null; let askNowMemo = null; let askNow = null;
-function askPrices() {
-  if (!askOn()) return null;
-  const a = assetById('custom'); const D = a.derived; const off = askOffer();
-  if (!(D.resMt > 0) || D.missing.length || !off) return null;
-  const wi = state.whatIf; const rate = Math.max(0, state.rateBy.custom + (wi.rate || 0) / 100); const base = { rate, enabled: new Set() };
-  const key = JSON.stringify([{ ...state.dep, ramp: null }, wi, rate, state.ext.custom ?? null, off.usd]);
-  if (!askMemo || askMemo.key !== key) {
-    askMemo = { key, rows: ASK_ANSWERS.map((b) => {
-      const A = depositAsset({ ...state.dep, ramp: Array.isArray(b.ramp) ? [...b.ramp] : b.ramp }, 'custom', { wi }); const ctl = { ...ctlFor(A), ...base };
-      const p = askSolve(A, ctl, off.usd); return { ...b, p, ore: askOre(A, ctl, p) };
-    }) };
-  }
-  const nkey = JSON.stringify([key, state.dep.ramp ?? null, state.levels.custom]);
-  if (!askNowMemo || askNowMemo.key !== nkey) {
-    const ctl = { ...ctlFor(a), ...base }; const p = askSolve(a, ctl, off.usd);
-    askNowMemo = { key: nkey, p, risk: askSolve(a, { ...ctl, enabled: ALL_DIALS() }, off.usd), ore: askOre(a, ctl, p) };
-  }
-  return { rows: askMemo.rows, now: askNowMemo, cur: askAnswerOf(state.dep), off, rate, D };
-}
-const askUsd = (v) => (v == null ? `over US$${num1(CP.spodumene.beMax, 0)}` : `US$${num1(v, 0)}`);
-function askHTML() {
-  const B = askPrices(); askNow = B; if (!B) return '';
-  const { rows, now, cur, off, D } = B; const plan = rows[0]; const p = now.p;
-  const t = shareMoney(off.share, off.sym); const rt = `${num1(B.rate * 100, 1)}%`;
-  const k4 = schedOf(state.dep).findIndex((r) => r.ore >= D.nameplate - 1e-9); const two = k4 > 0 && D.nameplate > D.rampTo * 1.01;
-  const sub = (r) => `${num1(D.rampTo, 1)} Mt a year from ${fpWhen(D.build + r.late)}${two ? `; ${num1(D.nameplate, 1)} Mt from ${fpWhen(D.build + k4 + r.late)}` : ''}`;
-  const opts = rows.map((r) => `<input type="radio" name="ask-ramp" id="ask-${r.id}" value="${r.id}" data-role="ask-ramp"${cur && cur.id === r.id ? ' checked' : ''}><label for="ask-${r.id}"><b>${r.label}</b><span>${sub(r)}</span></label>`).join('');
-  const [spot, fc, late] = ASK_REFS;
-  const sp = `spot then (${askUsd(spot.v)}, the Jul–Sep 2023 average)`; const fo = `the official forecast for 2025 (${askUsd(fc.v)})`;
-  const verdict = p == null ? '' : p <= fc.v ? `Both ${sp} and ${fo} were above it.` : p <= spot.v ? `${sp[0].toUpperCase()}${sp.slice(1)} was above it; ${fo} was not.` : `Both ${sp} and ${fo} were below it.`;
-  const more = cur && cur.late && p != null && plan.p != null ? `<p class="c-ask-d">${askUsd(p - plan.p)} a tonne more than on plan.</p>` : '';
-  const res = `<div class="c-ask-res" aria-live="polite">
-        <p class="c-ask-k">${cur ? `${cur.label}: the` : 'At the ramp-up you set, the'} spodumene price you’d need</p>
-        <p class="c-ask-big">${askUsd(p)}<small>/t</small></p>
-        <p class="c-ask-s">SC6 delivered to China, in 2023 dollars, every year of the mine’s life: the price at which the equity is worth ${esc(t)} a share at ${rt} a year real, with everything else as planned.</p>
-        ${more}<p class="c-ask-s">${verdict}</p>
-        <p class="c-ask-s">After the risk settings on the DCF tab as well: <b>${askUsd(now.risk)}/t</b>.</p>
-      </div>`;
-  const below = rows.every((r) => r.p != null && r.p > late.v);
-  const next = `<p class="c-ask-next"><b>What came next.</b> Albemarle abandoned the bid in October 2023. Spodumene averaged ${askUsd(late.v)} a tonne in 2024 and ${askUsd(ASK_AFTER.y2025)} in 2025${below ? ', below what any answer needs,' : ''} then ${askUsd(ASK_AFTER.q2026)} in Apr–Jun 2026.</p>`;
-  const kinds = COMP_KINDS.map((K) => { const rs = compsOf('spodumene', K.k); const kn = rs.filter(compKnown); return { k: K.k, n: rs.length, in: kn.length, ys: kn.map((r) => String(r.date).slice(0, 4)).sort() }; });
-  const noun = (k, n) => `${n} ${ASK_NOUN[k][n === 1 ? 0 : 1]}`;
-  const inn = kinds.filter((x) => x.in).map((x) => `${noun(x.k, x.in)} (${x.ys[0] === x.ys[x.ys.length - 1] ? x.ys[0] : `${x.ys[0]}–${x.ys[x.ys.length - 1]}`})`);
-  const out = kinds.filter((x) => x.n > x.in).map((x) => noun(x.k, x.n - x.in));
-  const left = sum(capexTableOf(state.dep), (r) => r.dev || 0) / off.fx;
-  const foot = `<details class="c-ask-more" data-open-id="ask-more"${state.open.has('ask-more') ? ' open' : ''}><summary>How it’s worked out, what’s assumed, and the sources</summary><div class="c-ask-n">
-      <p><b>How it’s worked out.</b> For each answer, the tool finds the one SC6 price, held in every year, at which the equity is worth the price paid at ${rt} real: the mine’s cash flows after royalties and tax, less the A$${num1(left, 0)} million left to spend at 30 June 2023, plus that day’s cash less debt and unpaid bills. No risk settings apply and the price deck is set aside, so your answer is the only thing that changes. The values in the bar at the top use the deck and the risk settings.</p>
-      <p><b>Planned on the day.</b> A$951 million to first production in mid-2024, 62% of it committed by 30 June; 3 Mt a year at start-up and 4 Mt from year four, 2027, subject to a decision; open pits and stockpiles feeding the mill for three years while the underground ramps up; a C1 cost of A$651/t (Kathleen Valley Project Update and FY23 Annual Report, both 29 Sep 2023).</p>
-      <p><b>Assumed, as not public that day.</b> The year-by-year plan: the November 2021 study’s ore, re-laid at those rates. Site costs: the study’s, scaled by one factor (×1.389) to reach that C1. 40% of site costs still charged on the tonnes short in ramp-up years. A$1 = US$${num1(off.fx, 4)}, the rate in Albemarle’s release (1 Sep 2023).</p>
-      <p><b>Peers.</b> Only comparables public by ${esc(asAtText())} count on the Comps tab: ${inn.length ? andList(inn) : 'none of them'}.${out.length ? ` Left out as dated later or undated: ${andList(out)}.` : ''} A deal counts at the price paid when its normalised multiple uses a later price.</p>
-      <p><b>Sources.</b> Liontown, FY23 Annual Report and Kathleen Valley Project Update (both 29 Sep 2023, ASX); Kathleen Valley Definitive Feasibility Study (Nov 2021); <a href="https://investors.albemarle.com/news-and-events/news/news-details/2023/Albemarle-confirms-non-binding-agreement-to-acquire-Liontown/default.aspx" target="_blank" rel="noopener noreferrer">Albemarle’s release</a> (Sep 2023); Resources and Energy Quarterly, June 2023 (via press reports) and September 2026 (Tables 6 and 30, nominal US$); <a href="https://www.bloomberg.com/news/articles/2023-10-15/lithium-giant-albemarle-abandons-4-2-billion-liontown-takeover" target="_blank" rel="noopener noreferrer">Bloomberg, 15 Oct 2023</a>.</p>
-    </div></details>`;
-  return `<section class="panel c-ask" id="ask" aria-labelledby="ask-t">
-    <p class="c-ask-eye">${esc(asAtText(true))} · Albemarle’s offer for Liontown Resources</p>
-    <h2 class="c-ask-t" id="ask-t">Would you have paid ${esc(t)} for Liontown?</h2>
-    <p class="c-ask-lede">Albemarle offered A$3.00 cash a share, A$6.6 billion, 14.5% above the undisturbed A$2.62 of 1 September. Liontown’s Kathleen Valley mine had A$951 million budgeted to first production, 62% of it committed, with first spodumene due in mid-2024. Every input below is as public on the day, in that day’s money.</p>
-    <div class="c-ask-b">
-      <div class="c-ask-q">
-        <fieldset class="c-ask-opts"><legend>How quickly could the underground mine deliver enough suitable ore?</legend>
-          <p class="c-ask-h">Open pits and stockpiles feed the mill for three years while the underground ramps up. If it is late, the mill reaches ${num1(D.rampTo, 1)} Mt a year that much later${two ? `, and ${num1(D.nameplate, 1)} Mt too` : ''}.</p>
-          ${opts}
-        </fieldset>
-        ${res}
-      </div>
-      <div class="c-ask-fig">
-        <figure><figcaption>The price each answer needs, US$ a tonne</figcaption><div class="chart" id="ask-chart"></div>
-          <ul class="c-ask-key">${ASK_REFS.map((r) => `<li><i class="${r.key}"></i>${r.text}: ${askUsd(r.v)}</li>`).join('')}</ul></figure>
-        ${next}
-        <figure><figcaption>What your answer means: ore to the mill, Mt, in years to ${esc(yearEndText())}, yours in green, the plan in grey</figcaption><div class="chart" id="ask-ore"></div></figure>
-      </div>
-    </div>
-    ${foot}
-  </section>`;
-}
-// The price each answer needs, a bar each, with the prices of the day and the year after drawn across them.
-function askChartSVG(B, width) {
-  const W = Math.max(280, width); const narrow = W < 520; const R = B.rows; const on = B.cur ? B.cur.id : null;
-  const labW = narrow ? 0 : Math.ceil(Math.max(...R.map((r) => textW(r.label, 13)))) + 14;
-  const barH = narrow ? 18 : 22; const lab = narrow ? 19 : 0; const rowH = barH + lab + (narrow ? 12 : 14); const top = 36;
-  const x0 = labW; const plotW = W - x0 - 2; const valW = Math.max(...R.map((r) => textW(askUsd(r.p), 12.5))) + 10;
-  const pMax = Math.max(0, ...R.map((r) => (r.p == null ? CP.spodumene.beMax : r.p)));
-  const max = Math.max(ASK_REFS[0].v * 1.08, pMax * plotW / Math.max(60, plotW - valW));
-  const sx = (v) => x0 + Math.max(0, Math.min(v, max)) / max * plotW;
-  const yBar = (i) => top + i * rowH + lab; const yEnd = yBar(R.length - 1) + barH;
-  let g = '';
-  for (const t of niceTicks(0, max, narrow ? 4 : 6)) { const x = sx(t).toFixed(1); g += `<line x1="${x}" x2="${x}" y1="${top - 6}" y2="${yEnd + 4}" class="${t === 0 ? 's-axis' : 's-grid'}"/><text x="${x}" y="${yEnd + 18}" text-anchor="${t === 0 ? 'start' : 'middle'}" font-size="11" class="t-muted">${t === 0 ? '0' : `$${num1(t, 0)}`}</text>`; }
-  R.forEach((r, i) => {
-    const y = yBar(i); const sel = r.id === on; const bold = sel ? ' font-weight="700"' : '';
-    g += narrow ? `<text x="${x0}" y="${y - 6}" font-size="12.5" class="t-ink t-halo"${bold}>${esc(r.label)}</text>` : `<text x="${x0 - 10}" y="${(y + barH / 2 + 4.5).toFixed(1)}" text-anchor="end" font-size="13" class="t-ink"${bold}>${esc(r.label)}</text>`;
-    g += `<rect x="${x0}" y="${y}" width="${Math.max(1, sx(r.p == null ? max : r.p) - x0).toFixed(1)}" height="${barH}" rx="2" class="${sel ? 'f-ask-on' : 'f-ask'}"/>`;
-  });
-  // The prices to read them against, over the bars; their figures along the top, a second row where two would touch.
-  let lastR = -Infinity; let row = 0;
-  for (const ref of [...ASK_REFS].sort((x, y) => x.v - y.v)) {
-    const x = sx(ref.v); const s = `$${num1(ref.v, 0)}`; const w = textW(s, 11.5); const lx = Math.max(x0 + w / 2, Math.min(W - w / 2 - 1, x));
-    row = lx - w / 2 < lastR + 6 ? 1 - row : 0; lastR = lx + w / 2;
-    g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${top - 6}" y2="${yEnd + 4}" class="${ref.cls}" stroke-width="2"${ref.dash ? ` stroke-dasharray="${ref.dash}"` : ''}/><text x="${lx.toFixed(1)}" y="${row ? 26 : 12}" text-anchor="middle" font-size="11.5" class="t-ink">${s}</text>`;
-  }
-  R.forEach((r, i) => { const y = yBar(i); const xe = sx(r.p == null ? max : r.p);
-    g += `<text x="${(xe + 6).toFixed(1)}" y="${(y + barH / 2 + 4.5).toFixed(1)}" font-size="12.5" class="t-ink t-halo"${r.id === on ? ' font-weight="700"' : ''}>${askUsd(r.p)}</text>`; });
-  const H = yEnd + 24;
-  const desc = `The flat spodumene price, US$ a tonne, at which ${shareMoney(B.off.share, B.off.sym)} a share earns ${num1(B.rate * 100, 1)}% real: ${R.map((r) => `${r.label} ${askUsd(r.p)}`).join(', ')}. Against ${ASK_REFS.map((r) => `${r.text.toLowerCase()} ${askUsd(r.v)}`).join(', ')}.`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
-}
-// Ore to the mill in the first years: the answer now set as narrow dark bars over the plan's as wide pale ones.
-function askOreSVG(B, width) {
-  const W = Math.max(280, width); const narrow = W < 520; const plan = B.rows[0].ore; const mine = B.now.ore;
-  const n = narrow ? 7 : 10; const first = Math.min(plan.length ? plan[0].year : MODEL.firstYear, mine.length ? mine[0].year : MODEL.firstYear);
-  const ys = Array.from({ length: n }, (_, i) => first + i); const at = (rs, y) => (rs.find((r) => r.year === y) || { ore: 0 }).ore;
-  const top = 10; const base = 100; const H = base + 20; const left = 24; const cw = (W - left) / n; const bw = Math.min(40, cw * 0.72);
-  const vmax = Math.max(1, B.D.nameplate, ...ys.map((y) => Math.max(at(plan, y), at(mine, y)))) * 1.05;
-  const sy = (v) => base - v / vmax * (base - top);
-  let g = '';
-  for (const t of niceTicks(0, vmax, 3)) g += `<line x1="${left}" x2="${W}" y1="${sy(t).toFixed(1)}" y2="${sy(t).toFixed(1)}" class="${t === 0 ? 's-axis' : 's-grid'}"/><text x="${left - 6}" y="${(sy(t) + 4).toFixed(1)}" text-anchor="end" font-size="11" class="t-muted">${num1(t, 1)}</text>`;
-  ys.forEach((y, i) => { const cx = left + cw * (i + 0.5); const p = at(plan, y); const m = at(mine, y);
-    g += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${sy(p).toFixed(1)}" width="${bw.toFixed(1)}" height="${(base - sy(p)).toFixed(1)}" class="f-ask"/>`;
-    g += `<rect x="${(cx - bw * 0.3).toFixed(1)}" y="${sy(m).toFixed(1)}" width="${(bw * 0.6).toFixed(1)}" height="${(base - sy(m)).toFixed(1)}" class="f-ask-on"/>`;
-    g += `<text x="${cx.toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="11" class="t-muted">${yearLabel(y)}</text>`; });
-  const desc = `Ore to the mill, Mt, in years to ${yearEndText()}: ${ys.map((y) => `${yearLabel(y)} ${num1(at(mine, y), 2)}${Math.abs(at(mine, y) - at(plan, y)) > 1e-6 ? ` (plan ${num1(at(plan, y), 2)})` : ''}`).join(', ')}.`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
-}
-function drawAsk() {
-  const B = askNow; if (!B) return;
-  const el = document.getElementById('ask-chart'); if (el && el.getClientRects().length) el.innerHTML = askChartSVG(B, el.clientWidth || 600);
-  const o = document.getElementById('ask-ore'); if (o && o.getClientRects().length) o.innerHTML = askOreSVG(B, o.clientWidth || 600);
-}
-
 function renderInputs() {
   const d = state.dep; const D = depositDerived(d);
   const more = (s) => { const m = s.more; if (!m) return ''; const id = `more-${s.id}`;
@@ -3945,7 +3687,7 @@ function renderInputs() {
   const sec = (id) => { const s = SECTIONS.find((x) => x.id === id); return `<details class="c-sec" data-open-id="sec-${s.id}" ${state.open.has(`sec-${s.id}`) ? 'open' : ''}>
       <summary id="sum-${s.id}"><span class="c-sec-t">${esc(s.title)}</span><span class="c-sec-s">${esc(D.resMt > 0 || s.id === 'deposit' ? s.sum(d, D) : '')}</span></summary>
       <div class="c-sec-b">${s.keys.map((k) => fieldRow(k, d, D)).join('')}${more(s)}</div></details>`; };
-  morph($('#inputs'), askHTML() + keysHTML(d, D) + INPUT_COLS.map((groups) => `<div class="c-col">${groups.map(([t, ids, note]) => `<h2 class="c-grp">${t}</h2>${note ? `<p class="c-grp-n">${esc(note)}</p>` : ''}${ids.map(sec).join('')}`).join('')}</div>`).join(''));
+  morph($('#inputs'), keysHTML(d, D) + INPUT_COLS.map((groups) => `<div class="c-col">${groups.map(([t, ids, note]) => `<h2 class="c-grp">${t}</h2>${note ? `<p class="c-grp-n">${esc(note)}</p>` : ''}${ids.map(sec).join('')}`).join('')}</div>`).join(''));
 }
 
 /* ---------- Key assumptions: the inputs that move value most, where each comes from, and every change from the study ---------- */
@@ -3965,7 +3707,6 @@ function inText(key, v, d) {
   if (f.type === 'pct') return `${num1(v * 100, 2)}%`;
   if (f.type === 'bool') return v ? 'Yes' : 'No';
   if (f.type === 'juris') return jurisOf(v, comOf(d)).label;
-  if (key === 'ramp' && Array.isArray(v)) return rampText(v, d);
   if (f.type === 'sel') { const o = ((typeof f.opts === 'function' ? f.opts(d) : f.opts) || []).find(([k]) => String(k) === String(v)); return o ? o[1] : String(v); }
   if (typeof v === 'number') { const u = unitOf(key, d); return u === '%' ? `${num1(v, 4)}%` : `${num1(v, 4)}${u ? ` ${u}` : ''}`; }   // as entered
   return String(v);
@@ -4029,17 +3770,15 @@ function studyChanges(d = state.dep) {
     const v = getPath(d, k); const w = getPath(S, k);
     if (!sameIn(v ?? SEL_BLANK[k] ?? null, w ?? SEL_BLANK[k] ?? null)) push(k, F[k].label, sc.title, inText(k, v, d), inText(k, w, S));
   }
-  const home = deckHome(d); if (state.deckBy.custom !== home) push('deck', 'Price deck', 'Price and rate', myDeck().label, (myDecks()[home] || {}).label || home);
+  if (state.deckBy.custom !== CP[c].deck) push('deck', 'Price deck', 'Price and rate', myDeck().label, (myDecks()[CP[c].deck] || {}).label || CP[c].deck);
   if (state.lt.custom != null) push('lt', 'Long-term price', 'Price and rate', fmtPrice(state.lt.custom), `the deck’s ${fmtPrice(myDeck().flat)}`);
   if (Math.abs(state.rateBy.custom - CP[c].rate) > 5e-6) push('rateIn', 'Discount rate', 'Price and rate', pct(state.rateBy.custom, 1), pct(CP[c].rate, 1));
   return out;
 }
-// The deck a project starts on: an example's own when loading it sets one, else the commodity's.
-function deckHome(d = state.dep) { const o = (exOf(d) || {}).open; return o && o.deck && myDecks()[o.deck] ? o.deck : CP[comOf(d)].deck; }
-// One input back to the study as loaded; the deck as loaded, the long-term price and rate back to the commodity's own.
+// One input back to the study as loaded; the deck, long-term price and rate back to the commodity's own.
 function resetPath(path) {
   const d = state.dep; const c = comOf(d);
-  if (path === 'deck') state.deckBy.custom = deckHome(d);
+  if (path === 'deck') state.deckBy.custom = CP[c].deck;
   else if (path === 'lt') state.lt.custom = null;
   else if (path === 'rateIn') state.rateBy.custom = CP[c].rate;
   else if (d.loaded) { const w = getPath(d.loaded.d, path); setPath(d, path, w == null ? null : JSON.parse(JSON.stringify(w))); }
@@ -5768,7 +5507,7 @@ function sensHTML() {
     <p class="small muted">Each input ±10%, biggest first<span id="sens-more">${more > 0 ? `; ${more} more in the full view` : ''}</span>.</p>${basisLine()}<div class="chart" id="sens-chart"></div></section>`;
 }
 function drawCharts() {
-  drawAsk(); drawDeal(); drawRange(); drawRet(); drawProfile(); drawDebt(); drawComps(); drawBuilds(); drawWalk(); drawCash();
+  drawDeal(); drawRange(); drawRet(); drawProfile(); drawDebt(); drawComps(); drawBuilds(); drawWalk(); drawCash();
   const el = document.getElementById('sens-chart'); if (!el || !el.getClientRects().length || !panelSens) return;
   const draw = (n) => { el.innerHTML = tornadoSVG({ base: panelSens.base, cases: panelSens.rows.slice(0, n) }, el.clientWidth || 600); };
   draw(8);
@@ -6817,7 +6556,7 @@ function dataHTML() {
 }
 
 /* ---------- Start from a study or a blank deposit ---------- */
-const PRESETS = [['ex-liontown', 'Liontown bid, 29 Sep 2023'], ['ex-manna', 'Manna DFS (WA)'], ['ex-ewoyaa', 'Ewoyaa DFS (Ghana)'], ['ex-finniss', 'Finniss DFS (NT)'], ['ex-kathleen', 'Kathleen Valley DFS (WA)'], ...[...AU_EXAMPLES, ...CU_EXAMPLES].map((ex) => [ex.id, ex.label]),
+const PRESETS = [['ex-manna', 'Manna DFS (WA)'], ['ex-ewoyaa', 'Ewoyaa DFS (Ghana)'], ['ex-finniss', 'Finniss DFS (NT)'], ['ex-kathleen', 'Kathleen Valley DFS (WA)'], ...[...AU_EXAMPLES, ...CU_EXAMPLES].map((ex) => [ex.id, ex.label]),
   ['blank', 'New lithium deposit'], ['blank-gold', 'New gold project'], ['blank-copper', 'New copper project']];
 function blankDeposit() {
   return { name: 'New deposit', juris: 'AU-WA', mea: { mt: null, g: null }, ind: { mt: null, g: null }, inf: { mt: null, g: null }, includeInferred: true,
@@ -6842,14 +6581,12 @@ function loadPreset(v) {
   { const c = comOf(state.dep); const keepMine = mine === c && !!yourDeck(c);   // the commodity's own deck and rate
     state.deckBy.custom = keepMine ? 'mydeck' : CP[c].deck; state.rateBy.custom = CP[c].rate; if (!keepMine) state.lt.custom = null; }
   state.mc.offer = null;   // the price you pay was for another company's shares
-  applyOpen(ex);
   for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0;
   rebuildCustom();
   const a = assetById('custom'); for (const d of DIALS) state.levels.custom[d.id] = a.dialDefaults[d.id].level;
   renderAll(true);
-  const f = ex && !ex.asAt ? cpiFactor(ex.year) : 1;
-  const notes = [ex && ex.asAt ? `everything as public on ${dateText(Date.parse(`${ex.asAt}T00:00:00Z`), true)}, in that day’s money` : '', f !== 1 && !(ex && ex.asAt) ? `its ${ex.year} costs at November 2026 prices (×${f.toFixed(3)})` : '',
-    ex && ex.mine ? (ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : '', ex && ex.open && ex.open.offer != null ? `${shareMoney(ex.open.offer, dealInputs(state.dep).sym)} a share as the price you pay` : ''].filter(Boolean);
+  const f = ex ? cpiFactor(ex.year) : 1;
+  const notes = [f !== 1 ? `its ${ex.year} costs at November 2026 prices (×${f.toFixed(3)})` : '', ex && ex.mine ? (ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
   showToast(`${esc(p[1])} loaded${notes.length ? `, with ${notes.join(' and ')}` : ''}. <button type="button" class="link-btn" data-undo-load>Undo</button>`);
   if (!ex) {   // a blank deposit: open the Deposit group at the resource table
     setTab('inputs', { keepScroll: true });
@@ -6857,13 +6594,6 @@ function loadPreset(v) {
     sec.scrollIntoView({ block: 'start' });
     if (window.matchMedia('(pointer: fine)').matches) $('#dep-ind-mt').focus({ preventScroll: true });
   }
-}
-// The example a project was loaded from, and what a dated one sets as it opens: its own deck and the price paid that day.
-const exOf = (d) => (d && d.loaded ? EXAMPLES.find((x) => x.id === d.loaded.id) : null);
-function applyOpen(ex) {
-  const o = ex && ex.open; if (!o) return;
-  if (o.deck && myDecks()[o.deck]) { state.deckBy.custom = o.deck; state.lt.custom = null; }
-  if (o.offer != null) { state.mc.offer = o.offer; state.mc.offerUnit = o.offerUnit || 'm'; }
 }
 function undoLoad() {
   const u = state.undo; if (!u) return;
@@ -7009,11 +6739,9 @@ function saveSettings() {
 }
 function loadSettings() {
   let o = null; try { o = JSON.parse(localStorage.getItem(SET_STORE)); } catch (e) { /* storage unavailable */ }
-  if (!o || typeof o !== 'object') { freshSettings(); return; }
+  if (!o || typeof o !== 'object') { const c = comOf(state.dep); state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; return; }   // none saved: the project's own commodity's deck and rate
   applySettings(o);
 }
-// None saved: the project's own commodity's deck and rate, or what a dated case opens with.
-function freshSettings() { const c = comOf(state.dep); state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; applyOpen(exOf(state.dep)); }
 // Settings from this browser's own store or from an inputs file: each is kept only if the page can use it.
 function applySettings(o) {
   for (const d of DIALS) { const v = o.levels && o.levels[d.id]; if (LEVELS.includes(v) || (typeof v === 'number' && v >= 0 && v <= 2)) state.levels.custom[d.id] = v; }
@@ -7251,7 +6979,6 @@ function runChecks() {
   add('Mine life −1 year ≈ −US$66M', within(m1 / 1e6, -66, tol1(66, 0.5)), money(m1, { plus: true }));
   group = 'Calculator against published studies (pass band ±20%: the studies’ own year-by-year plans, with flat unit costs)';
   for (const ex of EXAMPLES) {
-    if (!ex.study) continue;   // a dated case with no published NPV: its own checks are below
     const a = assetById(ex.id); UCTX = commodityOf(a);
     const r = runModel(a, { deck: a.deckOverride, rate: ex.study.rate, levels: state.levels[a.id], enabled: new Set(), ext: 0 });
     const tgt = ex.study.check || ex.study; const diff = r.npv / tgt.npv - 1;
@@ -7846,59 +7573,37 @@ function runChecks() {
     add('Whole-ore flotation takes the flotation plants’ typical recovery and processing cost', CP.spodumene.routes.some(([k]) => k === 'wof') && W.recovery === Fl.recovery && W.processing === Fl.processing,
       `${num1(W.recovery, 1)}% and US$${num1(W.processing, 2)}/t ore, as DMS + flotation`);
   }
-  group = 'The opening question: the Liontown bid on 29 Sep 2023';
-  {
-    const ex = EXAMPLES.find((x) => x.id === 'ex-liontown'); const d1 = withStudy(ex, 'Liontown bid, 29 Sep 2023'); const k1 = dealInputs(d1);
-    // A first visit, with nothing stored: the project and the settings a fresh page starts from.
-    { const keep = { dep: state.dep, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, mc: state.mc };
-      state.dep = withStudy(EXAMPLES.find((x) => x.id === FIRST_VISIT.id), FIRST_VISIT.label); state.mc = { ...state.mc, offer: null, offerUnit: 'm' }; freshSettings();
-      const fv = { id: state.dep.loaded.id, asAt: state.dep.asAt, deck: state.deckBy.custom, offer: state.mc.offer, unit: state.mc.offerUnit, pay: payUsd(), on: askOn() };
-      state.dep = keep.dep; state.deckBy.custom = keep.deck; state.rateBy.custom = keep.rate; state.lt.custom = keep.lt; state.mc = keep.mc;
-      add('A first visit opens the Liontown bid as on 29 Sep 2023: its June 2023 deck, A$3.00 a share as the price paid, and the opening question',
-        fv.id === 'ex-liontown' && fv.asAt === '2023-09-29' && fv.deck === 'studydeck' && fv.offer === 3 && fv.unit === 'share' && within((fv.pay || 0) / 1e6, 4265.3, 0.1) && fv.on && PRESETS[0][0] === FIRST_VISIT.id,
-        `${fv.id} at ${fv.asAt}, deck ${fv.deck}, price paid ${money(fv.pay)}, first in the menu`); }
-    // The case's anchors: the first ten production years' C1 (first production at 0, so no part year), the capital left, the price paid.
-    const A1 = depositAsset({ ...d1, firstProdIn: 0 }, 'chk-lt'); const Y = runModel(A1, { deck: flatDeck(2000), rate: 0.08, levels: state.levels.custom, enabled: new Set(), ext: 0 }).years.filter((y) => y.ore > 0).slice(0, 10);
-    const c1 = sum(Y, (y) => y.site + y.logistics - y.byproduct) / sum(Y, (y) => y.oz) / k1.fx;
-    const left = sum(capexTableOf(d1), (r) => r.dev || 0) / k1.fx; const paid = ex.open.offer * k1.shares;
-    add('Liontown on 29 Sep 2023: the first ten years’ C1 is the update’s A$651/t, A$666M is left to build, and A$3.00 a share is A$6.61B', within(c1, 651, 6.5) && within(left, 666.2, 0.5) && within(paid, 6606.8, 0.5),
-      `C1 A$${num1(c1, 1)}/t SC6 over ${Y.length} years; capital left A$${num1(left, 1)}M; price paid A$${num1(paid, 1)}M, US$${num1(paid * k1.fx, 1)}M`);
-    const Dp = depositDerived(d1); const gaps = ASK_ANSWERS.map((b) => sum(depositDerived({ ...d1, ramp: b.ramp }).rows, (r) => r.rampGap || 0));
-    add('A plan whose 4 Mt phase starts in year four ramps up to its 3 Mt first phase: on plan no ramp-up; each year late leaves 1.5 Mt more short', Dp.rampTo === 3 && gaps.every((g, i) => within(g, 1.5 * i, 1e-9)),
-      `ramps up to ${num1(Dp.rampTo, 2)} Mt a year; tonnes short: ${ASK_ANSWERS.map((b, i) => `${b.label.toLowerCase()} ${num1(gaps[i], 2)} Mt`).join(', ')}`);
-    // Comparables at a valuation date: only those public by then count, even ticked by hand; a deal counts at the price paid.
-    { const keepAt = state.dep.asAt; const keepPick = JSON.parse(JSON.stringify(state.comps.pick));
-      state.dep.asAt = ex.asAt; state.comps.pick = {};
-      const all = COMP_KINDS.flatMap((K) => compsOf('spodumene', K.k)); const late = all.filter((r) => !compKnown(r)); for (const r of late) state.comps.pick[r.id] = true;
-      const lateOut = late.every((r) => !compUsed(r)); const kn = all.filter(compKnown);
-      const paidOk = kn.every((r) => r.kind !== 'deal' || compVal(r) === (r.asPaid > 0 && r.normDate > ex.asAt ? r.asPaid : r.perUnit));
-      const m = COMPS.find((r) => r.id === 'li-dl-manna-22'); const mAt = m ? compVal(m) : null; const by = COMP_KINDS.map((K) => kn.filter((r) => r.kind === K.k).length);
-      state.dep.asAt = null; const mNow = m ? compVal(m) : null; const allIn = COMPS.every(compKnown);
-      state.dep.asAt = keepAt; state.comps.pick = keepPick;
-      add('At a valuation date only comparables public by then count, even ticked; a deal counts at the price paid', lateOut && paidOk && allIn && kn.length > 0 && (!m || (mAt === m.asPaid && mNow === m.perUnit)),
-        `at ${ex.asAt}: ${kn.length} of ${all.length} lithium comparables (${COMP_KINDS.map((K, i) => `${by[i]} ${ASK_NOUN[K.k][by[i] === 1 ? 0 : 1]}`).join(', ')})${m ? `; ${m.name} at US$${num1(mAt, 1)}/t LCE as paid, US$${num1(mNow, 1)} normalised` : ''}; undated, all count`); }
-    // The opening question as a reader meets it: load the case, pick an answer, load another project, undo.
-    { const u0 = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, ret: { ...state.ret }, mc: { ...state.mc, price: { ...state.mc.price } } };
-      const keepJobs = { mc: mcJob, ret: retJob, undo: state.undo };
-      loadPreset('ex-liontown'); hideToast();
-      const opened = askOn() && state.deckBy.custom === 'studydeck' && state.mc.offer === 3 && state.mc.offerUnit === 'share' && !!document.getElementById('ask');
-      const B0 = askPrices(); const ps = B0 ? B0.rows.map((r) => r.p) : []; const eq0 = ANALYSIS.custom.base.npvAttr;
-      const rising = ps.length === 4 && ps.every((p, i) => p != null && (i === 0 || p > ps[i - 1] + 1));
-      const A = assetById('custom'); const v = ps.length ? runModel(A, { ...ctlFor(A), rate: state.rateBy.custom, enabled: new Set(), deck: flatDeck(ps[0]) }) : null;
-      const solved = !!v && within(v.npvAttr - (v.pvHeadOffice || 0) + netCash(), payUsd(), 1e5);
-      const r2 = document.getElementById('ask-late2'); if (r2) { r2.checked = true; r2.dispatchEvent(new Event('change', { bubbles: true })); }
-      const B2 = askNow; const eq2 = ANALYSIS.custom.base.npvAttr; const sel = document.getElementById('dep-ramp');
-      const follow = sameIn(state.dep.ramp, ASK_ANSWERS[2].ramp) && eq2 < eq0 && !!B2 && !!B2.cur && B2.cur.id === 'late2' && within(B2.now.p, ps[2], 0.01)
-        && !!sel && /^Two years late/.test(sel.options[sel.selectedIndex].textContent);
-      loadPreset('ex-manna'); hideToast(); const cleared = state.mc.offer == null && !askOn() && !document.getElementById('ask');
-      undoLoad(); const back = state.mc.offer === 3 && askOn() && sameIn(state.dep.ramp, ASK_ANSWERS[2].ramp) && !!document.getElementById('ask');
-      restoreRun(u0); mcJob = keepJobs.mc; retJob = keepJobs.ret; renderAll(true); state.undo = keepJobs.undo;
-      add('The opening question: each later answer needs a higher price, the first gives the price paid exactly, and an answer sets the ramp-up, its box and the value', opened && rising && solved && follow,
-        `${ps.map((p, i) => `${ASK_ANSWERS[i].label} ${askUsd(p)}`).join(', ')}; two years late: value before risks ${money(eq0)} → ${money(eq2)}`);
-      add('Loading another project clears the price paid and the question; Undo brings both back, with the answer', cleared && back,
-        cleared ? (back ? 'Manna: no price paid, no question; Undo: A$3.00 a share and two years late again' : 'Undo did not bring them back') : 'the price paid or the question stayed'); }
-  }
+  // A phased plan ramps up to its first phase: 3 Mt a year for three years, then 4 Mt (rows: ore Mt, grade %, recovery %, strip, underground %).
+  { const kv = EXAMPLES.find((x) => x.id === 'ex-kathleen');
+    if (kv) {
+      const row = (t) => [t, 1.3, 78, null, 100];
+      const ph = { ...toMyDeposit(kv, 'Phased plan'), sched: [row(3), row(3), row(3), ...Array.from({ length: 15 }, () => row(4))], capexSched: null, firstProdIn: null, decisionYears: 0, buildYears: 2, ramp: 'study' };
+      const ramps = ['study', [0.375, 0.75, 0.75, 0.75], [0.25, 0.5, 0.75, 0.75, 0.75], [0.1875, 0.375, 0.5625, 0.75, 0.75, 0.75]];
+      const Dp = depositDerived(ph); const gaps = ramps.map((r) => sum(depositDerived({ ...ph, ramp: r }).rows, (y) => y.rampGap || 0));
+      add('A plan whose second phase starts in year four ramps up to its first: none short at the plan’s own pace; each year slower leaves 1.5 Mt more short', within(Dp.rampTo, 3, 1e-9) && gaps.every((g, i) => within(g, 1.5 * i, 1e-9)),
+        `3 Mt a year for three years, then 4 Mt: ramps up to ${num1(Dp.rampTo, 2)} Mt a year; tonnes short ${gaps.map((g) => `${num1(g, 2)} Mt`).join(', ')} at the plan’s pace and one, two and three years slower`); } }
+  group = 'Comparables at a valuation date';
+  // Only comparables public by the date count, even ticked by hand; a deal normalised to a later price counts at the price paid.
+  { const at = '2023-09-29'; const keepAt = state.dep.asAt; const keepPick = JSON.parse(JSON.stringify(state.comps.pick));
+    state.dep.asAt = at; state.comps.pick = {};
+    const all = COMP_KINDS.flatMap((K) => compsOf('spodumene', K.k)); const late = all.filter((r) => !compKnown(r)); for (const r of late) state.comps.pick[r.id] = true;
+    const lateOut = late.every((r) => !compUsed(r)); const kn = all.filter(compKnown);
+    const paidOk = kn.every((r) => r.kind !== 'deal' || compVal(r) === (r.asPaid > 0 && r.normDate > at ? r.asPaid : r.perUnit));
+    const m = COMPS.find((r) => r.id === 'li-dl-manna-22'); const mAt = m ? compVal(m) : null; const by = COMP_KINDS.map((K) => kn.filter((r) => r.kind === K.k).length);
+    state.dep.asAt = null; const mNow = m ? compVal(m) : null; const allIn = COMPS.every(compKnown);
+    state.dep.asAt = keepAt; state.comps.pick = keepPick;
+    const noun = { trading: 'trading peers', takeover: 'takeovers', deal: 'deals' };
+    add('At a valuation date only comparables public by then count, even ticked; a deal counts at the price paid', lateOut && paidOk && allIn && kn.length > 0 && (!m || (mAt === m.asPaid && mNow === m.perUnit)),
+      `at ${at}: ${kn.length} of ${all.length} lithium comparables (${COMP_KINDS.map((K, i) => `${by[i]} ${noun[K.k] || K.k}`).join(', ')})${m ? `; ${m.name} at US$${num1(mAt, 1)}/t LCE as paid, US$${num1(mNow, 1)} normalised` : ''}; undated, all count`); }
   group = 'Saving and opening inputs';
+  // Loading another project clears the price you pay, which was for another company's shares; Undo brings it back.
+  { const u0 = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, ret: { ...state.ret }, mc: { ...state.mc, price: { ...state.mc.price } } };
+    const keepJobs = { mc: mcJob, ret: retJob, undo: state.undo };
+    state.mc.offer = 123.4; state.mc.offerUnit = 'm';
+    loadPreset('ex-ewoyaa'); hideToast(); const cleared = state.mc.offer == null;
+    undoLoad(); const back = state.mc.offer === 123.4 && state.mc.offerUnit === 'm';
+    restoreRun(u0); mcJob = keepJobs.mc; retJob = keepJobs.ret; renderAll(true); state.undo = keepJobs.undo;
+    add('Loading another project clears the price you pay; Undo brings it back', cleared && back, cleared ? (back ? 'Ewoyaa loaded: no price you pay; Undo: US$123.4M again' : 'Undo did not bring it back') : 'the price you pay stayed'); }
   {
     const blanks = [{ ...blankDeposit(), name: 'New lithium deposit' }, ...['gold', 'copper'].map((c) => ({ ...blankDeposit(), commodity: c, juris: defaultJuris(c) }))];
     const same = [...PRESETS.filter(([id]) => EXAMPLES.some((e) => e.id === id)).map(([id, label]) => withStudy(EXAMPLES.find((e) => e.id === id), label)), ...blanks]
@@ -8279,7 +7984,6 @@ document.addEventListener('change', (e) => {
   if (role === 'sheet-move') { openSensSheet('all', Number(t.value)); return; }
   if (role === 'sheet-item') { openSensSheet('one', state.sheet.move, t.value); return; }
   if (role === 'wi') { state.whatIf[ds.k] = Number(t.value); rebuildCustom(); renderAll(); return; }
-  if (role === 'ask-ramp') { const b = ASK_ANSWERS.find((x) => x.id === t.value); if (b) { state.dep.ramp = Array.isArray(b.ramp) ? [...b.ramp] : b.ramp; rebuildCustom(); renderAll(); } return; }
   if (role === 'tablemode') { state.tableMode = t.value; renderAll(); return; }
   if (role === 'ffunit') { state.ffUnit = t.value === 'share' ? 'share' : 'm'; saveSettings(); drawDeal(); return; }
   if (role === 'mc-unit') { setPayUnit(t.value); return; }
