@@ -7251,7 +7251,7 @@ function runChecks() {
         if (mcJob) {
           const short = (j) => { j.s = mcStart(Ax, j.ctl, { runs: n, price: mcPriceSet(), debt: debtPlan(Ax) }); j.s0 = null; };
           short(mcJob); mcNow();   // a finished range on screen, as after a pause
-          onMyDeckInput({ dataset: { mydeck: '3' }, value: String(hi) }); short(mcJob);   // then an edit: the last runs show, marked Updating
+          state.whatIf.price = (state.whatIf.price || 0) + 10; rebuildCustom(); renderAll(true); short(mcJob);   // then an edit that moves every year's price (a year of the deck may fall before the first sale): the last runs show, marked Updating
           const tab = document.getElementById('panel-overview'); const hid = tab.hidden; tab.hidden = false;   // the export menu lists what is on screen: show the tab for the test
           const items = xpItems(document.getElementById('range')); const iC = items.findIndex((x) => x.id === 'range-chart'); const iT = items.findIndex((x) => x.kind === 'table');
           const shown = iC >= 0 ? chartFile('range-chart', items[iC].name).svg : null; const got = []; const keepSave = saveFile; let want = null;
