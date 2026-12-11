@@ -1899,7 +1899,7 @@ function debtSVG(C, width) {
     return `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ')}" fill="none" class="${cls}" stroke-width="2.4"${dash ? ' stroke-dasharray="6 4"' : ''}/>${pts.map((p) => `<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="2.8" class="${p[1] < C.plan.min ? 'f-loss' : cls === 's-after' ? 'f-after' : 'f-down'}"/>`).join('')}`; };
   g += line(C.down, 's-down', true) + line(C.deck, 's-after', false);
   const desc = `Debt cover by year: ${yearsAll.map((y) => `${yearLabel(y)} ${coverText(val(C.deck, y))} on the deck, ${coverText(val(C.down, y))} in the downside`).join('; ')}. Covenant ${coverText(C.plan.min)}.`;
-  return `<div class="legend"><span><i class="sw sw-after"></i>${esc(myDeck().label)} deck</span><span><i class="sw sw-down"></i>Downside deck${C.down && C.down.closed ? ': the mine does not run' : ''}</span><span><i class="sw sw-cov"></i>Covenant</span></div>
+  return `<div class="legend"><span><i class="sw sw-after"></i>${esc(deckName(myDeck()))}</span><span><i class="sw sw-down"></i>Downside deck${C.down && C.down.closed ? ': the mine does not run' : ''}</span><span><i class="sw sw-cov"></i>Covenant</span></div>
     <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
 }
 // The production profile: output and head grade year by year, and the first five years against the life of mine, as planned (before risks).
@@ -1977,11 +1977,11 @@ function debtHTML(a, an) {
   const sum = `<summary id="sum-debt"><span class="c-sum-h"><h2 id="debt-t">Debt cover${info('i-debt', tip, 'About debt cover')}</h2><span class="c-sum-l">Loan <b>${money(plan.amount)}</b> · lowest cover ${low(deck)} on the ${esc(myDeck().label)} deck, ${low(down)} on the Downside · covenant ${coverText(plan.min)}</span></span>${xpBtn('debt', 'the debt cover chart and table')}</summary>`;
   return `<details class="panel c-panel c-cash" id="debt" data-open-id="sec-debt" aria-labelledby="debt-t" ${state.open.has('sec-debt') ? 'open' : ''}>${sum}
     <p class="small">Loan ${money(plan.amount)}: ${num1(k.gear * 100, 0)}% of the ${money(fundingGap(a, k))} funding gap, at ${num1(plan.rate * 100, 1)}% real, repaid in ${plan.years} equal payments${base ? ` from ${base.start}${base.peak > plan.amount * 1.005 ? `; with interest added during the build and the first production year, it peaks at ${money(base.peak)}` : ''}` : ''}.</p>
-    <ul class="c-mv c-debt-l"><li><span>${esc(line(deck, `${myDeck().label} deck`))}</span></li><li><span>${esc(line(down, `Downside deck (${fmtPrice(dk.flat)} flat)`))}</span></li></ul>
+    <ul class="c-mv c-debt-l"><li><span>${esc(line(deck, deckName(myDeck())))}</span></li><li><span>${esc(line(down, `Downside deck (${fmtPrice(dk.flat)} flat)`))}</span></li></ul>
     <p class="small" id="debt-mc">${esc(debtMcText())}</p>
     <div class="chart" id="debt-chart"></div>
     <div class="table-wrap"><table class="c-debt-t" data-xp-name="Debt cover by year"><thead><tr><th scope="col">Year</th><th scope="col">Cash for debt</th><th scope="col">Payment</th><th scope="col">Cover</th><th scope="col">Downside</th><th scope="col">Debt left</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="small muted">${esc(myDeck().label)} deck, risked, unless marked. Red: below the ${coverText(plan.min)} covenant. <button type="button" class="link-btn" data-go="inputs#sum-finance">Financing inputs</button></p></details>`;
+    <p class="small muted">${esc(deckName(myDeck()))}, risked, unless marked. Red: below the ${coverText(plan.min)} covenant. <button type="button" class="link-btn" data-go="inputs#sum-finance">Financing inputs</button></p></details>`;
 }
 function drawDebt() {
   const el = document.getElementById('debt-chart'); if (!el || !debtChart || !el.getClientRects().length) return;
@@ -2778,6 +2778,7 @@ const myDecks = () => { const c = comOf(state.dep); const s = state.dep.studyDec
   return { ...DECKS[c], ...(studyDeckOk(s) ? { studydeck: { id: 'studydeck', label: 'Your study', prices: {}, flat: s.flat, byProdYear: s.byProdYear || undefined, desc: String(s.desc || `${fmtPrice(s.flat, c)} flat`), source: String(s.source || 'the study'), flag: 'sourced' } } : {}),
     ...(yd ? { mydeck: yd } : {}) }; };
 const myDeck = () => myDecks()[state.deckBy.custom] || Object.values(myDecks())[0];
+const deckName = (dk) => (dk.id === 'mydeck' ? dk.label : `${dk.label} deck`);   // "Forecast deck", but "Your deck"
 // Your project carries the price and discount-rate what-ifs; the reference assets do not.
 const curDeckFor = (a) => (a.id === 'custom' ? scaleDeck(baseDeckFor(a), 1 + (state.whatIf.price || 0) / 100) : baseDeckFor(a));
 const curRateFor = (a) => { const r = state.rateBy[keyFor(a)]; return a.id === 'custom' ? Math.max(0, r + (state.whatIf.rate || 0) / 100) : r; };
@@ -3706,7 +3707,7 @@ function inText(key, v, d) {
 function keySource(key, d = state.dep) {
   const L = d.loaded; const c = comOf(d); const f = F[key] || {};
   if (key === 'lt') { const dk = myDeck();
-    return state.lt.custom == null ? { k: 'deck', text: dk.label, title: `The ${dk.label} deck’s long-term price: ${dk.desc}` } : { k: 'yours', text: 'Yours', was: `the deck’s ${fmtPrice(dk.flat)}` }; }
+    return state.lt.custom == null ? { k: 'deck', text: dk.label, title: `${dk.id === 'mydeck' ? 'Your deck' : `The ${dk.label} deck`}’s long-term price: ${dk.desc}` } : { k: 'yours', text: 'Yours', was: `the deck’s ${fmtPrice(dk.flat)}` }; }
   if (key === 'rateIn') { const r0 = CP[c].rate;
     return Math.abs(state.rateBy.custom - r0) < 5e-6 ? { k: 'industry', text: 'Industry', title: 'The industry norm, before country risk: 8% real for base metals and lithium, 5% for gold (KPMG, 2014)' } : { k: 'yours', text: 'Yours', was: pct(r0, 1) }; }
   const v = getPath(d, key); const s0 = L ? getPath(L.d, key) : undefined; const same = !!L && sameIn(v ?? null, s0 ?? null);
@@ -3944,7 +3945,7 @@ function basisText() {
   const a = assetById('custom'); const an = ANALYSIS.custom; const r = state.rateBy.custom; const cn = caseNow();
   const risked = an && !an.pending && an.risk.rate - r > 5e-5 ? `; ${pct(an.risk.rate, 1)} risked, with the country premium` : '';
   const kase = cn.id === '' ? 'base case' : `${cn.id === '~' ? 'unsaved case' : `case ${cn.name}`} (${caseMoves(state.whatIf)})`;
-  return `${myDeck().label} deck · ${pct(r, 1)} real, ${nominalText(r)}${risked} · ${kase} · ${num1(a.ownerShare * 100, 1)}% owner’s share · ${asAtText()}, real US$`;
+  return `${deckName(myDeck())} · ${pct(r, 1)} real, ${nominalText(r)}${risked} · ${kase} · ${num1(a.ownerShare * 100, 1)}% owner’s share · ${asAtText()}, real US$`;
 }
 const basisLine = () => `<p class="c-basis">${esc(basisText())}</p>`;
 // Equity NAV a share and P/NAV for a listed company, risked and unrisked, in the currency the shares trade in.
@@ -5048,21 +5049,26 @@ function ltSolve(target) {
   for (let i = 0; i < 60 && hi - lo > Math.pow(10, -dp); i++) { const mid = (lo + hi) / 2; if (at(mid) >= target) hi = mid; else lo = mid; }
   const lt = +hi.toFixed(dp); return { ...out, lt, v: at(lt) };
 }
+// What the engine is given for your project: the project and its case moves, then the deck (each year's price, as the runs get
+// it), the rate and the risk levels. The range of outcomes, the returns runs and the price solver key on this rather than on a
+// list of settings, so no edit that moves the value (a year of your own deck, a long-term price, a case move, a deck from an
+// inputs file) can leave them on old figures.
+const inputsKey = (ctl, ...more) => JSON.stringify([state.dep, state.whatIf, ctl.deck, ctl.rate, ctl.levels, ctl.ext ?? null, ...more]);
 let ltMemo = null;   // the last answer, keyed by what it rests on, so a redraw solves once
 function ltSolveNow() {
   const t = ltTarget(); if (!t) return null;
-  const key = JSON.stringify([state.dep, state.levels.custom, state.ext.custom || null, state.whatIf, state.deckBy.custom, state.rateBy.custom, state.myDeck[comOf(state.dep)], t.v]);
+  const a = assetById('custom'); const key = inputsKey({ ...ctlFor(a), deck: deckRaw(a, state.deckBy.custom) }, t.v);   // the deck before its long-term price, which the solver sets
   if (!ltMemo || ltMemo.key !== key) ltMemo = { key, t, res: ltSolve(t.v) };
   return ltMemo;
 }
 function mcEnsure() {
   const a = assetById('custom'); const an = ANALYSIS.custom;
   if (!an || an.pending) { mcJob = null; return; }
-  const key = JSON.stringify([state.dep, state.levels.custom, state.whatIf, state.deckBy.custom, state.lt.custom, state.rateBy.custom, state.myDeck[comOf(state.dep)], mcPriceSet()]);
+  const ctl = ctlFor(a); const key = inputsKey(ctl, mcPriceSet());
   if (mcJob && mcJob.key === key) return;
   const debt = debtPlan(a);
-  const job = { key, s: mcStart(a, ctlFor(a), { price: mcPriceSet(), debt }), res: null, prev: mcJob ? mcJob.res || mcJob.prev : null,
-    s0: a.offtake ? mcStart({ ...a, offtake: null }, ctlFor(a), { runs: MC_OFF_RUNS, price: mcPriceSet(), debt }) : null };   // the same runs without the offtake, to show what it is worth
+  const job = { key, ctl, s: mcStart(a, ctl, { price: mcPriceSet(), debt }), res: null, prev: mcJob ? mcJob.res || mcJob.prev : null,
+    s0: a.offtake ? mcStart({ ...a, offtake: null }, ctl, { runs: MC_OFF_RUNS, price: mcPriceSet(), debt }) : null };   // the same runs without the offtake, to show what it is worth
   mcJob = job;
   const tick = () => {
     if (mcJob !== job || job.res) return;   // replaced by newer inputs, or finished for an export
@@ -5208,14 +5214,14 @@ function retMain(an, d) {
   const exit = valueAtExit(an.risk, d.T); const flows = exitFlows(pre, tT, exit, d.price, d.net, d.mult);
   return { tT, pre, exit, flows, ...returnsOf(flows, an.risk.rate) };
 }
-const retKey = (T) => JSON.stringify([state.dep, state.levels.custom, state.whatIf, state.deckBy.custom, state.lt.custom, state.rateBy.custom, state.myDeck[comOf(state.dep)], mcPriceSet(), T]);
+const retKey = (T, ctl) => inputsKey(ctl, mcPriceSet(), T);
 // The runs for the exit year on screen, while the card is open (or for a download), in slices after each redraw.
 function retEnsure(force) {
   const a = assetById('custom'); const an = ANALYSIS.custom;
   if (!an || an.pending) { retJob = null; return; }
   if (!force && !state.open.has('sec-ret')) return;
-  const d = retDeal(an); const key = retKey(d.T); if (retJob && retJob.key === key) return;
-  const job = { key, T: d.T, s: retStart(a, ctlFor(a), d.T, { price: mcPriceSet() }), done: false, prev: retJob ? (retJob.done ? { list: retJob.s.list, T: retJob.T } : retJob.prev) : null };
+  const d = retDeal(an); const ctl = ctlFor(a); const key = retKey(d.T, ctl); if (retJob && retJob.key === key) return;
+  const job = { key, ctl, T: d.T, s: retStart(a, ctl, d.T, { price: mcPriceSet() }), done: false, prev: retJob ? (retJob.done ? { list: retJob.s.list, T: retJob.T } : retJob.prev) : null };
   retJob = job;
   const tick = () => {
     if (retJob !== job || job.done) return;   // replaced by newer inputs, or finished for a download
@@ -6380,7 +6386,13 @@ function svgToPng(svg, w, h) {
   });
 }
 async function runExport(kind, pid, i) {
-  const panel = document.getElementById(pid); const x = panel && xpItems(panel)[i]; if (!x) return;
+  const panel = document.getElementById(pid); let x = panel && xpItems(panel)[i]; if (!x) return;
+  // The range and the returns show the last runs while new ones run: finish the runs for the inputs on screen first, as the
+  // workbook, CSV and memo do, so a file never carries runs from earlier inputs.
+  if (pid === 'range' || pid === 'ret') {
+    if (pid === 'range') mcNow(); else retNow();
+    const was = x; x = xpItems(panel).find((y) => y.kind === was.kind && (y.id || y.name) === (was.id || was.name)); if (!x) return;
+  }
   const base = `${fileBase()}-${slugOf(x.name)}`;
   if (x.kind === 'table') {
     const lines = xpTableLines(x);
@@ -7203,6 +7215,62 @@ function runChecks() {
       const L = diligence(A, anC); const lv = state.levels.custom;
       const okD = L.every((q, i) => Math.abs(q.stake - (q.gain - q.loss)) < 1 && q.stake > -1 && (i === 0 || L[i - 1].stake >= q.stake) && (levelNum(lv[q.d.id]) > 0 || Math.abs(q.gain) < 1) && (levelNum(lv[q.d.id]) < 2 || Math.abs(q.loss) < 1));
       add('Each question’s value at stake is its value at Low less its value at High, and the list runs from most to least', okD, `${L.length} questions; first: ${L[0].d.name} ${money(L[0].stake)}`);
+      // The bug this guards: a year of your own deck typed anew moved the value but left the range on its old runs. Every edit that
+      // moves the value must start new runs on the inputs the value uses, the runs must be a fresh run's, and the price solver
+      // must follow any change to the deck before its long-term price. Only for a project the page can value: it runs no range for
+      // a blank one.
+      if (A.derived.resMt > 0 && !A.derived.missing.length) {
+        const c = comOf(state.dep); const keep = { deck: state.deckBy.custom, my: JSON.parse(JSON.stringify(state.myDeck)), lt: state.lt.custom, wp: state.whatIf.price, lv: { ...state.levels.custom }, undo: state.undo, mc: mcJob, ret: retJob, shut: !state.open.has('sec-price') };
+        const fc = DECKS[c][CP[c].deck] || firstDeck(c); const lo = +(fc.flat * 0.8).toPrecision(4); const hi = +(fc.flat * 1.2).toPrecision(4);
+        state.myDeck[c] = { p: [lo, lo, lo, lo, lo], src: '' }; state.deckBy.custom = 'mydeck'; state.lt.custom = null; renderAll(true); retEnsure(true);
+        const onInputs = (j) => !!j && JSON.stringify(j.ctl) === JSON.stringify(ctlFor(assetById('custom')));
+        const solver = ltTarget() != null;   // the solver answers only for a price to match: the market cap or the price you pay
+        const edits = [
+          ['a year of your own deck', () => onMyDeckInput({ dataset: { mydeck: '1' }, value: String(hi) }), true],
+          ['a pasted deck', () => { setMyDeck([hi, lo, hi, lo], 'Checked'); hideToast(); }, true],
+          ['Undo', () => undoLoad(), true],
+          ['the long-term price', () => { state.lt.custom = hi; renderAll(true); }, false],   // the solver sets this one itself
+          ['a case’s price move', () => { state.whatIf.price = keep.wp === 10 ? 20 : 10; rebuildCustom(); renderAll(true); }, true],
+          ['the deck menu', () => { state.deckBy.custom = CP[c].deck; renderAll(true); }, true]
+        ];
+        const bad = [];
+        for (const [name, go, resolve] of edits) {
+          const j0 = mcJob; const r0 = retJob; const l0 = solver ? ltSolveNow() : null; go(); retEnsure(true);
+          const lOk = !solver || ((ltSolveNow() !== l0) === resolve);   // the solver answers again unless only the long-term price moved
+          const miss = [mcJob !== j0 && onInputs(mcJob) ? '' : 'the range stayed on old runs', retJob !== r0 && onInputs(retJob) ? '' : 'the returns stayed on old runs',
+            lOk ? '' : resolve ? 'the price solver kept its old answer' : 'the price solver solved again for the price it sets'].filter(Boolean);
+          if (miss.length) bad.push(`after ${name}, ${miss.join(' and ')}`);
+        }
+        state.deckBy.custom = 'mydeck'; renderAll(true); onMyDeckInput({ dataset: { mydeck: '2' }, value: String(hi) });
+        const Ax = assetById('custom'); const n = 200; const Rj = mcJob ? (mcJob.s.step(n), mcJob.s.result()) : null;
+        const F = mcStart(Ax, ctlFor(Ax), { price: mcPriceSet(), debt: debtPlan(Ax) }); F.step(n); const Rf = F.result();
+        const fresh = !!Rj && Rj.n === n && Rf.n === n && Rj.p[50] === Rf.p[50] && Rj.mean === Rf.mean;
+        // A chart or table exported from the range while it reruns: the export finishes the new runs first. Short jobs stand in for
+        // the 10,000 runs, to keep the checks quick.
+        let xp = null;
+        if (mcJob) {
+          const short = (j) => { j.s = mcStart(Ax, j.ctl, { runs: n, price: mcPriceSet(), debt: debtPlan(Ax) }); j.s0 = null; };
+          short(mcJob); mcNow();   // a finished range on screen, as after a pause
+          onMyDeckInput({ dataset: { mydeck: '3' }, value: String(hi) }); short(mcJob);   // then an edit: the last runs show, marked Updating
+          const tab = document.getElementById('panel-overview'); const hid = tab.hidden; tab.hidden = false;   // the export menu lists what is on screen: show the tab for the test
+          const items = xpItems(document.getElementById('range')); const iC = items.findIndex((x) => x.id === 'range-chart'); const iT = items.findIndex((x) => x.kind === 'table');
+          const shown = iC >= 0 ? chartFile('range-chart', items[iC].name).svg : null; const got = []; const keepSave = saveFile; let want = null;
+          saveFile = (name, data) => { got.push(String(data)); };
+          try { if (iC >= 0) { runExport('svg', 'range', iC); want = chartFile('range-chart', items[iC].name).svg; } if (iT >= 0) runExport('csv', 'range', iT); }   // both write before any wait
+          finally { saveFile = keepSave; tab.hidden = hid; }
+          const R = mcJob.res; const net = R ? mcBid(R, ANALYSIS.custom).net : 0;
+          xp = { ok: iC >= 0 && iT >= 0 && !!R && got.length === 2 && got[0] === want && got[0] !== shown && got[1].includes(`10th percentile,${money(R.p[10] + net).replace(/−/g, '-')},`),
+            why: iC < 0 || iT < 0 ? 'the range had no chart or table to export' : !R ? 'the export left the runs unfinished' : got.length !== 2 ? `${got.length} files saved, not 2` : 'a file carried the last runs, not these', p10: R ? money(R.p[10] + net) : '' };
+        }
+        state.myDeck = keep.my; state.deckBy.custom = keep.deck; state.lt.custom = keep.lt; state.whatIf.price = keep.wp; rebuildCustom(); Object.assign(state.levels.custom, keep.lv);
+        if (keep.shut) { const sec = document.querySelector('[data-open-id="sec-price"]'); if (sec) sec.open = false; state.open.delete('sec-price'); }
+        mcJob = keep.mc; retJob = keep.ret; renderAll(true); state.undo = keep.undo;
+        add('Any edit that moves the value reruns the range of outcomes and the returns on the inputs the value uses: a year of your own deck, a pasted deck, Undo, the long-term price, a case’s price move, the deck menu',
+          !bad.length && fresh, bad.length ? bad.join('; ') : !Rj ? 'after a deck edit, no runs started' : !fresh ? 'after an edit, the runs differ from a fresh run on the same inputs'
+            : `each edit started new runs on the deck in use${solver ? ', and the price solver followed the deck' : ''}; after a deck edit the first ${n} runs match a fresh run’s (median ${money(Rj.p[50])})`);
+        add('A chart or table exported from the range while it reruns carries the new runs, not the last ones', xp && xp.ok,
+          !xp ? 'no runs started' : xp.ok ? `the export finished the runs first: the chart is the new runs’, and the table’s 10th percentile is theirs (${xp.p10}, ${n} runs standing in for ${num1(MC.runs, 0)})` : xp.why);
+      }
     }
   }
   group = 'Returns to an exit';
@@ -7595,7 +7663,7 @@ function runChecks() {
     state.cases = cases0; for (const w of WHATIF) state.whatIf[w.k] = wi0[w.k] || 0;
     add('Cases: no moves is the base case, moves that match a saved case are that case, anything else is unsaved', c0.id === '' && c1.id === 'cchk' && c2.id === '~' && /price −10%/.test(m1) && /capex \+15%/.test(m1), `${c0.name} · ${c1.name} (${m1}) · ${c2.name}`);
     const bt = basisText();
-    add('The basis line names the deck, the real rate, the case, the share and the date', bt.startsWith(`${myDeck().label} deck · ${pct(state.rateBy.custom, 1)} real`) && bt.includes(caseNow().id === '' ? ' · base case · ' : ' case ') && bt.endsWith(`owner’s share · ${asAtText()}, real US$`), bt);
+    add('The basis line names the deck, the real rate, the case, the share and the date', bt.startsWith(`${deckName(myDeck())} · ${pct(state.rateBy.custom, 1)} real`) && bt.includes(caseNow().id === '' ? ' · base case · ' : ' case ') && bt.endsWith(`owner’s share · ${asAtText()}, real US$`), bt);
     const si = sensItems();
     add('The sensitivity picker lists every case move, input and risk under its heading; the rate is not a case move', si.every((x) => SENS_GROUPS.includes(x.group)) && si.filter((x) => x.group === 'Case moves').length === WHATIF.length && !WHATIF.some((w) => w.k === 'rate'),
       SENS_GROUPS.map((g) => `${g} ${si.filter((x) => x.group === g).length}`).join(', '));
