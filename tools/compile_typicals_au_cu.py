@@ -5,14 +5,14 @@
   points without a page, taken from the company's announcement as search returned it (page not checked).
 Only figures in US$ (or without currency, such as recoveries and grades) are used, except Cariboo's C$, converted at the
 study's own 1.35 per US$ (p600); the other A$ and C$ figures came without the study's exchange rate. Costs from studies
-dated 2024 or earlier are brought to November 2025 prices with US CPI-U, as the lithium values are.
+dated 2025 or earlier are brought to November 2026 prices with US CPI-U, as the lithium values are.
 Scale-sensitive copper costs (processing, site G&A, closure) are left out: the two page-cited studies sit at opposite ends
 (Cascabel, a 24 Mtpa block cave, processes at US$7.40/t; Copperwood, a 2.5 Mtpa room-and-pillar mine, at US$14.63/t), so
 a median of the two would misstate both. Run: python3 -I tools/compile_typicals_au_cu.py"""
 import json, statistics as st
 
-CPI = {2020: 258.811, 2021: 270.970, 2022: 292.655, 2023: 304.702, 2024: 313.689}
-CPI_TARGET = 324.122
+CPI = {2020: 258.811, 2021: 270.970, 2022: 292.655, 2023: 304.702, 2024: 313.689, 2025: 321.943}   # see tools/compile_typicals.py
+CPI_TARGET = 336.040   # November 2026
 CAD = 1.35   # Cariboo FS, C$ per US$ (p600)
 NAME = {
     "G01": "Montage Gold, Koné Updated FS (Feb 2024), Côte d'Ivoire",
@@ -31,13 +31,13 @@ NAME = {
     "C06": "Caravel Minerals, Caravel PFS (2022-23), Western Australia",
     "C07": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
 }
-YEAR = {"C02": 2023, "C03": 2023, "C07": 2023}   # cost base year, for the studies dated 2024 or earlier
+YEAR = {"C01": 2025, "C02": 2023, "C03": 2023, "C07": 2023, "G02": 2025, "G07": 2025, "G08": 2025}   # cost base year of the studies with cost points dated 2025 or earlier (G03, 2026, stays in its own dollars)
 UPLOADED = {"G02", "G03", "G07", "C07", "C03"}
 
 
 def esc(study):
     y = YEAR.get(study)
-    return (CPI_TARGET / CPI[y], f"; x CPI {CPI_TARGET / CPI[y]:.3f} ({y} to Nov 2025 prices)") if y else (1.0, "")
+    return (CPI_TARGET / CPI[y], f"; x CPI {CPI_TARGET / CPI[y]:.3f} ({y} to Nov 2026 prices)") if y else (1.0, "")
 
 
 def pt(study, value, working="", cost=False, page=None):

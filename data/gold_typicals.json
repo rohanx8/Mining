@@ -1,5 +1,5 @@
 {
- "about": "Compile gold and copper typical values. Two kinds of source:\n- the five uploaded study reports, extracted page by page into data/studies/G02.json, G03.json, G07.json, C07.json and C03.json:\n  each point gives the report's own page;\n- the November 2026 web-search research in data/research (gold_studies.json, copper_studies.json, unit_costs.json):\n  points without a page, taken from the company's announcement as search returned it (page not checked).\nOnly figures in US$ (or without currency, such as recoveries and grades) are used, except Cariboo's C$, converted at the\nstudy's own 1.35 per US$ (p600); the other A$ and C$ figures came without the study's exchange rate. Costs from studies\ndated 2024 or earlier are brought to November 2025 prices with US CPI-U, as the lithium values are.\nScale-sensitive copper costs (processing, site G&A, closure) are left out: the two page-cited studies sit at opposite ends\n(Cascabel, a 24 Mtpa block cave, processes at US$7.40/t; Copperwood, a 2.5 Mtpa room-and-pillar mine, at US$14.63/t), so\na median of the two would misstate both. Run: python3 -I tools/compile_typicals_au_cu.py",
+ "about": "Compile gold and copper typical values. Two kinds of source:\n- the five uploaded study reports, extracted page by page into data/studies/G02.json, G03.json, G07.json, C07.json and C03.json:\n  each point gives the report's own page;\n- the November 2026 web-search research in data/research (gold_studies.json, copper_studies.json, unit_costs.json):\n  points without a page, taken from the company's announcement as search returned it (page not checked).\nOnly figures in US$ (or without currency, such as recoveries and grades) are used, except Cariboo's C$, converted at the\nstudy's own 1.35 per US$ (p600); the other A$ and C$ figures came without the study's exchange rate. Costs from studies\ndated 2025 or earlier are brought to November 2026 prices with US CPI-U, as the lithium values are.\nScale-sensitive copper costs (processing, site G&A, closure) are left out: the two page-cited studies sit at opposite ends\n(Cascabel, a 24 Mtpa block cave, processes at US$7.40/t; Copperwood, a 2.5 Mtpa room-and-pillar mine, at US$14.63/t), so\na median of the two would misstate both. Run: python3 -I tools/compile_typicals_au_cu.py",
  "studies": {
   "G01": "Montage Gold, Koné Updated FS (Feb 2024), Côte d'Ivoire",
   "G02": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
@@ -90,17 +90,17 @@
    "label": "Processing cost, mill (CIL/CIP), per tonne of ore",
    "unit": "US$/t",
    "median": 16.09,
-   "low": 10.72,
-   "high": 20.399,
+   "low": 11.189,
+   "high": 21.292,
    "n": 3,
    "note": "Scale matters: larger plants cost less per tonne. Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
     {
      "study": "G02",
      "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
-     "value": 20.399,
+     "value": 21.292,
      "page": 51,
-     "working": "US$873.7M processing + US$174.6M tailings handling / 51.39 Mt (p51, p498), 4.5 Mtpa"
+     "working": "US$873.7M processing + US$174.6M tailings handling / 51.39 Mt (p51, p498), 4.5 Mtpa; x CPI 1.044 (2025 to Nov 2026 prices)"
     },
     {
      "study": "G03",
@@ -112,45 +112,45 @@
     {
      "study": "G08",
      "name": "First Mining Gold, Springpole updated PFS (Nov 2025), Ontario",
-     "value": 10.72,
+     "value": 11.189,
      "page": null,
-     "working": "US$/t processed, 30,000 t/d"
+     "working": "US$/t processed, 30,000 t/d; x CPI 1.044 (2025 to Nov 2026 prices)"
     }
    ]
   },
   "processing_cost_flot": {
    "label": "Processing cost, mill with gravity and flotation, per tonne of ore",
    "unit": "US$/t",
-   "median": 17.193,
-   "low": 17.193,
-   "high": 17.193,
+   "median": 17.945,
+   "low": 17.945,
+   "high": 17.945,
    "n": 1,
    "note": "",
    "points": [
     {
      "study": "G07",
      "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
-     "value": 17.193,
+     "value": 17.945,
      "page": 601,
-     "working": "C$23.21/t (mill C$13.53 + paste plant C$9.63) at C$1.35 per US$, 1.79 Mtpa"
+     "working": "C$23.21/t (mill C$13.53 + paste plant C$9.63) at C$1.35 per US$, 1.79 Mtpa; x CPI 1.044 (2025 to Nov 2026 prices)"
     }
    ]
   },
   "site_ga_per_t_ore": {
    "label": "Site G&A per tonne of ore",
    "unit": "US$/t",
-   "median": 5.93,
-   "low": 2.56,
-   "high": 11.378,
+   "median": 6.001,
+   "low": 2.672,
+   "high": 11.876,
    "n": 4,
    "note": "Mostly fixed: higher per tonne at smaller mines. Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
     {
      "study": "G02",
      "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
-     "value": 3.21,
+     "value": 3.351,
      "page": 51,
-     "working": "US$14.3M a year at 4.5 Mtpa"
+     "working": "US$14.3M a year at 4.5 Mtpa; x CPI 1.044 (2025 to Nov 2026 prices)"
     },
     {
      "study": "G03",
@@ -162,34 +162,34 @@
     {
      "study": "G07",
      "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
-     "value": 11.378,
+     "value": 11.876,
      "page": 601,
-     "working": "C$15.36/t at 1.35"
+     "working": "C$15.36/t at 1.35; x CPI 1.044 (2025 to Nov 2026 prices)"
     },
     {
      "study": "G08",
      "name": "First Mining Gold, Springpole updated PFS (Nov 2025), Ontario",
-     "value": 2.56,
+     "value": 2.672,
      "page": null,
-     "working": "US$/t (basis not stated; likely per tonne processed)"
+     "working": "US$/t (basis not stated; likely per tonne processed); x CPI 1.044 (2025 to Nov 2026 prices)"
     }
    ]
   },
   "mining_cost_op_per_t_material": {
    "label": "Open-pit mining cost per tonne of material moved (ore + waste)",
    "unit": "US$/t",
-   "median": 4.88,
+   "median": 4.989,
    "low": 4.79,
-   "high": 4.97,
+   "high": 5.188,
    "n": 2,
    "note": "",
    "points": [
     {
      "study": "G02",
      "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
-     "value": 4.97,
+     "value": 5.188,
      "page": 51,
-     "working": "operating period; pre-production stripping capitalised"
+     "working": "operating period; pre-production stripping capitalised; x CPI 1.044 (2025 to Nov 2026 prices)"
     },
     {
      "study": "G03",
@@ -203,43 +203,43 @@
   "mining_cost_ug_per_t_ore": {
    "label": "Underground mining cost per tonne of ore",
    "unit": "US$/t",
-   "median": 51.751,
-   "low": 46.111,
-   "high": 57.39,
+   "median": 54.017,
+   "low": 48.13,
+   "high": 59.903,
    "n": 2,
    "note": "",
    "points": [
     {
      "study": "G02",
      "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
-     "value": 57.39,
+     "value": 59.903,
      "page": 51,
-     "working": "long-hole stoping with paste fill; development in sustaining capital"
+     "working": "long-hole stoping with paste fill; development in sustaining capital; x CPI 1.044 (2025 to Nov 2026 prices)"
     },
     {
      "study": "G07",
      "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
-     "value": 46.111,
+     "value": 48.13,
      "page": 600,
-     "working": "C$62.25/t at 1.35, including definition drilling and underground ore handling"
+     "working": "C$62.25/t at 1.35, including definition drilling and underground ore handling; x CPI 1.044 (2025 to Nov 2026 prices)"
     }
    ]
   },
   "sustaining_capex_per_oz": {
    "label": "Sustaining capex per ounce",
    "unit": "US$/oz",
-   "median": 60.779,
-   "low": 60.578,
-   "high": 171.175,
+   "median": 63.231,
+   "low": 60.779,
+   "high": 178.67,
    "n": 3,
    "note": "Underground mines carry their development in sustaining capital.",
    "points": [
     {
      "study": "G02",
      "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
-     "value": 60.578,
+     "value": 63.231,
      "page": 51,
-     "working": "US$164.3M / 2,712 koz (p51, p498)"
+     "working": "US$164.3M / 2,712 koz (p51, p498); x CPI 1.044 (2025 to Nov 2026 prices)"
     },
     {
      "study": "G03",
@@ -251,9 +251,9 @@
     {
      "study": "G07",
      "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
-     "value": 171.175,
+     "value": 178.67,
      "page": 601,
-     "working": "C$426.1M / 1.35 / 1,844 koz; mostly underground development"
+     "working": "C$426.1M / 1.35 / 1,844 koz; mostly underground development; x CPI 1.044 (2025 to Nov 2026 prices)"
     }
    ]
   },
@@ -324,18 +324,18 @@
   "capex_per_annual_t_ore": {
    "label": "Initial capex per tonne of annual ore capacity",
    "unit": "US$ per t/yr",
-   "median": 139.778,
-   "low": 100.822,
-   "high": 364.494,
+   "median": 142.031,
+   "low": 105.237,
+   "high": 380.454,
    "n": 4,
    "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
     {
      "study": "G02",
      "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
-     "value": 102.889,
+     "value": 107.394,
      "page": 50,
-     "working": "US$463.0M / 4.5 Mtpa"
+     "working": "US$463.0M / 4.5 Mtpa; x CPI 1.044 (2025 to Nov 2026 prices)"
     },
     {
      "study": "G03",
@@ -347,34 +347,34 @@
     {
      "study": "G07",
      "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
-     "value": 364.494,
+     "value": 380.454,
      "page": 601,
-     "working": "C$880.8M / 1.35 / 1.79 Mtpa; underground"
+     "working": "C$880.8M / 1.35 / 1.79 Mtpa; underground; x CPI 1.044 (2025 to Nov 2026 prices)"
     },
     {
      "study": "G08",
      "name": "First Mining Gold, Springpole updated PFS (Nov 2025), Ontario",
-     "value": 100.822,
+     "value": 105.237,
      "page": null,
-     "working": "US$1,104M / 10.95 Mtpa (30,000 t/d)"
+     "working": "US$1,104M / 10.95 Mtpa (30,000 t/d); x CPI 1.044 (2025 to Nov 2026 prices)"
     }
    ]
   },
   "closure_usd_m": {
    "label": "Closure cost",
    "unit": "US$M",
-   "median": 39.8,
+   "median": 41.543,
    "low": 14.5,
-   "high": 99.859,
+   "high": 104.232,
    "n": 4,
    "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
     {
      "study": "G02",
      "name": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea",
-     "value": 39.6,
+     "value": 41.334,
      "page": 52,
-     "working": "including US$3.2M of monitoring; US$28M salvage not netted"
+     "working": "including US$3.2M of monitoring; US$28M salvage not netted; x CPI 1.044 (2025 to Nov 2026 prices)"
     },
     {
      "study": "G03",
@@ -386,16 +386,16 @@
     {
      "study": "G07",
      "name": "Osisko Development, Cariboo FS (Jun 2025), British Columbia",
-     "value": 99.859,
+     "value": 104.232,
      "page": 580,
-     "working": "C$134.8M at 1.35, including 30 years of monitoring"
+     "working": "C$134.8M at 1.35, including 30 years of monitoring; x CPI 1.044 (2025 to Nov 2026 prices)"
     },
     {
      "study": "G08",
      "name": "First Mining Gold, Springpole updated PFS (Nov 2025), Ontario",
-     "value": 40.0,
+     "value": 41.751,
      "page": null,
-     "working": ""
+     "working": "x CPI 1.044 (2025 to Nov 2026 prices)"
     }
    ]
   },

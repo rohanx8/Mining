@@ -1,5 +1,5 @@
 {
- "about": "Compile gold and copper typical values. Two kinds of source:\n- the five uploaded study reports, extracted page by page into data/studies/G02.json, G03.json, G07.json, C07.json and C03.json:\n  each point gives the report's own page;\n- the November 2026 web-search research in data/research (gold_studies.json, copper_studies.json, unit_costs.json):\n  points without a page, taken from the company's announcement as search returned it (page not checked).\nOnly figures in US$ (or without currency, such as recoveries and grades) are used, except Cariboo's C$, converted at the\nstudy's own 1.35 per US$ (p600); the other A$ and C$ figures came without the study's exchange rate. Costs from studies\ndated 2024 or earlier are brought to November 2025 prices with US CPI-U, as the lithium values are.\nScale-sensitive copper costs (processing, site G&A, closure) are left out: the two page-cited studies sit at opposite ends\n(Cascabel, a 24 Mtpa block cave, processes at US$7.40/t; Copperwood, a 2.5 Mtpa room-and-pillar mine, at US$14.63/t), so\na median of the two would misstate both. Run: python3 -I tools/compile_typicals_au_cu.py",
+ "about": "Compile gold and copper typical values. Two kinds of source:\n- the five uploaded study reports, extracted page by page into data/studies/G02.json, G03.json, G07.json, C07.json and C03.json:\n  each point gives the report's own page;\n- the November 2026 web-search research in data/research (gold_studies.json, copper_studies.json, unit_costs.json):\n  points without a page, taken from the company's announcement as search returned it (page not checked).\nOnly figures in US$ (or without currency, such as recoveries and grades) are used, except Cariboo's C$, converted at the\nstudy's own 1.35 per US$ (p600); the other A$ and C$ figures came without the study's exchange rate. Costs from studies\ndated 2025 or earlier are brought to November 2026 prices with US CPI-U, as the lithium values are.\nScale-sensitive copper costs (processing, site G&A, closure) are left out: the two page-cited studies sit at opposite ends\n(Cascabel, a 24 Mtpa block cave, processes at US$7.40/t; Copperwood, a 2.5 Mtpa room-and-pillar mine, at US$14.63/t), so\na median of the two would misstate both. Run: python3 -I tools/compile_typicals_au_cu.py",
  "studies": {
   "C01": "Hot Chili, Costa Fuego PFS (Mar 2025), Chile",
   "C02": "Los Andes Copper, Vizcachitas PFS (Feb 2023), Chile",
@@ -191,96 +191,96 @@
   "capex_per_annual_t_ore": {
    "label": "Initial capex per tonne of annual ore capacity",
    "unit": "US$ per t/yr",
-   "median": 65.115,
-   "low": 52.308,
-   "high": 180.877,
+   "median": 67.724,
+   "low": 54.232,
+   "high": 187.528,
    "n": 4,
    "note": "Big mines sit at the bottom; small underground mines at the top. Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
     {
      "study": "C07",
      "name": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
-     "value": 68.877,
+     "value": 71.409,
      "page": 290,
-     "working": "US$1,554M / 24 Mtpa; block cave, four-year build; x CPI 1.064 (2023 to Nov 2025 prices)"
+     "working": "US$1,554M / 24 Mtpa; block cave, four-year build; x CPI 1.103 (2023 to Nov 2026 prices)"
     },
     {
      "study": "C01",
      "name": "Hot Chili, Costa Fuego PFS (Mar 2025), Chile",
-     "value": 61.353,
+     "value": 64.039,
      "page": null,
-     "working": "US$1,270M / 20.7 Mtpa"
+     "working": "US$1,270M / 20.7 Mtpa; x CPI 1.044 (2025 to Nov 2026 prices)"
     },
     {
      "study": "C02",
      "name": "Los Andes Copper, Vizcachitas PFS (Feb 2023), Chile",
-     "value": 52.308,
+     "value": 54.232,
      "page": null,
-     "working": "US$2,441M / 49.64 Mtpa (136,000 t/d); x CPI 1.064 (2023 to Nov 2025 prices)"
+     "working": "US$2,441M / 49.64 Mtpa (136,000 t/d); x CPI 1.103 (2023 to Nov 2026 prices)"
     },
     {
      "study": "C03",
      "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
-     "value": 180.877,
+     "value": 187.528,
      "page": 446,
-     "working": "US$425.1M including contingency / 2.5 Mtpa (6,800 t/d), underground room and pillar; x CPI 1.064 (2023 to Nov 2025 prices)"
+     "working": "US$425.1M including contingency / 2.5 Mtpa (6,800 t/d), underground room and pillar; x CPI 1.103 (2023 to Nov 2026 prices)"
     }
    ]
   },
   "mining_cost_ug_per_t_ore": {
    "label": "Underground mining cost per tonne of ore",
    "unit": "US$/t",
-   "median": 16.046,
-   "low": 6.542,
-   "high": 25.551,
+   "median": 16.636,
+   "low": 6.783,
+   "high": 26.49,
    "n": 2,
    "note": "Block caving costs far less per tonne than room-and-pillar or stoping.",
    "points": [
     {
      "study": "C07",
      "name": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
-     "value": 6.542,
+     "value": 6.783,
      "page": 299,
-     "working": "block cave, including underground crushing, conveying and dewatering; x CPI 1.064 (2023 to Nov 2025 prices)"
+     "working": "block cave, including underground crushing, conveying and dewatering; x CPI 1.103 (2023 to Nov 2026 prices)"
     },
     {
      "study": "C03",
      "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
-     "value": 25.551,
+     "value": 26.49,
      "page": 430,
-     "working": "room and pillar, operations-period average; x CPI 1.064 (2023 to Nov 2025 prices)"
+     "working": "room and pillar, operations-period average; x CPI 1.103 (2023 to Nov 2026 prices)"
     }
    ]
   },
   "sustaining_capex_per_lb": {
    "label": "Sustaining capex per pound of copper",
    "unit": "US$/lb",
-   "median": 0.425,
-   "low": 0.182,
-   "high": 0.455,
+   "median": 0.441,
+   "low": 0.189,
+   "high": 0.472,
    "n": 3,
    "note": "Points without a page came from the company's announcement via web search; page not checked.",
    "points": [
     {
      "study": "C07",
      "name": "SolGold, Cascabel PFS (Mar 2024), Ecuador",
-     "value": 0.455,
+     "value": 0.472,
      "page": 291,
-     "working": "US$2,573M sustaining and expansion / 6,015 Mlb payable (p291, p311); x CPI 1.064 (2023 to Nov 2025 prices)"
+     "working": "US$2,573M sustaining and expansion / 6,015 Mlb payable (p291, p311); x CPI 1.103 (2023 to Nov 2026 prices)"
     },
     {
      "study": "C02",
      "name": "Los Andes Copper, Vizcachitas PFS (Feb 2023), Chile",
-     "value": 0.182,
+     "value": 0.189,
      "page": null,
-     "working": "US$1,500M / (152.9 kt a year x 26 years x 2,204.6 lb/t); copper produced, payable share not stated; x CPI 1.064 (2023 to Nov 2025 prices)"
+     "working": "US$1,500M / (152.9 kt a year x 26 years x 2,204.6 lb/t); copper produced, payable share not stated; x CPI 1.103 (2023 to Nov 2026 prices)"
     },
     {
      "study": "C03",
      "name": "Highland Copper, Copperwood FS update (Mar 2023), Michigan",
-     "value": 0.425,
+     "value": 0.441,
      "page": 446,
-     "working": "US$269.9M sustaining / 675 Mlb payable (p446, p443); x CPI 1.064 (2023 to Nov 2025 prices)"
+     "working": "US$269.9M sustaining / 675 Mlb payable (p446, p443); x CPI 1.103 (2023 to Nov 2026 prices)"
     }
    ]
   },

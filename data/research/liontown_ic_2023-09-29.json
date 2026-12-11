@@ -1,0 +1,74 @@
+{
+  "about": "Liontown and Kathleen Valley as at 29 September 2023, the date of Albemarle's investment committee in the case brief. Only documents dated on or before that day. Money in A$ million unless stated. Pages are the documents' printed page numbers (FY23 Annual Report: printed = PDF page - 2 in the 94-page file, PDF page + 92 in the 28-page file). For the bridge from Kathleen Valley's remaining cash flows to equity value, and for a future 29 Sep 2023 example. Not yet used by index.html.",
+  "as_at": "2023-09-29",
+  "sources": {
+    "AR23": "Liontown Resources FY23 Annual Report, year to 30 June 2023, released 29 September 2023 (ASX). Uploaded in two parts.",
+    "UPD0923": "Kathleen Valley Project Update, 29 September 2023 (ASX), 5 pages.",
+    "UPD0123": "Kathleen Valley Project Update, 20 January 2023 (ASX), 5 pages.",
+    "PACK": "User's sourcing pack, collected 10 December 2026, from web-search extracts of the ASX announcements it names; its page numbers are unchecked."
+  },
+  "balance_sheet": {
+    "cash_2023_06_30": { "value": 305.438, "src": "AR23", "page": 67, "note": "Cash and cash equivalents (A$130.4M cash at bank, the rest term deposits, p82)" },
+    "cash_2023_08_31": { "value": 338.5, "src": "AR23", "page": 74, "note": "Going concern note; includes a further A$128.6M drawn under the Ford facility" },
+    "ford_facility_limit": { "value": 300, "src": "AR23", "page": 87 },
+    "ford_drawn_2023_06_30": { "value": 118.749, "src": "AR23", "page": 69, "note": "Proceeds from borrowings, drawn April 2023 (p48); carrying value A$115.1M after A$5.2M of borrowing costs and A$1.5M capitalised interest (p87)" },
+    "ford_undrawn_2023_06_30": { "value": 181.3, "src": "AR23", "page": 74 },
+    "ford_drawn_2023_08_31": { "value": 247.3, "derived": "300 - 52.7 undrawn at 31 Aug 2023 (p74); equals 118.7 + 128.6" },
+    "ford_terms": { "value": "BBSW + 1.5% a year, updated quarterly; interest capitalised until the earlier of first supply or 1 Sep 2025; matures five years after first supply; quarterly repayments with a balloon; senior security over the project and the borrower's shares; drawdown conditional on minimum project spend", "src": "AR23", "page": 87 },
+    "net_cash_2023_06_30": { "value": 186.7, "derived": "305.4 cash - 118.7 drawn" },
+    "net_cash_2023_08_31": { "value": 91.2, "derived": "338.5 cash - 247.3 drawn" },
+    "trade_payables_2023_06_30": { "value": 73.489, "src": "AR23", "page": 67 }
+  },
+  "capital": {
+    "capex_to_first_production": { "value": 951, "src": "UPD0923", "page": 1, "note": "Includes capitalised mining costs and A$25M of contingency (AR23 p74). Up A$56M from A$895M in January 2023 (UPD0123 p1)" },
+    "outside_the_951": { "value": "A$26M early mine development and acceleration of the 4 Mtpa expansion; A$37M building the 567,000 t pre-production ROM stockpiles", "src": "UPD0923", "page": "1-2" },
+    "assets_under_construction_2023_06_30": { "value": 310.805, "src": "AR23", "page": 84, "note": "Note 12; FY23 additions A$284.6M. Mine properties A$9.5M are the rehabilitation asset (p47). The best figure for capital spent to 30 Jun 2023, on an accrual basis" },
+    "ppe_payments_cash": { "value": { "FY22": 13.274, "FY23": 232.654 }, "src": "AR23", "page": 69, "note": "Cash basis; the gap to assets under construction is mostly unpaid bills (payables A$73.5M)" },
+    "contractual_capital_commitments_2023_06_30": { "value": 211.6, "src": "AR23", "page": 84, "note": "Expected to be settled before 30 June 2024; also p74" },
+    "committed_share": { "value": "62% of forecast project expenditure committed at 30 Jun 2023", "src": "AR23", "page": "9, 24" },
+    "remaining_to_first_production_from_2023_07_01": { "value": 640.2, "derived": "951 - 310.8 assets under construction; assumes all of it is spend on the A$951M scope (capitalised borrowing costs make this slightly high). Plus the A$26M outside the 951. Of it, A$211.6M was under contract at 30 Jun", "confidence": "medium" },
+    "pack_spent_estimate_superseded": { "value": 344, "note": "PACK derived 556 - 211.6; the accounts give A$310.8M, so use those" },
+    "additional_funding_needed": { "value": 450, "src": "AR23", "page": 74, "note": "Directors' minimum, drawn progressively from December 2023, for the remaining development and working capital until positive net cash flows, forecast for Q4 CY2024; more if first production slips. Going concern material uncertainty" }
+  },
+  "equity": {
+    "shares_2023_09_20": { "value": 2202255586, "src": "AR23", "page": 110 },
+    "options_2023_09_20": { "value": 4000000, "src": "AR23", "page": 110 },
+    "performance_rights_2023_09_20": { "value": 11278024, "src": "AR23", "page": 110, "note": "Sum of the seven classes listed; the directors' report counts 9,534,750 at its own date (p52)" },
+    "fully_diluted_2023_09_20": { "value": 2217533610, "derived": "shares + options + performance rights" },
+    "substantial_holders_2023_09_20": { "value": "T Goyder 14.97%; G Rinehart and Hancock Prospecting 7.72% (notice 12 Sep 2023); State Street 5.11%", "src": "AR23", "page": 110 },
+    "bid": { "value": "A$3.00 cash a share; A$6.6B equity value; 14.5% premium to A$2.62 on 1 Sep 2023", "src": "PACK", "note": "Albemarle release, 3 Sep 2023 US time" }
+  },
+  "tax": {
+    "unrecognised_dta_revenue_losses_2023_06_30": { "value": 24.249, "src": "AR23", "page": 77 },
+    "recognised_dta_revenue_losses_2023_06_30": { "value": 0.655, "src": "AR23", "page": 77 },
+    "revenue_tax_losses_gross": { "value": 83.0, "derived": "(24.249 + 0.655) / 0.30", "confidence": "medium", "note": "Tax-effected at 30%; the tax written-down value of the capital spent is not given" }
+  },
+  "operations": {
+    "plant": { "value": "3 Mtpa at start-up (up from 2.5 Mtpa in January 2023); first production mid-2024", "src": "UPD0923", "page": "1, 3" },
+    "path_to_4mtpa": { "value": "The Northwest Flats development supports the 3 Mtpa underground ramp-up and accelerates the path to 4 Mtpa to commence in year four (2027); the plant's 4 Mtpa expansion works are subject to a future decision", "src": "UPD0923", "page": 3 },
+    "feed": { "value": "Open pits and ROM stockpiles are a key source of plant feed over three years, de-risking the underground ramp-up to 3 Mtpa", "src": "UPD0923", "page": 3 },
+    "c1_cash_cost": { "value": "A$651 per t SC6, 10-year average, excluding royalties; excludes sustaining and growth capex, exploration and corporate; mining excludes pre-strip and capitalised waste", "src": "UPD0923", "page": 2 },
+    "underground_mining_cost": { "value": "A$73 per dmt of underground ore mined", "src": "UPD0923", "page": 2 },
+    "year_by_year_plan": { "value": null, "note": "Not in these documents. On the 7 Aug 2023 Diggers and Dealers slides ('Kathleen Valley Mine Plan'), per PACK" },
+    "power": { "value": "15-year power purchase agreement with Zenith Energy (Dec 2022), built, owned and operated by Zenith; termination exposure A$147.9M at 30 Jun 2023; A$25M EFA demand guarantee facility, A$10M deposited", "src": "AR23", "page": 93 }
+  },
+  "offtakes": {
+    "value": [
+      { "buyer": "LG Energy Solution", "dmt_a_year": "100,000 in year 1, then 150,000 (±10%)", "term": "5 years from commercial production, +5 by agreement", "price": "formula on battery-grade lithium hydroxide", "conditions": "buyer may terminate without commercial production before 1 Sep 2025" },
+      { "buyer": "Tesla", "dmt_a_year": "100,000 in year 1, then 150,000", "term": "5 years, expected from 2024", "price": "formula on battery-grade lithium hydroxide", "conditions": "commercial production by 1 Dec 2025" },
+      { "buyer": "Ford", "dmt_a_year": "75,000, 125,000, then 150,000 (±10%)", "term": "5 years from commercial production, +5 by agreement", "price": "mechanism on lithium hydroxide", "conditions": "either side may terminate without commercial production before 1 Sep 2025" }
+    ],
+    "src": "PACK",
+    "note": "No floor or cap disclosed, so in the calculator they have no price effect; the discount of hydroxide-linked prices to an SC6 benchmark is not disclosed"
+  },
+  "prices": {
+    "req_june_2023": { "value": { "2023": 4357, "2024": 2740, "2025": 2149 }, "unit": "US$/t spodumene", "src": "PACK", "note": "Published 3 Jul 2023 and current on 29 Sep 2023 (the September edition came out 3 Oct 2023). Figures via press reports; real or nominal, table and basis not yet checked against the REQ itself. The horizon ends in 2025" },
+    "fx_placeholder": { "value": 0.6456, "unit": "US$ per A$", "src": "PACK", "note": "1 Sep 2023, the rate in Albemarle's release; RBA's 29 Sep 2023 rate not yet sourced" }
+  },
+  "open": [
+    "Year-by-year underground ramp-up and the path to 4 Mtpa: the 7 Aug 2023 Diggers and Dealers slides",
+    "REQ June 2023: real or nominal, the table, and an IC-dated long-term price",
+    "RBA AUD/USD on 29 Sep 2023",
+    "Monadelphous and Iron Mine Contracting contract values (minor)"
+  ]
+}
