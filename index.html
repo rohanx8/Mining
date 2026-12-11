@@ -615,7 +615,7 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
 @media (max-width: 400px) { .c-sec-s { white-space: normal; } }
 /* Touch screens: 16px text stops iPhones zooming in on a field; bigger thumbs are easier to drag */
 @media (pointer: coarse) {
-  .c-in input, .c-in select, .c-bid-in input, .c-bid-in select, table.res input, table.res select, select.c-start, .c-pick-sel { font-size: 16px; }
+  .c-in input, .c-in select, .c-bid-in input, .c-bid-in select, .c-ret-in input, .c-ret-in select, table.res input, table.res select, select.c-start, .c-pick-sel { font-size: 16px; }
   input.lvl, input.c-range { height: 36px; }
   input.lvl::-webkit-slider-thumb, input.c-range::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -11px; }
   input.c-range::-webkit-slider-thumb { margin-top: -12px; }
@@ -800,6 +800,12 @@ details.c-fold { margin-top: 10px; }
 .c-bar { display: block; width: 100%; height: 8px; }
 .c-mc-set { margin-top: 10px; }
 .c-mc-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin-bottom: 6px; }
+.c-ret-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 10px 14px; margin: 0 0 8px; }
+.c-ret-px { margin: 0 0 4px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.c-ret-px b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.c-ret-t { margin: 8px 0 4px; }
+.c-ret-t tbody th[scope="row"] { font-weight: 500; }
+.c-ret-t th[scope="row"] { white-space: normal; }
 ol.c-q { margin: 6px 0 0; padding: 0 0 0 22px; display: grid; gap: 9px; }
 ol.c-q li { font-size: 13.5px; line-height: 1.4; padding-left: 2px; }
 ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -1640,8 +1646,9 @@ function mcPriceAt(pp, z) {
   return out;
 }
 const MC_P0 = () => ({ grade: 0, life: 0, recPts: 0, mining: 0, procGa: 0, site: 0, events: [], capex: 0, finCost: 0, delay: 0, royaltyPts: 0, royaltyProb: 0, stateTo: null, stateProb: 0, crpMult: 0 });
-// One run: its draws, its value and the numbers the share of the spread is fitted on.
-function mcRun(asset, ctl, plan, pp, run, seed, debt) {
+// One run's draws: every risk around its setting, a price path, stoppages and rule changes, and the numbers the share of the
+// spread is fitted on.
+function mcDraws(asset, plan, pp, run, seed) {
   const T = MC.years; const P = MC_P0(); const stopBy = new Float64Array(T); let royaltyFrom = null; let stateFrom = null;
   const rp = mulberry32(seedOf(seed, run, 0)); const priceF = mcPricePath(pp, () => normInv(rp()));
   const first = asset.schedule.rows && asset.schedule.rows.length ? asset.schedule.rows[0].year : MODEL.firstYear; const n = asset.schedule.rows ? asset.schedule.rows.length : 20;
@@ -1665,7 +1672,12 @@ function mcRun(asset, ctl, plan, pp, run, seed, debt) {
   const y0 = Math.max(0, Math.floor(first + P.delay) - MODEL.firstYear); const y1 = Math.min(T, y0 + n);
   let pf = 0; for (let t = y0; t < y1; t++) pf += priceF[t]; drawn.push([-1, pf / Math.max(1, y1 - y0)]);
   for (const [i, hits] of evRuns) { let m = 0; for (let t = y0; t < y1; t++) m += hits[t]; drawn.push([i, m]); }
-  const res = runModel(asset, { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year', mc: { P, stopBy, priceF, royaltyFrom, stateFrom } });
+  return { drawn, mc: { P, stopBy, priceF, royaltyFrom, stateFrom } };
+}
+// One run: its draws, its value and the numbers the share of the spread is fitted on.
+function mcRun(asset, ctl, plan, pp, run, seed, debt) {
+  const { drawn, mc } = mcDraws(asset, plan, pp, run, seed);
+  const res = runModel(asset, { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year', mc });
   const dt = debt ? debtTest(res, debt) : null;   // the loan in this run: broken at least once, and its lowest cover
   return { v: res.npvAttr, drawn, br: dt ? (dt.closed || dt.unpaid || dt.breaks.length ? 1 : 0) : null, md: dt ? (dt.closed ? -Infinity : dt.min) : null };
 }
@@ -1741,6 +1753,78 @@ function mcShares(vals, X, plan) {
   const list = [...by.entries()].map(([d, b2]) => ({ id: d === -1 ? 'price' : DIALS[d].id, name: name(d), share: b2 / tot })).sort((a, b) => b.share - a.share);
   let r2 = 0; beta.forEach((b, a) => { r2 += b * rxy[a]; });
   return { list, r2: Math.max(0, Math.min(1, r2)) };
+}
+
+/* ---------- Returns to an exit: a share of the company bought now and sold at the end of a chosen year ---------- */
+// You buy a share of the company at the valuation date. Until the exit you fund that share of each call for cash (the build and
+// the head office) and take that share of each distribution. At the end of the exit year you sell at a multiple of the equity
+// value then: the owner's later cash flows less the head office, discounted to that date at the same rate. The company's cash,
+// less debt, plus other assets counts at entry at face value, as the equity value counts it. So paying the equity value after
+// risks and selling at 1× earns the discount rate.
+const equityFlow = (y) => y.attrFcf - (y.headOffice || 0);
+// The value at the end of year T of the flows after it, at the run's own rate.
+function valueAtExit(res, T) { const tT = yearFrac(T); return sum(res.years.filter((y) => y.year > T), (y) => equityFlow(y) / Math.pow(1 + res.rate, y.t - tT)); }
+// A sale at a multiple of the value. Shares carry limited liability, so a company worth less than nothing sells for nothing.
+const saleOf = (v, mult) => Math.max(0, v) * mult;
+// Dated flows for the whole company: the price less the net cash at entry, each year's flow to the exit ({ t, cf }), then the sale.
+const exitFlows = (pre, tT, exitValue, price, net, mult) => [{ t: 0, cf: net - price, entry: true }, ...pre, { t: tT, cf: saleOf(exitValue, mult), sale: true }];
+// Money in and out of dated flows, the multiple of money and the IRR (real). A deal that gets nothing back has an IRR of −100%.
+function returnsOf(flows, rate) {
+  let inn = 0; let out = 0; for (const f of flows) { if (f.cf < 0) inn -= f.cf; else out += f.cf; }
+  return { invested: inn, received: out, moic: inn > 0 ? out / inn : null, irr: out <= 0 ? -1 : inn <= 0 ? null : irrDeep(flows), npv: sum(flows, (f) => f.cf / Math.pow(1 + rate, f.t)) };
+}
+// The IRR, also below −50% (a deal that loses most of its money), where the project's own search stops.
+function irrDeep(flows) {
+  const r = irr(flows); if (r != null) return r;
+  const f = (x) => sum(flows, (q) => q.cf / Math.pow(1 + x, q.t)); let lo = -0.999; let hi = -0.5; let flo = f(lo);
+  if (!(flo * f(hi) <= 0)) return null;
+  for (let i = 0; i < 100; i++) { const mid = (lo + hi) / 2; const fm = f(mid); if (fm * flo > 0) { lo = mid; flo = fm; } else hi = mid; }
+  return (lo + hi) / 2;
+}
+// The returns runs: the range's first runs, each held to the exit. The sale rests on what a buyer can know then: the run's prices
+// to date, after it their gap to the deck shrinking at the half-life; stoppages at their chances; the run's build cost, delay and
+// rule changes; its grade, recovery and costs once the mine has produced (before that, their averages); the mine's life at its
+// average. Valuing the sale on the run's own later years would price it on years no buyer can see.
+const MC_RET_RUNS = 2000;
+const RET_KNOWN = ['grade', 'recPts', 'mining', 'procGa', 'site'];   // seen once the mine produces
+// The prices a buyer expects after the end of year index k: the run's price then, its gap to the deck shrinking at the half-life.
+function mcPriceAfter(pp, f, k) {
+  const out = Float64Array.from(f); if (k < 0 || k >= f.length) return out;
+  let v = 0; for (let t = 0; t <= k; t++) v = pp.phi * pp.phi * v + pp.s * pp.s;   // the variance of the log price by year k
+  const X = Math.log(f[k]) + v / 2;
+  for (let j = 1, ph = pp.phi; k + j < f.length; j++, ph *= pp.phi) out[k + j] = Math.exp(ph * X - ph * ph * v / 2);
+  return out;
+}
+function retRun(asset, ctl, plan, pp, run, seed, T, avg, stopAvg) {
+  const { mc } = mcDraws(asset, plan, pp, run, seed); const o = { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year' };
+  const res = runModel(asset, { ...o, mc }); const k = T - MODEL.firstYear;
+  const P = { ...mc.P, life: avg.life || 0 };
+  if (!(res.firstProdYear != null && res.firstProdYear <= T)) for (const q of RET_KNOWN) P[q] = avg[q] || 0;
+  const stopBy = Float64Array.from(mc.stopBy, (x, t) => (t <= k ? x : stopAvg));
+  const post = runModel(asset, { ...o, mc: { ...mc, P, stopBy, priceF: mcPriceAfter(pp, mc.priceF, k) } });
+  return { pre: res.years.filter((y) => y.year <= T).map((y) => ({ t: y.t, cf: equityFlow(y) })), exit: valueAtExit(post, T) };
+}
+// A sampler in slices, as the range's: step(n) adds n runs.
+function retStart(asset, ctl, T, o = {}) {
+  const runs = o.runs || MC_RET_RUNS; const seed = o.seed ?? MC.seed; const plan = mcPlan(asset, ctl.levels); const pp = mcPrice(commodityOf(asset), o.price);
+  const avg = {}; for (const it of plan) for (const q of it.keys) avg[q.k] = (avg[q.k] || 0) + q.mean;
+  const stopAvg = sum(plan, (it) => sum(it.events, (e) => e.p * e.months / 12));
+  const list = []; let done = 0;
+  return { runs, T, list, pp, get done() { return done; },
+    step(k) { const end = Math.min(runs, done + k); for (; done < end; done++) list.push(retRun(asset, ctl, plan, pp, done, seed, T, avg, stopAvg)); return done >= runs; } };
+}
+// The spread across the runs at one price: percentiles of the multiple and the IRR, the share of runs that lose money and the
+// share that earn the rate.
+function retSummary(list, tT, price, net, mult, rate) {
+  const n = list.length; const m = new Float64Array(n); const r = new Float64Array(n); let lose = 0; let beat = 0;
+  list.forEach((x, i) => {
+    const q = returnsOf(exitFlows(x.pre, tT, x.exit, price, net, mult), rate);
+    m[i] = q.moic ?? 0; r[i] = q.irr ?? (q.received > q.invested ? 10 : -1); if (q.moic != null && q.moic < 1) lose++; if (q.npv >= 0) beat++;
+  });
+  const sm = Float64Array.from(m).sort(); const sr = Float64Array.from(r).sort();
+  const at = (s, p) => { const i = (n - 1) * p; const lo = Math.floor(i); return s[lo] + (s[Math.min(lo + 1, n - 1)] - s[lo]) * (i - lo); };
+  return { n, sortedM: sm, at: (p) => at(sm, p), pM: { 10: at(sm, 0.1), 50: at(sm, 0.5), 90: at(sm, 0.9) }, pI: { 10: at(sr, 0.1), 50: at(sr, 0.5), 90: at(sr, 0.9) },
+    pLose: lose / n, pBeat: beat / n, meanM: sum(Array.from(m)) / n };
 }
 
 /* ---------- Offtake, strategic partner and the debt test ---------- */
@@ -2089,6 +2173,7 @@ function liAssumptions() {
     { label: 'Range of outcomes', value: `${num1(MC.runs, 0)} runs, each risk drawn around its setting and the price around the deck`, note: 'A risk’s draws average its setting; its middle four runs in five span one setting either side (Low to High at Medium). Risks are independent of each other and of the price; costs do not follow the price. A run pauses a year that loses more than its fixed costs.' },
     { label: 'Price spread', value: Object.entries(PRICE_RISK).map(([k, p]) => `${CP[k].name.replace(/ \(.*\)$/, '')} ${p.vol}% a year, halving in ${p.half} years`).join('; '), note: 'Fitted to the World Bank Pink Sheet (gold and copper, annual averages 1990–2025) and REQ quarterly spodumene prices (2018–2026); half-lives anchored on the fits and, for gold, Carpantier (2020). Spodumene rests on one boom and bust.' },
     { label: 'Diligence priorities', value: 'Ranked by value at stake: value after risks with the risk at Low, less with it at High', note: 'The other risks stay as set.' },
+    { label: 'Returns to an exit', value: 'Your share of every call for cash and every distribution until you sell, then a sale at a multiple of the equity value at that date, at the same rate', note: 'Net cash counts at entry at face value, and a company worth less than nothing sells for nothing. Before fees, carry and tax on gains. Across the runs, the sale is priced on what a buyer could know then.' },
     { label: 'Capex and schedule risk', value: buildLevelsText(), note: buildSampleNote() },
     { label: 'US percentage depletion', value: '15% of mining income for gold, silver and copper and 22% for lithium, up to half of taxable income, for projects in the United States', note: 'IRC §613(a) and (b). Cost depletion and the alternative minimum tax are not modelled.' },
     { label: 'Offtake', value: `A share of output on its own terms for ${OFFTAKE_YEARS} years from first production when the term is blank`, note: 'Floors, caps and fixed prices are in today’s money. A floor below the deck shows its value in the range of outcomes, not the main case.' },
@@ -2635,8 +2720,10 @@ const state = {
   ffUnit: 'm',                            // the football field in US$M ('m') or a share ('share')
   grid: { row: 'price', col: 'drate', metric: 'nav' },   // the sensitivity table: its rows, columns and figure
   myDeck: { gold: null, spodumene: null, copper: null },   // your own decks: { p: [a price a year from the valuation date], src: where it comes from }
-  mc: { conf: 80, offer: null, offerUnit: 'm', price: {} }   // range of outcomes: the share of runs that must earn the rate (%), the price you pay (null = the default) for the equity in US$M ('m') or a share ('share'), and your own price spread by commodity
+  mc: { conf: 80, offer: null, offerUnit: 'm', price: {} },   // range of outcomes: the share of runs that must earn the rate (%), the price you pay (null = the default) for the equity in US$M ('m') or a share ('share'), and your own price spread by commodity
+  ret: { cheque: null, stake: null, exit: null, mult: null }   // returns to an exit: your cheque (US$M) and stake (%), the model year you sell in and the sale multiple; null = the default
 };
+const RET_BLANK = () => ({ cheque: null, stake: null, exit: null, mult: null });
 const assetById = (id) => ASSETS.find((a) => a.id === id);
 // A long-term price, if set, replaces the deck's flat tail (the near-term forecast years stay as they are; every year of your own deck stays).
 function withLongTerm(deck, lt) {
@@ -2964,7 +3051,8 @@ const COMMODITY_KEYS = ['sched', 'mea', 'ind', 'inf', 'planGrade', 'earlyGrade',
 // The country a new project of a commodity starts in: its first fiscal preset, else Australia (no country premium).
 const defaultJuris = (c) => (jurisList(c)[0] || { id: 'Australia' }).id;
 function switchCommodity(c, name) {
-  state.undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom };
+  state.undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, ret: { ...state.ret } };
+  state.ret = { ...RET_BLANK(), mult: state.ret.mult };
   state.dep = { ...blankDeposit(), commodity: c, name: name || `New ${CP[c].name.toLowerCase().replace(/ \(.*\)/, '')} project`, juris: defaultJuris(c), buyer: state.dep.buyer, dealCcy: state.dep.dealCcy };
   state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; state.lt.custom = null;
   for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0;
@@ -3146,7 +3234,7 @@ function useLtSolve() {
 }
 // After the price you pay changes: the range, the football field and the answer at once, the rest of the page once typing stops.
 function payChanged() {
-  renderRange(); drawDeal(); saveSettings();
+  renderRange(); renderRet(); drawDeal(); saveSettings();
   const o = document.getElementById('lts-out'); if (o) o.innerHTML = ltSolveText();
   for (const id of ['mc-offer', 'lts-pay']) { const el = document.getElementById(id); if (el && el !== document.activeElement) el.value = state.mc.offer == null ? '' : state.mc.offer; }
   clearTimeout(typeTimer); typeTimer = setTimeout(() => renderAll(), 450);
@@ -4970,7 +5058,7 @@ function ltSolveNow() {
 function mcEnsure() {
   const a = assetById('custom'); const an = ANALYSIS.custom;
   if (!an || an.pending) { mcJob = null; return; }
-  const key = JSON.stringify([state.dep, state.levels.custom, state.whatIf, state.deckBy.custom, state.lt.custom, state.rateBy.custom, mcPriceSet()]);
+  const key = JSON.stringify([state.dep, state.levels.custom, state.whatIf, state.deckBy.custom, state.lt.custom, state.rateBy.custom, state.myDeck[comOf(state.dep)], mcPriceSet()]);
   if (mcJob && mcJob.key === key) return;
   const debt = debtPlan(a);
   const job = { key, s: mcStart(a, ctlFor(a), { price: mcPriceSet(), debt }), res: null, prev: mcJob ? mcJob.res || mcJob.prev : null,
@@ -5097,6 +5185,177 @@ function drawRange() {
   const el = document.getElementById('range-chart'); const R = mcJob && (mcJob.res || mcJob.prev); const an = ANALYSIS.custom;
   if (!el || !R || !an || an.pending || !el.getClientRects().length) return;
   el.innerHTML = rangeSVG(R, mcBid(R, an), el.clientWidth || 600);
+}
+
+/* ---------- Returns to an exit: what a cheque earns if you sell at the end of a chosen year ---------- */
+let retJob = null;   // { key, T, s: the sampler, done, prev: the last finished runs, shown while these run }
+// The deal: what you put in, for what share of the company, the year you sell and the multiple. A blank cheque buys the whole
+// company at the price you pay (else the market cap, else the equity value after risks); a blank stake is what the cheque buys at
+// that price; a cheque and a stake together set the price.
+function retDeal(an) {
+  const R = state.ret; const off = mcOffer(an); const net = netCash();
+  let price = off.v; let stake = R.stake != null ? R.stake / 100 : null; let cheque = R.cheque != null ? R.cheque * 1e6 : null; const set = cheque != null && stake != null;
+  if (set) price = stake > 0 ? cheque / stake : NaN; else if (cheque != null) stake = price > 0 ? cheque / price : NaN; else if (stake != null) cheque = stake * price; else { stake = 1; cheque = price; }
+  const yrs = an.risk.years.filter((y) => !y.release); const last = yrs.length ? yrs[yrs.length - 1].year : MODEL.firstYear; const first = an.risk.firstProdYear;
+  const T0 = Math.max(MODEL.firstYear, Math.min(last, first != null ? first + 1 : MODEL.firstYear + 3));   // a year after first output
+  const T = R.exit != null && R.exit >= MODEL.firstYear && R.exit <= last ? R.exit : T0;
+  const why = !(price > 0) ? 'price' : !(stake > 0) ? 'zero' : stake > 1 + 1e-9 ? 'stake' : null;
+  return { price, stake, cheque, net, set, off, T, T0, first, last, mult: R.mult ?? 1, why };
+}
+// The main case for the whole company at the deal's price: the years to the exit, the value then and what they come to.
+function retMain(an, d) {
+  const tT = yearFrac(d.T); const pre = an.risk.years.filter((y) => y.year <= d.T).map((y) => ({ t: y.t, cf: equityFlow(y), year: y.year }));
+  const exit = valueAtExit(an.risk, d.T); const flows = exitFlows(pre, tT, exit, d.price, d.net, d.mult);
+  return { tT, pre, exit, flows, ...returnsOf(flows, an.risk.rate) };
+}
+const retKey = (T) => JSON.stringify([state.dep, state.levels.custom, state.whatIf, state.deckBy.custom, state.lt.custom, state.rateBy.custom, state.myDeck[comOf(state.dep)], mcPriceSet(), T]);
+// The runs for the exit year on screen, while the card is open (or for a download), in slices after each redraw.
+function retEnsure(force) {
+  const a = assetById('custom'); const an = ANALYSIS.custom;
+  if (!an || an.pending) { retJob = null; return; }
+  if (!force && !state.open.has('sec-ret')) return;
+  const d = retDeal(an); const key = retKey(d.T); if (retJob && retJob.key === key) return;
+  const job = { key, T: d.T, s: retStart(a, ctlFor(a), d.T, { price: mcPriceSet() }), done: false, prev: retJob ? (retJob.done ? { list: retJob.s.list, T: retJob.T } : retJob.prev) : null };
+  retJob = job;
+  const tick = () => {
+    if (retJob !== job || job.done) return;   // replaced by newer inputs, or finished for a download
+    const t0 = performance.now(); let end = false;
+    while (!end && performance.now() - t0 < 12) end = job.s.step(25);
+    if (end) { job.done = true; renderRet(); return; }
+    const el = document.getElementById('ret-prog'); if (el) el.textContent = `${Math.round(job.s.done / job.s.runs * 100)}%`;
+    setTimeout(tick, 0);
+  };
+  setTimeout(tick, 0);
+}
+// The runs for the inputs on screen, finished at once if need be (for a download).
+function retNow() { retEnsure(true); const j = retJob; if (!j) return null; if (!j.done) { j.s.step(j.s.runs); j.done = true; renderRet(); } return { list: j.s.list, T: j.T, busy: false }; }
+// The runs to show: this exit's, else the last finished, greyed, while these run.
+function retRuns() { const j = retJob; if (!j) return null; return j.done ? { list: j.s.list, T: j.T, busy: false } : j.prev ? { ...j.prev, busy: true } : null; }
+let retMemo = null;   // the last spread, so the card and its chart sum the runs once
+function retStats(runs, d, rate) {
+  const m = retMemo; if (m && m.list === runs.list && m.T === runs.T && m.price === d.price && m.net === d.net && m.mult === d.mult && m.rate === rate) return m.S;
+  const S = retSummary(runs.list, yearFrac(runs.T), d.price, d.net, d.mult, rate); retMemo = { list: runs.list, T: runs.T, price: d.price, net: d.net, mult: d.mult, rate, S }; return S;
+}
+const xText = (v) => (v == null || !isFinite(v) ? '–' : `${num1(v, v >= 10 ? 1 : 2)}×`);
+const irrShow = (r) => (r == null ? 'n/a' : r <= -0.9995 ? `${MINUS}100%` : r >= 9.995 ? 'over 1,000%' : pct(r, 1));
+const saleDate = (T) => asAtUTC() + Date.UTC(T, 11, 31) - MODEL.valuationUTC;   // the end of model year T, from the valuation date
+const RET_TIP = (an) => `<p>You buy a share of the company on ${asAtText(true)}. Until you sell, you pay that share of each call for cash (the build and the head office) and take that share of each distribution. At the end of the year you choose, you sell at a multiple of the equity value then: the owner’s later cash flows after risks, less the head office, discounted to that date at ${pct(an.risk.rate, 1)}. So paying the equity value after risks and selling at 1× earns the discount rate. A company worth less than nothing then sells for nothing: shares carry limited liability.</p>
+  <p>The company’s cash, less debt, plus other assets counts at entry at face value, as the equity value counts it. The cheque buys shares that exist; for new shares, add the cheque to cash under <b>Company and deal</b> and type the stake after the issue.</p>
+  <p>Real, in today’s money: ${pct(an.risk.rate, 1)} real is about ${nominalText(an.risk.rate)} at ${pct(INFLATION, 0)} inflation. Before fees, carry and tax on your gains.</p>
+  <p><b>Across the runs</b>: the first ${num1(MC_RET_RUNS, 0)} runs of the range of outcomes, each held to the sale. The sale is priced on what a buyer could know then: the run’s prices to date, after that drifting back to the deck; stoppages at their chances; the build’s cost and timing; grade, recovery and costs once the mine has produced, before that their averages; the mine’s life at its average. Rule changes in the first three years are taken as they fall in the run.</p>`;
+function retHTML(a, an) { return `<details class="panel c-panel c-cash" id="ret" data-open-id="sec-ret" aria-labelledby="ret-t" ${state.open.has('sec-ret') ? 'open' : ''}>${retInner(a, an)}</details>`; }
+function retInner(a, an) {
+  const d = retDeal(an); const k = dealInputs(state.dep); const rate = an.risk.rate; const open = state.open.has('sec-ret');
+  const job = retJob; const runs = retRuns(); const busy = open && !(job && job.done);
+  const m = d.why ? null : retMain(an, d); const s = d.stake;
+  const status = !open ? '' : busy ? `${runs ? 'Updating' : 'Running'}: <span id="ret-prog">${job ? Math.round(job.s.done / job.s.runs * 100) : 0}%</span>` : `${num1(job.s.runs, 0)} runs`;
+  const line = m ? `<span><b>${xText(m.moic)}</b> money multiple</span> · <span><b>${irrShow(m.irr)}</b> IRR, real</span> · <span>sold end ${yearLabel(d.T)}</span>` : '';
+  const head = `<summary id="sum-ret"><span class="c-sum-h"><h2 id="ret-t">Returns to an exit${info('i-ret', RET_TIP(an), 'About returns to an exit')}</h2>${line ? `<span class="c-sum-l">${line}</span>` : ''}</span><span class="c-sum-st${busy ? ' c-busy' : ''}" id="ret-status">${status}</span>${xpBtn('ret', 'the returns to an exit')}</summary>`;
+  const ph = (v) => (v == null || !isFinite(v) ? '' : String(+v.toFixed(v >= 100 ? 0 : v >= 10 ? 1 : 2)));
+  const years = []; for (let y = MODEL.firstYear; y <= d.last; y++) years.push(y);
+  const opt = (y) => `<option value="${y}"${y === d.T ? ' selected' : ''}>${yearLabel(y)}${y === d.first ? ', first output' : ''}${y === d.last ? ', the last year' : ''}</option>`;
+  const R = state.ret;
+  const inputs = `<div class="c-ret-in">
+    <label class="c-ff">Cheque, US$M<input type="number" id="ret-cheque" min="0" step="any" inputmode="decimal" data-role="ret" data-k="cheque" value="${R.cheque ?? ''}" placeholder="${ph(d.cheque / 1e6)}"></label>
+    <label class="c-ff">Stake, % of the company<input type="number" id="ret-stake" min="0" max="100" step="any" inputmode="decimal" data-role="ret" data-k="stake" value="${R.stake ?? ''}" placeholder="${ph(s * 100)}"></label>
+    <label class="c-ff">Sell at the end of<select id="ret-exit" data-role="ret-exit">${years.map(opt).join('')}</select></label>
+    <label class="c-ff">Sale multiple, × the equity value then<input type="number" id="ret-mult" min="0" max="10" step="0.05" inputmode="decimal" data-role="ret" data-k="mult" value="${R.mult ?? ''}" placeholder="1"></label></div>`;
+  // What the deal prices the company at, against the equity value after risks and the market cap.
+  const eq = an.risk.npvAttr - (an.risk.pvHeadOffice || 0) + d.net; const listed = k.price > 0 && k.shares > 0; const mcap = listed ? k.price * k.shares * 1e6 * k.fx : null;
+  const perSh = listed && d.price > 0 ? ` (${shareMoney(d.price / (k.shares * 1e6 * k.fx), k.sym)} a share)` : '';
+  const atEq = !d.set && !d.off.own && d.off.what === 'the risked equity NAV';   // the price is the equity value itself
+  const vs = [atEq ? '' : eq > 0 ? `${num1(d.price / eq, 2)}× the equity value after risks, ${money(eq)}` : `the equity value after risks is ${money(eq)}`, mcap > 0 && !(!d.set && !d.off.own && d.off.what === 'the market cap') ? `${num1(d.price / mcap, 2)}× the market cap` : ''].filter(Boolean).join('; ');
+  const vsT = vs ? `${eq > 0 ? ': ' : '; '}${vs}` : '';
+  const pay = ' <button type="button" class="link-btn" data-go="inputs#lts-pay">Set the price you pay</button>';
+  const where = d.off.own ? 'the price you pay' : atEq ? 'the equity value after risks' : d.off.what;
+  const at = (fc) => `<b>${money(d.price)}</b>${fc ? ' for the company' : ''}${perSh}, ${esc(where)}`;
+  const px = d.why === 'price' ? `The equity value after risks is ${money(eq)}, so there is no price to start from: type a cheque and the stake it buys, or the price you pay.${pay}`
+    : d.why === 'zero' ? 'Type a cheque above zero, or leave it blank for the whole company.'
+      : d.why === 'stake' ? `${money(d.cheque)} is more than the whole company at ${money(d.price)}, ${esc(where)}: lower the cheque, or type the stake it buys.${pay}`
+        : d.set ? `<b>${money(d.cheque)}</b> for <b>${pct(s, 2)}</b> prices the company at <b>${money(d.price)}</b>${perSh}${vsT}.`
+          : R.cheque != null ? `<b>${money(d.cheque)}</b> buys <b>${pct(s, 2)}</b> at ${at(true)}${vsT}.${pay}`
+            : R.stake != null ? `<b>${pct(s, 2)}</b> costs <b>${money(d.cheque)}</b> at ${at(true)}${vsT}.${pay}`
+              : `The whole company at ${at(false)}${vsT}. Type a cheque or a stake for your share.${pay}`;
+  if (!m) return `${head}${inputs}<p class="c-ret-px">${px}</p>`;
+  // Your flows: the price at entry less your share of the net cash, each year's call or distribution, then the sale.
+  const cell = (v) => (v > 0 ? moneyCell(v) : '<td class="n"></td>');
+  const body = m.flows.map((f) => { const v = f.cf * s;
+    const lab = f.entry ? `Entry, ${asAtText()}` : f.sale ? `Sale, end ${yearLabel(d.T)}` : String(yearLabel(f.year));
+    const saleNote = m.exit < 0 ? `your share of the equity value then is ${money(m.exit * s)}; a company worth less than nothing sells for nothing`
+      : d.mult === 1 ? 'your share of the equity value then' : `${xText(d.mult)} your share of the equity value then, ${money(m.exit * s)}`;
+    const sub = f.entry && d.net ? `<small class="c-loc">cheque ${money(d.cheque)}, ${d.net > 0 ? 'less' : 'plus'} your share of net cash ${money(Math.abs(d.net * s))}</small>` : f.sale ? `<small class="c-loc">${saleNote}</small>` : '';
+    return `<tr><th scope="row">${esc(lab)}${sub}</th>${cell(-v)}${cell(v)}</tr>`; }).join('');
+  const table = `<div class="table-wrap"><table class="c-bridge c-ret-t" data-xp-name="Your cash flows to the exit"><thead><tr><th scope="col">Your cash flows</th><th scope="col">You put in</th><th scope="col">You get</th></tr></thead>
+    <tbody>${body}</tbody><tfoot><tr><th scope="row">Total</th>${moneyCell(m.invested * s)}${moneyCell(m.received * s)}</tr></tfoot></table></div>`;
+  const kv = (list, name, cls = '') => `<dl class="c-kn ${cls}" data-xp-name="${esc(name)}">${list.map(([t, v, sub]) => `<div><dt>${esc(t)}</dt><dd><b>${esc(v)}</b><small>${esc(sub)}</small></dd></div>`).join('')}</dl>`;
+  const fig = kv([
+    ['Money multiple', xText(m.moic), `${money(m.received * s)} back on ${money(m.invested * s)} put in`],
+    ['IRR', `${irrShow(m.irr)} real`, m.irr == null || m.irr <= -0.9995 ? `the rate is ${pct(rate, 1)}` : `about ${nominalText(m.irr)}; the rate is ${pct(rate, 1)}`],
+    [`NPV at ${pct(rate, 1)}`, money(m.npv * s, { plus: true }), 'your flows at the rate, less the cheque'],
+    ['Held', `${num1(m.tT, 1)} years`, `to ${dateText(saleDate(d.T))}${d.first != null ? `; first output ${yearLabel(d.first)}` : ''}`]
+  ], 'Returns to an exit');
+  let spread = '';
+  if (runs) {
+    const S = retStats(runs, d, rate); const mi = (p) => `${xText(S.pM[p])} · ${irrShow(S.pI[p])}`;
+    spread = `<div class="${runs.busy ? 'c-stale' : ''}"><h3 class="c-mv-h">Across ${num1(S.n, 0)} runs, sold at the end of ${yearLabel(runs.T)}: money multiple · IRR</h3>
+      ${kv([['10th percentile', mi(10), 'one run in ten does worse'], ['Median', mi(50), 'half the runs do worse'], ['90th percentile', mi(90), 'one run in ten does better'],
+        ['Runs that lose money', pct(S.pLose, 0), `get back under 1×; ${pct(S.pBeat, 0)} earn ${pct(rate, 1)} or more`]], 'Returns to an exit: across the runs', 'c-mc-kn')}
+      <div class="legend c-mc-legend c-ret-legend"><span><i class="sw sw-ok"></i>1× or more</span><span><i class="sw sw-no"></i>Under 1×</span><span><i class="sw sw-band"></i>10th to 90th percentile</span></div>
+      <div class="chart" id="ret-chart"></div>
+      <p class="small muted c-mc-note">The average run returns ${xText(S.meanM)}, against ${xText(m.moic)} in the main case. Each run sells at ${xText(d.mult)} the value a buyer would see then, so the spread is narrower than holding to the end. Shares of simulated outcomes, not measured odds.</p></div>`;
+  } else if (open) spread = `<p class="small muted">Running ${num1(MC_RET_RUNS, 0)} runs to the sale…</p>`;
+  return `${head}${inputs}<p class="c-ret-px">${px}</p>${fig}${table}${spread}`;
+}
+function renderRet() {
+  const a = assetById('custom'); const an = ANALYSIS.custom; if (!an || an.pending) return;
+  INFO.delete('i-ret');
+  const el = document.getElementById('ret'); if (el) morph(el, retInner(a, an));
+  drawRet();
+}
+// Histogram of the money multiple across the runs: blue where the run gets its money back, red where it does not; the main case marked.
+function retSVG(S, main, width) {
+  const W = Math.max(300, width); const narrow = W < 520; const H = narrow ? 170 : 188; const m = { l: 10, r: 10, t: 26, b: 24 };
+  const lo = Math.max(0, S.at(0.005)); const hi = Math.max(lo + 0.1, S.at(0.995)); const nb = narrow ? 28 : 40; const bw = (hi - lo) / nb;
+  const counts = new Array(nb).fill(0); for (const v of S.sortedM) counts[Math.max(0, Math.min(nb - 1, Math.floor((v - lo) / bw)))]++;
+  const cmax = Math.max(1, ...counts); const base = H - m.b;
+  const sx = (v) => m.l + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (W - m.l - m.r); const sy = (c) => base - c / cmax * (base - m.t);
+  let g = `<rect x="${sx(S.pM[10]).toFixed(1)}" y="${m.t - 4}" width="${Math.max(1, sx(S.pM[90]) - sx(S.pM[10])).toFixed(1)}" height="${base - m.t + 4}" class="f-band"/>`;
+  for (const t of niceTicks(lo, hi, narrow ? 5 : 7)) g += `<line x1="${sx(t).toFixed(1)}" x2="${sx(t).toFixed(1)}" y1="${m.t - 4}" y2="${base}" class="${Math.abs(t - 1) < 1e-9 ? 's-axis' : 's-grid'}"/><text x="${sx(t).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="11" class="t-muted">${esc(`${num1(t, 2)}×`)}</text>`;
+  counts.forEach((c, i) => {
+    if (!c) return; const a0 = lo + i * bw; const a1 = a0 + bw; const x0 = sx(a0) + 0.5; const x1 = sx(a1) - 0.5; const y = sy(c); const h = base - y;
+    const xc = 1 <= a0 ? x0 : 1 >= a1 ? x1 : sx(1);   // a bar that holds 1× is split at it
+    if (xc > x0) g += `<rect x="${x0.toFixed(1)}" y="${y.toFixed(1)}" width="${(xc - x0).toFixed(1)}" height="${h.toFixed(1)}" class="f-mc-no"/>`;
+    if (x1 > xc) g += `<rect x="${xc.toFixed(1)}" y="${y.toFixed(1)}" width="${(x1 - xc).toFixed(1)}" height="${h.toFixed(1)}" class="f-mc-ok"/>`;
+  });
+  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${base}" y2="${base}" class="s-axis"/>`;
+  if (main != null && isFinite(main)) {
+    const x = sx(main); const lab = `Main case ${xText(main)}${main < lo || main > hi ? ' (off the chart)' : ''}`; const w = textW(lab, 11.5); const right = x + 5 + w <= W - m.r;
+    g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="15" y2="${base}" class="s-after" stroke-width="2"/><text x="${(right ? x + 5 : x - 5).toFixed(1)}" y="12" text-anchor="${right ? 'start' : 'end'}" font-size="11.5" class="t-ink t-halo">${esc(lab)}</text>`;
+  }
+  const desc = `Money multiple across ${num1(S.n, 0)} runs: 10th percentile ${xText(S.pM[10])}, median ${xText(S.pM[50])}, 90th percentile ${xText(S.pM[90])}; ${pct(S.pLose, 0)} of runs get back less than they put in. The main case returns ${xText(main)}.`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
+}
+function drawRet() {
+  const el = document.getElementById('ret-chart'); const an = ANALYSIS.custom; const runs = retRuns();
+  if (!el || !runs || !an || an.pending || !el.getClientRects().length) return;
+  const d = retDeal(an); if (d.why) return;
+  el.innerHTML = retSVG(retStats(runs, d, an.risk.rate), retMain(an, d).moic, el.clientWidth || 600);
+}
+// The returns, as rows for the downloads: [label, value, unit]; % values are shares. The flows: [label, put in, get], US$.
+function retRows(an) {
+  const d = retDeal(an); if (d.why) return null;
+  const m = retMain(an, d); const s = d.stake; const runs = retNow(); const S = runs ? retStats(runs, d, an.risk.rate) : null;
+  const rows = [
+    ['Cheque', d.cheque / 1e6, 'US$M'], ['Stake', s, '%'], ['Price for the whole company', d.price / 1e6, 'US$M, equity'],
+    ['Net cash at entry (cash less debt plus other assets)', d.net / 1e6, 'US$M, the whole company'], ['Sold at the end of', yearLabel(d.T), `${dateText(saleDate(d.T))}`],
+    ['Sale multiple', d.mult, '× the equity value then'], ['Equity value at the sale, whole company', m.exit / 1e6, 'US$M, after risks'],
+    ['You put in', m.invested * s / 1e6, 'US$M'], ['You get', m.received * s / 1e6, 'US$M'], ['Money multiple', m.moic, '×'],
+    ['IRR', m.irr, '% real'], [`NPV at ${pct(an.risk.rate, 1)}`, m.npv * s / 1e6, 'US$M'], ['Held', m.tT, 'years']
+  ];
+  if (S) rows.push(['Runs', S.n, `sold at the end of ${yearLabel(runs.T)}`], ['Money multiple, 10th percentile', S.pM[10], '×'], ['Money multiple, median', S.pM[50], '×'], ['Money multiple, 90th percentile', S.pM[90], '×'],
+    ['IRR, 10th percentile', S.pI[10], '% real'], ['IRR, median', S.pI[50], '% real'], ['IRR, 90th percentile', S.pI[90], '% real'], ['Runs that lose money', S.pLose, '%'], [`Runs that earn ${pct(an.risk.rate, 1)} or more`, S.pBeat, '%']);
+  const flows = m.flows.map((f) => [f.entry ? `Entry, ${asAtText()}` : f.sale ? `Sale, end ${yearLabel(d.T)}` : String(yearLabel(f.year)), f.cf < 0 ? -f.cf * s : 0, f.cf > 0 ? f.cf * s : 0, f]);
+  return { d, m, S, rows, flows };
 }
 
 /* ---------- Questions to settle first: each risk's question, ranked by the value riding on its answer ---------- */
@@ -5227,7 +5486,7 @@ function sensHTML() {
     <p class="small muted">Each input ±10%, biggest first<span id="sens-more">${more > 0 ? `; ${more} more in the full view` : ''}</span>.</p>${basisLine()}<div class="chart" id="sens-chart"></div></section>`;
 }
 function drawCharts() {
-  drawDeal(); drawRange(); drawProfile(); drawDebt(); drawComps(); drawBuilds(); drawWalk(); drawCash();
+  drawDeal(); drawRange(); drawRet(); drawProfile(); drawDebt(); drawComps(); drawBuilds(); drawWalk(); drawCash();
   const el = document.getElementById('sens-chart'); if (!el || !el.getClientRects().length || !panelSens) return;
   const draw = (n) => { el.innerHTML = tornadoSVG({ base: panelSens.base, cases: panelSens.rows.slice(0, n) }, el.clientWidth || 600); };
   draw(8);
@@ -5394,6 +5653,12 @@ function buildCSV() {
     out.push(line('Range of outcomes', 'Value', 'Unit'), ...rr.rows.map(([t, v, u]) => line(t, u === '%' ? (v * 100).toFixed(2) : typeof v === 'number' && !Number.isInteger(v) ? v.toFixed(2) : v, u)), '');
     out.push(line('Driver', 'Share of the spread (%)'), ...rr.drivers.map((x) => line(x.name, (x.share * 100).toFixed(1))), '');
   }
+  const rt = retRows(an);
+  if (rt) {
+    const rv = (v, u) => (typeof v !== 'number' ? v ?? '' : !isFinite(v) ? '' : u === '%' || u.startsWith('% real') ? (v * 100).toFixed(2) : u === '×' ? v.toFixed(3) : Number.isInteger(v) ? v : v.toFixed(2));
+    out.push(line('Returns to an exit', 'Value', 'Unit'), ...rt.rows.map(([t, v, u]) => line(t, rv(v, u), u)), '');
+    out.push(line('Your cash flows to the exit', 'You put in (US$M)', 'You get (US$M)'), ...rt.flows.map(([t, pi, g]) => line(t, m2(pi), m2(g))), '');
+  }
   out.push(line('Question to settle', 'Rank', 'Risk', 'Setting', 'Value at stake, Low against High (US$M)', 'Takes now (US$M)', 'If it proves Low (US$M)', 'If it proves High (US$M)', 'Share of the spread (%)'),
     ...questionRows(a, an).map((r) => line(r[1], r[0], r[2], r[3], m2(r[4]), m2(r[5]), m2(r[6]), m2(r[7]), r[8] == null ? '' : (r[8] * 100).toFixed(1))), '');
   out.push(line('Setting', 'Value', 'Note'), line('Price deck', deck.label, deck.desc), line('Long-term price you set', state.lt.custom ?? '', `${myCP().price}; blank uses the deck`),
@@ -5502,6 +5767,44 @@ function cashSheet(name, r, rateCell) {
   add('hopv', 'Head office, present value', ys.map((_, i) => ({ f: `${colRef(i, rowOf.ho)}*${colRef(i, rowOf.df)}`, s: 9 })));
   return { sheet: { name, widths: [30, 12, ...ys.map(() => 11)], freeze: [2, 3], rows }, npv: `'${name}'!$B$${npvRow}`, irr: `'${name}'!$B$${irrRow}`, ho: `'${name}'!$B$${rowOf.hopv}` };
 }
+// The returns to an exit as a sheet: the cheque, stake and multiple drive your flows, the multiple, the IRR and the NPV by
+// formula. The whole company's flows to the sale and its equity value then are the app's, after risks.
+function retSheet(an) {
+  const rt = retRows(an); if (!rt) return [];
+  const { d, m, S } = rt; const s0 = (asAtUTC() - Date.UTC(1899, 11, 30)) / 86400000; const ser = (t) => s0 + t * 365;   // the same days from the valuation date
+  const rows = [
+    [{ v: `Returns to an exit: sold at the end of ${yearLabel(d.T)}`, s: 1 }],
+    ['The whole company’s flows to the sale and its equity value then come from the app, after risks and at its rate. The cheque, stake and multiple drive the rest: change them and it recalculates.'],
+    [],
+    ['Cheque', { v: d.cheque / 1e6, s: 9 }, 'US$M'],
+    ['Stake', { v: d.stake, s: 3 }, 'of the company'],
+    ['Price for the whole company', { f: 'IF(B5>0,B4/B5,"")', s: 9 }, 'US$M, equity: the cheque ÷ the stake'],
+    ['Net cash at entry (cash less debt plus other assets)', { v: d.net / 1e6, s: 9 }, 'US$M, the whole company'],
+    [`Equity value at the end of ${yearLabel(d.T)}, whole company`, { v: m.exit / 1e6, s: 9 }, 'US$M, after risks'],
+    ['Sale multiple', { v: d.mult, s: 9 }, '× the equity value then; a company worth less than nothing sells for nothing'],
+    ['Discount rate', { v: an.risk.rate, s: 3 }, 'real, with country risk: the rate the app values at'],
+    [],
+    [{ v: 'Cash flow', s: 1 }, { v: 'Date', s: 1 }, { v: 'Years', s: 1 }, { v: 'Whole company (US$M)', s: 1 }, { v: 'Yours (US$M)', s: 1 }]
+  ];
+  const r0 = rows.length + 1;
+  for (const f of m.flows) {
+    const r = rows.length + 1;
+    rows.push([f.entry ? `Entry, ${asAtText()}: net cash less the price` : f.sale ? `Sale, end ${yearLabel(d.T)}` : String(yearLabel(f.year)), { v: ser(f.t), s: 5 }, { f: `(B${r}-$B$${r0})/365`, s: 4 },
+      f.entry ? { f: 'B7-B6', s: 9 } : f.sale ? { f: 'MAX(0,B8)*B9', s: 9 } : { v: f.cf / 1e6, s: 9 }, { f: `D${r}*$B$5`, s: 9 }]);
+  }
+  const r1 = rows.length; const col = (c) => `${c}${r0}:${c}${r1}`;
+  rows.push([], [{ v: 'Result', s: 1 }, '', '', { v: 'Whole company', s: 1 }, { v: 'Yours', s: 1 }]);
+  const rIn = rows.length + 1; rows.push(['Put in (US$M)', '', '', { f: `-SUMIF(${col('D')},"<0")`, s: 9 }, { f: `-SUMIF(${col('E')},"<0")`, s: 9 }]);
+  const rGet = rows.length + 1; rows.push(['Get back (US$M)', '', '', { f: `SUMIF(${col('D')},">0")`, s: 9 }, { f: `SUMIF(${col('E')},">0")`, s: 9 }]);
+  rows.push(['Money multiple (×)', '', '', '', { f: `IF(E${rIn}>0,E${rGet}/E${rIn},"")`, s: 9 }]);
+  rows.push(['IRR, real', '', '', '', { f: `IFERROR(XIRR(${col('E')},${col('B')}),"")`, s: 3 }]);
+  rows.push(['NPV at the rate (US$M)', '', '', '', { f: `SUMPRODUCT(${col('E')},1/(1+$B$10)^${col('C')})`, s: 9 }]);
+  rows.push(['Check: the app’s money multiple and IRR', '', '', m.moic == null ? '' : { v: m.moic, s: 9 }, m.irr == null ? '' : { v: m.irr, s: 3 }]);
+  if (S) rows.push([], [{ v: `Across ${num1(S.n, 0)} runs of the range of outcomes, sold at the end of ${yearLabel(d.T)}`, s: 1 }, { v: 'Money multiple', s: 1 }, { v: 'IRR, real', s: 1 }],
+    ...[[10, '10th percentile'], [50, 'Median'], [90, '90th percentile']].map(([p, t]) => [t, { v: S.pM[p], s: 9 }, { v: S.pI[p], s: 3 }]),
+    ['Runs that lose money', { v: S.pLose, s: 3 }], [`Runs that earn ${pct(an.risk.rate, 1)} or more`, { v: S.pBeat, s: 3 }]);
+  return [{ name: 'Returns', widths: [46, 12, 9, 20, 16], rows }];
+}
 function buildXLSX() {
   const a = assetById('custom'); const an = ANALYSIS.custom; const D = a.derived; const dv = dealValues(a, an); const k = dv.k;
   const risk = cashSheet('Cash flow after risks', an.risk, 'Summary!$B$4'); const base = cashSheet('Cash flow before risks', an.base, 'Summary!$B$5'); const rr = rangeRows(a, an);
@@ -5551,6 +5854,7 @@ function buildXLSX() {
       ...rr.rows.map(([t, v, u]) => [t, { v, s: u === '%' || u.startsWith('% real') ? 3 : u.startsWith('US$M') ? 9 : 0 }, u.startsWith('% real') ? 'real, with country risk' : u === '%' ? '' : u]),
       [], [{ v: 'Driver', s: 1 }, { v: 'Share of the spread', s: 1 }], ...rr.drivers.map((x) => [x.name, { v: x.share, s: 3 }]),
       [], ['Each run draws every risk around its setting and a price path around the deck; see the app for the method.']] }] : []),
+    ...retSheet(an),
     ...((() => { const C = debtCases(a, an); const T = C && C.deck && C.deck.rows.length ? C.deck : null; if (!T) return [];
       const dn = (y) => { const x = C.down && C.down.rows.find((q) => q.year === y); return x && x.dscr != null ? { v: x.dscr, s: 9 } : ''; };
       return [{ name: 'Debt', widths: [10, 16, 14, 14, 16, 16, 16], rows: [[{ v: `Loan US$${num1(C.plan.amount / 1e6, 1)}M at ${num1(C.plan.rate * 100, 1)}% real over ${C.plan.years} years; minimum cover ${C.plan.min}×. Owner’s share, after risks.`, s: 1 }], [],
@@ -5675,6 +5979,16 @@ function buildPDF() {
   heading('What moves the value most: each input ±10% on its own');
   const sc = [{ x: M, w: 230 }, { x: M + 230, w: 120, align: 'right' }, { x: M + 350, w: Wp - 2 * M - 350, align: 'right' }];
   table(sc, [[{ t: 'Input', b: true }, { t: 'At −10%', b: true }, { t: 'At +10%', b: true }], ...inputSens(0.1).rows.slice(0, 6).map((r) => [r.label, r.dlo == null ? '–' : money(r.dlo, { plus: true }), money(r.dhi, { plus: true })])]);
+  const rt = retRows(an);
+  if (rt) {
+    const { d, m, S } = rt; const s = d.stake; const tall = (t) => wrap(t, 8.4, Wp - 2 * M).length * 11.8;   // a paragraph's height
+    const p1 = `${xText(m.moic)} money multiple and ${irrShow(m.irr)} IRR, real: ${money(m.invested * s)} put in, ${money(m.received * s)} back over ${num1(m.tT, 1)} years; NPV ${money(m.npv * s, { plus: true })} at ${pct(an.risk.rate, 1)}. The company at ${money(d.price)}${d.set ? ', the cheque ÷ the stake' : `, ${d.off.own ? 'the price you pay' : d.off.what}`}; sold at ${xText(d.mult)} the equity value then, ${money(saleOf(m.exit, d.mult) * s)} for your share.`;
+    const p2 = S ? `Across ${num1(S.n, 0)} runs: money multiple ${xText(S.pM[10])} at the 10th percentile, ${xText(S.pM[50])} median, ${xText(S.pM[90])} at the 90th; IRR ${irrShow(S.pI[10])}, ${irrShow(S.pI[50])} and ${irrShow(S.pI[90])}. ${pct(S.pLose, 0)} of runs lose money; ${pct(S.pBeat, 0)} earn the rate or more.` : '';
+    if (y - 31 - tall(p1) > M + 40) {   // the heading takes 31pt
+      heading(`Returns to an exit: ${money(d.cheque)} for ${s > 0.9999 ? 'the whole company' : `${pct(s, s < 0.1 ? 2 : 1)} of the company`}, sold at the end of ${yearLabel(d.T)}`);
+      para(p1, 8.4); y -= 3; if (p2 && y - tall(p2) > M + 40) para(p2, 8.4);
+    }
+  }
   y = Math.max(y, M + 36); rule(M + 30, 0.75);
   wrap('A screening tool, not investment advice. Blank inputs use medians of published studies (page references in the app’s Data sheet); risk settings are estimates. Market multiples are from public data.', 7, Wp - 2 * M).slice(0, 2).forEach((l, i) => text(M, M + 20 - i * 9, l, 7, false, 'left', 0.45));
   text(M, M + 2,`Generated ${new Date().toISOString().slice(0, 10)} with the Mine Valuation Tool, created by Rohan Patel.`, 7, false, 'left', 0.45);
@@ -5738,8 +6052,8 @@ function pendingHTML(an) {
   const typ = m.length ? `The studies give no typical value for these ${esc(myCP().name.toLowerCase())} inputs, so enter them from your study: <b>${esc(m.join(', '))}</b>.` : '';
   return `<section class="panel c-panel"><p class="muted">${[res, typ].filter(Boolean).join(' ')}</p><p><button type="button" class="btn" data-go="inputs">Go to Inputs</button></p></section>`;
 }
-// The Overview: the deal price on the left; the key numbers, the diligence priorities and the range of outcomes on the right.
-const overviewHTML = (a, an) => `<div class="c-col">${dealHTML(a, an)}</div><div class="c-col">${keyNumbersHTML(a, an)}${dilHTML(a, an)}${rangeHTML(a, an)}</div>`;
+// The Overview: the deal price on the left; the key numbers, the diligence priorities, the range of outcomes and the returns to an exit on the right.
+const overviewHTML = (a, an) => `<div class="c-col">${dealHTML(a, an)}</div><div class="c-col">${keyNumbersHTML(a, an)}${dilHTML(a, an)}${rangeHTML(a, an)}${retHTML(a, an)}</div>`;
 function renderTinker() {
   const a = assetById('custom'); const an = ANALYSIS.custom;
   if (an.pending) { const p = pendingHTML(an); morph($('#tinker'), p); morph($('#overview'), p); dealChart = null; walkChart = null; cashChart = null; gridNow = null; morph($('#comps'), compsHTML(a, an)); return; }
@@ -5938,6 +6252,7 @@ function chartMaker(id) {
   const M = {
     'deal-chart': ok && dealChart ? { name: 'Equity value by method', make: (w) => fieldSVG(dealChart, w) } : null,
     'range-chart': ok && R ? { name: 'Range of outcomes', make: (w) => rangeSVG(R, mcBid(R, an), w), legend: '#range .c-mc-legend' } : null,
+    'ret-chart': ok && retRuns() ? { name: 'Returns to an exit: money multiple across the runs', make: (w) => { const d = retDeal(an); const runs = retRuns(); return d.why || !runs ? '' : retSVG(retStats(runs, d, an.risk.rate), retMain(an, d).moic, w); }, legend: '#ret .c-ret-legend' } : null,
     'sens-chart': ok && panelSens ? { name: 'Sensitivities: each input ±10%', make: (w) => tornadoSVG({ base: panelSens.base, cases: panelSens.rows.slice(0, 8) }, w) } : null,
     'walk-chart': ok && walkChart ? { name: 'Value walk', make: (w) => walkSVG(walkChart, w) } : null,
     'prof-chart': ok && profChart ? { name: 'Production profile', make: (w) => profileSVG(profChart, w) } : null,
@@ -6232,7 +6547,8 @@ function loadPreset(v) {
   const p = PRESETS.find(([k]) => k === v); if (!p) return;
   if (v === 'blank-gold' || v === 'blank-copper') { switchCommodity(v.slice(6), p[1]); return; }
   const ex = EXAMPLES.find((x) => x.id === v);
-  state.undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom };   // one step back
+  state.undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, ret: { ...state.ret } };   // one step back
+  state.ret = { ...RET_BLANK(), mult: state.ret.mult };   // a cheque, stake and year belong to one project; the multiple is yours
   const mine = state.deckBy.custom === 'mydeck' ? comOf(state.dep) : null;   // your own deck in use stays in use for a study of the same metal
   state.dep = ex ? withStudy(ex, p[1]) : { ...blankDeposit(), name: 'New lithium deposit' };
   { const c = comOf(state.dep); const keepMine = mine === c && !!yourDeck(c);   // the commodity's own deck and rate
@@ -6260,6 +6576,7 @@ function restoreRun(u) {
   if (u.myDeck) state.myDeck = u.myDeck;
   if (u.deck) { state.deckBy.custom = u.deck; state.rateBy.custom = u.rate; state.lt.custom = u.lt; }
   if (u.mc) state.mc = u.mc;
+  if (u.ret) state.ret = u.ret;
   if (u.comps) state.comps = u.comps;
   if (u.ffUnit) state.ffUnit = u.ffUnit;
   rebuildCustom(); Object.assign(state.levels.custom, u.levels);
@@ -6277,7 +6594,7 @@ function inputsFileText() {
     result: eq == null ? null : { basis: basisText(), riskedNavUsdM: +(an.risk.npvAttr / 1e6).toFixed(3), equityUsdM: +(eq / 1e6).toFixed(3) },
     deposit: state.dep,
     settings: { levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, myDeck: state.myDeck,
-      comps: { pick: state.comps.pick, basis: state.comps.basis, drv: state.comps.drv }, mc: { conf: state.mc.conf, offer: state.mc.offer, offerUnit: state.mc.offerUnit, price: state.mc.price }, ffUnit: state.ffUnit } }, null, 2);
+      comps: { pick: state.comps.pick, basis: state.comps.basis, drv: state.comps.drv }, mc: { conf: state.mc.conf, offer: state.mc.offer, offerUnit: state.mc.offerUnit, price: state.mc.price }, ret: state.ret, ffUnit: state.ffUnit } }, null, 2);
 }
 // A file's JSON kept to plain data: objects, arrays, finite numbers, short strings, true, false and null, with plain keys and at most
 // nine levels deep. Nothing in it runs. The project's fields are then checked one by one against what each input accepts.
@@ -6358,12 +6675,12 @@ function openInputs(txt, name) {
   const dropped = Object.keys(raw).filter((k) => raw[k] != null && hasOwn(dep, k) && dep[k] == null && !STUDY_META.includes(k) && k !== 'loaded').map((k) => (F[k] ? F[k].label : NAMES[k] || k));   // what the file held that the page could not use
   const set = cleanJSON(o.settings) || {};
   const undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom,
-    myDeck: JSON.parse(JSON.stringify(state.myDeck)), mc: JSON.parse(JSON.stringify(state.mc)), comps: JSON.parse(JSON.stringify(state.comps)), ffUnit: state.ffUnit };
+    myDeck: JSON.parse(JSON.stringify(state.myDeck)), mc: JSON.parse(JSON.stringify(state.mc)), ret: { ...state.ret }, comps: JSON.parse(JSON.stringify(state.comps)), ffUnit: state.ffUnit };
   try {
     attachStudy(dep); state.dep = dep;
     const c = comOf(dep); state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; state.lt.custom = null;   // then the file's own, where the page can use them
     for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0;
-    state.comps.pick = {}; state.mc.price = {}; state.mc.offer = null; state.mc.offerUnit = 'm';
+    state.comps.pick = {}; state.mc.price = {}; state.mc.offer = null; state.mc.offerUnit = 'm'; state.ret = RET_BLANK();
     rebuildCustom(); const a = assetById('custom'); for (const dl of DIALS) state.levels.custom[dl.id] = a.dialDefaults[dl.id].level;
     applySettings(set);
     rebuildCustom(); renderAll(true);
@@ -6390,7 +6707,7 @@ function rebuildCustom() {
 // Risk levels, what-ifs, deck and rate are kept in this browser with the inputs.
 const SET_STORE = 'mre-settings-v1';
 function saveSettings() {
-  try { localStorage.setItem(SET_STORE, JSON.stringify({ levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, myDeck: state.myDeck, tableMode: state.tableMode, comps: state.comps, tab: state.tab, mc: state.mc, ffUnit: state.ffUnit, grid: state.grid })); } catch (e) { /* storage unavailable */ }
+  try { localStorage.setItem(SET_STORE, JSON.stringify({ levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, myDeck: state.myDeck, tableMode: state.tableMode, comps: state.comps, tab: state.tab, mc: state.mc, ret: state.ret, ffUnit: state.ffUnit, grid: state.grid })); } catch (e) { /* storage unavailable */ }
 }
 function loadSettings() {
   let o = null; try { o = JSON.parse(localStorage.getItem(SET_STORE)); } catch (e) { /* storage unavailable */ }
@@ -6423,6 +6740,10 @@ function applySettings(o) {
     if (['m', 'share'].includes(o.mc.offerUnit)) state.mc.offerUnit = o.mc.offerUnit;
     for (const k of Object.keys(PRICE_RISK)) { const p = o.mc.price && o.mc.price[k]; if (!p || typeof p !== 'object') continue; const q = {};
       if (isFinite(p.vol) && p.vol >= 0 && p.vol <= 150) q.vol = p.vol; if (isFinite(p.half) && p.half >= 0.5 && p.half <= 50) q.half = p.half; if (Object.keys(q).length) state.mc.price[k] = q; }
+  }
+  if (o.ret && typeof o.ret === 'object') {   // the returns to an exit: each kept only if the page can use it
+    for (const [k, lo, hi] of [['cheque', 0, 1e7], ['stake', 0, 100], ['mult', 0, 10]]) { const v = o.ret[k]; if (v == null || (finNum(v) && v >= lo && v <= hi)) state.ret[k] = v ?? null; }
+    const y = o.ret.exit; if (y == null || (Number.isInteger(y) && y >= MODEL.firstYear && y < MODEL.firstYear + MC.years)) state.ret.exit = y ?? null;
   }
 }
 
@@ -6883,6 +7204,88 @@ function runChecks() {
       const okD = L.every((q, i) => Math.abs(q.stake - (q.gain - q.loss)) < 1 && q.stake > -1 && (i === 0 || L[i - 1].stake >= q.stake) && (levelNum(lv[q.d.id]) > 0 || Math.abs(q.gain) < 1) && (levelNum(lv[q.d.id]) < 2 || Math.abs(q.loss) < 1));
       add('Each question’s value at stake is its value at Low less its value at High, and the list runs from most to least', okD, `${L.length} questions; first: ${L[0].d.name} ${money(L[0].stake)}`);
     }
+  }
+  group = 'Returns to an exit';
+  {
+    const keepRet = { ...state.ret }; const keepDep = state.dep; const exs = [];
+    for (const ex of EXAMPLES) {
+      const a = depositAsset(toMyDeposit(ex, ex.name || ex.id), 'custom'); if (!(a.derived.resMt > 0) || a.derived.missing.length) continue;
+      const c = commodityOf(a); const lv = Object.fromEntries(DIALS.map((x) => [x.id, a.dialDefaults[x.id].level]));
+      const ctl = { deck: DECKS[c][CP[c].deck] || firstDeck(c), rate: CP[c].rate, levels: lv, ext: 0 };
+      const res = runModel(a, { ...ctl, enabled: ALL_DIALS() }); const yrs = res.years.filter((y) => !y.release);
+      exs.push({ id: ex.id.replace('ex-', ''), a, ctl, res, eq: res.npvAttr - (res.pvHeadOffice || 0), first: res.firstProdYear, last: yrs[yrs.length - 1].year });
+    }
+    state.dep = keepDep;
+    // The NPV of the deal at the rate is the equity value less the price, whatever the price and the sale year, while the company is
+    // worth something at the sale. So paying the equity value and selling at 1× earns the rate.
+    let worst = 0; let nT = 0; let nS = 0; let irrGap = 0; let irrTxt = '';
+    for (const E of exs) {
+      const an = { risk: E.res }; const f0 = E.first ?? MODEL.firstYear + 2;
+      for (const T of [MODEL.firstYear, f0, Math.min(E.last, f0 + 4), E.last]) for (const price of [Math.max(E.eq, 1e6), 2 * Math.abs(E.eq) + 50e6]) {
+        const m = retMain(an, { T, price, net: 0, mult: 1 }); if (m.exit < 0) { nS++; continue; }
+        worst = Math.max(worst, Math.abs(m.npv - (E.eq - price))); nT++;
+      }
+      if (E.eq > 0) { const m = retMain(an, { T: Math.min(E.last, f0 + 1), price: E.eq, net: 0, mult: 1 }); const g = m.irr == null ? 1 : Math.abs(m.irr - E.res.rate);
+        if (g >= irrGap) { irrGap = g; irrTxt = `${E.id}: IRR ${pct(m.irr, 3)} at a rate of ${pct(E.res.rate, 3)}, money multiple ${xText(m.moic)}`; } }
+    }
+    add('The deal’s NPV at the rate is the equity value less the price, for any price and sale year: every study example', nT > 0 && worst < 1e3, `largest gap US$${num1(worst, 2)} in ${nT} deals: ${exs.length} examples, four sale years and two prices each${nS ? `; ${nS} left out, where the company is worth less than nothing at the sale` : ''}`);
+    add('Paying the equity value after risks and selling at 1× earns the discount rate', irrGap < 1e-5, `largest gap at ${irrTxt}`);
+    add('A company worth less than nothing at the sale sells for nothing, at any multiple', saleOf(-5e6, 1.5) === 0 && saleOf(10e6, 1.5) === 15e6 && exitFlows([], 1, -5e6, 1, 0, 2).slice(-1)[0].cf === 0,
+      '−US$5M sells for nothing; US$10M at 1.5× for US$15M');
+    // Across the runs: the cash to the sale and the sale's value centre on the main case.
+    let wg = 0; let wgTxt = '';
+    for (const E of exs) {
+      const T = Math.min(E.last, (E.first ?? MODEL.firstYear + 2) + 1); const sp = retStart(E.a, E.ctl, T, { runs: 600 }); sp.step(600); const tT = yearFrac(T); const r = E.res.rate;
+      const pv = sp.list.map((x) => sum(x.pre, (f) => f.cf / Math.pow(1 + r, f.t)) + x.exit / Math.pow(1 + r, tT));
+      const mean = sum(pv) / pv.length; const sd = Math.sqrt(sum(pv, (v) => (v - mean) ** 2) / (pv.length - 1)); const gap = Math.abs(mean - E.eq) / sd;
+      if (gap >= wg) { wg = gap; wgTxt = `${E.id}: average ${money(mean)} against ${money(E.eq)}, spread ${money(sd)}`; }
+    }
+    state.dep = keepDep;
+    add('Across the runs, the cash to the sale and the value at the sale centre on the main case: within 0.2 standard deviations for every study example', wg < 0.2, `600 runs each, sold a year after first output; worst ${wgTxt}`);
+    const anC = ANALYSIS.custom;
+    if (!anC.pending) {
+      const A = assetById('custom'); const ctl = ctlFor(A);
+      state.ret = RET_BLANK(); const d0 = retDeal(anC); const P = d0.price; const base = { ...d0, price: Math.max(P, 1e6) };
+      const m1 = retMain(anC, base); const mHi = retMain(anC, { ...base, price: base.price * 1.25 }); const mX = retMain(anC, { ...base, mult: 1.25 });
+      const lost = (q) => q.irr != null && q.irr <= -0.9995;
+      const flat = m1.received === 0 && mHi.received === 0;   // a project that returns no cash: nothing to compare
+      add('Paying more lowers the money multiple and the IRR; selling at a higher multiple raises them', flat || (mHi.moic < m1.moic && (mHi.irr < m1.irr || (lost(m1) && lost(mHi))) && (m1.exit <= 0 || (mX.moic > m1.moic && mX.irr > m1.irr))),
+        flat ? 'this project returns no cash at these inputs, so there is nothing to compare' : `at ${money(base.price)}: ${xText(m1.moic)}, ${irrShow(m1.irr)}; at 1.25× the price: ${xText(mHi.moic)}, ${irrShow(mHi.irr)}; sold at 1.25×: ${xText(mX.moic)}, ${irrShow(mX.irr)}`);
+      add('The flows add up: what comes back less what goes in is their total, the multiple is the one over the other, and the entry is the net cash less the price',
+        Math.abs(sum(m1.flows, (f) => f.cf) - (m1.received - m1.invested)) < 1 && Math.abs(m1.moic - m1.received / m1.invested) < 1e-12 && m1.flows[0].entry && m1.flows[m1.flows.length - 1].sale && Math.abs(m1.flows[0].cf - (d0.net - base.price)) < 1e-6,
+        `${m1.flows.length} flows: ${money(m1.invested)} in, ${money(m1.received)} back`);
+      // The cheque and the stake: one sets the other at the price; both set the price; neither buys the whole company.
+      const chk = []; const deal = (r) => { state.ret = { ...RET_BLANK(), ...r }; return retDeal(anC); };
+      if (P > 0) {
+        let q = deal({ cheque: 10 }); chk.push(Math.abs(q.stake - 10e6 / P) < 1e-12 && q.price === P && !q.set);
+        q = deal({ stake: 10 }); chk.push(Math.abs(q.cheque - 0.1 * P) < 1e-6 && q.price === P);
+        q = deal({}); chk.push(q.stake === 1 && q.cheque === P && !q.why);
+        q = deal({ cheque: 1e7 }); chk.push(q.why === (1e13 > P ? 'stake' : null));
+        chk.push(deal({ cheque: 0 }).why === 'zero');
+      } else chk.push(deal({}).why === 'price');
+      { const q = deal({ cheque: 10, stake: 5 }); chk.push(Math.abs(q.price - 200e6) < 1e-6 && q.set && !q.why); }
+      add('A cheque buys its share at the price, a stake costs its share, both set the price, and blank buys the whole company', chk.every(Boolean), `${chk.filter(Boolean).length} of ${chk.length} cases${P > 0 ? '' : '; no price to start from, so only a typed cheque and stake'}`);
+      state.ret = { ...RET_BLANK(), cheque: 10, stake: 5 }; const ra = retRows(anC); state.ret = { ...RET_BLANK(), cheque: 20, stake: 10 }; const rb = retRows(anC);
+      const g = (r, t) => { const x = r && r.rows.find((y) => y[0] === t); return x ? x[1] : NaN; };
+      add('Twice the cheque for twice the stake puts in and gets back twice as much, at the same multiple and IRR', ra && rb && Math.abs(g(rb, 'You put in') - 2 * g(ra, 'You put in')) < 1e-9 && Math.abs(g(rb, 'You get') - 2 * g(ra, 'You get')) < 1e-9
+        && g(ra, 'Money multiple') === g(rb, 'Money multiple') && g(ra, 'IRR') === g(rb, 'IRR') && g(ra, 'Money multiple, median') === g(rb, 'Money multiple, median'),
+        ra ? `US$10M for 5%: ${num1(g(ra, 'You put in'), 1)} in, ${num1(g(ra, 'You get'), 1)} back (US$M), ${xText(g(ra, 'Money multiple'))}` : 'no rows');
+      // Each returns run is the range's run with the same number, up to the sale.
+      const T = d0.T; const plan = mcPlan(A, ctl.levels); const pp = mcPrice(commodityOf(A), mcPriceSet()); const sp = retStart(A, ctl, T, { runs: 5, price: mcPriceSet() }); sp.step(5); let same = true;
+      for (let i = 0; i < 5; i++) {
+        const { mc } = mcDraws(A, plan, pp, i, MC.seed); const res = runModel(A, { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year', mc }); const pre = res.years.filter((y) => y.year <= T);
+        same = same && mcRun(A, ctl, plan, pp, i, MC.seed).v === res.npvAttr && pre.length === sp.list[i].pre.length && pre.every((y, j) => y.t === sp.list[i].pre[j].t && equityFlow(y) === sp.list[i].pre[j].cf);
+      }
+      add('Each returns run is the range’s run of the same number, up to the sale', same, `the first 5 runs, sold at the end of ${yearLabel(T)}`);
+      // An inputs file keeps the cheque, stake, year and multiple; bad values are left out.
+      const want = { cheque: 12.5, stake: 7.5, exit: MODEL.firstYear + 4, mult: 1.2 }; state.ret = { ...want };
+      const okFile = JSON.stringify(JSON.parse(inputsFileText()).settings.ret) === JSON.stringify(want);
+      state.ret = RET_BLANK(); applySettings({ ret: want, lt: state.lt.custom }); const okBack = JSON.stringify(state.ret) === JSON.stringify(want);
+      state.ret = RET_BLANK(); applySettings({ ret: { cheque: -5, stake: 150, exit: 1800, mult: '2' }, lt: state.lt.custom }); const okBad = Object.values(state.ret).every((v) => v === null);
+      applySettings({ ret: { cheque: 1e9, exit: MODEL.firstYear + 0.5 }, lt: state.lt.custom }); const okBig = state.ret.cheque === null && state.ret.exit === null;
+      add('An inputs file keeps your cheque, stake, sale year and multiple, and leaves out bad ones', okFile && okBack && okBad && okBig, `${[okFile, okBack, okBad, okBig].filter(Boolean).length} of 4: saved, opened, four bad values and two out of range`);
+    }
+    state.ret = keepRet; state.dep = keepDep;
   }
   group = 'Offtake, partner and the debt test';
   {
@@ -7376,6 +7779,7 @@ function renderAll(silent) {
   inputsValue = null; sens10 = null;
   hidePop(); INFO.clear();
   mcEnsure();   // the range of outcomes for these inputs: the runs finish after the redraw
+  retEnsure();   // and the returns runs, while their card is open
   renderTop(); renderInputs(); renderTinker(); drawCharts();
   syncBar(); saveSettings();
   { const fa = document.getElementById('foot-asat'); if (fa && fa.textContent !== asAtText(true)) fa.textContent = asAtText(true); }
@@ -7452,6 +7856,8 @@ document.addEventListener('input', (e) => {
     state.mc.conf = Number(t.value); renderRange(); saveSettings();
   } else if (ds.role === 'mc-offer') {
     const v = t.value === '' ? null : Number(t.value); if (v == null || (isFinite(v) && v >= 0)) { state.mc.offer = v; payChanged(); }
+  } else if (ds.role === 'ret') {   // the returns follow; the runs stay as they are
+    const v = t.value === '' ? null : Number(t.value); if (v == null || (isFinite(v) && v >= 0)) { state.ret[ds.k] = v; renderRet(); saveSettings(); }
   } else if (t.tagName === 'INPUT' && (ds.dep || ds.depRate || ds.depLt || ds.sched || ds.mydeck || ds.capex)) {
     clearTimeout(typeTimer); typeTimer = setTimeout(() => applyField(t), 450);
   }
@@ -7466,6 +7872,7 @@ document.addEventListener('change', (e) => {
   if (role === 'tablemode') { state.tableMode = t.value; renderAll(); return; }
   if (role === 'ffunit') { state.ffUnit = t.value === 'share' ? 'share' : 'm'; saveSettings(); drawDeal(); return; }
   if (role === 'mc-unit') { setPayUnit(t.value); return; }
+  if (role === 'ret-exit') { const an = ANALYSIS.custom; const v = Number(t.value); if (an && !an.pending && Number.isInteger(v)) { state.ret.exit = v === retDeal(an).T0 ? null : v; retEnsure(); renderRet(); saveSettings(); } return; }
   if (role === 'case') { if (t.value !== '~') setCase(t.value); return; }
   if (role === 'grid-row' || role === 'grid-col' || role === 'grid-metric') {   // the table follows; rows and columns never match
     const g = state.grid; g[role.slice(5)] = t.value; if (g.row === g.col) g.col = g.row === 'price' ? 'drate' : 'price';
@@ -7503,6 +7910,7 @@ document.addEventListener('change', (e) => {
 document.addEventListener('toggle', (e) => {
   const d = e.target; if (!d.dataset || !d.dataset.openId) return;
   if (d.open) state.open.add(d.dataset.openId); else state.open.delete(d.dataset.openId);
+  if (d.id === 'ret' && d.open) { retEnsure(); renderRet(); }   // its runs start when it opens
   if (d.open && d.querySelector('.chart')) drawCharts();
 }, true);
 document.addEventListener('mousedown', (e) => { if (e.target.closest && e.target.closest('#ka-find-list li')) e.preventDefault(); });   // the box keeps focus
