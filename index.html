@@ -231,16 +231,22 @@ table.c-cases tr.strong > * { font-weight: 750; }
 .c-back-b .c-next-a { grid-column: 1; }
 
 /* ---------- Key assumptions: the inputs that move value, where each comes from, and what you changed ---------- */
-.c-inputs > .c-keys { grid-column: 1 / -1; }
-.c-keys-b { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 24px; align-items: start; }
-@media (min-width: 980px) { .c-keys-b { grid-template-columns: minmax(0, 1fr) minmax(250px, 290px); } }
-.c-keys-m { min-width: 0; display: grid; gap: 6px; align-content: start; }
+.c-inputs > .c-keys, .c-inputs > .c-tools { grid-column: 1 / -1; }
+details.c-keys > summary h2 { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+details.c-keys > summary.c-sum-x { grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; padding-block: 6px; }   /* title, summary, export, chevron */
+.c-keys .c-sec-b { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+@media (max-width: 560px) {   /* a phone: the line naming the inputs goes under the title */
+  details.c-sec.c-keys > summary { grid-template-columns: minmax(0, 1fr) auto; padding-bottom: 10px; }   /* outranks the groups' own grid, which comes later */
+  details.c-sec.c-keys > summary.c-sum-x { grid-template-columns: minmax(0, 1fr) auto auto; }
+  details.c-keys > summary > .c-sec-s { grid-row: 2; grid-column: 1 / -1; text-align: left; white-space: normal; }
+}
 .table-wrap.c-ka-w { border: 0; border-radius: 0; }
 table.c-ka th, table.c-ka td { padding: 3px 8px; vertical-align: middle; }
 table.c-ka tr > :first-child { padding-left: 0; white-space: normal; min-width: 8.5rem; font-size: 13.5px; font-weight: 600; }
 table.c-ka tr > :last-child { padding-right: 0; }
 table.c-ka thead th { padding-top: 0; font-size: 11.5px; }
 table.c-ka td.c-ka-v { width: 1%; text-align: left; }
+table.c-ka th.n { text-align: right; }
 table.c-ka .c-in { grid-template-columns: 100px minmax(56px, auto); gap: 6px; }
 table.c-ka .c-in input { min-height: 30px; padding: 2px 8px; }
 table.c-ka td.c-ka-s { text-align: left; white-space: normal; min-width: 10rem; line-height: 1.5; }
@@ -248,9 +254,14 @@ table.c-ka td.c-ka-s { text-align: left; white-space: normal; min-width: 10rem; 
 .c-ka-ro { font-weight: 650; white-space: nowrap; }
 .c-ka-from { font-size: 12.5px; color: var(--muted); }
 .c-ka-note { display: block; font-size: 12px; line-height: 1.35; color: var(--asm-ink); }
-@media (max-width: 979px) { .c-keys-side { order: -1; } }   /* stacked: find an input and the changes come first */
 .pill.c-you { background: var(--accent-soft); color: var(--ink); }
-.c-keys-side { display: grid; gap: 12px; min-width: 0; align-content: start; }
+.c-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 28px; align-items: start; padding: 12px 14px; }   /* over the folds: find an input, the changes from the study, the inputs file */
+.c-tools-st { display: grid; gap: 8px; min-width: 0; align-content: start; }
+@media (min-width: 980px) {   /* a laptop: the three side by side, each led by its control */
+  .c-tools { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr) minmax(250px, 310px); }
+  .c-tools .c-file { display: flex; flex-direction: column; border-top: 0; padding-top: 0; }
+  .c-tools .c-file-a { order: -1; margin: 0 0 6px; }
+}
 .c-find { display: grid; gap: 4px; }
 .c-find-l { font-size: 12.5px; font-weight: 650; color: var(--ink-2); }
 .c-find-w { position: relative; }
@@ -2711,7 +2722,7 @@ const state = {
   levels: Object.fromEntries(ASSETS.map((a) => [a.id, Object.fromEntries(DIALS.map((d) => [d.id, a.dialDefaults[d.id].level]))])),
   ext: Object.fromEntries(ASSETS.map((a) => [a.id, 0])),
   tableMode: 'risk',
-  open: new Set(),                        // folds you opened: the input groups start folded under the key assumptions
+  open: new Set(),                        // folds you opened: the key assumptions and the input groups start folded
   whatIf: { price: 0, capex: 0, opex: 0, recovery: 0, grade: 0, delay: 0, rate: 0 },   // what-if moves on top of your inputs (your project only)
   sheet: { view: 'all', move: 10, item: 'wi:price' },   // the full-size sensitivity view
   undo: null,                             // the inputs before a study was loaded, for one step back
@@ -3687,7 +3698,7 @@ function renderInputs() {
   const sec = (id) => { const s = SECTIONS.find((x) => x.id === id); return `<details class="c-sec" data-open-id="sec-${s.id}" ${state.open.has(`sec-${s.id}`) ? 'open' : ''}>
       <summary id="sum-${s.id}"><span class="c-sec-t">${esc(s.title)}</span><span class="c-sec-s">${esc(D.resMt > 0 || s.id === 'deposit' ? s.sum(d, D) : '')}</span></summary>
       <div class="c-sec-b">${s.keys.map((k) => fieldRow(k, d, D)).join('')}${more(s)}</div></details>`; };
-  morph($('#inputs'), keysHTML(d, D) + INPUT_COLS.map((groups) => `<div class="c-col">${groups.map(([t, ids, note]) => `<h2 class="c-grp">${t}</h2>${note ? `<p class="c-grp-n">${esc(note)}</p>` : ''}${ids.map(sec).join('')}`).join('')}</div>`).join(''));
+  morph($('#inputs'), inputsBarHTML(d) + keysHTML(d, D) + INPUT_COLS.map((groups) => `<div class="c-col">${groups.map(([t, ids, note]) => `<h2 class="c-grp">${t}</h2>${note ? `<p class="c-grp-n">${esc(note)}</p>` : ''}${ids.map(sec).join('')}`).join('')}</div>`).join(''));
 }
 
 /* ---------- Key assumptions: the inputs that move value most, where each comes from, and every change from the study ---------- */
@@ -3844,23 +3855,27 @@ function findPick(target) {
 }
 const inputsFileHTML = () => `<div class="c-file"><p class="small muted c-file-n">Keep this run in a file: every input, risk setting and deck, and the price you pay. Open it again here, on any computer.</p>
   <p class="c-file-a"><button type="button" class="btn" data-inputs-save${canExport ? '' : ' hidden'}>Save inputs</button><button type="button" class="btn" data-inputs-open>Open inputs</button><input type="file" id="inputs-file" accept=".json,application/json" aria-label="Open an inputs file" hidden></p></div>`;
-function keysSideHTML(d, L) {
-  const ch = studyChanges(d); const open = !!findQ.trim();
+function inputsBarHTML(d) {
+  const L = d.loaded; const ch = studyChanges(d); const open = !!findQ.trim();
   const find = `<div class="c-find"><label for="ka-find" class="c-find-l">Find an input</label><div class="c-find-w">
     <input id="ka-find" class="c-find-i" type="search" role="combobox" aria-autocomplete="list" aria-controls="ka-find-list" aria-expanded="${open}"${findLive() ? ` aria-activedescendant="ka-o-${findAt}"` : ''} autocomplete="off" spellcheck="false" placeholder="Royalty, freight, strip ratio…" value="${esc(findQ)}">
     <ul class="c-find-list" id="ka-find-list" role="listbox" aria-label="Inputs found"${open ? '' : ' hidden'}>${findListHTML()}</ul></div></div>`;
-  if (!L) return `<div class="c-keys-side">${find}<p class="small muted c-keys-src">Your own project: no study to compare with. Pick a study in the menu at the top for its pages and your changes from it.</p>${inputsFileHTML()}</div>`;
+  const bar = (st) => `<div class="panel c-tools" id="ka-tools">${find}<div class="c-tools-st">${st}</div>${inputsFileHTML()}</div>`;
+  if (!L) return bar('<p class="small muted c-keys-src">Your own project: no study to compare with. Pick a study in the menu at the top for its pages and your changes from it.</p>');
   const f = cpiFactor(L.year);
   const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${f !== 1 ? `, its ${L.year} costs at November 2026 prices (×${f.toFixed(3)})` : ''}. Pages are the report’s own.</p>`;
   const list = ch.length ? `<details class="c-chg" id="ka-chg" data-open-id="ka-chg" ${state.open.has('ka-chg') ? 'open' : ''}><summary><span class="c-chg-c">${ch.length}</span> ${ch.length === 1 ? 'change' : 'changes'} from the study</summary>
     <ul class="c-chg-l">${ch.map((x) => `<li><span class="c-chg-k">${esc(x.label)}</span><span class="c-chg-v"><b>${esc(x.now)}</b> · study ${esc(x.was)}</span><button type="button" class="link-btn" data-ka-reset="${esc(x.path)}" aria-label="Reset ${esc(x.label)} to the study’s ${esc(x.was)}">Reset</button></li>`).join('')}</ul>
     ${ch.length > 1 ? '<p class="c-chg-a"><button type="button" class="btn" data-ka-reset-all>Reset all to the study</button></p>' : ''}</details>`
     : '<p class="c-chg0"><span class="pill flag-sourced">No changes</span> from the study</p>';
-  return `<div class="c-keys-side">${find}${list}${src}${inputsFileHTML()}</div>`;
+  return bar(list + src);
+}
+function keyField(r, d) {   // the box a key row edits, when one box sets it
+  const fk = r.k === 'delay' && hasCapexD(d) ? 'firstProdIn' : SENS_FIELD[r.k] || r.k; const f = F[fk];
+  return { fk, f, live: !!f && !(f.show && !f.show(d)) && r.k !== 'logistics' };
 }
 function keyRowHTML(r, d, D) {
-  const fk = r.k === 'delay' && hasCapexD(d) ? 'firstProdIn' : SENS_FIELD[r.k] || r.k; const f = F[fk];
-  const live = !!f && !(f.show && !f.show(d)) && r.k !== 'logistics';
+  const { fk, f, live } = keyField(r, d);
   let name; let now; let src;
   if (live) {
     const { control, unit } = fieldControl(fk, d, D, `ka-${fk}`);
@@ -3883,16 +3898,20 @@ function keyRowHTML(r, d, D) {
   return `<tr data-k="${r.k}"><th scope="row">${name}</th><td class="c-ka-v">${now}</td><td class="c-ka-s">${src}</td>${cell(r.dlo, 'lo', 'If −10%')}${cell(r.dhi, 'hi', r.one ? 'A year later' : 'If +10%', r.one ? ' <span class="u" data-xp-skip>a year later</span>' : '')}</tr>`;
 }
 function keysHTML(d, D) {
-  const an = ANALYSIS.custom; const L = d.loaded;
-  const tip = '<p>The inputs that move value most, biggest first: each moved 10% down and up on its own, with value after risks, as in the DCF tab’s sensitivities (years to construction moves a year later). Change one here or in its group below. The rest are in the groups: type a name in <b>Find an input</b> to go to one.</p><p><b>Source.</b> <b>Study</b>: the loaded study’s figure, with its page in the report; a figure turned into the model’s units, such as a total spread per tonne, cites the page of the figure it comes from. <b>Typical</b>: a blank box, which takes the median of published studies. <b>Preset</b>: the country or state’s fiscal terms. <b>Default</b>: the model’s own figure for a blank box. <b>Yours</b>: a figure you entered, with the study’s beside it and Reset.</p><p>Every change from the study is listed with the search box, each with its own Reset. The ±10% figures keep the risk settings as they are. A capex you change still counts as the study’s estimate while it stays within the accuracy the study states (±15% for most feasibility studies); beyond that it is your own number, and the Capex risk starts at Medium rather than Low. The capex row says which.</p>';
-  const ok = an && !an.pending;
-  const head = `<div class="c-ph"><h2 id="keys-t">Key assumptions${info('i-keys', tip, 'About the key assumptions')}</h2>${ok ? xpBtn('keys', 'the key assumptions') : ''}</div>`;
-  const side = keysSideHTML(d, L);
-  if (!ok) return `<section class="panel c-keys" id="keys" aria-labelledby="keys-t">${head}<div class="c-keys-b"><p class="small muted c-keys-m">The inputs that move value most show here once the project can be valued: ${an && an.noResource ? 'enter the resource under Deposit' : `enter ${esc(((an && an.missing) || []).join(', ') || 'the missing inputs')}`}.</p>${side}</div></section>`;
-  const rows = sensNow().rows.slice(0, KEY_N);
-  return `<section class="panel c-keys" id="keys" aria-labelledby="keys-t">${head}<div class="c-keys-b"><div class="c-keys-m">
-    <div class="table-wrap c-ka-w"><table class="cmp c-ka" data-xp-name="Key assumptions"><thead><tr><th scope="col">Input</th><th scope="col">Now</th><th scope="col">Source</th><th scope="col">If −10%</th><th scope="col">If +10%</th></tr></thead><tbody>${rows.map((r) => keyRowHTML(r, d, D)).join('')}</tbody></table></div>
-    <p class="small muted">If −10% and If +10%: the change in value after risks when that input alone moves.</p>${basisLine()}</div>${side}</div></section>`;
+  const an = ANALYSIS.custom;
+  const tip = '<p>The inputs that move value most, biggest first: each moved 10% down and up on its own, with value after risks, as in the DCF tab’s sensitivities (years to construction moves a year later). Change one here or in its group below. The rest are in the groups: type a name in <b>Find an input</b> to go to one.</p><p><b>Source.</b> <b>Study</b>: the loaded study’s figure, with its page in the report; a figure turned into the model’s units, such as a total spread per tonne, cites the page of the figure it comes from. <b>Typical</b>: a blank box, which takes the median of published studies. <b>Preset</b>: the country or state’s fiscal terms. <b>Default</b>: the model’s own figure for a blank box. <b>Yours</b>: a figure you entered, with the study’s beside it and Reset.</p><p>Every change from the study is listed in the bar above, each with its own Reset. The ±10% figures keep the risk settings as they are. A capex you change still counts as the study’s estimate while it stays within the accuracy the study states (±15% for most feasibility studies); beyond that it is your own number, and the Capex risk starts at Medium rather than Low. The capex row says which.</p>';
+  const ok = an && !an.pending; const rows = ok ? sensNow().rows.slice(0, KEY_N) : [];
+  const body = ok ? `<div class="table-wrap c-ka-w"><table class="cmp c-ka" data-xp-name="Key assumptions"><thead><tr><th scope="col">Input</th><th scope="col">Now</th><th scope="col">Source</th><th scope="col" class="n">If −10%</th><th scope="col" class="n">If +10%</th></tr></thead><tbody>${rows.map((r) => keyRowHTML(r, d, D)).join('')}</tbody></table></div>
+    <p class="small muted">If −10% and If +10%: the change in value after risks when that input alone moves.</p>${basisLine()}`
+    : `<p class="small muted">The inputs that move value most show here once the project can be valued: ${an && an.noResource ? 'enter the resource under Deposit' : `enter ${esc(((an && an.missing) || []).join(', ') || 'the missing inputs')}`}.</p>`;
+  return `<details class="c-sec c-keys" id="keys" data-open-id="sec-keys" aria-labelledby="keys-t" ${state.open.has('sec-keys') ? 'open' : ''}><summary id="sum-keys"${ok ? ' class="c-sum-x"' : ''}><h2 class="c-sec-t" id="keys-t">Key assumptions${info('i-keys', tip, 'About the key assumptions')}</h2><span class="c-sec-s">${esc(keysLine(rows, d))}</span>${ok ? xpBtn('keys', 'the key assumptions') : ''}</summary>
+    <div class="c-sec-b">${body}</div></details>`;
+}
+// Folded, the key assumptions name the three inputs that move value most.
+function keysLine(rows, d) {
+  if (!rows.length) return 'Shows once the project can be valued';
+  const names = rows.map((r) => { const K = keyField(r, d); return K.live ? K.f.label : r.label; });
+  return `${names.slice(0, 3).join(' · ')}${names.length > 3 ? ` · ${names.length - 3} more` : ''}`;
 }
 
 // Apply an edited input. Numbers can't go below zero, and percentages stop at 100.
@@ -6618,7 +6637,7 @@ const equityNow = () => { const an = ANALYSIS.custom; return an && !an.pending ?
 function inputsFileText() {
   const an = ANALYSIS.custom; const eq = equityNow();
   return JSON.stringify({ format: INPUTS_FORMAT, version: INPUTS_VERSION, saved: localStamp(), project: state.dep.name || '',
-    note: 'Every input and setting of one run of the Mine Valuation Tool. Open it again with Open inputs, under Key assumptions on the Inputs tab.',
+    note: 'Every input and setting of one run of the Mine Valuation Tool. Open it again with Open inputs, at the top of the Inputs tab.',
     result: eq == null ? null : { basis: basisText(), riskedNavUsdM: +(an.risk.npvAttr / 1e6).toFixed(3), equityUsdM: +(eq / 1e6).toFixed(3) },
     deposit: state.dep,
     settings: { levels: state.levels.custom, whatIf: state.whatIf, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, myDeck: state.myDeck,
@@ -7766,6 +7785,11 @@ function runChecks() {
       const near = (el, x) => !!el && (x == null ? !el.dataset.n : Math.abs(Number(el.dataset.n) - x / 1e6) < 2e-3);
       const kOk = kr.length === KS.length && kr.every((tr, i) => tr.dataset.k === KS[i].k && near(tr.querySelector('[data-lo]'), KS[i].dlo) && near(tr.querySelector('[data-hi]'), KS[i].dhi) && !!tr.querySelector('.pill, .c-ka-from'));
       add('Key assumptions: the inputs that move value most, biggest first, each with its source and what ±10% is worth', kOk, `${kr.length} rows, first ${KS.length ? KS[0].label : '–'}; the sensitivities’ own figures`);
+      const kd = document.getElementById('keys'); const kl = kd ? kd.querySelector(':scope > summary .c-sec-s') : null;
+      const kn = kr.slice(0, 3).map((tr) => cellText(tr.querySelector('th')));
+      const kBar = !!kd && ['ka-find', 'ka-tools'].every((id) => { const el = document.getElementById(id); return !!el && !kd.contains(el); }) && !kd.querySelector('[data-inputs-save], [data-inputs-open], #ka-chg, .c-chg0');
+      add('Key assumptions: a fold like the groups, its line naming the three inputs that move value most; the search, the changes and the inputs file stay outside it', !!kd && kd.tagName === 'DETAILS' && kd.dataset.openId === 'sec-keys' && !!kl && kl.textContent === `${kn.join(' · ')}${kr.length > 3 ? ` · ${kr.length - 3} more` : ''}` && kBar,
+        kl ? kl.textContent : 'no summary line');
       const Ld = state.dep.loaded;
       if (Ld) {
         const was = JSON.stringify(getPath(state.dep, 'capex') ?? null);
