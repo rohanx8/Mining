@@ -546,6 +546,8 @@ Assets live in `const ASSETS = [...]` in section 1 of the script. Copy the Tongo
 
 `LITHIUM_SOURCES.md` lists the documents and where each came from. `DATA_GAPS.md` lists what's missing today. `COLLECTION_LIST.md` is the prioritised list of what to gather next.
 
+`prompts/quick-start-guide.md` is a prompt that has Claude read `index.html` and write `QUICK_START.md`, a guide a first-time user can read in ten minutes. Run it again whenever the page changes.
+
 ## Full assumptions list
 
 The lithium ones also appear in the app under **Data**.
