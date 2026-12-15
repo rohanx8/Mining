@@ -6,7 +6,7 @@ A calculator for a rough deal price on a mining project: lithium (spodumene), go
 
 The engine is tested against three published feasibility studies, and it reconciles to the Tongon gold mine's spreadsheet to the cent. Those tests run under **Checks** at the foot of the page.
 
-Everything lives in one file, `index.html`: inline CSS and JavaScript, SVG charts, no libraries and no network calls. Open it in any browser, on a phone or a laptop. It opens in a light theme, whatever the system or the viewer app is set to; the moon button at the top right switches to a dark one, and this browser remembers the choice. Inputs apply as you type. Your inputs, risk settings, case moves and saved cases, deck and rate are saved in this browser only (`localStorage`), and nothing leaves the page. **Save inputs** writes a run to a file you can open again on any computer (see *Saving a run*).
+Everything lives in one file, `index.html`: inline CSS and JavaScript, SVG charts, no libraries and no network calls. Open it in any browser, on a phone or a laptop. It opens in a light theme, whatever the system or the viewer app is set to; the moon button at the top right switches to a dark one, and this browser remembers the choice. Beside **Start from** in the title bar, **Created by Rohan Patel** carries the LinkedIn logo and links to the LinkedIn profile. Inputs apply as you type. Your inputs, risk settings, case moves and saved cases, deck and rate are saved in this browser only (`localStorage`), and nothing leaves the page. **Save inputs** writes a run to a file you can open again on any computer (see *Saving a run*).
 
 ## The page
 
