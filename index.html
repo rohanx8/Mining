@@ -1343,10 +1343,11 @@ function runCore(asset, o) {
     rows = rows.filter((r) => r.year < o.closeFrom);
     if (!rows.some((r) => r.ore > 0)) rows.push({ year: o.closeFrom, ore: 0, grade: 0, closeHere: true });
   }
-  // Pausing: loss years go into care and maintenance (the fixed share of site costs continues) and their ore is mined later.
+  // Pausing: loss years go into care and maintenance (the fixed share of site costs continues) and their ore is mined later,
+  // with the sustaining capex scheduled for it (sustFrom); the year mining starts again pays the restart cost.
   if (o.pause && o.pause.size) {
     const moved = [];
-    rows = rows.map((r) => { if (o.pause.has(r.year) && r.ore > 0) { moved.push({ ...r, rampGap: 0 }); return { ...r, ore: 0, cmOre: r.ore, rampGap: 0 }; } return r; });
+    rows = rows.map((r) => { if (o.pause.has(r.year) && r.ore > 0) { moved.push({ ...r, rampGap: 0, sustFrom: r.sustFrom ?? r.year }); return { ...r, ore: 0, cmOre: r.ore, rampGap: 0 }; } return r; });
     let y = rows.length ? rows[rows.length - 1].year : MODEL.firstYear;
     for (const m of moved) rows.push({ ...m, year: ++y });
   }
@@ -1409,11 +1410,13 @@ function runCore(asset, o) {
     const corporate = oz * c.corporatePerOz;   // a producer's corporate cost per unit, as its AISC reports it
     const headOffice = c.corporateFixed && r.year <= endYear ? c.corporateFixed : 0;   // the company's head office: in the bridge to equity value, not in the project's cash flow
     const exploration = oz * c.explorationPerOz;
-    const other = oz * (c.otherPerUnit || 0);   // carbon, marketing and other costs per unit sold
+    const restart = c.restartCost > 0 && r.ore > 0 && i > 0 && rows[i - 1].cmOre > 0 ? c.restartCost : 0;   // starting again after a pause
+    const other = oz * (c.otherPerUnit || 0) + restart;   // carbon, marketing and other costs per unit sold, and a restart
     const ebitda = gross - streamCost - royalties - site - corporate - exploration - logistics - freight - other;
     // Capex by year: a sustaining figure for a producing year replaces the rate per unit; expansion is spent while the mine runs and
     // carries the Capex risk; committed development carries the Funding cost but not the Capex risk.
-    const sustaining = c.sustYear && c.sustYear[r.year] != null && r.ore > 0 ? c.sustYear[r.year] : c.sustainingPerT * milled * 1e6 + (c.sustainingPerUnit || 0) * oz;
+    const sy = r.sustFrom ?? r.year;   // a paused year's ore brings its scheduled sustaining capex with it
+    const sustaining = c.sustYear && c.sustYear[sy] != null && r.ore > 0 ? c.sustYear[sy] : c.sustainingPerT * milled * 1e6 + (c.sustainingPerUnit || 0) * oz;
     const growth = (c.growthCapex[r.year] || 0) + (c.expCapex && r.year <= endYear ? (c.expCapex[r.year] || 0) * (1 + P.capex) : 0);
     const development = ((c.devCapex[r.year] || 0) * (1 + P.capex) + ((c.devFixed && c.devFixed[r.year]) || 0)) * (1 + P.finCost);
     const capex = sustaining + growth + development;
@@ -1452,7 +1455,7 @@ function runCore(asset, o) {
     const fcf = ebitda - capex - tax - miningTax - dWC - closure;
     const ownerShare = asset.ownerShare * (1 - fiscalOn(r.year, M && M.stateFrom, P.stateProb) * dil);
     years.push({ year: r.year, ore: r.ore, milled, grade, recovery, ug: r.ug ?? null, wst: r.wst ?? null, oz, price, priceSold: sold, revenue, byproduct, streamOz: sOz, stream: streamCost, royaltyRate: royaltyShare, royalties,
-      site, corporate, headOffice, exploration, other, logistics, freight, ebitda, sustaining, growth, development, capex, depreciation, tax, miningTax, wc, dWC, closure, fcf, ownerShare });
+      site, corporate, headOffice, exploration, other, restart, logistics, freight, ebitda, sustaining, growth, development, capex, depreciation, tax, miningTax, wc, dWC, closure, fcf, ownerShare });
   });
   if (years.length) {
     const relYear = years[years.length - 1].year + 1;
@@ -1493,13 +1496,22 @@ function runCore(asset, o) {
 
 // An owner stops mining when it stops paying. If the cash margin (EBITDA less sustaining capex) turns negative and the
 // price deck never recovers, the mine closes for good; if it recovers, loss years are paused and their ore mined later.
+// A spell of loss years is paused only if what it saves beyond the fixed costs a stopped mine still pays is more than the
+// cost of starting again; a mine that must run is never paused, though one whose margin never recovers still closes.
 // The owner takes whichever path is worth more, so the option never lowers value. o.flex === false turns it off.
 function runModel(asset, o) {
   const r0 = runCore(asset, o);
   if (o.flex === false || o.closeFrom != null || o.pause) return r0;
   const margin = (y) => y.ebitda - y.sustaining;
+  const restart = (asset.resolved && asset.resolved.restartCost) || 0;
+  const worthIt = (ys) => {   // years each losing more than the fixed costs, by spell of consecutive years, kept where the spell saves more than a restart
+    const out = []; let run = []; let save = 0; const flush = () => { if (run.length && save > restart) out.push(...run); run = []; save = 0; };
+    for (const y of ys) { if (run.length && y.year !== run[run.length - 1] + 1) flush(); run.push(y.year); save -= margin(y) + y.site * MODEL.fixedShare; }
+    flush(); return new Set(out);
+  };
   if (o.flex === 'year') {   // a run of the range cannot see ahead: it pauses any year that would lose more than its fixed costs, and mines that ore at the end
-    const pause = new Set(r0.years.filter((y) => !y.release && y.ore > 0 && margin(y) + y.site * MODEL.fixedShare < 0).map((y) => y.year));
+    if (asset.mustRun) return r0;
+    const pause = worthIt(r0.years.filter((y) => !y.release && y.ore > 0 && margin(y) + y.site * MODEL.fixedShare < 0));
     if (!pause.size) return r0;
     const r1 = runCore(asset, { ...o, pause }); r1.flex = { closedFrom: null, paused: [...pause] }; return r1;
   }
@@ -1511,7 +1523,8 @@ function runModel(asset, o) {
     const r1 = runCore(asset, { ...o, closeFrom: t0 }); r1.flex = { closedFrom: t0, paused: [] };
     return r1.npvAttr > r0.npvAttr ? r1 : r0;
   }
-  const pause = new Set(loss.filter((y) => margin(y) + y.site * MODEL.fixedShare < 0).map((y) => y.year));   // pausing beats a loss bigger than the fixed costs
+  if (asset.mustRun) return r0;
+  const pause = worthIt(loss.filter((y) => margin(y) + y.site * MODEL.fixedShare < 0));   // pausing beats a loss bigger than the fixed costs and the restart
   if (!pause.size) return r0;
   const r1 = runCore(asset, { ...o, pause }); r1.flex = { closedFrom: null, paused: [...pause] };
   return r1.npvAttr > r0.npvAttr ? r1 : r0;
@@ -2503,12 +2516,12 @@ function depositAsset(d, id, opts = {}) {
     schedule: { kind: 'fixed', rows: D.rows },
     processing: { recovery: D.recovery / 100, concGrade: D.concGrade, payability: D.payability, realisation: 1 - D.realisation, tc: D.tc, rc: D.rc },
     resolved: { split: { mining: D.miningPerTOre, processing: D.processing, transport: D.oreHaulPerT, ga: D.ga }, mineOp: D.mineOp, mineUg: D.mineUg, sustainingPerT: 0, sustainingPerUnit: D.sustaining,
-      growthCapex: {}, devCapex: D.devCapex, devFixed: D.devFixed, expCapex: D.expCapex, sustYear: D.sustYear, corporatePerOz: 0, corporateFixed: D.corporateM * 1e6, rampFixed: D.rampFixed, explorationPerOz: 0, haulagePerT: 0, logisticsPerUnit: D.logisticsPerT * D.perUnit, otherPerUnit: D.otherPerT,
+      growthCapex: {}, devCapex: D.devCapex, devFixed: D.devFixed, expCapex: D.expCapex, sustYear: D.sustYear, corporatePerOz: 0, corporateFixed: D.corporateM * 1e6, rampFixed: D.rampFixed, restartCost: Math.max(0, d.restartM || 0) * 1e6, explorationPerOz: 0, haulagePerT: 0, logisticsPerUnit: D.logisticsPerT * D.perUnit, otherPerUnit: D.otherPerT,
       freightPerUnit: D.freight * D.perUnit, byproductPerUnit: D.byproduct, calibration: null },
     fiscal: { royalties: D.royalties, miningTaxes: D.miningTaxes, depletion: D.depletion, taxRate: D.tax, holidayYears: D.holidayYears, taxBase: Math.max(0, d.taxBaseM || 0) * 1e6, closure: D.closureM * 1e6,
       wc: { receivableDays: D.wcDays, inventoryDays: D.invDays, payableDays: D.payDays }, wcReleaseHorizon: null, lossCarryForward: true, openingLosses: (d.openingLosses || 0) * 1e6 },
     wht: (d.wht || 0) / 100,
-    stream: null, transaction: null, offtake: D.offtake,
+    stream: null, transaction: null, offtake: D.offtake, mustRun: !!d.mustRun,
     crp: { value: D.crp },
     dialDefaults: depositDialDefaults(d, D),
     derived: D,
@@ -3116,6 +3129,8 @@ const F = {
   wcDays: { label: 'Receivables', unit: 'days', type: 'num', help: 'Days of revenue until buyers pay. Blank: 30. Use 0 for none.' },
   invDays: { label: 'Inventory', unit: 'days', type: 'num', help: 'Days of site costs held as stores and product on hand. Blank: 30, or 0 when receivables are 0.' },
   payDays: { label: 'Payables', unit: 'days', type: 'num', help: 'Days of site costs until the mine pays its suppliers. Blank: 45, or 0 when receivables are 0.' },
+  mustRun: { label: 'Must run through loss years', type: 'bool', help: 'No (blank): a year that would lose more than the 40% of site costs a stopped mine still pays is paused if prices recover later, and its ore and scheduled sustaining capex move to the end of the mine life. Yes: the mine runs through losses, as contracts, an offtake or the licence may require. Either way a mine whose margin never recovers on the deck closes for good.' },
+  restartM: { label: 'Restart cost', unit: 'US$M', type: 'num', show: (d) => !d.mustRun, help: 'Paid in the year a paused mine starts again, or starts at all if its first year is paused: recommissioning, re-hiring and rebuilding stocks. A spell of loss years is paused only if what it saves beyond the fixed costs is more than this. Blank: 0, an assumption. Restarts vary widely: Core Lithium’s 2025 restart study for Finniss puts pre-production capital at A$175–200M (p4), but that includes a new underground mine.' },
   rampFixed: { label: 'Fixed costs in ramp-up', unit: '%', type: 'num', help: 'The share of site costs that stays the same however much ore goes through. In each ramp-up year (the first years below 95% of the rate the plan then reaches, at most three) it is charged on that rate’s tonnes, and the rest on the tonnes mined. Blank: 0, so every site cost moves with the tonnes. For comparison, the model keeps 40% of site costs through a stoppage.' },
   asAt: { label: 'Valuation date', type: 'date', help: 'Cash flows are discounted to this date and the model’s years run from it, each labelled by the year it ends in. Blank: 1 January 2026. Each model year takes a deck’s prices for the calendar days it covers, so a later date moves the price into each year; your own deck is already a price a year from this date. The Capex and schedule risk counts only the builds whose outcomes were public by the date. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026: a date before a deck was published gives it hindsight.' },
   decisionYears: { label: 'Years to construction', unit: 'yrs', type: 'num', step: 1, show: (d) => !hasCapexD(d), help: 'Whole years from the valuation date until construction starts. To start within a year, enter capex by year and set the first production in quarters.' },
@@ -3159,7 +3174,7 @@ const SECTIONS = [
     sum: (d, D) => (isAuD(d) ? `US$${num1(D.refining + D.otherPerT, 1)}/oz to refine and sell` : isCuD(d) ? `US$${num1(D.logisticsPerT + D.freight, 0)}/wmt to buyer · TC US$${num1(D.tc, 0)}` : `US$${num1(D.logisticsPerT + D.freight, 0)}/t to buyer`) },
   { id: 'fiscal', title: 'Fiscal', keys: ['juris', 'royalty', 'royaltyBase', 'tax', 'miningTax', 'privateRoyalty', 'openingLosses', 'taxBaseM'], sum: (d, D) => `${D.juris.label} · tax ${pct(D.tax, 0)}${D.holidayYears ? ` after a ${D.holidayYears}-year holiday` : ''}${D.miningTaxes.length ? ' + mining tax' : ''}${D.carry > 0 ? ` · carry ${pct(D.carry, 0)}` : ''}`,
     more: { title: 'Free carry and withholding tax', keys: ['freeCarry', 'wht'], sum: (d, D) => `${pct(D.carry, 0)} · ${num1(d.wht || 0, 0)}%` } },
-  { id: 'capital', title: 'Capital', keys: ['capex', 'CAPEX', 'firstProdIn', 'sustaining', 'closure', 'wcDays', 'invDays', 'payDays', 'decisionYears', 'buildYears', 'ramp', 'rampFixed'],
+  { id: 'capital', title: 'Capital', keys: ['capex', 'CAPEX', 'firstProdIn', 'sustaining', 'closure', 'wcDays', 'invDays', 'payDays', 'decisionYears', 'buildYears', 'ramp', 'rampFixed', 'mustRun', 'restartM'],
     sum: (d, D) => (D.hasCT ? `US$${num1(D.capexM, 0)}M by year · first production ${fpWhen(D.build + D.decision)}` : `US$${num1(D.capexM, 0)}M · first production ${yearLabel(D.firstProd)}`) },
   { id: 'price', title: 'Price and rate', keys: ['asAt', 'deck', 'MYDECK', 'lt', 'LTSOLVE', 'realisation', 'rateIn', 'ownership'], sum: () => { const g = deckAge(myDeck()); return `${asAtSet() ? `${asAtText()} · ` : ''}${myDeck().label}${g && g.flag ? ` (${g.flag.toLowerCase()})` : ''} · ${pct(state.rateBy.custom, 1)} real`; } },
   { id: 'deal', title: 'Company and deal', keys: ['buyer', 'stage', 'studyNpv', 'dealCcy', 'dealFx', 'sharePrice', 'sharesM', 'cashM', 'debtM', 'otherM', 'corporate'],
@@ -3193,7 +3208,7 @@ function blankValue(key, d, D, t) {
   const m = { capex: Math.round(D.capexTypical), rate: num1(D.rate), planMt: num1(D.planMt, 1), planGrade: num1(D.planGrade), inferredShare: num1(D.inferredShare * 100, 0), ugShare: 30,
     dealFx: num1(FX_DEFAULT[CCY_SYM[d.dealCcy] ? d.dealCcy : 'USD'], 4), concGrade: 6, freight: '', studyNpv: '',
     miningTax: (J.miningTaxes || []).length ? (J.miningTaxes[0].rate != null ? num1(J.miningTaxes[0].rate * 100, 1) : 'preset') : 0, fundDebtPct: FUND_DEBT, raiseDiscPct: RAISE_DISC, sharePrice: '', sharesM: '', offtakeShare: 0, offtakeYears: OFFTAKE_YEARS, offtakePrice: 'enter', offtakeCap: '', partnerM: 0, partnerPremium: 0, debtRate: DEBT_RATE, debtYears: DEBT_YEARS, dscrMin: DSCR_MIN,
-    decisionYears: D.decision, firstProdIn: D.build, taxBaseM: 0, wcDays: 30, invDays: num1(D.invDays, 0), payDays: num1(D.payDays, 0), rampFixed: 0, royalty: num1(sum(J.royalties || [], (r) => r.rate) * 100, 2), tax: num1(D.tax * 100, 1), freeCarry: num1((J.carry || 0) * 100, 0) };
+    decisionYears: D.decision, firstProdIn: D.build, taxBaseM: 0, wcDays: 30, invDays: num1(D.invDays, 0), payDays: num1(D.payDays, 0), rampFixed: 0, restartM: 0, royalty: num1(sum(J.royalties || [], (r) => r.rate) * 100, 2), tax: num1(D.tax * 100, 1), freeCarry: num1((J.carry || 0) * 100, 0) };
   return key in m ? m[key] : 0;
 }
 
@@ -3816,11 +3831,11 @@ const KEY_N = 12;
 let sens10 = null;   // each input ±10% on its own, worked out once a redraw for the card and the DCF tab's chart
 const sensNow = () => sens10 || (sens10 = inputSens(0.1));
 const sameIn = (x, y) => (x == null && y == null) || (typeof x === 'number' && typeof y === 'number' ? Math.abs(x - y) < 1e-9 : JSON.stringify(x) === JSON.stringify(y));
-const SEL_BLANK = { buyer: 'junior', offtakeTerms: 'floor' };   // what a blank choice shows
+const SEL_BLANK = { buyer: 'junior', offtakeTerms: 'floor', mustRun: false };   // what a blank choice shows
 const unitOf = (key, d) => { const u = (F[key] || {}).unit; return (typeof u === 'function' ? u(d) : u) || ''; };
 // An input's figure as text, with its unit.
 function inText(key, v, d) {
-  const f = F[key] || {}; if (v == null && SEL_BLANK[key]) v = SEL_BLANK[key];
+  const f = F[key] || {}; if (v == null && SEL_BLANK[key] != null) v = SEL_BLANK[key];
   if (f.type === 'date') return dateText(asAtOk(v) ? Date.parse(`${v}T00:00:00Z`) : MODEL.valuationUTC);
   if (v == null || v === '') return 'blank';
   if (f.type === 'pct') return `${num1(v * 100, 2)}%`;
@@ -5246,7 +5261,7 @@ function mcFinish(job) {
     R.off = { n, with: { p10: q(sub, 0.1), mean: sum(Array.from(sub)) / n }, without: { p10: W.p[10], mean: W.mean }, debtWith: R.debt, debtWithout: W.debt }; }
   job.res = R;
   if (R.n === MC.runs) {
-    MC_DONE.delete(job.key); MC_DONE.set(job.key, { key: job.key, ctl: job.ctl, res: R, s: { done: R.n, runs: R.n, step: () => true, result: () => R }, s0: null });
+    MC_DONE.delete(job.key); MC_DONE.set(job.key, { key: job.key, ctl: job.ctl, res: R, s: { done: R.n, runs: R.n, seed: job.s.seed, plan: job.s.plan, pp: job.s.pp, step: () => true, result: () => R }, s0: null });   // the runner's fields, without its runs
     while (MC_DONE.size > MC_DONE_MAX) MC_DONE.delete(MC_DONE.keys().next().value);
   }
 }
@@ -6209,7 +6224,16 @@ function cashHTML(a, an) {
   const line = `Owner’s cash, ${C.risked ? 'risked' : 'unrisked'}: ${C.low < 0 ? `<span>peak funding <b>${money(-C.low)}</b>${C.lowYear ? ` (${yearLabel(C.lowYear)})` : ''}</span> · ` : ''}<span>payback <b>${C.pay ? yearLabel(C.pay) : 'not reached'}</b></span> · <span>total <b>${money(C.total)}</b></span>`;
   return `<details class="panel c-panel c-cash" id="cash" data-open-id="sec-cash" aria-labelledby="cash-t" ${state.open.has('sec-cash') ? 'open' : ''}><summary id="sum-cash"><span class="c-sum-h"><h2 id="cash-t">Annual cash flow</h2><span class="c-sum-l">${line}</span></span>${xpBtn('cash', 'the cash flow chart and table')}</summary>
     <fieldset class="seg"><legend class="sr-only">Which case</legend>${mode('risk', 'Risked')}${mode('base', 'Unrisked')}</fieldset>
-    ${basisLine()}<div class="chart" id="cash-chart"></div>${cashTable(a, state.tableMode === 'risk' ? an.risk : an.base)}</details>`;
+    ${basisLine()}<div class="chart" id="cash-chart"></div>${cashTable(a, state.tableMode === 'risk' ? an.risk : an.base)}${flexNote(a, state.tableMode === 'risk' ? an.risk : an.base)}</details>`;
+}
+// What the owner's option to pause or close did in this run, in words, under the cash table.
+function flexNote(a, r) {
+  const fx = r && r.flex; const must = a.mustRun ? ' It must run through loss years, so it never pauses.' : '';
+  if (!fx) return must ? `<p class="small muted c-flex-n">${must.trim()}</p>` : '';
+  if (fx.closedFrom != null) return `<p class="small muted c-flex-n">Closes for good from ${yearLabel(fx.closedFrom)}: its cash margin turns negative and never recovers on this deck, so the rest of the ore stays in the ground.${must}</p>`;
+  const ys = fx.paused.slice().sort((p, q) => p - q); const rs = r.years.filter((y) => y.restart > 0);
+  const moved = r.years.filter((y) => y.ore > 0 && !y.release).slice(-ys.length).map((y) => y.year);
+  return `<p class="small muted c-flex-n">Pauses in ${andList(ys.map(yearLabel))}: ${ys.length === 1 ? 'that year' : 'each'} would lose more than the ${pct(MODEL.fixedShare, 0)} of site costs a stopped mine still pays, so ${ys.length === 1 ? 'its' : 'their'} ore and scheduled sustaining capex move to ${andList(moved.map(yearLabel))}${rs.length ? `, and starting again costs ${money(sum(rs, (y) => y.restart))} (${andList(rs.map((y) => yearLabel(y.year)))}, in Other costs)` : ', with no restart cost'}. Set <b>Must run through loss years</b> or a <b>Restart cost</b> under Capital to change this.</p>`;
 }
 
 function pendingHTML(an) {
@@ -7161,6 +7185,36 @@ function runChecks() {
     const withFlex = runModel(CL, low); const noFlex = runModel(CL, { ...low, flex: false });
     add('A mine that loses cash closes rather than mining at a loss', bestM(CL, 0) < 0 && withFlex.npvAttr >= noFlex.npvAttr && !!withFlex.flex,
       `At ${fmtPrice(pLoss)} (half the price at which its best year breaks even${noBy ? '; by-product credit off, as it pays the running costs alone' : ''}): ${money(withFlex.npvAttr)} with the option to close (${withFlex.flex ? 'closes ' + withFlex.flex.closedFrom : 'no stop'}), ${money(noFlex.npvAttr)} without`);
+    {
+      // The first year of production sells at no price and the deck's own prices follow, so that year loses more than the
+      // fixed costs and prices recover: pausing it is on the table.
+      const r0 = runCore(CL, { ...ctlC, enabled: new Set() }); const prodY = r0.years.filter((y) => !y.release && y.ore > 0);
+      const y0 = prodY.length ? prodY[0].year : null; const prices = {};
+      for (const y of r0.years) if (!y.release) prices[y.year] = y.price;
+      if (y0 != null) prices[y0] = 0;
+      const o0 = { ...ctlC, enabled: new Set(), deck: { ...ctlC.deck, byProdYear: null, prices, flat: prodY.length ? prodY[prodY.length - 1].price : 0 } };
+      const z = runCore(CL, o0).years.find((y) => y.year === y0); const save = z ? -(z.ebitda - z.sustaining + z.site * MODEL.fixedShare) : 0;
+      const withR = (m) => ({ ...CL, resolved: { ...CL.resolved, restartCost: m } }); const R = save / 2;
+      // what a pause does: the year's ore and its scheduled sustaining capex move to the end, and starting again is an other cost
+      const f = runCore(withR(R), { ...o0, pause: new Set([y0]) }); const fz = f.years.find((y) => y.year === y0);
+      const back = f.years.find((y) => y.restart > 0); const fl = f.years.filter((y) => !y.release && y.ore > 0).slice(-1)[0];
+      const sy = CL.resolved.sustYear && CL.resolved.sustYear[y0] != null ? CL.resolved.sustYear[y0] : null;
+      const mech = !!fz && fz.ore === 0 && fz.sustaining === 0 && !!back && back.year === y0 + 1 && Math.abs(back.restart - R) < 1 && back.other >= back.restart
+        && (sy == null || (!!fl && Math.abs(fl.sustaining - sy) < 1));
+      // the owner's choice: the option never lowers value, a dearer restart never raises it, and a restart dearer than the
+      // saving, or a mine that must run, means no pause; closing for good is still open to a mine that must run
+      const none = runModel(CL, { ...o0, flex: false }).npvAttr; const p0 = runModel(CL, o0); const pR = runModel(withR(R), o0);
+      const pB = runModel(withR(save * 2), o0); const pM = runModel({ ...CL, mustRun: true }, o0);
+      const yr0 = runModel(CL, { ...o0, flex: 'year' }); const yrB = runModel(withR(save * 2), { ...o0, flex: 'year' }); const yrM = runModel({ ...CL, mustRun: true }, { ...o0, flex: 'year' });
+      const paused = (r) => !!(r.flex && r.flex.paused.includes(y0)); const closeM = runModel({ ...CL, mustRun: true }, low).npvAttr;
+      const choice = p0.npvAttr >= none - 1 && pR.npvAttr >= none - 1 && pR.npvAttr <= p0.npvAttr + 1 && !pB.flex && Math.abs(pB.npvAttr - none) < 1
+        && !pM.flex && Math.abs(pM.npvAttr - none) < 1 && paused(yr0) && !yrB.flex && !yrM.flex && Math.abs(closeM - withFlex.npvAttr) < 1;
+      const note = /Pauses in/.test(flexNote(withR(R), { ...f, flex: { closedFrom: null, paused: [y0] } })) && /starting again costs/.test(flexNote(withR(R), { ...f, flex: { closedFrom: null, paused: [y0] } }))
+        && (!paused(p0) || /no restart cost/.test(flexNote(CL, p0))) && /never pauses/.test(flexNote({ ...CL, mustRun: true }, pM));
+      add('A year that loses more than the fixed costs pauses only if that saves more than a restart costs; its ore and scheduled sustaining capex move to the end, and a mine that must run never pauses but can still close',
+        y0 != null && save > 0 && mech && choice && note,
+        y0 == null ? 'no production' : `${yearLabel(y0)} at no price saves ${money(save)} beyond the fixed costs. A forced pause with a ${money(R)} restart: ${mech ? 'ore and sustaining move to ' + (fl ? yearLabel(fl.year) : '—') + ', restart paid in ' + (back ? yearLabel(back.year) : '—') : 'mechanics wrong'}. The owner: no restart cost ${paused(p0) ? 'pauses' : 'runs'} (${money(p0.npvAttr)} against ${money(none)} running), a ${money(R)} restart ${paused(pR) ? 'pauses' : 'runs'} (${money(pR.npvAttr)}), ${money(save * 2)} runs${pB.flex ? ' NOT' : ''}; must run ${pM.flex ? 'pauses' : 'runs'}; the range's runs ${paused(yr0) ? 'pause' : 'run'} with no restart cost and ${yrB.flex ? 'pause' : 'run'} with ${money(save * 2)}; at ${fmtPrice(pLoss)} a mine that must run is worth ${money(closeM)}, as with the option to close`);
+    }
     add('After risks ≤ before risks', anC.risk.npvAttr <= anC.base.npvAttr + 1, `${money(anC.risk.npvAttr)} ≤ ${money(anC.base.npvAttr)}`);
     const pc = sensSeries('in:price').pts; const mono = pc.every((q, i) => i === 0 || (q.r >= pc[i - 1].r - 1 && q.b >= pc[i - 1].b - 1));
     add('Value rises with the price', mono, `${money(pc[0].r)} at −50% to ${money(pc[pc.length - 1].r)} at +50%`);
