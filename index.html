@@ -114,6 +114,10 @@ select.c-start { flex: none; min-height: 36px; padding: 4px 8px; border: 1px sol
 .c-ctl { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 8px; margin-left: auto; }
 .c-ctl label { display: grid; gap: 1px; min-width: 0; }
 .c-ctl-k { font-size: 11.5px; font-weight: 650; color: var(--muted); }
+.c-ctl-w { margin-left: 3px; color: var(--bad-ink); }
+select.c-pick.c-pick-w { border-color: var(--bad-ink); background: var(--bad-bg); }
+select.c-pick.c-pick-w option { background: var(--surface); }
+.c-dk-old { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--bad-bg); color: var(--bad-ink); font-size: 11.5px; font-weight: 650; line-height: 1.5; }
 select.c-pick { min-height: 34px; max-width: 100%; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 650; cursor: pointer; }
 .c-vb-exp { gap: 6px; min-height: 34px; }
 .c-vb-exp::after { content: ""; flex: none; width: 5px; height: 5px; margin: 0 1px 3px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s ease; }   /* a menu: its arrow, as on the pickers beside it */
@@ -919,26 +923,27 @@ const MODEL = {
 };
 
 const PRICE_DECKS = {
-  req:       { id: 'req', label: 'Forecast', prices: { 2026: 4613, 2027: 4471, 2028: 4252, 2029: 4077, 2030: 3846, 2031: 3760 }, flat: 3760, desc: 'REQ Sep 2026 real forecast: US$4,613/oz (2026) falling to US$3,760/oz (2031), then flat', source: 'Department of Industry, Science and Resources, Resources and Energy Quarterly, Sep 2026, Table 9.1 (real 2026 US$); flat after 2031 is an assumption', url: 'https://www.industry.gov.au/publications/resources-and-energy-quarterly', flag: 'sourced' },
-  spot:      { id: 'spot', label: 'Spot', prices: {}, flat: 3700, desc: 'US$3,700/oz flat', source: 'Trading Economics, gold spot about US$3,692 on 19 Nov 2026, rounded', url: 'https://tradingeconomics.com/commodity/gold', flag: 'sourced' },
-  consensus: { id: 'consensus', label: 'Consensus', prices: { 2026: 4150, 2027: 4650, 2028: 4500, 2029: 4500, 2030: 4500 }, flat: 4500, desc: 'US$4,150 (2026), 4,650 (2027), then 4,500 flat', source: 'Goldman Sachs end-2026 and end-2027 forecasts (5 and 14 Nov 2026) via Golden Ark Reserve; US$4,500 from 2028 is an assumption', url: 'https://goldenarkreserve.com/insights/gold-price-forecast-november-2026/', flag: 'assumption' },
-  downside:  { id: 'downside', label: 'Downside', prices: {}, flat: 3000, desc: 'US$3,000/oz flat', source: 'Downside deck set in the build brief', url: '', flag: 'assumption' }
+  req:       { id: 'req', label: 'Forecast', asOf: '2026-09', kind: 'forecast', prices: { 2026: 4613, 2027: 4471, 2028: 4252, 2029: 4077, 2030: 3846, 2031: 3760 }, flat: 3760, desc: 'REQ Sep 2026 real forecast: US$4,613/oz (2026) falling to US$3,760/oz (2031), then flat', source: 'Department of Industry, Science and Resources, Resources and Energy Quarterly, Sep 2026, Table 9.1 (real 2026 US$); flat after 2031 is an assumption', url: 'https://www.industry.gov.au/publications/resources-and-energy-quarterly', flag: 'sourced' },
+  spot:      { id: 'spot', label: 'Spot', asOf: '2026-11-19', kind: 'spot', prices: {}, flat: 3700, desc: 'US$3,700/oz flat', source: 'Trading Economics, gold spot about US$3,692 on 19 Nov 2026, rounded', url: 'https://tradingeconomics.com/commodity/gold', flag: 'sourced' },
+  consensus: { id: 'consensus', label: 'Consensus', asOf: '2026-11-14', kind: 'forecast', prices: { 2026: 4150, 2027: 4650, 2028: 4500, 2029: 4500, 2030: 4500 }, flat: 4500, desc: 'US$4,150 (2026), 4,650 (2027), then 4,500 flat', source: 'Goldman Sachs end-2026 and end-2027 forecasts (5 and 14 Nov 2026) via Golden Ark Reserve; US$4,500 from 2028 is an assumption', url: 'https://goldenarkreserve.com/insights/gold-price-forecast-november-2026/', flag: 'assumption' },
+  downside:  { id: 'downside', label: 'Downside', kind: 'scenario', prices: {}, flat: 3000, desc: 'US$3,000/oz flat', source: 'Downside deck set in the build brief', url: '', flag: 'assumption' }
 };
 
+// asOf: when a deck's prices were set (a day, or a month); kind: spot, forecast or scenario, for its staleness (deckAge).
 // Spodumene concentrate, SC6 (6% Li2O), US$/t, CIF China basis unless stated.
 const LITHIUM_DECKS = {
-  req:      { id: 'req', label: 'Forecast', prices: { 2026: 2411, 2027: 2287, 2028: 2100, 2029: 1813, 2030: 1615, 2031: 1498 }, flat: 1498, desc: 'REQ Sep 2026 real forecast: US$2,411/t (2026) falling to US$1,498/t (2031), then flat', source: 'Department of Industry, Science and Resources, Resources and Energy Quarterly, Sep 2026, Table 14.1 (real 2026 US$); flat after 2031 is an assumption', url: 'https://www.industry.gov.au/publications/resources-and-energy-quarterly', flag: 'sourced' },
-  spot:     { id: 'spot', label: 'Spot', prices: {}, flat: 2105, desc: 'US$2,105/t SC6 flat', source: 'Fastmarkets spodumene min 6% Li2O CIF China, Jul–Sep 2026 trading-day average, as reported by Liontown (29 Oct 2026, p2)', url: '', flag: 'sourced' },
-  study:    { id: 'study', label: 'PLS study', prices: {}, flat: 1620, desc: 'US$1,620/t SC6 flat', source: 'Long-term price in PLS’s P2000 feasibility study (PLS quarterly report, 28 Oct 2026, p3)', url: '', flag: 'sourced' },
-  downside: { id: 'downside', label: 'Downside', prices: {}, flat: 817, desc: 'US$817/t SC6 flat, the 2025 average in real terms', source: 'REQ Sep 2026, Table 14.1: 2025 average, real 2026 US$ (the last trough)', url: '', flag: 'sourced' }
+  req:      { id: 'req', label: 'Forecast', asOf: '2026-09', kind: 'forecast', prices: { 2026: 2411, 2027: 2287, 2028: 2100, 2029: 1813, 2030: 1615, 2031: 1498 }, flat: 1498, desc: 'REQ Sep 2026 real forecast: US$2,411/t (2026) falling to US$1,498/t (2031), then flat', source: 'Department of Industry, Science and Resources, Resources and Energy Quarterly, Sep 2026, Table 14.1 (real 2026 US$); flat after 2031 is an assumption', url: 'https://www.industry.gov.au/publications/resources-and-energy-quarterly', flag: 'sourced' },
+  spot:     { id: 'spot', label: 'Spot', asOf: '2026-09-30', asOfNote: 'the Jul–Sep 2026 average', kind: 'spot', prices: {}, flat: 2105, desc: 'US$2,105/t SC6 flat', source: 'Fastmarkets spodumene min 6% Li2O CIF China, Jul–Sep 2026 trading-day average, as reported by Liontown (29 Oct 2026, p2)', url: '', flag: 'sourced' },
+  study:    { id: 'study', label: 'PLS study', asOf: '2026-10-28', kind: 'scenario', prices: {}, flat: 1620, desc: 'US$1,620/t SC6 flat', source: 'Long-term price in PLS’s P2000 feasibility study (PLS quarterly report, 28 Oct 2026, p3)', url: '', flag: 'sourced' },
+  downside: { id: 'downside', label: 'Downside', asOf: '2026-09', kind: 'scenario', prices: {}, flat: 817, desc: 'US$817/t SC6 flat, the 2025 average in real terms', source: 'REQ Sep 2026, Table 14.1: 2025 average, real 2026 US$ (the last trough)', url: '', flag: 'sourced' }
 };
 const LB_PER_T = 2204.62262;   // pounds in a metric tonne
 // Copper, US$/lb, real 2026 US$.
 const lb = (perT) => perT / LB_PER_T;
 const COPPER_DECKS = {
-  req:      { id: 'req', label: 'Forecast', prices: { 2026: lb(13466), 2027: lb(13291), 2028: lb(12718), 2029: lb(12156), 2030: lb(11821), 2031: lb(11604) }, flat: lb(11604), desc: 'REQ Sep 2026 real forecast: US$6.11/lb (2026) falling to US$5.26/lb (2031), then flat', source: 'Department of Industry, Science and Resources, Resources and Energy Quarterly, Sep 2026, Table 11.1, p106 (LME, real 2026 US$: US$13,466/t falling to US$11,604/t); flat after 2031 is an assumption', url: 'https://www.industry.gov.au/publications/resources-and-energy-quarterly', flag: 'sourced' },
-  longterm: { id: 'longterm', label: 'Long term', prices: {}, flat: lb(11604), desc: 'US$5.26/lb flat, the REQ’s 2031 price', source: 'REQ Sep 2026, Table 11.1, p106: 2031, real 2026 US$ (US$11,604/t)', url: '', flag: 'sourced' },
-  downside: { id: 'downside', label: 'Downside', prices: {}, flat: lb(10106), desc: 'US$4.58/lb flat, the 2025 average in real terms', source: 'REQ Sep 2026, Table 11.1, p106: 2025 average, real 2026 US$ (US$10,106/t)', url: '', flag: 'sourced' }
+  req:      { id: 'req', label: 'Forecast', asOf: '2026-09', kind: 'forecast', prices: { 2026: lb(13466), 2027: lb(13291), 2028: lb(12718), 2029: lb(12156), 2030: lb(11821), 2031: lb(11604) }, flat: lb(11604), desc: 'REQ Sep 2026 real forecast: US$6.11/lb (2026) falling to US$5.26/lb (2031), then flat', source: 'Department of Industry, Science and Resources, Resources and Energy Quarterly, Sep 2026, Table 11.1, p106 (LME, real 2026 US$: US$13,466/t falling to US$11,604/t); flat after 2031 is an assumption', url: 'https://www.industry.gov.au/publications/resources-and-energy-quarterly', flag: 'sourced' },
+  longterm: { id: 'longterm', label: 'Long term', asOf: '2026-09', kind: 'forecast', prices: {}, flat: lb(11604), desc: 'US$5.26/lb flat, the REQ’s 2031 price', source: 'REQ Sep 2026, Table 11.1, p106: 2031, real 2026 US$ (US$11,604/t)', url: '', flag: 'sourced' },
+  downside: { id: 'downside', label: 'Downside', asOf: '2026-09', kind: 'scenario', prices: {}, flat: lb(10106), desc: 'US$4.58/lb flat, the 2025 average in real terms', source: 'REQ Sep 2026, Table 11.1, p106: 2025 average, real 2026 US$ (US$10,106/t)', url: '', flag: 'sourced' }
 };
 const DECKS = { gold: PRICE_DECKS, spodumene: LITHIUM_DECKS, copper: COPPER_DECKS };
 const UNITS = {
@@ -2841,6 +2846,29 @@ const asAtText = (long) => dateText(asAtUTC(), long);
 const yearEndText = () => { const d = new Date(asAtUTC() - 86400000); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`; };   // the day before the date comes round
 const yearOff = () => { const d = new Date(asAtUTC()); return d.getUTCFullYear() + (d.getUTCMonth() === 0 && d.getUTCDate() === 1 ? 0 : 1) - MODEL.firstYear; };
 const yearLabel = (y) => y + yearOff();
+// A deck's date: asOf is a day, or a month counted from its last day. A spot deck goes stale 30 days on, a forecast 120 days on
+// (a quarterly forecast and the lag to its next edition); a scenario deck does not. Its age runs to the valuation date if you set
+// one, else to today. A deck dated after a valuation date you set knows prices that were not yet public: hindsight in a backtest.
+const DECK_STALE_DAYS = { spot: 30, forecast: 120 };
+const isoDay = (s) => (typeof s !== 'string' ? NaN : /^\d{4}-\d{2}$/.test(s) ? Date.UTC(+s.slice(0, 4), +s.slice(5, 7), 0) : /^\d{4}-\d{2}-\d{2}$/.test(s) ? Date.parse(`${s}T00:00:00Z`) : NaN);
+const todayUTC = () => { const t = new Date(); return Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()); };   // the viewer's own date
+const ageText = (days) => (days < 91 ? `${days} day${days === 1 ? '' : 's'}` : days < 730 ? `${Math.round(days / 30.4375)} months` : `${(days / 365.25).toFixed(1)} years`);
+function deckAge(dk) {
+  const at = dk ? isoDay(dk.asOf) : NaN; if (!isFinite(at)) return null;
+  const set = asAtSet(); const ref = set ? asAtUTC() : todayUTC(); const days = Math.round((ref - at) / 86400000); const lim = DECK_STALE_DAYS[dk.kind];
+  const date = /^\d{4}-\d{2}$/.test(dk.asOf) ? `${MONTHS[+dk.asOf.slice(5, 7) - 1]} ${dk.asOf.slice(0, 4)}` : dateText(at);
+  const hindsight = set && at > ref; const stale = !hindsight && lim != null && days > lim;
+  return { date, days, ref, set, lim, hindsight, stale, flag: hindsight ? 'After the date' : stale ? 'Stale' : '' };
+}
+const deckDated = (dk) => { const g = deckAge(dk); return `${deckName(dk)}${g ? ` (${g.date})` : ''}`; };   // "Spot deck (30 Sep 2026)"
+function deckWarnText(dk, g = deckAge(dk)) {
+  if (!g || !g.flag) return '';
+  const when = `${g.date}${dk.asOfNote ? `, ${dk.asOfNote}` : ''}`;
+  if (g.hindsight) return `The ${deckName(dk)} is dated ${when}, after the valuation date of ${asAtText()}: it knows prices that were not yet public. For a backtest, type the prices of the day as your own deck.`;
+  return `The ${deckName(dk)} is dated ${when}: ${ageText(g.days)} old ${g.set ? `at the valuation date of ${asAtText()}` : `today, ${dateText(g.ref)}`}, past the ${g.lim} days a ${dk.kind} deck is kept. ${dk.kind === 'spot' ? 'Spot will have moved since' : 'A newer forecast may be out'}: type today’s prices as your own deck to use them.`;
+}
+// The deck's line in the exports: its description and date, and a warning if it has one.
+const deckDescDated = (dk) => { const g = deckAge(dk); return g ? `${dk.desc}; prices as at ${g.date}${g.hindsight ? ', after the valuation date' : g.stale ? `, ${ageText(g.days)} old (stale)` : ''}` : dk.desc; };
 // Your own deck: a price for each year from the valuation date, up to 30 years. A blank year takes the year before (blanks at the
 // start, the first price); after the last year, the long-term price if you set one, else the last year's price.
 const MYDECK_MAX = 30;
@@ -3133,7 +3161,7 @@ const SECTIONS = [
     more: { title: 'Free carry and withholding tax', keys: ['freeCarry', 'wht'], sum: (d, D) => `${pct(D.carry, 0)} · ${num1(d.wht || 0, 0)}%` } },
   { id: 'capital', title: 'Capital', keys: ['capex', 'CAPEX', 'firstProdIn', 'sustaining', 'closure', 'wcDays', 'invDays', 'payDays', 'decisionYears', 'buildYears', 'ramp', 'rampFixed'],
     sum: (d, D) => (D.hasCT ? `US$${num1(D.capexM, 0)}M by year · first production ${fpWhen(D.build + D.decision)}` : `US$${num1(D.capexM, 0)}M · first production ${yearLabel(D.firstProd)}`) },
-  { id: 'price', title: 'Price and rate', keys: ['asAt', 'deck', 'MYDECK', 'lt', 'LTSOLVE', 'realisation', 'rateIn', 'ownership'], sum: () => `${asAtSet() ? `${asAtText()} · ` : ''}${myDeck().label} · ${pct(state.rateBy.custom, 1)} real` },
+  { id: 'price', title: 'Price and rate', keys: ['asAt', 'deck', 'MYDECK', 'lt', 'LTSOLVE', 'realisation', 'rateIn', 'ownership'], sum: () => { const g = deckAge(myDeck()); return `${asAtSet() ? `${asAtText()} · ` : ''}${myDeck().label}${g && g.flag ? ` (${g.flag.toLowerCase()})` : ''} · ${pct(state.rateBy.custom, 1)} real`; } },
   { id: 'deal', title: 'Company and deal', keys: ['buyer', 'stage', 'studyNpv', 'dealCcy', 'dealFx', 'sharePrice', 'sharesM', 'cashM', 'debtM', 'otherM', 'corporate'],
     sum: (d) => { const k = dealInputs(d); return `${d.buyer === 'buyer' ? 'Funded buyer · ' : ''}${k.price > 0 && k.shares > 0 ? `${k.sym}${num1(k.price, 3)}, ${num1(k.shares, 0)}M shares` : 'no share price'}`; } },
   { id: 'offtake', title: 'Offtake', keys: ['offtakeShare', 'offtakeYears', 'offtakeTerms', 'offtakePrice', 'offtakeCap'],
@@ -3173,7 +3201,7 @@ function fieldInfo(key, f, d, t, v) {
   const parts = [];
   if (f.help) parts.push(`<p>${esc(f.help)}</p>`);
   if (key === 'juris') { const J = jurisOf(d.juris, comOf(d)); if (J.note) parts.push(`<p>${esc(J.note)}</p>`); if (J.laws) parts.push(`<p><b>The law:</b> ${srcLinks({ src: J.laws })}</p>`); }
-  if (key === 'deck') parts.push(`<p>${Object.values(myDecks()).map((k) => `<b>${esc(k.label)}:</b> ${esc(k.desc)}`).join('<br>')}</p>`);
+  if (key === 'deck') parts.push(`<p>${Object.values(myDecks()).map((k) => { const g = deckAge(k); return `<b>${esc(k.label)}</b>${g ? ` (${esc(g.date)})` : ''}: ${esc(k.desc)}`; }).join('<br>')}</p><p>A spot deck goes stale after ${DECK_STALE_DAYS.spot} days, a forecast after ${DECK_STALE_DAYS.forecast}, counted to the valuation date if you set one, else to today.</p>`);
   if (key === 'capex' && typical('capex_per_annual_t_ore')) { const c = typical('capex_per_annual_t_ore'); parts.push(`<p><b>Typical:</b> US$${num1(c.median, 1)} per tonne of yearly ore capacity (${c.n} studies, ${num1(c.low, 0)}–${num1(c.high, 0)}). Remote greenfield sites sit at the top.</p><p><button type="button" class="link-btn" data-dep-src="capex">Sources</button></p>`); }
   if (t) parts.push(`<p><b>Typical:</b> ${num1(t.median, dpFor(t.median))} ${esc(t.unit)} (${t.n} ${t.n === 1 ? 'study' : 'studies'}${t.n > 1 ? `, ${num1(t.low)}–${num1(t.high)}` : ''}). Leave blank to use it.</p>
     <p>${v != null && Math.abs(v - t.median) > 1e-9 ? `<button type="button" class="link-btn" data-dep-typ="${key}">Use typical</button> · ` : ''}<button type="button" class="link-btn" data-dep-src="${key}">Sources</button></p>`);
@@ -3213,10 +3241,14 @@ function fieldRow(key, d, D) {
   if (key === 'LEGS') return legsRow(d, D);
   const f = F[key]; if (!f || (f.show && !f.show(d))) return '';
   const { control, unit, t, v } = fieldControl(key, d, D);
-  const note = key === 'rampFixed' ? rampNote() : key === 'asAt' && asAtSet() ? `<p class="c-warn c-f-note">Years now run to ${esc(yearEndText())}, the first ${yearLabel(MODEL.firstYear)}. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026: ${state.deckBy.custom === 'mydeck' ? 'your deck is in use; enter' : 'use your own deck below, and enter'} the study’s costs and the exchange rate of the day. Capex and schedule risk counts the ${buildQ().r.n} build${buildQ().r.n === 1 ? '' : 's'} with a final cost public by then.</p>` : '';
+  const note = key === 'rampFixed' ? rampNote() : key === 'deck' ? deckNote() : key === 'asAt' && asAtSet() ? `<p class="c-warn c-f-note">Years now run to ${esc(yearEndText())}, the first ${yearLabel(MODEL.firstYear)}. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026: ${state.deckBy.custom === 'mydeck' ? 'your deck is in use; enter' : 'use your own deck below, and enter'} the study’s costs and the exchange rate of the day. Capex and schedule risk counts the ${buildQ().r.n} build${buildQ().r.n === 1 ? '' : 's'} with a final cost public by then.</p>` : '';
   return `<div class="c-f" id="row-${key}"><div class="c-fl"><label for="dep-${key}">${esc(f.label)}</label>${fieldInfo(key, f, d, t, v)}</div><div class="c-in">${control}${unit}</div>${note}</div>`;
 }
 
+function deckNote(dk = myDeck()) {
+  const g = deckAge(dk); if (!g) return '';
+  return g.flag ? `<p class="c-warn c-f-note">${esc(deckWarnText(dk, g))}</p>` : `<p class="small muted c-f-note">${esc(deckName(dk))}: prices as at ${esc(g.date)}${dk.asOfNote ? `, ${esc(dk.asOfNote)}` : ''}.</p>`;
+}
 function resourceRow(d) {
   const gu = CP[comOf(d)].grade;
   const cell = (k, part, lbl) => `<td><input id="dep-${k}-${part}" data-dep="${k}.${part}" data-type="num" type="number" step="any" min="0" inputmode="decimal" value="${getPath(d, `${k}.${part}`) || ''}" aria-label="${lbl}"></td>`;
@@ -4049,7 +4081,7 @@ function basisText() {
   const a = assetById('custom'); const an = ANALYSIS.custom; const r = state.rateBy.custom; const cn = caseNow();
   const risked = an && !an.pending && an.risk.rate - r > 5e-5 ? `; ${pct(an.risk.rate, 1)} risked, with the country premium` : '';
   const kase = cn.id === '' ? 'base case' : `${cn.id === '~' ? 'unsaved case' : `case ${cn.name}`} (${caseMoves(state.whatIf)})`;
-  return `${deckName(myDeck())} · ${pct(r, 1)} real, ${nominalText(r)}${risked} · ${kase} · ${num1(a.ownerShare * 100, 1)}% owner’s share · ${asAtText()}, real US$`;
+  return `${deckDated(myDeck())} · ${pct(r, 1)} real, ${nominalText(r)}${risked} · ${kase} · ${num1(a.ownerShare * 100, 1)}% owner’s share · ${asAtText()}, real US$`;
 }
 const basisLine = () => `<p class="c-basis">${esc(basisText())}</p>`;
 // Equity NAV a share and P/NAV for a listed company, risked and unrisked, in the currency the shares trade in.
@@ -4082,10 +4114,10 @@ const EXPORT_MENU = `<p class="c-menu-h">Export this valuation</p><div class="c-
 function barControls(pending) {
   const cur = myDeck().id; const r = state.rateBy.custom; const on = (x) => Math.abs(x - r) < 5e-5;
   const steps = RATE_STEPS.some(on) ? RATE_STEPS : [...RATE_STEPS, r].sort((x, y) => x - y);
-  const cn = caseNow();
+  const cn = caseNow(); const dk = myDeck(); const g = deckAge(dk); const warn = g && g.flag ? deckWarnText(dk, g) : '';
   INFO.set('vb-export', EXPORT_MENU);
   return `<div class="c-ctl" role="group" aria-label="Price deck, discount rate, case and export">
-    <label><span class="c-ctl-k">Deck</span><select class="c-pick" id="vb-deck" data-dep-deck="1">${Object.values(myDecks()).map((k) => `<option value="${k.id}"${k.id === cur ? ' selected' : ''}>${esc(k.label)}</option>`).join('')}</select></label>
+    <label><span class="c-ctl-k">Deck${warn ? ` <span class="c-ctl-w">· ${esc(g.flag.toLowerCase())}</span>` : ''}</span><select class="c-pick${warn ? ' c-pick-w' : ''}" id="vb-deck" data-dep-deck="1"${warn ? ` title="${esc(warn)}" aria-describedby="vb-deck-w"` : ''}>${Object.values(myDecks()).map((k) => `<option value="${k.id}"${k.id === cur ? ' selected' : ''}>${esc(k.label)}</option>`).join('')}</select></label>${warn ? `<span class="sr-only" id="vb-deck-w">${esc(warn)}</span>` : ''}
     <label><span class="c-ctl-k">Rate, real</span><select class="c-pick" id="vb-rate" data-dep-rate="1">${steps.map((x) => `<option value="${+(x * 100).toFixed(3)}"${on(x) ? ' selected' : ''}>${pct(x, 1)}</option>`).join('')}</select></label>
     <label><span class="c-ctl-k">Case</span><select class="c-pick" id="vb-case" data-role="case"><option value=""${cn.id === '' ? ' selected' : ''}>Base case</option>${state.cases.map((c) => `<option value="${esc(c.id)}"${c.id === cn.id ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}${cn.id === '~' ? '<option value="~" selected>Unsaved</option>' : ''}</select></label>
     <button type="button" class="btn c-vb-exp" id="export" data-info="vb-export" aria-controls="pop" aria-expanded="false" aria-label="Export: Excel, PDF memo, CSV or inputs file"${canExport && !pending ? '' : ' hidden'}>${ICON_DOWNLOAD}<span>Export</span></button></div>`;
@@ -5650,7 +5682,7 @@ function exportFile(kind) {
 // The deck in use for the exports: its name and description; for your own deck, its source and a line a year.
 function deckUsed(c) {
   const dk = myDeck(); const u = CP[c].price; const yd = dk.id === 'mydeck' ? myDeckPrices(state.myDeck[c]) : null; const m = state.myDeck[c];
-  return [['Price deck', dk.label, pdfText(dk.desc)], ...(yd ? [['Your deck’s source', (m && m.src) || 'not given', ''], ...yd.map((x, i) => [`Your deck, ${yearLabel(MODEL.firstYear + i)}`, +x.toFixed(4), `${u}, real${i === yd.length - 1 ? (state.lt.custom != null ? '; the long-term price after' : '; flat after') : ''}`])] : []),
+  return [['Price deck', dk.label, pdfText(deckDescDated(dk))], ...(yd ? [['Your deck’s source', (m && m.src) || 'not given', ''], ...yd.map((x, i) => [`Your deck, ${yearLabel(MODEL.firstYear + i)}`, +x.toFixed(4), `${u}, real${i === yd.length - 1 ? (state.lt.custom != null ? '; the long-term price after' : '; flat after') : ''}`])] : []),
     ...(state.lt.custom != null ? [['Long-term price', +state.lt.custom.toFixed(4), `${u}, real`]] : [])];
 }
 function inputsUsed(a) {
@@ -5777,7 +5809,7 @@ function buildCSV() {
   }
   out.push(line('Question to settle', 'Rank', 'Risk', 'Setting', 'Value at stake, Low against High (US$M)', 'Takes now (US$M)', 'If it proves Low (US$M)', 'If it proves High (US$M)', 'Share of the spread (%)'),
     ...questionRows(a, an).map((r) => line(r[1], r[0], r[2], r[3], m2(r[4]), m2(r[5]), m2(r[6]), m2(r[7]), r[8] == null ? '' : (r[8] * 100).toFixed(1))), '');
-  out.push(line('Setting', 'Value', 'Note'), line('Price deck', deck.label, deck.desc), line('Long-term price you set', state.lt.custom ?? '', `${myCP().price}; blank uses the deck`),
+  out.push(line('Setting', 'Value', 'Note'), line('Price deck', deck.label, deckDescDated(deck)), line('Long-term price you set', state.lt.custom ?? '', `${myCP().price}; blank uses the deck`),
     line('Discount rate before country risk', (curRateFor(a) * 100).toFixed(2), '% real'), line('Country risk premium', (D.crp * 100).toFixed(2), `% (${D.crpBasis})`), '');
   out.push(line('Risk', 'Setting', 'Figure', 'Value taken (US$M)'), ...riskRows(a, an).map((r) => line(r[0], r[1], r[2], m2(r[3]))), '');
   const X = extraTables(a, an); const f2 = (x, dp = 2) => (x == null || !isFinite(x) ? '' : x.toFixed(dp));
@@ -6310,7 +6342,7 @@ function deckRows() {
     const now = d.id === cur && an && !an.pending;   // the deck in use is the value bar's own run
     const risk = now ? an.risk : runModel(A, { ...ctl, enabled: ALL_DIALS() }); const base = now ? an.base : runModel(A, { ...ctl, enabled: new Set() });
     const eq = gridEq(risk);
-    return { id: d.id, label: d.label, lt: deck.flat, risk, base, eq, ps: listed ? eq / (k.shares * 1e6) / k.fx : null, pnav: listed && eq > 0 ? k.price * k.shares * 1e6 * k.fx / eq : null, cur: d.id === cur };
+    return { id: d.id, label: d.label, lt: deck.flat, age: deckAge(d), warn: deckWarnText(d), risk, base, eq, ps: listed ? eq / (k.shares * 1e6) / k.fx : null, pnav: listed && eq > 0 ? k.price * k.shares * 1e6 * k.fx / eq : null, cur: d.id === cur };
   });
 }
 function decksHTML() {
@@ -6319,11 +6351,11 @@ function decksHTML() {
   const hd = `<tr role="row"><th scope="col" role="columnheader">Deck</th>${L.map((l) => `<th scope="col" role="columnheader">${esc(l)}</th>`).join('')}</tr>`;
   const td = (i, html, n, neg) => `<td role="cell" class="n${neg ? ' neg' : ''}" data-l="${esc(L[i])}"${n != null && isFinite(n) ? ` data-n="${+n.toFixed(4)}"` : ''}>${html}</td>`;
   const m = (i, v) => td(i, money(v), v / 1e6, v < 0);
-  const trs = rows.map((r) => `<tr role="row" class="${r.cur ? 'c-now' : ''}"><th scope="row" role="rowheader">${r.cur ? `${esc(r.label)} <span class="c-dk-in" data-xp-skip>in use</span>` : `<button type="button" class="link-btn" data-deck-use="${esc(r.id)}" aria-label="Use the ${esc(r.label)} deck">${esc(r.label)}</button>`}<span class="c-dk-lt">${esc(fmtPrice(r.lt, c))} long term</span></th>
+  const trs = rows.map((r) => `<tr role="row" class="${r.cur ? 'c-now' : ''}"><th scope="row" role="rowheader">${r.cur ? `${esc(r.label)} <span class="c-dk-in" data-xp-skip>in use</span>` : `<button type="button" class="link-btn" data-deck-use="${esc(r.id)}" aria-label="Use the ${esc(r.label)} deck">${esc(r.label)}</button>`}${r.warn ? ` <span class="c-dk-old" title="${esc(r.warn)}" data-xp-skip>${esc(r.age.flag)}</span>` : ''}<span class="c-dk-lt">${esc(fmtPrice(r.lt, c))} long term${r.age ? ` · ${esc(r.age.date)}` : ''}</span></th>
     ${m(0, r.risk.npvAttr)}${m(1, r.base.npvAttr)}${td(2, irrText(r.risk.irr))}${listed ? `${td(3, esc(shareMoney(r.ps, k.sym)), r.ps, r.ps < 0)}${td(4, r.pnav == null ? 'n/m' : `${r.pnav.toFixed(2)}×`)}` : m(3, r.eq)}</tr>`).join('');
   return `<h3 class="c-fhead-t c-dk-h" id="decks-t">NAV on each price deck</h3>
     <div class="table-wrap"><table class="cmp c-decks" role="table" aria-labelledby="decks-t" data-xp-name="NAV on each price deck"><thead role="rowgroup">${hd}</thead><tbody role="rowgroup">${trs}</tbody></table></div>
-    <p class="small muted c-dk-n">Each deck with your inputs, risk settings and case${state.lt.custom ? `, your long-term price of ${esc(fmtPrice(state.lt.custom, c))} in place of each deck’s long run` : ''}. Pick a deck’s name to use it.</p>`;
+    <p class="small muted c-dk-n">Each deck with your inputs, risk settings and case${state.lt.custom ? `, your long-term price of ${esc(fmtPrice(state.lt.custom, c))} in place of each deck’s long run` : ''}, dated when its prices were set. Pick a deck’s name to use it.${rows.some((r) => r.warn) ? ` Stale: a spot deck over ${DECK_STALE_DAYS.spot} days old or a forecast over ${DECK_STALE_DAYS.forecast}${asAtSet() ? ' at the valuation date' : ' today'}${rows.some((r) => r.age && r.age.hindsight) ? '; after the date: set after the valuation date, so it knows later prices' : ''}.` : ''}</p>`;
 }
 
 /* ---------- Annual cash flow as a chart: the owner's free cash flow by year and its running total ---------- */
@@ -7668,6 +7700,30 @@ function runChecks() {
       add('Each year is labelled by the year it ends in; a bad date is ignored', e1[0] === 2026 && e1[1] === '30 Dec' && e2[0] === 2027 && e2[1] === '1 Jan' && e3[0] === 2026 && e3[1] === '1 Jan 2026', `31 Dec 2025: ${e1.join(', ')}; 2 Jan 2026: ${e2.join(', ')}; bad: ${e3.join(', ')}`);
       state.dep.asAt = keep;
     }
+    {
+      // Each deck is dated; a spot deck goes stale after 30 days and a forecast after 120, at the valuation date or today; a deck
+      // dated after a valuation date you set is flagged as hindsight; a scenario deck, your deck and the study's deck carry no warning.
+      const keep = state.dep.asAt; const L = LITHIUM_DECKS; const at = (d, dk) => { state.dep.asAt = d; return deckAge(dk); };
+      const g = [at('2026-10-15', L.spot), at('2026-12-16', L.spot), at('2026-12-16', L.req), at('2027-02-01', L.req), at('2023-09-29', L.req), at('2023-09-29', L.downside), at('2028-06-30', L.study), at('2026-12-16', PRICE_DECKS.downside), at('2026-12-16', { id: 'mydeck', label: 'Your deck', flat: 1 })];
+      state.dep.asAt = null; const today = deckAge(L.spot); const todayDays = Math.round((todayUTC() - Date.UTC(2026, 8, 30)) / 86400000);
+      const rule = g[0].flag === '' && g[0].days === 15 && g[1].flag === 'Stale' && g[1].days === 77 && g[2].flag === '' && g[3].flag === 'Stale' && g[3].days === 124 && g[4].flag === 'After the date' && g[5].flag === 'After the date'
+        && g[6].flag === '' && g[7] === null && g[8] === null && !today.set && today.days === todayDays && today.flag === (todayDays > 30 ? 'Stale' : '') && g[2].date === 'Sep 2026' && g[1].date === '30 Sep 2026';
+      // On screen: the deck in use, made stale, then before its date, warns in the Inputs note, the value bar and the decks table.
+      const by0 = state.deckBy.custom; const dated = Object.values(myDecks()).find((k) => isoDay(k.asOf) > 0 && DECK_STALE_DAYS[k.kind]); let ui = !!dated; let shown = '';
+      if (dated) {
+        state.deckBy.custom = dated.id; const t0 = isoDay(dated.asOf); const iso = (t) => new Date(t).toISOString().slice(0, 10);
+        state.dep.asAt = iso(t0 + (DECK_STALE_DAYS[dated.kind] + 10) * 86400000);
+        const bar = barControls(false); const note = deckNote(); const tbl = decksHTML(); const bt = basisText();
+        state.dep.asAt = iso(t0 - 30 * 86400000); const bar2 = barControls(false); const note2 = deckNote();
+        state.dep.asAt = iso(t0 + 86400000); const bar3 = barControls(false); const note3 = deckNote();
+        ui = /c-pick-w/.test(bar) && /c-ctl-w">· stale/.test(bar) && /c-warn/.test(note) && /c-dk-old[^>]*>Stale</.test(tbl) && bt.startsWith(`${deckName(dated)} (${deckAge(dated).date})`)
+          && /after the date/.test(bar2) && /after the valuation date/.test(note2) && !/c-pick-w/.test(bar3) && /prices as at/.test(note3);
+        shown = `${deckName(dated)}: ${note.replace(/<[^>]+>/g, '').slice(0, 90)}…`;
+      }
+      state.deckBy.custom = by0; state.dep.asAt = keep;
+      add('Each deck is dated, and warns when stale (spot over 30 days, a forecast over 120) or set after the valuation date; scenario decks, yours and the study’s do not',
+        rule && ui, `lithium Spot at 15 Oct 2026: ${g[0].days} days; at 16 Dec 2026: ${g[1].flag}, ${g[1].days} days; Forecast at 1 Feb 2027: ${g[3].flag}; at 29 Sep 2023: ${g[4].flag}; today: ${today.days} days${today.flag ? `, ${today.flag}` : ''}. ${shown}`);
+    }
   }
   group = 'Ramp-up costs, working capital and the process route';
   {
@@ -7841,7 +7897,7 @@ function runChecks() {
     state.cases = cases0; for (const w of WHATIF) state.whatIf[w.k] = wi0[w.k] || 0;
     add('Cases: no moves is the base case, moves that match a saved case are that case, anything else is unsaved', c0.id === '' && c1.id === 'cchk' && c2.id === '~' && /price −10%/.test(m1) && /capex \+15%/.test(m1), `${c0.name} · ${c1.name} (${m1}) · ${c2.name}`);
     const bt = basisText();
-    add('The basis line names the deck, the real rate, the case, the share and the date', bt.startsWith(`${deckName(myDeck())} · ${pct(state.rateBy.custom, 1)} real`) && bt.includes(caseNow().id === '' ? ' · base case · ' : ' case ') && bt.endsWith(`owner’s share · ${asAtText()}, real US$`), bt);
+    add('The basis line names the deck, the real rate, the case, the share and the date', bt.startsWith(`${deckDated(myDeck())} · ${pct(state.rateBy.custom, 1)} real`) && bt.includes(caseNow().id === '' ? ' · base case · ' : ' case ') && bt.endsWith(`owner’s share · ${asAtText()}, real US$`), bt);
     const si = sensItems();
     add('The sensitivity picker lists every case move, input and risk under its heading; the rate is not a case move', si.every((x) => SENS_GROUPS.includes(x.group)) && si.filter((x) => x.group === 'Case moves').length === WHATIF.length && !WHATIF.some((w) => w.k === 'rate'),
       SENS_GROUPS.map((g) => `${g} ${si.filter((x) => x.group === g).length}`).join(', '));
