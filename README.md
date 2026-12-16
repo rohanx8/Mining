@@ -70,8 +70,10 @@ plan by year     = the study's schedule where given: ore, grade, recovery, strip
 grade by year    = without a schedule, the plan grade; or an early grade for the first years, then the grade that
                    keeps the plan's metal
 concentrate t    = ore × grade % × recovery ÷ concentrate grade %
-deck             = the deck's price each year; your own deck: your price each year from the valuation date (a blank
-                   year takes the year before), then your last price, or the long-term price where you set one
+deck             = each model year takes the deck's prices for the calendar days it covers (a year from 1 July 2026
+                   is half 2026 and half 2027; before the deck's first year, that year's price); your own deck: your
+                   price each year from the valuation date (a blank year takes the year before), then your last price,
+                   or the long-term price where you set one
 price            = SC6 price × concentrate grade ÷ 6 × (1 − price received below the benchmark)
 revenue          = concentrate × price + by-product credit
 royalties        = Σ rate × (gross revenue, or FOB value = revenue − ocean freight)
@@ -101,7 +103,7 @@ The build is spread over calendar years (`BUILD_PHASING`: 1 year 100%; 1.5 years
 
 Outputs: project NPV (owner's share, unlevered and after tax) before and after risks, equity value, IRR, capex, first production, the production profile and the annual cash flow. **NPV after risks** is the most you could pay for the project at your rate: the cash flows you expect with the risks applied, discounted at your real rate plus the country premium. It is not combined with a hurdle rate, which would count the risks twice.
 
-**Valuation date** (Price and rate). Cash flows are discounted to 1 January 2026 unless you set a date: the model's years then run from it, each labelled by the year it ends in, and the year labels, first production, the basis line, the footer and the exports follow. The date leaves the value before risks alone. It changes the value after risks only through the Capex and schedule risk, which then counts only the builds whose outcomes were public by that date (see *Build outcomes and the capex risk*). The built-in decks, exchange rates, country premiums and typical costs stay as at late 2026, so for a past date enter what was known then: your own deck, the study's figures and the share price.
+**Valuation date** (Price and rate). Cash flows are discounted to 1 January 2026 unless you set a date: the model's years then run from it, each labelled by the year it ends in, and the year labels, first production, the basis line, the footer and the exports follow. Each model year takes a deck's prices for the calendar days it covers: from 16 December 2026 the first model year is 16 days of 2026 and 349 of 2027, so on the Forecast deck it takes US$2,292/t rather than 2026's US$2,411. From 1 January a model year is a calendar year. Before a deck's first stated year (a date before 2026), a model year takes that first year's price. Your own deck is already a price a year from the valuation date and stays as you typed it; a study's deck runs by year of production. The Capex and schedule risk then counts only the builds whose outcomes were public by that date (see *Build outcomes and the capex risk*). The built-in decks, exchange rates, country premiums and typical costs stay as at late 2026, so for a past date enter what was known then: your own deck, the study's figures and the share price.
 
 **Your own deck** (Price and rate): a price a year from the valuation date, in the commodity's benchmark and real money, typed, pasted from a spreadsheet (years down the page or across, with a long-term row if there is one) or started from the Forecast deck, with a line for its source. A blank year takes the year before; after the last year the price stays at your last, unless you set a long-term price. It joins the Deck menu as **Your deck**, and a case's price move scales every year of it.
 
@@ -435,7 +437,7 @@ Tropicana checks: year-1 production is 420 koz (target 400–430). Year-1 AISC i
 
 ### Running the checks
 
-- In the app: **Checks** in the footer. The two gold mines are test cases only: the engine must rebuild their spreadsheet and published figures before it values a project. There are 203 checks, and every one passes with each of the nine study examples loaded:
+- In the app: **Checks** in the footer. The two gold mines are test cases only: the engine must rebuild their spreadsheet and published figures before it values a project. There are 204 checks, and every one passes with each of the nine study examples loaded:
   - the Tongon spreadsheet match: 15 cases, the 20-cell grid, FCF by year and AISC
   - the brief's Tongon targets
   - the nine studies (four lithium, three gold, two copper), each within ±20% of its published NPV (Copperwood against its own printed cash-flow rows; see Gold and copper)
@@ -463,7 +465,7 @@ Tropicana checks: year-1 production is 420 koz (target 400–430). Year-1 AISC i
   - your own deck: a deck typed from the Forecast deck gives the Forecast NAV; each year stays, the long-term price runs after the last and a case's price move scales every year; a pasted deck is read down the page or across, with its long-term row
   - capex by year: 40% and 60% with first production at two years is the two-year build; committed spend carries no Capex risk and uncommitted spend does; an expansion a year later moves NPV by its spend times the change in discount factor; the opening tax base is deducted in full over the life and lowers tax; first production at 0 produces in the first year, at 0.75 a quarter of it; years to construction are whole years
   - the long-term price a price needs: the price found makes equity value after risks the price you pay within US$1M; a higher discount rate needs a higher price; a price a share is the same price for the equity
-  - the valuation date: it relabels the years and dates first production and leaves the value before risks alone; each year is labelled by the year it ends in, and a bad date is ignored; builds left out, or not yet public at the date, do not set the capex risk
+  - the valuation date: it relabels the years and dates first production; each model year takes the deck's prices for the calendar days it covers, a calendar year from 1 January, with your own deck and the test mines as they are; each year is labelled by the year it ends in, and a bad date is ignored; builds left out, or not yet public at the date, do not set the capex risk
   - ramp-up costs, working capital and the route: the fixed share in ramp-up is charged on the tonnes short of the rate the plan reaches; a plan of 3 Mt a year for three years and then 4 Mt ramps up to 3 Mt, with none short at its own pace and 1.5 Mt more short for each year slower; blank inventory and payables are 30 and 45 days with receivables and none without; whole-ore flotation takes the flotation plants' typical recovery and processing cost
   - saving and opening inputs: every example, blank project and the run itself comes back from a file unchanged; a crafted file is cleaned; schedule and capex boxes take only numbers; loading another project clears the price you pay, and Undo brings it back
   - the "i" popovers: one opened in the risk table wraps its text in its own style, and its cell rises above the rows below until it closes

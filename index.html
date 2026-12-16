@@ -2205,7 +2205,7 @@ function liAssumptions() {
     { label: 'Tax depreciation', value: 'Units of production', note: 'Whatever is left is deducted in the final year.' },
     { label: 'Mining taxes on profit', value: 'Charged each year on mining profit (EBITDA less tax depreciation) and deducted for income tax', note: 'Flat (Ontario 10%, Nevada 5%), by profit-margin slice (Quebec 16/22/28%; Peru’s regalía, with its 1% of sales floor, and IEM), BC’s 2% then 13% once capital is recovered, or Chile’s Ley 21.591 by tonnes sold, copper share and margin, with its cap. Peru’s workers’ 8% is charged on profit after its regalía and IEM. No loss carry-forward for the mining tax; other exemptions and minimum taxes are not modelled.' },
     { label: 'Income tax holiday', value: 'A preset’s holiday (Côte d’Ivoire: five years) charges no income tax from the year of first production for that many years', note: 'Profits made in the holiday use up tax losses carried from before it, an assumption: the codes do not say. Entering an income tax rate drops the holiday.' },
-    { label: 'Discounting', value: `Cash flows dated ${yearEndText()} each year and discounted from the valuation date, ${asAtText()}, by actual days`, note: 'As Excel’s XNPV and XIRR do. A later or earlier date relabels the years and leaves the value before risks alone; the Capex and schedule risk then counts only the builds whose outcomes were public by that date. The built-in decks, exchange rates, country premiums and typical costs stay as at late 2026.' },
+    { label: 'Discounting', value: `Cash flows dated ${yearEndText()} each year and discounted from the valuation date, ${asAtText()}, by actual days`, note: 'As Excel’s XNPV and XIRR do. A later or earlier date relabels the years, and each model year takes a deck’s prices for the calendar days it covers (before a deck’s first year, that year’s price); the Capex and schedule risk then counts only the builds whose outcomes were public by that date. The built-in decks, exchange rates, country premiums and typical costs stay as at late 2026.' },
     { label: 'Cases', value: 'A case moves the price, capex, operating cost, recovery, grade or start date on top of your inputs, which stay as entered. The base case has no moves; a case you save keeps its name and moves in this browser', note: 'The sensitivities are centred on the case in use, so they show what moves the value from there. The discount rate and the price deck are set in the value bar, not as case moves.' },
     { label: 'Range of outcomes', value: `${num1(MC.runs, 0)} runs, each risk drawn around its setting and the price around the deck`, note: 'A risk’s draws average its setting; its middle four runs in five span one setting either side (Low to High at Medium). Risks are independent of each other and of the price; costs do not follow the price. A run pauses a year that loses more than its fixed costs.' },
     { label: 'Price spread', value: Object.entries(PRICE_RISK).map(([k, p]) => `${CP[k].name.replace(/ \(.*\)$/, '')} ${p.vol}% a year, halving in ${p.half} years`).join('; '), note: 'Fitted to the World Bank Pink Sheet (gold and copper, annual averages 1990–2025) and REQ quarterly spodumene prices (2018–2026); half-lives anchored on the fits and, for gold, Carpantier (2020). Spodumene rests on one boom and bust.' },
@@ -2791,6 +2791,27 @@ function withLongTerm(deck, lt) {
   const prices = {}; for (const [y, p] of Object.entries(deck.prices || {})) if (deck.keep || p !== deck.flat) prices[y] = p;
   return { ...deck, prices, flat: lt, byProdYear: deck.byProdYear ? deck.byProdYear.map((p) => (p === deck.flat ? lt : p)) : deck.byProdYear, ltSet: true };
 }
+// A deck by calendar year as your project's model reads it. Each model year runs a year from the valuation date and takes the deck's
+// prices for the calendar days it covers: a year from 1 July 2026 is half 2026 and half 2027. Before the deck's first stated year
+// it takes that year's price; after its last, the long-run price. From 1 January a model year is a calendar year and nothing changes.
+// Your own deck is already a price a year from the valuation date, and a study's deck runs by year of production: both stay as they are.
+const deckFirstYear = (deck) => { const ys = Object.keys((deck && deck.prices) || {}).map(Number).filter((y) => isFinite(y) && deck.prices[y] != null); return ys.length ? Math.min(...ys) : null; };
+function deckForModel(a, deck) {
+  if (!deck || deck.keep || !a || a.id !== 'custom') return deck;
+  const ys = Object.keys(deck.prices || {}).map(Number).filter((y) => isFinite(y) && deck.prices[y] != null).sort((p, q) => p - q);
+  const v = new Date(asAtUTC()); const vy = v.getUTCFullYear(); const vm = v.getUTCMonth(); const vd = v.getUTCDate(); const y0 = MODEL.firstYear;
+  if (!ys.length || (vy === y0 && vm === 0 && vd === 1)) return deck;
+  const cal = (c) => (c < ys[0] ? deck.prices[ys[0]] : deck.prices[c] != null ? deck.prices[c] : deck.flat);
+  const prices = {}; const n = Math.max(0, ys[ys.length - 1] - vy + 2);   // to the first model year wholly after the last stated year
+  for (let i = 0; i < n; i++) {
+    const t0 = Date.UTC(vy + i, vm, vd); const t1 = Date.UTC(vy + i + 1, vm, vd); let w = 0; let p = 0;
+    for (let c = new Date(t0).getUTCFullYear(); c <= new Date(t1 - 1).getUTCFullYear(); c++) {
+      const days = Math.min(t1, Date.UTC(c + 1, 0, 1)) - Math.max(t0, Date.UTC(c, 0, 1)); if (days > 0) { w += days; p += days * cal(c); }
+    }
+    prices[y0 + i] = p / w;
+  }
+  return { ...deck, prices, byCalendar: deck.prices };
+}
 // Every year of a deck scaled by one factor (the price what-if).
 function scaleDeck(deck, f) {
   if (!deck || f === 1) return deck;
@@ -2831,7 +2852,7 @@ function yourDeck(c) {
 // A deck by its id: the study's own, yours (your project only) or a built-in one; an id no longer offered falls back to the first.
 const deckRaw = (a, id) => { const c = commodityOf(a);
   return (id === 'studydeck' ? a.deckOverride : id === 'mydeck' ? (a.id === 'custom' ? yourDeck(c) : null) : DECKS[c][id]) || firstDeck(c); };
-const baseDeckFor = (a) => withLongTerm(deckRaw(a, state.deckBy[keyFor(a)]), state.lt[keyFor(a)]);
+const baseDeckFor = (a) => deckForModel(a, withLongTerm(deckRaw(a, state.deckBy[keyFor(a)]), state.lt[keyFor(a)]));
 // A deposit loaded from a study keeps that study's prices: a deck to set beside the market's, to see how far the price alone moves the value.
 const studyDeckOk = (s) => !!(s && isFinite(s.flat) && s.flat > 0 && (s.byProdYear == null || (Array.isArray(s.byProdYear) && s.byProdYear.every((x) => isFinite(x) && x > 0))));
 const myDecks = () => { const c = comOf(state.dep); const s = state.dep.studyDeck; const yd = yourDeck(c);
@@ -3061,7 +3082,7 @@ const F = {
   invDays: { label: 'Inventory', unit: 'days', type: 'num', help: 'Days of site costs held as stores and product on hand. Blank: 30, or 0 when receivables are 0.' },
   payDays: { label: 'Payables', unit: 'days', type: 'num', help: 'Days of site costs until the mine pays its suppliers. Blank: 45, or 0 when receivables are 0.' },
   rampFixed: { label: 'Fixed costs in ramp-up', unit: '%', type: 'num', help: 'The share of site costs that stays the same however much ore goes through. In each ramp-up year (the first years below 95% of the rate the plan then reaches, at most three) it is charged on that rate’s tonnes, and the rest on the tonnes mined. Blank: 0, so every site cost moves with the tonnes. For comparison, the model keeps 40% of site costs through a stoppage.' },
-  asAt: { label: 'Valuation date', type: 'date', help: 'Cash flows are discounted to this date and the model’s years run from it, each labelled by the year it ends in. Blank: 1 January 2026. Values do not change with it, except that the Capex and schedule risk then counts only the builds whose outcomes were public by that date. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026.' },
+  asAt: { label: 'Valuation date', type: 'date', help: 'Cash flows are discounted to this date and the model’s years run from it, each labelled by the year it ends in. Blank: 1 January 2026. Each model year takes a deck’s prices for the calendar days it covers, so a later date moves the price into each year; your own deck is already a price a year from this date. The Capex and schedule risk counts only the builds whose outcomes were public by the date. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026: a date before a deck was published gives it hindsight.' },
   decisionYears: { label: 'Years to construction', unit: 'yrs', type: 'num', step: 1, show: (d) => !hasCapexD(d), help: 'Whole years from the valuation date until construction starts. To start within a year, enter capex by year and set the first production in quarters.' },
   buildYears: { label: 'Build time', type: 'sel', opts: OPT.build, num: true, show: (d) => !hasCapexD(d) },
   ramp: { label: 'Ramp-up', type: 'sel', opts: (d) => (hasSchedD(d) ? [['study', 'As in the year-by-year plan'], OPT.ramp[1]] : OPT.ramp) },
@@ -3278,7 +3299,7 @@ const ltNowText = (r, c) => (state.lt.custom != null ? `your long-term price is 
 function ltKeepText(raw) {
   if (raw.byProdYear) return 'The study’s years away from its flat price stay.';
   const ys = Object.keys(withLongTerm(raw, 1).prices || {}).map(Number).filter((y) => isFinite(y) && y >= MODEL.firstYear);
-  return ys.length ? `Years to ${yearLabel(Math.max(...ys))} stay as the deck has them.` : 'It is the price in every year.';
+  return ys.length ? `Years to ${raw.keep ? yearLabel(Math.max(...ys)) : Math.max(...ys)} stay as the deck has them.` : 'It is the price in every year.';
 }
 function ltSolveText() {
   const c = comOf(state.dep); const k = dealInputs(state.dep);
@@ -5122,7 +5143,7 @@ function ltSolve(target) {
   if (!(D.resMt > 0) || D.missing.length || !isFinite(target)) return null;
   const c = commodityOf(a); const raw = deckRaw(a, state.deckBy.custom); const f = 1 + (wi.price || 0) / 100;
   const ctl = { ...ctlFor(a), rate: Math.max(0, state.rateBy.custom + (wi.rate || 0) / 100), enabled: ALL_DIALS() }; const net = netCash();
-  const at = (lt) => { const r = runModel(a, { ...ctl, deck: scaleDeck(withLongTerm(raw, lt), f) }); return r.npvAttr - (r.pvHeadOffice || 0) + net; };
+  const at = (lt) => { const r = runModel(a, { ...ctl, deck: scaleDeck(deckForModel(a, withLongTerm(raw, lt)), f) }); return r.npvAttr - (r.pvHeadOffice || 0) + net; };
   const dp = CP[c].priceDp + 2; let lo = 0; let hi = CP[c].beMax; const vLo = at(lo); const vHi = at(hi);
   const out = { target, vLo, vHi, hi, raw };
   if (!(vHi - vLo > 1e5)) return { ...out, none: true };   // the long-term price reaches no year of the mine's life
@@ -6278,7 +6299,7 @@ function drawWalk() { const el = document.getElementById('walk-chart'); if (!el 
 function deckRows() {
   const A = assetById('custom'); const an = ANALYSIS.custom; const k = dealInputs(state.dep); const listed = k.price > 0 && k.shares > 0; const cur = myDeck().id;
   return Object.values(myDecks()).map((d) => {
-    const deck = scaleDeck(withLongTerm(deckRaw(A, d.id), state.lt.custom), 1 + (state.whatIf.price || 0) / 100); const ctl = { ...ctlFor(A), deck };
+    const deck = scaleDeck(deckForModel(A, withLongTerm(deckRaw(A, d.id), state.lt.custom)), 1 + (state.whatIf.price || 0) / 100); const ctl = { ...ctlFor(A), deck };
     const now = d.id === cur && an && !an.pending;   // the deck in use is the value bar's own run
     const risk = now ? an.risk : runModel(A, { ...ctl, enabled: ALL_DIALS() }); const base = now ? an.base : runModel(A, { ...ctl, enabled: new Set() });
     const eq = gridEq(risk);
@@ -7565,7 +7586,7 @@ function runChecks() {
     if (A.derived.resMt > 0 && !A.derived.missing.length) {
       state.whatIf.price = 0; state.lt.custom = null;
       const fc = DECKS[c][CP[c].deck] || firstDeck(c); state.deckBy.custom = fc.id; const f0 = navWith();
-      state.myDeck[c] = { p: deckYears(fc, A), src: '' }; state.deckBy.custom = 'mydeck'; const f1 = navWith();
+      state.myDeck[c] = { p: deckYears(deckForModel(A, fc), A), src: '' }; state.deckBy.custom = 'mydeck'; const f1 = navWith();   // the deck's prices as the model reads them from the valuation date
       add(`Your deck typed from the ${fc.label} deck gives the ${fc.label} NAV`, Math.abs(f1.npvAttr - f0.npvAttr) < 1, `${money(f0.npvAttr)} and ${money(f1.npvAttr)}, unrisked, ${state.myDeck[c].p.length} years`);
       const p3 = [fc.flat * 1.3, fc.flat * 1.2, fc.flat * 1.1]; state.myDeck[c] = { p: p3, src: '' }; state.lt.custom = fc.flat * 0.8; const L = navWith();
       const sold = L.years.filter((y) => y.ore > 0); const y0 = MODEL.firstYear;
@@ -7611,11 +7632,22 @@ function runChecks() {
   {
     const A = assetById('custom');
     if (A.derived.resMt > 0 && !A.derived.missing.length) {
-      const keep = state.dep.asAt; state.dep.asAt = null; const v0 = valueWith(state.whatIf, true, true); const fp0 = fpWhen(1.5);   // before risks: the date also changes which builds set the capex risk
-      state.dep.asAt = '2023-09-29'; const v1 = valueWith(state.whatIf, true, true);
+      const keep = state.dep.asAt; state.dep.asAt = null; const fp0 = fpWhen(1.5);
+      const v0 = valueWith(state.whatIf, true, true);   // before risks: the date also changes which builds set the capex risk
+      state.dep.asAt = '2023-09-29';
       const lab = [yearOff(), yearLabel(MODEL.firstYear), yearEndText(), fpWhen(1.5), asAtText()];
-      add('A valuation date relabels the years and dates first production, and leaves the value before risks alone', Math.abs(v1.npvAttr - v0.npvAttr) < 1 && lab[0] === -2 && lab[1] === 2024 && lab[2] === '28 Sep' && lab[3] === 'Mar 2025' && fp0 === 'Jul 2027',
-        `${money(v0.npvAttr)} and ${money(v1.npvAttr)}; at 29 Sep 2023 the first year is ${lab[1]}, years to ${lab[2]}, 1.5 years on is ${lab[3]} (from 1 Jan 2026: ${fp0})`);
+      add('A valuation date relabels the years and dates first production', lab[0] === -2 && lab[1] === 2024 && lab[2] === '28 Sep' && lab[3] === 'Mar 2025' && fp0 === 'Jul 2027',
+        `at 29 Sep 2023 the first year is ${lab[1]}, years to ${lab[2]}, 1.5 years on is ${lab[3]} (from 1 Jan 2026: ${fp0})`);
+      // Each model year takes the deck's prices for the calendar days it covers; your own deck, and a flat deck, stay as they are.
+      const A = assetById('custom'); const dk = LITHIUM_DECKS.req; const at = (d) => { state.dep.asAt = d; return deckPrice(deckForModel(A, dk), MODEL.firstYear); };
+      const p0 = at(null); const pJan = at('2027-01-01'); const pJul = at('2026-07-01'); const pDec = at('2026-12-16'); const pOld = at('2023-09-29');
+      const wJul = (184 * dk.prices[2026] + 181 * dk.prices[2027]) / 365; const wDec = (16 * dk.prices[2026] + 349 * dk.prices[2027]) / 365;
+      state.dep.asAt = '2026-12-16'; const mine = { ...dk, keep: true }; const keepsMine = deckForModel(A, mine) === mine && deckForModel(A, LITHIUM_DECKS.spot).flat === LITHIUM_DECKS.spot.flat
+        && deckForModel(assetById('tongon'), PRICE_DECKS.req) === PRICE_DECKS.req;
+      state.dep.asAt = null; const same = valueWith(state.whatIf, true, true).npvAttr === v0.npvAttr;
+      add('Each model year takes the deck’s prices for the calendar days it covers: from 1 January, the calendar year; your own deck and the test mines stay as they are',
+        same && p0 === dk.prices[2026] && pJan === dk.prices[2027] && Math.abs(pJul - wJul) < 1e-9 && Math.abs(pDec - wDec) < 1e-9 && pOld === dk.prices[2026] && keepsMine,
+        `Forecast deck, first model year: ${num1(p0, 0)} from 1 Jan 2026, ${num1(pJan, 0)} from 1 Jan 2027, ${num1(pJul, 0)} from 1 Jul 2026, ${num1(pDec, 0)} from 16 Dec 2026; from 29 Sep 2023, before its first year, ${num1(pOld, 0)}`);
       state.dep.asAt = '2025-12-31'; const e1 = [yearLabel(MODEL.firstYear), yearEndText()]; state.dep.asAt = '2026-01-02'; const e2 = [yearLabel(MODEL.firstYear), yearEndText()];
       state.dep.asAt = 'nonsense'; const e3 = [yearLabel(MODEL.firstYear), asAtText()];
       add('Each year is labelled by the year it ends in; a bad date is ignored', e1[0] === 2026 && e1[1] === '30 Dec' && e2[0] === 2027 && e2[1] === '1 Jan' && e3[0] === 2026 && e3[1] === '1 Jan 2026', `31 Dec 2025: ${e1.join(', ')}; 2 Jan 2026: ${e2.join(', ')}; bad: ${e3.join(', ')}`);
