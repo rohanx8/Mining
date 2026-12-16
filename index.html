@@ -85,6 +85,7 @@ p { margin: 0; }
 .pill { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; background: var(--surface-2); color: var(--ink-2); }
 .flag-sourced { background: var(--ok-bg); color: var(--ok-ink); }
 .flag-derived { background: var(--der-bg); color: var(--der-ink); }
+.flag-snap { background: var(--asm-bg); color: var(--asm-ink); }
 
 /* ---------- Top bar and value bar ---------- */
 .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--brand); color: var(--on-brand); border-bottom: 1px solid var(--brand-deep); }
@@ -2457,7 +2458,7 @@ function depositDialDefaults(d, D) {
   const ownPower = { diesel: 'Diesel power on site.', hybrid: 'Fuel oil and solar hybrid power on site.' };
   out.infra = pick(longHaul ? 'H' : !d.power || ownPower[d.power] ? 'M' : 'L', longHaul ? 'Port more than 800 km away.' : !d.power ? STD : ownPower[d.power] || `${cap1(d.power)} power${comOf(d) === 'gold' ? '' : '; port under 800 km away'}.`,
     'Who supplies power and water, on what terms, and what happens to the plant if the haul route or power is cut?');
-  out.people = pick(!d.operator ? 'M' : d.operator === 'similar' ? 'L' : d.operator === 'other' ? 'M' : 'H', !d.operator ? STD : { similar: 'The team has built and run a similar mine.', other: `The team has built a mine, but not a ${{ spodumene: 'spodumene operation', gold: 'gold mine', copper: 'copper mine' }[comOf(d)]}.`, none: 'The team has not built a mine before.' }[d.operator],
+  out.people = pick(!d.operator ? 'M' : d.operator === 'similar' ? 'L' : d.operator === 'other' ? 'M' : 'H', !d.operator ? STD : { similar: 'The team has built and run a similar mine.', other: `The team has built a mine, but not a ${{ spodumene: 'spodumene operation', gold: 'gold mine', copper: 'copper mine' }[comOf(d)]}.`, none: 'The team has not built a mine before.' }[d.operator] + (d.loaded && d.loaded.d && d.operator === d.loaded.d.operator ? ` As at the ${d.loaded.year} study${builtSince(d) ? '; the mine has since been built' : ''}.` : ''),
     'Who will build and run the mine, and what is their record on similar projects?');
   // A loaded study's capex keeps its basis while it stays within the study's accuracy; beyond it, it is your own number, which
   // starts at Medium but never below the study it replaced (a scoping study's stays High).
@@ -3049,7 +3050,6 @@ const OPT = {
   yesno: [['yes', 'Yes'], ['no', 'No']],
   method: [['op', 'Open pit'], ['ug', 'Underground'], ['opug', 'Open pit + underground']],
   route: [['dms', 'DMS only'], ['flot', 'DMS + flotation'], ['wof', 'Whole-ore flotation']],
-  conc: [['5.5', 'SC5.5'], ['6', 'SC6']],
   plant: [['own', 'Own plant on site'], ['existing', 'Existing plant']],
   mode: [['truck', 'Truck'], ['rail', 'Rail'], ['conveyor', 'Conveyor'], ['barge', 'Barge']],
   base: [['gross', 'Gross revenue'], ['fob', 'FOB value']],
@@ -3081,7 +3081,7 @@ const F = {
   miningUg: { label: 'Underground cost', unit: 'US$/t ore', type: 'num', typical: T('mining_cost_ug_per_t_ore'), show: (d) => d.method !== 'op' },
   route: { label: 'Process route', type: 'sel', opts: (d) => CP[comOf(d)].routes, help: 'For lithium, whole-ore flotation has no benchmarks of its own here: its typical recovery and processing cost are those of the DMS + flotation plants, so enter the study’s figures.' },
   recovery: { label: 'Recovery', unit: '%', type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].recKey[routeOf(d)]), help: 'Share of the metal in the ore that ends up in the product sold. Blank cells in a year-by-year plan use it.' },
-  concGrade: { label: 'Concentrate grade', type: 'sel', opts: OPT.conc, num: true, oddLabel: (v) => `SC${v}`, show: isLiD },
+  concGrade: { label: 'Concentrate grade', unit: '% Li₂O', type: 'num', show: isLiD, help: 'The Li₂O grade of the concentrate you sell: 6 for SC6, or the grade your offtakes name, such as 5.2. It is priced pro rata to SC6 (the SC6 price × grade ÷ 6), before the discount to benchmark. Blank: 6.' },
   concGradeCu: { label: 'Concentrate grade', unit: '% Cu', type: 'num', typical: T('conc_grade_cu_pct'), show: isCuD },
   payability: { label: 'Payability', unit: '%', type: 'num', typical: (d) => typicalIn(comOf(d), isAuD(d) ? 'payability_pct' : 'payability_cu_pct'), show: (d) => !isLiD(d), help: 'Share of the metal the buyer or refiner pays for.' },
   moisture: { label: 'Concentrate moisture', unit: '%', type: 'num', typical: T('moisture_pct'), show: isCuD, help: 'Freight is charged on wet tonnes.' },
@@ -3191,7 +3191,7 @@ function blankValue(key, d, D, t) {
   if (t) return num1(t.median, dpFor(t.median));
   const J = jurisOf(d.juris, comOf(d));
   const m = { capex: Math.round(D.capexTypical), rate: num1(D.rate), planMt: num1(D.planMt, 1), planGrade: num1(D.planGrade), inferredShare: num1(D.inferredShare * 100, 0), ugShare: 30,
-    dealFx: num1(FX_DEFAULT[CCY_SYM[d.dealCcy] ? d.dealCcy : 'USD'], 4), freight: '', studyNpv: '',
+    dealFx: num1(FX_DEFAULT[CCY_SYM[d.dealCcy] ? d.dealCcy : 'USD'], 4), concGrade: 6, freight: '', studyNpv: '',
     miningTax: (J.miningTaxes || []).length ? (J.miningTaxes[0].rate != null ? num1(J.miningTaxes[0].rate * 100, 1) : 'preset') : 0, fundDebtPct: FUND_DEBT, raiseDiscPct: RAISE_DISC, sharePrice: '', sharesM: '', offtakeShare: 0, offtakeYears: OFFTAKE_YEARS, offtakePrice: 'enter', offtakeCap: '', partnerM: 0, partnerPremium: 0, debtRate: DEBT_RATE, debtYears: DEBT_YEARS, dscrMin: DSCR_MIN,
     decisionYears: D.decision, firstProdIn: D.build, taxBaseM: 0, wcDays: 30, invDays: num1(D.invDays, 0), payDays: num1(D.payDays, 0), rampFixed: 0, royalty: num1(sum(J.royalties || [], (r) => r.rate) * 100, 2), tax: num1(D.tax * 100, 1), freeCarry: num1((J.carry || 0) * 100, 0) };
   return key in m ? m[key] : 0;
@@ -3963,6 +3963,15 @@ function findPick(target) {
 }
 const inputsFileHTML = () => `<div class="c-file"><p class="small muted c-file-n">This browser keeps your inputs and settings between visits. Keep this run in a file too: every input, risk setting and deck, and the price you pay. Open it again here, on any computer.</p>
   <p class="c-file-a"><button type="button" class="btn" data-inputs-save${canExport ? '' : ' hidden'}>Save inputs</button><button type="button" class="btn" data-inputs-open>Open inputs</button><input type="file" id="inputs-file" accept=".json,application/json" aria-label="Open an inputs file" hidden></p></div>`;
+// A study example is a snapshot of its study: its team, stage, permits and schedule as the study had them. Where the mine has since
+// been built, its build record (Build outcomes) says when it started and what it cost.
+const builtSince = (d) => { const id = d && d.loaded && OWN_BUILD[d.loaded.id]; const b = id ? BUILDS.find((x) => x.id === id) : null; return b && b.actual ? b : null; };
+function snapshotText(d) {
+  const L = d && d.loaded; if (!L || !L.year) return '';
+  const b = builtSince(d); const sym = b ? CCY_SYM[b.ccy] || `${b.ccy} ` : '';
+  const since = b ? ` The mine has since been built: first production ${ymText(b.actual)}${b.final != null ? `, capex ${sym}${num1(b.final, 0)}M (${b.finalStatus}) against ${sym}${num1(b.est, 0)}M at the decision to build` : ''}.` : '';
+  return `of the ${L.year} study: its team, stage, permits and schedule as the study had them, not as they stand today.${since}`;
+}
 function inputsBarHTML(d) {
   const L = d.loaded; const ch = studyChanges(d); const open = !!findQ.trim();
   const find = `<div class="c-find"><label for="ka-find" class="c-find-l">Find an input</label><div class="c-find-w">
@@ -3971,7 +3980,7 @@ function inputsBarHTML(d) {
   const bar = (st) => `<div class="panel c-tools" id="ka-tools">${find}<div class="c-tools-st">${st}</div>${inputsFileHTML()}</div>`;
   if (!L) return bar('<p class="small muted c-keys-src">Your own project: no study to compare with. Pick a study in the menu at the top for its pages and your changes from it.</p>');
   const f = cpiFactor(L.year);
-  const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${f !== 1 ? `, its ${L.year} costs, prices and credits in November 2026 money (×${f.toFixed(3)})` : ''}. Pages are the report’s own.</p>`;
+  const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${f !== 1 ? `, its ${L.year} costs, prices and credits in November 2026 money (×${f.toFixed(3)})` : ''}. Pages are the report’s own.</p><p class="small c-keys-src c-snap"><span class="pill flag-snap">Snapshot</span> ${esc(snapshotText(d))}</p>`;
   const list = ch.length ? `<details class="c-chg" id="ka-chg" data-open-id="ka-chg" ${state.open.has('ka-chg') ? 'open' : ''}><summary><span class="c-chg-c">${ch.length}</span> ${ch.length === 1 ? 'change' : 'changes'} from the study</summary>
     <ul class="c-chg-l">${ch.map((x) => `<li><span class="c-chg-k">${esc(x.label)}</span><span class="c-chg-v"><b>${esc(x.now)}</b> · study ${esc(x.was)}</span><button type="button" class="link-btn" data-ka-reset="${esc(x.path)}" aria-label="Reset ${esc(x.label)} to the study’s ${esc(x.was)}">Reset</button></li>`).join('')}</ul>
     ${ch.length > 1 ? '<p class="c-chg-a"><button type="button" class="btn" data-ka-reset-all>Reset all to the study</button></p>' : ''}</details>`
@@ -4037,7 +4046,7 @@ function onDepInput(t) {
   else if (ty === 'sel') v = raw === 'custom' ? getPath(state.dep, path) : raw;
   else if (ty === 'numsel') v = raw === 'custom' ? getPath(state.dep, path) : Number(raw);
   else if (ty === 'pct') v = raw === '' ? null : Math.max(0, Math.min(100, Number(raw))) / 100;
-  else { v = raw === '' ? null : Math.max(0, Number(raw)); if (v != null && (F[path] || {}).unit === '%') v = Math.min(v, 100); if (v != null && path === 'moisture') v = Math.min(v, 50); if (v != null && /^(wc|inv|pay)Days$/.test(path)) v = Math.min(v, 365); }
+  else { v = raw === '' ? null : Math.max(0, Number(raw)); if (v != null && (F[path] || {}).unit === '%') v = Math.min(v, 100); if (v != null && path === 'moisture') v = Math.min(v, 50); if (v != null && path === 'concGrade') v = Math.min(v, 10); if (v != null && /^(wc|inv|pay)Days$/.test(path)) v = Math.min(v, 365); }
   if (typeof v === 'number' && !isFinite(v)) return;
   if (path === 'decisionYears' && v != null) v = Math.min(30, Math.round(v));   // whole years
   if (path === 'firstProdIn' && v != null) v = Math.min(CAPEX_MAX_Y, Math.round(v * 4) / 4);   // quarters
@@ -5156,6 +5165,9 @@ async function addCompImport() {
 /* ---------- Range of outcomes: the runs, the spread, and the most to pay ---------- */
 // The runs go in short slices after each redraw, so the page stays responsive; the same random numbers every time.
 let mcJob = null;   // { key, s: the sampler, res: the result, prev: the last result, shown while these run }
+// Finished runs for the last six sets of inputs, so a setting moved and moved back shows its runs at once rather than running
+// them again. Only a full set is kept; a kept job is copied out, so nothing done to the job on screen changes what is kept.
+const MC_DONE = new Map(); const MC_DONE_MAX = 6;
 const mcPriceSet = () => state.mc.price[comOf(state.dep)] || {};
 const netCash = () => { const k = dealInputs(state.dep); return (k.cash - k.debt + k.other) * 1e6 * k.fx; };   // as the deal price adds it
 // The price you pay for the equity: typed in US$M, or as a price a share in the currency the shares trade in (which needs the
@@ -5208,6 +5220,8 @@ function mcEnsure() {
   if (!an || an.pending) { mcJob = null; return; }
   const ctl = ctlFor(a); const key = inputsKey(ctl, mcPriceSet());
   if (mcJob && mcJob.key === key) return;
+  const kept = MC_DONE.get(key);
+  if (kept) { MC_DONE.delete(key); MC_DONE.set(key, kept); mcJob = { ...kept, prev: null }; return; }   // the most recently used goes last
   const debt = debtPlan(a);
   const job = { key, ctl, s: mcStart(a, ctl, { price: mcPriceSet(), debt }), res: null, prev: mcJob ? mcJob.res || mcJob.prev : null,
     s0: a.offtake ? mcStart({ ...a, offtake: null }, ctl, { runs: MC_OFF_RUNS, price: mcPriceSet(), debt }) : null };   // the same runs without the offtake, to show what it is worth
@@ -5231,6 +5245,10 @@ function mcFinish(job) {
   if (job.s0) { const W = job.s0.result(); const n = W.n; const sub = Float64Array.from(R.vals.slice(0, n)).sort(); const q = (arr, p) => arr[Math.min(n - 1, Math.max(0, Math.round((n - 1) * p)))];
     R.off = { n, with: { p10: q(sub, 0.1), mean: sum(Array.from(sub)) / n }, without: { p10: W.p[10], mean: W.mean }, debtWith: R.debt, debtWithout: W.debt }; }
   job.res = R;
+  if (R.n === MC.runs) {
+    MC_DONE.delete(job.key); MC_DONE.set(job.key, { key: job.key, ctl: job.ctl, res: R, s: { done: R.n, runs: R.n, step: () => true, result: () => R }, s0: null });
+    while (MC_DONE.size > MC_DONE_MAX) MC_DONE.delete(MC_DONE.keys().next().value);
+  }
 }
 // The default price to test: the market cap when the company is listed, otherwise the equity value after risks.
 function mcOffer(an) {
@@ -6716,7 +6734,8 @@ function loadPreset(v) {
   renderAll(true);
   const f = ex ? cpiFactor(ex.year) : 1;
   const notes = [f !== 1 ? `its ${ex.year} costs, prices and credits in November 2026 money (×${f.toFixed(3)})` : '', ex && ex.mine ? (ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
-  showToast(`${esc(p[1])} loaded${notes.length ? `, with ${notes.join(' and ')}` : ''}. <button type="button" class="link-btn" data-undo-load>Undo</button>`);
+  const built = ex ? builtSince(state.dep) : null;
+  showToast(`${esc(p[1])} loaded${notes.length ? `, with ${notes.join(' and ')}` : ''}.${built ? ` A snapshot of the ${ex.year} study: the mine has since been built (first production ${esc(ymText(built.actual))}).` : ''} <button type="button" class="link-btn" data-undo-load>Undo</button>`);
   if (!ex) {   // a blank deposit: open the Deposit group at the resource table
     setTab('inputs', { keepScroll: true });
     const sec = document.querySelector('[data-open-id="sec-deposit"]'); sec.open = true; state.open.add('sec-deposit');
@@ -6778,7 +6797,8 @@ const numGrid = (t, cols, rows) => (Array.isArray(t) && t.length <= rows && t.ev
 function fieldOk(k, v, ctx) {
   const f = F[k]; const c = comOf(ctx);
   switch (f.type) {
-    case 'num': return finNum(v) && v >= 0 && (unitOf(k, ctx) !== '%' || v <= 100);
+    case 'num': if (k === 'concGrade') return finNum(v) && v > 0 && v <= 10;
+      return finNum(v) && v >= 0 && (unitOf(k, ctx) !== '%' || v <= 100);
     case 'pct': return finNum(v) && v >= 0 && v <= 1;
     case 'bool': return typeof v === 'boolean';
     case 'date': return asAtOk(v);
@@ -6789,7 +6809,6 @@ function fieldOk(k, v, ctx) {
     case 'juris': return typeof v === 'string' && (Object.keys(CP).some((x) => jurisList(x).some((j) => j.id === v)) || COUNTRY_RISK.some((r) => r[0] === v));
     case 'sel':
       if (k === 'ramp' && Array.isArray(v)) return v.length <= 6 && v.every((x) => finNum(x) && x >= 0 && x <= 1);
-      if (k === 'concGrade') return finNum(v) && v > 0 && v <= 10;
       if (k === 'buildYears') return finNum(v) && hasOwn(BUILD_PHASING, String(v));
       return (typeof f.opts === 'function' ? Object.keys(CP).flatMap((x) => f.opts({ commodity: x }) || []) : f.opts || []).some(([o]) => o === v);   // another metal's route is kept: the page reads it as this metal's default
     default: return false;
@@ -7322,6 +7341,17 @@ function runChecks() {
   group = 'Range of outcomes and questions to settle first';
   {
     const A = assetById('custom'); const anC = ANALYSIS.custom;
+    // Finished runs come back at once when the inputs come back: a kept full set is shown again, copied out; a short set is not kept.
+    if (anC && !anC.pending) {
+      const j0 = mcJob; const keepMap = new Map(MC_DONE); const key = inputsKey(ctlFor(A), mcPriceSet());
+      const fake = { key, ctl: ctlFor(A), res: { n: MC.runs }, s: { done: MC.runs, runs: MC.runs, step: () => true }, s0: null };
+      MC_DONE.set(key, fake); mcJob = null; mcEnsure(); const hit = mcJob;
+      const full = { key: '~chk-full', ctl: {}, s: { result: () => ({ n: MC.runs }) }, s0: null }; const part = { key: '~chk-part', ctl: {}, s: { result: () => ({ n: 200 }) }, s0: null };
+      mcFinish(full); mcFinish(part); const keeps = MC_DONE.has('~chk-full') && !MC_DONE.has('~chk-part') && MC_DONE.get('~chk-full').res === full.res;
+      MC_DONE.clear(); for (const [k, v] of keepMap) MC_DONE.set(k, v); mcJob = j0;
+      add('Finished runs are kept for the last six sets of inputs: a setting moved and moved back shows its runs at once, and only a full set is kept',
+        !!hit && hit !== fake && hit.res === fake.res && hit.key === key && hit.prev === null && keeps && MC_DONE_MAX === 6, `${MC_DONE.size} set${MC_DONE.size === 1 ? '' : 's'} kept now`);
+    }
     // A risk's draws: stratified so the check is exact, not lucky.
     const N = 20000; const zs = Array.from({ length: N }, (_, i) => normInv((i + 0.5) / N));
     const capexDial = DIALS.find((d) => d.id === 'capex'); const fundDial = DIALS.find((d) => d.id === 'funding'); const groundDial = DIALS.find((d) => d.id === 'ground');
@@ -7727,6 +7757,14 @@ function runChecks() {
   }
   group = 'Ramp-up costs, working capital and the process route';
   {
+    // Any concentrate grade: a box, priced pro rata to SC6; a file's grade is kept when it is above 0 and at most 10.
+    const P = COMMODITY.spodumene; const pr = (g) => P.unitPrice(1500, { concGrade: g, realisation: 1 });
+    const okG = F.concGrade.type === 'num' && fieldOk('concGrade', 5.2, { commodity: 'spodumene' }) && fieldOk('concGrade', 5.25, { commodity: 'spodumene' }) && !fieldOk('concGrade', 0, { commodity: 'spodumene' }) && !fieldOk('concGrade', 11, { commodity: 'spodumene' });
+    const Dl = depositDerived({ ...blankDeposit(), commodity: 'spodumene', concGrade: 5.2 });
+    add('A lithium concentrate can be any grade: SC5.2 is priced at 5.2 ÷ 6 of SC6, and a file keeps a grade above 0 and at most 10',
+      okG && Math.abs(pr(5.2) - 1300) < 1e-9 && pr(6) === 1500 && Dl.concGrade === 5.2, `at US$1,500/t SC6: SC5.2 US$${num1(pr(5.2), 0)}/t, SC6 US$${num1(pr(6), 0)}/t; the box takes ${F.concGrade.unit}`);
+  }
+  {
     const d0 = JSON.parse(JSON.stringify(state.dep)); const lv = state.levels.custom;
     const val = (d) => runModel(depositAsset(d, 'chk-rw'), { ...ctlFor(assetById('custom')), levels: lv, enabled: new Set() });
     const A0 = assetById('custom');
@@ -7769,6 +7807,17 @@ function runChecks() {
     add('At a valuation date only comparables public by then count, even ticked; a deal counts at the price paid', lateOut && paidOk && allIn && kn.length > 0 && (!m || (mAt === m.asPaid && mNow === m.perUnit)),
       `at ${at}: ${kn.length} of ${all.length} lithium comparables (${COMP_KINDS.map((K, i) => `${by[i]} ${noun[K.k] || K.k}`).join(', ')})${m ? `; ${m.name} at US$${num1(mAt, 1)}/t LCE as paid, US$${num1(mNow, 1)} normalised` : ''}; undated, all count`); }
   group = 'Saving and opening inputs';
+  {
+    // A study example is a snapshot of its study; where the mine has since been built, the bar and the people risk say so.
+    const ld = (id, name) => withStudy(EXAMPLES.find((x) => x.id === id), name);
+    const kv = ld('ex-kathleen', 'Kathleen Valley DFS (WA)'); const mn = ld('ex-manna', 'Manna DFS (WA)');
+    const txt = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const bk = txt(inputsBarHTML(kv)); const bm = txt(inputsBarHTML(mn)); const pk = depositDialDefaults(kv, depositDerived(kv)).people.reason;
+    const pOwn = depositDialDefaults({ ...kv, operator: 'similar' }, depositDerived(kv)).people.reason;
+    add('A study example says it is a snapshot of its study; where the mine has since been built, the inputs bar and the people risk say when',
+      /Snapshot of the 2021 study/.test(bk) && /first production 31 Jul 2024/.test(bk) && /A\$951M \(latest estimate\) against A\$473M/.test(bk) && /As at the 2021 study; the mine has since been built\./.test(pk)
+        && /Snapshot of the 2025 study/.test(bm) && !/since been built/.test(bm) && !/As at/.test(pOwn), `${pk} · ${bk.slice(bk.indexOf('Snapshot'), bk.indexOf('Snapshot') + 160)}…`);
+  }
   // Loading another project clears the price you pay, which was for another company's shares; Undo brings it back.
   { const u0 = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, ret: { ...state.ret }, mc: { ...state.mc, price: { ...state.mc.price } } };
     const keepJobs = { mc: mcJob, ret: retJob, undo: state.undo };
