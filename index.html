@@ -116,6 +116,9 @@ select.c-start { flex: none; min-height: 36px; padding: 4px 8px; border: 1px sol
 .c-ctl-k { font-size: 11.5px; font-weight: 650; color: var(--muted); }
 select.c-pick { min-height: 34px; max-width: 100%; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 650; cursor: pointer; }
 .c-vb-exp { gap: 6px; min-height: 34px; }
+.c-vb-exp::after { content: ""; flex: none; width: 5px; height: 5px; margin: 0 1px 3px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s ease; }   /* a menu: its arrow, as on the pickers beside it */
+.c-vb-exp[aria-expanded="true"]::after { margin: 3px 1px 0; transform: rotate(-135deg); }
+@media (max-width: 360px) { .c-vb-exp::after { display: none; } }   /* the narrowest phones: the pickers keep their words */
 .c-vb-wait { align-self: center; }
 .c-basis { margin: 0 0 6px; font-size: 12px; line-height: 1.4; color: var(--muted); }
 @media (min-width: 980px) and (max-width: 1099px) { .c-kpi.c-kpi-y { display: none; } }   /* so the bar keeps to one line */
@@ -298,10 +301,10 @@ details.c-chg > summary:focus-visible { outline: 2px solid var(--focus); outline
 /* ---------- Folding groups: the inputs and the cash flow ---------- */
 details.c-sec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; box-shadow: var(--lift); }
 .c-grp { margin: 0 2px; font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--muted); }   /* over each column of inputs */
-details.c-sec > summary, details.c-cash > summary { list-style: none; cursor: pointer; }
-details.c-sec > summary::-webkit-details-marker, details.c-cash > summary::-webkit-details-marker { display: none; }
-details.c-sec > summary::after, details.c-cash > summary::after { content: ""; flex: none; width: 7px; height: 7px; margin-right: 4px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); align-self: center; transition: transform .15s ease; }
-details.c-sec[open] > summary::after, details.c-cash[open] > summary::after { transform: rotate(-135deg); }
+details.c-sec > summary, details.c-cash > summary, details.c-pf > summary { list-style: none; cursor: pointer; }
+details.c-sec > summary::-webkit-details-marker, details.c-cash > summary::-webkit-details-marker, details.c-pf > summary::-webkit-details-marker { display: none; }
+details.c-sec > summary::after, details.c-cash > summary::after, details.c-pf > summary::after { content: ""; flex: none; width: 7px; height: 7px; margin-right: 4px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); align-self: center; transition: transform .15s ease; }
+details.c-sec[open] > summary::after, details.c-cash[open] > summary::after, details.c-pf[open] > summary::after { transform: rotate(-135deg); }
 details.c-sec > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; padding: 12px 14px; }
 details.c-cash > summary { display: flex; align-items: center; justify-content: space-between; }
 details.c-cash[open] > summary { margin-bottom: 10px; }
@@ -318,7 +321,21 @@ details.c-cash[open] > summary .c-sum-l { display: none; }   /* open, the card i
   details.c-cash > summary > .c-sum-st:not(.c-busy) { display: none; }
 }
 details.c-cash > summary > .c-sum-st { flex: none; font-size: 12.5px; color: var(--muted); }
-details.c-cash > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+details.c-cash > summary:focus-visible, details.c-pf > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+/* A panel that folds: its heading row is the summary; open, its rows sit as a panel's own do */
+details.c-pf::details-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; }
+details.c-pf:not([open]) > summary { margin-bottom: 0; }
+details.c-pf > summary { flex-wrap: nowrap; }   /* one row: in a narrow column the title wraps before a button or the arrow moves */
+details.c-pf > summary > :not(h2) { flex-shrink: 0; }
+details.c-pf > summary .link-btn { white-space: nowrap; }
+@media (max-width: 640px) {   /* a phone: the title, its export button and the arrow on one line, the panel's other buttons under them */
+  details.c-pf > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; }
+  details.c-pf > summary > .c-ph-a { display: contents; }
+  details.c-pf > summary > h2 { grid-area: 1 / 1; }
+  details.c-pf > summary .c-xp { grid-area: 1 / 2; }
+  details.c-pf > summary::after { grid-area: 1 / 3; }
+  details.c-pf > summary .link-btn, details.c-pf > summary .c-expand { grid-row: 2; grid-column: 1 / -1; justify-self: start; }
+}
 .c-sec-t { font-weight: 750; font-size: 15px; }
 .c-sec-s { font-size: 12.5px; color: var(--muted); text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .c-sec-b { padding: 0 14px 10px; }
@@ -1941,7 +1958,7 @@ function profileHTML(a, an) {
   const row = (label, f) => `<tr><th scope="row">${label}</th><td class="n">${f(s5)}</td><td class="n">${f(sL)}</td></tr>`;
   const tip = `<p>The mine plan year by year, as planned (before risks): ${esc(O.label.toLowerCase())} as bars, head grade as the line. ${D.hasSched ? 'It follows the year-by-year plan under Inputs, Mine plan.' : 'There is one grade for the whole life: add the study’s year-by-year plan under Inputs, Mine plan, to see grade, recovery and strip ratio change.'}</p>
     <p>The table sets the first five years against the whole life. Lenders and buyers look hardest at the first years: they repay the build.</p><p><b>${c === 'gold' ? 'Cash cost' : 'C1'}</b> and <b>AISC</b> are worked out as in the key numbers, per ${esc(CP[c].unitLong)}.</p>`;
-  return `<section class="panel c-panel" id="prof" aria-labelledby="prof-t"><div class="c-ph"><h2 id="prof-t">Production profile${info('i-prof', tip, 'About the production profile')}</h2><span class="c-ph-a"><button type="button" class="link-btn" data-go="inputs#sum-plan">Mine plan inputs</button>${xpBtn('prof', 'the production profile')}</span></div>
+  return `${panelFold('prof')}<summary class="c-ph"><h2 id="prof-t">Production profile${info('i-prof', tip, 'About the production profile')}</h2><span class="c-ph-a"><button type="button" class="link-btn" data-go="inputs#sum-plan">Mine plan inputs</button>${xpBtn('prof', 'the production profile')}</span></summary>
     <div class="c-prof"><div class="chart" id="prof-chart"></div>
     <div class="table-wrap"><table class="c-prof-t" data-xp-name="Production profile: first years and life of mine"><thead><tr><th scope="col">A year</th><th scope="col">First ${s5.n === 1 ? 'year' : `${s5.n} years`}</th><th scope="col">Life of mine</th></tr></thead><tbody>
       ${row(`${O.label}, ${O.u}`, (x) => num1(O.f(x.out), outDp))}
@@ -1951,7 +1968,7 @@ function profileHTML(a, an) {
       ${D.method !== 'ug' && isFinite(sL.strip) ? row('Strip ratio, w:o', (x) => (isFinite(x.strip) ? num1(x.strip, 1) : '–')) : ''}
       ${row(`${c === 'gold' ? 'Cash cost' : 'C1'}, US$${per}`, (x) => cost(x.c1))}
       ${row(`AISC, US$${per}`, (x) => cost(x.aisc))}
-    </tbody></table><p class="small muted">As planned, before risks: ${ys.length} years of output from ${yearLabel(ys[0].year)}${D.hasSched ? `, from the ${D.schedN}-year plan` : ', one grade for the whole life'}.</p></div></div></section>`;
+    </tbody></table><p class="small muted">As planned, before risks: ${ys.length} years of output from ${yearLabel(ys[0].year)}${D.hasSched ? `, from the ${D.schedN}-year plan` : ', one grade for the whole life'}.</p></div></div></details>`;
 }
 function profileSVG(P, width) {
   const W = Math.max(300, width); const narrow = W < 520; const H = narrow ? 210 : 240; const m = { l: 42, r: 40, t: 18, b: 26 };
@@ -1985,17 +2002,17 @@ function debtHTML(a, an) {
   const tip = `<p>The loan is the debt share of the funding gap (owner’s capex less cash and any partner’s investment). It is drawn as the build spends and its interest is added to it until the end of the first production year, a ramp-up year that lenders do not test; then come equal yearly payments over the repayment years. All at a real rate, like the rest of the model.</p>
     <p><b>Debt cover</b> is the owner’s cash from operations after tax, mining tax, sustaining capex and working capital, divided by that year’s payment. Tax is before any interest deduction, so the cover errs low. A year below the minimum breaks the covenant; lenders would then stop dividends or call for more equity. <b>Loan life cover</b> is the present value of that cash over the repayment years, at the loan’s rate, ÷ the loan at first production.</p>
     <p>Both cases are after risks: on your price deck, and on the Downside deck. Capex overruns in the risk settings fall on equity; the loan stays as planned.</p>`;
-  const head = `<div class="c-ph"><h2 id="debt-t">Debt cover${info('i-debt', tip, 'About debt cover')}</h2><button type="button" class="link-btn" data-go="inputs#sum-finance">Financing inputs</button></div>`;
+  const top = `<details class="panel c-panel c-cash" id="debt" data-open-id="sec-debt" aria-labelledby="debt-t" ${state.open.has('sec-debt') ? 'open' : ''}><summary id="sum-debt"><span class="c-sum-h"><h2 id="debt-t">Debt cover${info('i-debt', tip, 'About debt cover')}</h2>`;
   const low = (T) => (!T || !T.rows.length ? 'no years to test' : T.closed ? 'not repaid' : `<b>${coverText(T.min)}</b> (${yearLabel(T.minYear)})`);
-  if (!C) return `<section class="panel c-panel" id="debt" aria-labelledby="debt-t">${head}<p class="small muted">No loan to test: cash${state.dep.partnerM > 0 ? ' and the partner’s investment' : ''} cover the owner’s capex, or the build is funded by shares alone. Set the debt share under <b>Funding the build</b>.</p></section>`;
+  if (!C) return `${top}<span class="c-sum-l">No loan to test</span></span></summary><p class="small muted">No loan to test: cash${state.dep.partnerM > 0 ? ' and the partner’s investment' : ''} cover the owner’s capex, or the build is funded by shares alone. Set the debt share under <b>Funding the build</b>. <button type="button" class="link-btn" data-go="inputs#sum-finance">Financing inputs</button></p></details>`;
   const { plan, deck, down, dk } = C; const k = dealInputs(state.dep);
   const line = (T, label) => (!T ? `${label}: no years to test.` : T.closed ? `${label}: the mine does not pay to run, so the loan is not repaid.` : `${label}: lowest cover ${coverText(T.min)} in ${yearLabel(T.minYear)}${T.breaks.length ? `, below ${coverText(plan.min)} in ${yearRuns(T.breaks)}` : `, above ${coverText(plan.min)} every year`}${T.llcr != null ? `; loan life cover ${coverText(T.llcr)}` : ''}${T.unpaid ? `; ${money(T.unpaid)} still owed when the mine stops` : ''}.`);
   const base = deck && deck.rows.length ? deck : down && down.rows.length ? down : null;
   const rows = (base ? base.rows : []).map((x) => { const dn = down && down.rows.find((q) => q.year === x.year);
     const cell = (v, bad) => `<td class="n ${bad ? 'neg' : ''}">${v}</td>`;
     return `<tr><th scope="row">${yearLabel(x.year)}</th>${moneyCell(x.cfads)}${x.grace ? '<td class="n muted">interest added</td>' : `<td class="n">${money(x.service)}</td>`}${cell(x.grace ? '–' : coverText(x.dscr), x.dscr != null && x.dscr < plan.min)}${cell(dn ? coverText(dn.dscr) : '–', dn && dn.dscr != null && dn.dscr < plan.min)}${moneyCell(x.bal)}</tr>`; }).join('');
-  const sum = `<summary id="sum-debt"><span class="c-sum-h"><h2 id="debt-t">Debt cover${info('i-debt', tip, 'About debt cover')}</h2><span class="c-sum-l">Loan <b>${money(plan.amount)}</b> · lowest cover ${low(deck)} on the ${esc(myDeck().label)} deck, ${low(down)} on the Downside · covenant ${coverText(plan.min)}</span></span>${xpBtn('debt', 'the debt cover chart and table')}</summary>`;
-  return `<details class="panel c-panel c-cash" id="debt" data-open-id="sec-debt" aria-labelledby="debt-t" ${state.open.has('sec-debt') ? 'open' : ''}>${sum}
+  const sum = `${top}<span class="c-sum-l">Loan <b>${money(plan.amount)}</b> · lowest cover ${low(deck)} on the ${esc(myDeck().label)} deck, ${low(down)} on the Downside · covenant ${coverText(plan.min)}</span></span>${xpBtn('debt', 'the debt cover chart and table')}</summary>`;
+  return `${sum}
     <p class="small">Loan ${money(plan.amount)}: ${num1(k.gear * 100, 0)}% of the ${money(fundingGap(a, k))} funding gap, at ${num1(plan.rate * 100, 1)}% real, repaid in ${plan.years} equal payments${base ? ` from ${base.start}${base.peak > plan.amount * 1.005 ? `; with interest added during the build and the first production year, it peaks at ${money(base.peak)}` : ''}` : ''}.</p>
     <ul class="c-mv c-debt-l"><li><span>${esc(line(deck, deckName(myDeck())))}</span></li><li><span>${esc(line(down, `Downside deck (${fmtPrice(dk.flat)} flat)`))}</span></li></ul>
     <p class="small" id="debt-mc">${esc(debtMcText())}</p>
@@ -2724,6 +2741,7 @@ function initDeposits() {
 for (const a of ASSETS) if (!a.dialDefaults.funding) a.dialDefaults.funding = { level: 'L' };
 for (const a of ASSETS) if (!a.resolved) a.resolved = resolveCosts(a, ASSETS);
 
+const PANEL_FOLDS = ['risks', 'walk', 'cases', 'sens', 'grid', 'prof', 'cmp-sum', 'cmp-trading', 'cmp-takeover', 'cmp-deal', 'cmp-builds', 'deal', 'kn', 'dil'];   // the panels that fold, open at first
 const state = {
   dep: INITIAL_DEP,
   deckBy: { gold: 'spot', spodumene: 'req', copper: 'req', custom: 'req' },   // custom: your project's deck, in its commodity's decks
@@ -2731,7 +2749,7 @@ const state = {
   levels: Object.fromEntries(ASSETS.map((a) => [a.id, Object.fromEntries(DIALS.map((d) => [d.id, a.dialDefaults[d.id].level]))])),
   ext: Object.fromEntries(ASSETS.map((a) => [a.id, 0])),
   tableMode: 'risk',
-  open: new Set(),                        // folds you opened: the key assumptions and the input groups start folded
+  open: new Set(PANEL_FOLDS.map((id) => `pn-${id}`)),   // open folds: the panels start open; the key assumptions, the input groups and the folds inside panels start shut
   whatIf: { price: 0, capex: 0, opex: 0, recovery: 0, grade: 0, delay: 0, rate: 0 },   // what-if moves on top of your inputs (your project only)
   sheet: { view: 'all', move: 10, item: 'wi:price' },   // the full-size sensitivity view
   undo: null,                             // the inputs before a study was loaded, for one step back
@@ -4105,9 +4123,9 @@ function risksHTML(a, an) {
   const total = an.risk.npvAttr - an.base.npvAttr; const [tv, tc] = worth(total);
   const foot = `<tfoot role="rowgroup"><tr class="c-rk-t" role="row"><th scope="row" role="rowheader">All risks</th><td class="c-rk-f" role="cell"><span class="muted">from ${esc(money(an.base.npvAttr))} to ${esc(money(an.risk.npvAttr))}</span></td><td role="cell"></td><td class="n c-sl-v ${tc}" role="cell" data-n="${+(total / 1e6).toFixed(3)}">${tv}</td></tr></tfoot>`;
   const tip = '<p>Standard risk settings for this project: pick Low, Medium or High, or open a row for its slider in quarter steps. Each changes one part of the model: an input, a delay, a chance of stoppage, or the discount rate.</p><p><b>Figure</b>: what the setting gives this project now. <b>Value</b>: what it takes, worked out one after another in this order, so the amounts add up to the gap between value before and after risks. The value walk beside shows the same, biggest first.</p>';
-  return `<section class="panel c-panel" id="risks" aria-labelledby="risks-t"><div class="c-ph"><h2 id="risks-t">Risks${info('i-risks', tip, 'About the risks')}</h2>${changed ? `<button type="button" class="link-btn" id="reset-risks" data-reset-all>Reset (${changed})</button>` : ''}${xpBtn('risks', 'the risk table')}</div>
+  return `${panelFold('risks')}<summary class="c-ph"><h2 id="risks-t">Risks${info('i-risks', tip, 'About the risks')}</h2>${changed ? `<button type="button" class="link-btn" id="reset-risks" data-reset-all>Reset (${changed})</button>` : ''}${xpBtn('risks', 'the risk table')}</summary>
     <div class="table-wrap c-rk-w"><table class="cmp c-rk" data-xp-name="Risks" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Risk</th><th scope="col" role="columnheader">Figure</th><th scope="col" role="columnheader">Setting</th><th scope="col" class="n" role="columnheader">Value</th></tr></thead>
-    <tbody role="rowgroup">${rows}</tbody>${foot}</table></div></section>`;
+    <tbody role="rowgroup">${rows}</tbody>${foot}</table></div></details>`;
 }
 
 /* ---------- Case moves: move a driver, see the value ---------- */
@@ -4226,8 +4244,8 @@ function casesHTML(a, an) {
   const ed = `<details class="more c-fold c-case-ed" id="case-ed" data-open-id="sec-case-ed"${state.open.has('sec-case-ed') ? ' open' : ''}><summary>Edit the moves<span class="c-case-s">${esc(cn.name)}: ${esc(moved || 'none')}</span></summary>
     <div class="c-case-a">${acts}${whatIfOn() ? '<button type="button" class="link-btn" id="reset-wi" data-wi-reset>Back to the base case</button>' : ''}</div>${form}${rows}</details>`;
   const tip = '<p>A case is a set of moves on top of your inputs: price, capex, opex, recovery, grade and a later start. The base case moves nothing. Every column is a full run of the model with your risk settings, deck and rate. Pick a case’s name to use it; <b>Case</b> in the bar does the same on any tab.</p><p><b>Edit the moves</b> opens the sliders: in bold the figure the model uses now, at the ends the figure at each end, and what that one move is worth. Save the moves under a name. Cases are kept in this browser and apply to any project. The two examples are illustrative moves, not forecasts: change or delete them.</p>';
-  return `<section class="panel c-panel" id="cases" aria-labelledby="wi-t"><div class="c-ph"><h2 id="wi-t">Cases${info('i-wi', tip, 'About cases')}</h2>${xpBtn('cases', 'the case table')}</div>
-    <div class="table-wrap"><table class="cmp c-cases" data-xp-name="Cases"><thead><tr><th scope="col">Case</th>${head}</tr></thead><tbody>${moves}</tbody><tbody>${res}</tbody></table></div>${ed}</section>`;
+  return `${panelFold('cases', 'wi-t')}<summary class="c-ph"><h2 id="wi-t">Cases${info('i-wi', tip, 'About cases')}</h2>${xpBtn('cases', 'the case table')}</summary>
+    <div class="table-wrap"><table class="cmp c-cases" data-xp-name="Cases"><thead><tr><th scope="col">Case</th>${head}</tr></thead><tbody>${moves}</tbody><tbody>${res}</tbody></table></div>${ed}</details>`;
 }
 // Value with extra moves on top of the current what-ifs.
 function wiValue(extra = {}, before = false, full = false) {
@@ -4280,8 +4298,8 @@ function keyNumbersHTML(a, an) {
   const tip = `<p><b>Output</b> is ${cm === 'gold' ? 'payable gold' : cm === 'copper' ? 'payable copper' : `concentrate, and its lithium carbonate equivalent (LCE = Li₂O × ${LCE_PER_LI2O})`}, a year at full rate.</p>
     <p><b>${cm === 'gold' ? 'Cash cost' : 'C1'}</b> is mining, processing, site G&amp;A, ${cm === 'gold' ? 'refining' : cm === 'copper' ? 'transport, freight and treatment and refining charges' : 'haulage to the ship'} and other costs, less by-product credits, per ${esc(CP[cm].unitLong)}${cm === 'spodumene' ? ', free on board' : ''}. <b>AISC</b> adds royalties, sustaining capex and head office.</p>
     <p>Output and costs are as planned, before risks. <b>Breakeven</b> is the flat price at which value after risks is zero. <b>Payback</b> is the year the owner’s cash after risks, undiscounted, has repaid the build. <b>Value per unit of resource</b> divides value after risks by the owner’s share of the resource (${cm === 'gold' ? 'ounces' : cm === 'copper' ? 'pounds of copper' : 'tonnes of LCE'}), the yardstick deals are often quoted in.</p>`;
-  return `<section class="panel c-panel" id="kn" aria-labelledby="kn-t"><div class="c-ph"><h2 id="kn-t">Key numbers${info('i-kn', tip, 'About the key numbers')}</h2>${xpBtn('kn', 'the key numbers')}</div>
-    <dl class="c-kn" data-xp-name="Key numbers">${keyNumbers(a, an).map((k) => `<div><dt>${esc(k.label)}</dt><dd><b>${esc(k.value)}</b><small>${esc(k.sub)}</small></dd></div>`).join('')}</dl></section>`;
+  return `${panelFold('kn')}<summary class="c-ph"><h2 id="kn-t">Key numbers${info('i-kn', tip, 'About the key numbers')}</h2>${xpBtn('kn', 'the key numbers')}</summary>
+    <dl class="c-kn" data-xp-name="Key numbers">${keyNumbers(a, an).map((k) => `<div><dt>${esc(k.label)}</dt><dd><b>${esc(k.value)}</b><small>${esc(k.sub)}</small></dd></div>`).join('')}</dl></details>`;
 }
 
 /* ---------- Deal price: equity value, value a share, P/NAV, and the methods side by side ---------- */
@@ -4393,7 +4411,7 @@ function dealHTML(a, an) {
   const GO = { dcf: 'dcf', buyer: 'dcf', trading: 'comps#cmp-trading', takeovers: 'comps#cmp-takeover', deals: 'comps#cmp-deal' };
   const meth = v.methods.map((m) => `<tr><th scope="row">${GO[m.k] ? `<button type="button" class="link-btn" data-go="${GO[m.k]}">${esc(m.label)}</button>` : esc(m.label)}<span class="c-mnote">${esc(m.note)}</span></th>${moneyCell(m.lo)}${moneyCell(m.mid)}${moneyCell(m.hi)}<td class="wrap-cell small c-mbasis">${esc(m.note)}</td></tr>`).join('');
   const missing = ['trading', 'takeovers', 'deals'].filter((x) => !v.methods.some((m) => m.k === x));
-  return `<section class="panel c-panel" id="deal" aria-labelledby="deal-t"><div class="c-ph"><h2 id="deal-t">Deal price${info('i-deal', tip, 'About the deal price')}</h2>${xpBtn('deal', 'the deal price charts and tables')}</div>${basisLine()}
+  return `${panelFold('deal')}<summary class="c-ph"><h2 id="deal-t">Deal price${info('i-deal', tip, 'About the deal price')}</h2>${xpBtn('deal', 'the deal price charts and tables')}</summary>${basisLine()}
     <p class="c-deal-range"><span class="muted">Indicated equity value</span> <b>${money(v.range.lo)} – ${money(v.range.hi)}</b>${v.listed ? ` <span class="muted">${usdSh(v.range.lo / v.shares)}–${usdSh(v.range.hi / v.shares)} a share</span>` : ''}</p>
     ${bridge}${mkt.length ? `<dl class="c-kn c-kv2" data-xp-name="Market cap and P/NAV">${kv(mkt)}</dl>` : ''}${ltLine}
     <div class="c-fhead"><h3 class="c-fhead-t">Equity value by method</h3>${v.listed ? `<fieldset class="seg c-fseg"><legend class="sr-only">Draw the football field in</legend><input type="radio" name="ffunit" id="ff-m" value="m" data-role="ffunit" ${state.ffUnit !== 'share' ? 'checked' : ''}><label for="ff-m">US$M</label><input type="radio" name="ffunit" id="ff-s" value="share" data-role="ffunit" ${state.ffUnit === 'share' ? 'checked' : ''}><label for="ff-s">A share (${esc(k.sym)})</label></fieldset>` : ''}</div>
@@ -4403,7 +4421,7 @@ function dealHTML(a, an) {
     ${!v.listed ? '<p class="small muted">Add the share price and shares outstanding under <b>Company and deal</b> for market cap, P/NAV and value a share.</p>' : ''}${missing.length ? `<p class="small muted">No market data yet for ${missing.map((x) => ({ trading: 'trading peers', takeovers: 'takeovers', deals: 'precedent EV/resource' }[x])).join(', ')} in ${esc(myCP().name.toLowerCase())}.</p>` : ''}
     ${decksHTML()}
     <h3 class="c-fin-h">Financing analysis</h3><p class="small muted c-fin-n">How the build is paid for: these figures sit outside the equity value above. Set them under <b>Funding the build</b>.</p>
-    <dl class="c-kn c-kv2" data-xp-name="Financing analysis">${kv(rows)}</dl></section>`;
+    <dl class="c-kn c-kv2" data-xp-name="Financing analysis">${kv(rows)}</dl></details>`;
 }
 // Football field: one bar per method across its range, labelled at both ends, the mid marked, the indicated band shaded, the
 // market cap dashed and the price you pay solid. In US$M, or a share in the currency the shares trade in.
@@ -4553,9 +4571,9 @@ function compsHTML(a, an) {
   const drv = `<label class="c-cmp-drv" for="cmp-drv">Chart against <select id="cmp-drv" data-role="cmp-drv">${options(Object.entries(COMP_DRV).map(([k, x]) => [k, x.short || x.label]), state.comps.drv)}</select></label>`;
   const you = `${esc(STAGE_NAME[st])} stage, ${esc(D.juris.country)} (country risk ${pct(D.crp, 1)})${pending ? '' : `, value before risks ${money(an.base.npvAttr)}`}${res > 0 ? `, resource ${resText(c, res)} (owner’s share)` : ''}`;
   // The summary first: each set's count, median and middle half, and what they imply for you, beside the DCF after risks.
-  const head = `<section class="panel c-panel" id="cmp-sum" aria-labelledby="cmp-t"><div class="c-ph"><h2 id="cmp-t">Comparables${info('i-cmp', tip, 'About the comparables')}</h2>${xpBtn('cmp-sum', 'the comps summary')}</div>
+  const head = `${panelFold('cmp-sum', 'cmp-t')}<summary class="c-ph"><h2 id="cmp-t">Comparables${info('i-cmp', tip, 'About the comparables')}</h2>${xpBtn('cmp-sum', 'the comps summary')}</summary>
     <p class="small c-you">Your project: ${you}.${has ? '' : ' Enter the study NPV under <b>Company and deal</b> to price it as the peers are quoted.'}${compAt() ? ` Valued at ${esc(asAtText(true))}: ${(() => { const all = compsAll().filter((r) => r.commodity === c); const k = all.filter(compKnown).length; return `${k} of the ${all.length} comparables were public by then, so only ${k === 1 ? 'it counts' : 'they count'}`; })()}.` : ''}</p>
-    <div class="c-cmp-ctl">${seg}${drv}</div>${compSumHTML(c, dv, nb, res, pending)}${compToolsHTML()}</section>`;
+    <div class="c-cmp-ctl">${seg}${drv}</div>${compSumHTML(c, dv, nb, res, pending)}${compToolsHTML()}</details>`;
   return head + COMP_KINDS.map((K) => compCardHTML(K, c, dv, res, pending, K.k === 'takeover' ? expertsHTML(c) : '')).join('') + buildsHTML(a);
 }
 // What the independent experts in recent takeovers concluded: their value a share against the offer, and their DCF of the
@@ -4580,8 +4598,8 @@ function expertsHTML(c) {
 function compCardHTML(K, c, dv, res, pending, extra = '') {
   const rs = compsOf(c, K.k); const id = `cmp-${K.k}`;
   const unitNote = K.k === 'deal' ? `, US$ per ${PER_UNIT[c].unit}` : '';
-  const head = `<div class="c-ph"><h2 id="${id}-t">${esc(K.label)}</h2>${rs.length ? xpBtn(id, `the ${K.label.toLowerCase()} chart and table`) : ''}</div><p class="small muted">${esc(K.what)}${esc(unitNote)}.</p>`;
-  if (!rs.length) return `<section class="panel c-panel" id="${id}" aria-labelledby="${id}-t">${head}<p class="small muted">None collected yet for ${esc(CP[c].name.toLowerCase())}.</p>${extra}</section>`;
+  const head = `<summary class="c-ph"><h2 id="${id}-t">${esc(K.label)}</h2>${rs.length ? xpBtn(id, `the ${K.label.toLowerCase()} chart and table`) : ''}</summary><p class="small muted">${esc(K.what)}${esc(unitNote)}.</p>`;
+  if (!rs.length) return `${panelFold(id)}${head}<p class="small muted">None collected yet for ${esc(CP[c].name.toLowerCase())}.</p>${extra}</details>`;
   const q = compQ(c, K.k); const m = dv && dv.methods.find((x) => x.k === K.method);
   const fv = (x) => (x == null || !isFinite(x) ? '–' : K.k === 'deal' ? PER_UNIT[c].fmt(x) : `${num1(x, 2)}×`);
   const imp = m ? `<p class="c-deal-range"><span class="muted">Implied equity value</span> <b>${money(m.lo)} – ${money(m.hi)}</b> <span class="muted">median ${money(m.mid)}: ${esc(m.note)}</span></p>`
@@ -4604,10 +4622,10 @@ function compCardHTML(K, c, dv, res, pending, extra = '') {
   const usdM = (x) => (x == null ? '' : esc(`US$${num1(x, 0)}M`));
   const footRow = (t, f) => `<tr><td></td><th scope="row">${t}</th><td class="n"><b>${fv(stat(f, uv.map(compVal)))}</b></td><td></td><td></td><td class="n">${usdM(stat(f, uv.map((r) => r.ev)))}</td>${K.k === 'deal' ? '' : `<td class="n">${usdM(stat(f, uv.map((r) => r.nav)))}</td><td></td>`}<td></td><td></td></tr>`;
   const foot = uv.length ? `<tfoot>${footRow(`Median of the ${uv.length} used`, (v) => quartiles(v).median)}${uv.length > 2 ? footRow(`Mean of the ${uv.length} used`, (v) => sum(v) / v.length) : ''}</tfoot>` : '';
-  return `<section class="panel c-panel" id="${id}" aria-labelledby="${id}-t">${head}${imp}
+  return `${panelFold(id)}${head}${imp}
     <div class="table-wrap"><table class="cmp c-ctab"><caption class="sr-only">${esc(K.label)}: tick a row to use it in the ranges</caption><thead>${thead}</thead><tbody>${rows}</tbody>${foot}</table></div>
     <p class="small muted c-ctab-n">${used} of ${rs.length} used${q ? `; 25th, 50th and 75th percentiles ${fv(q.q1)}, ${fv(q.median)} and ${fv(q.q3)}` : ''}.${compDateNote(rs)} <button type="button" class="link-btn" data-cmp-reset="${K.k}">Back to the default picks</button></p>
-    ${legend}<div class="chart c-cmp-chart" id="${id}-chart"></div>${extra}</section>`;
+    ${legend}<div class="chart c-cmp-chart" id="${id}-chart"></div>${extra}</details>`;
 }
 // What the valuation date does to a set: how many it leaves out, and which deals it counts at the price paid.
 function compDateNote(rs) {
@@ -5417,7 +5435,7 @@ function diligence(a, an) {
     return { d, x, q: def.question || d.question, reason: def.reason || '', now: b ? b.delta : 0, gain: lo - v, loss: hi - v, stake: lo - hi };
   }).sort((p, q) => q.stake - p.stake);
 }
-function dilHTML(a, an) { return `<section class="panel c-panel" id="dil" aria-labelledby="dil-t">${dilInner(a, an)}</section>`; }
+function dilHTML(a, an) { return `${panelFold('dil')}${dilInner(a, an)}</details>`; }
 function dilInner(a, an) {
   const L = diligence(a, an); const R = mcJob && mcJob.res;
   const share = (id) => { const x = R && R.drivers.list.find((d) => d.id === id); return x ? x.share : null; };
@@ -5429,7 +5447,7 @@ function dilInner(a, an) {
       <p class="c-q-s">${bits.join(' · ')} · <button type="button" class="link-btn" data-go="dcf#lvl-${r.d.id}">Set it</button></p></li>`;
   };
   const tip = '<p>The question behind each risk, ranked by the value riding on its answer: the value after risks if diligence puts the risk at Low, less the value if it puts it at High, with the other risks as set. Settle the top ones first.</p><p><b>Takes</b> is what the risk takes from the value now. <b>Of the spread</b> is its share of the range of outcomes. The questions follow your inputs: a study’s testwork, permits and capex basis change them.</p>';
-  return `<div class="c-ph"><h2 id="dil-t">Diligence priorities${info('i-dil', tip, 'About the diligence priorities')}</h2><button type="button" class="link-btn" data-go="dcf">Risks and sensitivities</button></div>
+  return `<summary class="c-ph"><h2 id="dil-t">Diligence priorities${info('i-dil', tip, 'About the diligence priorities')}</h2><button type="button" class="link-btn" data-go="dcf">Risks and sensitivities</button></summary>
     <p class="small muted">Value at stake on each answer: Low against High.</p>
     <ol class="c-q">${L.slice(0, 5).map(item).join('')}</ol>
     ${L.length > 5 ? `<details class="more" data-open-id="sec-dil" ${state.open.has('sec-dil') ? 'open' : ''}><summary>The other ${L.length - 5}</summary><ol class="c-q" start="6">${L.slice(5).map(item).join('')}</ol></details>` : ''}`;
@@ -5495,14 +5513,14 @@ function buildsHTML(a) {
   const nL = Q.left.length; const setBy = `${Q.r.n} of ${rated.length} final costs and ${Q.s.n} of ${nSlip} first productions set the levels`; const leftOut = nL ? `${esc(andList(Q.left))} ${nL === 1 ? 'is' : 'are'} left out` : '';
   const basis = Q.asAt || nL ? `<p class="small">${Q.asAt ? `Only outcomes public by ${esc(Q.atText)}, the valuation date, count${nL ? `, and ${leftOut}` : ''}` : leftOut}: ${setBy}.${nL ? ` <button type="button" class="link-btn" data-builds-all>Use ${nL === 1 ? 'it' : 'them'} again</button>` : ''}</p>${few ? `<p class="c-warn">${few}</p>` : ''}` : '';
   const yours = `<p class="small">Your capex setting, ${esc(levelName(you.x).toLowerCase())}: ${pct(you.ratio - 1, 0, true)} on ${money(D.capexRisky * 1e6)}${D.capexRisky < D.capexM - 0.05 ? ' not yet committed' : ''} and ${num1(you.slip, 1)} months late. ${you.under} of ${you.n} builds came in at or under ${num1(you.ratio, 2)}×. <button type="button" class="link-btn" data-go="dcf#lvl-capex">Capex and schedule risk</button></p>`;
-  return `<section class="panel c-panel" id="cmp-builds" aria-labelledby="cmp-builds-t"><div class="c-ph"><h2 id="cmp-builds-t">Build outcomes${info('i-builds', tip, 'About the build outcomes')}</h2>${xpBtn('cmp-builds', 'the build outcomes chart and table')}</div>
+  return `${panelFold('cmp-builds')}<summary class="c-ph"><h2 id="cmp-builds-t">Build outcomes${info('i-builds', tip, 'About the build outcomes')}</h2>${xpBtn('cmp-builds', 'the build outcomes chart and table')}</summary>
     <p class="small muted">Real builds’ final or latest capex against the estimate at the decision to build, and their first production against the plan. They set the Capex and schedule risk; untick one under Every build to leave it out.</p>
     ${sum}${basis}${yours}
     <div class="c-legend small" aria-hidden="true"><span><i class="lg-used"></i>${Q.r.n < rated.length ? 'Used' : 'A build'}</span>${Q.r.n < rated.length ? '<span><i class="lg-out"></i>Not used</span>' : ''}<span><i class="lg-band"></i>Within 40% of the estimate</span><span><i class="lg-you"></i>Your setting</span></div>
     <div class="chart c-cmp-chart" id="cmp-builds-chart"></div>
     <details class="more c-fold" data-open-id="sec-builds" ${state.open.has('sec-builds') ? 'open' : ''}><summary>Every build, with its notes and sources</summary>
     <div class="table-wrap"><table class="cmp c-ctab c-btab"><caption class="sr-only">Build outcomes: capex and schedule against the estimate</caption><thead><tr><th scope="col" class="c-use">Use</th><th scope="col">Build</th><th scope="col">Metal</th><th scope="col">Estimate</th><th scope="col">Final or latest</th><th scope="col">÷ estimate</th><th scope="col">First production</th><th scope="col">Notes</th><th scope="col">Sources</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="small muted">Untick a build to leave it out.${Q.asAt ? ' An outcome marked “public from” a date after the valuation date does not count yet.' : ''} Grey rows set nothing: no outcome in the documents${Q.asAt ? ', none public by the valuation date,' : ''} or left out. A build with no final cost counts for the schedule only. The collector skipped Séguéla (web pages only) and found no outcome document for Goulamina.</p></details></section>`;
+    <p class="small muted">Untick a build to leave it out.${Q.asAt ? ' An outcome marked “public from” a date after the valuation date does not count yet.' : ''} Grey rows set nothing: no outcome in the documents${Q.asAt ? ', none public by the valuation date,' : ''} or left out. A build with no final cost counts for the schedule only. The collector skipped Séguéla (web pages only) and found no outcome document for Goulamina.</p></details></details>`;
 }
 // One dot per build on final ÷ estimate, the Low, Medium and High settings marked, your setting dashed.
 function buildsSVG(width) {
@@ -5531,8 +5549,8 @@ function drawDeal() {
 let panelSens = null;   // what the panel's tornado draws
 function sensHTML() {
   panelSens = sensNow(); const more = panelSens.rows.length - 8;
-  return `<section class="panel c-panel" id="sens" aria-labelledby="sens-t"><div class="c-ph"><h2 id="sens-t">Sensitivities${info('i-sens', '<p>Value after risks when each input moves 10% down and up on its own, the biggest first: red, value falls; blue, value rises. Years to construction moves by one year, later only.</p><p><b>Full view</b> has every input at ±10, 20 or 50%, any one sensitivity across its whole range, and two drivers at once, each with a table of the figures. The chart button on each risk and case move opens its own chart.</p>', 'About the sensitivities')}</h2><span class="c-ph-a"><button type="button" class="btn c-expand" data-sens-sheet>${ICON_EXPAND}Full view</button>${xpBtn('sens', 'the sensitivities chart')}</span></div>
-    <p class="small muted">Each input ±10%, biggest first<span id="sens-more">${more > 0 ? `; ${more} more in the full view` : ''}</span>.</p>${basisLine()}<div class="chart" id="sens-chart"></div></section>`;
+  return `${panelFold('sens')}<summary class="c-ph"><h2 id="sens-t">Sensitivities${info('i-sens', '<p>Value after risks when each input moves 10% down and up on its own, the biggest first: red, value falls; blue, value rises. Years to construction moves by one year, later only.</p><p><b>Full view</b> has every input at ±10, 20 or 50%, any one sensitivity across its whole range, and two drivers at once, each with a table of the figures. The chart button on each risk and case move opens its own chart.</p>', 'About the sensitivities')}</h2><span class="c-ph-a"><button type="button" class="btn c-expand" data-sens-sheet>${ICON_EXPAND}Full view</button>${xpBtn('sens', 'the sensitivities chart')}</span></summary>
+    <p class="small muted">Each input ±10%, biggest first<span id="sens-more">${more > 0 ? `; ${more} more in the full view` : ''}</span>.</p>${basisLine()}<div class="chart" id="sens-chart"></div></details>`;
 }
 function drawCharts() {
   drawDeal(); drawRange(); drawRet(); drawProfile(); drawDebt(); drawComps(); drawBuilds(); drawWalk(); drawCash();
@@ -6175,8 +6193,8 @@ function gridHTML() {
   const G = gridData(); gridNow = G;
   const tip = `<p>Two drivers at once. Pick the rows, the columns and the figure. Each step moves its driver on top of the case in use: price, capex, opex and grade in per cent, recovery and the real discount rate in points, the start in years. Under each move: the figure it gives (the long-term price, the rate, the capex and so on).</p>
     <p>Every cell is a full run of the model with your risk settings. <b>Risked NAV</b> is the project’s NPV after risks, the owner’s share; <b>equity NAV</b> adds the bridge (corporate G&amp;A, cash, debt, other assets); <b>NAV a share</b> and <b>P/NAV</b> use the share price and shares under Company and deal. The rate is real, before the country premium the model adds.</p>`;
-  return `<section class="panel c-panel" id="grid" aria-labelledby="grid-t"><div class="c-ph"><h2 id="grid-t">Sensitivity table${info('i-grid', tip, 'About the sensitivity table')}</h2>${xpBtn('grid', 'the sensitivity table')}</div>
-    ${gridCtlHTML(G, 'grid')}${basisLine()}${gridTableHTML(G, 'grid')}<p class="small muted">${gridNote(G)}</p></section>`;
+  return `${panelFold('grid')}<summary class="c-ph"><h2 id="grid-t">Sensitivity table${info('i-grid', tip, 'About the sensitivity table')}</h2>${xpBtn('grid', 'the sensitivity table')}</summary>
+    ${gridCtlHTML(G, 'grid')}${basisLine()}${gridTableHTML(G, 'grid')}<p class="small muted">${gridNote(G)}</p></details>`;
 }
 
 /* ---------- Value walk: from unrisked project NAV, through each risk's take, to equity NAV ---------- */
@@ -6226,12 +6244,12 @@ function walkHTML(a, an) {
   const Wd = walkData(a, an); walkChart = Wd; let cum = 0;
   const trs = Wd.steps.map((s) => { if (s.total) cum = s.v; else cum += s.d; return `<tr class="${s.total ? 'strong' : ''}"><th scope="row">${esc(s.t)}</th>${s.total ? '<td class="n"></td>' : moneyCell(s.d)}${moneyCell(cum)}</tr>`; }).join('');
   const tip = '<p>How value moves from the project’s NPV with every risk off to the equity NAV: what each risk takes (the amounts in the Risks panel, the biggest first), then the bridge on the Overview: corporate G&amp;A, cash, debt and other assets. For a listed company the dashed line is the market cap.</p><p>The takes are worked out one after another, in the order of the Risks panel, so they add up exactly to the gap between unrisked and risked NAV.</p>';
-  return `<section class="panel c-panel" id="walk" aria-labelledby="walk-t"><div class="c-ph"><h2 id="walk-t">Value walk${info('i-walk', tip, 'About the value walk')}</h2>${xpBtn('walk', 'the value walk')}</div>
+  return `${panelFold('walk')}<summary class="c-ph"><h2 id="walk-t">Value walk${info('i-walk', tip, 'About the value walk')}</h2>${xpBtn('walk', 'the value walk')}</summary>
     <p class="small muted">From unrisked project NAV, through what each risk takes, to equity NAV.</p>${basisLine()}
     <div class="chart" id="walk-chart"></div>
     <details class="more c-fold" data-open-id="sec-walkt" ${state.open.has('sec-walkt') ? 'open' : ''}><summary>The walk as a table</summary>
       <div class="table-wrap"><table class="cmp c-walk-t" data-xp-name="Value walk"><thead><tr><th scope="col">Step</th><th scope="col">Change</th><th scope="col">Value</th></tr></thead><tbody>${trs}</tbody></table></div></details>
-    ${Wd.none.length ? `<p class="small muted">Taking nothing at these settings: ${esc(Wd.none.join(', '))}.</p>` : ''}</section>`;
+    ${Wd.none.length ? `<p class="small muted">Taking nothing at these settings: ${esc(Wd.none.join(', '))}.</p>` : ''}</details>`;
 }
 function drawWalk() { const el = document.getElementById('walk-chart'); if (!el || !walkChart || !el.getClientRects().length) return; el.innerHTML = walkSVG(walkChart, el.clientWidth || 600); }
 
@@ -6292,6 +6310,8 @@ function drawCash() { const el = document.getElementById('cash-chart'); if (!el 
 
 /* ---------- Export one chart or table: PNG or SVG with the basis as its footnote; a table copied or as CSV ---------- */
 const XP_W = 960;   // charts export at a laptop's width, whatever the screen
+// A panel that folds: its heading row is the summary, with the arrow after the panel's own buttons.
+const panelFold = (id, label = `${id}-t`) => `<details class="panel c-panel c-pf" id="${id}" data-open-id="pn-${id}" aria-labelledby="${label}"${state.open.has(`pn-${id}`) ? ' open' : ''}>`;
 const xpBtn = (id, what) => `<button type="button" class="c-xp" data-info="xp:${id}" aria-controls="pop" aria-expanded="false" aria-label="Export ${esc(what)}" title="Export">${ICON_DOWNLOAD}</button>`;
 function chartMaker(id) {
   const K = COMP_KINDS.find((x) => `cmp-${x.k}-chart` === id);
@@ -7812,6 +7832,22 @@ function runChecks() {
             `${ws}, weight ${fw}; its cell at ${zc} over ${zn}${back ? ', back when closed' : ', still raised when closed'}`);
         }
       }
+      { // Every panel folds with an arrow, and those that were plain panels start open; a button in a fold's heading does its own job
+        // and leaves the fold as it is.
+        const ps = [...document.querySelectorAll('.c-panel[id]')];
+        const plain = ps.filter((p) => p.tagName !== 'DETAILS').map((p) => p.id);
+        const noArrow = ps.filter((p) => p.tagName === 'DETAILS').filter((p) => {
+          const s = p.querySelector(':scope > summary'); if (!s) return true; const af = getComputedStyle(s, '::after');
+          return af.content === 'none' || af.borderRightStyle !== 'solid' || getComputedStyle(s).listStyleType !== 'none';
+        }).map((p) => p.id);
+        const pf = ps.filter((p) => p.classList.contains('c-pf'));
+        const shut = pf.filter((p) => !PANEL_FOLDS.includes(p.id) || p.dataset.openId !== `pn-${p.id}`).map((p) => p.id)
+          .concat(PANEL_FOLDS.filter((id) => { const p = document.getElementById(id); return p && !p.classList.contains('c-pf'); }));
+        const ib = document.querySelector('#walk > summary [data-info]'); let kept = true;
+        if (ib) { const d = ib.closest('details'); const was = d.open; const ev = new MouseEvent('click', { bubbles: true, cancelable: true }); ib.dispatchEvent(ev); kept = ev.defaultPrevented && d.open === was; hidePop(); }
+        add('Every panel folds with an arrow, the plain ones open at first; a button in a fold’s heading leaves the fold as it is', !plain.length && !noArrow.length && pf.length > 0 && !shut.length && kept,
+          `${ps.length} panels, ${pf.length} open at first${plain.length ? `; not folding: ${plain.join(', ')}` : ''}${noArrow.length ? `; no arrow: ${noArrow.join(', ')}` : ''}${shut.length ? `; shut at first: ${shut.join(', ')}` : ''}${kept ? '' : '; a heading button toggled its fold'}`);
+      }
       const Ld = state.dep.loaded;
       if (Ld) {
         const was = JSON.stringify(getPath(state.dep, 'capex') ?? null);
@@ -8089,6 +8125,7 @@ document.addEventListener('click', (e) => {
   const el = e.target.closest('button, a');
   if (!$('#pop').hidden && !e.target.closest('#pop') && el !== popBtn) hidePop();
   if (!el) return;
+  if (el.tagName === 'BUTTON' && el.closest('summary')) e.preventDefault();   // a button in a fold's heading leaves the fold as it is
   if (el.dataset.tab) { setTab(el.dataset.tab); return; }
   if (el.dataset.next) { tabScroll[el.dataset.next] = 0; setTab(el.dataset.next, { focus: true }); return; }   // the step buttons at the foot of each tab open the next at its top
   if (el.dataset.go) { go(el.dataset.go); return; }
@@ -8128,7 +8165,7 @@ document.addEventListener('click', (e) => {
   if (el.dataset.cmpReset) { for (const r of COMPS) if (r.kind === el.dataset.cmpReset) delete state.comps.pick[r.id]; renderAll(true); return; }
   if (el.dataset.xp) { const [kind, pid, i] = el.dataset.xp.split(':'); const b = popBtn; hidePop(); runExport(kind, pid, Number(i)); if (b) b.focus(); return; }
   if (el.dataset.info && el.dataset.info.startsWith('xp:')) INFO.set(el.dataset.info, xpMenuHTML(el.dataset.info.slice(3)));   // what the panel holds now
-  if (el.dataset.info) { if (el.closest('summary')) e.preventDefault(); if (popBtn === el) hidePop(); else showPop(el); return; }
+  if (el.dataset.info) { if (popBtn === el) hidePop(); else showPop(el); return; }
   if (el.hasAttribute('data-grid-swap')) { const g = state.grid; [g.row, g.col] = [g.col, g.row]; saveSettings(); const sheet = !!el.closest('#sheet'); renderAll(true); if (sheet) openSensSheet('grid');
     const f = document.querySelector(`${sheet ? '#sheet' : '#grid'} [data-grid-swap]`); if (f) f.focus({ preventScroll: true }); return; }
   if (el.dataset.deckUse) { state.deckBy.custom = el.dataset.deckUse; renderAll(true); const f = document.getElementById('vb-deck'); if (f) f.focus({ preventScroll: true }); return; }
