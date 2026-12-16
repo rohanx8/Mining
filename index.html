@@ -975,17 +975,19 @@ function buildQ() {
   const q = { asAt, atText: asAt ? isoText(asAt) : '', outIds, known, rIds: new Set(rB.map((b) => b.id)), sIds: new Set(sB.map((b) => b.id)), left: BUILDS.filter((b) => outIds.has(b.id)).map((b) => b.mine),
     r: r.length ? quartiles(r) : { q1: 1, median: 1.15, q3: 1.35, n: 0 }, s: sl.length ? quartiles(sl) : { q1: 0, median: 6, q3: 12, n: 0 }, within40: r.filter((x) => x <= 1.4).length };
   q.tail = `${asAt ? ` public by ${q.atText}` : ''}${q.left.length ? `, leaving out ${andList(q.left)}` : ''}`;
-  const n = q.r.n; const what = n ? `the 25th percentile of ${n} real build${n === 1 ? '' : 's'}${q.tail}` : 'a starting assumption: no build’s final cost is left to set it';
-  q.levels = { L: capexLevel(q, 'q1', what), M: capexLevel(q, 'median', n ? 'their median' : 'a starting assumption'), H: capexLevel(q, 'q3', n ? 'their 75th percentile' : 'a starting assumption') };
+  q.levels = { L: capexLevel(q, 'q1', 'the 25th percentile'), M: capexLevel(q, 'median', 'the median'), H: capexLevel(q, 'q3', 'the 75th percentile') };
   buildQMemo = { at, out, q }; return q;
 }
-const capexLevel = (q, k, what) => { const c = q.r[k] - 1; const mo = Math.max(0, q.s[k]);
-  return { text: `Capex ${c < 0 ? '−' : '+'}${Math.abs(c * 100).toFixed(0)}%, ${mo % 1 ? mo.toFixed(1) : mo.toFixed(0)} months late: ${what}`, fx: { capex: c, depositDelay: mo / 12 } }; };
+const nBuilds = (n) => `${n} build${n === 1 ? '' : 's'}`;
+const capexLevel = (q, k, name) => { const c = q.r[k] - 1; const mo = Math.max(0, q.s[k]); const of = (n) => (n ? `${name} of ${nBuilds(n)}` : 'a starting assumption: no build left to set it');
+  return { text: `Capex ${c < 0 ? '−' : '+'}${Math.abs(c * 100).toFixed(0)}% (${of(q.r.n)}), ${mo % 1 ? mo.toFixed(1) : mo.toFixed(0)} months late (${of(q.s.n)})${q.r.n || q.s.n ? q.tail : ''}`, fx: { capex: c, depositDelay: mo / 12 } }; };
+// What the three levels rest on, in a line: the two samples' sizes and any builds left out.
+const buildBasisText = (q = buildQ()) => `Low, Medium and High are the 25th, 50th and 75th percentiles of ${q.r.n ? `${nBuilds(q.r.n)}’ costs` : 'no build’s cost (starting assumptions)'} and ${q.s.n ? `${nBuilds(q.s.n)}’ first production` : 'no build’s first production (starting assumptions)'}${q.tail}.`;
 const signPct = (x) => `${x < 0 ? '−' : '+'}${Math.abs(x * 100).toFixed(0)}%`;
 // The levels in a sentence, and what they rest on: for the assumptions list and the workbook.
 function buildLevelsText(q = buildQ()) {
   const p = ['L', 'M', 'H'].map((L) => signPct(q.levels[L].fx.capex));
-  return q.r.n ? `Low, Medium and High are the 25th, 50th and 75th percentiles of ${q.r.n} real build${q.r.n === 1 ? '' : 's'}${q.tail}: capex ${p[0]}, ${p[1]} and ${p[2]} over the estimate at the decision to build`
+  return q.r.n ? `Low, Medium and High are the 25th, 50th and 75th percentiles of ${q.r.n} real build${q.r.n === 1 ? '' : 's'}’ costs and ${nBuilds(q.s.n)}’ first production${q.tail}: capex ${p[0]}, ${p[1]} and ${p[2]} over the estimate at the decision to build`
     : `Low, Medium and High are starting assumptions, capex ${p[0]}, ${p[1]} and ${p[2]}: no build’s final cost${q.asAt ? ` public by ${q.atText}` : ''} is left to set them`;
 }
 const buildSampleNote = (q = buildQ()) => `Build outcomes on the Comps tab lists them, with the announcement pages${q.asAt ? '; with a valuation date, a build counts once the document giving its outcome was public' : ''}. ${q.r.n > 1 ? `${q.r.n} builds, most during the 2021–23 cost surge, are a small sample.` : q.r.n === 1 ? 'One build is a very small sample.' : ''}`.trim();
@@ -2682,6 +2684,9 @@ const CPI_U = { 2020: 258.811, 2021: 270.970, 2022: 292.655, 2023: 304.702, 2024
 const CPI_TO = 336.040;   // November 2026, the latest index
 const cpiFactor = (year) => (CPI_U[year] ? CPI_TO / CPI_U[year] : 1);
 const COST_KEYS = ['miningOp', 'miningUg', 'processing', 'ga', 'port', 'oreHaulRate', 'capex', 'infraCapex', 'sustaining', 'closure', 'otherPerT'];
+// A study whose own build is among the build outcomes leaves it out of its Capex and schedule risk, so the project's own overrun or
+// delay does not set its own risk; tick it under Build outcomes to count it.
+const OWN_BUILD = { 'ex-kathleen': 'O01', 'ex-finniss': 'O02' };
 const MONEY_KEYS = ['freight', 'refining', 'tc', 'rc', 'byproduct'];   // the study's other money: charges and credits (until the rule of December 2026, left in the study's own money)
 const STUDY_RULE = 2;   // a study's prices, credits and charges come to today's money with its costs
 const toNow = (v, f) => (Math.abs(v * f) >= 10 ? +(v * f).toFixed(2) : +(v * f).toPrecision(4));
@@ -2696,7 +2701,8 @@ function toMyDeposit(ex, name) {
   const pr = (p) => +(p * f).toPrecision(5);
   const desc = sd && f !== 1 ? `${sd.desc || 'Study deck'}, in ${ex.year} money; here ×${f.toFixed(3)} to November 2026 money` : (sd && sd.desc) || '';
   return { ...d, ...(ex.mine || {}), ...(ex.company || {}), name, deckOverride: null, corporate: null, wcDays: null, realisation: null, capexStudy: d.capex,
-    studyDeck: sd && sd.flat > 0 ? { flat: pr(sd.flat), byProdYear: sd.byProdYear ? sd.byProdYear.map(pr) : null, desc, source: sd.source || '' } : null, studyNpv: ex.study ? +(ex.study.npv / 1e6).toFixed(1) : null, stage: ex.stage || 'fs' };
+    studyDeck: sd && sd.flat > 0 ? { flat: pr(sd.flat), byProdYear: sd.byProdYear ? sd.byProdYear.map(pr) : null, desc, source: sd.source || '' } : null, studyNpv: ex.study ? +(ex.study.npv / 1e6).toFixed(1) : null, stage: ex.stage || 'fs',
+    buildsOut: OWN_BUILD[ex.id] ? [OWN_BUILD[ex.id]] : d.buildsOut || null };
 }
 // Where each example's key inputs sit in its study, by the report's own page numbers (data/studies, and the notes above). A figure turned
 // into the model's units (another currency, a total spread per tonne or per ounce) cites the page of the figure it comes from; an input
@@ -2728,6 +2734,7 @@ function restateOld(d) {
   const ex = studyOf(d); if (!ex) return;
   const w = withStudy(ex, d.name); const raw = { ...ex.d, ...(ex.mine || {}), ...(ex.company || {}) };
   for (const k of MONEY_KEYS) if (typeof d[k] === 'number' && typeof raw[k] === 'number' && Math.abs(d[k] - raw[k]) < 1e-9) d[k] = w[k];
+  if (d.buildsOut == null && w.buildsOut) d.buildsOut = w.buildsOut;   // its own build out of its sample, as a study loads now
   if (hasOwn(d, 'studyDeck')) d.studyDeck = w.studyDeck;
   d.loaded = w.loaded;
 }
@@ -4146,7 +4153,7 @@ function risksHTML(a, an) {
     const f = riskFigure(d, x, a); const [value, vCls] = worth(b.delta);
     const inert = d.id === 'political' && !(a.derived.crp > 0);   // it scales the country risk premium, and there is none
     const off = inert ? ` disabled title="${esc(a.derived.juris.country)} has no country risk premium, so this setting changes nothing"` : '';
-    const tip = `<p><b>${esc(d.name)}</b>: ${esc(d.question)}</p><p>${LEVELS.map((L) => `${LEVEL_NAME[L]}: ${esc(d.levels[L].text)}`).join('<br>')}</p><p>Open the row for its slider: the steps between blend two settings in a straight line.</p>${d.id === 'capex' && BUILDS.length ? `<p>The three settings are the 25th, 50th and 75th percentiles of ${buildQ().r.n} real build${buildQ().r.n === 1 ? '' : 's'}${esc(buildQ().tail)}. <button type="button" class="link-btn" data-go="comps#cmp-builds">Build outcomes</button></p>` : ''}`;
+    const tip = `<p><b>${esc(d.name)}</b>: ${esc(d.question)}</p><p>${LEVELS.map((L) => `${LEVEL_NAME[L]}: ${esc(d.levels[L].text)}`).join('<br>')}</p><p>Open the row for its slider: the steps between blend two settings in a straight line.</p>${d.id === 'capex' && BUILDS.length ? `<p>${esc(buildBasisText())} <button type="button" class="link-btn" data-go="comps#cmp-builds">Build outcomes</button></p>` : ''}`;
     const open = state.open.has(`rk-${d.id}`); const q = Math.round(x * 4);   // the setting in quarter steps, 0 to 8
     const seg = LEVELS.map((L, i) => `<input type="radio" name="lv-${d.id}" id="lv-${d.id}-${L}" value="${i}" data-role="level-pick" data-dial="${d.id}"${q === i * 4 ? ' checked' : ''}${off}><label for="lv-${d.id}-${L}" class="${L}">${LEVEL_SHORT[L]}</label>`).join('');
     const slider = `<input type="range" class="lvl ${LEVELS[Math.round(x)]}" id="lvl-${d.id}" min="0" max="2" step="0.25" value="${x}" data-role="level-slider" data-dial="${d.id}" aria-label="${esc(d.name)}, from low to high in quarter steps" aria-valuetext="${esc(`${levelName(x)}: ${f.fig} ${f.note}`)}"${off}>`;
@@ -4159,7 +4166,7 @@ function risksHTML(a, an) {
     <tr class="c-rk-d c-det" id="rk-d-${d.id}" role="row"${open ? '' : ' hidden'}><td colspan="4" role="cell"><div class="c-rk-dd">
       <div class="c-track"><span class="c-end">${esc(riskFigure(d, 0, a).end)}</span>${slider}<span class="c-end">${esc(riskFigure(d, 2, a).end)}</span></div>
       <p class="small"><b id="rk-${d.id}-dl">${esc(levelName(x))}</b>: <span id="rk-${d.id}-df">${esc(f.fig)}</span><span id="rk-${d.id}-dn">${f.note ? ` · ${esc(f.note)}` : ''}</span></p>
-      <p class="small muted">Starts at ${esc(levelName(levelNum(def.level)).toLowerCase())}: ${esc(def.reason)}${def.question ? ` <b>To settle it:</b> ${esc(def.question)}` : ''}</p>
+      <p class="small muted">Starts at ${esc(levelName(levelNum(def.level)).toLowerCase())}: ${esc(def.reason)}${def.question ? ` <b>To settle it:</b> ${esc(def.question)}` : ''}</p>${d.id === 'capex' && BUILDS.length ? `<p class="small muted" id="rk-capex-basis">${esc(buildBasisText())}</p>` : ''}
       <p class="small"><button type="button" class="link-btn" data-sens-item="risk:${d.id}">Chart and table across the range</button></p></div></td></tr>`;
   }).join('');
   const total = an.risk.npvAttr - an.base.npvAttr; const [tv, tc] = worth(total);
@@ -5530,8 +5537,8 @@ function buildsHTML(a) {
   const lv = DIALS.find((d) => d.id === 'capex').levels; const pctOf = (L) => `+${num1(lv[L].fx.capex * 100, 0)}%`; const moOf = (L) => num1(lv[L].fx.depositDelay * 12, 1);
   const tip = `<p>How ${rated.length} builds came in: the final cost, or the latest estimate when the build was not finished or no final figure was published, ÷ the estimate at the decision to build (the study’s, where the documents give no FID figure). A company’s “on budget” counts as 1.0×. First production, or commercial production where that is what the plan dated, against the plan.</p>
     <p>Each comparison stays in the currency and dollar basis the documents state, and the notes say where the two figures differ in basis or scope. Every figure is from the company’s own announcements, with the page; hover a source for its title, or open it.</p>
-    <p><b>Capex and schedule</b> takes its Low, Medium and High from these builds: their 25th, 50th and 75th percentiles, ${pctOf('L')}, ${pctOf('M')} and ${pctOf('H')} on capex, and ${moOf('L')}, ${moOf('M')} and ${moOf('H')} months on first production. A feasibility estimate starts at Low, a pre-feasibility one at Medium and anything earlier at High. Six builds, most of them during the 2021–23 cost surge, are a small sample.</p>
-    <p>With a valuation date, a build counts only once the document giving its outcome was public by that date: its final cost and its first production each count from their own document. Untick a build to leave it out, such as the project you are valuing, so its own overrun does not set its risk.</p>`;
+    <p><b>Capex and schedule</b> takes its Low, Medium and High from these builds: their 25th, 50th and 75th percentiles, ${pctOf('L')}, ${pctOf('M')} and ${pctOf('H')} on capex (of ${nBuilds(Q.r.n)}), and ${moOf('L')}, ${moOf('M')} and ${moOf('H')} months on first production (of ${nBuilds(Q.s.n)})${esc(Q.tail)}. A feasibility estimate starts at Low, a pre-feasibility one at Medium and anything earlier at High. Six builds, most of them during the 2021–23 cost surge, are a small sample.</p>
+    <p>With a valuation date, a build counts only once the document giving its outcome was public by that date: its final cost and its first production each count from their own document. Untick a build to leave it out. A study whose own build is listed (Kathleen Valley, Finniss) loads with it left out, so the project’s own overrun or delay does not set its own risk: tick it to count it.</p>`;
   const rows = [...BUILDS].sort((x, y) => (y.ratio ?? -1) - (x.ratio ?? -1)).map((b) => {
     const fin = b.final != null ? (b.finalLow != null ? `${ccyM(b.ccy, b.finalLow)}–${ccyM(b.ccy, b.finalHigh)}` : ccyM(b.ccy, b.final)) : b.ratio != null ? 'on budget' : '–';
     const finWhat = b.ratio == null ? 'no final cost published' : b.finalStatus || '';
@@ -7525,6 +7532,14 @@ function runChecks() {
     state.dep.asAt = keepB[0]; state.dep.buildsOut = keepB[1];
     add('Builds left out, or not yet public at the valuation date, do not set the capex risk', kv.join() === '3,20,84' && at === 'O01,O08,O10 | O02,O10' && atOut === 'O08,O10 | O02,O10' && none,
       `Kathleen Valley left out: ${kv.map((x) => `+${x}%`).join(', ')}; public by 29 Sep 2023, capex | schedule: ${at} (${atOut} without Kathleen Valley); none by mid-2021`);
+    // A study whose own build is listed loads with it left out, and each level names the size of the samples it rests on.
+    { const kvx = EXAMPLES.find((x) => x.id === 'ex-kathleen'); const fx = EXAMPLES.find((x) => x.id === 'ex-finniss');
+      const own = kvx && fx ? [toMyDeposit(kvx, 'k').buildsOut, toMyDeposit(fx, 'f').buildsOut].map((x) => (x || []).join()).join(' | ') : '';
+      const keepO = [state.dep.asAt, state.dep.buildsOut]; state.dep.asAt = null; state.dep.buildsOut = ['O01'];
+      const q = buildQ(); const t = capL().M.text; const tb = buildBasisText(q);
+      state.dep.asAt = keepO[0]; state.dep.buildsOut = keepO[1];
+      add('A study loads with its own build left out of its capex risk, and each level names the size of its sample', own === 'O01 | O02' && t.includes(`the median of ${q.r.n} builds`) && t.includes(`the median of ${q.s.n} builds`) && /leaving out Kathleen Valley/.test(t) && tb.includes(`${q.r.n} builds’ costs`),
+        `Kathleen Valley and Finniss leave out ${own || 'nothing'}; Medium: ${t}`); }
     const cw = EXAMPLES.find((x) => x.id === 'ex-copperwood');
     if (cw) {
       const us = depositAsset(cw.d, 'chk-us'); const ca = depositAsset({ ...cw.d, juris: 'Canada', tax: 21, miningTax: 0 }, 'chk-ca');
