@@ -2222,7 +2222,7 @@ function liAssumptions() {
     { label: 'Tax losses', value: 'Carried forward without limit', note: 'A study’s stated opening losses are used where given (Finniss 2021: US$52.7M; Kathleen Valley: US$40.2M).' },
     { label: 'Where the risks start', value: 'Rules such as 5% and 20% Inferred, a 12:1 strip ratio, an 800 km haul and the country risk premium', note: 'A risk the inputs say nothing about starts at Medium; capex taken from the typical value starts at High. Estimates: check them against real outcomes.' },
     { label: 'Most you could pay', value: 'The value after risks: expected cash flows at your real rate plus the country premium', note: 'Not combined with a hurdle, which would count the risks twice.' },
-    { label: 'Escalation', value: 'Costs from studies dated 2025 or earlier are brought to November 2026 prices with US CPI-U: the money of the price decks (real 2026 US$), the exchange rates and the comps (late November 2026)', note: '2020 ×1.298, 2021 ×1.240, 2023 ×1.103, 2024 ×1.071, 2025 ×1.044: each study year’s BLS annual average to the November 2026 index (336.040). 2025’s average is of its 11 published months: BLS collected no October 2025 data. A study you load as your project comes to the same prices, with its own price deck, by-product credits, freight and refining, treatment and selling charges, so its margins stay as the study has them; tax losses stay as they are. Studies from 2026 stay in their own dollars, within about 1%. CPI is a floor: mining costs rose faster (Finniss capex doubled from 2021 to 2025).' },
+    { label: 'Escalation', value: 'Costs from studies dated 2025 or earlier are brought to November 2026 prices with US CPI-U: the money of the price decks (real 2026 US$), the exchange rates and the comps (late November 2026)', note: '2020 ×1.298, 2021 ×1.240, 2023 ×1.103, 2024 ×1.071, 2025 ×1.044: each study year’s BLS annual average to the November 2026 index (336.040). 2025’s average is of its 11 published months: BLS collected no October 2025 data. A study you load as your project comes to the same prices, its costs in A$ or C$ kept in that money (restated with US CPI-U, as no A$ or C$ index is in the page) and turned into US$ at today’s rate under Price and rate, with its own price deck, by-product credits, freight and refining, treatment and selling charges, so its margins stay as the study has them; tax losses stay as they are. Studies from 2026 stay in their own dollars, within about 1%. CPI is a floor: mining costs rose faster (Finniss capex doubled from 2021 to 2025).' },
     { label: 'Price received', value: `${t('realisation_discount_pct').median.toFixed(1)}% below the SC6 benchmark`, note: 'Liontown (6.6%) and PLS (1.3%) against the Fastmarkets average, September quarter 2026.' },
     { label: 'Head-office overhead', value: `US$${t('corporate_overhead_usd_m').median.toFixed(1)}M a year, from the valuation date until the mine stops`, note: 'Liontown’s administration and corporate costs (Appendix 5B, September quarter 2026). A small junior spends less. Valued in the bridge from project NPV to equity value, not in the project NPV.' },
     { label: 'Working capital', value: 'When blank: 30 days of revenue in receivables, and inventory of 30 and payables of 45 days of site costs (none when receivables are 0)', note: 'Receivable days are an estimate; inventory and payables follow the Tongon spreadsheet. Each can be entered.' },
@@ -2262,6 +2262,7 @@ function depositDerived(d, wi = {}) {
   const missing = [];   // inputs with no typical value that you must enter
   const tv = (k, label) => { const t = typ(k); if (t) return t.median; missing.push(label); return 0; };
   const sc = (k) => (wi.scale && wi.scale[k]) || 1;
+  const fxC = costFxOf(d) * sc('fx'); const lc = (v) => v * fxC;   // a cost entered in the cost currency, in US$ (a blank one takes the US$ typical)
   const juris = jurisOf(d.juris, c);
   const cats = [['mea', d.mea], ['ind', d.ind], ['inf', d.inf]].filter(([k, x]) => x && x.mt > 0 && (k !== 'inf' || d.includeInferred));
   const resMt = sum(cats, ([, x]) => x.mt);
@@ -2284,8 +2285,8 @@ function depositDerived(d, wi = {}) {
   const needStrip = d.method !== 'ug' && (!hasS || blankIn('strip'));
   const stripIn = d.method === 'ug' ? 0 : (d.strip != null ? d.strip : needIf(needStrip, 'strip_ratio_op', 'strip ratio'));
   const tvIf = (need, k, label) => (need ? tv(k, label) : (typ(k) ? typ(k).median : 0));   // only a value the plan uses must be entered
-  const mOp = (d.miningOp != null ? d.miningOp : tvIf(d.method !== 'ug', 'mining_cost_op_per_t_material', 'open-pit mining cost')) * sc('miningOp');
-  const mUg = (d.miningUg != null ? d.miningUg : tvIf(d.method !== 'op', 'mining_cost_ug_per_t_ore', 'underground mining cost')) * sc('miningUg');
+  const mOp = (d.miningOp != null ? lc(d.miningOp) : tvIf(d.method !== 'ug', 'mining_cost_op_per_t_material', 'open-pit mining cost')) * sc('miningOp');
+  const mUg = (d.miningUg != null ? lc(d.miningUg) : tvIf(d.method !== 'op', 'mining_cost_ug_per_t_ore', 'underground mining cost')) * sc('miningUg');
   const ugIn = d.method === 'ug' ? 1 : d.method === 'op' ? 0 : (d.ugShare != null ? d.ugShare / 100 : 0.3);
   const ox = 1 + (wi.opex || 0) / 100;
   // Blank inputs take the typical value from the studies of this commodity.
@@ -2295,9 +2296,9 @@ function depositDerived(d, wi = {}) {
   // Each year's mining mix: the underground share of its ore and the open-pit waste per tonne of ore (strip ratio × open-pit share).
   const ugOf = (v) => (d.method === 'ug' ? 1 : d.method === 'op' ? 0 : v != null ? v / 100 : ugIn);
   const mineAt = (ug, wst) => ((1 - ug + wst) * mOp + ug * mUg) * ox;   // US$ per tonne of ore
-  const processing = (d.processing != null ? d.processing : tv(P.procKey[route], 'processing cost')) * ox * sc('processing');
-  const ga = (d.ga != null ? d.ga : tv('site_ga_per_t_ore', 'site G&A')) * ox * sc('ga');
-  const sustaining = (d.sustaining != null ? d.sustaining : tv(P.sustKey, 'sustaining capex')) * sc('sustaining');
+  const processing = (d.processing != null ? lc(d.processing) : tv(P.procKey[route], 'processing cost')) * ox * sc('processing');
+  const ga = (d.ga != null ? lc(d.ga) : tv('site_ga_per_t_ore', 'site G&A')) * ox * sc('ga');
+  const sustaining = (d.sustaining != null ? lc(d.sustaining) : tv(P.sustKey, 'sustaining capex')) * sc('sustaining');
   // What the product earns: lithium concentrate is priced pro rata to SC6; gold doré is paid on payable ounces;
   // copper concentrate on payable copper less treatment and refining charges.
   const concGrade = isLi ? (d.concGrade || 6) : isCu ? (d.concGradeCu != null ? d.concGradeCu : tv('conc_grade_cu_pct', 'concentrate grade')) : 100;
@@ -2310,10 +2311,10 @@ function depositDerived(d, wi = {}) {
   const perUnit = isCu ? 1 / (1 - moisture) / (concGrade / 100 * LB_PER_T * payability) : 1;
   const freight = isAu ? 0 : (d.freight != null ? d.freight : tv('ocean_freight', 'ocean freight')) * sc('freight');
   const legs = isAu ? [] : (d.legs || []).filter((l) => l && l.km > 0);
-  const legRate = (l) => l.rate != null ? l.rate : (l.mode === 'truck' ? typicalIn('spodumene', 'road_haul_per_t_km').median : 0);   // road haulage is not commodity-specific
+  const legRate = (l) => l.rate != null ? lc(l.rate) : (l.mode === 'truck' ? typicalIn('spodumene', 'road_haul_per_t_km').median : 0);   // road haulage is not commodity-specific
   const missingRates = legs.filter((l) => l.rate == null && l.mode !== 'truck').map((l) => l.mode);
-  const logisticsPerT = isAu ? refining * sc('logistics') : (sum(legs, (l) => l.km * legRate(l)) + (d.port || 0)) * sc('logistics');
-  const oreHaulPerT = isLi && d.plantMode === 'existing' ? (d.oreHaulKm || 0) * (d.oreHaulRate != null ? d.oreHaulRate : typ('road_haul_per_t_km').median) : 0;
+  const logisticsPerT = isAu ? refining * sc('logistics') : (sum(legs, (l) => l.km * legRate(l)) + lc(d.port || 0)) * sc('logistics');
+  const oreHaulPerT = isLi && d.plantMode === 'existing' ? (d.oreHaulKm || 0) * (d.oreHaulRate != null ? lc(d.oreHaulRate) : typ('road_haul_per_t_km').median) : 0;
   const intensity = tvIf(d.capex == null && !op, 'capex_per_annual_t_ore', 'initial capex');
   const capexTypical = rate * 1e6 * intensity / 1e6 * (isLi && d.plantMode === 'existing' ? typ('existing_plant_capex_ratio').median / 100 : 1);
   // Capex by year, if entered, replaces one initial capex spread over the build: each year's development (of it, the part already
@@ -2325,12 +2326,12 @@ function depositDerived(d, wi = {}) {
   let capexM; let capexRisky; let decision; let build;
   if (hasCT) {
     CT.forEach((r, i) => { const y = MODEL.firstYear + i + shiftY; const dv = r.dev || 0; const cm = Math.min(dv, r.com || 0);
-      if (dv - cm > 0) devCapex[y] = (dv - cm) * 1e6 * capF; if (cm > 0) devFixed[y] = cm * 1e6;
-      if (r.exp > 0) expCapex[y] = r.exp * 1e6 * capF; if (r.sus != null) sustYear[y] = r.sus * 1e6 * sc('sustaining'); });
+      if (dv - cm > 0) devCapex[y] = (dv - cm) * 1e6 * capF * fxC; if (cm > 0) devFixed[y] = cm * 1e6 * fxC;
+      if (r.exp > 0) expCapex[y] = r.exp * 1e6 * capF * fxC; if (r.sus != null) sustYear[y] = r.sus * 1e6 * fxC * sc('sustaining'); });
     capexRisky = sum(Object.values(devCapex), (x) => x) / 1e6; capexM = capexRisky + sum(Object.values(devFixed), (x) => x) / 1e6;
     decision = shiftY; build = op ? 0 : firstProdYears(d, CT);   // years to first production, quarter steps; a mine in production is producing
   } else {
-    capexM = op ? 0 : ((d.capex != null ? d.capex : capexTypical) + (d.infraCapex || 0)) * capF; capexRisky = capexM;
+    capexM = op ? 0 : ((d.capex != null ? lc(d.capex) : capexTypical) + lc(d.infraCapex || 0)) * capF; capexRisky = capexM;
     decision = op ? 0 : Math.round(d.decisionYears != null ? d.decisionYears : ({ granted: 0, progress: 1, none: 2 }[d.permits] ?? 1)) + shiftY;   // whole years
     build = op ? 0 : d.buildYears || 2;
     if (!op) (BUILD_PHASING[build] || BUILD_PHASING[2]).forEach((f, i) => { devCapex[MODEL.firstYear + decision + i] = capexM * 1e6 * f; });
@@ -2390,8 +2391,8 @@ function depositDerived(d, wi = {}) {
     : (juris.miningTaxes || []).map((m) => (m.kind === 'cl' ? { ...m, scale: sc('tax'), cuPrice: c === 'copper' ? null : firstDeck('copper').flat }   // Chile counts sales in tonnes of copper: other metals at the copper deck's price
       : sc('tax') === 1 ? m : { ...m, rate: m.rate != null ? m.rate * sc('tax') : m.rate, segments: m.segments && m.segments.map((g) => ({ ...g, rate: g.rate * sc('tax') })), minPctRevenue: m.minPctRevenue && m.minPctRevenue * sc('tax') }));
   const carry = (d.freeCarry != null ? d.freeCarry / 100 : juris.carry || 0) * sc('carry');
-  const closureM = (d.closure != null ? d.closure : tv('closure_usd_m', 'closure cost')) * sc('closure');
-  const otherPerT = (d.otherPerT || 0) * sc('otherPerT');
+  const closureM = (d.closure != null ? lc(d.closure) : tv('closure_usd_m', 'closure cost')) * sc('closure');
+  const otherPerT = lc(d.otherPerT || 0) * sc('otherPerT');
   const byproduct = (d.byproduct || 0) * sc('byproduct');
   const cr = countryRow(juris.country);
   // The US allows percentage depletion on mining income: 15% for gold, silver and copper, 22% for lithium (IRC §613(b)), up to 50% of taxable income (§613(a)).
@@ -2404,7 +2405,7 @@ function depositDerived(d, wi = {}) {
   const conc = sum(rows, (r) => r.ore * 1e6 * unitsPerTOre(c, r.grade, r.rec * 100, concGrade, payability));   // each year at its own grade and recovery
   const perYear = isLi ? rate * 1e6 * planGrade / 100 * (recovery / 100) / (concGrade / 100) : rate * 1e6 * unitsPerTOre(c, planGrade, recovery, concGrade, payability);
   const priceSC6 = isLi ? (d.deckOverride && d.deckOverride.flat) || LITHIUM_DECKS[d.deck || 'req'].flat : NaN;   // lithium only: for the haulage share
-  return { commodity: c, depletion, offtake, offtakeNeedsPrice: d.offtakeShare > 0 && !(d.offtakePrice > 0), route, juris, resMt, resGrade, infMt, planMt, planGrade, inferredShare, taylorLife, rate, life: rate > 0 ? planMt / rate : 0, strip, ug, miningPerTOre, miningOp: mOp, miningUg: mUg,
+  return { commodity: c, fxC, depletion, offtake, offtakeNeedsPrice: d.offtakeShare > 0 && !(d.offtakePrice > 0), route, juris, resMt, resGrade, infMt, planMt, planGrade, inferredShare, taylorLife, rate, life: rate > 0 ? planMt / rate : 0, strip, ug, miningPerTOre, miningOp: mOp, miningUg: mUg,
     mineOp: mOp * ox, mineUg: mUg * ox, hasSched: hasS, schedN: S.length, nameplate, stripIn, recIn, ugIn, flatGrade: flatGrade * gradeF,
     recovery, processing, ga, sustaining, freight, concGrade, payability, moisture, tc, rc, refining, perUnit, closureM, otherPerT, byproduct, logisticsPerT, oreHaulPerT, missingRates, capexTypical, capexM, capexRisky, hasCT, ctN: CT.length, devFixed, expCapex, sustYear, decision, build, firstProd, devCapex, rows, early, royalties, miningTaxes, tax, holidayYears, carry, realisation, corporateM, wcDays,
     invDays, payDays, rampFixed, rampYears, rampTo, crp: cr ? cr[2] : 0, crpBasis: cr ? cr[1] : 'not in Damodaran’s table', concLom: conc, concPerYear: perYear, missing: [...new Set(missing)],
@@ -2424,8 +2425,8 @@ function unitCostFit(A0, d) {
   const tcrc = c === 'copper' ? y.oz * (D.tc / (D.concGrade / 100 * LB_PER_T * D.payability) + D.rc) : 0;
   const outside = y.logistics + (c === 'copper' ? y.freight + tcrc : 0);
   const by = y.byproduct || 0; const u = y.oz;
-  const k = (d.unitCostRep * u + (net ? by : 0) - outside) / y.site;
-  return { ok: k > 0, k, net, year: y.year, target: d.unitCostRep, gross0: (y.site + outside) / u, by: by / u, outside: outside / u,
+  const x = costFxOf(d); const k = (d.unitCostRep * x * u + (net ? by : 0) - outside) / y.site;
+  return { ok: k > 0, k, net, year: y.year, target: d.unitCostRep * x, entered: x !== 1 ? `${costSym(d)}${num1(d.unitCostRep, 2)} at US$${num1(x, 4)}` : '', gross0: (y.site + outside) / u, by: by / u, outside: outside / u,
     why: k > 0 ? '' : `it is below the ${unitMoney(outside / u)} spent outside the site${net ? ' less the by-product credit' : ''}` };
 }
 // Under Reported unit cost: what the scale did, in words.
@@ -2434,7 +2435,7 @@ function unitCostNote() {
   const u = UNIT_SOLD[a.commodity].replace('US$/', 'per ');
   if (!k.ok) return `<p class="c-warn c-f-note">Not used: ${esc(k.why)}. Check the figure and whether it is gross or net of by-products.</p>`;
   const far = k.k < 0.5 || k.k > 2;
-  return `<p class="${far ? 'c-warn' : 'small muted'} c-f-note">Site costs ×${num1(k.k, 2)}, so ${yearLabel(k.year)} costs ${unitMoney(k.target)} ${esc(u)}${k.net ? ` net of the ${unitMoney(k.by)} by-product credit` : ''}, against ${unitMoney(k.gross0 - (k.net ? k.by : 0))} from the inputs.${far ? ' That is far from the inputs: check the figure, its units and its basis.' : ''}</p>`;
+  return `<p class="${far ? 'c-warn' : 'small muted'} c-f-note">Site costs ×${num1(k.k, 2)}, so ${yearLabel(k.year)} costs ${unitMoney(k.target)} ${esc(u)}${k.entered ? ` (${esc(k.entered)})` : ''}${k.net ? ` net of the ${unitMoney(k.by)} by-product credit` : ''}, against ${unitMoney(k.gross0 - (k.net ? k.by : 0))} from the inputs.${far ? ' That is far from the inputs: check the figure, its units and its basis.' : ''}</p>`;
 }
 // Capex by year: d.capexSched holds a row a year from the valuation date, [development, of it committed, expansion, sustaining] in
 // US$M (100%, real), null for a blank cell. A blank sustaining cell takes the rate per unit sold. Rows past the last figure are dropped.
@@ -2520,7 +2521,7 @@ function depositDialDefaults(d, D) {
   const ownLv = d.capexBasis === 'scoping' && d.capexStudy != null ? 'H' : 'M';
   const stName = { own: 'your own estimate or the typical value', scoping: 'a scoping study', pfs: 'a pre-feasibility study', fs: 'a feasibility study' };
   out.capex = pick(!basis ? (d.capex == null ? 'H' : ownLv) : basis === 'fs' ? 'L' : basis === 'pfs' ? 'M' : 'H',
-    !basis ? (d.capex == null ? 'Capex is the typical value from studies, not an estimate for this deposit.' : band ? `Your capex is outside the study’s ${bandText(band)} around its ${money(d.capexStudy * 1e6)}, so it counts as your own number.` : STD)
+    !basis ? (d.capex == null ? 'Capex is the typical value from studies, not an estimate for this deposit.' : band ? `Your capex is outside the study’s ${bandText(band)} around its ${costMoney(d.capexStudy * 1e6, d)}, so it counts as your own number.` : STD)
       : `Capex from ${stName[basis]}${band && band.changed ? `, moved within its ${bandText(band)}` : ''}.`,
     'How mature is the capex estimate, how much contingency does it carry, and what has the contractor delivered before?');
   out.fiscal = pick(D.crp >= 0.08 ? 'H' : D.crp >= 0.03 ? 'M' : 'L', `${D.juris.country}’s country risk premium is ${pct(D.crp, 2)} (Low below 3%, High above 8%).`,
@@ -2564,7 +2565,7 @@ function depositAsset(d, id, opts = {}) {
     schedule: { kind: 'fixed', rows: D.rows },
     processing: { recovery: D.recovery / 100, concGrade: D.concGrade, payability: D.payability, realisation: 1 - D.realisation, tc: D.tc, rc: D.rc },
     resolved: { split: { mining: D.miningPerTOre, processing: D.processing, transport: D.oreHaulPerT, ga: D.ga }, mineOp: D.mineOp, mineUg: D.mineUg, sustainingPerT: 0, sustainingPerUnit: D.sustaining,
-      growthCapex: {}, devCapex: D.devCapex, devFixed: D.devFixed, expCapex: D.expCapex, sustYear: D.sustYear, corporatePerOz: 0, corporateFixed: D.corporateM * 1e6, rampFixed: D.rampFixed, restartCost: Math.max(0, d.restartM || 0) * 1e6, explorationPerOz: 0, haulagePerT: 0, logisticsPerUnit: D.logisticsPerT * D.perUnit, otherPerUnit: D.otherPerT,
+      growthCapex: {}, devCapex: D.devCapex, devFixed: D.devFixed, expCapex: D.expCapex, sustYear: D.sustYear, corporatePerOz: 0, corporateFixed: D.corporateM * 1e6, rampFixed: D.rampFixed, restartCost: Math.max(0, d.restartM || 0) * 1e6 * costFxOf(d), explorationPerOz: 0, haulagePerT: 0, logisticsPerUnit: D.logisticsPerT * D.perUnit, otherPerUnit: D.otherPerT,
       freightPerUnit: D.freight * D.perUnit, byproductPerUnit: D.byproduct, siteMult: 1, calibration: null },
     fiscal: { royalties: D.royalties, miningTaxes: D.miningTaxes, depletion: D.depletion, taxRate: D.tax, holidayYears: D.holidayYears, taxBase: Math.max(0, d.taxBaseM || 0) * 1e6, closure: D.closureM * 1e6,
       wc: { receivableDays: D.wcDays, inventoryDays: D.invDays, payableDays: D.payDays }, wcReleaseHorizon: null, lossCarryForward: true, openingLosses: (d.openingLosses || 0) * 1e6 },
@@ -2586,7 +2587,7 @@ function depositAsset(d, id, opts = {}) {
 
 // Four studies, in US$ at each study's own FX. Each keeps its published NPV so the calculator can be checked against it.
 const LI_EXAMPLES = [
-  { id: 'ex-manna', year: 2025,
+  { id: 'ex-manna', year: 2025, ccy: 'AUD', fx: 0.67,
     // Global Lithium (GL1) on 23 Nov 2026, via web search: A$0.955 a share (Yahoo Finance), 277.49M shares (Morningstar), A$26.2M cash and no debt
     // at 30 Jun 2026 (annual report). GL1 is under a A$1.15 cash offer from Titan, and the market price reflects the Manna-Nova plan.
     company: { dealCcy: 'AUD', sharePrice: 0.955, sharesM: 277.49, cashM: 26.2, debtM: 0 },
@@ -2612,7 +2613,7 @@ const LI_EXAMPLES = [
       power: 'grid', permits: 'progress', operator: 'none', capex: 185.2, capexBasis: 'fs', sustaining: 31.3, closure: 45.8, decisionYears: 0, buildYears: 1, ramp: 'study',   // one year to the plan's first year: the early production plant makes product seven months after ground-break (Sep-24 to Apr-25, Table 16 p36) while the main plant is built (first ore Jan-26); all capex then falls in the build year, a little earlier than the study spends it
       deck: 'req', deckOverride: { byProdYear: [3000, 2557, 2000, 1841, 1770, 1666, 1560, 1452, 1410, 1410, 1410, 1410], flat: 1410, desc: 'Study deck, US$/t SC6 FOB Ghana: US$3,000 falling to US$1,410', source: 'Ewoyaa DFS, p44' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
     study: { label: 'Ewoyaa DFS (Jun 2023)', npv: 1498e6, irr: 1.05, rate: 0.08, npvText: 'post-tax NPV8 US$1,498M, IRR 105% (p4)' } },
-  { id: 'ex-finniss', year: 2021, d: {
+  { id: 'ex-finniss', year: 2021, ccy: 'AUD', fx: 0.70, d: {
       // Year-by-year plan from Table 7 (p24): ore crushed and grade by financial year, FY22 to FY29; recovery 71.7% in every year. Mining moves between the pits and underground with stockpiles in between (Table 6, p23), so the life-of-mine strip and underground share apply.
       sched: [[0.085, 1.47, null, null, null], [1.08, 1.43, null, null, null], [1.09, 1.43, null, null, null], [1.1, 1.33, null, null, null], [1.1, 1.45, null, null, null], [1.0975, 1.19, null, null, null], [1.14, 1.09, null, null, null], [0.74965, 1.23, null, null, null]],
       name: 'Finniss (NT): 2021 DFS inputs', juris: 'AU-NT', mea: { mt: 4.09, g: 1.48 }, ind: { mt: 4.18, g: 1.36 }, inf: { mt: 6.45, g: 1.19 }, includeInferred: true,
@@ -2623,7 +2624,7 @@ const LI_EXAMPLES = [
       power: 'diesel', permits: 'progress', operator: 'none', capex: 62.2, capexBasis: 'fs', sustaining: 40.5, closure: 5.6, decisionYears: 0, buildYears: 1, ramp: 'study',
       deck: 'req', deckOverride: { byProdYear: [761, 708, 806, 872, 811, 787, 771, 723, 726], flat: 726, desc: 'Study deck (Roskill Apr 2021, SC6 CIF China, real): US$761 to US$726', source: 'Finniss DFS 2021, p38' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
     study: { label: 'Finniss DFS (Jul 2021)', npv: 170e6 * 0.70, irr: 0.471, rate: 0.08, npvText: 'post-tax NPV8 A$170M = US$119M at 0.70, IRR 47.1% (p2)' } },
-  { id: 'ex-kathleen', year: 2021, d: {
+  { id: 'ex-kathleen', year: 2021, ccy: 'AUD', fx: 0.73, d: {
       // Liontown, Kathleen Valley DFS (11 Nov 2021, data/studies/S01b.json), at the study's A$1 = US$0.73 (p12). Year-by-year plan for calendar 2024-2046, read by
       // measuring Figure 8 (ore processed, p23) and Figure 9 (SC6 produced and feed grade, p23): 82.8 Mt at 1.30% and 13.98 Mt of SC6, as the study's 82.7 Mt, 1.30% and
       // A$26.66B of revenue imply. Each year's recovery is its SC6 x 6% / (ore x grade): 78.1% over the life (78%, p12). Open-pit ore is processed in 2024 and part of
@@ -2676,7 +2677,7 @@ const AU_EXAMPLES = [
       power: 'hybrid', permits: 'progress', capex: 463, capexBasis: 'fs', sustaining: 60.58, closure: 39.6, decisionYears: 0, buildYears: 2, ramp: 'study',
       deck: 'req', deckOverride: { flat: 2400, desc: 'US$2,400/oz flat (study: consensus long-term price)', source: 'Bankan DFS, p493' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
     study: { label: 'Bankan DFS (Jun 2025)', npv: 1445e6, irr: 0.46, rate: 0.05, npvText: 'post-tax NPV5 US$1,445M on a 100% basis, IRR 46% (p53)' } },
-  { id: 'ex-cariboo', year: 2025, label: 'Cariboo FS (British Columbia)', stage: 'fs',
+  { id: 'ex-cariboo', year: 2025, ccy: 'CAD', fx: 1 / 1.35, label: 'Cariboo FS (British Columbia)', stage: 'fs',
     // Osisko Development FS (effective 25 Apr 2025), C$ real Q2 2025, valued at the start of construction, 100% basis.
     // Commercial production only, 17.35 Mt at 3.61 g/t (p605): the pre-production ore's cost, less its revenue, is in the C$880.8M capex (p561).
     // Indicated: the 17.8 Mt Probable reserve plus 17.3 Mt of Indicated resource outside it (resources exclusive of reserves, p72-74). Early grade: first five years, 8.85 Mt at 3.84 g/t (p605).
@@ -2747,8 +2748,21 @@ const CU_EXAMPLES = [
 const EXAMPLES = [...LI_EXAMPLES, ...AU_EXAMPLES, ...CU_EXAMPLES];
 // The deposit being priced. It starts as a copy of the Manna study until the user changes it.
 const DEP_STORE = 'mre-deposit-v1';
+// Spot rates for converting a share price to US$ (blank exchange-rate input). Sources: RBA 4 pm rate, 26 Nov 2026;
+// Bank of Canada daily rate, 10 Nov 2026 (1.4181 CAD per USD); GBP/USD market quote, 25 Nov 2026 (Trading Economics).
+const FX_DEFAULT = { USD: 1, AUD: 0.6644, CAD: 1 / 1.4181, GBP: 1.3117 };
+const CCY_SYM = { USD: 'US$', AUD: 'A$', CAD: 'C$', GBP: '£' };
+// Costs in another currency (d.costCcy; blank is US$): the site costs, capital, closure and other costs are entered in it and turned
+// into US$ at d.costFx, US$ per unit, today's rate above when blank. Prices, freight, refining and treatment charges and by-product credits stay in US$.
+const LOCAL_KEYS = ['miningOp', 'miningUg', 'processing', 'ga', 'port', 'oreHaulRate', 'capex', 'infraCapex', 'sustaining', 'closure', 'otherPerT', 'unitCostRep', 'restartM'];
+function localCcy(d) { return d && d.costCcy && d.costCcy !== 'USD' && CCY_SYM[d.costCcy] ? d.costCcy : null; }
+function costFxOf(d) { const c = localCcy(d); return !c ? 1 : d.costFx > 0 ? +d.costFx : FX_DEFAULT[c]; }
+const costSym = (d) => CCY_SYM[localCcy(d) || 'USD'];
+const costMoney = (v, d) => { const c = localCcy(d); const t = money(v); return c ? t.replace('US$', CCY_SYM[c]) : t; };   // an amount in the cost currency
 // A loaded study becomes your own project, priced today: the owner-level costs the study left out return to their typical
-// values; costs from a study dated 2025 or earlier come to November 2026 prices with US CPI-U, as the typical values do
+// values; costs from a study dated 2025 or earlier come to November 2026 prices with US CPI-U, as the typical values do; costs a study
+// states in A$ or C$ go back to that money at its own exchange rate (ex.fx, US$ per unit), are restated with US CPI-U as a stand-in for
+// a local index, and are turned into US$ at today's rate (costCcy, costFx)
 // (BLS annual averages to the November 2026 index, 336.040; 2025 averages its 11 published months); and ex.mine sets terms that have changed since the study
 // (Ewoyaa: Ghana's 2025 sliding royalty and the 13% free carry in the ratified lease, in place of the study's 5% and 10%).
 // The study's own money comes with its costs: its price deck, by-product credits, freight, and refining, treatment and selling charges, so its
@@ -2761,15 +2775,22 @@ const COST_KEYS = ['miningOp', 'miningUg', 'processing', 'ga', 'port', 'oreHaulR
 // delay does not set its own risk; tick it under Build outcomes to count it.
 const OWN_BUILD = { 'ex-kathleen': 'O01', 'ex-finniss': 'O02' };
 const MONEY_KEYS = ['freight', 'refining', 'tc', 'rc', 'byproduct'];   // the study's other money: charges and credits (until the rule of December 2026, left in the study's own money)
-const STUDY_RULE = 2;   // a study's prices, credits and charges come to today's money with its costs
+const STUDY_RULE = 3;   // 2: a study's prices, credits and charges come to today's money with its costs; 3: its costs in A$ or C$ stay in that money
 const toNow = (v, f) => (Math.abs(v * f) >= 10 ? +(v * f).toFixed(2) : +(v * f).toPrecision(4));
-function toMyDeposit(ex, name) {
+// For the loaded-study notes: a study whose costs are in A$ or C$ keeps them in that money.
+function studyCcyNote(id) {
+  const ex = EXAMPLES.find((x) => x.id === id); if (!ex || !CCY_SYM[ex.ccy] || ex.ccy === 'USD' || !(ex.fx > 0)) return '';
+  return `, its costs in ${CCY_SYM[ex.ccy]} (from the study’s US$${+ex.fx.toFixed(4)}, restated with US CPI) at today’s US$${+FX_DEFAULT[ex.ccy].toFixed(4)}`;
+}
+function toMyDeposit(ex, name, usd = false) {
   const d = JSON.parse(JSON.stringify(ex.d)); const f = cpiFactor(ex.year);
-  if (f !== 1) {
-    for (const k of COST_KEYS) if (d[k] != null) d[k] = +(d[k] * f).toFixed(2);
+  const lc = !usd && ex.ccy !== 'USD' && CCY_SYM[ex.ccy] && ex.fx > 0 ? ex.ccy : null; const g = lc ? f / ex.fx : f;   // costs in A$ or C$: back to that money at the study's rate, then restated
+  if (g !== 1) {
+    for (const k of COST_KEYS) if (d[k] != null) d[k] = +(d[k] * g).toFixed(2);
     for (const k of MONEY_KEYS) if (d[k] != null) d[k] = toNow(d[k], f);
-    for (const l of d.legs || []) if (l.rate != null) l.rate = +(l.rate * f).toFixed(4);
+    for (const l of d.legs || []) if (l.rate != null) l.rate = +(l.rate * g).toFixed(4);
   }
+  if (lc) { d.costCcy = lc; d.costFx = null; }
   const sd = ex.d.deckOverride;   // the study's own prices, in today's money, kept as a deck you can pick
   const pr = (p) => +(p * f).toPrecision(5);
   const desc = sd && f !== 1 ? `${sd.desc || 'Study deck'}, in ${ex.year} money; here ×${f.toFixed(3)} to November 2026 money` : (sd && sd.desc) || '';
@@ -2792,8 +2813,8 @@ const STUDY_PAGES = {
   'ex-copperwood': { capex: '446', recovery: '443', miningUg: '430', processing: '430', ga: '430', royalty: '448, 450', tax: '449', sustaining: '446, 443', closure: '447', byproduct: '448', planMt: '443', planGrade: '443', rate: '443' }
 };
 // A study loaded as your project keeps a copy of itself as loaded, so the page can show what you changed and put any of it back.
-function withStudy(ex, name) {
-  const d = toMyDeposit(ex, name);
+function withStudy(ex, name, usd = false) {
+  const d = toMyDeposit(ex, name, usd);
   d.loaded = { id: ex.id, label: ex.study ? ex.study.label : name, year: ex.year, rule: STUDY_RULE, d: JSON.parse(JSON.stringify(d)) };
   return d;
 }
@@ -2809,6 +2830,13 @@ function restateOld(d) {
   for (const k of MONEY_KEYS) if (typeof d[k] === 'number' && typeof raw[k] === 'number' && Math.abs(d[k] - raw[k]) < 1e-9) d[k] = w[k];
   if (d.buildsOut == null && w.buildsOut) d.buildsOut = w.buildsOut;   // its own build out of its sample, as a study loads now
   if (hasOwn(d, 'studyDeck')) d.studyDeck = w.studyDeck;
+  if (w.costCcy && !d.costCcy) {   // costs saved in US$: those still at the study's figure take its own money, the rest keep their US$ worth at today's rate
+    const prev = d.loaded && d.loaded.d; const x = FX_DEFAULT[w.costCcy]; const same = (a, b) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) < 1e-9;
+    for (const k of LOCAL_KEYS) if (typeof d[k] === 'number') d[k] = prev && same(d[k], prev[k]) && typeof w[k] === 'number' ? w[k] : +(d[k] / x).toFixed(2);
+    (d.legs || []).forEach((l, i) => { if (l && typeof l.rate === 'number') { const p = prev && prev.legs && prev.legs[i]; const n = w.legs && w.legs[i]; l.rate = p && n && same(l.rate, p.rate) ? n.rate : +(l.rate / x).toFixed(4); } });
+    if (Array.isArray(d.capexSched)) d.capexSched = d.capexSched.map((r) => (Array.isArray(r) ? r.map((v) => (typeof v === 'number' ? +(v / x).toFixed(2) : v)) : r));
+    d.capexStudy = w.capexStudy; d.costCcy = w.costCcy; d.costFx = null;
+  }
   d.loaded = w.loaded;
 }
 function refreshStudy(d) { if (d && !(d.loaded && d.loaded.rule === STUDY_RULE)) restateOld(d); }
@@ -2816,7 +2844,7 @@ function refreshStudy(d) { if (d && !(d.loaded && d.loaded.rule === STUDY_RULE))
 function attachStudy(d) {
   if (!d || d.loaded) return;
   const p = PRESETS.find(([, l]) => l === d.name); const ex = p && EXAMPLES.find((x) => x.id === p[0]);
-  if (ex && comOf(ex.d) === comOf(d)) d.loaded = withStudy(ex, d.name).loaded;
+  if (ex && comOf(ex.d) === comOf(d)) d.loaded = withStudy(ex, d.name, !d.costCcy).loaded;
 }
 function loadDep() {
   try { const t = localStorage.getItem(DEP_STORE); if (t) return JSON.parse(t); } catch (e) { /* storage unavailable */ }
@@ -3065,10 +3093,6 @@ function info(id, html, label) {
 
 /* ---------- Inputs: seven folding groups ---------- */
 const T = (k) => (d) => typicalIn(comOf(d), k);
-// Spot rates for converting a share price to US$ (blank exchange-rate input). Sources: RBA 4 pm rate, 26 Nov 2026;
-// Bank of Canada daily rate, 10 Nov 2026 (1.4181 CAD per USD); GBP/USD market quote, 25 Nov 2026 (Trading Economics).
-const FX_DEFAULT = { USD: 1, AUD: 0.6644, CAD: 1 / 1.4181, GBP: 1.3117 };
-const CCY_SYM = { USD: 'US$', AUD: 'A$', CAD: 'C$', GBP: '£' };
 // What the market pays, from public data (data/market_multiples.json): listed developers' EV ÷ attributable study NPV,
 // and prices paid in acquisitions per unit of resource. null until the data is in.
 // What the market pays (data/market_multiples.json). Values came through web-search results in Nov 2026 and were not
@@ -3159,7 +3183,7 @@ const F = {
   processing: { label: 'Processing cost', unit: 'US$/t ore', type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].procKey[routeOf(d)]) },
   ga: { label: 'Site G&A', unit: 'US$/t ore', type: 'num', typical: T('site_ga_per_t_ore'), help: 'Use 0 if the processing cost includes it.' },
   byproduct: { label: 'By-product credit', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', help: 'Credits for other metals sold, per unit of the main product. Lithium example: tantalite at Rose, about US$66 per tonne of concentrate.' },
-  unitCostRep: { label: 'Reported unit cost', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', show: isOpD, help: 'For a mine in production: the cash cost it reports per unit sold, in today’s US$. The site costs (mining, processing, site G&A) are scaled so the first year of the model costs this, with haulage to the point of sale as entered (lithium: FOB; gold: with refining; copper: C1, with sea freight and treatment and refining charges). Before royalties, sustaining capex and head office. Net of by-products it can be below zero, as for many copper mines with a large gold credit. Blank: the costs as entered.' },
+  unitCostRep: { label: 'Reported unit cost', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', show: isOpD, help: 'For a mine in production: the cash cost it reports per unit sold, in today’s money and the cost currency (Costs in, under Price and rate). The site costs (mining, processing, site G&A) are scaled so the first year of the model costs this, with haulage to the point of sale as entered (lithium: FOB; gold: with refining; copper: C1, with sea freight and treatment and refining charges). Before royalties, sustaining capex and head office. Net of by-products it can be below zero, as for many copper mines with a large gold credit. Blank: the costs as entered.' },
   unitCostBasis: { label: 'Reported cost is', type: 'sel', opts: [['gross', 'Gross of by-products'], ['net', 'Net of by-products']], show: (d) => isOpD(d) && typeof d.unitCostRep === 'number' && isFinite(d.unitCostRep), help: 'Net of by-products: the reported figure already takes the by-product credit off (copper C1 usually does), so the credit is added back before the site costs are set and is not counted twice. Blank: gross.' },
   plantMode: { label: 'Plant', type: 'sel', opts: OPT.plant, show: isLiD, help: 'Manna–Nova trucks ore 135 km to an existing plant: capex 59% lower, operating cost about 8% higher.' },
   oreHaulKm: { label: 'Ore haul to plant', unit: 'km', type: 'num', show: (d) => isLiD(d) && d.plantMode === 'existing' },
@@ -3198,6 +3222,8 @@ const F = {
   realisation: { label: 'Discount to benchmark', unit: '%', type: 'num', typical: T('realisation_discount_pct'), show: isLiD, help: 'Price received below SC6 for grade, impurities and contract terms.' },
   rateIn: { label: 'Discount rate', unit: '% real', type: 'rate', help: 'Before country risk; the Political risk adds the country premium. Industry norm: 8% real for base metals and lithium, 5% for gold (KPMG, 2014, cited in What Drives Mining Project Value); the lithium studies’ median is 8%. Changing the commodity resets it to the norm.' },
   ownership: { label: 'Ownership', unit: '%', type: 'pct' },
+  costCcy: { label: 'Costs in', type: 'sel', opts: OPT.ccy, help: 'The currency the site costs, capital, closure and other costs are entered in, as the study states them: A$ for an Australian mine, C$ for a Canadian one. They are turned into US$ at the exchange rate below, so a weaker currency lowers them in US$; the exchange rate is in the sensitivities. Prices, sea freight, refining and treatment charges and by-product credits stay in US$. A study example in A$ or C$ loads in that money. Changing this does not convert figures already entered.' },
+  costFx: { label: 'Exchange rate for costs', unit: (d) => `US$ per ${costSym(d)}1`, type: 'num', show: (d) => !!localCcy(d), help: 'US$ per unit of the cost currency. Blank: today’s rate, A$ at the RBA rate of 26 Nov 2026, C$ at the Bank of Canada rate of 10 Nov 2026, £ at the market rate of 25 Nov 2026. For an earlier valuation date, enter the rate of that date.' },
   dealCcy: { label: 'Currency', type: 'sel', opts: OPT.ccy, help: 'For the share price, cash, debt and other assets below.' },
   dealFx: { label: 'Exchange rate', unit: 'US$ per unit', type: 'num', show: (d) => (d.dealCcy || 'USD') !== 'USD', help: 'Blank: A$ at the RBA rate of 26 Nov 2026, C$ at the Bank of Canada rate of 10 Nov 2026, £ at the market rate of 25 Nov 2026.' },
   sharePrice: { label: 'Share price', unit: 'per share', type: 'num', help: 'With shares outstanding, gives market cap, price ÷ NAV and value a share.' },
@@ -3221,6 +3247,13 @@ const F = {
   fundDebtPct: { label: 'Build funded by debt', unit: '%', type: 'num', help: `Share of the funding gap (capex less cash) raised as debt; the rest comes from new shares. Blank: ${FUND_DEBT}%, an assumption.` },
   raiseDiscPct: { label: 'Discount on new shares', unit: '%', type: 'num', help: `Below the share price, for the equity raise. Blank: ${RAISE_DISC}%, an assumption.` }
 };
+// A cost entered in another currency shows that currency, and its typical value, a US$ median, at the exchange rate.
+for (const k of LOCAL_KEYS) {
+  const f = F[k]; if (!f) continue; const u0 = f.unit; const t0 = f.typical;
+  f.unit = (d) => { const u = typeof u0 === 'function' ? u0(d) : u0; const c = localCcy(d); return c && u ? u.replace('US$', CCY_SYM[c]) : u; };
+  if (t0) f.typical = (d) => { const t = t0(d); const c = localCcy(d); if (!t || !c) return t; const x = costFxOf(d);
+    return { ...t, median: t.median / x, low: t.low / x, high: t.high / x, unit: String(t.unit || '').replace('US$', CCY_SYM[c]), raw: t }; };
+}
 const SECTIONS = [
   { id: 'deposit', title: 'Deposit', keys: ['name', 'commodity', 'stage', 'RESOURCE', 'includeInferred', 'method', 'ugShare', 'strip'], sum: (d, D) => `${num1(D.resMt, 1)} Mt at ${num1(D.resGrade)}${CP[comOf(d)].gradeEnd}${isLiD(d) ? ' Li₂O' : isAuD(d) ? ' Au' : ' Cu'}` },
   { id: 'plan', title: 'Mine plan', keys: ['SCHED', 'planMt', 'planGrade', 'inferredShare', 'planShare', 'dilution', 'earlyGrade', 'earlyYears', 'rate', 'miningOp', 'miningUg'],
@@ -3234,7 +3267,7 @@ const SECTIONS = [
   { id: 'capital', title: 'Capital', keys: ['capex', 'CAPEX', 'firstProdIn', 'sustaining', 'closure', 'wcDays', 'invDays', 'payDays', 'decisionYears', 'buildYears', 'ramp', 'rampFixed', 'mustRun', 'restartM'],
     sum: (d, D) => (isOpD(d) ? `In production${D.hasCT ? ` · US$${num1(D.capexM + sum(Object.values(D.expCapex), (x) => x) / 1e6, 0)}M still to spend` : ''}`
       : D.hasCT ? `US$${num1(D.capexM, 0)}M by year · first production ${fpWhen(D.build + D.decision)}` : `US$${num1(D.capexM, 0)}M · first production ${yearLabel(D.firstProd)}`) },
-  { id: 'price', title: 'Price and rate', keys: ['asAt', 'deck', 'MYDECK', 'lt', 'LTSOLVE', 'realisation', 'rateIn', 'ownership'], sum: () => { const g = deckAge(myDeck()); return `${asAtSet() ? `${asAtText()} · ` : ''}${myDeck().label}${g && g.flag ? ` (${g.flag.toLowerCase()})` : ''} · ${pct(state.rateBy.custom, 1)} real`; } },
+  { id: 'price', title: 'Price and rate', keys: ['asAt', 'deck', 'MYDECK', 'lt', 'LTSOLVE', 'realisation', 'costCcy', 'costFx', 'rateIn', 'ownership'], sum: () => { const g = deckAge(myDeck()); return `${asAtSet() ? `${asAtText()} · ` : ''}${myDeck().label}${g && g.flag ? ` (${g.flag.toLowerCase()})` : ''} · ${pct(state.rateBy.custom, 1)} real`; } },
   { id: 'deal', title: 'Company and deal', keys: ['buyer', 'studyNpv', 'dealCcy', 'dealFx', 'sharePrice', 'sharesM', 'cashM', 'debtM', 'otherM', 'corporate'],
     sum: (d) => { const k = dealInputs(d); return `${d.buyer === 'buyer' ? 'Funded buyer · ' : ''}${k.price > 0 && k.shares > 0 ? `${k.sym}${num1(k.price, 3)}, ${num1(k.shares, 0)}M shares` : 'no share price'}`; } },
   { id: 'offtake', title: 'Offtake', keys: ['offtakeShare', 'offtakeYears', 'offtakeTerms', 'offtakePrice', 'offtakeCap'],
@@ -3263,7 +3296,7 @@ function switchCommodity(c, name) {
 function blankValue(key, d, D, t) {
   if (t) return num1(t.median, dpFor(t.median));
   const J = jurisOf(d.juris, comOf(d));
-  const m = { capex: Math.round(D.capexTypical), rate: num1(D.rate), planMt: num1(D.planMt, 1), planGrade: num1(D.planGrade), inferredShare: num1(D.inferredShare * 100, 0), ugShare: 30,
+  const m = { capex: Math.round(D.capexTypical / costFxOf(d)), costFx: num1(costFxOf(d), 4), rate: num1(D.rate), planMt: num1(D.planMt, 1), planGrade: num1(D.planGrade), inferredShare: num1(D.inferredShare * 100, 0), ugShare: 30,
     dealFx: num1(FX_DEFAULT[CCY_SYM[d.dealCcy] ? d.dealCcy : 'USD'], 4), concGrade: 6, freight: '', studyNpv: '',
     miningTax: (J.miningTaxes || []).length ? (J.miningTaxes[0].rate != null ? num1(J.miningTaxes[0].rate * 100, 1) : 'preset') : 0, fundDebtPct: FUND_DEBT, raiseDiscPct: RAISE_DISC, sharePrice: '', sharesM: '', offtakeShare: 0, offtakeYears: OFFTAKE_YEARS, offtakePrice: 'enter', offtakeCap: '', partnerM: 0, partnerPremium: 0, debtRate: DEBT_RATE, debtYears: DEBT_YEARS, dscrMin: DSCR_MIN,
     decisionYears: D.decision, firstProdIn: D.build, taxBaseM: 0, wcDays: 30, invDays: num1(D.invDays, 0), payDays: num1(D.payDays, 0), rampFixed: 0, restartM: 0, unitCostRep: '', royalty: num1(sum(J.royalties || [], (r) => r.rate) * 100, 2), tax: num1(D.tax * 100, 1), freeCarry: num1((J.carry || 0) * 100, 0) };
@@ -3291,7 +3324,7 @@ function fieldControl(key, d, D, id = `dep-${key}`) {
   else if (f.type === 'date') control = `<input id="${id}" data-dep="${key}" data-type="date" type="date" min="${ASAT_MIN}" max="${ASAT_MAX}" value="${asAtOk(v) ? v : ''}">`;
   else if (f.type === 'bool') control = `<select id="${id}" data-dep="${key}" data-type="bool">${options(OPT.yesno, v ? 'yes' : 'no')}</select>`;
   else if (f.type === 'sel') {
-    const cur = Array.isArray(v) ? 'custom' : key === 'stage' && v == null ? stageOf(d) : key === 'buyer' && v == null ? 'junior' : key === 'offtakeTerms' && v == null ? 'floor' : key === 'unitCostBasis' && v == null ? 'gross' : String(v);
+    const cur = Array.isArray(v) ? 'custom' : key === 'stage' && v == null ? stageOf(d) : key === 'buyer' && v == null ? 'junior' : key === 'offtakeTerms' && v == null ? 'floor' : key === 'unitCostBasis' && v == null ? 'gross' : key === 'costCcy' && v == null ? 'USD' : String(v);
     const extra = cur === 'custom' ? [['custom', 'From the study']] : opts.some(([o]) => o === cur) ? [] : key === 'route' || key === 'commodity' ? [] : [[cur, f.oddLabel ? f.oddLabel(cur) : cur]];   // a study value outside the options, e.g. SC5.8
     control = `<select id="${id}" data-dep="${key}" data-type="${f.num ? 'numsel' : 'sel'}">${options(opts.concat(extra), key === 'route' ? routeOf(d) : key === 'commodity' ? comOf(d) : cur)}</select>`;
   } else if (f.type === 'juris') {
@@ -3337,12 +3370,12 @@ function legsRow(d, D) {
     const l = legs[i] || { mode: 'rail', km: 0, rate: null };
     const input = (part, value, lbl, ph = '') => `<td><input id="dep-leg${i}-${part}" data-dep="legs.${i}.${part}" data-type="num" type="number" step="any" min="0" inputmode="decimal" value="${value}"${ph ? ` placeholder="${ph}"` : ''} aria-label="Leg ${i + 1} ${lbl}"></td>`;
     return `<tr><th scope="row">${i + 1}</th><td><select id="dep-leg${i}-mode" data-dep="legs.${i}.mode" data-type="sel" aria-label="Leg ${i + 1} mode">${options(OPT.mode, l.mode)}</select></td>
-      ${input('km', l.km || '', 'distance, km')}${input('rate', l.rate ?? '', 'rate, US$ per tonne-km', l.mode === 'truck' ? num1(tr.median, 3) : 'rate')}</tr>`;
+      ${input('km', l.km || '', 'distance, km')}${input('rate', l.rate ?? '', `rate, ${costSym(d)} per tonne-km`, l.mode === 'truck' ? num1(tr.median / costFxOf(d), 3) : 'rate')}</tr>`;
   }).join('');
   const many = D.missingRates.length > 1;
   const missing = D.missingRates.length ? `<p class="c-warn">${esc(cap1(D.missingRates.join(' and ')))} ${many ? 'have' : 'has'} no rate, so ${many ? 'they cost' : 'it costs'} nothing. Enter a rate.</p>` : '';
-  return `<div class="c-f wide"><div class="c-fl">Concentrate to port${info('i-legs', `<p>Up to two legs. A blank truck rate uses the typical road rate, US$${num1(tr.median, 3)}/t-km (${tr.n} studies). Rail, conveyor and barge need a rate.</p><p><button type="button" class="link-btn" data-dep-src="road">Sources</button></p>`, 'About haulage')}</div>
-    <div class="table-wrap"><table class="res"><thead><tr><th scope="col">Leg</th><th scope="col">Mode</th><th scope="col">km</th><th scope="col">US$/t-km</th></tr></thead><tbody>${rows}</tbody></table></div>${missing}</div>`;
+  return `<div class="c-f wide"><div class="c-fl">Concentrate to port${info('i-legs', `<p>Up to two legs. A blank truck rate uses the typical road rate, ${costSym(d)}${num1(tr.median / costFxOf(d), 3)}/t-km (${tr.n} studies). Rail, conveyor and barge need a rate.</p><p><button type="button" class="link-btn" data-dep-src="road">Sources</button></p>`, 'About haulage')}</div>
+    <div class="table-wrap"><table class="res"><thead><tr><th scope="col">Leg</th><th scope="col">Mode</th><th scope="col">km</th><th scope="col">${costSym(d)}/t-km</th></tr></thead><tbody>${rows}</tbody></table></div>${missing}</div>`;
 }
 
 // The year-by-year plan: one row a year from first production. Blank cells show, in grey, the life-of-mine input they take.
@@ -3503,7 +3536,7 @@ function setPayUnit(u) {
 // Capex by year: a row a year from the valuation date. Blank sustaining cells take the rate per unit, shown in grey.
 function capexRow(d, D) {
   const P = Array.isArray(d.capexSched) ? d.capexSched : []; const R = capexTableOf(d); const y0 = MODEL.firstYear;
-  const tip = `<p>The study’s capital by year, US$M for the whole project in real money, from ${yearLabel(y0)}, the first year after the valuation date. Spending before that date is sunk: leave it out, and put what is left to deduct for tax in <b>Opening tax base</b> under Fiscal.</p>
+  const tip = `<p>The study’s capital by year, ${costSym(d)}M for the whole project in real money, from ${yearLabel(y0)}, the first year after the valuation date. Spending before that date is sunk: leave it out, and put what is left to deduct for tax in <b>Opening tax base</b> under Fiscal.</p>
     <p><b>Development</b>: the build and pre-production capital. <b>Committed</b>: of that, the part already under contract at a fixed price; the Capex risk leaves it alone, though it is still funded. <b>Expansion</b>: later growth capital, such as a second stage, spent while the mine runs and carrying the Capex risk. <b>Sustaining</b>: a figure replaces the rate per unit sold in a producing year; blank takes the rate.</p>
     ${isOpD(d) ? '<p>A mine in production already has its output: the table holds only the capital still to spend, and none of it delays output.</p>' : '<p>With this table, set <b>First production</b> in quarters from the valuation date. It replaces Initial capex, Infrastructure capex, Years to construction and Build time.</p>'}`;
   const btn = (attr, label) => `<button type="button" class="link-btn" ${attr}="">${label}</button>`;
@@ -3623,7 +3656,7 @@ function parseCapexPaste(txt) {
 let capexPasted = null;   // the table read from the paste box, until “Use this table”
 function openCapexPaste() {
   capexPasted = null; const y0 = yearLabel(MODEL.firstYear);
-  openSheet('Paste capex by year', `<p class="small">Copy the study’s capital schedule from a spreadsheet or a table in its PDF and paste it here, in US$M real. Years can run across the page or down it. Rows or columns named development (or initial, pre-production), committed, expansion (or growth, stage 2) and sustaining are picked up; unnamed ones are read in that order. Totals are skipped. Years before ${y0} are sunk and left out.</p>
+  openSheet('Paste capex by year', `<p class="small">Copy the study’s capital schedule from a spreadsheet or a table in its PDF and paste it here, in ${costSym(state.dep)}M real. Years can run across the page or down it. Rows or columns named development (or initial, pre-production), committed, expansion (or growth, stage 2) and sustaining are picked up; unnamed ones are read in that order. Totals are skipped. Years before ${y0} are sunk and left out.</p>
     <label class="c-ff c-ff-wide"><span>Capex</span><textarea id="cx-text" rows="7" spellcheck="false" placeholder="Year&#9;${y0}&#9;${y0 + 1}&#9;${y0 + 2}&#10;Development&#9;180&#9;120&#9;&#10;Sustaining&#9;&#9;&#9;25"></textarea></label>
     <div id="cx-out" aria-live="polite"></div>
     <div class="c-cf-actions"><button type="button" class="btn c-primary" data-capex-apply="" disabled>Use this table</button><button type="button" class="btn" data-sched-cancel="">Cancel</button></div>`);
@@ -4105,7 +4138,7 @@ function inputsBarHTML(d) {
   const bar = (st) => `<div class="panel c-tools" id="ka-tools">${find}<div class="c-tools-st">${st}</div>${inputsFileHTML()}</div>`;
   if (!L) return bar('<p class="small muted c-keys-src">Your own project: no study to compare with. Pick a study in the menu at the top for its pages and your changes from it.</p>');
   const f = cpiFactor(L.year);
-  const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${f !== 1 ? `, its ${L.year} costs, prices and credits in November 2026 money (×${f.toFixed(3)})` : ''}. Pages are the report’s own.</p><p class="small c-keys-src c-snap"><span class="pill flag-snap">Snapshot</span> ${esc(snapshotText(d))}</p>`;
+  const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${f !== 1 ? `, its ${L.year} costs, prices and credits in November 2026 money (×${f.toFixed(3)})` : ''}${studyCcyNote(L.id)}. Pages are the report’s own.</p><p class="small c-keys-src c-snap"><span class="pill flag-snap">Snapshot</span> ${esc(snapshotText(d))}</p>`;
   const list = ch.length ? `<details class="c-chg" id="ka-chg" data-open-id="ka-chg" ${state.open.has('ka-chg') ? 'open' : ''}><summary><span class="c-chg-c">${ch.length}</span> ${ch.length === 1 ? 'change' : 'changes'} from the study</summary>
     <ul class="c-chg-l">${ch.map((x) => `<li><span class="c-chg-k">${esc(x.label)}</span><span class="c-chg-v"><b>${esc(x.now)}</b> · study ${esc(x.was)}</span><button type="button" class="link-btn" data-ka-reset="${esc(x.path)}" aria-label="Reset ${esc(x.label)} to the study’s ${esc(x.was)}">Reset</button></li>`).join('')}</ul>
     ${ch.length > 1 ? '<p class="c-chg-a"><button type="button" class="btn" data-ka-reset-all>Reset all to the study</button></p>' : ''}</details>`
@@ -4187,7 +4220,7 @@ function onDepInput(t) {
 function evidenceSheet(key) {
   const k = key === 'road' ? 'road_haul_per_t_km' : key === 'capex' ? 'capex_per_annual_t_ore' : null;
   const f = F[key];
-  const t = k ? typical(k) : (f && f.typical ? f.typical(state.dep) : null);
+  const t0 = k ? typical(k) : (f && f.typical ? f.typical(state.dep) : null); const t = t0 && t0.raw ? t0.raw : t0;   // the studies' own US$ figures
   if (!t) return;
   const items = t.points.map((p) => `<li><div class="ev-head"><span>${esc(({ ...LI_STUDIES, ...STUDY_NAMES }[p[0]] || { source: p[0] }).source)}</span><span class="pill flag-${p[3] ? 'derived' : 'sourced'}">${p[3] ? 'Derived' : 'Sourced'}</span></div><span class="ev-val">${num1(p[1], 3)} ${esc(t.unit)}</span><span class="ev-src">${p[2] != null ? `Page ${esc(p[2])}` : 'From the announcement, via web search; page not checked'}${p[3] ? ` · ${esc(p[3])}` : ''}</span></li>`).join('');
   openSheet(t.label, `<div class="kv"><span>Median</span><span>${num1(t.median, 3)} ${esc(t.unit)}</span><span>Range</span><span>${num1(t.low, 3)}–${num1(t.high, 3)}</span><span>Studies</span><span>${t.n}</span></div>
@@ -6792,7 +6825,8 @@ const SENS_INPUTS = [
   { k: 'invDays', label: 'Inventory', unit: 'days', now: (a) => a.derived.invDays },
   { k: 'payDays', label: 'Payables', unit: 'days', now: (a) => a.derived.payDays },
   { k: 'byproduct', label: 'By-product credit', unit: (a) => UNIT_SOLD[commodityOf(a)], now: (a) => a.derived.byproduct },
-  { k: 'otherPerT', label: 'Other costs', unit: (a) => UNIT_SOLD[commodityOf(a)], now: (a) => a.derived.otherPerT }
+  { k: 'otherPerT', label: 'Other costs', unit: (a) => UNIT_SOLD[commodityOf(a)], now: (a) => a.derived.otherPerT },
+  { k: 'fx', label: 'Exchange rate for costs', unit: () => `US$ per ${costSym(state.dep)}1`, now: (a) => a.derived.fxC, skip: (d) => !localCcy(d) }
 ];
 const liveInputs = (a) => SENS_INPUTS.filter((s) => !(s.skip && s.skip(state.dep)) && Math.abs(s.now(a)) > 1e-9);   // a zero input cannot move
 // An input's figure when it is scaled by f.
@@ -6932,7 +6966,7 @@ function loadPreset(v) {
   const a = assetById('custom'); for (const d of DIALS) state.levels.custom[d.id] = a.dialDefaults[d.id].level;
   renderAll(true);
   const f = ex ? cpiFactor(ex.year) : 1;
-  const notes = [f !== 1 ? `its ${ex.year} costs, prices and credits in November 2026 money (×${f.toFixed(3)})` : '', ex && ex.mine ? (ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
+  const notes = [f !== 1 ? `its ${ex.year} costs, prices and credits in November 2026 money (×${f.toFixed(3)})${studyCcyNote(ex.id)}` : '', ex && ex.mine ? (ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
   const built = ex ? builtSince(state.dep) : null;
   showToast(`${esc(p[1])} loaded${notes.length ? `, with ${notes.join(' and ')}` : ''}.${built ? ` A snapshot of the ${ex.year} study: the mine has since been built (first production ${esc(ymText(built.actual))}).` : ''} <button type="button" class="link-btn" data-undo-load>Undo</button>`);
   if (!ex) {   // a blank deposit: open the Deposit group at the resource table
@@ -7920,7 +7954,7 @@ function runChecks() {
   }
   group = 'Capex by year, first production and the opening tax base';
   {
-    const d0 = { ...JSON.parse(JSON.stringify(state.dep)), stage: null, unitCostRep: null, decisionYears: 0, buildYears: 2, capexSched: null, firstProdIn: null, taxBaseM: null };   // as a deposit still to build
+    const d0 = { ...JSON.parse(JSON.stringify(state.dep)), stage: null, unitCostRep: null, costCcy: null, decisionYears: 0, buildYears: 2, capexSched: null, firstProdIn: null, taxBaseM: null };   // as a deposit still to build, its costs in US$
     const ctl = { ...ctlFor(assetById('custom')), levels: state.levels.custom };
     const run = (d, o = {}) => { const a = depositAsset(d, 'chk-capex'); return runCore(a, { ...ctl, enabled: new Set(), ...o }); };
     const D0 = depositDerived(d0); const C = D0.capexM; const y0 = MODEL.firstYear;
@@ -7947,9 +7981,28 @@ function runChecks() {
       add('Years to construction are whole years: 0.25 counts as 0 and 0.5 as 1, never a project with no output', yv.every((v) => isFinite(v) && v !== 0) && Math.abs(yv[1] - yv[0]) < 1 && Math.abs(yv[2] - yv[3]) < 1, yv.map((v) => money(v)).join(', '));
     }
   }
+  group = 'Costs in another currency';
+  {
+    // A study in A$: at its own exchange rate it is worth what its US$ figures give; today's weaker A$ makes its costs smaller in US$.
+    const kv = EXAMPLES.find((x) => x.id === 'ex-kathleen');
+    const ctl = { ...ctlFor(assetById('custom')), enabled: new Set(), flex: false };
+    const val = (d) => runModel(depositAsset(d, 'chk-fx'), ctl).npvAttr;
+    if (kv) {
+      const wA = toMyDeposit(kv, 'Kathleen Valley'); const wU = toMyDeposit(kv, 'Kathleen Valley', true);
+      const vAt = val({ ...wA, costFx: kv.fx }); const vU = val(wU); const vNow = val(wA);
+      add('Costs in A$ turn into US$ at the exchange rate: at the study’s own rate Kathleen Valley is worth what its US$ figures give, and at today’s weaker A$ no less',
+        wA.costCcy === 'AUD' && depositDerived(wA).fxC === FX_DEFAULT.AUD && Math.abs(vAt - vU) < Math.max(1e6, 0.002 * Math.abs(vU)) && vNow >= vAt,
+        `at US$${kv.fx} per A$: ${money(vAt)} against ${money(vU)} with its costs in US$; at today’s US$${num1(FX_DEFAULT.AUD, 4)}: ${money(vNow)} (no risks, this deck and rate)`);
+    }
+    // The exchange rate joins the sensitivity list when the costs are in another currency, and a stronger currency lowers value.
+    const IS = inputSens(0.1); const fxRow = IS.rows.find((r) => r.k === 'fx'); const lcNow = localCcy(state.dep);
+    add('The exchange rate for costs is in the sensitivity list when the costs are in another currency, and a stronger currency lowers value',
+      lcNow ? !!fxRow && fxRow.vHi < IS.base && fxRow.vLo > IS.base : !fxRow,
+      lcNow && fxRow ? `${CCY_SYM[lcNow]} 10% stronger: ${money(fxRow.dhi)}; 10% weaker: +${money(fxRow.dlo)}` : lcNow ? 'no exchange-rate row' : 'costs in US$: no exchange-rate row, as it should be');
+  }
   group = 'A mine in production';
   {
-    const d0 = { ...JSON.parse(JSON.stringify(state.dep)), stage: null, decisionYears: 0, buildYears: 2, capexSched: null, firstProdIn: null, taxBaseM: null, unitCostRep: null, unitCostBasis: null };
+    const d0 = { ...JSON.parse(JSON.stringify(state.dep)), stage: null, decisionYears: 0, buildYears: 2, capexSched: null, firstProdIn: null, taxBaseM: null, unitCostRep: null, unitCostBasis: null, costCcy: null };
     const dOp = { ...d0, stage: 'operating' }; const lv0 = state.levels.custom;
     const ctl = { ...ctlFor(assetById('custom')), levels: lv0 };
     const at = (d, lv = {}, wi) => runModel(depositAsset(d, 'chk-op', wi ? { wi } : {}), { ...ctl, levels: { ...lv0, ...lv }, enabled: ALL_DIALS(), flex: false });
@@ -8120,13 +8173,20 @@ function runChecks() {
     if (kv) {
       const f = cpiFactor(kv.year); const w = toMyDeposit(kv, 'Kathleen Valley'); const sd = kv.d.deckOverride; const near = (a, b) => Math.abs(a / b - f) < 1e-3;
       const okDeck = near(w.studyDeck.flat, sd.flat) && w.studyDeck.byProdYear.length === sd.byProdYear.length && w.studyDeck.byProdYear.every((p, i) => near(p, sd.byProdYear[i]));
-      const okMoney = near(w.byproduct, kv.d.byproduct) && near(w.freight, kv.d.freight) && near(w.processing, kv.d.processing) && w.openingLosses === kv.d.openingLosses;
+      const okMoney = near(w.byproduct, kv.d.byproduct) && near(w.freight, kv.d.freight) && w.openingLosses === kv.d.openingLosses;
+      // Its costs in A$: back to A$ at the study's rate and restated; a project saved in US$ moves to A$, a changed cost keeping its US$ worth.
+      const okAud = w.costCcy === 'AUD' && w.costFx == null && near(w.processing * kv.fx, kv.d.processing) && near(w.capex * kv.fx, kv.d.capex);
+      const u = toMyDeposit(kv, 'Kathleen Valley', true); const mig = { ...JSON.parse(JSON.stringify(u)), ga: 7, loaded: { id: kv.id, rule: 2, d: JSON.parse(JSON.stringify(u)) } };
+      restateOld(mig);
+      const okMig = mig.costCcy === 'AUD' && mig.processing === w.processing && Math.abs(mig.ga - 7 / FX_DEFAULT.AUD) < 0.01 && mig.capexStudy === w.capexStudy;
       const old = { ...JSON.parse(JSON.stringify(w)), byproduct: kv.d.byproduct, freight: 33, studyDeck: { ...sd }, loaded: { id: kv.id, d: {} } };   // as the earlier rule saved it, with freight changed
       restateOld(old);
       const okOld = old.byproduct === w.byproduct && old.freight === 33 && old.studyDeck.flat === w.studyDeck.flat && old.loaded.rule === STUDY_RULE && INPUTS_VERSION === 2;
-      add('A study loaded as your project comes to today’s money whole: costs, its own deck, by-product credits and charges by one factor, tax losses as they are; a project saved before keeps your changes',
-        okDeck && okMoney && okOld, `Kathleen Valley ×${f.toFixed(3)}: deck US$${num1(sd.flat, 0)} → ${num1(w.studyDeck.flat, 0)}/t long term, tantalum credit US$${kv.d.byproduct} → ${w.byproduct}, freight US$${kv.d.freight} → ${w.freight}/t, tax losses US$${w.openingLosses}M as they are; `
-          + (okOld ? 'saved under the earlier rule, the credit restated and a changed freight kept' : 'a project saved under the earlier rule was not brought to today’s money'));
+      add('A study loaded as your project comes to today’s money whole: costs, its own deck, by-product credits and charges by one factor, costs in A$ or C$ in that money, tax losses as they are; a project saved before keeps your changes',
+        okDeck && okMoney && okAud && okOld && okMig, `Kathleen Valley ×${f.toFixed(3)}: deck US$${num1(sd.flat, 0)} → ${num1(w.studyDeck.flat, 0)}/t long term, tantalum credit US$${kv.d.byproduct} → ${w.byproduct}, freight US$${kv.d.freight} → ${w.freight}/t, tax losses US$${w.openingLosses}M as they are; `
+          + `processing US$${kv.d.processing} at the study’s US$${kv.fx} → A$${w.processing}/t ore, US$${num1(w.processing * FX_DEFAULT.AUD, 2)} at today’s rate; `
+          + (okOld ? 'saved under the earlier rule, the credit restated and a changed freight kept' : 'a project saved under the earlier rule was not brought to today’s money')
+          + (okMig ? '; saved in US$, its costs move to A$ and a changed G&A keeps its US$ worth' : '; a project saved in US$ did not move to A$ as it should'));
     }
     const bad = { ...JSON.parse(JSON.stringify(state.dep)), juris: '<b>x</b>', route: 'magic', stage: 'pfs ', capex: -5, recovery: '90', asAt: '1800-01-01', buildYears: 7, ramp: [2], deck: 'constructor',
       buildsOut: ['O01', 'nope'], sched: [[1, 'x', null, null, null]], capexSched: [[10, null, null, null, 5]], operator: '<i>x</i>', loaded: { id: 'nope' }, extra: 1, mea: { mt: 5, g: -1, note: '<i>x</i>' }, legs: [{ mode: '<b>x</b>', km: 5 }] };
