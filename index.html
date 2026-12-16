@@ -366,6 +366,13 @@ details.c-more[open] > summary { padding-bottom: 6px; }
 .c-in.c-pay { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
 .c-in.c-pay > select { grid-column: auto; }
 .c-f > .c-lts { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.45; }
+.c-f > .c-lts-for { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.c-lts-for select { min-width: 0; max-width: 100%; }
+.c-f > .c-need { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 6px; }
+.c-need > summary { cursor: pointer; font-size: 13px; font-weight: 650; padding: 4px 0; }
+.c-need-b { display: grid; gap: 8px; padding-top: 4px; }
+.c-need-b > .c-gsel { justify-self: start; }
+.c-need-t th[scope="row"] { font-weight: 500; white-space: nowrap; }
 @media (max-width: 560px) { .c-f.c-f-pay { grid-template-columns: minmax(0, 1fr); } }
 .c-in input, .c-in select, table.res input, table.res select { width: 100%; min-width: 0; min-height: 34px; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 14px; }
 .c-in input::placeholder, table.res input::placeholder { color: var(--muted); opacity: 1; }
@@ -2853,7 +2860,7 @@ const state = {
   ffUnit: 'm',                            // the football field in US$M ('m') or a share ('share')
   grid: { row: 'price', col: 'drate', metric: 'nav' },   // the sensitivity table: its rows, columns and figure
   myDeck: { gold: null, spodumene: null, copper: null },   // your own decks: { p: [a price a year from the valuation date], src: where it comes from }
-  mc: { conf: 80, offer: null, offerUnit: 'm', price: {} },   // range of outcomes: the share of runs that must earn the rate (%), the price you pay (null = the default) for the equity in US$M ('m') or a share ('share'), and your own price spread by commodity
+  mc: { conf: 80, offer: null, offerUnit: 'm', price: {}, solveFor: 'lt', need: 'recovery' },   // range of outcomes: the share of runs that must earn the rate (%), the price you pay (null = the default) for the equity in US$M ('m') or a share ('share'), and your own price spread by commodity
   ret: { cheque: null, stake: null, exit: null, mult: null }   // returns to an exit: your cheque (US$M) and stake (%), the model year you sell in and the sale multiple; null = the default
 };
 const RET_BLANK = () => ({ cheque: null, stake: null, exit: null, mult: null });
@@ -3384,9 +3391,45 @@ const ltRowShown = () => { const D = assetById('custom').derived; return D.resMt
 function ltSolveRow(d) {
   if (!ltRowShown()) return '';
   const tip = `<p>What a price assumes about the long run: the long-term price at which equity value after risks, at this discount rate and with the case’s moves, equals the price you pay. The deck’s near-term years stay as they are; with your own deck, the price runs after its last year. <b>Use this price</b> puts it in Long-term price above.</p>
+    <p><b>Solve for</b> finds instead the recovery, operating cost or capex at which the price you pay is the equity value after risks, with the long-term price as set. <b>Long-term price needed</b> works out the price at each step of a case move, recovery first: the table behind a price-by-recovery chart.</p>
     <p>Type the price for the whole equity in US$M, or a price a share in the currency the shares trade in (with the shares outstanding under <b>Company and deal</b>). Left blank, it is the market cap. It is the same price you pay as in the range of outcomes and on the football field.</p>`;
+  const by = solveBy(); const opts = solveFors().map((k) => `<option value="${k}"${k === by ? ' selected' : ''}>${esc(SOLVE_FOR[k].label)}</option>`).join('');
   return `<div class="c-f c-f-pay" id="row-LTSOLVE"><div class="c-fl"><label for="lts-pay">Price you pay</label>${info('i-lts', tip, 'About the price you pay')}</div>
-    <div class="c-in c-pay">${payInput('lts-pay', 'lts-out')}${payUnitCtl('lts-unit')}</div><p class="c-lts" id="lts-out">${ltSolveText()}</p></div>`;
+    <div class="c-in c-pay">${payInput('lts-pay', 'lts-out')}${payUnitCtl('lts-unit')}</div>
+    <label class="c-gsel c-lts-for" for="lts-for"><span>Solve for</span><select id="lts-for" class="c-pick-sel" data-role="lts-for">${opts}</select></label>
+    <p class="c-lts" id="lts-out" aria-live="polite">${ltSolveText()}</p>${needHTML()}</div>`;
+}
+// The long-term price needed at each step of a case move, in a fold that works it out when opened.
+function needHTML() {
+  const ax = needBy(); const open = state.open.has('sec-need');
+  const opts = needAxes().map((k) => `<option value="${k}"${k === ax ? ' selected' : ''}>${esc(NEED_AXES[k].label)}</option>`).join('');
+  return `<details class="c-need" id="lts-need-d" data-open-id="sec-need"${open ? ' open' : ''}><summary>Long-term price needed at each ${esc(NEED_AXES[ax].label.toLowerCase())}</summary>
+    <div class="c-need-b"><label class="c-gsel" for="lts-need"><span>Across</span><select id="lts-need" class="c-pick-sel" data-role="lts-need">${opts}</select></label>${open ? needBody() : ''}</div></details>`;
+}
+function needBody() {
+  const N = needData(); const c = comOf(state.dep);
+  if (!N) return '<p class="small muted">Type the price you pay, or the share price and shares under <b>Company and deal</b>, to see the long-term price it needs.</p>';
+  const A = NEED_AXES[N.ax]; const tg = N.t.own ? money(N.t.v) : `the market cap, ${money(N.t.v)}`;
+  const cell = (r) => (!r ? '–' : r.lt != null ? fmtPrice(r.lt, c) : r.below ? 'any, even zero' : r.above ? `over ${fmtPrice(r.hi, c)}` : 'set by the deck');
+  const rows = N.pts.map((q) => `<tr><th scope="row">${q.s === 0 ? `<b>${esc(q.label)}</b>` : esc(q.label)}</th><td class="n">${q.s === 0 ? `<b>${esc(cell(q.r))}</b>` : esc(cell(q.r))}</td></tr>`).join('');
+  return `<p class="small muted">The long-term price at which equity value after risks equals ${tg}, with ${esc(A.label.toLowerCase())} moved as shown. The deck’s near-term years, the discount rate and the case’s other moves stay as they are${N.ltUse != null ? `; the dashed line is the long-term price in use, ${fmtPrice(N.ltUse, c)}` : ''}.</p>
+    <div class="chart" id="need-chart"></div>
+    <div class="table-wrap"><table class="cmp c-need-t"><thead><tr><th scope="col">${esc(A.label)}${N.ax === 'recovery' ? ', life of mine' : ', from the inputs'}</th><th scope="col">Long-term price needed</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function renderNeed(focus) {
+  const d = document.getElementById('lts-need-d'); if (!d) return;
+  d.outerHTML = needHTML(); drawNeed();
+  if (focus) { const el = document.getElementById('lts-need'); if (el) el.focus({ preventScroll: true }); }
+}
+function drawNeed() {
+  const el = document.getElementById('need-chart'); if (!el || !el.getClientRects().length || !needMemo) return;
+  const N = needMemo; const c = comOf(state.dep); const A = NEED_AXES[N.ax];
+  const pts = N.pts.filter((q) => q.r && q.r.lt != null).map((q) => ({ x: q.s, r: q.r.lt, tick: q.tick, move: q.label }));
+  if (pts.length < 2) { el.innerHTML = ''; return; }
+  el.innerHTML = curveSVG(pts, el.clientWidth || 600, { now: 0, xTitle: N.ax === 'recovery' ? 'Recovery over the life of the mine' : `${A.label}, change from the inputs (${A.unit.trim()})`,
+    fmtY: (v) => fmtPrice(v, c).replace(CP[c].priceSuffix, ''), refY: N.ltUse, refLabel: N.ltUse != null ? `In use ${fmtPrice(N.ltUse, c)}` : '',
+    legend: `<span><i class="sw sw-after"></i>Long-term price needed, ${esc(CP[c].price)}</span>`,
+    desc: `Long-term price needed against ${A.label.toLowerCase()}: ${pts.map((q) => `${q.move}: ${fmtPrice(q.r, c)}`).join('; ')}.` });
 }
 // The price you pay as an input, its placeholder the market cap in the unit it is typed in; and that unit, as a menu when there are shares.
 function payInput(id, desc) {
@@ -3409,6 +3452,7 @@ function ltKeepText(raw) {
 function ltSolveText() {
   const c = comOf(state.dep); const k = dealInputs(state.dep);
   if (state.mc.offer != null && state.mc.offerUnit === 'share' && !(k.shares > 0)) return 'Enter the shares outstanding under <b>Company and deal</b> to use a price a share.';
+  if (solveBy() !== 'lt') return caseSolveText();
   const s = ltSolveNow();
   if (!s) return 'Type the price you pay, or the share price and shares under <b>Company and deal</b>, to see the long-term price it needs.';
   const r = s.res; if (!r) return '';
@@ -3419,6 +3463,20 @@ function ltSolveText() {
   const cur = state.lt.custom; const same = cur != null && Math.abs(cur - r.lt) < Math.pow(10, -CP[c].priceDp) / 2;
   const mv = state.whatIf.price ? `, before the case’s ${state.whatIf.price > 0 ? '+' : MINUS}${Math.abs(state.whatIf.price)}% price move` : '';
   return `Equity value after risks matches ${tgMid} at a long-term price of <b>${fmtPrice(r.lt, c)}</b>${mv}${same ? ', the price in use.' : `; ${ltNowText(r, c)}.`} ${ltKeepText(r.raw)}${same ? '' : ' <button type="button" class="link-btn" data-lt-use="1">Use this price</button>'}`;
+}
+function caseSolveText() {
+  const s = caseSolveNow();
+  if (!s) return 'Type the price you pay, or the share price and shares under <b>Company and deal</b>, to see what it needs.';
+  const r = s.res; if (!r) return '';
+  const S = SOLVE_FOR[s.by]; const nm = S.label.toLowerCase(); const isRec = S.k === 'recovery';
+  const tg = s.t.own ? `${money(s.t.v)}${s.t.what ? ` (${esc(s.t.what)})` : ''}` : `the market cap, ${money(s.t.v)}`; const tgMid = s.t.own ? tg : `${tg},`;
+  const mv = (m) => `${num1(Math.abs(m), 1)}${isRec ? ' points' : '%'} ${m < 0 ? 'below' : 'above'} the inputs`;
+  if (r.none) return `${S.label} does not move the value${s.by === 'capex' ? ': there is no capex left to spend' : ''}.`;
+  if (r.below) return `Equity value after risks stays above ${tg} even with ${nm} ${mv(r.now + (S.up ? r.lo : r.hi))}.`;
+  if (r.above) return `No ${nm} as far as ${mv(r.now + (S.up ? r.hi : r.lo))} takes equity value after risks to ${tg}: it reaches ${money(r.best)}.`;
+  const tot = r.now + r.m; const R0 = isRec ? depositDerived(state.dep).recovery : null;
+  const lom = R0 != null && Math.abs(tot) >= 0.05 ? ` (life of mine ${num1(R0, 1)}% becomes ${num1(Math.max(0, Math.min(100, R0 + tot)), 1)}%)` : '';
+  return `Equity value after risks matches ${tgMid} with ${nm} <b>${Math.abs(tot) < 0.05 ? 'as entered' : mv(tot)}</b>${lom}${r.now ? `, counting the case’s own ${signed(r.now, isRec ? ' pts' : '%')}` : ''}. The deck, the long-term price, the discount rate and the case’s other moves stay as they are.`;
 }
 function useLtSolve() {
   const s = ltSolveNow(); const r = s && s.res; if (!r || r.lt == null) return;
@@ -3431,6 +3489,7 @@ function useLtSolve() {
 function payChanged() {
   renderRange(); renderRet(); drawDeal(); saveSettings();
   const o = document.getElementById('lts-out'); if (o) o.innerHTML = ltSolveText();
+  if (state.open.has('sec-need')) renderNeed();
   for (const id of ['mc-offer', 'lts-pay']) { const el = document.getElementById(id); if (el && el !== document.activeElement) el.value = state.mc.offer == null ? '' : state.mc.offer; }
   clearTimeout(typeTimer); typeTimer = setTimeout(() => renderAll(), 450);
 }
@@ -5255,8 +5314,8 @@ function ltTarget() {
 }
 // The long-term price at which equity value after risks, with the case's moves, equals a target in US$. The deck's near-term
 // years stay; with your own deck, the price runs after its last year. The value rises with the price, so bisection finds it.
-function ltSolve(target) {
-  const wi = state.whatIf; const a = depositAsset(state.dep, 'custom', { wi }); const D = a.derived;
+function ltSolve(target, wi = state.whatIf) {
+  const a = depositAsset(state.dep, 'custom', { wi }); const D = a.derived;
   if (!(D.resMt > 0) || D.missing.length || !isFinite(target)) return null;
   const c = commodityOf(a); const raw = deckRaw(a, state.deckBy.custom); const f = 1 + (wi.price || 0) / 100;
   const ctl = { ...ctlFor(a), rate: Math.max(0, state.rateBy.custom + (wi.rate || 0) / 100), enabled: ALL_DIALS() }; const net = netCash();
@@ -5275,6 +5334,65 @@ function ltSolve(target) {
 // inputs file) can leave them on old figures.
 const inputsKey = (ctl, ...more) => JSON.stringify([state.dep, state.whatIf, ctl.deck, ctl.rate, ctl.levels, ctl.ext ?? null, ...more]);
 let ltMemo = null;   // the last answer, keyed by what it rests on, so a redraw solves once
+// What the solver can find instead of the long-term price: a case move at which the price you pay is the equity value after
+// risks, with the long-term price as set. lo and hi bound the search; up: value rises with the move.
+const SOLVE_FOR = {
+  lt: { label: 'Long-term price' },
+  recovery: { label: 'Recovery', k: 'recovery', lo: -60, hi: 40, up: true },
+  opex: { label: 'Operating cost', k: 'opex', lo: -90, hi: 400, up: false },
+  capex: { label: 'Capex', k: 'capex', lo: -90, hi: 400, up: false }
+};
+// The long-term price needed at each step of one case move: the table behind a price-by-recovery chart.
+const NEED_AXES = {
+  recovery: { label: 'Recovery', steps: [-10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10], unit: ' pts' },
+  grade: { label: 'Grade', steps: [-20, -15, -10, -5, 0, 5, 10, 15, 20], unit: '%' },
+  opex: { label: 'Operating cost', steps: [-30, -20, -10, 0, 10, 20, 30], unit: '%' },
+  capex: { label: 'Capex', steps: [-20, -10, 0, 10, 20, 35, 50], unit: '%' }
+};
+const hasSpend = (a) => a.derived.capexM > 0 || Object.values(a.derived.expCapex || {}).some((x) => x > 0);   // capex still to spend
+const solveFors = () => Object.keys(SOLVE_FOR).filter((k) => k !== 'capex' || hasSpend(assetById('custom')));
+const needAxes = () => Object.keys(NEED_AXES).filter((k) => k !== 'capex' || hasSpend(assetById('custom')));
+const solveBy = () => (solveFors().includes(state.mc.solveFor) ? state.mc.solveFor : 'lt');
+const needBy = () => (needAxes().includes(state.mc.need) ? state.mc.need : 'recovery');
+// The case move at which equity value after risks equals a target in US$, on top of the case's own move; the deck, the long-term
+// price, the rate and the other moves stay. Value rises with recovery and falls with costs, so bisection finds it.
+function caseSolve(key, target) {
+  const S = SOLVE_FOR[key]; const a = assetById('custom'); const D = a.derived;
+  if (!S || !S.k || !(D.resMt > 0) || D.missing.length || !isFinite(target)) return null;
+  const net = netCash(); const eq = (m) => { const r = wiValue({ [S.k]: m }, false, true); return r.npvAttr - (r.pvHeadOffice || 0) + net; };
+  const vLo = eq(S.lo); const vHi = eq(S.hi); const best = S.up ? vHi : vLo; const worst = S.up ? vLo : vHi;
+  const out = { key, target, best, worst, lo: S.lo, hi: S.hi, now: state.whatIf[S.k] || 0 };
+  if (!(best - worst > 1e5)) return { ...out, none: true };   // the move does not change the value
+  if (target <= worst) return { ...out, below: true };
+  if (target > best) return { ...out, above: true };
+  const g = (m) => (S.up ? 1 : -1) * (eq(m) - target); let lo = S.lo; let hi = S.hi;
+  for (let i = 0; i < 60 && hi - lo > 0.002; i++) { const mid = (lo + hi) / 2; if (g(mid) >= 0) hi = mid; else lo = mid; }
+  const m = Math.round((lo + hi) / 2 * 100) / 100; return { ...out, m, v: eq(m) };
+}
+let csMemo = null;
+function caseSolveNow() {
+  const t = ltTarget(); const by = solveBy(); if (!t || by === 'lt') return null;
+  const a = assetById('custom'); const key = inputsKey(ctlFor(a), t.v, by);
+  if (!csMemo || csMemo.key !== key) csMemo = { key, t, by, res: caseSolve(by, t.v) };
+  return csMemo;
+}
+let needMemo = null;   // the price needed at each step, keyed by what it rests on
+function needData() {
+  const t = ltTarget(); if (!t) return null; const ax = needBy(); const a = assetById('custom');
+  const key = inputsKey({ ...ctlFor(a), deck: deckRaw(a, state.deckBy.custom) }, t.v, ax);
+  if (!needMemo || needMemo.key !== key) {
+    const A = NEED_AXES[ax]; const now = state.whatIf[ax] || 0; const R0 = ax === 'recovery' ? depositDerived(state.dep).recovery : null;
+    const pts = A.steps.map((st) => {
+      const tot = now + st; const r = ltSolve(t.v, { ...state.whatIf, [ax]: tot });
+      const mv = tot ? signed(tot, A.unit) : 'as entered';
+      const label = R0 != null ? `${num1(Math.max(0, Math.min(100, R0 + tot)), 1)}%${tot ? ` (${mv})` : ''}` : mv;
+      return { s: st, tot, r, label: st === 0 && now ? `${label}, the case` : label, tick: R0 != null ? `${num1(Math.max(0, Math.min(100, R0 + tot)), 0)}%` : tot ? signed(tot, A.unit.trim() === 'pts' ? '' : A.unit) : '0' };
+    });
+    const raw = pts[0].r && pts[0].r.raw;
+    needMemo = { key, ax, t, pts, ltUse: state.lt.custom != null ? state.lt.custom : raw ? raw.flat : null };
+  }
+  return needMemo;
+}
 function ltSolveNow() {
   const t = ltTarget(); if (!t) return null;
   const a = assetById('custom'); const key = inputsKey({ ...ctlFor(a), deck: deckRaw(a, state.deckBy.custom) }, t.v);   // the deck before its long-term price, which the solver sets
@@ -5718,7 +5836,7 @@ function sensHTML() {
     <p class="small muted">Each input ±10%, biggest first<span id="sens-more">${more > 0 ? `; ${more} more in the full view` : ''}</span>.</p>${basisLine()}<div class="chart" id="sens-chart"></div></details>`;
 }
 function drawCharts() {
-  drawDeal(); drawRange(); drawRet(); drawProfile(); drawDebt(); drawComps(); drawBuilds(); drawWalk(); drawCash();
+  drawDeal(); drawRange(); drawRet(); drawProfile(); drawDebt(); drawComps(); drawBuilds(); drawWalk(); drawCash(); drawNeed();
   const el = document.getElementById('sens-chart'); if (!el || !el.getClientRects().length || !panelSens) return;
   const draw = (n) => { el.innerHTML = tornadoSVG({ base: panelSens.base, cases: panelSens.rows.slice(0, n) }, el.clientWidth || 600); };
   draw(8);
@@ -6243,20 +6361,25 @@ function buildPDF() {
 // Value against one driver: after risks (bold) and, where given, before risks. pts: [{ x, tick, r, b? }].
 function curveSVG(pts, width, o = {}) {
   const W = Math.max(300, width); const narrow = W < 520; const H = narrow ? 220 : 260;
-  const m = { l: narrow ? 50 : 60, r: 18, t: 18, b: 40 };
   const hasB = pts.some((q) => q.b != null);
   const x0 = pts[0].x; const x1 = pts[pts.length - 1].x;
-  const vals = pts.flatMap((q) => (hasB ? [q.b, q.r] : [q.r])).concat([0]);
+  const vals = pts.flatMap((q) => (hasB ? [q.b, q.r] : [q.r])).concat([0], o.refY != null ? [o.refY] : []);
   const ticks = niceTicks(Math.min(...vals), Math.max(...vals), 5);
+  const fy = o.fmtY || axisMoney; const longest = Math.max(...ticks.map((t) => String(fy(t)).length));
+  const m = { l: Math.max(narrow ? 50 : 60, Math.ceil(12 + 6.2 * longest)), r: 18, t: 18, b: 40 };
   const yMin = Math.min(...vals, ticks[0]); const yMax = Math.max(...vals, ticks[ticks.length - 1]);
   const sx = (v) => m.l + (v - x0) / ((x1 - x0) || 1) * (W - m.l - m.r);
   const sy = (v) => m.t + (yMax - v) / ((yMax - yMin) || 1) * (H - m.t - m.b);
   let g = '';
-  for (const t of ticks) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(t)}" y2="${sy(t)}" class="${t === 0 ? 's-axis' : 's-grid'}"/><text x="${m.l - 6}" y="${sy(t) + 4}" text-anchor="end" font-size="11" class="t-muted">${esc(axisMoney(t))}</text>`;
+  for (const t of ticks) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(t)}" y2="${sy(t)}" class="${t === 0 ? 's-axis' : 's-grid'}"/><text x="${m.l - 6}" y="${sy(t) + 4}" text-anchor="end" font-size="11" class="t-muted">${esc(fy(t))}</text>`;
   const n = narrow ? 3 : 4; const shown = new Set(Array.from({ length: n + 1 }, (_, j) => Math.round(j * (pts.length - 1) / n)));
   pts.forEach((q, i) => { if (shown.has(i) && q.tick) g += `<text x="${sx(q.x)}" y="${H - m.b + 16}" text-anchor="${i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}" font-size="11" class="t-muted">${esc(q.tick)}</text>`; });
   if (o.xTitle) g += `<text x="${(m.l + W - m.r) / 2}" y="${H - 4}" text-anchor="middle" font-size="11" class="t-muted">${esc(o.xTitle)}</text>`;
   if (o.now != null) g += `<line x1="${sx(o.now)}" x2="${sx(o.now)}" y1="${m.t}" y2="${H - m.b}" class="s-gold" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${sx(o.now) + (sx(o.now) > W - 60 ? -5 : 5)}" y="${m.t + 4}" text-anchor="${sx(o.now) > W - 60 ? 'end' : 'start'}" font-size="11" class="t-ink">Now</text>`;
+  if (o.refY != null) {   // its label on the side of the line the curve's right end is not
+    const under = sy(pts[pts.length - 1].r) < sy(o.refY); const ly = sy(o.refY) + (under ? 15 : -6);
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(o.refY).toFixed(1)}" y2="${sy(o.refY).toFixed(1)}" class="s-gold" stroke-width="1.5" stroke-dasharray="2 4"/><text x="${W - m.r}" y="${ly.toFixed(1)}" text-anchor="end" font-size="11" class="t-ink">${esc(o.refLabel || '')}</text>`;
+  }
   const path = (k) => pts.map((q, i) => `${i ? 'L' : 'M'}${sx(q.x).toFixed(1)},${sy(q[k]).toFixed(1)}`).join(' ');
   if (hasB) g += `<path d="${path('b')}" fill="none" class="s-before" stroke-width="2"/>`;
   g += `<path d="${path('r')}" fill="none" class="s-after" stroke-width="2.6"/>`;
@@ -6264,8 +6387,8 @@ function curveSVG(pts, width, o = {}) {
   let be = null;
   for (let i = 1; i < pts.length; i++) { const p0 = pts[i - 1]; const p1 = pts[i]; if ((p0.r < 0) !== (p1.r < 0)) { be = p0.x + (0 - p0.r) * (p1.x - p0.x) / (p1.r - p0.r); break; } }
   if (be != null && o.fmtX) { const right = sx(be) + 110 <= W - m.r; g += `<circle cx="${sx(be)}" cy="${sy(0)}" r="4.5" class="f-after"/><text x="${right ? sx(be) + 8 : sx(be) - 8}" y="${sy(0) + 15}" text-anchor="${right ? 'start' : 'end'}" font-size="11" class="t-ink">Breakeven ${esc(o.fmtX(be))}</text>`; }
-  const desc = `Value ${hasB ? 'before and after' : 'after'} risks${o.xTitle ? ` against ${o.xTitle.toLowerCase()}` : ''}: ${pts.map((q) => `${q.move || q.tick}: ${money(q.r)}`).join('; ')}.`;
-  return `<div class="legend">${hasB ? '<span><i class="sw sw-before"></i>Unrisked</span>' : ''}<span><i class="sw sw-after"></i>Risked</span></div>
+  const desc = o.desc || `Value ${hasB ? 'before and after' : 'after'} risks${o.xTitle ? ` against ${o.xTitle.toLowerCase()}` : ''}: ${pts.map((q) => `${q.move || q.tick}: ${money(q.r)}`).join('; ')}.`;
+  return `<div class="legend">${o.legend || `${hasB ? '<span><i class="sw sw-before"></i>Unrisked</span>' : ''}<span><i class="sw sw-after"></i>Risked</span>`}</div>
     <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
 }
 
@@ -6992,6 +7115,8 @@ function applySettings(o) {
     const c = Number(o.mc.conf); if (c >= 50 && c <= 95 && c % 5 === 0) state.mc.conf = c;
     if (o.mc.offer == null || isFinite(o.mc.offer)) state.mc.offer = o.mc.offer ?? null;
     if (['m', 'share'].includes(o.mc.offerUnit)) state.mc.offerUnit = o.mc.offerUnit;
+    if (hasOwn(SOLVE_FOR, o.mc.solveFor)) state.mc.solveFor = o.mc.solveFor;
+    if (hasOwn(NEED_AXES, o.mc.need)) state.mc.need = o.mc.need;
     for (const k of Object.keys(PRICE_RISK)) { const p = o.mc.price && o.mc.price[k]; if (!p || typeof p !== 'object') continue; const q = {};
       if (isFinite(p.vol) && p.vol >= 0 && p.vol <= 150) q.vol = p.vol; if (isFinite(p.half) && p.half >= 0.5 && p.half <= 50) q.half = p.half; if (Object.keys(q).length) state.mc.price[k] = q; }
   }
@@ -8033,6 +8158,21 @@ function runChecks() {
       const usd3 = payUsd(); state.mc.offerUnit = 'm'; const back = payIn(usd3);
       add('A price a share is the same price for the equity, and changing the unit keeps it', !!(r1 && r3 && r1.lt != null && r3.lt != null && Math.abs(r3.lt - r1.lt) < Math.pow(10, -CP[comOf(state.dep)].priceDp)) && Math.abs(back - T / 1e6) < 0.1,
         `${shareMoney(T / (k.shares * 1e6 * k.fx), k.sym)} × ${num1(k.shares, 2)}M shares × ${k.fx.toFixed(4)} = ${money(T)}; back in US$M ${back}; ${r3 && r3.lt != null ? fmtPrice(r3.lt) : 'no answer'}`);
+      // a case move instead of the price: the move whose own value is the target comes back
+      state.dep.sharesM = keep.sh; state.mc.offerUnit = 'm';
+      const eqAt = (k, m) => { const r = wiValue({ [k]: m }, false, true); return r.npvAttr - (r.pvHeadOffice || 0) + netCash(); };
+      const back2 = ['recovery', 'opex', ...(hasSpend(A) ? ['capex'] : [])].map((k) => { const m0 = k === 'recovery' ? -3 : 15; const r = caseSolve(k, eqAt(k, m0)); return [k, m0, r && r.m != null ? r.m : null]; });
+      add('Solving for recovery, operating cost or capex finds the move at which equity value after risks is the price you pay', back2.every(([, m0, m]) => m != null && Math.abs(m - m0) < 0.05),
+        back2.map(([k, m0, m]) => `${SOLVE_FOR[k].label} ${signed(m0, k === 'recovery' ? ' pts' : '%')}: found ${m == null ? 'nothing' : signed(m, k === 'recovery' ? ' pts' : '%')}`).join('; '));
+      // the long-term price needed at each recovery
+      const keepNeed = state.mc.need; state.mc.need = 'recovery'; state.mc.offer = T / 1e6; needMemo = null;
+      const N = needData(); const ok = N ? N.pts.filter((q) => q.r && q.r.lt != null) : [];
+      const fall = ok.every((q, i) => i === 0 || q.r.lt <= ok[i - 1].r.lt + 1e-6);
+      let hitN = null; const qN = ok[ok.length - 1];
+      if (qN) { const kw = state.whatIf.recovery; state.whatIf.recovery = qN.tot; state.lt.custom = qN.r.lt; hitN = eqNow(); state.whatIf.recovery = kw; state.lt.custom = keep.lt; }
+      add('The long-term price needed at each recovery gives equity value after risks of the price you pay, and a higher recovery needs a lower price', ok.length >= 2 && fall && hitN != null && Math.abs(hitN - T) < 1e6,
+        ok.length ? `${ok.length} of ${N.pts.length} steps: ${ok[0].label} needs ${fmtPrice(ok[0].r.lt)}, ${qN.label} ${fmtPrice(qN.r.lt)}, which gives ${money(hitN)} against ${money(T)}` : 'no answer');
+      state.mc.need = keepNeed; needMemo = null; csMemo = null;
       state.lt.custom = keep.lt; state.mc.offer = keep.offer; state.mc.offerUnit = keep.unit; state.rateBy.custom = keep.rate; state.dep.sharesM = keep.sh; ltMemo = null; recompute();
     }
   }
@@ -8421,6 +8561,8 @@ document.addEventListener('change', (e) => {
   if (role === 'tablemode') { state.tableMode = t.value; renderAll(); return; }
   if (role === 'ffunit') { state.ffUnit = t.value === 'share' ? 'share' : 'm'; saveSettings(); drawDeal(); return; }
   if (role === 'mc-unit') { setPayUnit(t.value); return; }
+  if (role === 'lts-for') { state.mc.solveFor = t.value; saveSettings(); const o = document.getElementById('lts-out'); if (o) o.innerHTML = ltSolveText(); return; }
+  if (role === 'lts-need') { state.mc.need = t.value; saveSettings(); renderNeed(true); return; }
   if (role === 'ret-exit') { const an = ANALYSIS.custom; const v = Number(t.value); if (an && !an.pending && Number.isInteger(v)) { state.ret.exit = v === retDeal(an).T0 ? null : v; retEnsure(); renderRet(); saveSettings(); } return; }
   if (role === 'case') { if (t.value !== '~') setCase(t.value); return; }
   if (role === 'grid-row' || role === 'grid-col' || role === 'grid-metric') {   // the table follows; rows and columns never match
@@ -8460,6 +8602,7 @@ document.addEventListener('toggle', (e) => {
   const d = e.target; if (!d.dataset || !d.dataset.openId) return;
   if (d.open) state.open.add(d.dataset.openId); else state.open.delete(d.dataset.openId);
   if (d.id === 'ret' && d.open) { retEnsure(); renderRet(); }   // its runs start when it opens
+  if (d.id === 'lts-need-d' && d.open && !d.querySelector('#need-chart')) { renderNeed(); return; }   // worked out when it opens
   if (d.open && d.querySelector('.chart')) drawCharts();
 }, true);
 document.addEventListener('mousedown', (e) => { if (e.target.closest && e.target.closest('#ka-find-list li')) e.preventDefault(); });   // the box keeps focus
