@@ -385,7 +385,9 @@ table.res.c-sched-t input { min-width: 50px; padding: 4px 5px; appearance: textf
 .c-i { position: relative; flex: none; display: inline-grid; place-items: center; width: 17px; height: 17px; padding: 0; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); font: italic 700 11px/1 Georgia, "Times New Roman", serif; cursor: pointer; }
 .c-i::after { content: ""; position: absolute; inset: -7px; }   /* a bigger target than it looks */
 .c-i:hover, .c-i[aria-expanded="true"] { color: var(--ink); border-color: var(--ink-2); }
-.c-pop { position: absolute; z-index: 90; display: grid; gap: 6px; padding: 10px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: var(--shadow); font-size: 13px; line-height: 1.45; max-height: min(70vh, 460px); overflow-y: auto; }
+.c-pop { position: absolute; z-index: 90; display: grid; gap: 6px; padding: 10px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: var(--shadow); font-size: 13px; line-height: 1.45; max-height: min(70vh, 460px); overflow-y: auto;
+  font-weight: 400; font-style: normal; text-align: left; white-space: normal; overflow-wrap: break-word; letter-spacing: normal; text-transform: none; font-variant-numeric: normal; cursor: auto; }   /* its own text styles: opened from a table cell, it would take the cell's bold and no-wrap */
+table th.c-pop-on, table td.c-pop-on { z-index: 3; }   /* a cell holding the open popover rises above the sticky first cells of the rows below (and outranks their z-index: 1) */
 
 /* ---------- Risks and what-ifs: a name, a slider, an amount ---------- */
 .c-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; }
@@ -2148,7 +2150,7 @@ const RAMPS = { study: [], slow: [0.5, 0.75] };                           // slo
 function liAssumptions() {
   const t = (k) => typical(k);
   return [
-    { label: 'Year-by-year plan', value: 'Where the study gives one, each year’s ore, grade, recovery, strip ratio and underground share come from its schedule; otherwise one grade (or an early-grade period) with flat recovery and strip', note: 'Unit costs per tonne stay flat across the life. A blank cell in the plan takes the life-of-mine input. All eight study presets carry their schedules. Manna, Ewoyaa, Finniss and Copperwood give no yearly recovery, Manna and Finniss no yearly strip, and Finniss no yearly underground share: those use the life-of-mine figure.' },
+    { label: 'Year-by-year plan', value: 'Where the study gives one, each year’s ore, grade, recovery, strip ratio and underground share come from its schedule; otherwise one grade (or an early-grade period) with flat recovery and strip', note: 'Unit costs per tonne stay flat across the life. A blank cell in the plan takes the life-of-mine input. All nine study presets carry their schedules. Manna, Ewoyaa, Finniss and Copperwood give no yearly recovery, Manna, Finniss and Kathleen Valley no yearly strip, and Finniss no yearly underground share: those use the life-of-mine figure.' },
     { label: 'Project NPV and equity value', value: 'Project NPV is the owner’s share of the cash flows, unlevered and after tax; equity value = project NPV − head office (present value) + cash − debt + other assets', note: 'Market multiples apply to the study NPV and add cash, debt and other assets only: the multiple already prices the company’s overheads.' },
     { label: 'Concentrate price', value: 'Pro rata to SC6 by concentrate grade', note: 'SC5.5 earns 5.5/6 of the SC6 price. A study that sells a mix of grades (Ewoyaa) is entered at one grade.' },
     { label: 'Mine plan when not given', value: `Resource × ${t('plan_share_of_resource').median.toFixed(0)}% plan share, plus ${t('dilution_pct').median}% dilution at zero grade`, note: `Medians across ${t('plan_share_of_resource').n} and ${t('dilution_pct').n} studies.` },
@@ -3031,7 +3033,7 @@ const F = {
   ownership: { label: 'Ownership', unit: '%', type: 'pct' },
   dealCcy: { label: 'Currency', type: 'sel', opts: OPT.ccy, help: 'For the share price, cash, debt and other assets below.' },
   dealFx: { label: 'Exchange rate', unit: 'US$ per unit', type: 'num', show: (d) => (d.dealCcy || 'USD') !== 'USD', help: 'Blank: A$ at the RBA rate of 26 Nov 2026, C$ at the Bank of Canada rate of 10 Nov 2026, £ at the market rate of 25 Nov 2026.' },
-  sharePrice: { label: 'Share price', unit: 'per share', type: 'num', help: 'With shares outstanding, gives market cap, price ÷ NAV and value per share.' },
+  sharePrice: { label: 'Share price', unit: 'per share', type: 'num', help: 'With shares outstanding, gives market cap, price ÷ NAV and value a share.' },
   sharesM: { label: 'Shares outstanding', unit: 'M', type: 'num', help: 'Fully diluted: add options and convertibles that are in the money.' },
   cashM: { label: 'Cash', unit: 'M', type: 'num', help: 'Latest reported, in the currency above.' },
   debtM: { label: 'Debt', unit: 'M', type: 'num', help: 'Borrowings and other claims ahead of shareholders, such as offtake prepayments.' },
@@ -3860,7 +3862,7 @@ function findPick(target) {
   findQ = ''; findAt = 0; const box = document.getElementById('ka-find'); if (box) box.value = ''; findSync();
   go(`inputs#${target}`);
 }
-const inputsFileHTML = () => `<div class="c-file"><p class="small muted c-file-n">Keep this run in a file: every input, risk setting and deck, and the price you pay. Open it again here, on any computer.</p>
+const inputsFileHTML = () => `<div class="c-file"><p class="small muted c-file-n">This browser keeps your inputs and settings between visits. Keep this run in a file too: every input, risk setting and deck, and the price you pay. Open it again here, on any computer.</p>
   <p class="c-file-a"><button type="button" class="btn" data-inputs-save${canExport ? '' : ' hidden'}>Save inputs</button><button type="button" class="btn" data-inputs-open>Open inputs</button><input type="file" id="inputs-file" accept=".json,application/json" aria-label="Open an inputs file" hidden></p></div>`;
 function inputsBarHTML(d) {
   const L = d.loaded; const ch = studyChanges(d); const open = !!findQ.trim();
@@ -4019,7 +4021,7 @@ function barControls(pending) {
     <label><span class="c-ctl-k">Deck</span><select class="c-pick" id="vb-deck" data-dep-deck="1">${Object.values(myDecks()).map((k) => `<option value="${k.id}"${k.id === cur ? ' selected' : ''}>${esc(k.label)}</option>`).join('')}</select></label>
     <label><span class="c-ctl-k">Rate, real</span><select class="c-pick" id="vb-rate" data-dep-rate="1">${steps.map((x) => `<option value="${+(x * 100).toFixed(3)}"${on(x) ? ' selected' : ''}>${pct(x, 1)}</option>`).join('')}</select></label>
     <label><span class="c-ctl-k">Case</span><select class="c-pick" id="vb-case" data-role="case"><option value=""${cn.id === '' ? ' selected' : ''}>Base case</option>${state.cases.map((c) => `<option value="${esc(c.id)}"${c.id === cn.id ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}${cn.id === '~' ? '<option value="~" selected>Unsaved</option>' : ''}</select></label>
-    <button type="button" class="btn c-vb-exp" id="export" data-info="vb-export" aria-controls="pop" aria-expanded="false" aria-label="Export: Excel, PDF memo or CSV"${canExport && !pending ? '' : ' hidden'}>${ICON_DOWNLOAD}<span>Export</span></button></div>`;
+    <button type="button" class="btn c-vb-exp" id="export" data-info="vb-export" aria-controls="pop" aria-expanded="false" aria-label="Export: Excel, PDF memo, CSV or inputs file"${canExport && !pending ? '' : ' hidden'}>${ICON_DOWNLOAD}<span>Export</span></button></div>`;
 }
 function renderTop() {
   const a = assetById('custom'); const an = ANALYSIS.custom;
@@ -4031,7 +4033,7 @@ function renderTop() {
   morph($('#valuebar'), `<div class="wrap c-vb"><div class="c-kpis">
     <div class="c-kpi c-kpi-main"><span class="k">Risked NAV${info('i-npv', `<p><b>Risked NAV</b> is the project’s NPV after the risk settings: the owner’s share, unlevered and after tax, at ${pct(rr, 1)} real (about ${nominalText(rr)} at ${pct(INFLATION, 0)} inflation; the country premium is in that rate). <b>Unrisked</b> is the same with every risk off. Head office, cash and debt are left out here: the Overview’s bridge adds them to reach equity NAV.</p><p>${esc(myDeck().label)} deck, ${esc(cn.name.toLowerCase())}, cash flows discounted to ${asAtText(true)}, in real US$; share prices and filings run to 26 November 2026.</p>`, 'About risked NAV')}</span><b id="kpi-risk" aria-live="polite">${money(an.risk.npvAttr)}</b><span class="c-delta" id="kpi-delta"></span></div>
     <div class="c-kpi"><span class="k">Unrisked</span><b id="kpi-base">${money(an.base.npvAttr)}</b></div>
-    ${ps ? `<div class="c-kpi c-kpi-x"><span class="k">NAV/share${info('i-nps', `<p><b>NAV a share</b> is equity NAV after risks (project NAV less head office, plus cash, less debt, plus other assets) over the shares on issue, before any new shares for the build. Unrisked: ${esc(ps.psB)}.</p><p><b>P/NAV</b> is the market cap over that equity NAV: ${esc(ps.pnav)} risked, ${esc(ps.pnavB)} unrisked, at a share price of ${esc(ps.price)}. n/m: equity NAV is below zero.</p>`, 'About NAV a share and P/NAV')}</span><b id="kpi-ps">${ps.ps}</b></div>
+    ${ps ? `<div class="c-kpi c-kpi-x"><span class="k">NAV a share${info('i-nps', `<p><b>NAV a share</b> is equity NAV after risks (project NAV less head office, plus cash, less debt, plus other assets) over the shares on issue, before any new shares for the build. Unrisked: ${esc(ps.psB)}.</p><p><b>P/NAV</b> is the market cap over that equity NAV: ${esc(ps.pnav)} risked, ${esc(ps.pnavB)} unrisked, at a share price of ${esc(ps.price)}. n/m: equity NAV is below zero.</p>`, 'About NAV a share and P/NAV')}</span><b id="kpi-ps">${ps.ps}</b></div>
     <div class="c-kpi c-kpi-x"><span class="k">P/NAV</span><b id="kpi-pnav">${ps.pnav}</b></div>` : ''}
     <div class="c-kpi"><span class="k">IRR</span><b id="kpi-irr">${irrText(an.risk.irr)}</b></div>
     <div class="c-kpi c-kpi-x${ps ? ' c-kpi-y' : ''}"><span class="k">Breakeven${info('i-be', `<p>The flat ${esc(myCP().price.replace('US$/', 'price per '))}, in today’s money, at which risked NAV is zero.</p>`, 'About breakeven')}</span><b id="kpi-be">${beText(an.be)}</b></div></div>
@@ -4282,7 +4284,7 @@ function keyNumbersHTML(a, an) {
     <dl class="c-kn" data-xp-name="Key numbers">${keyNumbers(a, an).map((k) => `<div><dt>${esc(k.label)}</dt><dd><b>${esc(k.value)}</b><small>${esc(k.sub)}</small></dd></div>`).join('')}</dl></section>`;
 }
 
-/* ---------- Deal price: equity value, value per share, P/NAV, and the methods side by side ---------- */
+/* ---------- Deal price: equity value, value a share, P/NAV, and the methods side by side ---------- */
 const stageOf = (d) => ({ scoping: 'scoping', pfs: 'pfs', fs: 'fs' }[d.capexBasis] || (d.capex == null ? 'scoping' : 'pfs'));
 function dealInputs(d) {
   const ccy = CCY_SYM[d.dealCcy] ? d.dealCcy : 'USD';
@@ -4385,7 +4387,7 @@ function dealHTML(a, an) {
     return `<p class="c-deal-lt">${esc(who)} ${what}; ${esc(ltNowText(r, c))}. <button type="button" class="link-btn" data-go="inputs#lts-pay">Set the price you pay</button></p>`; })();
   const tip = `<p>For a rough deal price. The project is valued unlevered and after tax: <b>project NPV</b> is the owner’s share of its cash flows after capex, royalties and tax, with no debt. <b>Equity value</b> bridges from it: less the present value of the company’s head office (from 2026 until the mine stops, at the same rate, before tax relief), plus cash, less debt, plus other assets. <b>Fully funded</b> raises the funding gap (capex less cash) as debt and new shares issued below the price, and spreads the value over the new share count.</p>
     <p>The chart sets the methods side by side: the DCF after risks, and again for a funded, experienced buyer (People and Funding at Low), each with price ±10% and the rate ±1 point; what listed peers trade at and takeovers paid, as multiples of study NPV; the stage multiple from <i>What Drives Mining Project Value</i>; and deals per unit of resource. Each bar is labelled at its low and high ends; the black tick is its mid. The shaded band runs from the median low to the median high; the dashed line is the market cap (the share price when drawn a share), and a solid line marks the price you pay once you enter one under the range of outcomes.</p>
-    <p>Market multiples are quoted against the study NPV as published, so enter it under <b>Company and deal</b>. The <b>Comps</b> tab lists every peer and deal, lets you choose which to use, and sets each against what drives its value. Rows marked Filings were read from the scheme booklets, experts’ reports and company reports, with page references (listed developers: their shares, cash and debt, against a share price from web search); the rest came through web search in November and December 2026. Takeovers in 2026 paid more than the DCF at the full country premium would allow (Huayou for Atlantic Lithium, in Ghana): a buyer with political-risk cover may set Political to Low.</p>
+    <p>Market multiples are quoted against the study NPV as published, so enter it under <b>Company and deal</b>. The <b>Comps</b> tab lists every peer and deal, lets you choose which to use, and sets each against what drives its value. Rows marked Filings were read from the scheme booklets, experts’ reports and company reports, with page references (listed developers: their shares, cash and debt, against a share price from web search); the rest came through web search, with data to 26 November 2026. Takeovers in 2026 paid more than the DCF at the full country premium would allow (Huayou for Atlantic Lithium, in Ghana): a buyer with political-risk cover may set Political to Low.</p>
     <p>Debt ${FUND_DEBT}% of the gap and a ${RAISE_DISC}% discount on new shares are assumptions when left blank. Set the company’s figures under <b>Company and deal</b>.</p>`;
   const kv = (list) => list.map(([t, val, sub]) => `<div><dt>${esc(t)}</dt><dd><b>${esc(val)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('');
   const GO = { dcf: 'dcf', buyer: 'dcf', trading: 'comps#cmp-trading', takeovers: 'comps#cmp-takeover', deals: 'comps#cmp-deal' };
@@ -4398,7 +4400,7 @@ function dealHTML(a, an) {
     <div class="chart" id="deal-chart"></div>
     <details class="more c-fold" data-open-id="sec-meth" ${state.open.has('sec-meth') ? 'open' : ''}><summary>Low, mid and high by method, with the basis</summary>
       <div class="table-wrap"><table class="cmp c-meth" data-xp-name="Equity value by method"><thead><tr><th scope="col">Method</th><th scope="col">Low</th><th scope="col">Mid</th><th scope="col">High</th><th scope="col" class="c-mbasis">Basis</th></tr></thead><tbody>${meth}</tbody></table></div></details>
-    ${!v.listed ? '<p class="small muted">Add the share price and shares outstanding under <b>Company and deal</b> for market cap, P/NAV and value per share.</p>' : ''}${missing.length ? `<p class="small muted">No market data yet for ${missing.map((x) => ({ trading: 'trading peers', takeovers: 'takeovers', deals: 'precedent EV/resource' }[x])).join(', ')} in ${esc(myCP().name.toLowerCase())}.</p>` : ''}
+    ${!v.listed ? '<p class="small muted">Add the share price and shares outstanding under <b>Company and deal</b> for market cap, P/NAV and value a share.</p>' : ''}${missing.length ? `<p class="small muted">No market data yet for ${missing.map((x) => ({ trading: 'trading peers', takeovers: 'takeovers', deals: 'precedent EV/resource' }[x])).join(', ')} in ${esc(myCP().name.toLowerCase())}.</p>` : ''}
     ${decksHTML()}
     <h3 class="c-fin-h">Financing analysis</h3><p class="small muted c-fin-n">How the build is paid for: these figures sit outside the equity value above. Set them under <b>Funding the build</b>.</p>
     <dl class="c-kn c-kv2" data-xp-name="Financing analysis">${kv(rows)}</dl></section>`;
@@ -4479,7 +4481,7 @@ function fieldSVG(v, width) {
   const desc = `Equity value by method${per ? ', a share' : ''}: ${rows.map((m) => `${m.label} ${m.tl} to ${m.th}, mid ${lab(m.mid)}`).join('; ')}. Indicated ${lab(cv(v.range.lo))} to ${lab(cv(v.range.hi))}.${lines.map((l) => ` ${l.t}.`).join('')}`;
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}${labels.join('')}</svg>`;
 }
-/* ---------- Comps: trading peers, takeovers and deals per resource, each against what drives its value ---------- */
+/* ---------- Comps: trading peers, takeovers and precedent EV/resource, each against what drives its value ---------- */
 const COMP_DRV = {
   stage: { label: 'Study stage', cat: ['scoping', 'pfs', 'fs', 'build'] },
   crp: { label: 'Country risk premium', fmt: (x) => `${num1(x, 1)}%` },
@@ -4542,9 +4544,9 @@ function compsHTML(a, an) {
   const nb = pending ? null : npvBasis(a, an); const dv = pending ? null : (dealChart || dealValues(a, an)); const res = resourceUnits(a);
   compsCtx = { c, you: { stage: COMP_DRV.stage.cat.indexOf(st), crp: D.crp * 100, size: nb && nb.v > 0 ? nb.v / 1e6 : null, date: null } };
   const has = state.dep.studyNpv > 0;
-  const tip = `<p>Three ways the market has priced projects like yours. <b>Trading peers</b>: what listed developers are worth (enterprise value: market cap less cash plus debt) against their study NPV, owner’s share. <b>Takeovers</b>: what buyers paid against the target’s study NPV. <b>Deals per resource</b>: what buyers paid per unit of contained resource.</p>
+  const tip = `<p>Three ways the market has priced projects like yours. <b>Trading peers</b>: what listed developers are worth (enterprise value: market cap less cash plus debt) against their study NPV, owner’s share. <b>Takeovers</b>: what buyers paid against the target’s study NPV. <b>EV/resource (precedents)</b>: what buyers paid per unit of contained resource.</p>
     <p>Each range is the middle half (25th to 75th percentile) of the comparables you tick, applied to your project: NPV multiples to the study NPV or the value before risks, per-unit prices to the resource you hold. The Overview’s football field uses the same picks. The summary at the top sets the three side by side, with the risked NAV from the DCF for comparison; the median and mean under each table are of the ones you tick.</p>
-    <p>Study NPVs sit at each study’s own price deck and discount rate, so a peer whose NPV assumes high prices looks cheap on P/NAV. The charts set each multiple against a driver of value, with your project marked. Rows marked Filings were read from the deal documents and company reports, with page references; for listed developers that means the shares, cash and debt (and the NPV where the filings print one), with the share price from web search. The rest came through web search in November and December 2026.</p>`;
+    <p>Study NPVs sit at each study’s own price deck and discount rate, so a peer whose NPV assumes high prices looks cheap on P/NAV. The charts set each multiple against a driver of value, with your project marked. Rows marked Filings were read from the deal documents and company reports, with page references; for listed developers that means the shares, cash and debt (and the NPV where the filings print one), with the share price from web search. The rest came through web search, with data to 26 November 2026.</p>`;
   const basis = has && state.comps.basis !== 'value' ? 'study' : 'value';
   const opts = (has ? [['study', `Study NPV ${money(state.dep.studyNpv * 1e6 * a.ownerShare)}`]] : []).concat(pending ? [] : [['value', `Value before risks ${money(an.base.npvAttr)}`]]);
   const seg = opts.length ? `<span><span class="c-ctl-k">Apply NPV multiples to</span>${radios('cmp-basis', 'Apply NPV multiples to', opts, basis)}</span>` : '';
@@ -4579,7 +4581,7 @@ function compCardHTML(K, c, dv, res, pending, extra = '') {
   const rs = compsOf(c, K.k); const id = `cmp-${K.k}`;
   const unitNote = K.k === 'deal' ? `, US$ per ${PER_UNIT[c].unit}` : '';
   const head = `<div class="c-ph"><h2 id="${id}-t">${esc(K.label)}</h2>${rs.length ? xpBtn(id, `the ${K.label.toLowerCase()} chart and table`) : ''}</div><p class="small muted">${esc(K.what)}${esc(unitNote)}.</p>`;
-  if (!rs.length) return `<section class="panel c-panel" id="${id}" aria-labelledby="${id}-t">${head}<p class="small muted">None collected yet for ${esc(CP[c].name.toLowerCase())}. DATA_GAPS.md lists the deal documents that would fill this.</p>${extra}</section>`;
+  if (!rs.length) return `<section class="panel c-panel" id="${id}" aria-labelledby="${id}-t">${head}<p class="small muted">None collected yet for ${esc(CP[c].name.toLowerCase())}.</p>${extra}</section>`;
   const q = compQ(c, K.k); const m = dv && dv.methods.find((x) => x.k === K.method);
   const fv = (x) => (x == null || !isFinite(x) ? '–' : K.k === 'deal' ? PER_UNIT[c].fmt(x) : `${num1(x, 2)}×`);
   const imp = m ? `<p class="c-deal-range"><span class="muted">Implied equity value</span> <b>${money(m.lo)} – ${money(m.hi)}</b> <span class="muted">median ${money(m.mid)}: ${esc(m.note)}</span></p>`
@@ -6577,7 +6579,7 @@ function dataHTML() {
   return `<p class="small muted">Medians of published studies, with costs at November 2026 prices, the money of the price decks. A blank input uses its row; head grade, contingency and the studies’ discount rates are there for comparison.${c !== 'spodumene' ? ` ${esc(CP[c].name)} values rest on few studies and came from the companies’ announcements through web search, page not checked; inputs with no row here must be entered.` : ''}</p>
     <div class="table-wrap"><table class="cmp"><thead><tr><th scope="col">Input</th><th scope="col">Typical</th><th scope="col">Range</th><th scope="col">Studies</th><th scope="col">Where</th></tr></thead><tbody>${rows}</tbody></table></div>
     <h3>Studies</h3><ul class="small">${keys}</ul>
-    <h3>Other data</h3><ul class="small"><li>Country risk premiums and tax rates: Damodaran, January 2026, 178 countries.</li><li>Comparables (Comps tab): ${COMPS.filter((r) => r.kind === 'trading').length} listed developers, ${COMPS.filter((r) => r.kind === 'takeover').length} takeovers and ${COMPS.filter((r) => r.kind === 'deal').length} deals per unit of resource across the three commodities: ${COMPS.filter((r) => r.checked).length} read from scheme booklets, experts’ reports and company reports with page references, the rest from web search in November and December 2026; Alta Copper and SolGold from <i>What Drives Mining Project Value</i>.</li>${Object.values(myDecks()).map((dk) => `<li>${esc(dk.label)} price: ${esc(dk.desc)}. <span class="muted">${esc(dk.source || '')}</span></li>`).join('')}<li>Fiscal presets: ${esc(jurisList(c).map((j) => j.label).join(', ') || 'none for this commodity: tax is Damodaran’s rate and you enter the royalty')}.</li></ul>
+    <h3>Other data</h3><ul class="small"><li>Country risk premiums and tax rates: Damodaran, January 2026, 178 countries.</li><li>Comparables (Comps tab): ${COMPS.filter((r) => r.kind === 'trading').length} listed developers, ${COMPS.filter((r) => r.kind === 'takeover').length} takeovers and ${COMPS.filter((r) => r.kind === 'deal').length} deals per unit of resource across the three commodities: ${COMPS.filter((r) => r.checked).length} read from scheme booklets, experts’ reports and company reports with page references, the rest from web search, with data to 26 November 2026; Alta Copper and SolGold from <i>What Drives Mining Project Value</i>.</li>${Object.values(myDecks()).map((dk) => `<li>${esc(dk.label)} price: ${esc(dk.desc)}. <span class="muted">${esc(dk.source || '')}</span></li>`).join('')}<li>Fiscal presets: ${esc(jurisList(c).map((j) => j.label).join(', ') || 'none for this commodity: tax is Damodaran’s rate and you enter the royalty')}.</li></ul>
     <h3>Assumptions</h3><ul class="small c-assume">${liAssumptions().map((x) => `<li><b>${esc(x.label)}:</b> ${esc(x.value)}.${x.note ? ` <span class="muted">${esc(x.note)}</span>` : ''}</li>`).join('')}</ul>`;
 }
 
@@ -7797,6 +7799,19 @@ function runChecks() {
       const kBar = !!kd && ['ka-find', 'ka-tools'].every((id) => { const el = document.getElementById(id); return !!el && !kd.contains(el); }) && !kd.querySelector('[data-inputs-save], [data-inputs-open], #ka-chg, .c-chg0');
       add('Key assumptions: a fold like the groups, its line naming the three inputs that move value most; the search, the changes and the inputs file stay outside it', !!kd && kd.tagName === 'DETAILS' && kd.dataset.openId === 'sec-keys' && !!kl && kl.textContent === `${kn.join(' · ')}${kr.length > 3 ? ` · ${kr.length - 3} more` : ''}` && kBar,
         kl ? kl.textContent : 'no summary line');
+      { // An "i" in the risk table: its popover keeps its own text styles (a cell's bold and no-wrap would cut it off), and its cell
+        // rises above the sticky first cells of the rows below while it is open, then drops back.
+        const ib = document.getElementById('i-risk-capex');
+        if (ib) {
+          const cell = ib.closest('th, td'); const rows = [...cell.closest('tbody').querySelectorAll('tr.c-rk-r')]; const nx = rows[rows.indexOf(cell.parentElement) + 1];
+          const zi = (el) => Number(getComputedStyle(el).zIndex) || 0;
+          showPop(ib); const pop = $('#pop'); const pc = getComputedStyle(pop);
+          const inCell = pop.parentElement === cell; const ws = pc.whiteSpace; const fw = pc.fontWeight; const zc = zi(cell); const zn = nx ? zi(nx.firstElementChild) : 0;
+          hidePop(); const back = !cell.classList.contains('c-pop-on') && zi(cell) <= zn;
+          add('An "i" popover in a table shows in full: its text wraps in its own style, and its cell rises above the rows below until it closes', inCell && ws === 'normal' && fw === '400' && zc > zn && back,
+            `${ws}, weight ${fw}; its cell at ${zc} over ${zn}${back ? ', back when closed' : ', still raised when closed'}`);
+        }
+      }
       const Ld = state.dep.loaded;
       if (Ld) {
         const was = JSON.stringify(getPath(state.dep, 'capex') ?? null);
@@ -7859,7 +7874,7 @@ function checksHTML() {
   const log = res.map((r) => `${r.ok ? 'PASS' : 'FAIL'}  ${r.name}  →  ${r.detail}`).join('\n');
   try { console.log('Mine Valuation Tool checks\n' + log); } catch (e) { /* console unavailable */ }
   const groups = [...new Set(res.map((r) => r.group))];
-  return `<p><b>${pass} of ${res.length} checks pass.</b> The two gold mines, Tongon and Tropicana, are test cases only: the engine must rebuild their spreadsheet and published figures before it values a spodumene project, and they play no part in your valuation. Spreadsheet cases must match to US$0.01M. The brief’s targets allow 1% of the target or half the last digit it is stated to, whichever is larger.</p>
+  return `<p><b>${pass} of ${res.length} checks pass.</b> The two gold mines, Tongon and Tropicana, are test cases only: the engine must rebuild their spreadsheet and published figures before it values any project, and they play no part in your valuation. Spreadsheet cases must match to US$0.01M. The brief’s targets allow 1% of the target or half the last digit it is stated to, whichever is larger.</p>
     ${groups.map((g) => `<h3>${esc(g)}</h3><ul class="checks-list">${res.filter((r) => r.group === g).map((r) => `<li><span class="res ${r.ok ? 'res-pass' : 'res-fail'}">${r.ok ? 'PASS' : 'FAIL'}</span><span><b>${esc(r.name)}</b><br><span class="muted">${esc(r.detail)}</span></span></li>`).join('')}</ul>`).join('')}
     <details class="more"><summary>Plain-text log</summary><pre class="log">${esc(log)}</pre></details>`;
 }
@@ -7932,24 +7947,33 @@ function renderAll(silent) {
   if (active && !silent) { const el = document.getElementById(active); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); }
 }
 
-// The "i" popover sits right after the row it explains, so the keyboard reaches its buttons next.
-let popBtn = null;
+// The "i" popover sits right after the row it explains, so the keyboard reaches its buttons next. In a table it stays in
+// the button's cell, which rises above the rows below while it is open; a table that scrolls sideways would clip it, so
+// there it goes straight after the table.
+let popBtn = null; let popCell = null;
 function showPop(btn) {
   const pop = $('#pop'); pop.innerHTML = INFO.get(btn.dataset.info) || '';
-  const sum = btn.closest('summary');
-  const host = sum ? (sum.parentElement.open ? sum : sum.parentElement) : btn.closest('.c-f, .c-sl, .c-kpi, .c-ph') || btn.parentElement;   // in an open fold, straight after its heading
+  const sum = btn.closest('summary'); const cell = sum ? null : btn.closest('td, th');
+  const wrap = cell && cell.closest('.table-wrap'); const clips = !!wrap && getComputedStyle(wrap).overflowX !== 'visible';
+  const host = sum ? (sum.parentElement.open ? sum : sum.parentElement) : clips ? wrap : btn.closest('.c-f, .c-sl, .c-kpi, .c-ph') || btn.parentElement;   // in an open fold, straight after its heading
   host.after(pop); pop.hidden = false;
+  if (popCell) popCell.classList.remove('c-pop-on');
+  popCell = cell && !clips ? cell : null; if (popCell) popCell.classList.add('c-pop-on');
   const vw = document.documentElement.clientWidth; const w = vw < 480 ? vw - 32 : 320;
   pop.style.width = w + 'px';
-  const r = btn.getBoundingClientRect(); const pr = (pop.offsetParent || document.body).getBoundingClientRect();
+  const r = btn.getBoundingClientRect();
   const left = Math.max(16, Math.min(r.left - 8, vw - w - 16));
-  pop.style.left = (left - pr.left) + 'px'; pop.style.top = (r.bottom + 6 - pr.top) + 'px';
+  // Measure where it lands from 0,0 rather than work from offsetParent, which misses a containing block made by a transform
+  // or by containment, and a containing block's border.
+  pop.style.left = '0px'; pop.style.top = '0px'; const o = pop.getBoundingClientRect();
+  pop.style.left = (left - o.left) + 'px'; pop.style.top = (r.bottom + 6 - o.top) + 'px';
   if (popBtn) popBtn.setAttribute('aria-expanded', 'false');
   popBtn = btn; btn.setAttribute('aria-expanded', 'true');
 }
 function hidePop() {
   const pop = $('#pop'); if (!pop) return;
   if (popBtn) popBtn.setAttribute('aria-expanded', 'false');
+  if (popCell) { popCell.classList.remove('c-pop-on'); popCell = null; }
   popBtn = null; pop.hidden = true;
   if (pop.parentElement !== document.body) document.body.appendChild(pop);   // keep it out of the panels that get redrawn
 }
