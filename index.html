@@ -2188,7 +2188,7 @@ function liAssumptions() {
     { label: 'Tax losses', value: 'Carried forward without limit', note: 'A study’s stated opening losses are used where given (Finniss 2021: US$52.7M; Kathleen Valley: US$40.2M).' },
     { label: 'Where the risks start', value: 'Rules such as 5% and 20% Inferred, a 12:1 strip ratio, an 800 km haul and the country risk premium', note: 'A risk the inputs say nothing about starts at Medium; capex taken from the typical value starts at High. Estimates: check them against real outcomes.' },
     { label: 'Most you could pay', value: 'The value after risks: expected cash flows at your real rate plus the country premium', note: 'Not combined with a hurdle, which would count the risks twice.' },
-    { label: 'Escalation', value: 'Costs from studies dated 2025 or earlier are brought to November 2026 prices with US CPI-U: the money of the price decks (real 2026 US$), the exchange rates and the comps (late November 2026)', note: '2020 ×1.298, 2021 ×1.240, 2023 ×1.103, 2024 ×1.071, 2025 ×1.044: each study year’s BLS annual average to the November 2026 index (336.040). 2025’s average is of its 11 published months: BLS collected no October 2025 data. A study you load as your project comes to the same prices; prices, freight and by-product credits are not escalated. Studies from 2026 stay in their own dollars, within about 1%. CPI is a floor: mining costs rose faster (Finniss capex doubled from 2021 to 2025).' },
+    { label: 'Escalation', value: 'Costs from studies dated 2025 or earlier are brought to November 2026 prices with US CPI-U: the money of the price decks (real 2026 US$), the exchange rates and the comps (late November 2026)', note: '2020 ×1.298, 2021 ×1.240, 2023 ×1.103, 2024 ×1.071, 2025 ×1.044: each study year’s BLS annual average to the November 2026 index (336.040). 2025’s average is of its 11 published months: BLS collected no October 2025 data. A study you load as your project comes to the same prices, with its own price deck, by-product credits, freight and refining, treatment and selling charges, so its margins stay as the study has them; tax losses stay as they are. Studies from 2026 stay in their own dollars, within about 1%. CPI is a floor: mining costs rose faster (Finniss capex doubled from 2021 to 2025).' },
     { label: 'Price received', value: `${t('realisation_discount_pct').median.toFixed(1)}% below the SC6 benchmark`, note: 'Liontown (6.6%) and PLS (1.3%) against the Fastmarkets average, September quarter 2026.' },
     { label: 'Head-office overhead', value: `US$${t('corporate_overhead_usd_m').median.toFixed(1)}M a year, from the valuation date until the mine stops`, note: 'Liontown’s administration and corporate costs (Appendix 5B, September quarter 2026). A small junior spends less. Valued in the bridge from project NPV to equity value, not in the project NPV.' },
     { label: 'Working capital', value: 'When blank: 30 days of revenue in receivables, and inventory of 30 and payables of 45 days of site costs (none when receivables are 0)', note: 'Receivable days are an estimate; inventory and payables follow the Tongon spreadsheet. Each can be entered.' },
@@ -2676,20 +2676,27 @@ const DEP_STORE = 'mre-deposit-v1';
 // values; costs from a study dated 2025 or earlier come to November 2026 prices with US CPI-U, as the typical values do
 // (BLS annual averages to the November 2026 index, 336.040; 2025 averages its 11 published months); and ex.mine sets terms that have changed since the study
 // (Ewoyaa: Ghana's 2025 sliding royalty and the 13% free carry in the ratified lease, in place of the study's 5% and 10%).
-// Prices, freight, by-product credits and tax losses are not escalated.
+// The study's own money comes with its costs: its price deck, by-product credits, freight, and refining, treatment and selling charges, so its
+// margins stay as the study has them. Tax losses and an opening tax base are amounts of tax pool, not money of a year, and stay as they are.
 const CPI_U = { 2020: 258.811, 2021: 270.970, 2022: 292.655, 2023: 304.702, 2024: 313.689, 2025: 321.943 };
 const CPI_TO = 336.040;   // November 2026, the latest index
 const cpiFactor = (year) => (CPI_U[year] ? CPI_TO / CPI_U[year] : 1);
 const COST_KEYS = ['miningOp', 'miningUg', 'processing', 'ga', 'port', 'oreHaulRate', 'capex', 'infraCapex', 'sustaining', 'closure', 'otherPerT'];
+const MONEY_KEYS = ['freight', 'refining', 'tc', 'rc', 'byproduct'];   // the study's other money: charges and credits (until the rule of December 2026, left in the study's own money)
+const STUDY_RULE = 2;   // a study's prices, credits and charges come to today's money with its costs
+const toNow = (v, f) => (Math.abs(v * f) >= 10 ? +(v * f).toFixed(2) : +(v * f).toPrecision(4));
 function toMyDeposit(ex, name) {
   const d = JSON.parse(JSON.stringify(ex.d)); const f = cpiFactor(ex.year);
   if (f !== 1) {
     for (const k of COST_KEYS) if (d[k] != null) d[k] = +(d[k] * f).toFixed(2);
+    for (const k of MONEY_KEYS) if (d[k] != null) d[k] = toNow(d[k], f);
     for (const l of d.legs || []) if (l.rate != null) l.rate = +(l.rate * f).toFixed(4);
   }
-  const sd = ex.d.deckOverride;   // the study's own prices, kept as a deck you can pick
+  const sd = ex.d.deckOverride;   // the study's own prices, in today's money, kept as a deck you can pick
+  const pr = (p) => +(p * f).toPrecision(5);
+  const desc = sd && f !== 1 ? `${sd.desc || 'Study deck'}, in ${ex.year} money; here ×${f.toFixed(3)} to November 2026 money` : (sd && sd.desc) || '';
   return { ...d, ...(ex.mine || {}), ...(ex.company || {}), name, deckOverride: null, corporate: null, wcDays: null, realisation: null, capexStudy: d.capex,
-    studyDeck: sd && sd.flat > 0 ? { flat: sd.flat, byProdYear: sd.byProdYear || null, desc: sd.desc || '', source: sd.source || '' } : null, studyNpv: ex.study ? +(ex.study.npv / 1e6).toFixed(1) : null, stage: ex.stage || 'fs' };
+    studyDeck: sd && sd.flat > 0 ? { flat: pr(sd.flat), byProdYear: sd.byProdYear ? sd.byProdYear.map(pr) : null, desc, source: sd.source || '' } : null, studyNpv: ex.study ? +(ex.study.npv / 1e6).toFixed(1) : null, stage: ex.stage || 'fs' };
 }
 // Where each example's key inputs sit in its study, by the report's own page numbers (data/studies, and the notes above). A figure turned
 // into the model's units (another currency, a total spread per tonne or per ounce) cites the page of the figure it comes from; an input
@@ -2708,9 +2715,23 @@ const STUDY_PAGES = {
 // A study loaded as your project keeps a copy of itself as loaded, so the page can show what you changed and put any of it back.
 function withStudy(ex, name) {
   const d = toMyDeposit(ex, name);
-  d.loaded = { id: ex.id, label: ex.study ? ex.study.label : name, year: ex.year, d: JSON.parse(JSON.stringify(d)) };
+  d.loaded = { id: ex.id, label: ex.study ? ex.study.label : name, year: ex.year, rule: STUDY_RULE, d: JSON.parse(JSON.stringify(d)) };
   return d;
 }
+// A project saved under the earlier rule: an input still at the study's own figure in the study's money takes that figure in today's
+// money, and the study's deck and its copy as loaded come from the page again. An input you changed stays as you set it.
+function studyOf(d) {
+  const id = d && d.loaded && typeof d.loaded.id === 'string' ? d.loaded.id : (PRESETS.find(([, l]) => l === (d && d.name)) || [])[0];
+  const ex = id ? EXAMPLES.find((x) => x.id === id) : null; return ex && comOf(ex.d) === comOf(d) ? ex : null;
+}
+function restateOld(d) {
+  const ex = studyOf(d); if (!ex) return;
+  const w = withStudy(ex, d.name); const raw = { ...ex.d, ...(ex.mine || {}), ...(ex.company || {}) };
+  for (const k of MONEY_KEYS) if (typeof d[k] === 'number' && typeof raw[k] === 'number' && Math.abs(d[k] - raw[k]) < 1e-9) d[k] = w[k];
+  if (hasOwn(d, 'studyDeck')) d.studyDeck = w.studyDeck;
+  d.loaded = w.loaded;
+}
+function refreshStudy(d) { if (d && !(d.loaded && d.loaded.rule === STUDY_RULE)) restateOld(d); }
 // A project saved before the page kept its study: if it still has a study's name and commodity, that study is the one.
 function attachStudy(d) {
   if (!d || d.loaded) return;
@@ -3890,7 +3911,7 @@ function inputsBarHTML(d) {
   const bar = (st) => `<div class="panel c-tools" id="ka-tools">${find}<div class="c-tools-st">${st}</div>${inputsFileHTML()}</div>`;
   if (!L) return bar('<p class="small muted c-keys-src">Your own project: no study to compare with. Pick a study in the menu at the top for its pages and your changes from it.</p>');
   const f = cpiFactor(L.year);
-  const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${f !== 1 ? `, its ${L.year} costs at November 2026 prices (×${f.toFixed(3)})` : ''}. Pages are the report’s own.</p>`;
+  const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${f !== 1 ? `, its ${L.year} costs, prices and credits in November 2026 money (×${f.toFixed(3)})` : ''}. Pages are the report’s own.</p>`;
   const list = ch.length ? `<details class="c-chg" id="ka-chg" data-open-id="ka-chg" ${state.open.has('ka-chg') ? 'open' : ''}><summary><span class="c-chg-c">${ch.length}</span> ${ch.length === 1 ? 'change' : 'changes'} from the study</summary>
     <ul class="c-chg-l">${ch.map((x) => `<li><span class="c-chg-k">${esc(x.label)}</span><span class="c-chg-v"><b>${esc(x.now)}</b> · study ${esc(x.was)}</span><button type="button" class="link-btn" data-ka-reset="${esc(x.path)}" aria-label="Reset ${esc(x.label)} to the study’s ${esc(x.was)}">Reset</button></li>`).join('')}</ul>
     ${ch.length > 1 ? '<p class="c-chg-a"><button type="button" class="btn" data-ka-reset-all>Reset all to the study</button></p>' : ''}</details>`
@@ -6634,7 +6655,7 @@ function loadPreset(v) {
   const a = assetById('custom'); for (const d of DIALS) state.levels.custom[d.id] = a.dialDefaults[d.id].level;
   renderAll(true);
   const f = ex ? cpiFactor(ex.year) : 1;
-  const notes = [f !== 1 ? `its ${ex.year} costs at November 2026 prices (×${f.toFixed(3)})` : '', ex && ex.mine ? (ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
+  const notes = [f !== 1 ? `its ${ex.year} costs, prices and credits in November 2026 money (×${f.toFixed(3)})` : '', ex && ex.mine ? (ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
   showToast(`${esc(p[1])} loaded${notes.length ? `, with ${notes.join(' and ')}` : ''}. <button type="button" class="link-btn" data-undo-load>Undo</button>`);
   if (!ex) {   // a blank deposit: open the Deposit group at the resource table
     setTab('inputs', { keepScroll: true });
@@ -6660,7 +6681,7 @@ function restoreRun(u) {
 }
 
 /* ---------- Inputs file: one run's inputs and settings, saved to a file and opened again ---------- */
-const INPUTS_FORMAT = 'mining-risk-explorer-inputs'; const INPUTS_VERSION = 1;
+const INPUTS_FORMAT = 'mining-risk-explorer-inputs'; const INPUTS_VERSION = 2;   // 2: a study's prices, credits and charges in today's money
 const localStamp = () => { const t = new Date(); const p2 = (x) => String(x).padStart(2, '0'); return `${t.getFullYear()}-${p2(t.getMonth() + 1)}-${p2(t.getDate())} ${p2(t.getHours())}:${p2(t.getMinutes())}`; };
 const equityNow = () => { const an = ANALYSIS.custom; return an && !an.pending ? an.risk.npvAttr - (an.risk.pvHeadOffice || 0) + netCash() : null; };
 function inputsFileText() {
@@ -6753,6 +6774,7 @@ function openInputs(txt, name) {
   const undo = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom,
     myDeck: JSON.parse(JSON.stringify(state.myDeck)), mc: JSON.parse(JSON.stringify(state.mc)), ret: { ...state.ret }, comps: JSON.parse(JSON.stringify(state.comps)), ffUnit: state.ffUnit };
   try {
+    if (Number(o.version) < 2) restateOld(dep);   // saved under the earlier rule
     attachStudy(dep); state.dep = dep;
     const c = comOf(dep); state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; state.lt.custom = null;   // then the file's own, where the page can use them
     for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0;
@@ -7660,6 +7682,20 @@ function runChecks() {
     add('Every example and this run come back from an inputs file unchanged', same.every(Boolean) && JSON.stringify(back) === JSON.stringify(state.dep) && f.format === INPUTS_FORMAT && f.version === INPUTS_VERSION
       && JSON.stringify(set.levels) === JSON.stringify(state.levels.custom) && JSON.stringify(set.comps.pick) === JSON.stringify(state.comps.pick),
       `${same.filter(Boolean).length} of ${same.length} examples and blank projects, and this run’s ${Object.keys(back || {}).length} project fields, risk levels and comparables`);
+    // A study comes to today's money whole: its costs, its own deck, credits and charges by one factor; tax losses as they are. A project
+    // saved under the earlier rule comes to it, and an input you changed stays.
+    const kv = EXAMPLES.find((x) => x.id === 'ex-kathleen');
+    if (kv) {
+      const f = cpiFactor(kv.year); const w = toMyDeposit(kv, 'Kathleen Valley'); const sd = kv.d.deckOverride; const near = (a, b) => Math.abs(a / b - f) < 1e-3;
+      const okDeck = near(w.studyDeck.flat, sd.flat) && w.studyDeck.byProdYear.length === sd.byProdYear.length && w.studyDeck.byProdYear.every((p, i) => near(p, sd.byProdYear[i]));
+      const okMoney = near(w.byproduct, kv.d.byproduct) && near(w.freight, kv.d.freight) && near(w.processing, kv.d.processing) && w.openingLosses === kv.d.openingLosses;
+      const old = { ...JSON.parse(JSON.stringify(w)), byproduct: kv.d.byproduct, freight: 33, studyDeck: { ...sd }, loaded: { id: kv.id, d: {} } };   // as the earlier rule saved it, with freight changed
+      restateOld(old);
+      const okOld = old.byproduct === w.byproduct && old.freight === 33 && old.studyDeck.flat === w.studyDeck.flat && old.loaded.rule === STUDY_RULE && INPUTS_VERSION === 2;
+      add('A study loaded as your project comes to today’s money whole: costs, its own deck, by-product credits and charges by one factor, tax losses as they are; a project saved before keeps your changes',
+        okDeck && okMoney && okOld, `Kathleen Valley ×${f.toFixed(3)}: deck US$${num1(sd.flat, 0)} → ${num1(w.studyDeck.flat, 0)}/t long term, tantalum credit US$${kv.d.byproduct} → ${w.byproduct}, freight US$${kv.d.freight} → ${w.freight}/t, tax losses US$${w.openingLosses}M as they are; `
+          + (okOld ? 'saved under the earlier rule, the credit restated and a changed freight kept' : 'a project saved under the earlier rule was not brought to today’s money'));
+    }
     const bad = { ...JSON.parse(JSON.stringify(state.dep)), juris: '<b>x</b>', route: 'magic', stage: 'pfs ', capex: -5, recovery: '90', asAt: '1800-01-01', buildYears: 7, ramp: [2], deck: 'constructor',
       buildsOut: ['O01', 'nope'], sched: [[1, 'x', null, null, null]], capexSched: [[10, null, null, null, 5]], operator: '<i>x</i>', loaded: { id: 'nope' }, extra: 1, mea: { mt: 5, g: -1, note: '<i>x</i>' }, legs: [{ mode: '<b>x</b>', km: 5 }] };
     const cd = cleanDeposit(JSON.parse(JSON.stringify(bad).replace('{', '{"__proto__":{"polluted":1},')));
@@ -8269,7 +8305,7 @@ $('#theme-btn').addEventListener('click', () => {
 setTheme(document.documentElement.getAttribute('data-mre-theme') === 'dark');
 
 (function start() {
-  attachStudy(state.dep);
+  refreshStudy(state.dep); attachStudy(state.dep);
   initDeposits();
   loadSettings(); loadCases(); rebuildCustom();
   const h = location.hash.slice(1); if (TABS.includes(h)) state.tab = h;   // a link to a tab opens it
