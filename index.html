@@ -904,7 +904,7 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
 <div class="c-tip" id="tip" role="tooltip" hidden></div>
 <footer class="wrap c-foot">
   <p class="c-made"><svg class="c-mark" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="var(--mark)"/><path d="M5 22.5V18L9.5 12.5L13 16.5L17.5 10L20.5 13.5L23 6.5V22.5Z" fill="var(--brand-deep)" stroke="var(--brand-deep)" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>Mine Valuation Tool</b></span></p>
-  <p>Cash flows discounted to <span id="foot-asat">1 January 2026</span> · market data and filings to 26 November 2026 · real US$ · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></p>
+  <p>Cash flows discounted to <span id="foot-asat">1 January 2027</span> · market data and filings to 26 November 2026 · real US$ · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></p>
 </footer>
 <div class="c-pop" id="pop" role="dialog" aria-label="More information" hidden></div>
 <div class="c-toast" id="toast" role="status" hidden></div>
@@ -923,8 +923,8 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
 const G_PER_OZ = 31.1034768;
 
 const MODEL = {
-  firstYear: 2026,                 // valuation date 1 Jan 2026; cash flows dated 31 Dec, discounted by actual days ÷ 365 (Excel XNPV, as in the Tongon spreadsheet)
-  valuationUTC: Date.UTC(2026, 0, 1),
+  firstYear: 2027,                 // valuation date 1 Jan 2027 when none is set; cash flows dated 31 Dec, discounted by actual days ÷ 365 (Excel XNPV, as in the Tongon spreadsheet)
+  valuationUTC: Date.UTC(2027, 0, 1),
   defaultRate: 0.05,
   fixedShare: 0.40,                // share of site costs that continue through a stoppage
   fiscalWithinYears: 3            // a fiscal change "within three years" is equally likely in each of years 1-3
@@ -1060,9 +1060,11 @@ function fxAt(dial, x) {
 // Two operating gold mines, kept as test cases for the engine (the Checks): Tongon reconciles to its spreadsheet,
 // Tropicana to its guidance. Their sources and assumptions are listed in the README.
 const startAt = (lv) => Object.fromEntries(Object.entries(lv).map(([k, v]) => [k, { level: v }]));
+// Both are dated by their sources (the spreadsheet and the 2026 guidance), so they keep 1 January 2026 whatever the page's default.
+const SOURCE_DATED = { firstYear: 2026, valuationUTC: Date.UTC(2026, 0, 1) };
 const ASSETS = [
   {
-    id: 'tropicana', name: 'Tropicana', stage: 'operating', ownerShare: 1.0, stateStake: 0,
+    id: 'tropicana', name: 'Tropicana', stage: 'operating', ownerShare: 1.0, stateStake: 0, ...SOURCE_DATED,
     schedule: {
       kind: 'sources', startYear: 2026, millRate: 9.3, groupCaps: { ug: 2.0, op: 4.3 },
       sources: [
@@ -1092,7 +1094,7 @@ const ASSETS = [
     dialDefaults: startAt({ resource: 'L', recovery: 'L', ground: 'M', infra: 'L', people: 'L', capex: 'L', fiscal: 'L', community: 'L', political: 'L' })
   },
   {
-    id: 'tongon', name: 'Tongon', stage: 'operating', ownerShare: 0.897, stateStake: 0.10,
+    id: 'tongon', name: 'Tongon', stage: 'operating', ownerShare: 0.897, stateStake: 0.10, ...SOURCE_DATED,
     schedule: {
       kind: 'fixed',
       rows: [{ year: 2026, ore: 4.0, grade: 1.20 }, { year: 2027, ore: 4.0, grade: 1.17 }, { year: 2028, ore: 4.0, grade: 1.13 }, { year: 2029, ore: 4.0, grade: 1.10 }],
@@ -1292,10 +1294,13 @@ function dialParams(asset, levels, enabled) {
   return P;
 }
 
-const ramp = (year, within) => Math.min(1, (year - MODEL.firstYear + 1) / within);
+// An asset's first model year and valuation date: the page's, unless the asset is dated by its own source (the test mines).
+const firstYearOf = (a) => (a && a.firstYear) || MODEL.firstYear;
+const epochOf = (a) => (a && a.valuationUTC) || MODEL.valuationUTC;
+const ramp = (year, within, fy = MODEL.firstYear) => Math.min(1, (year - fy + 1) / within);
 
 // Years from the valuation date to 31 Dec of `year`, by actual days ÷ 365 (Excel XNPV/XIRR convention).
-const yearFrac = (year) => (Date.UTC(year, 11, 31) - MODEL.valuationUTC) / 86400000 / 365;
+const yearFrac = (year, base = MODEL.valuationUTC) => (Date.UTC(year, 11, 31) - base) / 86400000 / 365;
 
 /**
  * Run the DCF for one asset.
@@ -1344,7 +1349,7 @@ function runCore(asset, o) {
   const tw = o.tweak || {};
   const K = COMMODITY[commodityOf(asset)]; const isCu = commodityOf(asset) === 'copper';
   const c = asset.resolved; const f = asset.fiscal; const pr = asset.processing;
-  const stream = tw.stream === false ? null : asset.stream;
+  const stream = tw.stream === false ? null : asset.stream; const fy = firstYearOf(asset);
   let rows = buildSchedule(asset, o.ext, o.trimYears || 0);
   if (P.delay > 0) rows = shiftSchedule(rows, P.delay);
   rows = P.life > 0 ? extendLife(rows, P.life) : cutLife(rows, -P.life);
@@ -1358,13 +1363,13 @@ function runCore(asset, o) {
   if (o.pause && o.pause.size) {
     const moved = [];
     rows = rows.map((r) => { if (o.pause.has(r.year) && r.ore > 0) { moved.push({ ...r, rampGap: 0, sustFrom: r.sustFrom ?? r.year }); return { ...r, ore: 0, cmOre: r.ore, rampGap: 0 }; } return r; });
-    let y = rows.length ? rows[rows.length - 1].year : MODEL.firstYear;
+    let y = rows.length ? rows[rows.length - 1].year : fy;
     for (const m of moved) rows.push({ ...m, year: ++y });
   }
   // Add construction years (capex, no production) before the first production year, and fill any gaps.
   const capYears = [c.devCapex, c.devFixed, c.expCapex].flatMap((m) => Object.keys(m || {}).map(Number).filter((y) => (m[y] || 0) !== 0));
   if (capYears.length || c.corporateFixed) {
-    const firstY = Math.min(...capYears, rows.length ? rows[0].year : Infinity, c.corporateFixed ? MODEL.firstYear : Infinity);
+    const firstY = Math.min(...capYears, rows.length ? rows[0].year : Infinity, c.corporateFixed ? fy : Infinity);
     const lastY = rows.length ? rows[rows.length - 1].year : Math.max(...capYears);
     const byY = new Map(rows.map((r) => [r.year, r]));
     const full = []; for (let y = firstY; y <= lastY; y++) full.push(byY.get(y) || { year: y, ore: 0, grade: 0 });
@@ -1388,14 +1393,14 @@ function runCore(asset, o) {
   let losses = f.lossCarryForward ? (f.openingLosses || 0) : 0;
   const bc = { cum: -losses, credit: 0 };   // British Columbia: the cumulative expenditure account, opened by any opening tax pools, and the 2% paid, credited against the 13% later
   // A rule change "within three years": a run knows whether and from when; the main case takes the expected share each year.
-  const fiscalOn = (year, from, prob) => (M ? (from != null && year >= from ? 1 : 0) : prob * ramp(year, MODEL.fiscalWithinYears));
+  const fiscalOn = (year, from, prob) => (M ? (from != null && year >= from ? 1 : 0) : prob * ramp(year, MODEL.fiscalWithinYears, fy));
   const years = [];
   rows.forEach((r, i) => {
     const last = i === lastProd || !!r.closeHere;
     const deck = o.deck;
     const basePrice = o.flatPrice != null ? o.flatPrice
       : (deck.byProdYear && firstProdYear != null && r.year >= firstProdYear ? (deck.byProdYear[r.year - firstProdYear] != null ? deck.byProdYear[r.year - firstProdYear] : deck.flat) : deckPrice(deck, r.year));
-    const yi = r.year - MODEL.firstYear;
+    const yi = r.year - fy;
     const price = basePrice * (tw.gold || 1) * (M && M.priceF[yi] != null ? M.priceF[yi] : 1);
     const stop = M ? Math.min(1, M.stopBy[yi] || 0) : stopAll;
     const milled = r.ore * (1 - stop);
@@ -1478,7 +1483,7 @@ function runCore(asset, o) {
   }
   let npv = 0; let npvAttr = 0;
   for (const y of years) {
-    y.t = yearFrac(y.year);
+    y.t = yearFrac(y.year, epochOf(asset));
     y.df = 1 / Math.pow(1 + rate, y.t);
     // A free carry takes its share of distributions but funds nothing, so the owner bears all spending.
     y.attrFcf = y.fcf >= 0 ? y.fcf * y.ownerShare * (1 - carry) * (1 - (asset.wht || 0)) : y.fcf * y.ownerShare;   // withholding tax on distributions, if set
@@ -1553,12 +1558,12 @@ function contingentByYear(t) {
 
 function transactionMetrics(asset, years, rate) {
   const t = asset.transaction; const cont = contingentByYear(t);
-  const flows = [{ t: 0, year: MODEL.firstYear - 1, cf: -t.upfront }];
+  const flows = [{ t: 0, year: firstYearOf(asset) - 1, cf: -t.upfront }];
   const byYear = {};
   for (const y of years) byYear[y.year] = (byYear[y.year] || 0) + y.attrFcf;
   for (const yr of Object.keys(cont)) byYear[yr] = (byYear[yr] || 0);
   for (const yr of Object.keys(byYear).map(Number).sort((a, b) => a - b)) {
-    flows.push({ t: yearFrac(yr), year: yr, cf: byYear[yr] - (cont[yr] || 0) });
+    flows.push({ t: yearFrac(yr, epochOf(asset)), year: yr, cf: byYear[yr] - (cont[yr] || 0) });
   }
   const npvAt = (r) => sum(flows, (x) => x.cf / Math.pow(1 + r, x.t));
   let cum = 0; let payback = null;
@@ -1722,7 +1727,7 @@ const MC_P0 = () => ({ grade: 0, life: 0, recPts: 0, mining: 0, procGa: 0, site:
 function mcDraws(asset, plan, pp, run, seed) {
   const T = MC.years; const P = MC_P0(); const stopBy = new Float64Array(T); let royaltyFrom = null; let stateFrom = null;
   const rp = mulberry32(seedOf(seed, run, 0)); const priceF = mcPricePath(pp, () => normInv(rp()));
-  const first = asset.schedule.rows && asset.schedule.rows.length ? asset.schedule.rows[0].year : MODEL.firstYear; const n = asset.schedule.rows ? asset.schedule.rows.length : 20;
+  const fy = firstYearOf(asset); const first = asset.schedule.rows && asset.schedule.rows.length ? asset.schedule.rows[0].year : fy; const n = asset.schedule.rows ? asset.schedule.rows.length : 20;
   const drawn = [];   // [driver index, what it drew]
   const evRuns = [];
   for (const it of plan) {
@@ -1731,7 +1736,7 @@ function mcDraws(asset, plan, pp, run, seed) {
     P.crpMult += it.crpMult;
     if (it.keys.length) drawn.push([it.i, z]);
     if (it.royalty || it.state) {
-      const from = MODEL.firstYear + Math.min(MODEL.fiscalWithinYears - 1, Math.floor(r() * MODEL.fiscalWithinYears));
+      const from = firstYearOf(asset) + Math.min(MODEL.fiscalWithinYears - 1, Math.floor(r() * MODEL.fiscalWithinYears));
       const pMax = Math.max(it.royalty ? it.royalty.p : 0, it.state ? it.state.p : 0);
       if (it.royalty) { P.royaltyPts = it.royalty.pts; if (u > 1 - it.royalty.p) royaltyFrom = from; }
       if (it.state) { P.stateTo = it.state.to; if (u > 1 - it.state.p) stateFrom = from; }
@@ -1740,7 +1745,7 @@ function mcDraws(asset, plan, pp, run, seed) {
     if (it.events.length) { const hits = new Float64Array(T); for (let t = 0; t < T; t++) for (const e of it.events) if (r() < e.p) { stopBy[t] += e.months / 12; hits[t] += e.months; } evRuns.push([it.i, hits]); }
   }
   // the years it produces in this run, for the price and stoppages it actually met
-  const y0 = Math.max(0, Math.floor(first + P.delay) - MODEL.firstYear); const y1 = Math.min(T, y0 + n);
+  const y0 = Math.max(0, Math.floor(first + P.delay) - fy); const y1 = Math.min(T, y0 + n);
   let pf = 0; for (let t = y0; t < y1; t++) pf += priceF[t]; drawn.push([-1, pf / Math.max(1, y1 - y0)]);
   for (const [i, hits] of evRuns) { let m = 0; for (let t = y0; t < y1; t++) m += hits[t]; drawn.push([i, m]); }
   return { drawn, mc: { P, stopBy, priceF, royaltyFrom, stateFrom } };
@@ -1758,11 +1763,11 @@ function mcStacked(asset, ctl, plan, pp) {
   for (const it of plan) {
     for (const q of it.keys) { const v = mcValue(q, Z90); if (q.k === 'depositDelay') P.delay += v; else P[q.k] += v; }
     P.crpMult += it.crpMult;
-    if (it.royalty) { P.royaltyPts = it.royalty.pts; if (it.royalty.p > 0.1) royaltyFrom = MODEL.firstYear; }
-    if (it.state) { P.stateTo = it.state.to; if (it.state.p > 0.1) stateFrom = MODEL.firstYear; }
+    if (it.royalty) { P.royaltyPts = it.royalty.pts; if (it.royalty.p > 0.1) royaltyFrom = firstYearOf(asset); }
+    if (it.state) { P.stateTo = it.state.to; if (it.state.p > 0.1) stateFrom = firstYearOf(asset); }
   }
-  const first = asset.schedule.rows && asset.schedule.rows.length ? asset.schedule.rows[0].year : MODEL.firstYear; const n = asset.schedule.rows ? asset.schedule.rows.length : 20;
-  const y0 = Math.max(0, Math.floor(first + P.delay) - MODEL.firstYear); const y1 = Math.min(T, y0 + n);
+  const fy = firstYearOf(asset); const first = asset.schedule.rows && asset.schedule.rows.length ? asset.schedule.rows[0].year : fy; const n = asset.schedule.rows ? asset.schedule.rows.length : 20;
+  const y0 = Math.max(0, Math.floor(first + P.delay) - fy); const y1 = Math.min(T, y0 + n);
   for (const it of plan) for (const e of it.events) {   // the 90th percentile of the number of stoppage years, spread over the years it produces
     const k = binomQ(y1 - y0, e.p, 0.9); for (let t = y0; t < y1; t++) stopBy[t] += k * e.months / 12 / Math.max(1, y1 - y0);
   }
@@ -1868,7 +1873,7 @@ function mcPriceAfter(pp, f, k) {
 }
 function retRun(asset, ctl, plan, pp, run, seed, T, avg, stopAvg) {
   const { mc } = mcDraws(asset, plan, pp, run, seed); const o = { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year' };
-  const res = runModel(asset, { ...o, mc }); const k = T - MODEL.firstYear;
+  const res = runModel(asset, { ...o, mc }); const k = T - firstYearOf(asset);
   const P = { ...mc.P, life: avg.life || 0 };
   if (!(res.firstProdYear != null && res.firstProdYear <= T)) for (const q of RET_KNOWN) P[q] = avg[q] || 0;
   const stopBy = Float64Array.from(mc.stopBy, (x, t) => (t <= k ? x : stopAvg));
@@ -2929,13 +2934,14 @@ function scaleDeck(deck, f) {
 const keyFor = (a) => (a.id === 'custom' ? 'custom' : commodityOf(a));
 const firstDeck = (c) => Object.values(DECKS[c])[0];
 // Year labels: the model's years from the valuation date.
-// The valuation date: cash flows are discounted to it, and the model's first year is the year after it. Blank: 1 January 2026.
+// The valuation date: cash flows are discounted to it, and the model's first year is the year after it. Blank: 1 January 2027.
 // Each model year is labelled by the calendar year it ends in (a year to 28 Sep 2024 is 2024); the engine's own years, and so
 // every value, stay as they are.
 const ASAT_MIN = '2000-01-01'; const ASAT_MAX = '2040-12-31';
 const asAtOk = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && s >= ASAT_MIN && s <= ASAT_MAX && !isNaN(Date.parse(`${s}T00:00:00Z`));
 const asAtUTC = () => (state.dep && asAtOk(state.dep.asAt) ? Date.parse(`${state.dep.asAt}T00:00:00Z`) : MODEL.valuationUTC);
 const asAtSet = () => asAtUTC() !== MODEL.valuationUTC;
+const asAtDefaultText = () => dateText(MODEL.valuationUTC);   // the blank date, as 1 Jan 2027
 const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const dateText = (t, long) => { const d = new Date(t); return `${d.getUTCDate()} ${(long ? MONTHS_LONG : MONTHS)[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const asAtText = (long) => dateText(asAtUTC(), long);
@@ -3206,14 +3212,14 @@ const F = {
   taxBaseM: { label: 'Opening tax base', unit: 'US$M', type: 'num', help: 'Capital already spent and not yet deducted for tax at the valuation date, such as the construction to date: its tax written-down value. It is deducted with new capex as the ore is mined. Spending before the valuation date is sunk, so it is not in capex.' },
   sustaining: { label: 'Sustaining capex', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].sustKey) },
   closure: { label: 'Closure', unit: 'US$M', type: 'num', typical: T('closure_usd_m') },
-  corporate: { label: 'Head office', unit: 'US$M/yr', type: 'num', typical: () => typicalIn('spodumene', 'corporate_overhead_usd_m'), help: 'The company’s overhead, from 2026 until the mine stops. It is valued in the bridge from project NPV to equity value, not in the project NPV, and counts in AISC. Use 0 if an existing company would run the mine.' },
+  corporate: { label: 'Head office', unit: 'US$M/yr', type: 'num', typical: () => typicalIn('spodumene', 'corporate_overhead_usd_m'), help: 'The company’s overhead, from the valuation date until the mine stops. It is valued in the bridge from project NPV to equity value, not in the project NPV, and counts in AISC. Use 0 if an existing company would run the mine.' },
   wcDays: { label: 'Receivables', unit: 'days', type: 'num', help: 'Days of revenue until buyers pay. Blank: 30. Use 0 for none.' },
   invDays: { label: 'Inventory', unit: 'days', type: 'num', help: 'Days of site costs held as stores and product on hand. Blank: 30, or 0 when receivables are 0.' },
   payDays: { label: 'Payables', unit: 'days', type: 'num', help: 'Days of site costs until the mine pays its suppliers. Blank: 45, or 0 when receivables are 0.' },
   mustRun: { label: 'Must run through loss years', type: 'bool', help: 'No (blank): a year whose operating loss would be more than the 40% of site costs a stopped mine still pays is paused if prices recover later, and its ore and scheduled sustaining capex move to the end of the mine life. Yes: the mine runs through losses, as contracts, an offtake or the licence may require. Either way a mine whose margin never recovers on the deck closes for good.' },
   restartM: { label: 'Restart cost', unit: 'US$M', type: 'num', show: (d) => !d.mustRun, help: 'Paid in the year a paused mine starts again, or starts at all if its first year is paused: recommissioning, re-hiring and rebuilding stocks. A spell of loss years is paused only if what it saves beyond the fixed costs is more than this. Blank: 0, an assumption. Restarts vary widely: Core Lithium’s 2025 restart study for Finniss puts pre-production capital at A$175–200M (p4), but that includes a new underground mine.' },
   rampFixed: { label: 'Fixed costs in ramp-up', unit: '%', type: 'num', help: 'The share of site costs that stays the same however much ore goes through. In each ramp-up year (the first years below 95% of the rate the plan then reaches, at most three) it is charged on that rate’s tonnes, and the rest on the tonnes mined. Blank: 0, so every site cost moves with the tonnes. For comparison, the model keeps 40% of site costs through a stoppage.' },
-  asAt: { label: 'Valuation date', type: 'date', help: 'Cash flows are discounted to this date and the model’s years run from it, each labelled by the year it ends in. Blank: 1 January 2026. Each model year takes a deck’s prices for the calendar days it covers, so a later date moves the price into each year; your own deck is already a price a year from this date. The Capex and schedule risk counts only the builds whose outcomes were public by the date. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026: a date before a deck was published gives it hindsight.' },
+  asAt: { label: 'Valuation date', type: 'date', help: 'Cash flows are discounted to this date and the model’s years run from it, each labelled by the year it ends in. Blank: 1 January 2027. Each model year takes a deck’s prices for the calendar days it covers, so a later date moves the price into each year; your own deck is already a price a year from this date. The Capex and schedule risk counts only the builds whose outcomes were public by the date. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026: a date before a deck was published gives it hindsight.' },
   decisionYears: { label: 'Years to construction', unit: 'yrs', type: 'num', step: 1, show: (d) => !hasCapexD(d) && !isOpD(d), help: 'Whole years from the valuation date until construction starts. To start within a year, enter capex by year and set the first production in quarters.' },
   buildYears: { label: 'Build time', type: 'sel', opts: OPT.build, num: true, show: (d) => !hasCapexD(d) && !isOpD(d) },
   ramp: { label: 'Ramp-up', type: 'sel', opts: (d) => (hasSchedD(d) ? [['study', 'As in the year-by-year plan'], OPT.ramp[1]] : OPT.ramp) },
@@ -6210,7 +6216,7 @@ function buildXLSX() {
   // The bridge from project NPV to equity value; row numbers are counted as the rows go in, and the formulas point at them.
   const at = {}; const put = (key, row) => { S.push(row); if (key) at[key] = S.length; };
   put(null, [{ v: 'Bridge to equity value', s: 1 }, { v: 'Value', s: 1 }, { v: 'Unit', s: 1 }]);
-  put('hoR', ['Head office, present value after risks', { f: risk.ho, s: 9 }, 'US$M: the company’s overhead from 2026 until the mine stops, before tax relief']);
+  put('hoR', ['Head office, present value after risks', { f: risk.ho, s: 9 }, 'US$M: the company’s overhead from the valuation date until the mine stops, before tax relief']);
   put('hoB', ['Head office, present value before risks', { f: base.ho, s: 9 }, 'US$M']);
   put('cash', ['Cash', { v: (k.cash * k.fx), s: 9 }, 'US$M']); put('debt', ['Debt', { v: (k.debt * k.fx), s: 9 }, 'US$M']); put('other', ['Other assets', { v: (k.other * k.fx), s: 9 }, 'US$M']);
   const rest = `+B${at.cash}-B${at.debt}+B${at.other}`;
@@ -8046,21 +8052,21 @@ function runChecks() {
       const v0 = valueWith(state.whatIf, true, true);   // before risks: the date also changes which builds set the capex risk
       state.dep.asAt = '2023-09-29';
       const lab = [yearOff(), yearLabel(MODEL.firstYear), yearEndText(), fpWhen(1.5), asAtText()];
-      add('A valuation date relabels the years and dates first production', lab[0] === -2 && lab[1] === 2024 && lab[2] === '28 Sep' && lab[3] === 'Mar 2025' && fp0 === 'Jul 2027',
-        `at 29 Sep 2023 the first year is ${lab[1]}, years to ${lab[2]}, 1.5 years on is ${lab[3]} (from 1 Jan 2026: ${fp0})`);
+      add('A valuation date relabels the years and dates first production', lab[0] === 2024 - MODEL.firstYear && lab[1] === 2024 && lab[2] === '28 Sep' && lab[3] === 'Mar 2025' && fp0 === `Jul ${MODEL.firstYear + 1}`,
+        `at 29 Sep 2023 the first year is ${lab[1]}, years to ${lab[2]}, 1.5 years on is ${lab[3]} (from ${asAtDefaultText()}, a blank date: ${fp0})`);
       // Each model year takes the deck's prices for the calendar days it covers; your own deck, and a flat deck, stay as they are.
       const A = assetById('custom'); const dk = LITHIUM_DECKS.req; const at = (d) => { state.dep.asAt = d; return deckPrice(deckForModel(A, dk), MODEL.firstYear); };
-      const p0 = at(null); const pJan = at('2027-01-01'); const pJul = at('2026-07-01'); const pDec = at('2026-12-16'); const pOld = at('2023-09-29');
+      const p0 = at(null); const pJan = at('2026-01-01'); const pJul = at('2026-07-01'); const pDec = at('2026-12-16'); const pOld = at('2023-09-29');
       const wJul = (184 * dk.prices[2026] + 181 * dk.prices[2027]) / 365; const wDec = (16 * dk.prices[2026] + 349 * dk.prices[2027]) / 365;
       state.dep.asAt = '2026-12-16'; const mine = { ...dk, keep: true }; const keepsMine = deckForModel(A, mine) === mine && deckForModel(A, LITHIUM_DECKS.spot).flat === LITHIUM_DECKS.spot.flat
         && deckForModel(assetById('tongon'), PRICE_DECKS.req) === PRICE_DECKS.req;
       state.dep.asAt = null; const same = valueWith(state.whatIf, true, true).npvAttr === v0.npvAttr;
       add('Each model year takes the deck’s prices for the calendar days it covers: from 1 January, the calendar year; your own deck and the test mines stay as they are',
-        same && p0 === dk.prices[2026] && pJan === dk.prices[2027] && Math.abs(pJul - wJul) < 1e-9 && Math.abs(pDec - wDec) < 1e-9 && pOld === dk.prices[2026] && keepsMine,
-        `Forecast deck, first model year: ${num1(p0, 0)} from 1 Jan 2026, ${num1(pJan, 0)} from 1 Jan 2027, ${num1(pJul, 0)} from 1 Jul 2026, ${num1(pDec, 0)} from 16 Dec 2026; from 29 Sep 2023, before its first year, ${num1(pOld, 0)}`);
+        same && p0 === dk.prices[MODEL.firstYear] && pJan === dk.prices[2026] && Math.abs(pJul - wJul) < 1e-9 && Math.abs(pDec - wDec) < 1e-9 && pOld === dk.prices[2026] && keepsMine,
+        `Forecast deck, first model year: ${num1(p0, 0)} from ${asAtDefaultText()} (a blank date), ${num1(pJan, 0)} from 1 Jan 2026, ${num1(pJul, 0)} from 1 Jul 2026, ${num1(pDec, 0)} from 16 Dec 2026; from 29 Sep 2023, before its first year, ${num1(pOld, 0)}`);
       state.dep.asAt = '2025-12-31'; const e1 = [yearLabel(MODEL.firstYear), yearEndText()]; state.dep.asAt = '2026-01-02'; const e2 = [yearLabel(MODEL.firstYear), yearEndText()];
       state.dep.asAt = 'nonsense'; const e3 = [yearLabel(MODEL.firstYear), asAtText()];
-      add('Each year is labelled by the year it ends in; a bad date is ignored', e1[0] === 2026 && e1[1] === '30 Dec' && e2[0] === 2027 && e2[1] === '1 Jan' && e3[0] === 2026 && e3[1] === '1 Jan 2026', `31 Dec 2025: ${e1.join(', ')}; 2 Jan 2026: ${e2.join(', ')}; bad: ${e3.join(', ')}`);
+      add('Each year is labelled by the year it ends in; a bad date is ignored', e1[0] === 2026 && e1[1] === '30 Dec' && e2[0] === 2027 && e2[1] === '1 Jan' && e3[0] === MODEL.firstYear && e3[1] === asAtDefaultText(), `31 Dec 2025: ${e1.join(', ')}; 2 Jan 2026: ${e2.join(', ')}; bad: ${e3.join(', ')}`);
       state.dep.asAt = keep;
     }
     {
