@@ -1514,14 +1514,14 @@ function runCore(asset, o) {
     const fcf = ebitda - capex - tax - miningTax - dWC - closure;
     const ownerShare = asset.ownerShare * (1 - fiscalOn(r.year, M && M.stateFrom, P.stateProb) * dil);
     years.push({ year: r.year, ore: r.ore, milled, grade, recovery, ug: r.ug ?? null, wst: r.wst ?? null, oz, price, priceSold: sold, revenue, byproduct, streamOz: sOz, stream: streamCost, royaltyRate: royaltyShare, royalties,
-      site, corporate, headOffice, exploration, other, restart, logistics, freight, ebitda, sustaining, growth, development, capex, depreciation, tax, miningTax, wc, dWC, closure, fcf, ownerShare });
+      site, corporate, headOffice, exploration, other, restart, logistics, freight, ebitda, sustaining, growth, development, capex, depreciation, tax, miningTax, wc, dWC, closure, fcf, ownerShare, fundShare: asset.ownerShare });
   });
   if (years.length) {
     const relYear = years[years.length - 1].year + 1;
     if (f.wcReleaseHorizon == null || relYear <= f.wcReleaseHorizon) {
       const z = { year: relYear, release: true, ore: 0, milled: 0, grade: 0, recovery: 0, oz: 0, price: 0, priceSold: 0, revenue: 0, byproduct: 0, streamOz: 0, stream: 0, royaltyRate: 0,
         royalties: 0, site: 0, corporate: 0, headOffice: 0, exploration: 0, other: 0, logistics: 0, freight: 0, ebitda: 0, sustaining: 0, growth: 0, development: 0, capex: 0, depreciation: 0, tax: 0, miningTax: 0,
-        wc: 0, dWC: -wcPrev, closure: 0, fcf: wcPrev, ownerShare: years[years.length - 1].ownerShare };
+        wc: 0, dWC: -wcPrev, closure: 0, fcf: wcPrev, ownerShare: years[years.length - 1].ownerShare, fundShare: asset.ownerShare };
       years.push(z);
     }
   }
@@ -1529,8 +1529,9 @@ function runCore(asset, o) {
   for (const y of years) {
     y.t = yearFrac(y.year, epochOf(asset));
     y.df = 1 / Math.pow(1 + rate, y.t);
-    // A free carry takes its share of distributions but funds nothing, so the owner bears all spending.
-    y.attrFcf = y.fcf >= 0 ? y.fcf * y.ownerShare * (1 - carry) * (1 - (asset.wht || 0)) : y.fcf * y.ownerShare;   // withholding tax on distributions, if set
+    // A free carry, and a stake the state takes without paying, take their share of distributions but fund nothing: ownerShare is the
+    // owner's share of what is paid out, and fundShare, its share before any rise in the state's stake, the share of spending it bears.
+    y.attrFcf = y.fcf >= 0 ? y.fcf * y.ownerShare * (1 - carry) * (1 - (asset.wht || 0)) : y.fcf * y.fundShare;   // withholding tax on distributions, if set
     y.pv = y.fcf * y.df; y.pvAttr = y.attrFcf * y.df;
     npv += y.pv; npvAttr += y.pvAttr;
   }
@@ -1965,7 +1966,8 @@ function debtPlan(a) {
 }
 // Drawn as the build spends, interest added to the loan until the end of the first production year (a ramp-up year, before
 // lenders test), then equal yearly payments. Cover = the owner's cash from operations after tax, sustaining capex and working
-// capital, ÷ that year's payment.
+// capital, ÷ that year's payment. A free carry and a stake the state takes without paying share only in what is paid out after
+// the loan, so that cash is the owner's share before them.
 // Tax is the model's own, before any interest deduction, so the cover errs low.
 function debtTest(res, plan) {
   if (!plan || !res) return null;
@@ -1976,7 +1978,7 @@ function debtTest(res, plan) {
   let bal = devTot > 0 ? 0 : plan.amount; let pay = null; let peak = bal; let B0 = null; const rows = [];
   for (const y of ys) {
     const draw = devTot > 0 && y.year <= y0 ? plan.amount * (y.development || 0) / devTot : 0;
-    const cfads = (y.ebitda - y.sustaining - y.growth - y.tax - (y.miningTax || 0) - y.dWC) * y.ownerShare;
+    const cfads = (y.ebitda - y.sustaining - y.growth - y.tax - (y.miningTax || 0) - y.dWC) * y.fundShare;
     if (y.year < y0) { bal = bal * (1 + r) + draw; peak = Math.max(peak, bal); continue; }
     if (y.year > y0 + n) break;
     if (y.year === y0) {   // the first production year: its interest is added to the loan, and nothing is tested
@@ -2083,7 +2085,7 @@ function debtMcText() {
 function debtHTML(a, an) {
   const C = debtCases(a, an); debtChart = C && ((C.deck && C.deck.rows.length) || (C.down && C.down.rows.length)) ? C : null;
   const tip = `<p>The loan is the debt share of the funding gap (owner’s capex less cash and any partner’s investment). It is drawn as the build spends and its interest is added to it until the end of the first production year, a ramp-up year that lenders do not test; then come equal yearly payments over the repayment years. All at a real rate, like the rest of the model.</p>
-    <p><b>Debt cover</b> is the owner’s cash from operations after tax, mining tax, sustaining capex and working capital, divided by that year’s payment. Tax is before any interest deduction, so the cover errs low. A year below the minimum breaks the covenant; lenders would then stop dividends or call for more equity. <b>Loan life cover</b> is the present value of that cash over the repayment years, at the loan’s rate, ÷ the loan at first production.</p>
+    <p><b>Debt cover</b> is the owner’s cash from operations after tax, mining tax, sustaining capex and working capital, divided by that year’s payment. A free carry, or a stake the state takes without paying, is paid only from what is left after the loan, so it does not reduce that cash. Tax is before any interest deduction, so the cover errs low. A year below the minimum breaks the covenant; lenders would then stop dividends or call for more equity. <b>Loan life cover</b> is the present value of that cash over the repayment years, at the loan’s rate, ÷ the loan at first production.</p>
     <p>Both cases are after risks: on your price deck, and on the Downside deck. Capex overruns in the risk settings fall on equity; the loan stays as planned.</p>`;
   const top = `<details class="panel c-panel c-cash" id="debt" data-open-id="sec-debt" aria-labelledby="debt-t" ${state.open.has('sec-debt') ? 'open' : ''}><summary id="sum-debt"><span class="c-sum-h"><h2 id="debt-t">Debt cover${info('i-debt', tip, 'About debt cover')}</h2>`;
   const low = (T) => (!T || !T.rows.length ? 'no years to test' : T.closed ? 'not repaid' : `<b>${coverText(T.min)}</b> (${yearLabel(T.minYear)})`);
@@ -2288,7 +2290,7 @@ function liAssumptions() {
     { label: 'Key numbers', value: 'Output and unit costs as planned, before risks; breakeven, payback and value per tonne after risks', note: `LCE = Li₂O × ${LCE_PER_LI2O} (molar masses). Payback counts cash undiscounted. C1 and AISC are free on board, before ocean freight.` },
     { label: 'Stoppages', value: 'Counted as expected values: a p% yearly chance of an n-month stoppage cuts each year’s output by p × n/12', note: '40% of site costs carry on through a stoppage.' },
     { label: 'Rule changes “within three years”', value: 'Equally likely in each of years 1–3', note: 'The expected royalty rise ramps in at min(1, t/3).' },
-    { label: 'Higher state stake', value: 'Taken without payment', note: 'The owner’s share falls pro rata.' },
+    { label: 'Higher state stake', value: 'Taken without payment, and funds nothing, like the free carry', note: 'The owner’s share of positive cash flows falls pro rata; negative cash flows fall on the owner at its share before the rise.' },
     { label: 'Tax depreciation', value: 'Units of production', note: 'Whatever is left is deducted in the final year.' },
     { label: 'Mining taxes on profit', value: 'Charged each year on mining profit (EBITDA less tax depreciation) and deducted for income tax', note: 'Flat (Ontario 10%, Nevada 5%), by profit-margin slice (Quebec 16/22/28%; Peru’s regalía, with its 1% of sales floor, and IEM), BC’s 2% then 13% once capital is recovered, or Chile’s Ley 21.591 by tonnes sold, copper share and margin, with its cap. Peru’s workers’ 8% is charged on profit after its regalía and IEM. No loss carry-forward for the mining tax; other exemptions and minimum taxes are not modelled.' },
     { label: 'Income tax holiday', value: 'A preset’s holiday (Côte d’Ivoire: five years) charges no income tax from the year of first production for that many years', note: 'Profits made in the holiday use up tax losses carried from before it, an assumption: the codes do not say. Entering an income tax rate drops the holiday.' },
@@ -6210,7 +6212,8 @@ function buildCSV() {
     ...CASH_LINES.map(([label, f, kind]) => row(cashLabel(label, D.commodity), (y) => fmt(f(y), kind))),
     row('EBITDA', (y) => m2(y.ebitda)), row('Capex', (y) => m2(-y.capex)), row('Development capex', (y) => m2(-(y.development || 0))), row('Expansion capex', (y) => m2(-(y.growth || 0))), row('Sustaining capex', (y) => m2(-(y.sustaining || 0))), row('Tax', (y) => m2(-y.tax)),
     row('Mining tax on profit', (y) => m2(-(y.miningTax || 0))), row('Working capital', (y) => m2(-y.dWC)), row('Closure', (y) => m2(-y.closure)), row('Free cash flow', (y) => m2(y.fcf)),
-    row('Owner’s share (%)', (y) => (y.ownerShare * 100).toFixed(1)), row('Owner’s cash flow', (y) => m2(y.attrFcf)), row('Discount factor', (y) => y.df.toFixed(4)), row('Owner’s present value', (y) => m2(y.pvAttr)));
+    row('Owner’s share of positive cash flow, after the free carry and withholding tax (%)', (y) => (paidShare(a, y) * 100).toFixed(1)), row('Owner’s share of negative cash flow (%)', (y) => (y.fundShare * 100).toFixed(1)),
+    row('Owner’s cash flow', (y) => m2(y.attrFcf)), row('Discount factor', (y) => y.df.toFixed(4)), row('Owner’s present value', (y) => m2(y.pvAttr)));
   return out.join('\r\n') + '\r\n';
 }
 
@@ -6287,8 +6290,9 @@ function cashSheet(name, r, rateCell) {
   add('wc', 'Working capital', ys.map((y) => ({ v: -y.dWC / 1e6, s: 9 })));
   add('closure', 'Closure', ys.map((y) => ({ v: -y.closure / 1e6, s: 9 })));
   add('fcf', { v: 'Free cash flow', s: 1 }, ys.map((_, i) => ({ f: `${colRef(i, rowOf.ebitda)}+SUM(${colRef(i, rowOf.capex)}:${colRef(i, rowOf.closure)})`, s: 9 })));
-  add('share', 'Owner’s share', ys.map((y) => ({ v: y.ownerShare, s: 3 })), false);
-  add('own', 'Owner’s cash flow', ys.map((_, i) => { const f = colRef(i, rowOf.fcf); const sh = colRef(i, rowOf.share); return { f: `IF(${f}>=0,${f}*${sh}*(1-Summary!$B$6)*(1-Summary!$B$7),${f}*${sh})`, s: 9 }; }));
+  add('share', 'Owner’s share of positive cash flow, before the free carry and withholding tax', ys.map((y) => ({ v: y.ownerShare, s: 3 })), false);
+  add('fund', 'Owner’s share of negative cash flow', ys.map((y) => ({ v: y.fundShare, s: 3 })), false);
+  add('own', 'Owner’s cash flow', ys.map((_, i) => { const f = colRef(i, rowOf.fcf); const sh = colRef(i, rowOf.share); const fu = colRef(i, rowOf.fund); return { f: `IF(${f}>=0,${f}*${sh}*(1-Summary!$B$6)*(1-Summary!$B$7),${f}*${fu})`, s: 9 }; }));
   add('df', 'Discount factor', ys.map((_, i) => ({ f: `1/(1+${rateCell})^${colRef(i, 5)}`, s: 4 })), false);
   add('pv', { v: 'Owner’s present value', s: 1 }, ys.map((_, i) => ({ f: `${colRef(i, rowOf.own)}*${colRef(i, rowOf.df)}`, s: 9 })));
   rows.push([{ v: 'NPV', s: 1 }, { f: `SUM(${span(rowOf.pv)})`, s: 6 }]); const npvRow = rows.length;
@@ -7384,6 +7388,8 @@ function niceTicks(lo, hi, n) {
   return out;
 }
 
+// The owner's share of a year's positive cash flow, after any free carry and withholding tax: what attrFcf takes.
+function paidShare(a, y) { return y.ownerShare * (1 - (a.freeCarry || 0)) * (1 - (a.wht || 0)); }
 function cashTable(a, r) {
   const ys = r.years;
   const cols = ys.map((y) => `<th scope="col">${yearLabel(y.year)}${y.release ? '<br><span class="muted">WC release</span>' : ''}</th>`).join('');
@@ -7422,7 +7428,7 @@ function cashTable(a, r) {
       ${row('Change in working capital', neg('dWC'), '', tot('dWC', -1))}
       ${row('Closure', neg('closure'), '', tot('closure', -1))}
       ${row('Free cash flow (100%)', flow('fcf'), 'strong sep', tot('fcf'))}
-      ${row('Owner’s share', (y) => pct(y.ownerShare, 1))}
+      ${ys.some((y) => Math.abs(paidShare(a, y) - y.fundShare) > 1e-9) ? row('Owner’s share of positive cash flow', (y) => pct(paidShare(a, y), 1)) + row('Owner’s share of negative cash flow', (y) => pct(y.fundShare, 1)) : row('Owner’s share', (y) => pct(y.fundShare, 1))}
       ${row(`Discount factor at ${pct(r.rate, 2)}`, (y) => y.df.toFixed(4))}
       ${row('PV of owner’s free cash flow', flow('pvAttr'), 'strong', mnum(r.npvAttr))}
       ${sum(ys, (y) => y.headOffice || 0) ? row('Head office (in the bridge to equity value)', (y) => mnum(-(y.headOffice || 0)), 'muted sep', mnum(-sum(ys, (y) => y.headOffice || 0))) : ''}
@@ -7603,8 +7609,8 @@ function runChecks() {
     add('After risks ≤ before risks', anC.risk.npvAttr <= anC.base.npvAttr + 1, `${money(anC.risk.npvAttr)} ≤ ${money(anC.base.npvAttr)}`);
     const pc = sensSeries('in:price').pts; const mono = pc.every((q, i) => i === 0 || (q.r >= pc[i - 1].r - 1 && q.b >= pc[i - 1].b - 1));
     add('Value rises with the price', mono, `${money(pc[0].r)} at −50% to ${money(pc[pc.length - 1].r)} at +50%`);
-    // Before risks, so that only the delay moves. After risks, waiting can add value for two sound reasons: a project worth less than
-    // nothing puts its loss off, and a higher state stake (possible within three years of the valuation date) pays its share of a later build.
+    // Before risks, so that only the delay moves. After risks, waiting can add value for a sound reason: a project worth less than
+    // nothing puts its loss off.
     const ds = [0, 1, 2, 3].map((k) => wiValue({ delay: k }, true));
     add('Each year of delay costs value', ds.every((x, i) => i === 0 || ds[i - 1] <= 0 || x <= ds[i - 1] + 1), `Before risks: ${ds.map((x) => money(x)).join(' → ')}`);
     const v0 = wiValue({}); const Dk = assetById('custom').derived;
@@ -7622,6 +7628,22 @@ function runChecks() {
       if (vals.some((v, i) => i > 0 && v > vals[i - 1] + 1)) unsteady.push(dl.short);
     }
     add('Each risk takes more value as its slider moves from Low to High', unsteady.length === 0, unsteady.length ? `Not steady: ${unsteady.join(', ')}` : '10 risks, 5 steps each');
+    {
+      // A state stake that rises without payment works like the free carry: it takes its share of what is paid out and funds nothing,
+      // so a year that needs cash falls on the owner at its share before the rise, and the loan is served before the state is paid.
+      const oH = { ...ctlC, levels: { ...lv0, fiscal: 'H' }, enabled: ALL_DIALS() }; const toH = DIALS.find((dl) => dl.id === 'fiscal').levels.H.fx.stateTo;
+      const CN = { ...C, stateStake: 1 }; const rH = runCore(C, oH); const rN = runCore(CN, oH);
+      const pairs = rH.years.map((y, i) => [y, rN.years[i]]); const neg = pairs.filter(([y]) => y.fcf < 0); const pos = pairs.filter(([y]) => y.fcf >= 0);
+      const fundsNone = neg.every(([y, n]) => Math.abs(y.attrFcf - n.attrFcf) < 1 && Math.abs(y.attrFcf - y.fcf * C.ownerShare) < 1);
+      const never = pos.every(([y, n]) => y.attrFcf <= n.attrFcf + 1); const takes = sum(pos, ([y, n]) => n.pvAttr - y.pvAttr);
+      const rises = C.stateStake < toH; const vH = runModel(C, oH).npvAttr; const vN = runModel(CN, oH).npvAttr;
+      const plan = debtPlan(C); const dH = plan && debtTest(rH, plan); const dN = plan && debtTest(rN, plan);
+      const loanSame = !plan || (dH.rows.length === dN.rows.length && dH.rows.every((x, i) => Math.abs(x.cfads - dN.rows[i].cfads) < 1));
+      add('A state stake that rises without payment works like the free carry: it takes its share of positive cash flow, funds none of the negative, ranks after the loan and never adds value',
+        rH.years.length === rN.years.length && fundsNone && never && loanSame && vH <= vN + 1 && (!rises || !pos.some(([y]) => y.fcf > 0) || takes > 0),
+        rises ? `Fiscal at High, a ${pct(toH, 0)} state stake: the owner funds negative cash flow worth ${money(-sum(neg, ([y]) => y.pvAttr))} ${fundsNone ? 'with or without it' : `against ${money(-sum(neg, ([, n]) => n.pvAttr))} without it`}; the rise takes ${money(takes)} of the positive; ${money(vH)} against ${money(vN)} without it${plan ? (loanSame ? '; cash for debt unchanged' : '; cash for debt falls with it') : ''}`
+          : `the state already holds ${pct(C.stateStake, 0)}, at or above the ${pct(toH, 0)} of Fiscal at High: no rise to test`);
+    }
     const allAt = (lv) => runModel(C, { ...ctlC, levels: Object.fromEntries(DIALS.map((dl) => [dl.id, lv])), enabled: ALL_DIALS() }).npvAttr;
     add('A whole step gives exactly the stated setting', allAt('M') === allAt(1) && allAt('H') === allAt(2), `All at Medium: ${money(allAt(1))}; all at High: ${money(allAt(2))}`);
     const capD = DIALS.find((dl) => dl.id === 'capex'); const half = fxAt(capD, 1.5); const halfF = fxAt(DIALS.find((dl) => dl.id === 'fiscal'), 1.5);
