@@ -904,7 +904,7 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
 <div class="c-tip" id="tip" role="tooltip" hidden></div>
 <footer class="wrap c-foot">
   <p class="c-made"><svg class="c-mark" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="var(--mark)"/><path d="M5 22.5V18L9.5 12.5L13 16.5L17.5 10L20.5 13.5L23 6.5V22.5Z" fill="var(--brand-deep)" stroke="var(--brand-deep)" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>Mine Valuation Tool</b></span></p>
-  <p>Cash flows discounted to <span id="foot-asat">1 January 2027</span> · market data and filings to 26 November 2026 · real US$ · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></p>
+  <p>Cash flows discounted to <span id="foot-asat">1 January 2027</span> · market data and filings to 26 November 2026 · <span id="foot-money">real US$</span> · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></p>
 </footer>
 <div class="c-pop" id="pop" role="dialog" aria-label="More information" hidden></div>
 <div class="c-toast" id="toast" role="status" hidden></div>
@@ -954,6 +954,50 @@ const COPPER_DECKS = {
   downside: { id: 'downside', label: 'Downside', asOf: '2026-09', kind: 'scenario', prices: {}, flat: lb(10106), desc: 'US$4.58/lb flat, the 2025 average in real terms', source: 'REQ Sep 2026, Table 11.1, p106: 2025 average, real 2026 US$ (US$10,106/t)', url: '', flag: 'sourced' }
 };
 const DECKS = { gold: PRICE_DECKS, spodumene: LITHIUM_DECKS, copper: COPPER_DECKS };
+// Past editions of the Resources and Energy Quarterly the page holds, for a backtest: at a valuation date you set, the Forecast deck is
+// the edition in force on that day (REQ_RELEASED, below) where the page holds it, in the real US$ of its year, to its last forecast year
+// and then flat, as the current decks are. CC BY 4.0, Department of Industry, Science and Resources, Commonwealth of Australia.
+const REQ_VINTAGES = {
+  '2023-06': { real: 2023, note: 'Vol. 13, No. 2, data dated 23 Jun 2023',
+    spodumene: { sheet: 'Lithium', prices: { 2023: 4356.59, 2024: 2677.53, 2025: 2057.05 } },
+    gold: { sheet: 'Gold', prices: { 2023: 1905.63, 2024: 1796.96, 2025: 1698.24 } },
+    copper: { sheet: 'Copper', perT: { 2023: 8644.04, 2024: 8309.67, 2025: 8101.15 } } }
+};
+const DEFAULT_ISO = new Date(MODEL.valuationUTC).toISOString().slice(0, 10);   // the blank valuation date
+const monthText = (ym) => `${MONTHS_LONG[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;   // 2023-06: June 2023
+// The REQ edition in force on a day: the last one released on or before it; 'now' from the date of the page's own decks.
+function reqInForce(iso) {
+  if (!isoOk(iso)) return null; const t = isoDay(iso);
+  if (t >= isoDay(LITHIUM_DECKS.req.asOf)) return 'now';
+  let ed = null; for (const k of Object.keys(REQ_RELEASED).sort()) if (isoDay(REQ_RELEASED[k]) <= t) ed = k;
+  return ed;
+}
+function reqVintage(c, ed) {
+  const V = REQ_VINTAGES[ed]; const v = V && V[c]; if (!v) return null;
+  const P = v.perT ? Object.fromEntries(Object.entries(v.perT).map(([y, p]) => [y, lb(p)])) : v.prices;
+  const ys = Object.keys(P).map(Number).sort((a, b) => a - b); const y0 = ys[0]; const y1 = ys[ys.length - 1]; const fp = (p) => fmtPrice(p, c);
+  const perT = v.perT ? ` (LME, real ${V.real} US$: US$${numFixed(v.perT[y0], 0)}/t ${v.perT[y1] < v.perT[y0] ? 'falling' : 'rising'} to US$${numFixed(v.perT[y1], 0)}/t)` : ` (real ${V.real} US$)`;
+  return { ...DECKS[c].req, asOf: ed, released: REQ_RELEASED[ed], real: V.real, vintage: ed, prices: P, flat: P[y1],
+    desc: `REQ ${MONTHS[+ed.slice(5, 7) - 1]} ${ed.slice(0, 4)} real forecast: ${fp(P[y0])} (${y0}) ${P[y1] < P[y0] ? 'falling' : 'rising'} to ${fp(P[y1])} (${y1}), then flat`,
+    source: `Department of Industry, Science and Resources, Resources and Energy Quarterly, ${monthText(ed)} (${V.note}), forecast workbook, ${v.sheet} sheet${perT}; released ${dateText(isoDay(REQ_RELEASED[ed]))}, in force until the next edition; flat after ${y1} is an assumption`,
+    url: 'https://www.industry.gov.au/publications/resources-and-energy-quarterly', flag: 'sourced' };
+}
+// A deck in the money of the valuation date: the built-in decks are in real 2026 US$ (a vintage, in its own year's), restated with US CPI.
+function moneyDeck(dk, my) {
+  const f = restateFrom('USD', dk.real || 2026, my); if (Math.abs(f - 1) < 1e-12) return dk;
+  return { ...scaleDeck(dk, f), desc: `${dk.desc}; here ×${f.toFixed(3)} to ${moneyName(my)}`, moneyF: f };
+}
+// The built-in decks at a valuation date you set: the REQ edition in force then, if the page holds it, and every deck in the money of the
+// date. A blank date: the decks as they are.
+const DECKS_AT = new Map();
+function decksFor(c, iso) {
+  const set = asAtOk(iso) && iso !== DEFAULT_ISO; const ed = set ? reqInForce(iso) : 'now'; const my = set ? moneyYearOf(iso) : null;
+  const key = `${c}|${ed}|${my}`; if (DECKS_AT.has(key)) return DECKS_AT.get(key);
+  const v = ed && ed !== 'now' ? reqVintage(c, ed) : null;
+  const out = Object.fromEntries(Object.entries(DECKS[c]).map(([id, dk]) => [id, moneyDeck(id === 'req' && v ? v : dk, my)]));
+  DECKS_AT.set(key, out); return out;
+}
+const curAsAt = () => { const d = curDep(); return d ? d.asAt : null; };
 const UNITS = {
   gold: { u: 'oz', k: 'koz', price: 'US$/oz', product: 'payable gold', priceName: 'gold price', grade: 'g/t', containedName: 'gold in the mine plan', basis: '', perUnit: 'per ounce' },
   copper: { u: 'lb', k: 'Mlb', div: 1e6, pdp: 2, price: 'US$/lb', product: 'payable copper', priceName: 'copper price', grade: '% Cu', containedName: 'copper in the mine plan', basis: '', perUnit: 'per pound of payable copper' },
@@ -1509,13 +1553,15 @@ function runCore(asset, o) {
   return res;
 }
 
-// An owner stops mining when it stops paying. If the cash margin (EBITDA less sustaining capex) turns negative and the
-// price deck never recovers, the mine closes for good, which saves the sustaining capex too; if it recovers, a year whose
-// operating loss (EBITDA below zero) is more than the fixed costs a stopped mine still pays can be paused, its ore and its
-// sustaining capex moved to the end. Pausing defers the sustaining capex rather than saving it, so it does not count towards
-// the saving. A spell of such years is paused only if what it saves is more than the cost of starting again; a mine that must
-// run is never paused, though one whose margin never recovers still closes.
-// The owner takes whichever path is worth more, so the option never lowers value. o.flex === false turns it off.
+// An owner stops mining when it stops paying. Once the cash margin (EBITDA less sustaining capex) turns negative, the mine
+// can close for good at the start of any year that loses cash, which saves the sustaining capex too, and the owner closes in
+// whichever such year is worth most: a margin that pays again for a year or two before falling away for good does not keep it
+// mining at a loss. If the margin recovers, a year whose operating loss (EBITDA below zero) is more than the fixed costs a
+// stopped mine still pays can instead be paused, its ore and its sustaining capex moved to the end. Pausing defers the
+// sustaining capex rather than saving it, so it does not count towards the saving. A spell of such years is paused only if
+// what it saves is more than the cost of starting again. A mine that must run is never paused, and closes only once its
+// margin never recovers. The owner takes whichever path is worth most, so the option never lowers value.
+// o.flex === false turns it off.
 function runModel(asset, o) {
   const r0 = runCore(asset, o);
   if (o.flex === false || o.closeFrom != null || o.pause) return r0;
@@ -1536,16 +1582,14 @@ function runModel(asset, o) {
   const prod = r0.years.filter((y) => !y.release && y.ore > 0);
   const loss = prod.filter((y) => margin(y) < 0);
   if (!loss.length) return r0;
-  const t0 = loss[0].year;
-  if (!prod.some((y) => y.year > t0 && margin(y) > 0)) {
-    const r1 = runCore(asset, { ...o, closeFrom: t0 }); r1.flex = { closedFrom: t0, paused: [] };
-    return r1.npvAttr > r0.npvAttr ? r1 : r0;
+  const lastUp = prod.reduce((m, y) => (margin(y) > 0 ? y.year : m), -Infinity);   // the last year whose margin pays
+  let best = r0; const take = (r1, flex) => { if (r1.npvAttr > best.npvAttr) { r1.flex = flex; best = r1; } };
+  for (const y of loss) if (!asset.mustRun || y.year > lastUp) take(runCore(asset, { ...o, closeFrom: y.year }), { closedFrom: y.year, paused: [], recovers: y.year < lastUp });
+  if (!asset.mustRun && lastUp > loss[0].year) {   // the margin recovers: pausing the worst years may beat running on or closing
+    const pause = worthIt(loss.filter((y) => idle(y) < 0));   // pausing beats an operating loss bigger than the fixed costs and the restart
+    if (pause.size) take(runCore(asset, { ...o, pause }), { closedFrom: null, paused: [...pause] });
   }
-  if (asset.mustRun) return r0;
-  const pause = worthIt(loss.filter((y) => idle(y) < 0));   // pausing beats an operating loss bigger than the fixed costs and the restart
-  if (!pause.size) return r0;
-  const r1 = runCore(asset, { ...o, pause }); r1.flex = { closedFrom: null, paused: [...pause] };
-  return r1.npvAttr > r0.npvAttr ? r1 : r0;
+  return best;
 }
 
 function contingentByYear(t) {
@@ -1951,7 +1995,7 @@ function debtTest(res, plan) {
 }
 // The years a covenant breaks, as ranges: 2029–2031, 2034.
 const yearRuns = (ys) => { const out = []; for (const y of ys) { const l = out[out.length - 1]; if (l && y === l[1] + 1) l[1] = y; else out.push([y, y]); } return out.map(([a, b]) => (a === b ? `${yearLabel(a)}` : `${yearLabel(a)}–${yearLabel(b)}`)).join(', '); };
-const downsideDeck = (a) => DECKS[commodityOf(a)].downside || firstDeck(commodityOf(a));
+const downsideDeck = (a) => { const D = a.id === 'custom' ? decksFor(commodityOf(a), curAsAt()) : DECKS[commodityOf(a)]; return D.downside || Object.values(D)[0]; };
 const coverText = (x) => (x == null || !isFinite(x) ? '–' : `${x < 0 ? MINUS : ''}${numFixed(Math.abs(x), 2)}×`);
 // The debt test on the deck and the downside deck, both after risks.
 function debtCases(a, an) {
@@ -2109,7 +2153,11 @@ const myCP = () => CP[comOf(state.dep)];
 const UNIT_CONC = { spodumene: 'US$/t conc', gold: 'US$/oz', copper: 'US$/wmt conc' };
 const UNIT_SOLD = { spodumene: 'US$/t conc', gold: 'US$/oz', copper: 'US$/lb Cu' };
 const comOf = (d) => (d && TYPICALS[d.commodity] ? d.commodity : 'spodumene');   // the commodity a deposit produces
-const typicalIn = (c, k) => TYPICALS[c][k];
+// A typical value in the money of the valuation date: the medians are in November 2026 money, and at a date in 2020–2025 those in US$
+// come to that year's money with US CPI (base keeps the medians as compiled).
+const typicalAt = (c, k, f) => { const t = TYPICALS[c][k]; return t && f !== 1 && /^US\$/.test(t.unit) ? { ...t, median: t.median * f, low: t.low * f, high: t.high * f, base: t } : t; };
+const curDep = () => { try { return state.dep; } catch (e) { return null; } };   // none before the page's state exists
+const typicalIn = (c, k, d) => typicalAt(c, k, moneyF(d === undefined ? curDep() : d));
 const typical = (k) => typicalIn(comOf(state.dep), k);   // for the page: your project's commodity
 const countryRow = (name) => COUNTRY_RISK.find((r) => r[0] === name);
 
@@ -2261,7 +2309,7 @@ function liAssumptions() {
 // wi holds the what-if moves (percent or points), all zero for your inputs as entered, and wi.scale multiplies single
 // inputs for the sensitivity of each input. A blank input takes the typical value from the studies before it is scaled.
 function depositDerived(d, wi = {}) {
-  const c = comOf(d); const P = CP[c]; const typ = (k) => typicalIn(c, k);
+  const c = comOf(d); const P = CP[c]; const mf = moneyF(d); const typ = (k) => typicalAt(c, k, mf);   // typical values in the money of the valuation date
   const isLi = c === 'spodumene'; const isAu = c === 'gold'; const isCu = c === 'copper';
   const op = isOpD(d);   // in production: output from the valuation date, the initial capex already spent
   const missing = [];   // inputs with no typical value that you must enter
@@ -2316,7 +2364,7 @@ function depositDerived(d, wi = {}) {
   const perUnit = isCu ? 1 / (1 - moisture) / (concGrade / 100 * LB_PER_T * payability) : 1;
   const freight = isAu ? 0 : (d.freight != null ? d.freight : tv('ocean_freight', 'ocean freight')) * sc('freight');
   const legs = isAu ? [] : (d.legs || []).filter((l) => l && l.km > 0);
-  const legRate = (l) => l.rate != null ? lc(l.rate) : (l.mode === 'truck' ? typicalIn('spodumene', 'road_haul_per_t_km').median : 0);   // road haulage is not commodity-specific
+  const legRate = (l) => l.rate != null ? lc(l.rate) : (l.mode === 'truck' ? typicalAt('spodumene', 'road_haul_per_t_km', mf).median : 0);   // road haulage is not commodity-specific
   const missingRates = legs.filter((l) => l.rate == null && l.mode !== 'truck').map((l) => l.mode);
   const logisticsPerT = isAu ? refining * sc('logistics') : (sum(legs, (l) => l.km * legRate(l)) + lc(d.port || 0)) * sc('logistics');
   const oreHaulPerT = isLi && d.plantMode === 'existing' ? (d.oreHaulKm || 0) * (d.oreHaulRate != null ? lc(d.oreHaulRate) : typ('road_haul_per_t_km').median) : 0;
@@ -2384,7 +2432,7 @@ function depositDerived(d, wi = {}) {
   if (d.privateRoyalty) royalties = royalties.concat([{ name: 'Private royalty on the tenement', rate: d.privateRoyalty / 100, base: 'gross' }]);
   if (sc('royalty') !== 1) royalties = royalties.map((r) => ({ ...r, rate: r.rate * sc('royalty'), bands: r.bands && r.bands.map((b) => ({ ...b, rate: b.rate * sc('royalty') })) }));
   const realisation = isLi ? (d.realisation != null ? d.realisation : typ('realisation_discount_pct').median) / 100 * sc('realisation') : 0;   // lithium: price received below the SC6 benchmark
-  const corporateM = (d.corporate != null ? d.corporate : typicalIn('spodumene', 'corporate_overhead_usd_m').median) * sc('corporate');   // head office, US$M a year: not commodity-specific
+  const corporateM = (d.corporate != null ? d.corporate : typicalAt('spodumene', 'corporate_overhead_usd_m', mf).median) * sc('corporate');   // head office, US$M a year: not commodity-specific
   const wcDays = (d.wcDays != null ? d.wcDays : 30) * sc('wcDays');                                                                    // receivables, days of revenue (assumption)
   const invDays = (d.invDays != null ? d.invDays : wcDays > 0 ? 30 : 0) * sc('invDays');   // stores and product, days of site costs: the Tongon spreadsheet's 30
   const payDays = (d.payDays != null ? d.payDays : wcDays > 0 ? 45 : 0) * sc('payDays');   // suppliers, days of site costs: its 45
@@ -2393,7 +2441,7 @@ function depositDerived(d, wi = {}) {
   const tax = (d.tax != null ? d.tax / 100 : (juris.tax != null ? juris.tax : 0.30)) * sc('tax');
   const holidayYears = d.tax == null ? juris.taxHoliday || 0 : 0;   // a preset's income tax holiday, unless you enter the tax rate
   const miningTaxes = d.miningTax != null ? (d.miningTax > 0 ? [{ name: 'Mining tax on profit (your input)', rate: d.miningTax / 100 * sc('tax') }] : [])
-    : (juris.miningTaxes || []).map((m) => (m.kind === 'cl' ? { ...m, scale: sc('tax'), cuPrice: c === 'copper' ? null : firstDeck('copper').flat }   // Chile counts sales in tonnes of copper: other metals at the copper deck's price
+    : (juris.miningTaxes || []).map((m) => (m.kind === 'cl' ? { ...m, scale: sc('tax'), cuPrice: c === 'copper' ? null : Object.values(decksFor('copper', d.asAt))[0].flat }   // Chile counts sales in tonnes of copper: other metals at the copper deck's price
       : sc('tax') === 1 ? m : { ...m, rate: m.rate != null ? m.rate * sc('tax') : m.rate, segments: m.segments && m.segments.map((g) => ({ ...g, rate: g.rate * sc('tax') })), minPctRevenue: m.minPctRevenue && m.minPctRevenue * sc('tax') }));
   const carry = (d.freeCarry != null ? d.freeCarry / 100 : juris.carry || 0) * sc('carry');
   const closureM = (d.closure != null ? lc(d.closure) : tv('closure_usd_m', 'closure cost')) * sc('closure');
@@ -2409,7 +2457,7 @@ function depositDerived(d, wi = {}) {
   // Units sold per tonne of ore: tonnes of concentrate, payable ounces or payable pounds.
   const conc = sum(rows, (r) => r.ore * 1e6 * unitsPerTOre(c, r.grade, r.rec * 100, concGrade, payability));   // each year at its own grade and recovery
   const perYear = isLi ? rate * 1e6 * planGrade / 100 * (recovery / 100) / (concGrade / 100) : rate * 1e6 * unitsPerTOre(c, planGrade, recovery, concGrade, payability);
-  const priceSC6 = isLi ? (d.deckOverride && d.deckOverride.flat) || LITHIUM_DECKS[d.deck || 'req'].flat : NaN;   // lithium only: for the haulage share
+  const priceSC6 = isLi ? (d.deckOverride && d.deckOverride.flat) || (decksFor('spodumene', d.asAt)[d.deck || 'req'] || LITHIUM_DECKS.req).flat : NaN;   // lithium only: for the haulage share
   return { commodity: c, fxC, depletion, offtake, offtakeNeedsPrice: d.offtakeShare > 0 && !(d.offtakePrice > 0), route, juris, resMt, resGrade, infMt, planMt, planGrade, inferredShare, taylorLife, rate, life: rate > 0 ? planMt / rate : 0, strip, ug, miningPerTOre, miningOp: mOp, miningUg: mUg,
     mineOp: mOp * ox, mineUg: mUg * ox, hasSched: hasS, schedN: S.length, nameplate, stripIn, recIn, ugIn, flatGrade: flatGrade * gradeF,
     recovery, processing, ga, sustaining, freight, concGrade, payability, moisture, tc, rc, refining, perUnit, closureM, otherPerT, byproduct, logisticsPerT, oreHaulPerT, missingRates, capexTypical, capexM, capexRisky, hasCT, ctN: CT.length, devFixed, expCapex, sustYear, decision, build, firstProd, devCapex, rows, early, royalties, miningTaxes, tax, holidayYears, carry, realisation, corporateM, wcDays,
@@ -2761,13 +2809,14 @@ const CCY_SYM = { USD: 'US$', AUD: 'A$', CAD: 'C$', GBP: '£' };
 // into US$ at d.costFx, US$ per unit, today's rate above when blank. Prices, freight, refining and treatment charges and by-product credits stay in US$.
 const LOCAL_KEYS = ['miningOp', 'miningUg', 'processing', 'ga', 'port', 'oreHaulRate', 'capex', 'infraCapex', 'sustaining', 'closure', 'otherPerT', 'unitCostRep', 'restartM'];
 function localCcy(d) { return d && d.costCcy && d.costCcy !== 'USD' && CCY_SYM[d.costCcy] ? d.costCcy : null; }
-function costFxOf(d) { const c = localCcy(d); return !c ? 1 : d.costFx > 0 ? +d.costFx : FX_DEFAULT[c]; }
+function costFxOf(d) { const c = localCcy(d); return !c ? 1 : d.costFx > 0 ? +d.costFx : fxFor(c, d.asAt); }   // blank: the rate of the valuation date
 const costSym = (d) => CCY_SYM[localCcy(d) || 'USD'];
 const costMoney = (v, d) => { const c = localCcy(d); const t = money(v); return c ? t.replace('US$', CCY_SYM[c]) : t; };   // an amount in the cost currency
-// A loaded study becomes your own project, priced today: the owner-level costs the study left out return to their typical
-// values; costs from a study dated 2025 or earlier come to November 2026 prices with US CPI-U, as the typical values do; costs a study
-// states in A$ or C$ go back to that money at its own exchange rate (ex.fx, US$ per unit), are restated with US CPI-U as a stand-in for
-// a local index, and are turned into US$ at today's rate (costCcy, costFx)
+// A loaded study becomes your own project, priced at the valuation date: the owner-level costs the study left out return to their typical
+// values; its figures come to the money of the valuation date (moneyYearOf: November 2026 money for a blank date, that year's money for a
+// date in 2020–2025), its US$ figures with US CPI-U, as the typical values do; costs a study states in A$ or C$ go back to that money at
+// its own exchange rate (ex.fx, US$ per unit), are restated with Australian or Canadian CPI, and are turned into US$ at the rate of the
+// valuation date (costCcy, costFx)
 // (BLS annual averages to the November 2026 index, 336.040; 2025 averages its 11 published months); and ex.mine sets terms that have changed since the study
 // (Ewoyaa: Ghana's 2025 sliding royalty and the 13% free carry in the ratified lease, in place of the study's 5% and 10%).
 // The study's own money comes with its costs: its price deck, by-product credits, freight, and refining, treatment and selling charges, so its
@@ -2775,22 +2824,77 @@ const costMoney = (v, d) => { const c = localCcy(d); const t = money(v); return 
 const CPI_U = { 2020: 258.811, 2021: 270.970, 2022: 292.655, 2023: 304.702, 2024: 313.689, 2025: 321.943 };
 const CPI_TO = 336.040;   // November 2026, the latest index
 const cpiFactor = (year) => (CPI_U[year] ? CPI_TO / CPI_U[year] : 1);
+// Price indices from January 2019, for A$ and C$ costs and the money of a past valuation date (data/research/indices_fx_req_2026-12.json):
+// Australian CPI by quarter from the March quarter 2019: RBA table G1, series GCPIAG (all groups, original, from the ABS), September 2025 month = 100,
+// published 29 Oct 2026, to the September quarter 2026. Canadian CPI by month from January 2019: Statistics Canada table 18-10-0004-01, all-items,
+// not seasonally adjusted, 2002 = 100, released 14 Dec 2026, to November 2026.
+const AU_CPI_Q = [79.23, 79.7, 80.15, 80.7, 81.0, 79.44, 80.67, 81.4, 81.87, 82.47, 83.17, 84.23, 86.05, 87.59, 89.2, 90.85, 92.08, 92.87, 93.94, 94.53, 95.41, 96.41, 96.62, 96.81, 97.7, 98.43, 99.73, 100.32, 101.7, 102.31, 103.64];
+const CA_CPI_M = [133.6, 134.5, 135.4, 136.0, 136.6, 136.3, 137.0, 136.8, 136.2, 136.6, 136.4, 136.4, 136.8, 137.4, 136.6, 135.7, 136.1, 137.2, 137.2, 137.0, 136.9, 137.5, 137.7, 137.4, 138.2, 138.9, 139.6, 140.3, 141.0, 141.4, 142.3, 142.6, 142.9, 143.9, 144.2, 144.0, 145.3, 146.8, 148.9, 149.8, 151.9, 152.9, 153.1, 152.6, 152.7, 153.8, 154.0, 153.1, 153.9, 154.5, 155.3, 156.4, 157.0, 157.2, 158.1, 158.7, 158.5, 158.6, 158.8, 158.3, 158.3, 158.8, 159.8, 160.6, 161.5, 161.4, 162.1, 161.8, 161.1, 161.8, 161.8, 161.2, 161.3, 163.0, 163.5, 163.4, 164.3, 164.4, 164.9, 164.8, 164.9, 165.3, 165.4, 165.0, 165.0, 165.9, 167.4, 168.0, 169.6, 169.0, 169.9, 169.8, 170.0, 170.4, 169.3];
+// Exchange rates of a past date, from January 2019. A$: US$ per A$ at each month end, the WM/Reuters 4 pm Sydney fix on the last trading
+// day (RBA table F11, published 30 Nov 2026), to 2026-11-30. C$: C$ per US$, the average of each month (Bank of Canada series FXMUSDCAD), to November 2026.
+const FX_AUD_EOM = [['2019-01-31', 0.7268], ['2019-02-28', 0.7146], ['2019-03-29', 0.7087], ['2019-04-30', 0.7039], ['2019-05-31', 0.6916], ['2019-06-28', 0.7013], ['2019-07-31', 0.6894], ['2019-08-30', 0.6718], ['2019-09-30', 0.6749], ['2019-10-31', 0.6926], ['2019-11-29', 0.6777], ['2019-12-31', 0.7006], ['2020-01-31', 0.6724], ['2020-02-28', 0.6524], ['2020-03-31', 0.6175], ['2020-04-30', 0.6566], ['2020-05-29', 0.6659], ['2020-06-30', 0.6863], ['2020-07-31', 0.7213], ['2020-08-31', 0.7354], ['2020-09-30', 0.7108], ['2020-10-30', 0.7044], ['2020-11-30', 0.7393], ['2020-12-31', 0.7702], ['2021-01-29', 0.7645], ['2021-02-26', 0.7829], ['2021-03-31', 0.7602], ['2021-04-30', 0.7776], ['2021-05-31', 0.7725], ['2021-06-30', 0.7518], ['2021-07-30', 0.7381], ['2021-08-31', 0.7335], ['2021-09-30', 0.7206], ['2021-10-29', 0.7546], ['2021-11-30', 0.7144], ['2021-12-31', 0.7256], ['2022-01-31', 0.7011], ['2022-02-28', 0.7182], ['2022-03-31', 0.7482], ['2022-04-29', 0.7148], ['2022-05-31', 0.7187], ['2022-06-30', 0.6889], ['2022-07-29', 0.7007], ['2022-08-31', 0.6902], ['2022-09-30', 0.6502], ['2022-10-31', 0.642], ['2022-11-30', 0.6698], ['2022-12-30', 0.6775], ['2023-01-31', 0.7037], ['2023-02-28', 0.673], ['2023-03-31', 0.6712], ['2023-04-28', 0.661], ['2023-05-31', 0.6495], ['2023-06-30', 0.663], ['2023-07-31', 0.6682], ['2023-08-31', 0.6485], ['2023-09-29', 0.6458], ['2023-10-31', 0.6346], ['2023-11-30', 0.6648], ['2023-12-29', 0.684], ['2024-01-31', 0.6574], ['2024-02-29', 0.6519], ['2024-03-28', 0.6532], ['2024-04-30', 0.6525], ['2024-05-31', 0.6637], ['2024-06-28', 0.6624], ['2024-07-31', 0.6491], ['2024-08-30', 0.6806], ['2024-09-30', 0.6932], ['2024-10-31', 0.6569], ['2024-11-29', 0.6517], ['2024-12-31', 0.6217], ['2025-01-31', 0.6225], ['2025-02-28', 0.6214], ['2025-03-31', 0.628], ['2025-04-30', 0.6416], ['2025-05-30', 0.6436], ['2025-06-30', 0.655], ['2025-07-31', 0.6469], ['2025-08-29', 0.6538], ['2025-09-30', 0.6602], ['2025-10-31', 0.6551], ['2025-11-28', 0.6533], ['2025-12-31', 0.6693], ['2026-01-30', 0.7004], ['2026-02-27', 0.7126], ['2026-03-31', 0.6845], ['2026-04-30', 0.7113], ['2026-05-29', 0.7164], ['2026-06-30', 0.6869], ['2026-07-31', 0.703], ['2026-08-31', 0.7166], ['2026-09-30', 0.6977], ['2026-10-30', 0.704], ['2026-11-30', 0.6643]];
+const FX_CAD_M = [1.3301, 1.3206, 1.3368, 1.3378, 1.3459, 1.3287, 1.3101, 1.3277, 1.3241, 1.319, 1.3239, 1.3172, 1.3087, 1.3286, 1.3953, 1.4058, 1.397, 1.355, 1.3499, 1.3222, 1.3228, 1.3215, 1.3068, 1.2808, 1.2724, 1.2699, 1.2574, 1.2496, 1.2126, 1.2219, 1.2529, 1.2603, 1.2671, 1.2437, 1.257, 1.2794, 1.2616, 1.2716, 1.2658, 1.2628, 1.2852, 1.2814, 1.2942, 1.2922, 1.3319, 1.37, 1.3449, 1.3592, 1.3422, 1.345, 1.3682, 1.3485, 1.352, 1.3288, 1.3215, 1.3485, 1.3535, 1.3717, 1.3709, 1.3431, 1.3425, 1.3501, 1.3539, 1.3674, 1.367, 1.3707, 1.3712, 1.3652, 1.3546, 1.3755, 1.3975, 1.424, 1.439, 1.4301, 1.4359, 1.3988, 1.386, 1.3674, 1.3691, 1.3802, 1.3833, 1.3992, 1.4055, 1.3802, 1.3778, 1.3651, 1.3717, 1.3751, 1.3723, 1.404, 1.4107, 1.3898, 1.3962, 1.4135, 1.4203];
+// When each Resources and Energy Quarterly came out (the Department’s release dates): an edition is in force from its release to the next one.
+// June and September 2022 have no forecast workbook; no March 2026 edition is listed. The page’s own Sep 2026 decks count from their date.
+const REQ_RELEASED = {'2021-03': '2021-03-29', '2021-06': '2021-06-28', '2021-09': '2021-09-30', '2021-12': '2021-12-20', '2022-03': '2022-04-01', '2022-06': '2022-07-04', '2022-09': '2022-10-04', '2022-12': '2022-12-19', '2023-03': '2023-04-03', '2023-06': '2023-07-03', '2023-09': '2023-10-03', '2023-12': '2023-12-18', '2024-03': '2024-03-28', '2024-06': '2024-07-01', '2024-09': '2024-09-30', '2024-12': '2024-12-20', '2025-03': '2025-03-31', '2025-06': '2025-06-30', '2025-09': '2025-10-07', '2025-12': '2025-12-19', '2026-06': '2026-07-03'};
+const REQ_NO_WORKBOOK = ['2022-06', '2022-09'];
+// The money a valuation date values in. A date in 2020–2025, the years every index here covers, values in that year's money, each
+// index's average for the year (a REQ forecast's real prices are in the money of its year); a blank date, one from 2026 on, or one before
+// 2020, in November 2026 money, each index's latest (Australia's, the September quarter 2026). A study dated 2026 or later is in today's money.
+const MONEY_YEARS = [2020, 2025];
+const yearAvg = (arr, per, y) => { const i = (y - 2019) * per; if (!(i >= 0) || i + per > arr.length) return null; let t = 0; for (let k = i; k < i + per; k++) t += arr[k]; return t / per; };
+const PRICE_LEVEL = {
+  USD: { name: 'US CPI', year: (y) => CPI_U[y] || null, now: CPI_TO },
+  AUD: { name: 'Australian CPI', year: (y) => yearAvg(AU_CPI_Q, 4, y), now: AU_CPI_Q[AU_CPI_Q.length - 1] },
+  CAD: { name: 'Canadian CPI', year: (y) => yearAvg(CA_CPI_M, 12, y), now: CA_CPI_M[CA_CPI_M.length - 1] }
+};
+const isoOk = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(`${s}T00:00:00Z`));
+const moneyYearOf = (s) => { if (!isoOk(s)) return null; const y = +s.slice(0, 4); return y >= MONEY_YEARS[0] && y <= MONEY_YEARS[1] ? y : null; };
+const levelIn = (ccy, my) => { const L = PRICE_LEVEL[ccy] || PRICE_LEVEL.USD; return my ? L.year(my) : L.now; };
+const levelOf = (ccy, y) => { const L = PRICE_LEVEL[ccy] || PRICE_LEVEL.USD; return y >= 2026 ? L.now : L.year(y); };
+const restateFrom = (ccy, y, my) => { const a = levelIn(ccy, my); const b = levelOf(ccy, y); return a > 0 && b > 0 ? a / b : 1; };   // money of year y to the money my
+const moneyF = (d) => { const my = moneyYearOf(d && d.asAt); return my ? CPI_U[my] / CPI_TO : 1; };   // November 2026 US$ to the money of d's date
+const moneyName = (my) => (my ? `${my} money` : 'November 2026 money');
+// The exchange rate of a valuation date you set, from January 2019, all of it public by the date: A$ at the RBA's month-end fix on or
+// before the date; C$ at the Bank of Canada's average for the month before the date's month. From the date of today's rates on, and for £,
+// today's rate.
+const FX_DEFAULT_AT = { AUD: '2026-11-26', CAD: '2026-11-10', GBP: '2026-11-25' };
+function fxDated(ccy, iso) {
+  if (!isoOk(iso) || !FX_DEFAULT_AT[ccy] || iso >= FX_DEFAULT_AT[ccy]) return null;
+  if (ccy === 'AUD') {
+    let hit = null; for (const r of FX_AUD_EOM) { if (r[0] <= iso) hit = r; else break; }
+    return hit ? { fx: hit[1], text: `the RBA’s US$${hit[1]} of ${dateText(Date.parse(`${hit[0]}T00:00:00Z`))}`, at: hit[0] } : null;
+  }
+  if (ccy === 'CAD') {
+    const i = (+iso.slice(0, 4) - 2019) * 12 + +iso.slice(5, 7) - 2; const v = i >= 0 && i < FX_CAD_M.length ? FX_CAD_M[i] : null;
+    return v ? { fx: 1 / v, text: `the Bank of Canada’s ${MONTHS[i % 12]} ${2019 + Math.floor(i / 12)} average, US$${+(1 / v).toFixed(4)}`, at: `${2019 + Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}` } : null;
+  }
+  return null;
+}
+const fxFor = (ccy, iso) => { const x = fxDated(ccy, iso); return x ? x.fx : FX_DEFAULT[ccy]; };
 const COST_KEYS = ['miningOp', 'miningUg', 'processing', 'ga', 'port', 'oreHaulRate', 'capex', 'infraCapex', 'sustaining', 'closure', 'otherPerT'];
 // A study whose own build is among the build outcomes leaves it out of its Capex and schedule risk, so the project's own overrun or
 // delay does not set its own risk; tick it under Build outcomes to count it.
 const OWN_BUILD = { 'ex-kathleen': 'O01', 'ex-finniss': 'O02' };
 const MONEY_KEYS = ['freight', 'refining', 'tc', 'rc', 'byproduct'];   // the study's other money: charges and credits (until the rule of December 2026, left in the study's own money)
-const STUDY_RULE = 3;   // 2: a study's prices, credits and charges come to today's money with its costs; 3: its costs in A$ or C$ stay in that money
+const STUDY_RULE = 4;   // 2: a study's prices, credits and charges come to today's money with its costs; 3: its costs in A$ or C$ stay in that money; 4: those costs restated with Australian or Canadian CPI, and every figure in the money of the valuation date
 const toNow = (v, f) => (Math.abs(v * f) >= 10 ? +(v * f).toFixed(2) : +(v * f).toPrecision(4));
-// For the loaded-study notes: a study whose costs are in A$ or C$ keeps them in that money.
-function studyCcyNote(id) {
-  const ex = EXAMPLES.find((x) => x.id === id); if (!ex || !CCY_SYM[ex.ccy] || ex.ccy === 'USD' || !(ex.fx > 0)) return '';
-  return `, its costs in ${CCY_SYM[ex.ccy]} (from the study’s US$${+ex.fx.toFixed(4)}, restated with US CPI) at today’s US$${+FX_DEFAULT[ex.ccy].toFixed(4)}`;
+// For the loaded-study notes: the money a study's figures come to, the index for each, and the rate its A$ or C$ costs turn into US$ at.
+function studyMoneyNote(ex, d) {
+  if (!ex) return '';
+  const my = d ? moneyYearOf(d.asAt) : null; const f = restateFrom('USD', ex.year, my);
+  const lc = CCY_SYM[ex.ccy] && ex.ccy !== 'USD' && ex.fx > 0 && localCcy(d) === ex.ccy ? ex.ccy : null;
+  if (!lc) return Math.abs(f - 1) < 5e-4 ? '' : `its ${ex.year} costs, prices and credits in ${moneyName(my)} (×${f.toFixed(3)}, US CPI)`;
+  const g = restateFrom(lc, ex.year, my); const x = fxDated(lc, d && d.asAt);
+  const rate = d && d.costFx > 0 ? `your US$${+(+d.costFx).toFixed(4)}` : x ? x.text : `today’s US$${+FX_DEFAULT[lc].toFixed(4)}`;
+  return `its ${ex.year} figures in ${moneyName(my)}: costs in ${CCY_SYM[lc]} (from the study’s US$${+ex.fx.toFixed(4)}) ×${g.toFixed(3)} with ${(PRICE_LEVEL[lc] || PRICE_LEVEL.USD).name}, prices and credits ×${f.toFixed(3)} with US CPI, the costs at ${rate}`;
 }
-function toMyDeposit(ex, name, usd = false) {
-  const d = JSON.parse(JSON.stringify(ex.d)); const f = cpiFactor(ex.year);
-  const lc = !usd && ex.ccy !== 'USD' && CCY_SYM[ex.ccy] && ex.fx > 0 ? ex.ccy : null; const g = lc ? f / ex.fx : f;   // costs in A$ or C$: back to that money at the study's rate, then restated
-  if (g !== 1) {
+// rule 3, for a project saved before local CPI: A$ and C$ costs restated with US CPI, and everything in November 2026 money.
+function toMyDeposit(ex, name, usd = false, asAt = null, rule = STUDY_RULE) {
+  const d = JSON.parse(JSON.stringify(ex.d)); const my = rule >= 4 ? moneyYearOf(asAt) : null; const f = restateFrom('USD', ex.year, my);
+  const lc = !usd && ex.ccy !== 'USD' && CCY_SYM[ex.ccy] && ex.fx > 0 ? ex.ccy : null;
+  const g = lc ? (rule >= 4 ? restateFrom(lc, ex.year, my) : f) / ex.fx : f;   // costs in A$ or C$: back to that money at the study's rate, then restated with that country's CPI
+  if (g !== 1 || f !== 1) {
     for (const k of COST_KEYS) if (d[k] != null) d[k] = +(d[k] * g).toFixed(2);
     for (const k of MONEY_KEYS) if (d[k] != null) d[k] = toNow(d[k], f);
     for (const l of d.legs || []) if (l.rate != null) l.rate = +(l.rate * g).toFixed(4);
@@ -2798,7 +2902,7 @@ function toMyDeposit(ex, name, usd = false) {
   if (lc) { d.costCcy = lc; d.costFx = null; }
   const sd = ex.d.deckOverride;   // the study's own prices, in today's money, kept as a deck you can pick
   const pr = (p) => +(p * f).toPrecision(5);
-  const desc = sd && f !== 1 ? `${sd.desc || 'Study deck'}, in ${ex.year} money; here ×${f.toFixed(3)} to November 2026 money` : (sd && sd.desc) || '';
+  const desc = sd && f !== 1 ? `${sd.desc || 'Study deck'}, in ${ex.year} money; here ×${f.toFixed(3)} to ${moneyName(my)}` : (sd && sd.desc) || '';
   return { ...d, ...(ex.mine || {}), ...(ex.company || {}), name, deckOverride: null, corporate: null, wcDays: null, realisation: null, capexStudy: d.capex,
     studyDeck: sd && sd.flat > 0 ? { flat: pr(sd.flat), byProdYear: sd.byProdYear ? sd.byProdYear.map(pr) : null, desc, source: sd.source || '' } : null, studyNpv: ex.study ? +(ex.study.npv / 1e6).toFixed(1) : null, stage: ex.stage || 'fs',
     buildsOut: OWN_BUILD[ex.id] ? [OWN_BUILD[ex.id]] : d.buildsOut || null };
@@ -2818,9 +2922,9 @@ const STUDY_PAGES = {
   'ex-copperwood': { capex: '446', recovery: '443', miningUg: '430', processing: '430', ga: '430', royalty: '448, 450', tax: '449', sustaining: '446, 443', closure: '447', byproduct: '448', planMt: '443', planGrade: '443', rate: '443' }
 };
 // A study loaded as your project keeps a copy of itself as loaded, so the page can show what you changed and put any of it back.
-function withStudy(ex, name, usd = false) {
-  const d = toMyDeposit(ex, name, usd);
-  d.loaded = { id: ex.id, label: ex.study ? ex.study.label : name, year: ex.year, rule: STUDY_RULE, d: JSON.parse(JSON.stringify(d)) };
+function withStudy(ex, name, usd = false, asAt = null, rule = STUDY_RULE) {
+  const d = toMyDeposit(ex, name, usd, asAt, rule);
+  d.loaded = { id: ex.id, label: ex.study ? ex.study.label : name, year: ex.year, rule, money: rule >= 4 ? moneyYearOf(asAt) : null, d: JSON.parse(JSON.stringify(d)) };
   return d;
 }
 // A project saved under the earlier rule: an input still at the study's own figure in the study's money takes that figure in today's
@@ -2831,6 +2935,7 @@ function studyOf(d) {
 }
 function restateOld(d) {
   const ex = studyOf(d); if (!ex) return;
+  if (d.loaded && d.loaded.rule === 3 && d.loaded.d && typeof d.loaded.d === 'object') { rebaseFrom(d, ex, d.loaded.d); return; }   // saved before local CPI
   const w = withStudy(ex, d.name); const raw = { ...ex.d, ...(ex.mine || {}), ...(ex.company || {}) };
   for (const k of MONEY_KEYS) if (typeof d[k] === 'number' && typeof raw[k] === 'number' && Math.abs(d[k] - raw[k]) < 1e-9) d[k] = w[k];
   if (d.buildsOut == null && w.buildsOut) d.buildsOut = w.buildsOut;   // its own build out of its sample, as a study loads now
@@ -2844,7 +2949,22 @@ function restateOld(d) {
   }
   d.loaded = w.loaded;
 }
-function refreshStudy(d) { if (d && !(d.loaded && d.loaded.rule === STUDY_RULE)) restateOld(d); }
+// The study's figures move to the current rule and to the money of the valuation date: an input still at the study's figure as loaded
+// takes the study's figure in the new money; an input you changed stays as you set it. The study's deck and its copy as loaded come from the page again.
+function rebaseFrom(d, ex, prev) {
+  const w = withStudy(ex, d.name, !prev.costCcy, d.asAt); const same = (a, b) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) < 1e-9;
+  const keep = (d.costCcy || null) === (prev.costCcy || null);   // costs still in the currency they were loaded in
+  for (const k of [...(keep ? LOCAL_KEYS : []), ...MONEY_KEYS]) if (same(d[k], prev[k]) && typeof w[k] === 'number') d[k] = w[k];
+  if (keep) (d.legs || []).forEach((l, i) => { const p = prev.legs && prev.legs[i]; const n = w.legs && w.legs[i]; if (l && p && n && same(l.rate, p.rate) && typeof n.rate === 'number') l.rate = n.rate; });
+  if (hasOwn(d, 'studyDeck')) d.studyDeck = w.studyDeck;
+  if (hasOwn(d, 'capexStudy')) d.capexStudy = w.capexStudy;
+  d.loaded = w.loaded;
+}
+function rebaseStudy(d) {
+  const L = d && d.loaded; if (!L || !L.d || typeof L.d !== 'object' || L.rule !== STUDY_RULE || (L.money ?? null) === moneyYearOf(d.asAt)) return;
+  const ex = studyOf(d); if (ex) rebaseFrom(d, ex, L.d);
+}
+function refreshStudy(d) { if (!d) return; if (!(d.loaded && d.loaded.rule === STUDY_RULE)) restateOld(d); rebaseStudy(d); }
 // A project saved before the page kept its study: if it still has a study's name and commodity, that study is the one.
 function attachStudy(d) {
   if (!d || d.loaded) return;
@@ -2966,8 +3086,14 @@ const deckDated = (dk) => { const g = deckAge(dk); return `${deckName(dk)}${g ? 
 function deckWarnText(dk, g = deckAge(dk)) {
   if (!g || !g.flag) return '';
   const when = `${g.date}${dk.asOfNote ? `, ${dk.asOfNote}` : ''}`;
-  if (g.hindsight) return `The ${deckName(dk)} is dated ${when}, after the valuation date of ${asAtText()}: it knows prices that were not yet public. For a backtest, type the prices of the day as your own deck.`;
+  if (g.hindsight) return `The ${deckName(dk)} is dated ${when}, after the valuation date of ${asAtText()}: it knows prices that were not yet public.${dk.id === 'req' ? reqMissText() : ''} For a backtest, type the prices of the day as your own deck.`;
   return `The ${deckName(dk)} is dated ${when}: ${ageText(g.days)} old ${g.set ? `at the valuation date of ${asAtText()}` : `today, ${dateText(g.ref)}`}, past the ${g.lim} days a ${dk.kind} deck is kept. ${dk.kind === 'spot' ? 'Spot will have moved since' : 'A newer forecast may be out'}: type today’s prices as your own deck to use them.`;
+}
+// The REQ in force at the valuation date, when the page does not hold it.
+function reqMissText() {
+  const iso = curAsAt(); const ed = reqInForce(iso); if (ed === 'now') return '';
+  if (!ed) return ` The page lists the Resources and Energy Quarterly from the ${monthText(Object.keys(REQ_RELEASED).sort()[0])} edition on.`;
+  return ` The Resources and Energy Quarterly in force then was the ${monthText(ed)} edition, released ${dateText(isoDay(REQ_RELEASED[ed]))}, which the page does not hold${REQ_NO_WORKBOOK.includes(ed) ? ': it has no forecast workbook' : ''}.`;
 }
 // The deck's line in the exports: its description and date, and a warning if it has one.
 const deckDescDated = (dk) => { const g = deckAge(dk); return g ? `${dk.desc}; prices as at ${g.date}${g.hindsight ? ', after the valuation date' : g.stale ? `, ${ageText(g.days)} old (stale)` : ''}` : dk.desc; };
@@ -2987,13 +3113,13 @@ function yourDeck(c) {
     source: String((m && m.src) || 'Your own prices'), url: '', flag: 'yours' };
 }
 // A deck by its id: the study's own, yours (your project only) or a built-in one; an id no longer offered falls back to the first.
-const deckRaw = (a, id) => { const c = commodityOf(a);
-  return (id === 'studydeck' ? a.deckOverride : id === 'mydeck' ? (a.id === 'custom' ? yourDeck(c) : null) : DECKS[c][id]) || firstDeck(c); };
+const deckRaw = (a, id) => { const c = commodityOf(a); const D = a.id === 'custom' ? decksFor(c, curAsAt()) : DECKS[c];   // your project: the decks of its date
+  return (id === 'studydeck' ? a.deckOverride : id === 'mydeck' ? (a.id === 'custom' ? yourDeck(c) : null) : D[id]) || Object.values(D)[0]; };
 const baseDeckFor = (a) => deckForModel(a, withLongTerm(deckRaw(a, state.deckBy[keyFor(a)]), state.lt[keyFor(a)]));
 // A deposit loaded from a study keeps that study's prices: a deck to set beside the market's, to see how far the price alone moves the value.
 const studyDeckOk = (s) => !!(s && isFinite(s.flat) && s.flat > 0 && (s.byProdYear == null || (Array.isArray(s.byProdYear) && s.byProdYear.every((x) => isFinite(x) && x > 0))));
 const myDecks = () => { const c = comOf(state.dep); const s = state.dep.studyDeck; const yd = yourDeck(c);
-  return { ...DECKS[c], ...(studyDeckOk(s) ? { studydeck: { id: 'studydeck', label: 'Your study', prices: {}, flat: s.flat, byProdYear: s.byProdYear || undefined, desc: String(s.desc || `${fmtPrice(s.flat, c)} flat`), source: String(s.source || 'the study'), flag: 'sourced' } } : {}),
+  return { ...decksFor(c, state.dep.asAt), ...(studyDeckOk(s) ? { studydeck: { id: 'studydeck', label: 'Your study', prices: {}, flat: s.flat, byProdYear: s.byProdYear || undefined, desc: String(s.desc || `${fmtPrice(s.flat, c)} flat`), source: String(s.source || 'the study'), flag: 'sourced' } } : {}),
     ...(yd ? { mydeck: yd } : {}) }; };
 const myDeck = () => myDecks()[state.deckBy.custom] || Object.values(myDecks())[0];
 const deckName = (dk) => (dk.id === 'mydeck' ? dk.label : `${dk.label} deck`);   // "Forecast deck", but "Your deck"
@@ -3098,7 +3224,7 @@ function info(id, html, label) {
 }
 
 /* ---------- Inputs: seven folding groups ---------- */
-const T = (k) => (d) => typicalIn(comOf(d), k);
+const T = (k) => (d) => typicalIn(comOf(d), k, d);
 // What the market pays, from public data (data/market_multiples.json): listed developers' EV ÷ attributable study NPV,
 // and prices paid in acquisitions per unit of resource. null until the data is in.
 // What the market pays (data/market_multiples.json). Values came through web-search results in Nov 2026 and were not
@@ -3178,15 +3304,15 @@ const F = {
   miningOp: { label: 'Open-pit cost', unit: 'US$/t moved', type: 'num', typical: T('mining_cost_op_per_t_material'), show: (d) => d.method !== 'ug', help: 'Per tonne of ore and waste moved.' },
   miningUg: { label: 'Underground cost', unit: 'US$/t ore', type: 'num', typical: T('mining_cost_ug_per_t_ore'), show: (d) => d.method !== 'op' },
   route: { label: 'Process route', type: 'sel', opts: (d) => CP[comOf(d)].routes, help: 'For lithium, whole-ore flotation has no benchmarks of its own here: its typical recovery and processing cost are those of the DMS + flotation plants, so enter the study’s figures.' },
-  recovery: { label: 'Recovery', unit: '%', type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].recKey[routeOf(d)]), help: 'Share of the metal in the ore that ends up in the product sold. Blank cells in a year-by-year plan use it.' },
+  recovery: { label: 'Recovery', unit: '%', type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].recKey[routeOf(d)], d), help: 'Share of the metal in the ore that ends up in the product sold. Blank cells in a year-by-year plan use it.' },
   concGrade: { label: 'Concentrate grade', unit: '% Li₂O', type: 'num', show: isLiD, help: 'The Li₂O grade of the concentrate you sell: 6 for SC6, or the grade your offtakes name, such as 5.2. It is priced pro rata to SC6 (the SC6 price × grade ÷ 6), before the discount to benchmark. Blank: 6.' },
   concGradeCu: { label: 'Concentrate grade', unit: '% Cu', type: 'num', typical: T('conc_grade_cu_pct'), show: isCuD },
-  payability: { label: 'Payability', unit: '%', type: 'num', typical: (d) => typicalIn(comOf(d), isAuD(d) ? 'payability_pct' : 'payability_cu_pct'), show: (d) => !isLiD(d), help: 'Share of the metal the buyer or refiner pays for.' },
+  payability: { label: 'Payability', unit: '%', type: 'num', typical: (d) => typicalIn(comOf(d), isAuD(d) ? 'payability_pct' : 'payability_cu_pct', d), show: (d) => !isLiD(d), help: 'Share of the metal the buyer or refiner pays for.' },
   moisture: { label: 'Concentrate moisture', unit: '%', type: 'num', typical: T('moisture_pct'), show: isCuD, help: 'Freight is charged on wet tonnes.' },
   tc: { label: 'Treatment charge', unit: 'US$/dmt', type: 'num', typical: T('tc_per_dmt'), show: isCuD, help: 'Smelter charge per dry tonne of concentrate.' },
   rc: { label: 'Refining charge', unit: 'US$/lb', type: 'num', typical: T('rc_per_lb'), show: isCuD, help: 'Per pound of payable copper.' },
   refining: { label: 'Refining, transport and selling', unit: 'US$/oz', type: 'num', typical: T('refining_per_oz'), show: isAuD, help: 'Every cost of selling the gold, per ounce: refining, transport and insurance of the doré, and any marketing or other selling costs.' },
-  processing: { label: 'Processing cost', unit: 'US$/t ore', type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].procKey[routeOf(d)]) },
+  processing: { label: 'Processing cost', unit: 'US$/t ore', type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].procKey[routeOf(d)], d) },
   ga: { label: 'Site G&A', unit: 'US$/t ore', type: 'num', typical: T('site_ga_per_t_ore'), help: 'Use 0 if the processing cost includes it.' },
   byproduct: { label: 'By-product credit', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', help: 'Credits for other metals sold, per unit of the main product. Lithium example: tantalite at Rose, about US$66 per tonne of concentrate.' },
   unitCostRep: { label: 'Reported unit cost', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', show: isOpD, help: 'For a mine in production: the cash cost it reports per unit sold, in today’s money and the cost currency (Costs in, under Price and rate). The site costs (mining, processing, site G&A) are scaled so the first year of the model costs this, with haulage to the point of sale as entered (lithium: FOB; gold: with refining; copper: C1, with sea freight and treatment and refining charges). Before royalties, sustaining capex and head office. Net of by-products it can be below zero, as for many copper mines with a large gold credit. Blank: the costs as entered.' },
@@ -3210,16 +3336,16 @@ const F = {
   capex: { label: 'Initial capex', unit: 'US$M', type: 'num', show: (d) => !hasCapexD(d) && !isOpD(d) },
   firstProdIn: { label: 'First production', unit: 'yrs from now', type: 'num', step: 0.25, show: (d) => hasCapexD(d) && !isOpD(d), help: 'Years from the valuation date to the first production, in quarters: 0 starts at once, 0.75 nine months on. Blank: the start of the year after the last development spend. The ramp-up and the plan run from here.' },
   taxBaseM: { label: 'Opening tax base', unit: 'US$M', type: 'num', help: 'Capital already spent and not yet deducted for tax at the valuation date, such as the construction to date: its tax written-down value. It is deducted with new capex as the ore is mined. Spending before the valuation date is sunk, so it is not in capex.' },
-  sustaining: { label: 'Sustaining capex', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].sustKey) },
+  sustaining: { label: 'Sustaining capex', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].sustKey, d) },
   closure: { label: 'Closure', unit: 'US$M', type: 'num', typical: T('closure_usd_m') },
-  corporate: { label: 'Head office', unit: 'US$M/yr', type: 'num', typical: () => typicalIn('spodumene', 'corporate_overhead_usd_m'), help: 'The company’s overhead, from the valuation date until the mine stops. It is valued in the bridge from project NPV to equity value, not in the project NPV, and counts in AISC. Use 0 if an existing company would run the mine.' },
+  corporate: { label: 'Head office', unit: 'US$M/yr', type: 'num', typical: (d) => typicalIn('spodumene', 'corporate_overhead_usd_m', d), help: 'The company’s overhead, from the valuation date until the mine stops. It is valued in the bridge from project NPV to equity value, not in the project NPV, and counts in AISC. Use 0 if an existing company would run the mine.' },
   wcDays: { label: 'Receivables', unit: 'days', type: 'num', help: 'Days of revenue until buyers pay. Blank: 30. Use 0 for none.' },
   invDays: { label: 'Inventory', unit: 'days', type: 'num', help: 'Days of site costs held as stores and product on hand. Blank: 30, or 0 when receivables are 0.' },
   payDays: { label: 'Payables', unit: 'days', type: 'num', help: 'Days of site costs until the mine pays its suppliers. Blank: 45, or 0 when receivables are 0.' },
-  mustRun: { label: 'Must run through loss years', type: 'bool', help: 'No (blank): a year whose operating loss would be more than the 40% of site costs a stopped mine still pays is paused if prices recover later, and its ore and scheduled sustaining capex move to the end of the mine life. Yes: the mine runs through losses, as contracts, an offtake or the licence may require. Either way a mine whose margin never recovers on the deck closes for good.' },
+  mustRun: { label: 'Must run through loss years', type: 'bool', help: 'No (blank): the mine can stop when it loses cash. It closes for good in a year that loses cash if that is worth more than running on, even where a later year would pay again; or, if prices recover, a year whose operating loss would be more than the 40% of site costs a stopped mine still pays is paused, and its ore and scheduled sustaining capex move to the end of the mine life. Yes: the mine runs through losses, as contracts, an offtake or the licence may require, and closes for good only once its margin never recovers on the deck.' },
   restartM: { label: 'Restart cost', unit: 'US$M', type: 'num', show: (d) => !d.mustRun, help: 'Paid in the year a paused mine starts again, or starts at all if its first year is paused: recommissioning, re-hiring and rebuilding stocks. A spell of loss years is paused only if what it saves beyond the fixed costs is more than this. Blank: 0, an assumption. Restarts vary widely: Core Lithium’s 2025 restart study for Finniss puts pre-production capital at A$175–200M (p4), but that includes a new underground mine.' },
   rampFixed: { label: 'Fixed costs in ramp-up', unit: '%', type: 'num', help: 'The share of site costs that stays the same however much ore goes through. In each ramp-up year (the first years below 95% of the rate the plan then reaches, at most three) it is charged on that rate’s tonnes, and the rest on the tonnes mined. Blank: 0, so every site cost moves with the tonnes. For comparison, the model keeps 40% of site costs through a stoppage.' },
-  asAt: { label: 'Valuation date', type: 'date', help: 'Cash flows are discounted to this date and the model’s years run from it, each labelled by the year it ends in. Blank: 1 January 2027. Each model year takes a deck’s prices for the calendar days it covers, so a later date moves the price into each year; your own deck is already a price a year from this date. The Capex and schedule risk counts only the builds whose outcomes were public by the date. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026: a date before a deck was published gives it hindsight.' },
+  asAt: { label: 'Valuation date', type: 'date', help: 'Cash flows are discounted to this date and the model’s years run from it, each labelled by the year it ends in. Blank: 1 January 2027. Each model year takes a deck’s prices for the calendar days it covers, so a later date moves the price into each year; your own deck is already a price a year from this date. A date in 2020–2025 values in that year’s money: a loaded study’s figures and the typical costs are restated to it (A$ costs with Australian CPI, C$ with Canadian CPI, the rest with US CPI), the built-in decks too, and costs and the share price turn into US$ at the rate of the date. The Forecast deck is the Resources and Energy Quarterly in force on the date where the page holds it (June 2023, in force 3 Jul to 2 Oct 2023); any other deck dated after the date knows prices that were not yet public. The Capex and schedule risk counts only the builds whose outcomes were public by the date. Country premiums and tax rates are as at 2026.' },
   decisionYears: { label: 'Years to construction', unit: 'yrs', type: 'num', step: 1, show: (d) => !hasCapexD(d) && !isOpD(d), help: 'Whole years from the valuation date until construction starts. To start within a year, enter capex by year and set the first production in quarters.' },
   buildYears: { label: 'Build time', type: 'sel', opts: OPT.build, num: true, show: (d) => !hasCapexD(d) && !isOpD(d) },
   ramp: { label: 'Ramp-up', type: 'sel', opts: (d) => (hasSchedD(d) ? [['study', 'As in the year-by-year plan'], OPT.ramp[1]] : OPT.ramp) },
@@ -3229,9 +3355,9 @@ const F = {
   rateIn: { label: 'Discount rate', unit: '% real', type: 'rate', help: 'Before country risk; the Political risk adds the country premium. Industry norm: 8% real for base metals and lithium, 5% for gold (KPMG, 2014, cited in What Drives Mining Project Value); the lithium studies’ median is 8%. Changing the commodity resets it to the norm.' },
   ownership: { label: 'Ownership', unit: '%', type: 'pct' },
   costCcy: { label: 'Costs in', type: 'sel', opts: OPT.ccy, help: 'The currency the site costs, capital, closure and other costs are entered in, as the study states them: A$ for an Australian mine, C$ for a Canadian one. They are turned into US$ at the exchange rate below, so a weaker currency lowers them in US$; the exchange rate is in the sensitivities. Prices, sea freight, refining and treatment charges and by-product credits stay in US$. A study example in A$ or C$ loads in that money. Changing this does not convert figures already entered.' },
-  costFx: { label: 'Exchange rate for costs', unit: (d) => `US$ per ${costSym(d)}1`, type: 'num', show: (d) => !!localCcy(d), help: 'US$ per unit of the cost currency. Blank: today’s rate, A$ at the RBA rate of 26 Nov 2026, C$ at the Bank of Canada rate of 10 Nov 2026, £ at the market rate of 25 Nov 2026. For an earlier valuation date, enter the rate of that date.' },
+  costFx: { label: 'Exchange rate for costs', unit: (d) => `US$ per ${costSym(d)}1`, type: 'num', show: (d) => !!localCcy(d), help: 'US$ per unit of the cost currency. Blank: the rate of the valuation date, A$ at the RBA’s month-end rate on or before it and C$ at the Bank of Canada’s average for the month before, from 2019; for a blank or later date, today’s rate: A$ at the RBA rate of 26 Nov 2026, C$ at the Bank of Canada rate of 10 Nov 2026, £ at the market rate of 25 Nov 2026.' },
   dealCcy: { label: 'Currency', type: 'sel', opts: OPT.ccy, help: 'For the share price, cash, debt and other assets below.' },
-  dealFx: { label: 'Exchange rate', unit: 'US$ per unit', type: 'num', show: (d) => (d.dealCcy || 'USD') !== 'USD', help: 'Blank: A$ at the RBA rate of 26 Nov 2026, C$ at the Bank of Canada rate of 10 Nov 2026, £ at the market rate of 25 Nov 2026.' },
+  dealFx: { label: 'Exchange rate', unit: 'US$ per unit', type: 'num', show: (d) => (d.dealCcy || 'USD') !== 'USD', help: 'Blank: the rate of the valuation date, as for costs (A$ at the RBA’s month-end rate, C$ at the Bank of Canada’s average for the month before); for a blank or later date, A$ at the RBA rate of 26 Nov 2026, C$ at the Bank of Canada rate of 10 Nov 2026, £ at the market rate of 25 Nov 2026.' },
   sharePrice: { label: 'Share price', unit: 'per share', type: 'num', help: 'With shares outstanding, gives market cap, price ÷ NAV and value a share.' },
   sharesM: { label: 'Shares outstanding', unit: 'M', type: 'num', help: 'Fully diluted: add options and convertibles that are in the money.' },
   cashM: { label: 'Cash', unit: 'M', type: 'num', help: 'Latest reported, in the currency above.' },
@@ -3303,7 +3429,7 @@ function blankValue(key, d, D, t) {
   if (t) return num1(t.median, dpFor(t.median));
   const J = jurisOf(d.juris, comOf(d));
   const m = { capex: Math.round(D.capexTypical / costFxOf(d)), costFx: num1(costFxOf(d), 4), rate: num1(D.rate), planMt: num1(D.planMt, 1), planGrade: num1(D.planGrade), inferredShare: num1(D.inferredShare * 100, 0), ugShare: 30,
-    dealFx: num1(FX_DEFAULT[CCY_SYM[d.dealCcy] ? d.dealCcy : 'USD'], 4), concGrade: 6, freight: '', studyNpv: '',
+    dealFx: num1(fxFor(CCY_SYM[d.dealCcy] ? d.dealCcy : 'USD', d.asAt), 4), concGrade: 6, freight: '', studyNpv: '',
     miningTax: (J.miningTaxes || []).length ? (J.miningTaxes[0].rate != null ? num1(J.miningTaxes[0].rate * 100, 1) : 'preset') : 0, fundDebtPct: FUND_DEBT, raiseDiscPct: RAISE_DISC, sharePrice: '', sharesM: '', offtakeShare: 0, offtakeYears: OFFTAKE_YEARS, offtakePrice: 'enter', offtakeCap: '', partnerM: 0, partnerPremium: 0, debtRate: DEBT_RATE, debtYears: DEBT_YEARS, dscrMin: DSCR_MIN,
     decisionYears: D.decision, firstProdIn: D.build, taxBaseM: 0, wcDays: 30, invDays: num1(D.invDays, 0), payDays: num1(D.payDays, 0), rampFixed: 0, restartM: 0, unitCostRep: '', royalty: num1(sum(J.royalties || [], (r) => r.rate) * 100, 2), tax: num1(D.tax * 100, 1), freeCarry: num1((J.carry || 0) * 100, 0) };
   return key in m ? m[key] : 0;
@@ -3353,13 +3479,26 @@ function fieldRow(key, d, D) {
   if (key === 'LEGS') return legsRow(d, D);
   const f = F[key]; if (!f || (f.show && !f.show(d))) return '';
   const { control, unit, t, v } = fieldControl(key, d, D);
-  const note = key === 'rampFixed' ? rampNote() : key === 'unitCostRep' ? unitCostNote() : key === 'deck' ? deckNote() : key === 'asAt' && asAtSet() ? `<p class="c-warn c-f-note">Years now run to ${esc(yearEndText())}, the first ${yearLabel(MODEL.firstYear)}. The built-in decks, exchange rates, country premiums and typical costs are as at late 2026: ${state.deckBy.custom === 'mydeck' ? 'your deck is in use; enter' : 'use your own deck below, and enter'} the study’s costs and the exchange rate of the day. Capex and schedule risk counts the ${buildQ().r.n} build${buildQ().r.n === 1 ? '' : 's'} with a final cost public by then.</p>` : '';
+  const note = key === 'rampFixed' ? rampNote() : key === 'unitCostRep' ? unitCostNote() : key === 'deck' ? deckNote() : key === 'asAt' && asAtSet() ? asAtNote() : '';
   return `<div class="c-f" id="row-${key}"><div class="c-fl"><label for="dep-${key}">${esc(f.label)}</label>${fieldInfo(key, f, d, t, v)}</div><div class="c-in">${control}${unit}</div>${note}</div>`;
 }
 
+// What a valuation date you set changes: the years, the money, the exchange rate, the REQ edition and the builds counted.
+function asAtNote() {
+  const d = state.dep; const iso = d.asAt; const my = moneyYearOf(iso); const n = buildQ().r.n; const lc = localCcy(d); const ed = reqInForce(iso);
+  const held = ed && ed !== 'now' && !!(REQ_VINTAGES[ed] && REQ_VINTAGES[ed][comOf(d)]); const early = isoDay(iso) < Date.UTC(MONEY_YEARS[0], 0, 1);
+  const money = my ? `Values are in ${my} money: the study’s figures and the typical costs are restated to it${lc ? `, its ${CCY_SYM[lc]} costs with ${(PRICE_LEVEL[lc] || PRICE_LEVEL.USD).name}` : ''}, and the built-in decks with US CPI.`
+    : early ? `The page’s price indices start in ${MONEY_YEARS[0]}: values stay in November 2026 money.` : 'Values are in November 2026 money.';
+  const x = lc && !(d.costFx > 0) ? fxDated(lc, iso) : null; const fxLate = lc && FX_DEFAULT_AT[lc] && iso >= FX_DEFAULT_AT[lc];
+  const fx = !lc || d.costFx > 0 ? '' : x ? ` Costs turn into US$ at ${x.text}.` : fxLate ? '' : ` The page has no ${CCY_SYM[lc]} rate for the date: costs turn into US$ at today’s, unless you enter the rate of the day.`;
+  const deck = ed === 'now' ? '' : held ? ` The Forecast deck is the REQ ${monthText(ed)} edition, in force on the date.`
+    : ` The REQ in force then${ed ? `, the ${monthText(ed)} edition,` : ''} is not held here: ${state.deckBy.custom === 'mydeck' ? 'your deck is in use' : 'type the prices of the day as your own deck below'}.`;
+  const warn = (ed !== 'now' && !held) || early || (!!fx && !x);
+  return `<p class="${warn ? 'c-warn' : 'small muted'} c-f-note">Years now run to ${esc(yearEndText())}, the first ${yearLabel(MODEL.firstYear)}. ${esc(money)}${esc(fx)}${esc(deck)} Country premiums and tax rates are as at 2026. ${n ? `Capex and schedule risk counts the ${nBuilds(n)} with a final cost public by then.` : 'No build in the sample had a final cost public by then, so Capex and schedule risk takes its assumed defaults: a 15% overrun and 6 months’ delay at the median.'}</p>`;
+}
 function deckNote(dk = myDeck()) {
   const g = deckAge(dk); if (!g) return '';
-  return g.flag ? `<p class="c-warn c-f-note">${esc(deckWarnText(dk, g))}</p>` : `<p class="small muted c-f-note">${esc(deckName(dk))}: prices as at ${esc(g.date)}${dk.asOfNote ? `, ${esc(dk.asOfNote)}` : ''}.</p>`;
+  return g.flag ? `<p class="c-warn c-f-note">${esc(deckWarnText(dk, g))}</p>` : `<p class="small muted c-f-note">${esc(deckName(dk))}: prices as at ${esc(g.date)}${dk.asOfNote ? `, ${esc(dk.asOfNote)}` : ''}${dk.released ? `, the edition released ${esc(dateText(isoDay(dk.released)))}` : ''}.</p>`;
 }
 function resourceRow(d) {
   const gu = CP[comOf(d)].grade;
@@ -4064,7 +4203,7 @@ function resetPath(path) {
   if (path === 'deck') state.deckBy.custom = CP[c].deck;
   else if (path === 'lt') state.lt.custom = null;
   else if (path === 'rateIn') state.rateBy.custom = CP[c].rate;
-  else if (d.loaded) { const w = getPath(d.loaded.d, path); setPath(d, path, w == null ? null : JSON.parse(JSON.stringify(w))); }
+  else if (d.loaded) { const w = getPath(d.loaded.d, path); setPath(d, path, w == null ? null : JSON.parse(JSON.stringify(w))); if (path === 'asAt') rebaseStudy(d); }
 }
 function resetToStudy(path, btn) {
   const list = btn && btn.closest('.c-chg-l'); const i = list ? [...list.querySelectorAll('[data-ka-reset]')].indexOf(btn) : -1;
@@ -4076,7 +4215,7 @@ function resetToStudy(path, btn) {
 function resetAllToStudy() {
   const d = state.dep; const L = d.loaded; if (!L) return; const c = comOf(d);
   state.undo = { dep: JSON.parse(JSON.stringify(d)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom };
-  state.dep = { ...JSON.parse(JSON.stringify(L.d)), loaded: L };
+  state.dep = { ...JSON.parse(JSON.stringify(L.d)), loaded: L }; rebaseStudy(state.dep);   // the study as loaded, in the money of its own (blank) date
   state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; state.lt.custom = null;
   rebuildCustom(); renderAll(true);
   showToast(`Inputs back to ${esc(L.label)} as loaded; your cases and risk settings stay. <button type="button" class="link-btn" data-undo-load>Undo</button>`);
@@ -4143,8 +4282,8 @@ function inputsBarHTML(d) {
     <ul class="c-find-list" id="ka-find-list" role="listbox" aria-label="Inputs found"${open ? '' : ' hidden'}>${findListHTML()}</ul></div></div>`;
   const bar = (st) => `<div class="panel c-tools" id="ka-tools">${find}<div class="c-tools-st">${st}</div>${inputsFileHTML()}</div>`;
   if (!L) return bar('<p class="small muted c-keys-src">Your own project: no study to compare with. Pick a study in the menu at the top for its pages and your changes from it.</p>');
-  const f = cpiFactor(L.year);
-  const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${f !== 1 ? `, its ${L.year} costs, prices and credits in November 2026 money (×${f.toFixed(3)})` : ''}${studyCcyNote(L.id)}. Pages are the report’s own.</p><p class="small c-keys-src c-snap"><span class="pill flag-snap">Snapshot</span> ${esc(snapshotText(d))}</p>`;
+  const mn = studyMoneyNote(EXAMPLES.find((x) => x.id === L.id), d);
+  const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${mn ? `, ${esc(mn)}` : ''}. Pages are the report’s own.</p><p class="small c-keys-src c-snap"><span class="pill flag-snap">Snapshot</span> ${esc(snapshotText(d))}</p>`;
   const list = ch.length ? `<details class="c-chg" id="ka-chg" data-open-id="ka-chg" ${state.open.has('ka-chg') ? 'open' : ''}><summary><span class="c-chg-c">${ch.length}</span> ${ch.length === 1 ? 'change' : 'changes'} from the study</summary>
     <ul class="c-chg-l">${ch.map((x) => `<li><span class="c-chg-k">${esc(x.label)}</span><span class="c-chg-v"><b>${esc(x.now)}</b> · study ${esc(x.was)}</span><button type="button" class="link-btn" data-ka-reset="${esc(x.path)}" aria-label="Reset ${esc(x.label)} to the study’s ${esc(x.was)}">Reset</button></li>`).join('')}</ul>
     ${ch.length > 1 ? '<p class="c-chg-a"><button type="button" class="btn" data-ka-reset-all>Reset all to the study</button></p>' : ''}</details>`
@@ -4219,6 +4358,7 @@ function onDepInput(t) {
   if (path === 'commodity' && v !== comOf(state.dep)) { switchCommodity(v); return; }
   if (path === 'planMt' && v == null) { state.dep.planGrade = null; state.dep.inferredShare = null; }
   setPath(state.dep, path, v);
+  if (path === 'asAt') rebaseStudy(state.dep);   // the study's figures come to the money of the new date
   state.undo = null; hideToast();
   rebuildCustom(); renderAll();
 }
@@ -4226,12 +4366,13 @@ function onDepInput(t) {
 function evidenceSheet(key) {
   const k = key === 'road' ? 'road_haul_per_t_km' : key === 'capex' ? 'capex_per_annual_t_ore' : null;
   const f = F[key];
-  const t0 = k ? typical(k) : (f && f.typical ? f.typical(state.dep) : null); const t = t0 && t0.raw ? t0.raw : t0;   // the studies' own US$ figures
+  const t0 = k ? typical(k) : (f && f.typical ? f.typical(state.dep) : null); const t1 = t0 && t0.raw ? t0.raw : t0; const t = t1 && t1.base ? t1.base : t1;   // the studies' own US$ figures, as compiled
+  const mf = moneyF(state.dep);
   if (!t) return;
   const items = t.points.map((p) => `<li><div class="ev-head"><span>${esc(({ ...LI_STUDIES, ...STUDY_NAMES }[p[0]] || { source: p[0] }).source)}</span><span class="pill flag-${p[3] ? 'derived' : 'sourced'}">${p[3] ? 'Derived' : 'Sourced'}</span></div><span class="ev-val">${num1(p[1], 3)} ${esc(t.unit)}</span><span class="ev-src">${p[2] != null ? `Page ${esc(p[2])}` : 'From the announcement, via web search; page not checked'}${p[3] ? ` · ${esc(p[3])}` : ''}</span></li>`).join('');
   openSheet(t.label, `<div class="kv"><span>Median</span><span>${num1(t.median, 3)} ${esc(t.unit)}</span><span>Range</span><span>${num1(t.low, 3)}–${num1(t.high, 3)}</span><span>Studies</span><span>${t.n}</span></div>
     ${t.note ? `<p class="small muted">${esc(t.note)}</p>` : ''}<h3>Where it comes from</h3><ul class="ev-list">${items}</ul>
-    <p class="small muted">In US$ at each study’s own exchange rate, escalated to November 2026 prices where marked. The calculator uses the median.</p>`);
+    <p class="small muted">In US$ at each study’s own exchange rate, escalated to November 2026 prices where marked. The calculator uses the median${mf !== 1 ? `, at your valuation date in ${moneyYearOf(state.dep.asAt)} money (×${mf.toFixed(3)}, US CPI)` : ''}.</p>`);
 }
 
 /* ---------- Value bar ---------- */
@@ -4254,9 +4395,10 @@ function basisText() {
   const a = assetById('custom'); const an = ANALYSIS.custom; const r = state.rateBy.custom; const cn = caseNow();
   const risked = an && !an.pending && an.risk.rate - r > 5e-5 ? `; ${pct(an.risk.rate, 1)} risked, with the country premium` : '';
   const kase = cn.id === '' ? 'base case' : `${cn.id === '~' ? 'unsaved case' : `case ${cn.name}`} (${caseMoves(state.whatIf)})`;
-  return `${deckDated(myDeck())} · ${pct(r, 1)} real, ${nominalText(r)}${risked} · ${kase} · ${num1(a.ownerShare * 100, 1)}% owner’s share · ${asAtText()}, real US$`;
+  return `${deckDated(myDeck())} · ${pct(r, 1)} real, ${nominalText(r)}${risked} · ${kase} · ${num1(a.ownerShare * 100, 1)}% owner’s share · ${asAtText()}, ${moneyLabel()}`;
 }
 const basisLine = () => `<p class="c-basis">${esc(basisText())}</p>`;
+const moneyLabel = () => { const my = moneyYearOf(state.dep.asAt); return my ? `real ${my} US$` : 'real US$'; };   // real US$ of November 2026, or of a past date's year
 // Equity NAV a share and P/NAV for a listed company, risked and unrisked, in the currency the shares trade in.
 function perShare(risk, base) {
   const k = dealInputs(state.dep); if (!(k.price > 0 && k.shares > 0)) return null;
@@ -4560,7 +4702,7 @@ function keyNumbersHTML(a, an) {
 const stageOf = (d) => ({ scoping: 'scoping', pfs: 'pfs', fs: 'fs' }[d.capexBasis] || (d.capex == null ? 'scoping' : 'pfs'));
 function dealInputs(d) {
   const ccy = CCY_SYM[d.dealCcy] ? d.dealCcy : 'USD';
-  return { ccy, sym: CCY_SYM[ccy], fx: d.dealFx > 0 ? d.dealFx : FX_DEFAULT[ccy], price: d.sharePrice, shares: d.sharesM,
+  return { ccy, sym: CCY_SYM[ccy], fx: d.dealFx > 0 ? d.dealFx : fxFor(ccy, d.asAt), price: d.sharePrice, shares: d.sharesM,
     cash: d.cashM || 0, debt: d.debtM || 0, other: d.otherM || 0, gear: (d.fundDebtPct ?? FUND_DEBT) / 100, disc: (d.raiseDiscPct ?? RAISE_DISC) / 100 };
 }
 // Resource the owner holds, in the unit deals are quoted in.
@@ -6015,7 +6157,7 @@ function buildCSV() {
   const line = (...cells) => cells.map(q).join(',');
   const m2 = (x) => (x == null || !isFinite(x) ? '' : (x / 1e6).toFixed(2));
   const deck = myDeck();
-  const out = [line('Mine Valuation Tool', d.name || 'Project'), line(`Cash flows discounted to ${asAtText(true)}; years to ${yearEndText()}; market data and filings to 26 November 2026; real US$; owner’s share unless stated`), line('Basis', basisText()), ''];
+  const out = [line('Mine Valuation Tool', d.name || 'Project'), line(`Cash flows discounted to ${asAtText(true)}; years to ${yearEndText()}; market data and filings to 26 November 2026; ${moneyLabel()}; owner’s share unless stated`), line('Basis', basisText()), ''];
   out.push(line('Result', 'Value', 'Unit'), line('Risked NAV', m2(an.risk.npvAttr), 'US$M'), line('Unrisked NAV', m2(an.base.npvAttr), 'US$M'),
     line('IRR after risks', an.risk.irr == null ? '' : (an.risk.irr * 100).toFixed(1), '%'), line('Discount rate used', (an.risk.rate * 100).toFixed(2), '% real, with country risk'), '');
   out.push(line('Key number', 'Value', 'Unit'), ...keyNumbers(a, an).map((k) => line(k.label, k.csv, k.unit)), '');
@@ -6200,7 +6342,7 @@ function buildXLSX() {
   const X = extraTables(a, an);
   const S = [
     [{ v: `Mine Valuation Tool: ${state.dep.name || 'Project'}`, s: 1 }],
-    [`Cash flows discounted to ${asAtText(true)}; market data and filings to 26 November 2026; real US$; owner’s share unless stated. The rates below drive both cash-flow sheets.`],
+    [`Cash flows discounted to ${asAtText(true)}; market data and filings to 26 November 2026; ${moneyLabel()}; owner’s share unless stated. The rates below drive both cash-flow sheets.`],
     [],
     ['Discount rate after risks (real, with country risk)', { v: an.risk.rate, s: 3 }],
     ['Discount rate before risks (real)', { v: an.base.rate, s: 3 }],
@@ -6443,7 +6585,7 @@ function cashHTML(a, an) {
 function flexNote(a, r) {
   const fx = r && r.flex; const must = a.mustRun ? ' It must run through loss years, so it never pauses.' : '';
   if (!fx) return must ? `<p class="small muted c-flex-n">${must.trim()}</p>` : '';
-  if (fx.closedFrom != null) return `<p class="small muted c-flex-n">Closes for good from ${yearLabel(fx.closedFrom)}: its cash margin turns negative and never recovers on this deck, so the rest of the ore stays in the ground.${must}</p>`;
+  if (fx.closedFrom != null) return `<p class="small muted c-flex-n">Closes for good from ${yearLabel(fx.closedFrom)}: its cash margin turns negative${fx.recovers ? ', and the later years that would pay again do not make up for the losses,' : ' and never recovers'} on this deck, so the rest of the ore stays in the ground.${must}</p>`;
   const ys = fx.paused.slice().sort((p, q) => p - q); const rs = r.years.filter((y) => y.restart > 0);
   const moved = r.years.filter((y) => y.ore > 0 && !y.release).slice(-ys.length).map((y) => y.year);
   return `<p class="small muted c-flex-n">Pauses in ${andList(ys.map(yearLabel))}: ${ys.length === 1 ? 'that year’s' : 'each year’s'} operating loss would be more than the ${pct(MODEL.fixedShare, 0)} of site costs a stopped mine still pays, so ${ys.length === 1 ? 'its' : 'their'} ore and scheduled sustaining capex move to ${andList(moved.map(yearLabel))}${rs.length ? `, and starting again costs ${money(sum(rs, (y) => y.restart))} (${andList(rs.map((y) => yearLabel(y.year)))}, in Other costs)` : ', with no restart cost'}. Set <b>Must run through loss years</b> or a <b>Restart cost</b> under Capital to change this.</p>`;
@@ -6929,15 +7071,15 @@ function drawSheetChart() {
 /* ---------- Data: the typical values, where they come from, and the assumptions ---------- */
 function dataHTML() {
   const used = new Set();
-  const c = comOf(state.dep); const TY = TYPICALS[c];
+  const c = comOf(state.dep); const TY = TYPICALS[c]; const mf = moneyF(state.dep);
   const rows = Object.values(TY).map((t) => { t.points.forEach((p) => used.add(p[0]));
     return `<tr><th scope="row" class="wrap-cell">${esc(t.label)}</th><td class="n">${num1(t.median, dpFor(t.median))} ${esc(t.unit)}</td><td class="n">${t.n > 1 ? `${num1(t.low)}–${num1(t.high)}` : '–'}</td><td class="n">${t.n}</td><td class="wrap-cell small">${t.points.map((p) => `${p[0]}${p[2] != null ? ` p${p[2]}` : ''}`).join(', ')}</td></tr>`; }).join('');
   const names = { ...LI_STUDIES, ...STUDY_NAMES };
   const keys = [...used].filter((k) => names[k]).map((k) => `<li><b>${k}</b> ${esc(names[k].source)}</li>`).join('');
-  return `<p class="small muted">Medians of published studies, with costs at November 2026 prices, the money of the price decks. A blank input uses its row; head grade, contingency and the studies’ discount rates are there for comparison.${c !== 'spodumene' ? ` ${esc(CP[c].name)} values rest on few studies and came from the companies’ announcements through web search, page not checked; inputs with no row here must be entered.` : ''}</p>
+  return `<p class="small muted">Medians of published studies, with costs at November 2026 prices, the money of the price decks. A blank input uses its row${mf !== 1 ? `, at your valuation date in ${moneyYearOf(state.dep.asAt)} money (×${mf.toFixed(3)}, US CPI)` : ''}; head grade, contingency and the studies’ discount rates are there for comparison.${c !== 'spodumene' ? ` ${esc(CP[c].name)} values rest on few studies and came from the companies’ announcements through web search, page not checked; inputs with no row here must be entered.` : ''}</p>
     <div class="table-wrap"><table class="cmp"><thead><tr><th scope="col">Input</th><th scope="col">Typical</th><th scope="col">Range</th><th scope="col">Studies</th><th scope="col">Where</th></tr></thead><tbody>${rows}</tbody></table></div>
     <h3>Studies</h3><ul class="small">${keys}</ul>
-    <h3>Other data</h3><ul class="small"><li>Country risk premiums and tax rates: Damodaran, January 2026, 178 countries.</li><li>Comparables (Comps tab): ${COMPS.filter((r) => r.kind === 'trading').length} listed developers, ${COMPS.filter((r) => r.kind === 'takeover').length} takeovers and ${COMPS.filter((r) => r.kind === 'deal').length} deals per unit of resource across the three commodities: ${COMPS.filter((r) => r.checked).length} read from scheme booklets, experts’ reports and company reports with page references, the rest from web search, with data to 26 November 2026; Alta Copper and SolGold from <i>What Drives Mining Project Value</i>.</li>${Object.values(myDecks()).map((dk) => `<li>${esc(dk.label)} price: ${esc(dk.desc)}. <span class="muted">${esc(dk.source || '')}</span></li>`).join('')}<li>Fiscal presets: ${esc(jurisList(c).map((j) => j.label).join(', ') || 'none for this commodity: tax is Damodaran’s rate and you enter the royalty')}.</li></ul>
+    <h3>Other data</h3><ul class="small"><li>Country risk premiums and tax rates: Damodaran, January 2026, 178 countries.</li><li>Price indices and exchange rates for A$ and C$ costs and a past valuation date: US CPI-U (BLS annual averages; November 2026 for today’s money), Australian CPI (RBA table G1, from the ABS, to the September quarter 2026), Canadian CPI (Statistics Canada table 18-10-0004-01, to November 2026); A$ at the RBA’s month-end rate (table F11), C$ at the Bank of Canada’s monthly average, from January 2019. Past forecasts: the Resources and Energy Quarterly of June 2023, CC BY 4.0.</li><li>Comparables (Comps tab): ${COMPS.filter((r) => r.kind === 'trading').length} listed developers, ${COMPS.filter((r) => r.kind === 'takeover').length} takeovers and ${COMPS.filter((r) => r.kind === 'deal').length} deals per unit of resource across the three commodities: ${COMPS.filter((r) => r.checked).length} read from scheme booklets, experts’ reports and company reports with page references, the rest from web search, with data to 26 November 2026; Alta Copper and SolGold from <i>What Drives Mining Project Value</i>.</li>${Object.values(myDecks()).map((dk) => `<li>${esc(dk.label)} price: ${esc(dk.desc)}. <span class="muted">${esc(dk.source || '')}</span></li>`).join('')}<li>Fiscal presets: ${esc(jurisList(c).map((j) => j.label).join(', ') || 'none for this commodity: tax is Damodaran’s rate and you enter the royalty')}.</li></ul>
     <h3>Assumptions</h3><ul class="small c-assume">${liAssumptions().map((x) => `<li><b>${esc(x.label)}:</b> ${esc(x.value)}.${x.note ? ` <span class="muted">${esc(x.note)}</span>` : ''}</li>`).join('')}</ul>`;
 }
 
@@ -6971,8 +7113,7 @@ function loadPreset(v) {
   rebuildCustom();
   const a = assetById('custom'); for (const d of DIALS) state.levels.custom[d.id] = a.dialDefaults[d.id].level;
   renderAll(true);
-  const f = ex ? cpiFactor(ex.year) : 1;
-  const notes = [f !== 1 ? `its ${ex.year} costs, prices and credits in November 2026 money (×${f.toFixed(3)})${studyCcyNote(ex.id)}` : '', ex && ex.mine ? (ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
+  const notes = [ex ? esc(studyMoneyNote(ex, state.dep)) : '', ex && ex.mine ? (ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
   const built = ex ? builtSince(state.dep) : null;
   showToast(`${esc(p[1])} loaded${notes.length ? `, with ${notes.join(' and ')}` : ''}.${built ? ` A snapshot of the ${ex.year} study: the mine has since been built (first production ${esc(ymText(built.actual))}).` : ''} <button type="button" class="link-btn" data-undo-load>Undo</button>`);
   if (!ex) {   // a blank deposit: open the Deposit group at the resource table
@@ -6999,7 +7140,7 @@ function restoreRun(u) {
 }
 
 /* ---------- Inputs file: one run's inputs and settings, saved to a file and opened again ---------- */
-const INPUTS_FORMAT = 'mining-risk-explorer-inputs'; const INPUTS_VERSION = 2;   // 2: a study's prices, credits and charges in today's money
+const INPUTS_FORMAT = 'mining-risk-explorer-inputs'; const INPUTS_VERSION = 3;   // 2: a study's prices, credits and charges in today's money; 3: A$ and C$ costs restated with local CPI, and a study's figures in the money of the valuation date
 const localStamp = () => { const t = new Date(); const p2 = (x) => String(x).padStart(2, '0'); return `${t.getFullYear()}-${p2(t.getMonth() + 1)}-${p2(t.getDate())} ${p2(t.getHours())}:${p2(t.getMinutes())}`; };
 const equityNow = () => { const an = ANALYSIS.custom; return an && !an.pending ? an.risk.npvAttr - (an.risk.pvHeadOffice || 0) + netCash() : null; };
 function inputsFileText() {
@@ -7073,7 +7214,8 @@ function cleanDeposit(x) {
   const id = L ? (typeof L.id === 'string' ? L.id : null) : (PRESETS.find(([, l]) => l === s.name) || [])[0];
   const ex = id ? EXAMPLES.find((e) => e.id === id) : null;
   if (ex && comOf(ex.d) === comOf(d)) {
-    const w = withStudy(ex, (PRESETS.find(([p]) => p === ex.id) || [])[1] || ex.label || ex.id);
+    const r3 = !!L && L.rule === 3;   // saved before local CPI: its copy as loaded is rebuilt under that rule, and brought up to date when opened
+    const w = withStudy(ex, (PRESETS.find(([p]) => p === ex.id) || [])[1] || ex.label || ex.id, false, r3 ? null : d.asAt, r3 ? 3 : STUDY_RULE);
     if (hasOwn(d, 'loaded')) d.loaded = w.loaded;
     for (const k of STUDY_META) if (hasOwn(d, k)) d[k] = s[k] == null ? null : w[k] ?? null;
   } else { delete d.loaded; for (const k of STUDY_META) if (hasOwn(d, k)) d[k] = null; }   // no study: its notes stay blank
@@ -7094,7 +7236,7 @@ function openInputs(txt, name) {
     myDeck: JSON.parse(JSON.stringify(state.myDeck)), mc: JSON.parse(JSON.stringify(state.mc)), ret: { ...state.ret }, comps: JSON.parse(JSON.stringify(state.comps)), ffUnit: state.ffUnit };
   try {
     if (Number(o.version) < 2) restateOld(dep);   // saved under the earlier rule
-    attachStudy(dep); state.dep = dep;
+    attachStudy(dep); refreshStudy(dep); state.dep = dep;
     const c = comOf(dep); state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; state.lt.custom = null;   // then the file's own, where the page can use them
     for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0;
     state.comps.pick = {}; state.mc.price = {}; state.mc.offer = null; state.mc.offerUnit = 'm'; state.ret = RET_BLANK();
@@ -7438,6 +7580,26 @@ function runChecks() {
         y0 != null && save > 0 && mech && choice && note,
         y0 == null ? 'no production' : `${yearLabel(y0)} at no price${byOff ? ' (by-product credit off, as it pays that year’s running costs alone)' : ''} saves ${money(save)} beyond the fixed costs. A forced pause with a ${money(R)} restart: ${mech ? 'ore and sustaining move to ' + (fl ? yearLabel(fl.year) : '—') + ', restart paid in ' + (back ? yearLabel(back.year) : '—') : 'mechanics wrong'}. The owner: no restart cost ${paused(p0) ? 'pauses' : 'runs'} (${money(p0.npvAttr)} against ${money(none)} running), a ${money(R)} restart ${paused(pR) ? 'pauses' : 'runs'} (${money(pR.npvAttr)}), ${money(save * 2)} runs${pB.flex ? ' NOT' : ''}; must run ${pM.flex ? 'pauses' : 'runs'}; the range's runs ${paused(yr0) ? 'pause' : 'run'} with no restart cost and ${yrB.flex ? 'pause' : 'run'} with ${money(save * 2)}; at ${fmtPrice(pLoss)} a mine that must run is worth ${money(closeM)}, as with the option to close`);
     }
+    {
+      // A margin that pays again for a year before falling away for good must not keep a mine mining at a loss: from half way
+      // through production every year sells at the price at which even its best year loses cash, except one at the deck's price.
+      const r0 = runCore(CL, { ...ctlC, enabled: new Set() }); const prodY = r0.years.filter((y) => !y.release && y.ore > 0);
+      if (prodY.length >= 4) {
+        const h = Math.floor(prodY.length / 2); const prices = {};
+        for (const y of r0.years) if (!y.release) prices[y.year] = y.price;
+        prodY.forEach((y, i) => { if (i >= h && i !== h + 1) prices[y.year] = pLoss; });
+        const oB = { ...ctlC, enabled: new Set(), deck: { ...ctlC.deck, byProdYear: null, prices, flat: pLoss } };
+        const ys = runCore(CL, oB).years.filter((y) => !y.release && y.ore > 0); const mg = (y) => y.ebitda - y.sustaining;
+        const lastUp = ys.reduce((m, y) => (mg(y) > 0 ? y.year : m), -Infinity);
+        const pick = runModel(CL, oB); const run = runModel(CL, { ...oB, flex: false }).npvAttr;
+        const bestC = ys.filter((y) => mg(y) < 0).map((y) => [y.year, runCore(CL, { ...oB, closeFrom: y.year }).npvAttr]).reduce((b, x) => (x[1] > b[1] ? x : b), [null, -Infinity]);
+        const pM = runModel({ ...CL, mustRun: true }, oB); const okM = !pM.flex || (pM.flex.closedFrom != null && pM.flex.closedFrom > lastUp);
+        const what = (r) => (r.flex ? (r.flex.closedFrom != null ? `closes ${yearLabel(r.flex.closedFrom)}` : `pauses ${andList(r.flex.paused.map(yearLabel))}`) : 'runs on');
+        add('A margin that pays again for a year does not keep a mine mining at a loss: it can close for good in any year that loses cash and takes the path worth most, and a mine that must run closes only after its last year that pays',
+          pick.npvAttr >= Math.max(run, bestC[1]) - 1 && okM,
+          `${money(pick.npvAttr)} (${what(pick)}) against ${money(run)} running on and ${bestC[0] != null ? `${money(bestC[1])} closing ${yearLabel(bestC[0])}` : 'no year that loses cash'}; must run: ${what(pM)}${pM.flex && lastUp > -Infinity ? `, after ${yearLabel(lastUp)}` : ''}`);
+      }
+    }
     add('After risks ≤ before risks', anC.risk.npvAttr <= anC.base.npvAttr + 1, `${money(anC.risk.npvAttr)} ≤ ${money(anC.base.npvAttr)}`);
     const pc = sensSeries('in:price').pts; const mono = pc.every((q, i) => i === 0 || (q.r >= pc[i - 1].r - 1 && q.b >= pc[i - 1].b - 1));
     add('Value rises with the price', mono, `${money(pc[0].r)} at −50% to ${money(pc[pc.length - 1].r)} at +50%`);
@@ -7492,8 +7654,13 @@ function runChecks() {
     const A = assetById('custom'); const ctlA = { ...ctlFor(A), enabled: new Set() };
     const with10 = { ...A, fiscal: { ...A.fiscal, miningTaxes: [...(A.fiscal.miningTaxes || []), { name: 'test', rate: 0.10 }] } };   // on top of the project's own
     const r0 = runModel(A, ctlA); const r1 = runModel(with10, ctlA);
-    const t0 = sum(r0.years, (y) => y.tax); const t1 = sum(r1.years, (y) => y.tax); const m0 = sum(r0.years, (y) => y.miningTax || 0); const m1 = sum(r1.years, (y) => y.miningTax || 0);
-    add('A 10% mining tax on profit cuts value, and is deducted for income tax', r1.npvAttr < r0.npvAttr && m1 > m0 && t1 < t0, `added to the project’s own: ${money(r0.npvAttr)} to ${money(r1.npvAttr)}; mining taxes ${money(m0)} to ${money(m1)}; income tax ${money(t0)} to ${money(t1)}`);
+    const m0 = sum(r0.years, (y) => y.miningTax || 0); const m1 = sum(r1.years, (y) => y.miningTax || 0);
+    // A project whose opening tax losses and tax base cover all its profit pays no income tax, so the deduction is shown without them
+    const taxOf = (X) => sum(runModel(X, ctlA).years, (y) => y.tax); const paysT = sum(r0.years, (y) => y.tax) >= 1;
+    const AT = paysT ? A : { ...A, fiscal: { ...A.fiscal, openingLosses: 0, taxBase: 0 } };
+    const t0 = taxOf(AT); const t1 = taxOf({ ...AT, fiscal: { ...AT.fiscal, miningTaxes: [...(AT.fiscal.miningTaxes || []), { name: 'test', rate: 0.10 }] } });
+    add('A 10% mining tax on profit cuts value, and is deducted for income tax', r1.npvAttr < r0.npvAttr && m1 > m0 && (t1 < t0 || (t0 < 1 && !paysT)),
+      `added to the project’s own: ${money(r0.npvAttr)} to ${money(r1.npvAttr)}; mining taxes ${money(m0)} to ${money(m1)}; income tax ${money(t0)} to ${money(t1)}${paysT ? '' : t0 < 1 ? ' (it pays none, even without its opening tax losses and base)' : ' (without its opening tax losses and base, which cover all its profit)'}`);
     const rb = runModel({ ...A, fiscal: { ...A.fiscal, miningTaxes: [{ name: 'BC', kind: 'bc' }] } }, ctlA);
     let cumB = -(A.fiscal.lossCarryForward ? (A.fiscal.openingLosses || 0) : 0); let y1 = null; let befB = 0;
     for (const y of rb.years) { befB = cumB; cumB += y.ebitda - y.capex; if (y.oz > 0) { y1 = y; break; } }
@@ -7944,7 +8111,7 @@ function runChecks() {
     const c = comOf(state.dep); const A = assetById('custom'); const navWith = () => analyse(A, ctlFor(A)).base;
     if (A.derived.resMt > 0 && !A.derived.missing.length) {
       state.whatIf.price = 0; state.lt.custom = null;
-      const fc = DECKS[c][CP[c].deck] || firstDeck(c); state.deckBy.custom = fc.id; const f0 = navWith();
+      const fc = decksFor(c, state.dep.asAt)[CP[c].deck] || firstDeck(c); state.deckBy.custom = fc.id; const f0 = navWith();
       state.myDeck[c] = { p: deckYears(deckForModel(A, fc), A), src: '' }; state.deckBy.custom = 'mydeck'; const f1 = navWith();   // the deck's prices as the model reads them from the valuation date
       add(`Your deck typed from the ${fc.label} deck gives the ${fc.label} NAV`, Math.abs(f1.npvAttr - f0.npvAttr) < 1, `${money(f0.npvAttr)} and ${money(f1.npvAttr)}, unrisked, ${state.myDeck[c].p.length} years`);
       const p3 = [fc.flat * 1.3, fc.flat * 1.2, fc.flat * 1.1]; state.myDeck[c] = { p: p3, src: '' }; state.lt.custom = fc.flat * 0.8; const L = navWith();
@@ -7994,11 +8161,11 @@ function runChecks() {
     const ctl = { ...ctlFor(assetById('custom')), enabled: new Set(), flex: false };
     const val = (d) => runModel(depositAsset(d, 'chk-fx'), ctl).npvAttr;
     if (kv) {
-      const wA = toMyDeposit(kv, 'Kathleen Valley'); const wU = toMyDeposit(kv, 'Kathleen Valley', true);
-      const vAt = val({ ...wA, costFx: kv.fx }); const vU = val(wU); const vNow = val(wA);
-      add('Costs in A$ turn into US$ at the exchange rate: at the study’s own rate Kathleen Valley is worth what its US$ figures give, and at today’s weaker A$ no less',
-        wA.costCcy === 'AUD' && depositDerived(wA).fxC === FX_DEFAULT.AUD && Math.abs(vAt - vU) < Math.max(1e6, 0.002 * Math.abs(vU)) && vNow >= vAt,
-        `at US$${kv.fx} per A$: ${money(vAt)} against ${money(vU)} with its costs in US$; at today’s US$${num1(FX_DEFAULT.AUD, 4)}: ${money(vNow)} (no risks, this deck and rate)`);
+      const wA = toMyDeposit(kv, 'Kathleen Valley'); const wU = toMyDeposit(kv, 'Kathleen Valley', true); const w3 = toMyDeposit(kv, 'Kathleen Valley', false, null, 3);
+      const vAt = val({ ...w3, costFx: kv.fx }); const vU = val(wU); const vAu = val({ ...wA, costFx: kv.fx }); const vNow = val(wA);
+      add('Costs in A$ turn into US$ at the exchange rate: at the study’s own rate and US CPI Kathleen Valley is worth what its US$ figures give; Australian CPI, up more since 2021, costs a little; today’s weaker A$ is worth more',
+        wA.costCcy === 'AUD' && depositDerived(wA).fxC === FX_DEFAULT.AUD && Math.abs(vAt - vU) < Math.max(1e6, 0.002 * Math.abs(vU)) && vAu < vAt && vNow >= vAu,
+        `at US$${kv.fx} per A$: ${money(vAt)} with US CPI against ${money(vU)} with its costs in US$, ${money(vAu)} with Australian CPI; at today’s US$${num1(FX_DEFAULT.AUD, 4)}: ${money(vNow)} (no risks, this deck and rate)`);
     }
     // The exchange rate joins the sensitivity list when the costs are in another currency, and a stronger currency lowers value.
     const IS = inputSens(0.1); const fxRow = IS.rows.find((r) => r.k === 'fx'); const lcNow = localCcy(state.dep);
@@ -8094,6 +8261,58 @@ function runChecks() {
         rule && ui, `lithium Spot at 15 Oct 2026: ${g[0].days} days; at 16 Dec 2026: ${g[1].flag}, ${g[1].days} days; Forecast at 1 Feb 2027: ${g[3].flag}; at 29 Sep 2023: ${g[4].flag}; today: ${today.days} days${today.flag ? `, ${today.flag}` : ''}. ${shown}`);
     }
   }
+  group = 'Money, prices and exchange rates of a past date';
+  {
+    const keep = state.dep.asAt; const near = (a, b, t = 1e-4) => Math.abs(a - b) <= t * Math.max(1, Math.abs(b)); const at = '2023-09-29';
+    // Each index's factor: from the study's year to the latest index, or to a past date's year (annual averages).
+    const fK = restateFrom('AUD', 2021, null); const fC = restateFrom('CAD', 2025, null); const fU = restateFrom('USD', 2023, null); const f23 = restateFrom('AUD', 2021, 2023);
+    add('A$ and C$ costs are restated with Australian and Canadian CPI, US$ figures with US CPI: annual averages to the latest index',
+      near(fK, 103.64 / 82.935) && near(fC, 169.3 / (1970.2 / 12)) && near(fU, 336.040 / 304.702) && near(f23, 93.355 / 82.935) && near(restateFrom('USD', 2026, 2023), CPI_U[2023] / CPI_TO) && restateFrom('AUD', 2026, null) === 1,
+      `Australian CPI, 2021 to the September quarter 2026: ×${fK.toFixed(4)} (US CPI ×${cpiFactor(2021).toFixed(4)}); Canadian CPI, 2025 to November 2026: ×${fC.toFixed(4)} (US ×${cpiFactor(2025).toFixed(4)}); Australian, 2021 to 2023: ×${f23.toFixed(4)}`);
+    const kv = EXAMPLES.find((x) => x.id === 'ex-kathleen');
+    if (kv) {
+      const w0 = toMyDeposit(kv, 'Kathleen Valley'); const w1 = toMyDeposit(kv, 'Kathleen Valley', false, at); const sd = kv.d.deckOverride;
+      const kA = w1.processing * kv.fx / kv.d.processing; const kU = w1.studyDeck.flat / sd.flat;
+      const okDate = moneyYearOf(at) === 2023 && near(moneyF({ asAt: at }), CPI_U[2023] / CPI_TO) && near(kA, 93.355 / 82.935, 2e-3) && near(kU, CPI_U[2023] / CPI_U[2021], 2e-3)
+        && near(w1.freight / kv.d.freight, CPI_U[2023] / CPI_U[2021], 2e-3) && moneyYearOf('2026-03-31') === null && moneyYearOf('2019-06-30') === null && moneyYearOf(null) === null;
+      const capT = typicalIn('spodumene', 'capex_per_annual_t_ore', { asAt: at }); const tBase = TYPICALS.spodumene.capex_per_annual_t_ore;
+      const okTyp = near(capT.median, tBase.median * CPI_U[2023] / CPI_TO) && capT.base === tBase && typicalIn('spodumene', 'recovery_dms', { asAt: at }) === TYPICALS.spodumene.recovery_dms
+        && typicalIn('spodumene', 'capex_per_annual_t_ore', { asAt: null }) === tBase;
+      add('A valuation date in 2020–2025 values in that year’s money: a study’s A$ costs with Australian CPI, its US$ figures with US CPI, and the typical costs too',
+        okDate && okTyp, `29 Sep 2023: November 2026 US$ ×${moneyF({ asAt: at }).toFixed(4)}; Kathleen Valley’s 2021 A$ costs ×${kA.toFixed(4)}, its deck ×${kU.toFixed(4)}; typical capex US$${num1(capT.median, 1)} per t/yr (US$${num1(tBase.median, 1)} in November 2026 money)`);
+      // A loaded study follows the date: its figures go to the date's money and back, and an input you changed stays.
+      const nm = (PRESETS.find(([p]) => p === kv.id) || [])[1]; const f1 = { ...withStudy(kv, nm, false, at), asAt: at };   // a file saved at the date
+      const d = withStudy(kv, 'Kathleen Valley'); d.ga = 7; d.asAt = at; rebaseStudy(d);
+      const r1 = { p: d.processing, ga: d.ga, m: d.loaded.money, sd: d.studyDeck.flat, cs: d.capexStudy };
+      d.asAt = null; rebaseStudy(d);
+      const okRebase = r1.m === 2023 && r1.p === w1.processing && r1.ga === 7 && r1.sd === w1.studyDeck.flat && r1.cs === w1.capexStudy && d.processing === w0.processing && d.ga === 7 && d.loaded.money === null
+        && d.studyDeck.flat === w0.studyDeck.flat && JSON.stringify(cleanDeposit(JSON.parse(JSON.stringify(f1)))) === JSON.stringify(f1);
+      add('A loaded study follows the valuation date: its figures go to the date’s money and back, an input you changed stays, and a file keeps the money it was saved in',
+        okRebase, `processing A$${r1.p}/t ore at 29 Sep 2023, A$${d.processing} at a blank date; G&A kept at A$7; the study’s deck US$${num1(r1.sd, 0)} → ${num1(d.studyDeck.flat, 0)}/t`);
+    }
+    // The Forecast deck is the REQ in force on the date where the page holds it, in its own money; otherwise the current deck, flagged.
+    const A = assetById('custom'); const L = (iso) => { state.dep.asAt = iso; return decksFor('spodumene', iso).req; };
+    const v = L(at); const gV = deckAge(v); const p1 = deckPrice(deckForModel(A, v), MODEL.firstYear); const want = (94 * 4356.59 + 272 * 2677.53) / 366;
+    const before = L('2023-07-02'); const gB = deckAge(before); const wB = deckWarnText(before, gB);
+    const after = L('2023-10-03'); const wA = deckWarnText(after, deckAge(after));
+    state.dep.asAt = '2022-08-15'; const miss = reqMissText(); state.dep.asAt = at;
+    const okDeck = v.vintage === '2023-06' && v.asOf === '2023-06' && gV.flag === '' && near(p1, want, 1e-9) && near(v.flat, 2057.05) && before.vintage == null
+      && near(before.flat, LITHIUM_DECKS.req.flat * CPI_U[2023] / CPI_TO) && gB.flag === 'After the date' && /March 2023 edition, released 3 Apr 2023/.test(wB) && /September 2023 edition, released 3 Oct 2023/.test(wA)
+      && /June 2022 edition, released 4 Jul 2022.*no forecast workbook/.test(miss) && decksFor('gold', at).req.vintage === '2023-06' && near(decksFor('copper', at).req.flat, lb(8101.15))
+      && decksFor('spodumene', null).req === LITHIUM_DECKS.req && reqInForce('2026-10-15') === 'now' && reqInForce('2021-01-15') === null;
+    add('The Forecast deck is the REQ in force on the valuation date where the page holds it; otherwise the current deck, flagged, names the edition that was',
+      okDeck, `29 Sep 2023: REQ June 2023, first model year US$${num1(p1, 0)}/t (94 days of 2023 at US$4,357, 272 of 2024 at US$2,678); 2 Jul 2023: the current deck, ${gB.flag.toLowerCase()}, US$${num1(before.flat, 0)}/t long run in 2023 money; 3 Oct 2023: the September 2023 edition, not held`);
+    // The exchange rate of the date, for costs and the share price; your own rate, and a blank or late date, as before.
+    const okFx = fxFor('AUD', at) === 0.6458 && fxFor('AUD', '2023-09-15') === 0.6485 && near(fxFor('CAD', at), 1 / 1.3485, 1e-12) && fxFor('AUD', null) === FX_DEFAULT.AUD
+      && fxFor('AUD', '2026-11-27') === FX_DEFAULT.AUD && fxFor('CAD', '2019-01-15') === FX_DEFAULT.CAD && fxFor('GBP', at) === FX_DEFAULT.GBP
+      && costFxOf({ costCcy: 'AUD', asAt: at }) === 0.6458 && costFxOf({ costCcy: 'AUD', asAt: at, costFx: 0.7 }) === 0.7 && dealInputs({ dealCcy: 'AUD', asAt: at }).fx === 0.6458;
+    const note = asAtNote(); const lc = localCcy(state.dep);
+    const okNote = /Values are in 2023 money/.test(note) && /REQ June 2023 edition, in force on the date/.test(note) && (lc !== 'AUD' || state.dep.costFx > 0 || /US\$0\.6458 of 29 Sep 2023/.test(note))
+      && moneyLabel() === 'real 2023 US$' && basisText().endsWith('29 Sep 2023, real 2023 US$');
+    add('Costs and the share price turn into US$ at the rate of the valuation date, and the page says so',
+      okFx && okNote, `A$: US$${fxFor('AUD', at)} at 29 Sep 2023, US$${fxFor('AUD', '2023-09-15')} at 15 Sep 2023 (the 31 Aug fix); C$: US$${num1(fxFor('CAD', at), 4)} (the August 2023 average); blank: today’s US$${num1(FX_DEFAULT.AUD, 4)}. ${note.replace(/<[^>]+>/g, '').slice(0, 110)}…`);
+    state.dep.asAt = keep;
+  }
   group = 'Ramp-up costs, working capital and the process route';
   {
     // Any concentrate grade: a box, priced pro rata to SC6; a file's grade is kept when it is above 0 and at most 10.
@@ -8178,21 +8397,25 @@ function runChecks() {
     const kv = EXAMPLES.find((x) => x.id === 'ex-kathleen');
     if (kv) {
       const f = cpiFactor(kv.year); const w = toMyDeposit(kv, 'Kathleen Valley'); const sd = kv.d.deckOverride; const near = (a, b) => Math.abs(a / b - f) < 1e-3;
+      const fa = restateFrom('AUD', kv.year, null); const nearA = (a, b) => Math.abs(a / b - fa) < 1e-3;
       const okDeck = near(w.studyDeck.flat, sd.flat) && w.studyDeck.byProdYear.length === sd.byProdYear.length && w.studyDeck.byProdYear.every((p, i) => near(p, sd.byProdYear[i]));
       const okMoney = near(w.byproduct, kv.d.byproduct) && near(w.freight, kv.d.freight) && w.openingLosses === kv.d.openingLosses;
       // Its costs in A$: back to A$ at the study's rate and restated; a project saved in US$ moves to A$, a changed cost keeping its US$ worth.
-      const okAud = w.costCcy === 'AUD' && w.costFx == null && near(w.processing * kv.fx, kv.d.processing) && near(w.capex * kv.fx, kv.d.capex);
+      const okAud = w.costCcy === 'AUD' && w.costFx == null && nearA(w.processing * kv.fx, kv.d.processing) && nearA(w.capex * kv.fx, kv.d.capex);
+      const r3 = withStudy(kv, 'Kathleen Valley', false, null, 3); const s3 = { ...JSON.parse(JSON.stringify(r3)), ga: 9 }; restateOld(s3);   // saved before local CPI, with G&A changed
+      const okR3 = s3.loaded.rule === STUDY_RULE && s3.processing === w.processing && s3.capexStudy === w.capexStudy && s3.ga === 9 && r3.processing !== w.processing;
       const u = toMyDeposit(kv, 'Kathleen Valley', true); const mig = { ...JSON.parse(JSON.stringify(u)), ga: 7, loaded: { id: kv.id, rule: 2, d: JSON.parse(JSON.stringify(u)) } };
       restateOld(mig);
       const okMig = mig.costCcy === 'AUD' && mig.processing === w.processing && Math.abs(mig.ga - 7 / FX_DEFAULT.AUD) < 0.01 && mig.capexStudy === w.capexStudy;
       const old = { ...JSON.parse(JSON.stringify(w)), byproduct: kv.d.byproduct, freight: 33, studyDeck: { ...sd }, loaded: { id: kv.id, d: {} } };   // as the earlier rule saved it, with freight changed
       restateOld(old);
-      const okOld = old.byproduct === w.byproduct && old.freight === 33 && old.studyDeck.flat === w.studyDeck.flat && old.loaded.rule === STUDY_RULE && INPUTS_VERSION === 2;
-      add('A study loaded as your project comes to today’s money whole: costs, its own deck, by-product credits and charges by one factor, costs in A$ or C$ in that money, tax losses as they are; a project saved before keeps your changes',
-        okDeck && okMoney && okAud && okOld && okMig, `Kathleen Valley ×${f.toFixed(3)}: deck US$${num1(sd.flat, 0)} → ${num1(w.studyDeck.flat, 0)}/t long term, tantalum credit US$${kv.d.byproduct} → ${w.byproduct}, freight US$${kv.d.freight} → ${w.freight}/t, tax losses US$${w.openingLosses}M as they are; `
+      const okOld = old.byproduct === w.byproduct && old.freight === 33 && old.studyDeck.flat === w.studyDeck.flat && old.loaded.rule === STUDY_RULE && INPUTS_VERSION === 3;
+      add('A study loaded as your project comes to today’s money whole: its US$ figures (costs, its own deck, by-product credits and charges) with US CPI, costs in A$ or C$ in that money with that country’s CPI, tax losses as they are; a project saved before keeps your changes',
+        okDeck && okMoney && okAud && okOld && okMig && okR3, `Kathleen Valley ×${f.toFixed(3)} with US CPI, its A$ costs ×${fa.toFixed(3)} with Australian CPI: deck US$${num1(sd.flat, 0)} → ${num1(w.studyDeck.flat, 0)}/t long term, tantalum credit US$${kv.d.byproduct} → ${w.byproduct}, freight US$${kv.d.freight} → ${w.freight}/t, tax losses US$${w.openingLosses}M as they are; `
           + `processing US$${kv.d.processing} at the study’s US$${kv.fx} → A$${w.processing}/t ore, US$${num1(w.processing * FX_DEFAULT.AUD, 2)} at today’s rate; `
           + (okOld ? 'saved under the earlier rule, the credit restated and a changed freight kept' : 'a project saved under the earlier rule was not brought to today’s money')
-          + (okMig ? '; saved in US$, its costs move to A$ and a changed G&A keeps its US$ worth' : '; a project saved in US$ did not move to A$ as it should'));
+          + (okMig ? '; saved in US$, its costs move to A$ and a changed G&A keeps its US$ worth' : '; a project saved in US$ did not move to A$ as it should')
+          + (okR3 ? `; saved before local CPI (processing A$${r3.processing}), its costs move to it and a changed G&A stays` : '; a project saved before local CPI did not move to it'));
     }
     const bad = { ...JSON.parse(JSON.stringify(state.dep)), juris: '<b>x</b>', route: 'magic', stage: 'pfs ', capex: -5, recovery: '90', asAt: '1800-01-01', buildYears: 7, ramp: [2], deck: 'constructor',
       buildsOut: ['O01', 'nope'], sched: [[1, 'x', null, null, null]], capexSched: [[10, null, null, null, 5]], operator: '<i>x</i>', loaded: { id: 'nope' }, extra: 1, mea: { mt: 5, g: -1, note: '<i>x</i>' }, legs: [{ mode: '<b>x</b>', km: 5 }] };
@@ -8307,7 +8530,7 @@ function runChecks() {
     state.cases = cases0; for (const w of WHATIF) state.whatIf[w.k] = wi0[w.k] || 0;
     add('Cases: no moves is the base case, moves that match a saved case are that case, anything else is unsaved', c0.id === '' && c1.id === 'cchk' && c2.id === '~' && /price −10%/.test(m1) && /capex \+15%/.test(m1), `${c0.name} · ${c1.name} (${m1}) · ${c2.name}`);
     const bt = basisText();
-    add('The basis line names the deck, the real rate, the case, the share and the date', bt.startsWith(`${deckDated(myDeck())} · ${pct(state.rateBy.custom, 1)} real`) && bt.includes(caseNow().id === '' ? ' · base case · ' : ' case ') && bt.endsWith(`owner’s share · ${asAtText()}, real US$`), bt);
+    add('The basis line names the deck, the real rate, the case, the share and the date', bt.startsWith(`${deckDated(myDeck())} · ${pct(state.rateBy.custom, 1)} real`) && bt.includes(caseNow().id === '' ? ' · base case · ' : ' case ') && bt.endsWith(`owner’s share · ${asAtText()}, ${moneyLabel()}`), bt);
     const si = sensItems();
     add('The sensitivity picker lists every case move, input and risk under its heading; the rate is not a case move', si.every((x) => SENS_GROUPS.includes(x.group)) && si.filter((x) => x.group === 'Case moves').length === WHATIF.length && !WHATIF.some((w) => w.k === 'rate'),
       SENS_GROUPS.map((g) => `${g} ${si.filter((x) => x.group === g).length}`).join(', '));
@@ -8528,7 +8751,8 @@ function renderAll(silent) {
   retEnsure();   // and the returns runs, while their card is open
   renderTop(); renderInputs(); renderTinker(); drawCharts();
   syncBar(); saveSettings();
-  { const fa = document.getElementById('foot-asat'); if (fa && fa.textContent !== asAtText(true)) fa.textContent = asAtText(true); }
+  { const fa = document.getElementById('foot-asat'); if (fa && fa.textContent !== asAtText(true)) fa.textContent = asAtText(true);
+    const fm = document.getElementById('foot-money'); const ml = moneyLabel(); if (fm && fm.textContent !== ml) fm.textContent = ml; }
   if (active && !silent) { const el = document.getElementById(active); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); }
 }
 
@@ -8821,7 +9045,7 @@ $('#theme-btn').addEventListener('click', () => {
 setTheme(document.documentElement.getAttribute('data-mre-theme') === 'dark');
 
 (function start() {
-  refreshStudy(state.dep); attachStudy(state.dep);
+  refreshStudy(state.dep); attachStudy(state.dep); rebaseStudy(state.dep);
   initDeposits();
   loadSettings(); loadCases(); rebuildCustom();
   const h = location.hash.slice(1); if (TABS.includes(h)) state.tab = h;   // a link to a tab opens it

@@ -59,8 +59,10 @@ Send me the filled rows or the PDFs and I'll load them, flag them, and add check
   - Defends: the 4% price-received discount (two points today).
 - [ ] **Financing terms of recent lithium builds.** Debt fees and rates, cost-overrun facilities, offtake prepayments, equity raised and its discount.
   - Defends: the Funding dial's 10% and 20% financing costs and its delays.
-- [ ] **BLS CPI-U 2025 annual average, and a mining-cost index.**
-  - Defends: escalation of older study costs to 2026 prices (today it stops at 2024, and CPI is a floor).
+- [ ] **BLS CPI-U monthly (CUUR0000SA0, from 2019), and a mining-cost index** (the ABS Wage Price Index for mining; the ABS engineering construction price index).
+  - Defends: the money of a past valuation date to the month rather than the year, dates in 2019, and escalation closer to mining costs than CPI, which is a floor.
+- [ ] **The other Resources and Energy Quarterly forecast workbooks** (March 2021 to June 2026; June and September 2022 have none) **and the World Bank Commodity Markets Outlook forecast workbooks** (April and October, 2021–2026).
+  - Defends: the Forecast deck of a backtest at any date since March 2021 (the page holds June 2023), and a second forecast for gold and copper.
 - [ ] **Primary sources for state actions** (Zimbabwe, Namibia, Mexico, Chile, Mali) and **dividend withholding rates and stamp duty** by country.
   - Defends: the Fiscal dial's state-action rule and the zero defaults for withholding tax and duty.
 - [ ] **Market values and deal prices of lithium developers against their study NPVs.**
