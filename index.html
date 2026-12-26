@@ -1013,13 +1013,35 @@ const LEVEL_NAME = { L: 'Low', M: 'Medium', H: 'High' };
 // How real builds turned out: final or latest capex ÷ the estimate at the decision to build, and months from planned to actual
 // first production. Generated from data/build_outcomes.json (tools/compile_builds.py); sources are announcement pages in the data pack.
 const BUILDS = [{"id":"O01","mine":"Kathleen Valley","name":"Kathleen Valley","company":"Liontown Resources (100%)","commodity":"spodumene","country":"Australia (Western Australia)","ccy":"AUD","est":473,"estStage":"DFS","estDate":"2021-11-11","estSrc":{"doc":"O01a","page":1},"study":null,"final":951,"finalLow":null,"finalHigh":null,"finalStatus":"latest estimate","finalDate":null,"finalSrc":{"doc":"O01b2","page":1},"ratio":2.0106,"planned":"2024-H1","plannedSrc":{"doc":"O01a","page":2},"actual":"2024-07-31","actualSrc":{"doc":"O01b3","page":1},"slipBasis":"first production","slip":1,"flags":["against the DFS: the documents give no FID figure","plant raised from 2.5 to 3 Mtpa and scope added","latest estimate to first production, not a final cost"],"finalKnown":"2023-09-29","slipKnown":"2024-10-30"},{"id":"O02","mine":"Finniss","name":"Finniss (Stage 1, Grants open pit and DMS plant)","company":"Core Lithium (100%)","commodity":"spodumene","country":"Australia (Northern Territory)","ccy":"AUD","est":89,"estStage":"updated FS","estDate":"2021-07-26","estSrc":{"doc":"O02a","page":1},"study":null,"final":null,"finalLow":null,"finalHigh":null,"finalStatus":"not stated","finalDate":null,"finalSrc":null,"ratio":null,"planned":"2022","plannedSrc":{"doc":"O02a","page":3},"actual":"2023-02","actualSrc":{"doc":"O02b1","page":1},"slipBasis":"first production","slip":2,"flags":["no final cost published","first concentrate against the first sale planned"],"finalKnown":null,"slipKnown":"2023-02-27"},{"id":"O03","mine":"Mt Holland","name":"Mt Holland (mine and concentrator) with Kwinana lithium hydroxide refinery","company":"Covalent Lithium (JV: Wesfarmers 50%, SQM 50%)","commodity":"spodumene","country":"Australia (Western Australia)","ccy":"AUD","est":950,"estStage":"FID","estDate":"2021-02-17","estSrc":{"doc":"O03a","page":1},"study":{"stage":"FID","date":"2021-02-17","capex":950,"src":{"doc":"O03a","page":1}},"final":1139,"finalLow":null,"finalHigh":null,"finalStatus":"final cost","finalDate":null,"finalSrc":{"doc":"O03b2","page":11},"ratio":1.1989,"planned":"2024-H2","plannedSrc":{"doc":"O03a","page":1},"actual":"2025-07","actualSrc":{"doc":"O03b2","page":11},"slipBasis":"first production","slip":7,"flags":["Wesfarmers’ 50% share; mine, concentrator and hydroxide refinery","estimate in real 2021 dollars, outcome the spend since FID"],"finalKnown":"2025-08-28","slipKnown":"2025-08-28"},{"id":"O04","mine":"Goulamina","name":"Goulamina (Stage 1)","company":"Firefinch (Goulamina being demerged into Leo Lithium) and Ganfeng Lithium, 50/50 JV","commodity":"spodumene","country":"Mali","ccy":"USD","est":255,"estStage":"FID","estDate":"2022-01-04","estSrc":{"doc":"O04a","page":1},"study":{"stage":"DFS","date":"2020-10","capex":194,"src":{"doc":"O04a","page":1}},"final":null,"finalLow":null,"finalHigh":null,"finalStatus":"not stated","finalDate":null,"finalSrc":null,"ratio":null,"planned":null,"plannedSrc":null,"actual":null,"actualSrc":null,"slipBasis":null,"slip":null,"flags":["no outcome document found","the estimate rose 31% from the DFS before FID"],"finalKnown":null,"slipKnown":null},{"id":"O06","mine":"Koné","name":"Koné","company":"Montage Gold","commodity":"gold","country":"Côte d'Ivoire","ccy":"USD","est":835,"estStage":"FID","estDate":"2024-12-18","estSrc":{"doc":"O06b1","page":6},"study":{"stage":"updated FS","date":"2024-01-16","capex":712.1,"src":{"doc":"O06a","page":18}},"final":860,"finalLow":null,"finalHigh":null,"finalStatus":"latest estimate","finalDate":null,"finalSrc":{"doc":"O06b2","page":9},"ratio":1.0299,"planned":"2027-Q2","plannedSrc":{"doc":"O06b1","page":7},"actual":"2026-09-26","actualSrc":{"doc":"O06b3","page":1},"slipBasis":"first production","slip":-9,"flags":["build not finished","an oxide circuit (about US$25M) added during the build"],"finalKnown":"2025-10-06","slipKnown":"2026-09-27"},{"id":"O07","mine":"Bellevue","name":"Bellevue","company":"Bellevue Gold","commodity":"gold","country":"Australia (Western Australia)","ccy":"AUD","est":269,"estStage":"FS","estDate":"2021-02-18","estSrc":{"doc":"O07a","page":3},"study":null,"final":null,"finalLow":null,"finalHigh":null,"finalStatus":"not stated","finalDate":null,"finalSrc":{"doc":"O07b1","page":2},"ratio":null,"planned":"2022-Q4","plannedSrc":{"doc":"O07a","page":60},"actual":"2023-10","actualSrc":{"doc":"O07b1","page":1},"slipBasis":"first production","slip":10,"flags":["the Stage One FS: the Stage Two FS that replaced it is not in the documents","no final cost published"],"finalKnown":null,"slipKnown":"2024-09-02"},{"id":"O08","mine":"Côté","name":"Côté Gold","company":"IAMGOLD (operator) with Sumitomo Metal Mining","commodity":"gold","country":"Canada (Ontario)","ccy":"USD","est":1304,"estStage":"FID","estDate":"2020-07-21","estSrc":{"doc":"O08a","page":3},"study":{"stage":"FS","date":"2018-11-01","capex":1147,"src":{"doc":"O08a","page":3}},"final":2965,"finalLow":null,"finalHigh":null,"finalStatus":"latest estimate","finalDate":null,"finalSrc":{"doc":"O08b1","page":7},"ratio":2.2738,"planned":"2023-H2","plannedSrc":{"doc":"O08a","page":2},"actual":"2024-08-02","actualSrc":{"doc":"O08b2","page":1},"slipBasis":"commercial production","slip":8,"flags":["revised budget mid-build (Aug 2022), with escalation and contingency","schedule: commercial production planned and announced"],"finalKnown":"2022-08-03","slipKnown":"2024-08-02"},{"id":"O09","mine":"Greenstone","name":"Greenstone","company":"Equinox Gold (60%) with Orion Mine Finance (40%) at construction","commodity":"gold","country":"Canada (Ontario)","ccy":"USD","est":1225,"estStage":"FID","estDate":"2021-10-27","estSrc":{"doc":"O09a","page":2},"study":{"stage":"FID","date":"2021-10-27","capex":1225,"src":{"doc":"O09a","page":3}},"final":null,"finalLow":null,"finalHigh":null,"finalStatus":"not stated","finalDate":null,"finalSrc":{"doc":"O09b1","page":1},"ratio":null,"planned":"2024-H1","plannedSrc":{"doc":"O09a","page":2},"actual":null,"actualSrc":{"doc":"O09b1","page":1},"slipBasis":null,"slip":null,"flags":["no final cost published","first gold date not in the documents"],"finalKnown":null,"slipKnown":null},{"id":"O10","mine":"Motheo","name":"Motheo (T3)","company":"Sandfire Resources","commodity":"copper","country":"Botswana","ccy":"USD","est":259.3,"estStage":"FID","estDate":"2020-12-01","estSrc":{"doc":"O10a","page":1},"study":{"stage":"DFS","date":"2020-12-01","capex":259.3,"src":{"doc":"O10a","page":14}},"final":null,"finalLow":null,"finalHigh":null,"finalStatus":"on time and on budget, no figure","finalDate":null,"finalSrc":{"doc":"O10b2","page":9},"ratio":1.0,"planned":"2023-Q1","plannedSrc":{"doc":"O10a","page":1},"actual":"2023-05","actualSrc":{"doc":"O10b1","page":7},"slipBasis":"first production","slip":2,"flags":["“on time and on budget”, with no figure"],"finalKnown":"2023-08-31","slipKnown":"2023-07-27"},{"id":"O11","mine":"Quebrada Blanca 2","name":"Quebrada Blanca Phase 2 (QB2)","company":"Teck Resources (60%) with Sumitomo Metal Mining and Sumitomo Corporation (30%) and Enami (10%)","commodity":"copper","country":"Chile","ccy":"USD","est":4739,"estStage":"FID","estDate":"2018-12-04","estSrc":{"doc":"O11a","page":4},"study":{"stage":"FID","date":"2018-12-04","capex":4739,"src":{"doc":"O11a","page":1}},"final":8700.0,"finalLow":8600,"finalHigh":8800,"finalStatus":"latest estimate","finalDate":null,"finalSrc":{"doc":"O11b1","page":2},"ratio":1.8358,"planned":"2021-H2","plannedSrc":{"doc":"O11a","page":1},"actual":null,"actualSrc":{"doc":"O11b1","page":57},"slipBasis":null,"slip":null,"flags":["sanction estimate excludes escalation (US$300–470M)","later guidance states no dollar basis","first production date not in the documents"],"finalKnown":"2023-10-24","slipKnown":null}];
-// Their 25th, 50th and 75th percentiles set the Capex and schedule risk's Low, Medium and High.
+// Their 25th, 50th and 75th percentiles, in real terms (buildReal), set the Capex and schedule risk's Low, Medium and High.
 const BUILD_DOCS = {"O01a":{"t":"Kathleen Valley DFS confirms Tier-1 global lithium project...","d":"11 Nov 2021","u":"https://announcements.asx.com.au/asxpdf/20211111/pdf/452v4dtgf2cs05.pdf"},"O01b2":{"t":"Kathleen Valley Project Update","d":"29 Sep 2023","u":"https://announcements.asx.com.au/asxpdf/20230929/pdf/05vgffbyfp7b2c.pdf"},"O01b3":{"t":"Quarterly Activities Report, period ended 30 Sep 2024","d":"30 Oct 2024","u":"https://announcements.asx.com.au/asxpdf/20241030/pdf/069rx2plkp6nc8.pdf"},"O02a":{"t":"Stage 1 Definitive Feasibility Study Sets Scene for Australia's Next Lithium Producer","d":"26 Jul 2021","u":"https://hermes-cdn.investorhub.com/announcement-pdfs/asx/3996014.pdf?v=63942008452"},"O02b1":{"t":"First Spodumene Concentrate Produced","d":"27 Feb 2023","u":"https://hermes-cdn.investorhub.com/announcement-pdfs/asx/4328487.pdf?v=63941980773"},"O03a":{"t":"Mt Holland lithium project – final investment decision","d":"17 Feb 2021","u":"https://www.wesfarmers.com.au/docs/default-source/asx-announcements/mt-holland-lithium-project---final-investment-decision.pdf?sfvrsn=5c580fbb_0"},"O03b2":{"t":"2025 Full-year results","d":"28 Aug 2025","u":"https://announcements.asx.com.au/asxpdf/20250828/pdf/06ng4l6yzsc7ws.pdf"},"O04a":{"t":"Final Investment Decision for Goulamina Lithium Project","d":"4 Jan 2022","u":"https://announcements.asx.com.au/asxpdf/20220104/pdf/454q6nfz4n8pp2.pdf"},"O06a":{"t":"Montage announces Updated Feasibility Study at Koné Gold Project","d":"16 Jan 2024","u":"https://www.montagegold.com/_resources/news/2024/2024-01-16.pdf?v=120112"},"O06b1":{"t":"Montage Gold launches the construction of its Koné project","d":"18 Dec 2024","u":"https://www.montagegold.com/_resources/news/2024/2024-12-18%20_%20Montage%20Launches%20Construction%20Of%20Its%20Kone%20Project.pdf"},"O06b2":{"t":"Montage Gold continues to rapidly advance its Koné project on-budget and well on-schedule","d":"6 Oct 2025","u":"https://www.montagegold.com/_resources/news/2025/20251006_Montage-Gold-Provides-Construction-%20Update.pdf"},"O06b3":{"t":"Montage Gold achieves first gold pour at its Koné mine on budget and ahead of schedule","d":"27 Sep 2026","u":"https://www.montagegold.com/_resources/news/2026/20260927_Montage-Gold-Announces-First-Gold-Pour-at-the-Kon%C3%A9-Mine.pdf"},"O07a":{"t":"Bellevue Gold Project Stage One Feasibility Study","d":"18 Feb 2021","u":"https://s28.q4cdn.com/583965976/files/doc_multimedia/portfolios/bellevue-gold-feasibility-february-18-2021.pdf"},"O07b1":{"t":"Maiden net profit after tax of $75m for FY24","d":"2 Sep 2024","u":"https://announcements.asx.com.au/asxpdf/20240902/pdf/067d113ljqf35t.pdf"},"O08a":{"t":"IAMGOLD to proceed with construction of the Côté Gold Project","d":"21 Jul 2020","u":"https://s202.q4cdn.com/468687163/files/doc_news/2020/07/21/NR-23-20_Cote-Announcement-vFINAL.pdf"},"O08b1":{"t":"IAMGOLD announces results of Côté Gold project update","d":"3 Aug 2022","u":"https://s202.q4cdn.com/468687163/files/doc_news/2022/21/NR-220803_IMG_Cote_Update_vFINAL_.pdf"},"O08b2":{"t":"IAMGOLD announces commercial production at Côté Gold","d":"2 Aug 2024","u":"https://s202.q4cdn.com/468687163/files/doc_news/2024/08_August/iag240802_cote_commercial_timing_vfinal.pdf"},"O09a":{"t":"Equinox Gold announces groundbreaking for full-scale construction of Greenstone Mine","d":"27 Oct 2021","u":"https://www.equinoxgold.com/wp-content/uploads/2023/02/20211027-EQX-PR-GreenstoneConstruction.pdf"},"O09b1":{"t":"Equinox Gold's Greenstone Mine announces commercial production","d":"6 Nov 2024","u":"https://www.equinoxgold.com/wp-content/uploads/2024/11/20241106-EQX-PR-GGMCommercial.pdf"},"O10a":{"t":"Sandfire approves development of new long-life copper mine in Botswana (DFS / FID)","d":"1 Dec 2020","u":"https://www.sandfiremotheo.co.bw/site/PDF/548e8618-964b-462a-8255-24cf9a04bfaa/DefinitiveFeasibilityStudyfortheT3MotheoCopperSilverProject"},"O10b1":{"t":"June 2023 Quarterly Report","d":"27 Jul 2023","u":"https://www.sandfire.com.au/wp-content/uploads/2023/07/SandfireJune2023QuarterlyReport.pdf"},"O10b2":{"t":"2023 Annual Report and Appendix 4E","d":"31 Aug 2023","u":"https://announcements.asx.com.au/asxpdf/20230831/pdf/05tb461n656rn1.pdf"},"O11a":{"t":"Teck announces US$1.2 billion Quebrada Blanca transaction; QB2 construction to proceed","d":"4 Dec 2018","u":"https://www.teck.com/media/18-44-TR.pdf"},"O11b1":{"t":"Teck Q3 2023 News Release","d":"24 Oct 2023","u":"https://www.teck.com/media/2023-Oct-Q3-Report.pdf"}};
 // Which builds count: with a valuation date, only those whose outcome was public by then (the date of the document that gives the final
 // or latest cost, or the actual first production; an interim update before it is not used), less any you leave out (state.dep.buildsOut,
 // ids). With no builds left, the levels fall back to starting assumptions. Worked out again only when the date or the leave-outs change.
 const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 const isoText = (iso) => dateText(Date.parse(`${iso}T00:00:00Z`));
+// A build's final ÷ estimate in real terms. The outcome is spent between the decision and the document that gives it, so it is
+// restated from the money of the midpoint of those two dates to the money of the estimate's date, with the CPI of the build's
+// currency: Australian by quarter, Canadian by month, US CPI-U by calendar-year average (the only US series here; 2026 at the
+// latest index). The estimate is taken to be in the money of its date, as Mt Holland's states (real 2021 dollars) and Quebrada
+// Blanca 2's implies (it leaves out escalation). A date no index covers keeps the ratio as reported.
+function priceAt(ccy, iso) {
+  const m = /^(\d{4})-(\d{2})/.exec(iso || ''); if (!m) return null; const y = +m[1]; const mo = +m[2];
+  if (ccy === 'AUD') { const i = (y - 2019) * 4 + Math.floor((mo - 1) / 3); return i >= 0 && i < AU_CPI_Q.length ? AU_CPI_Q[i] : null; }
+  if (ccy === 'CAD') { const i = (y - 2019) * 12 + mo - 1; return i >= 0 && i < CA_CPI_M.length ? CA_CPI_M[i] : null; }
+  if (ccy === 'USD') return CPI_U[y] || (y === 2026 ? CPI_TO : null);
+  return null;
+}
+const buildRealMemo = new Map();
+function buildReal(b) {
+  if (b.ratio == null) return null;
+  if (buildRealMemo.has(b.id)) return buildRealMemo.get(b.id);
+  const t0 = Date.parse(`${b.estDate}T00:00:00Z`); const t1 = Date.parse(`${b.finalKnown}T00:00:00Z`);
+  const mid = isFinite(t0) && isFinite(t1) ? new Date((t0 + t1) / 2).toISOString().slice(0, 10) : null;
+  const p0 = priceAt(b.ccy, b.estDate); const p1 = mid ? priceAt(b.ccy, mid) : null;
+  const out = p0 && p1 ? { ratio: b.ratio * p0 / p1, f: p1 / p0, mid } : { ratio: b.ratio, f: null, mid };
+  buildRealMemo.set(b.id, out); return out;
+}
 let buildQMemo = null;
 function buildQ() {
   let d = null; try { d = state.dep; } catch (e) { /* before the state exists: every build */ }
@@ -1028,7 +1050,7 @@ function buildQ() {
   const asAt = asAtOk(at) && Date.parse(`${at}T00:00:00Z`) !== MODEL.valuationUTC ? at : null;
   const outIds = new Set(Array.isArray(out) ? out : []); const known = (iso) => !asAt || (iso != null && iso <= asAt);
   const rB = BUILDS.filter((b) => b.ratio != null && !outIds.has(b.id) && known(b.finalKnown)); const sB = BUILDS.filter((b) => b.slip != null && !outIds.has(b.id) && known(b.slipKnown));
-  const r = rB.map((b) => b.ratio); const sl = sB.map((b) => b.slip);
+  const r = rB.map((b) => buildReal(b).ratio); const sl = sB.map((b) => b.slip);
   const q = { asAt, atText: asAt ? isoText(asAt) : '', outIds, known, rIds: new Set(rB.map((b) => b.id)), sIds: new Set(sB.map((b) => b.id)), left: BUILDS.filter((b) => outIds.has(b.id)).map((b) => b.mine),
     r: r.length ? quartiles(r) : { q1: 1, median: 1.15, q3: 1.35, n: 0 }, s: sl.length ? quartiles(sl) : { q1: 0, median: 6, q3: 12, n: 0 }, within40: r.filter((x) => x <= 1.4).length };
   q.tail = `${asAt ? ` public by ${q.atText}` : ''}${q.left.length ? `, leaving out ${andList(q.left)}` : ''}`;
@@ -1039,12 +1061,12 @@ const nBuilds = (n) => `${n} build${n === 1 ? '' : 's'}`;
 const capexLevel = (q, k, name) => { const c = q.r[k] - 1; const mo = Math.max(0, q.s[k]); const of = (n) => (n ? `${name} of ${nBuilds(n)}` : 'a starting assumption: no build left to set it');
   return { text: `Capex ${c < 0 ? '−' : '+'}${Math.abs(c * 100).toFixed(0)}% (${of(q.r.n)}), ${mo % 1 ? mo.toFixed(1) : mo.toFixed(0)} months late (${of(q.s.n)})${q.r.n || q.s.n ? q.tail : ''}`, fx: { capex: c, depositDelay: mo / 12 } }; };
 // What the three levels rest on, in a line: the two samples' sizes and any builds left out.
-const buildBasisText = (q = buildQ()) => `Low, Medium and High are the 25th, 50th and 75th percentiles of ${q.r.n ? `${nBuilds(q.r.n)}’ costs` : 'no build’s cost (starting assumptions)'} and ${q.s.n ? `${nBuilds(q.s.n)}’ first production` : 'no build’s first production (starting assumptions)'}${q.tail}.`;
+const buildBasisText = (q = buildQ()) => `Low, Medium and High are the 25th, 50th and 75th percentiles of ${q.r.n ? `${nBuilds(q.r.n)}’ costs in real terms` : 'no build’s cost (starting assumptions)'} and ${q.s.n ? `${nBuilds(q.s.n)}’ first production` : 'no build’s first production (starting assumptions)'}${q.tail}.`;
 const signPct = (x) => `${x < 0 ? '−' : '+'}${Math.abs(x * 100).toFixed(0)}%`;
 // The levels in a sentence, and what they rest on: for the assumptions list and the workbook.
 function buildLevelsText(q = buildQ()) {
   const p = ['L', 'M', 'H'].map((L) => signPct(q.levels[L].fx.capex));
-  return q.r.n ? `Low, Medium and High are the 25th, 50th and 75th percentiles of ${q.r.n} real build${q.r.n === 1 ? '' : 's'}’ costs and ${nBuilds(q.s.n)}’ first production${q.tail}: capex ${p[0]}, ${p[1]} and ${p[2]} over the estimate at the decision to build`
+  return q.r.n ? `Low, Medium and High are the 25th, 50th and 75th percentiles of ${nBuilds(q.r.n)}’ costs in real terms and ${nBuilds(q.s.n)}’ first production${q.tail}: capex ${p[0]}, ${p[1]} and ${p[2]} over the estimate at the decision to build`
     : `Low, Medium and High are starting assumptions, capex ${p[0]}, ${p[1]} and ${p[2]}: no build’s final cost${q.asAt ? ` public by ${q.atText}` : ''} is left to set them`;
 }
 const buildSampleNote = (q = buildQ()) => `Build outcomes on the Comps tab lists them, with the announcement pages${q.asAt ? '; with a valuation date, a build counts once the document giving its outcome was public' : ''}. ${q.r.n > 1 ? `${q.r.n} builds, most during the 2021–23 cost surge, are a small sample.` : q.r.n === 1 ? 'One build is a very small sample.' : ''}`.trim();
@@ -1704,9 +1726,11 @@ const PRICE_RISK = {
   copper: { vol: 22, half: 5, src: 'Fitted to World Bank Pink Sheet annual averages, 1990–2025 (REQ agrees): 20.7% a year shocks. Half-life 5 years, the bias-corrected 1960–2025 fit (3 years before the correction)' },
   spodumene: { vol: 62, half: 3, src: 'Fitted to REQ quarterly China spodumene prices, 2018–2026: 30% a quarter shocks. Half-life 3 years, the uncorrected fit: one boom and bust is too short a history to correct, so treat it as a rough guide' }
 };
-// For each number a risk moves: [the direction that hurts (+1 higher, -1 lower), n = normal or ln = lognormal (never below zero), limits]
+// For each number a risk moves: [the direction that hurts (+1 higher, -1 lower), n = normal, ln = lognormal (never below zero),
+// lr = a lognormal cost ratio (1 + the overrun: a build can come in under its estimate, as Motheo did in real terms, but never
+// costs nothing), limits]
 const MC_KEYS = { grade: [-1, 'n', -0.9, 1], life: [-1, 'n', -0.9, 1], recPts: [-1, 'n', -100, 100], mining: [1, 'n', -0.5, 5], procGa: [1, 'n', -0.5, 5],
-  site: [1, 'n', -0.5, 5], capex: [1, 'ln'], finCost: [1, 'ln'], depositDelay: [1, 'ln'] };   // no build in the history came in under its estimate
+  site: [1, 'n', -0.5, 5], capex: [1, 'lr'], finCost: [1, 'ln'], depositDelay: [1, 'ln'] };
 const Z90 = 1.2815515655;   // a standard normal's 90th percentile
 // Random numbers: a small fast generator, seeded afresh for each run and each risk, so moving one risk leaves the others' draws alone.
 function mulberry32(a) { return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -1739,6 +1763,7 @@ function mcPlan(asset, levels) {
       const mean = dialNum(d, k, x); const sd = Math.abs(dialNum(d, k, x + 1) - dialNum(d, k, x - 1)) / 2 / Z90;
       const q = { k, mean, sd, dir, dist, lo, hi };
       if (dist === 'ln' && mean > 0 && sd > 0) { const s2 = Math.log(1 + (sd / mean) ** 2); q.m = Math.log(mean) - s2 / 2; q.s = Math.sqrt(s2); }
+      if (dist === 'lr' && mean > -1 && sd > 0) { const R = 1 + mean; const s2 = Math.log(1 + (sd / R) ** 2); q.m = Math.log(R) - s2 / 2; q.s = Math.sqrt(s2); }
       keys.push(q);
     }
     return { d, i, x, keys, events: (fx.events || []).filter((e) => e.p > 0),
@@ -1747,7 +1772,8 @@ function mcPlan(asset, levels) {
   }).filter(Boolean);
 }
 // One number a risk moves, at its normal score z (higher is worse).
-const mcValue = (q, z) => (q.dist === 'ln' ? (q.s != null ? Math.exp(q.m + q.s * z) : Math.max(0, q.mean)) : Math.max(q.lo, Math.min(q.hi, q.mean + q.dir * q.sd * z)));
+const mcValue = (q, z) => (q.dist === 'lr' ? (q.s != null ? Math.exp(q.m + q.s * z) - 1 : q.mean)
+  : q.dist === 'ln' ? (q.s != null ? Math.exp(q.m + q.s * z) : Math.max(0, q.mean)) : Math.max(q.lo, Math.min(q.hi, q.mean + q.dir * q.sd * z)));
 // The price path's settings: each year's step, and how much is carried into the next.
 function mcPrice(c, o = {}) {
   const pr = { ...PRICE_RISK[c] || PRICE_RISK.gold, ...o }; const vol = Math.max(0, pr.vol) / 100; const half = pr.half > 0 ? pr.half : Infinity;
@@ -2819,11 +2845,12 @@ const costMoney = (v, d) => { const c = localCcy(d); const t = money(v); return 
 // date in 2020–2025), its US$ figures with US CPI-U, as the typical values do; costs a study states in A$ or C$ go back to that money at
 // its own exchange rate (ex.fx, US$ per unit), are restated with Australian or Canadian CPI, and are turned into US$ at the rate of the
 // valuation date (costCcy, costFx)
-// (BLS annual averages to the November 2026 index, 336.040; 2025 averages its 11 published months); and ex.mine sets terms that have changed since the study
+// (BLS annual averages to the November 2026 index, 336.040; 2025 averages its 11 published months; 2018 and 2019 restate only the builds’
+// estimates below); and ex.mine sets terms that have changed since the study
 // (Ewoyaa: Ghana's 2025 sliding royalty and the 13% free carry in the ratified lease, in place of the study's 5% and 10%).
 // The study's own money comes with its costs: its price deck, by-product credits, freight, and refining, treatment and selling charges, so its
 // margins stay as the study has them. Tax losses and an opening tax base are amounts of tax pool, not money of a year, and stay as they are.
-const CPI_U = { 2020: 258.811, 2021: 270.970, 2022: 292.655, 2023: 304.702, 2024: 313.689, 2025: 321.943 };
+const CPI_U = { 2018: 251.107, 2019: 255.657, 2020: 258.811, 2021: 270.970, 2022: 292.655, 2023: 304.702, 2024: 313.689, 2025: 321.943 };
 const CPI_TO = 336.040;   // November 2026, the latest index
 const cpiFactor = (year) => (CPI_U[year] ? CPI_TO / CPI_U[year] : 1);
 // Price indices from January 2019, for A$ and C$ costs and the money of a past valuation date (data/research/indices_fx_req_2026-12.json):
@@ -5538,7 +5565,10 @@ const needAxes = () => Object.keys(NEED_AXES).filter((k) => k !== 'capex' || has
 const solveBy = () => (solveFors().includes(state.mc.solveFor) ? state.mc.solveFor : 'lt');
 const needBy = () => (needAxes().includes(state.mc.need) ? state.mc.need : 'recovery');
 // The case move at which equity value after risks equals a target in US$, on top of the case's own move; the deck, the long-term
-// price, the rate and the other moves stay. Value rises with recovery and falls with costs, so bisection finds it.
+// price, the rate and the other moves stay. Value rises with recovery and falls with costs, but not always smoothly: where a
+// bigger cost makes the mine close a year earlier, equity value steps up by a year of head office, so it can reach the target
+// more than once. So the search steps out from no move, doubling, to the first step past the target, and bisects there: an
+// answer near the inputs as they are, though a dip narrower than a step can be stepped over.
 function caseSolve(key, target) {
   const S = SOLVE_FOR[key]; const a = assetById('custom'); const D = a.derived;
   if (!S || !S.k || !(D.resMt > 0) || D.missing.length || !isFinite(target)) return null;
@@ -5548,7 +5578,9 @@ function caseSolve(key, target) {
   if (!(best - worst > 1e5)) return { ...out, none: true };   // the move does not change the value
   if (target <= worst) return { ...out, below: true };
   if (target > best) return { ...out, above: true };
-  const g = (m) => (S.up ? 1 : -1) * (eq(m) - target); let lo = S.lo; let hi = S.hi;
+  const g = (m) => (S.up ? 1 : -1) * (eq(m) - target); let lo; let hi;
+  if (g(0) >= 0) { hi = 0; for (let st = 1; ; st *= 2) { const x = Math.max(S.lo, -st); if (x === S.lo || g(x) < 0) { lo = x; break; } hi = x; } }
+  else { lo = 0; for (let st = 1; ; st *= 2) { const x = Math.min(S.hi, st); if (x === S.hi || g(x) >= 0) { hi = x; break; } lo = x; } }
   for (let i = 0; i < 60 && hi - lo > 0.002; i++) { const mid = (lo + hi) / 2; if (g(mid) >= 0) hi = mid; else lo = mid; }
   const m = Math.round((lo + hi) / 2 * 100) / 100; return { ...out, m, v: eq(m) };
 }
@@ -5629,7 +5661,7 @@ function mcBid(R, an) {
   const net = netCash() - (an.risk.pvHeadOffice || 0); const offer = mcOffer(an); const conf = state.mc.conf / 100;   // the bridge from project NPV to equity value
   return { net, offer, conf, chance: mcChance(R, offer.v - net), walk: R.at(1 - conf) + net };
 }
-const RANGE_TIP = (pp) => `<p>${num1(MC.runs, 0)} runs. Each draws every risk around its setting now and a price path around the deck, and values the project the way the main case does. A risk’s draws average its setting, so the runs centre close to the value after risks. Its middle four runs in five span one setting either side: at Medium, as wide as the gap from Low to High. The parts of one risk move together (a capex overrun comes with its delay); the risks are independent of each other and of the price.</p>
+const RANGE_TIP = (pp) => `<p>${num1(MC.runs, 0)} runs. Each draws every risk around its setting now and a price path around the deck, and values the project the way the main case does. A risk’s draws average its setting, so the runs centre close to the value after risks. Its middle four runs in five span one setting either side: at Medium, as wide as the gap from Low to High. Capex is drawn as a cost ratio that can fall below the estimate but never to nothing, so a build can come in under budget, as Motheo did in real terms. The parts of one risk move together (a capex overrun comes with its delay); the risks are independent of each other and of the price.</p>
   <p>Stoppages, a royalty rise and a bigger state stake happen or not, at their stated chances. Political risk stays in the discount rate, as the country premium. Prices wander around the deck and are pulled back to it: ${num1(pp.vol, 1)}% a year volatility, with a swing halving in ${num1(pp.half, 1)} years. A run cannot see ahead, so it pauses any year that would lose more than its fixed costs and mines that ore at the end.</p>
   <p>The average can differ from the value after risks where the model is not a straight line: a royalty that slides with the price, tax, pausing in bad years and delays. Costs do not rise and fall with the price here, and exchange rates do not move.</p>
   <p>Every run uses the same random numbers (seed ${MC.seed}), so changing an input changes the result through that input only. Equity value is NPV after risks plus cash, less debt, plus other assets. A price earns the rate when the run is worth at least that much.</p>`;
@@ -5944,22 +5976,23 @@ const monthsText = (m) => (m == null ? '–' : m === 0 ? 'on time' : `${Math.abs
 function capexVsBuilds() {
   const dl = DIALS.find((d) => d.id === 'capex'); const x = levelNum(state.levels.custom.capex); const fx = fxAt(dl, x);
   const ratio = 1 + (fx.capex || 0); const q = buildQ(); const rated = BUILDS.filter((b) => q.rIds.has(b.id));
-  return { x, ratio, slip: (fx.depositDelay || 0) * 12, n: rated.length, under: rated.filter((b) => b.ratio <= ratio + 1e-9).length };
+  return { x, ratio, slip: (fx.depositDelay || 0) * 12, n: rated.length, under: rated.filter((b) => buildReal(b).ratio <= ratio + 1e-9).length };
 }
 let buildsChart = false;
 function buildsHTML(a) {
   if (!BUILDS.length) return '';
   const rated = BUILDS.filter((b) => b.ratio != null); const nSlip = BUILDS.filter((b) => b.slip != null).length;
   const Q = buildQ(); const you = capexVsBuilds(); const D = a.derived; buildsChart = rated.length > 0;
-  const lv = DIALS.find((d) => d.id === 'capex').levels; const pctOf = (L) => `+${num1(lv[L].fx.capex * 100, 0)}%`; const moOf = (L) => num1(lv[L].fx.depositDelay * 12, 1);
-  const tip = `<p>How ${rated.length} builds came in: the final cost, or the latest estimate when the build was not finished or no final figure was published, ÷ the estimate at the decision to build (the study’s, where the documents give no FID figure). A company’s “on budget” counts as 1.0×. First production, or commercial production where that is what the plan dated, against the plan.</p>
-    <p>Each comparison stays in the currency and dollar basis the documents state, and the notes say where the two figures differ in basis or scope. Every figure is from the company’s own announcements, with the page; hover a source for its title, or open it.</p>
+  const lv = DIALS.find((d) => d.id === 'capex').levels; const pctOf = (L) => signPct(lv[L].fx.capex); const moOf = (L) => num1(lv[L].fx.depositDelay * 12, 1);
+  const tip = `<p>How ${rated.length} builds came in: the final cost, or the latest estimate when the build was not finished or no final figure was published, ÷ the estimate at the decision to build (the study’s, where the documents give no FID figure). A company’s “on budget” counts as 1.0× as reported. First production, or commercial production where that is what the plan dated, against the plan.</p>
+    <p>Each build is compared in its own currency and in real terms. The outcome is spent between the decision and the document that gives it, so it is restated from the money of the midpoint of those two dates to the money of the estimate’s date, with that currency’s CPI (Australian by quarter, US CPI-U by calendar year). The estimate is taken to be in the money of its date, as Mt Holland’s states (real 2021 dollars). The table gives each ratio as reported too, and the notes say where the two figures differ in basis or scope. CPI takes out general inflation only: mining costs rose faster in 2021–23, and that excess stays in the ratios. Every figure is from the company’s own announcements, with the page; hover a source for its title, or open it.</p>
     <p><b>Capex and schedule</b> takes its Low, Medium and High from these builds: their 25th, 50th and 75th percentiles, ${pctOf('L')}, ${pctOf('M')} and ${pctOf('H')} on capex (of ${nBuilds(Q.r.n)}), and ${moOf('L')}, ${moOf('M')} and ${moOf('H')} months on first production (of ${nBuilds(Q.s.n)})${esc(Q.tail)}. A feasibility estimate starts at Low, a pre-feasibility one at Medium and anything earlier at High. Six builds, most of them during the 2021–23 cost surge, are a small sample.</p>
     <p>With a valuation date, a build counts only once the document giving its outcome was public by that date: its final cost and its first production each count from their own document. Untick a build to leave it out. A study whose own build is listed (Kathleen Valley, Finniss) loads with it left out, so the project’s own overrun or delay does not set its own risk: tick it to count it.</p>`;
-  const rows = [...BUILDS].sort((x, y) => (y.ratio ?? -1) - (x.ratio ?? -1)).map((b) => {
+  const rr = (b) => (b.ratio == null ? -1 : buildReal(b).ratio);
+  const rows = [...BUILDS].sort((x, y) => rr(y) - rr(x)).map((b) => {
     const fin = b.final != null ? (b.finalLow != null ? `${ccyM(b.ccy, b.finalLow)}–${ccyM(b.ccy, b.finalHigh)}` : ccyM(b.ccy, b.final)) : b.ratio != null ? 'on budget' : '–';
     const finWhat = b.ratio == null ? 'no final cost published' : b.finalStatus || '';
-    const ratio = b.ratio == null ? '–' : `${numFixed(b.ratio, 2)}×`;
+    const re = buildReal(b); const ratio = re ? `${numFixed(re.ratio, 2)}×` : '–';
     const who = String(b.company || '').split(/ \(| with |:|,/)[0].trim(); const where = String(b.country || '').replace(/^Australia \((.+)\)$/, '$1').replace(/^Canada \((.+)\)$/, '$1');
     const used = Q.rIds.has(b.id) || Q.sIds.has(b.id); const can = (b.ratio != null && Q.known(b.finalKnown)) || (b.slip != null && Q.known(b.slipKnown));
     const late = (iso) => `<small>public from ${esc(isoText(iso))}</small>`;
@@ -5968,41 +6001,41 @@ function buildsHTML(a) {
       <td>${esc(COM_SHORT[b.commodity] || b.commodity)}</td>
       <td class="n">${esc(ccyM(b.ccy, b.est))}<small>${esc([b.estStage, ymText(b.estDate)].filter(Boolean).join(', '))}</small></td>
       <td class="n">${esc(fin)}<small>${esc(finWhat)}</small></td>
-      <td class="n"><b class="${b.ratio > 1.4 ? 'neg' : ''}">${ratio}</b>${b.ratio != null && !Q.known(b.finalKnown) ? late(b.finalKnown) : ''}</td>
+      <td class="n"><b class="${re && re.ratio > 1.4 ? 'neg' : ''}">${ratio}</b>${re ? `<small>${numFixed(b.ratio, 2)}× as reported</small>` : ''}${b.ratio != null && !Q.known(b.finalKnown) ? late(b.finalKnown) : ''}</td>
       <td class="wrap-cell small">${esc(ymText(b.planned))} → ${esc(ymText(b.actual))}<br><b>${esc(monthsText(b.slip))}</b>${b.slipBasis === 'commercial production' ? ' (commercial production)' : ''}${b.slip != null && !Q.known(b.slipKnown) ? late(b.slipKnown) : ''}</td>
       <td class="wrap-cell small">${b.flags.map(esc).join('; ')}</td>
       <td class="wrap-cell small c-src">${[b.estSrc, b.finalSrc, b.actualSrc].filter((s, i, arr) => s && arr.findIndex((t) => t && t.doc === s.doc && t.page === s.page) === i).map(docLink).join(', ')}</td></tr>`;
   }).join('');
-  const sum = Q.r.n ? `<p class="c-deal-range"><span class="muted">Final ÷ estimate</span> <b>${num1(Q.r.median, 2)}× median</b> <span class="muted">${num1(Q.r.q1, 2)}–${num1(Q.r.q3, 2)}× for the middle half; ${Q.within40} of ${Q.r.n} finished within 40% of the estimate${Q.s.n ? `; first production a median ${monthsText(Q.s.median)} (${Q.s.n} build${Q.s.n === 1 ? '' : 's'})` : ''}</span></p>` : '';
+  const sum = Q.r.n ? `<p class="c-deal-range"><span class="muted">Final ÷ estimate, in real terms</span> <b>${num1(Q.r.median, 2)}× median</b> <span class="muted">${num1(Q.r.q1, 2)}–${num1(Q.r.q3, 2)}× for the middle half; ${Q.within40} of ${Q.r.n} finished within 40% of the estimate${Q.s.n ? `; first production a median ${monthsText(Q.s.median)} (${Q.s.n} build${Q.s.n === 1 ? '' : 's'})` : ''}</span></p>` : '';
   const few = [Q.r.n === 0 ? 'No final cost is left, so capex uses starting assumptions.' : Q.r.n < 4 ? `Only ${Q.r.n} final cost${Q.r.n === 1 ? ' is' : 's are'} left to set the levels, so treat them as rough.` : '',
     Q.s.n === 0 ? 'No first production is left, so the months late are starting assumptions.' : ''].filter(Boolean).join(' ');
   const nL = Q.left.length; const setBy = `${Q.r.n} of ${rated.length} final costs and ${Q.s.n} of ${nSlip} first productions set the levels`; const leftOut = nL ? `${esc(andList(Q.left))} ${nL === 1 ? 'is' : 'are'} left out` : '';
   const basis = Q.asAt || nL ? `<p class="small">${Q.asAt ? `Only outcomes public by ${esc(Q.atText)}, the valuation date, count${nL ? `, and ${leftOut}` : ''}` : leftOut}: ${setBy}.${nL ? ` <button type="button" class="link-btn" data-builds-all>Use ${nL === 1 ? 'it' : 'them'} again</button>` : ''}</p>${few ? `<p class="c-warn">${few}</p>` : ''}` : '';
-  const yours = `<p class="small">Your capex setting, ${esc(levelName(you.x).toLowerCase())}: ${pct(you.ratio - 1, 0, true)} on ${money(D.capexRisky * 1e6)}${D.capexRisky < D.capexM - 0.05 ? ' not yet committed' : ''} and ${num1(you.slip, 1)} months late. ${you.under} of ${you.n} builds came in at or under ${num1(you.ratio, 2)}×. <button type="button" class="link-btn" data-go="dcf#lvl-capex">Capex and schedule risk</button></p>`;
+  const yours = `<p class="small">Your capex setting, ${esc(levelName(you.x).toLowerCase())}: ${pct(you.ratio - 1, 0, true)} on ${money(D.capexRisky * 1e6)}${D.capexRisky < D.capexM - 0.05 ? ' not yet committed' : ''} and ${num1(you.slip, 1)} months late. ${you.under} of ${you.n} builds came in at or under ${num1(you.ratio, 2)}× in real terms. <button type="button" class="link-btn" data-go="dcf#lvl-capex">Capex and schedule risk</button></p>`;
   return `${panelFold('cmp-builds')}<summary class="c-ph"><h2 id="cmp-builds-t">Build outcomes${info('i-builds', tip, 'About the build outcomes')}</h2>${xpBtn('cmp-builds', 'the build outcomes chart and table')}</summary>
-    <p class="small muted">Real builds’ final or latest capex against the estimate at the decision to build, and their first production against the plan. They set the Capex and schedule risk; untick one under Every build to leave it out.</p>
+    <p class="small muted">Actual builds’ final or latest capex against the estimate at the decision to build, both in the money of the estimate’s date, and their first production against the plan. They set the Capex and schedule risk; untick one under Every build to leave it out.</p>
     ${sum}${basis}${yours}
     <div class="c-legend small" aria-hidden="true"><span><i class="lg-used"></i>${Q.r.n < rated.length ? 'Used' : 'A build'}</span>${Q.r.n < rated.length ? '<span><i class="lg-out"></i>Not used</span>' : ''}<span><i class="lg-band"></i>Within 40% of the estimate</span><span><i class="lg-you"></i>Your setting</span></div>
     <div class="chart c-cmp-chart" id="cmp-builds-chart"></div>
     <details class="more c-fold" data-open-id="sec-builds" ${state.open.has('sec-builds') ? 'open' : ''}><summary>Every build, with its notes and sources</summary>
-    <div class="table-wrap"><table class="cmp c-ctab c-btab"><caption class="sr-only">Build outcomes: capex and schedule against the estimate</caption><thead><tr><th scope="col" class="c-use">Use</th><th scope="col">Build</th><th scope="col">Metal</th><th scope="col">Estimate</th><th scope="col">Final or latest</th><th scope="col">÷ estimate</th><th scope="col">First production</th><th scope="col">Notes</th><th scope="col">Sources</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="table-wrap"><table class="cmp c-ctab c-btab"><caption class="sr-only">Build outcomes: capex and schedule against the estimate</caption><thead><tr><th scope="col" class="c-use">Use</th><th scope="col">Build</th><th scope="col">Metal</th><th scope="col">Estimate</th><th scope="col">Final or latest</th><th scope="col">÷ estimate, real</th><th scope="col">First production</th><th scope="col">Notes</th><th scope="col">Sources</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="small muted">Untick a build to leave it out.${Q.asAt ? ' An outcome marked “public from” a date after the valuation date does not count yet.' : ''} Grey rows set nothing: no outcome in the documents${Q.asAt ? ', none public by the valuation date,' : ''} or left out. A build with no final cost counts for the schedule only. The collector skipped Séguéla (web pages only) and found no outcome document for Goulamina.</p></details></details>`;
 }
-// One dot per build on final ÷ estimate, the Low, Medium and High settings marked, your setting dashed.
+// One dot per build on final ÷ estimate in real terms, the Low, Medium and High settings marked, your setting dashed.
 function buildsSVG(width) {
-  const W = Math.max(300, width); const narrow = W < 520; const rated = BUILDS.filter((b) => b.ratio != null).sort((x, y) => x.ratio - y.ratio);
+  const W = Math.max(300, width); const narrow = W < 520; const rated = BUILDS.filter((b) => b.ratio != null).map((b) => ({ ...b, real: buildReal(b).ratio })).sort((x, y) => x.real - y.real);
   const labelW = narrow ? 96 : 140; const rowH = 26; const top = 30; const H = top + rated.length * rowH + 26;
   const you = capexVsBuilds(); const lv = DIALS.find((d) => d.id === 'capex').levels; const q = buildQ();
-  const hi = Math.max(2.4, ...rated.map((b) => b.ratio), you.ratio) + 0.1; const lo = 0.9;
+  const hi = Math.max(2.4, ...rated.map((b) => b.real), you.ratio) + 0.1; const lo = Math.min(0.8, ...rated.map((b) => b.real - 0.05), you.ratio - 0.05, ...LEVELS.map((L) => 0.95 + lv[L].fx.capex));
   const x0 = labelW + 8; const x1 = W - 12; const sx = (v) => x0 + (v - lo) / (hi - lo) * (x1 - x0);
-  let g = `<rect x="${sx(1).toFixed(1)}" y="${top - 6}" width="${(sx(1.4) - sx(1)).toFixed(1)}" height="${rated.length * rowH + 6}" class="f-band"/>`;
-  for (let t = 1; t <= hi + 1e-9; t += 0.5) g += `<line x1="${sx(t).toFixed(1)}" x2="${sx(t).toFixed(1)}" y1="${top - 6}" y2="${top + rated.length * rowH}" class="${t === 1 ? 's-axis' : 's-grid'}"/><text x="${sx(t).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" class="t-muted">${num1(t, 1)}×</text>`;
+  const b0 = Math.max(lo, 0.6); let g = `<rect x="${sx(b0).toFixed(1)}" y="${top - 6}" width="${(sx(1.4) - sx(b0)).toFixed(1)}" height="${rated.length * rowH + 6}" class="f-band"/>`;
+  for (let t = Math.ceil(lo * 2) / 2; t <= hi + 1e-9; t += 0.5) g += `<line x1="${sx(t).toFixed(1)}" x2="${sx(t).toFixed(1)}" y1="${top - 6}" y2="${top + rated.length * rowH}" class="${t === 1 ? 's-axis' : 's-grid'}"/><text x="${sx(t).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" class="t-muted">${num1(t, 1)}×</text>`;
   [['L', 'Low'], ['M', 'Medium'], ['H', 'High']].forEach(([L, name], i) => { const v = 1 + lv[L].fx.capex; const xx = sx(v);
     g += `<line x1="${xx.toFixed(1)}" x2="${xx.toFixed(1)}" y1="${top - 6}" y2="${top + rated.length * rowH}" class="s-before" stroke-width="1" stroke-dasharray="2 3"/><text x="${xx.toFixed(1)}" y="${top - 10 - (i % 2) * 0}" text-anchor="middle" font-size="10.5" class="t-muted t-halo">${name}</text>`; });
   const xy = sx(you.ratio); g += `<line x1="${xy.toFixed(1)}" x2="${xy.toFixed(1)}" y1="${top - 6}" y2="${top + rated.length * rowH}" class="s-you" stroke-width="2"/>`;   // under the dots and their labels
-  rated.forEach((b, i) => { const y = top + i * rowH + rowH / 2; const cx = sx(b.ratio);
-    g += `<text x="0" y="${(y + 4).toFixed(1)}" font-size="12" class="t-ink">${esc(b.mine)}</text><circle cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" class="${q.rIds.has(b.id) ? 'p-used' : 'p-out'}"/><text x="${(cx + 9).toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="11" class="t-muted t-halo">${numFixed(b.ratio, 2)}×</text>`; });
-  const desc = `Final capex ÷ the estimate at the decision to build: ${rated.map((b) => `${b.mine} ${num1(b.ratio, 2)}×`).join(', ')}. Your setting ${num1(you.ratio, 2)}×; Low, Medium and High at ${['L', 'M', 'H'].map((L) => `${num1(1 + lv[L].fx.capex, 2)}×`).join(', ')}.${rated.some((b) => !q.rIds.has(b.id)) ? ` Not used: ${rated.filter((b) => !q.rIds.has(b.id)).map((b) => b.mine).join(', ')}.` : ''}`;
+  rated.forEach((b, i) => { const y = top + i * rowH + rowH / 2; const cx = sx(b.real);
+    g += `<text x="0" y="${(y + 4).toFixed(1)}" font-size="12" class="t-ink">${esc(b.mine)}</text><circle cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" class="${q.rIds.has(b.id) ? 'p-used' : 'p-out'}"/><text x="${(cx + 9).toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="11" class="t-muted t-halo">${numFixed(b.real, 2)}×</text>`; });
+  const desc = `Final capex ÷ the estimate at the decision to build, in real terms: ${rated.map((b) => `${b.mine} ${num1(b.real, 2)}× (${num1(b.ratio, 2)}× as reported)`).join(', ')}. Your setting ${num1(you.ratio, 2)}×; Low, Medium and High at ${['L', 'M', 'H'].map((L) => `${num1(1 + lv[L].fx.capex, 2)}×`).join(', ')}.${rated.some((b) => !q.rIds.has(b.id)) ? ` Not used: ${rated.filter((b) => !q.rIds.has(b.id)).map((b) => b.mine).join(', ')}.` : ''}`;
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}</svg>`;
 }
 function drawBuilds() { const el = document.getElementById('cmp-builds-chart'); if (!el || !buildsChart || !el.getClientRects().length) return; el.innerHTML = buildsSVG(el.clientWidth || 600); }
@@ -6173,9 +6206,9 @@ function buildCSV() {
     ...(() => { const s = ltSolveNow(); const r = s && s.res; return r && r.lt != null ? [line(s.t.own ? 'Long-term price the price you pay needs, after risks' : 'Long-term price the market cap needs, after risks', r.lt.toFixed(CP[D.commodity].priceDp), `${CP[D.commodity].price}, real; for ${m2(s.t.v)} US$M`)] : []; })(),
     ...dv.methods.map((m) => line(`Method: ${m.label}`, `${m2(m.lo)} to ${m2(m.hi)}`, `US$M; mid ${m2(m.mid)}; ${m.note}`)), '');
   out.push(line('Comparable', 'Kind', 'Multiple', 'Unit', 'Used', 'Note', 'Origin'), ...compRows(D.commodity).map((r) => line(...r)), '');
-  if (BUILDS.length) out.push(line('Build outcome', 'Metal', 'Currency', 'Estimate (M)', 'Estimate basis', 'Final or latest (M)', 'Final ÷ estimate', 'Planned first production', 'Actual', 'Months late', 'Notes', 'Sources', 'Sets the capex risk'),
+  if (BUILDS.length) out.push(line('Build outcome', 'Metal', 'Currency', 'Estimate (M)', 'Estimate basis', 'Final or latest (M)', 'Final ÷ estimate, as reported', 'Final ÷ estimate, real', 'CPI, estimate to midpoint', 'Planned first production', 'Actual', 'Months late', 'Notes', 'Sources', 'Sets the capex risk'),
     ...BUILDS.map((b) => line(b.mine, COM_SHORT[b.commodity] || b.commodity, b.ccy, b.est, [b.estStage, b.estDate].filter(Boolean).join(' '), b.finalLow != null ? `${b.finalLow}–${b.finalHigh}` : b.final ?? (b.ratio != null ? 'on budget' : ''),
-      b.ratio == null ? '' : b.ratio.toFixed(3), b.planned || '', b.actual || '', b.slip ?? '', b.flags.join('; '), [b.estSrc, b.finalSrc, b.actualSrc].filter(Boolean).map((x) => `${x.doc} p${x.page}`).join(', '), buildUseText(b))), '');
+      b.ratio == null ? '' : b.ratio.toFixed(3), b.ratio == null ? '' : buildReal(b).ratio.toFixed(3), b.ratio == null || buildReal(b).f == null ? '' : buildReal(b).f.toFixed(4), b.planned || '', b.actual || '', b.slip ?? '', b.flags.join('; '), [b.estSrc, b.finalSrc, b.actualSrc].filter(Boolean).map((x) => `${x.doc} p${x.page}`).join(', '), buildUseText(b))), '');
   const dcv = debtCases(a, an);
   if (dcv && dcv.deck && dcv.deck.rows.length) out.push(line('Debt cover (owner’s share, after risks)', ...dcv.deck.rows.map((x) => yearLabel(x.year))),
     line('Cash for debt, deck', ...(dcv.deck ? dcv.deck.rows.map((x) => m2(x.cfads)) : [])), line('Payment, deck', ...(dcv.deck ? dcv.deck.rows.map((x) => m2(x.service)) : [])),
@@ -6395,9 +6428,9 @@ function buildXLSX() {
       return [{ name: 'Debt', widths: [10, 16, 14, 14, 16, 16, 16], rows: [[{ v: `Loan US$${num1(C.plan.amount / 1e6, 1)}M at ${num1(C.plan.rate * 100, 1)}% real over ${C.plan.years} years; minimum cover ${C.plan.min}×. Owner’s share, after risks.`, s: 1 }], [],
         [{ v: 'Year', s: 1 }, { v: 'Cash for debt (US$M)', s: 1 }, { v: 'Interest', s: 1 }, { v: 'Principal', s: 1 }, { v: 'Cover', s: 1 }, { v: 'Cover, downside', s: 1 }, { v: 'Debt left (US$M)', s: 1 }],
         ...T.rows.map((x) => [{ v: yearLabel(x.year), s: 0 }, { v: x.cfads / 1e6, s: 9 }, { v: x.interest / 1e6, s: 9 }, { v: x.principal / 1e6, s: 9 }, x.dscr == null ? '' : { v: x.dscr, s: 9 }, dn(x.year), { v: x.bal / 1e6, s: 9 }])] }]; })()),
-    ...(BUILDS.length ? [{ name: 'Builds', widths: [20, 9, 7, 13, 18, 16, 12, 14, 13, 10, 60, 30, 24], rows: [[{ v: 'Build', s: 1 }, { v: 'Metal', s: 1 }, { v: 'Currency', s: 1 }, { v: 'Estimate (M)', s: 1 }, { v: 'Estimate basis', s: 1 }, { v: 'Final or latest (M)', s: 1 }, { v: 'Final ÷ estimate', s: 1 }, { v: 'Planned first production', s: 1 }, { v: 'Actual', s: 1 }, { v: 'Months late', s: 1 }, { v: 'Notes', s: 1 }, { v: 'Sources', s: 1 }, { v: 'Sets the capex risk', s: 1 }],
+    ...(BUILDS.length ? [{ name: 'Builds', widths: [20, 9, 7, 13, 18, 16, 12, 12, 12, 14, 13, 10, 60, 30, 24], rows: [[{ v: 'Build', s: 1 }, { v: 'Metal', s: 1 }, { v: 'Currency', s: 1 }, { v: 'Estimate (M)', s: 1 }, { v: 'Estimate basis', s: 1 }, { v: 'Final or latest (M)', s: 1 }, { v: 'Final ÷ estimate, as reported', s: 1 }, { v: 'Final ÷ estimate, real', s: 1 }, { v: 'CPI, estimate to midpoint', s: 1 }, { v: 'Planned first production', s: 1 }, { v: 'Actual', s: 1 }, { v: 'Months late', s: 1 }, { v: 'Notes', s: 1 }, { v: 'Sources', s: 1 }, { v: 'Sets the capex risk', s: 1 }],
       ...BUILDS.map((b) => [b.mine, COM_SHORT[b.commodity] || b.commodity, b.ccy, { v: b.est, s: 2 }, [b.estStage, b.estDate].filter(Boolean).join(' '), b.finalLow != null ? `${b.finalLow}–${b.finalHigh}` : b.final != null ? { v: b.final, s: 2 } : (b.ratio != null ? 'on budget' : ''),
-        b.ratio == null ? '' : { v: b.ratio, s: 9 }, b.planned || '', b.actual || '', b.slip == null ? '' : { v: b.slip, s: 0 }, b.flags.join('; '), [b.estSrc, b.finalSrc, b.actualSrc].filter(Boolean).map((x) => `${x.doc} p${x.page}`).join(', '), buildUseText(b)]),
+        b.ratio == null ? '' : { v: b.ratio, s: 9 }, b.ratio == null ? '' : { v: buildReal(b).ratio, s: 9 }, b.ratio == null || buildReal(b).f == null ? '' : { v: buildReal(b).f, s: 4 }, b.planned || '', b.actual || '', b.slip == null ? '' : { v: b.slip, s: 0 }, b.flags.join('; '), [b.estSrc, b.finalSrc, b.actualSrc].filter(Boolean).map((x) => `${x.doc} p${x.page}`).join(', '), buildUseText(b)]),
       [], [`Capex and schedule risk: ${buildLevelsText()}.`]] }] : []),
     { name: 'Questions', widths: [6, 70, 26, 14, 16, 14, 14, 14, 12], rows: [[{ v: 'Rank', s: 1 }, { v: 'Question to settle', s: 1 }, { v: 'Risk', s: 1 }, { v: 'Setting', s: 1 }, { v: 'At stake (US$M)', s: 1 }, { v: 'Takes now', s: 1 }, { v: 'If Low', s: 1 }, { v: 'If High', s: 1 }, { v: 'Of the spread', s: 1 }],
       ...questionRows(a, an).map((r) => [{ v: r[0], s: 0 }, r[1], r[2], r[3], { v: r[4] / 1e6, s: 9 }, { v: r[5] / 1e6, s: 9 }, { v: r[6] / 1e6, s: 9 }, { v: r[7] / 1e6, s: 9 }, r[8] == null ? '' : { v: r[8], s: 3 }])] },
@@ -7622,12 +7655,16 @@ function runChecks() {
     const viaTweak = runModel(C0, { ...ctl0, deck: baseDeckFor(C0), rate: curRateFor(C0), enabled: ALL_DIALS(), tweak: { gold: 1.1 } }).npvAttr;
     const viaWhatIf = valueWith({ ...state.whatIf, price: 10 });
     add('The price move matches the engine’s price lever', Math.abs(viaTweak - viaWhatIf) < 1, `+10%: ${money(viaWhatIf)} vs ${money(viaTweak)}`);
-    const lv0 = { ...state.levels.custom }; const unsteady = [];
+    // Political risk acts through the discount rate alone, and a higher rate shrinks a loss as well as a gain: its steps count
+    // only from a value above zero.
+    const lv0 = { ...state.levels.custom }; const unsteady = []; let skipped = 0;
     for (const dl of DIALS) {
       const vals = [0, 0.5, 1, 1.5, 2].map((x) => runModel(C, { ...ctlC, levels: { ...lv0, [dl.id]: x }, enabled: ALL_DIALS() }).npvAttr);
-      if (vals.some((v, i) => i > 0 && v > vals[i - 1] + 1)) unsteady.push(dl.short);
+      const rateOnly = dl.id === 'political'; if (rateOnly) skipped = vals.slice(0, -1).filter((v) => v <= 0).length;
+      if (vals.some((v, i) => i > 0 && (!rateOnly || vals[i - 1] > 0) && v > vals[i - 1] + 1)) unsteady.push(dl.short);
     }
-    add('Each risk takes more value as its slider moves from Low to High', unsteady.length === 0, unsteady.length ? `Not steady: ${unsteady.join(', ')}` : '10 risks, 5 steps each');
+    add('Each risk takes more value as its slider moves from Low to High', unsteady.length === 0,
+      unsteady.length ? `Not steady: ${unsteady.join(', ')}` : `10 risks, 5 steps each${skipped ? `; ${skipped} of political risk’s 4 steps start from a value below zero, where a higher rate shrinks the loss, and are not tested` : ''}`);
     {
       // A state stake that rises without payment works like the free carry: it takes its share of what is paid out and funds nothing,
       // so a year that needs cash falls on the owner at its share before the rise, and the loan is served before the state is paid.
@@ -7828,8 +7865,10 @@ function runChecks() {
     const vg = zs.map((z) => mcValue(key(groundDial, 'mining'), z)); const vc = zs.map((z) => mcValue(key(capexDial, 'capex'), z)); const vf = zs.map((z) => mcValue(key(fundDial, 'finCost'), z));
     const sg = [...vg].sort((x, y) => x - y); const w80 = sg[Math.floor(0.9 * N)] - sg[Math.floor(0.1 * N)];
     const capM = capexDial.levels.M.fx.capex; const meanC = sum(vc) / N; const meanF = sum(vf) / N; const meanG = sum(vg) / N;
-    add('A risk’s draws average its setting, and at Medium its middle four in five span the gap from Low to High', Math.abs(meanG - 0.05) < 0.001 && Math.abs(w80 - 0.15) < 0.002 && Math.abs(meanC - capM) < 0.004 && Math.min(...vc) >= 0 && Math.abs(meanF - 0.10) < 0.002 && Math.min(...vf) >= 0,
-      `mining cost at Medium: average ${pct(meanG, 2, true)}; 10th to 90th percentile ${pct(sg[Math.floor(0.1 * N)], 1, true)} to ${pct(sg[Math.floor(0.9 * N)], 1, true)}, as wide as Low (no change) to High (+15%). Capex overruns at Medium average ${pct(meanC, 1, true)} (the builds’ median), and they and financing costs never go below zero`);
+    const sc = [...vc].sort((x, y) => x - y); const c10 = sc[Math.floor(0.1 * N)]; const c90 = sc[Math.floor(0.9 * N)]; const gapC = Math.abs(capexDial.levels.H.fx.capex - capexDial.levels.L.fx.capex);
+    const underC = vc.filter((v) => v < 0).length / N;
+    add('A risk’s draws average its setting, and at Medium its middle four in five span the gap from Low to High', Math.abs(meanG - 0.05) < 0.001 && Math.abs(w80 - 0.15) < 0.002 && Math.abs(meanC - capM) < 0.004 && Math.abs((c90 - c10) - gapC) <= 0.1 * gapC + 1e-9 && sc[0] > -1 && Math.abs(meanF - 0.10) < 0.002 && Math.min(...vf) >= 0,
+      `mining cost at Medium: average ${pct(meanG, 2, true)}; 10th to 90th percentile ${pct(sg[Math.floor(0.1 * N)], 1, true)} to ${pct(sg[Math.floor(0.9 * N)], 1, true)}, as wide as Low (no change) to High (+15%). Capex at Medium averages ${pct(meanC, 1, true)} (the builds’ median); 10th to 90th percentile ${pct(c10, 0, true)} to ${pct(c90, 0, true)}, against Low to High ${pct(capexDial.levels.L.fx.capex, 0, true)} to ${pct(capexDial.levels.H.fx.capex, 0, true)}; ${pct(underC, 0)} of builds come in under budget, none costs nothing. Financing costs never go below zero`);
     const r = mulberry32(seedOf(MC.seed, 1, 2)); let hit = 0; const M2 = 200000; for (let i = 0; i < M2; i++) if (r() < 0.05) hit++;
     add('A 5% yearly chance of a stoppage happens in 5% of years', Math.abs(hit / M2 - 0.05) < 0.002, `${pct(hit / M2, 2)} of ${num1(M2, 0)} years`);
     const pp = mcPrice('gold'); const P = 4000; const t1 = 4; const t2 = 30; let s1 = 0; let s2 = 0; let l2 = 0; let q2 = 0;
@@ -8055,16 +8094,23 @@ function runChecks() {
     const okR = BUILDS.every((b) => b.ratio == null || b.final == null || Math.abs(b.ratio - b.final / b.est) < 1e-3);
     add('Each ratio is the final or latest cost ÷ the estimate, in the same currency', okR, BUILDS.filter((b) => b.ratio != null).map((b) => `${b.mine} ${numFixed(b.ratio, 2)}×`).join(', '));
     const keepB = [state.dep.asAt, state.dep.buildsOut]; state.dep.asAt = null; state.dep.buildsOut = null;   // every build, then put back
-    const rq = quartiles(BUILDS.filter((b) => b.ratio != null).map((b) => b.ratio)); const sq = quartiles(BUILDS.filter((b) => b.slip != null).map((b) => b.slip)); const cl = DIALS.find((d) => d.id === 'capex').levels;
+    const rq = quartiles(BUILDS.filter((b) => b.ratio != null).map((b) => buildReal(b).ratio)); const sq = quartiles(BUILDS.filter((b) => b.slip != null).map((b) => b.slip)); const cl = DIALS.find((d) => d.id === 'capex').levels;
     const okL = [['L', 'q1'], ['M', 'median'], ['H', 'q3']].every(([L, k]) => Math.abs(cl[L].fx.capex - (rq[k] - 1)) < 1e-12 && Math.abs(cl[L].fx.depositDelay - Math.max(0, sq[k]) / 12) < 1e-12);
+    // Real terms: Kathleen Valley's outcome goes from the December quarter 2022 to the December quarter 2021 (Australian CPI),
+    // Quebrada Blanca 2's from 2021 to 2018 (US CPI-U averages); every build's prices rose between its estimate and the midpoint.
+    const bKV = BUILDS.find((b) => b.id === 'O01'); const bQB = BUILDS.find((b) => b.id === 'O11'); const bRated = BUILDS.filter((b) => b.ratio != null);
+    const okReal = !!(bKV && bQB) && Math.abs(buildReal(bKV).ratio - bKV.ratio * 84.23 / 90.85) < 1e-4 && Math.abs(buildReal(bQB).ratio - bQB.ratio * 251.107 / 270.970) < 1e-4
+      && bRated.every((b) => buildReal(b).f >= 1);
+    add('Build outcomes count in real terms: each outcome goes from the middle of its build to the money of its estimate, with its currency’s CPI', okReal,
+      bRated.map((b) => `${b.mine} ${numFixed(b.ratio, 2)}× as reported, ${numFixed(buildReal(b).ratio, 2)}× real`).join('; '));
     add('Capex and schedule: Low, Medium and High are the builds’ 25th, 50th and 75th percentiles', okL, `capex ${['L', 'M', 'H'].map((L) => pct(cl[L].fx.capex, 0, true)).join(', ')}; late ${['L', 'M', 'H'].map((L) => `${num1(cl[L].fx.depositDelay * 12, 1)} mo`).join(', ')}`);
     const capL = () => DIALS.find((d) => d.id === 'capex').levels; const ids = (q) => [[...q.rIds].sort().join(','), [...q.sIds].sort().join(',')].join(' | ');
     state.dep.buildsOut = ['O01']; const kv = ['L', 'M', 'H'].map((L) => Math.round(capL()[L].fx.capex * 100));
     state.dep.asAt = '2023-09-29'; const atOut = ids(buildQ()); state.dep.buildsOut = null; const at = ids(buildQ());
     state.dep.asAt = '2021-06-30'; const early = buildQ(); const none = early.r.n === 0 && Math.abs(capL().M.fx.capex - 0.15) < 1e-9 && /starting assumption/.test(capL().L.text);
     state.dep.asAt = keepB[0]; state.dep.buildsOut = keepB[1];
-    add('Builds left out, or not yet public at the valuation date, do not set the capex risk', kv.join() === '3,20,84' && at === 'O01,O08,O10 | O02,O10' && atOut === 'O08,O10 | O02,O10' && none,
-      `Kathleen Valley left out: ${kv.map((x) => `+${x}%`).join(', ')}; public by 29 Sep 2023, capex | schedule: ${at} (${atOut} without Kathleen Valley); none by mid-2021`);
+    add('Builds left out, or not yet public at the valuation date, do not set the capex risk', kv.join() === '0,6,70' && at === 'O01,O08,O10 | O02,O10' && atOut === 'O08,O10 | O02,O10' && none,
+      `Kathleen Valley left out: ${kv.map((x) => `${x < 0 ? '−' : '+'}${Math.abs(x)}%`).join(', ')}; public by 29 Sep 2023, capex | schedule: ${at} (${atOut} without Kathleen Valley); none by mid-2021`);
     // A study whose own build is listed loads with it left out, and each level names the size of the samples it rests on.
     { const kvx = EXAMPLES.find((x) => x.id === 'ex-kathleen'); const fx = EXAMPLES.find((x) => x.id === 'ex-finniss');
       const own = kvx && fx ? [toMyDeposit(kvx, 'k').buildsOut, toMyDeposit(fx, 'f').buildsOut].map((x) => (x || []).join()).join(' | ') : '';
@@ -8462,19 +8508,29 @@ function runChecks() {
       add('The long-term price found makes equity value after risks the price you pay, within US$1M', hit != null && Math.abs(hit - T) < 1e6,
         r1 && r1.lt != null ? `${fmtPrice(r1.lt)} gives ${money(hit)} against ${money(T)}` : `no answer ${JSON.stringify(r1 && { below: r1.below, above: r1.above, none: r1.none })}`);
       state.rateBy.custom = keep.rate + 0.01; const r2 = (ltSolveNow() || {}).res; state.rateBy.custom = keep.rate;
-      add('A higher discount rate needs a higher long-term price for the same price', !!(r1 && r2 && r1.lt != null && r2.lt != null && r2.lt > r1.lt),
-        r1 && r2 && r1.lt != null && r2.lt != null ? `${fmtPrice(r1.lt)} at ${pct(keep.rate, 1)}, ${fmtPrice(r2.lt)} at ${pct(keep.rate + 0.01, 1)}` : 'no answer');
+      // a higher rate shrinks a loss as well as a gain: tested only where the project itself is worth more than nothing at that price
+      const pvT = T - netCash();
+      add('A higher discount rate needs a higher long-term price for the same price', pvT <= 0 || !!(r1 && r2 && r1.lt != null && r2.lt != null && r2.lt > r1.lt),
+        pvT <= 0 ? `not tested: the price less net cash is ${money(pvT)}, below zero, and a higher rate shrinks a loss`
+          : r1 && r2 && r1.lt != null && r2.lt != null ? `${fmtPrice(r1.lt)} at ${pct(keep.rate, 1)}, ${fmtPrice(r2.lt)} at ${pct(keep.rate + 0.01, 1)}` : 'no answer');
       if (!(state.dep.sharesM > 0)) state.dep.sharesM = 100;
       const k = dealInputs(state.dep); state.mc.offerUnit = 'share'; state.mc.offer = T / (k.shares * 1e6 * k.fx); const r3 = (ltSolveNow() || {}).res;
       const usd3 = payUsd(); state.mc.offerUnit = 'm'; const back = payIn(usd3);
       add('A price a share is the same price for the equity, and changing the unit keeps it', !!(r1 && r3 && r1.lt != null && r3.lt != null && Math.abs(r3.lt - r1.lt) < Math.pow(10, -CP[comOf(state.dep)].priceDp)) && Math.abs(back - T / 1e6) < 0.1,
         `${shareMoney(T / (k.shares * 1e6 * k.fx), k.sym)} × ${num1(k.shares, 2)}M shares × ${k.fx.toFixed(4)} = ${money(T)}; back in US$M ${back}; ${r3 && r3.lt != null ? fmtPrice(r3.lt) : 'no answer'}`);
-      // a case move instead of the price: the move whose own value is the target comes back
+      // a case move instead of the price: the move whose own value is the target comes back. Where the mine closes in a different
+      // year at the move found, equity value steps up there (a year less of head office), so the price can be reached more than
+      // once: then another move worth the price, within US$1M, also counts.
       state.dep.sharesM = keep.sh; state.mc.offerUnit = 'm';
-      const eqAt = (k, m) => { const r = wiValue({ [k]: m }, false, true); return r.npvAttr - (r.pvHeadOffice || 0) + netCash(); };
-      const back2 = ['recovery', 'opex', ...(hasSpend(A) ? ['capex'] : [])].map((k) => { const m0 = k === 'recovery' ? -3 : 15; const r = caseSolve(k, eqAt(k, m0)); return [k, m0, r && r.m != null ? r.m : null]; });
-      add('Solving for recovery, operating cost or capex finds the move at which equity value after risks is the price you pay', back2.every(([, m0, m]) => m != null && Math.abs(m - m0) < 0.05),
-        back2.map(([k, m0, m]) => `${SOLVE_FOR[k].label} ${signed(m0, k === 'recovery' ? ' pts' : '%')}: found ${m == null ? 'nothing' : signed(m, k === 'recovery' ? ' pts' : '%')}`).join('; '));
+      const runAt = (k, m) => wiValue({ [k]: m }, false, true); const eqOfRun = (r) => r.npvAttr - (r.pvHeadOffice || 0) + netCash();
+      const closeOf = (r) => (r.flex ? r.flex.closedFrom ?? null : null);
+      const back2 = ['recovery', 'opex', ...(hasSpend(A) ? ['capex'] : [])].map((k) => {
+        const m0 = k === 'recovery' ? -3 : 15; const r0 = runAt(k, m0); const t = eqOfRun(r0); const r = caseSolve(k, t); const m = r && r.m != null ? r.m : null;
+        const r1 = m == null ? null : runAt(k, m); return { k, m0, m, t, v: r1 && eqOfRun(r1), c0: closeOf(r0), c1: r1 && closeOf(r1) };
+      });
+      const solvedOk = (x) => x.m != null && (Math.abs(x.m - x.m0) < 0.05 || (x.c1 !== x.c0 && Math.abs(x.v - x.t) < 1e6));
+      add('Solving for recovery, operating cost or capex finds the move at which equity value after risks is the price you pay', back2.every(solvedOk),
+        back2.map((x) => { const u = x.k === 'recovery' ? ' pts' : '%'; return `${SOLVE_FOR[x.k].label} ${signed(x.m0, u)}: found ${x.m == null ? 'nothing' : signed(x.m, u)}${x.m != null && Math.abs(x.m - x.m0) >= 0.05 ? ` (${money(x.v)} against ${money(x.t)}; the mine closes from ${x.c1 ?? 'the end'} there, from ${x.c0 ?? 'the end'} at ${signed(x.m0, u)})` : ''}`; }).join('; '));
       // the long-term price needed at each recovery
       const keepNeed = state.mc.need; state.mc.need = 'recovery'; state.mc.offer = T / 1e6; needMemo = null;
       const N = needData(); const ok = N ? N.pts.filter((q) => q.r && q.r.lt != null) : [];
