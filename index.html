@@ -2411,7 +2411,7 @@ function liAssumptions() {
     { label: 'State free carry', value: 'Takes its share of positive cash flows and funds nothing', note: 'Negative cash flows fall entirely on the owner.' },
     { label: 'Currency', value: 'Each study converted to US$ at its own FX assumption', note: 'Manna 0.67, Finniss 2021 0.70, Kathleen Valley 0.73, Shaakichiuwaanaan 0.76 US$ per local unit.' },
     { label: 'Tax losses', value: 'Carried forward without limit', note: 'A study’s stated opening losses are used where given (Finniss 2021: US$52.7M; Kathleen Valley: US$40.2M).' },
-    { label: 'Where the risks start', value: 'Rules such as 5% and 20% Inferred, a 12:1 strip ratio, an 800 km haul and the country risk premium', note: 'A risk the inputs say nothing about starts at Medium; capex taken from the typical value starts at High. Estimates: check them against real outcomes.' },
+    { label: 'Where the risks start', value: 'Rules such as 5% and 20% Inferred, a 12:1 strip ratio, an 800 km haul and the country risk premium', note: 'A risk the inputs say nothing about starts at Medium. Capex starts at Medium from a feasibility study and at High from a pre-feasibility or scoping study, your own number or the typical value. Estimates: check them against real outcomes.' },
     { label: 'Most you could pay', value: 'The value after risks: expected cash flows at your real rate plus the country premium', note: 'Not combined with a hurdle, which would count the risks twice.' },
     { label: 'Escalation', value: 'Costs from studies dated 2025 or earlier are brought to November 2026 prices with US CPI-U: the money of the price decks (real 2026 US$), the exchange rates and the comps (late November 2026)', note: '2020 ×1.298, 2021 ×1.240, 2023 ×1.103, 2024 ×1.071, 2025 ×1.044: each study year’s BLS annual average to the November 2026 index (336.040). 2025’s average is of its 11 published months: BLS collected no October 2025 data. A study you load as your project comes to the same prices, its costs in A$ or C$ kept in that money (restated with US CPI-U, as no A$ or C$ index is in the page) and turned into US$ at today’s rate under Price and rate, with its own price deck, by-product credits, freight and refining, treatment and selling charges, so its margins stay as the study has them; tax losses stay as they are. Studies from 2026 stay in their own dollars, within about 1%. CPI is a floor: mining costs rose faster (Finniss capex doubled from 2021 to 2025).' },
     { label: 'Price received', value: `${t('realisation_discount_pct').median.toFixed(1)}% below the SC6 benchmark`, note: 'Liontown (6.6%) and PLS (1.3%) against the Fastmarkets average, September quarter 2026.' },
@@ -2682,11 +2682,15 @@ function capexBand(d) {
   const lo = d.capexStudy * (1 + r[0]); const hi = d.capexStudy * (1 + r[1]);
   return { r, pg: own ? own[2] : null, stated: !!own, changed: d.capex !== d.capexStudy, inside: d.capex != null && d.capex >= lo - 1e-6 && d.capex <= hi + 1e-6 };
 }
+// Where the Capex risk starts, by the estimate's basis: a feasibility study at Medium; a pre-feasibility or scoping study, your
+// own number and the typical value one step more cautious, at High (until 27 December 2026: feasibility Low, pre-feasibility and
+// your own number Medium).
+const CAPEX_START = { fs: 'M', pfs: 'H', scoping: 'H' }; const CAPEX_OWN = 'H';
 const accText = (r) => (r[0] === -r[1] ? `±${num1(r[1] * 100, 0)}%` : `−${num1(-r[0] * 100, 0)}% to +${num1(r[1] * 100, 0)}%`);
 const bandText = (b) => `${b.stated ? 'stated' : 'usual'} accuracy of ${accText(b.r)}${b.pg ? ` (p${b.pg})` : ''}`;
 
 // Starting risk levels for a deposit, set by stated rules from its inputs. Thresholds are starting assumptions to calibrate.
-// An input that is not known starts at Medium; capex taken from the typical value starts at High.
+// An input that is not known starts at Medium; capex starts at Medium from a feasibility study and at High otherwise.
 function depositDialDefaults(d, D) {
   const pick = (lv, reason, q) => ({ level: lv, reason, question: q });
   const STD = 'Standard starting point; move it if you know more.';
@@ -2706,14 +2710,15 @@ function depositDialDefaults(d, D) {
   out.people = pick(!d.operator ? 'M' : d.operator === 'similar' ? 'L' : d.operator === 'other' ? 'M' : 'H', !d.operator ? STD : { similar: 'The team has built and run a similar mine.', other: `The team has built a mine, but not a ${{ spodumene: 'spodumene operation', gold: 'gold mine', copper: 'copper mine' }[comOf(d)]}.`, none: 'The team has not built a mine before.' }[d.operator] + (d.loaded && d.loaded.d && d.operator === d.loaded.d.operator ? ` As at the ${d.loaded.year} study${builtSince(d) ? '; the mine has since been built' : ''}.` : ''),
     'Who will build and run the mine, and what is their record on similar projects?');
   // A loaded study's capex keeps its basis while it stays within the study's accuracy; beyond it, it is your own number, which
-  // starts at Medium but never below the study it replaced (a scoping study's stays High).
+  // starts at High, never better founded than a study.
   const band = capexBand(d);
   const basis = d.capexBasis && (d.capexStudy == null || d.capex === d.capexStudy || (band && band.inside)) ? d.capexBasis : null;
-  const ownLv = d.capexBasis === 'scoping' && d.capexStudy != null ? 'H' : 'M';
   const stName = { own: 'your own estimate or the typical value', scoping: 'a scoping study', pfs: 'a pre-feasibility study', fs: 'a feasibility study' };
-  out.capex = pick(!basis ? (d.capex == null ? 'H' : ownLv) : basis === 'fs' || basis === 'pfs' ? 'M' : 'H',
-    !basis ? (d.capex == null ? 'Capex is the typical value from studies, not an estimate for this deposit.' : band ? `Your capex is outside the study’s ${bandText(band)} around its ${costMoney(d.capexStudy * 1e6, d)}, so it counts as your own number.` : STD)
-      : `Capex from ${stName[basis]}${band && band.changed ? `, moved within its ${bandText(band)}` : ''}.${basis === 'fs' ? fsCapexWhy() : ''}`,
+  const ownWhy = ` Your own number starts at ${LEVEL_NAME[CAPEX_OWN]}, one step more cautious than a feasibility study: it is never treated as better founded than a study.`;
+  const pfsWhy = ` It starts at ${LEVEL_NAME[CAPEX_START.pfs]}, one step more cautious than a feasibility study: its estimate comes a stage earlier, with a usual accuracy of ${accText(CAPEX_ACC_CLASS.pfs)} against ${accText(CAPEX_ACC_CLASS.fs)}.`;
+  out.capex = pick(basis ? CAPEX_START[basis] || CAPEX_OWN : CAPEX_OWN,
+    !basis ? (d.capex == null ? 'Capex is the typical value from studies, not an estimate for this deposit.' : band ? `Your capex is outside the study’s ${bandText(band)} around its ${costMoney(d.capexStudy * 1e6, d)}, so it counts as your own number.${ownWhy}` : `Capex is your own number, not a study’s.${ownWhy}`)
+      : `Capex from ${stName[basis]}${band && band.changed ? `, moved within its ${bandText(band)}` : ''}.${basis === 'fs' ? fsCapexWhy() : basis === 'pfs' ? pfsWhy : ''}`,
     'How mature is the capex estimate, how much contingency does it carry, and what has the contractor delivered before?');
   out.fiscal = pick(D.crp >= 0.08 ? 'H' : D.crp >= 0.03 ? 'M' : 'L', `${D.juris.country}’s country risk premium is ${pct(D.crp, 2)} (Low below 3%, High above 8%).`,
     'Is there a stability agreement fixing royalty, tax and the state’s stake, and for how long?');
@@ -4455,9 +4460,9 @@ function keyRowHTML(r, d, D) {
     src = sourceHTML(fk, keySource(fk, d), f.label);
     const band = fk === 'capex' ? capexBand(d) : null;
     if (band && band.changed && d.capex != null) {
-      const was = { fs: 'L', pfs: 'M' }[d.capexBasis] || 'H'; const lv = (assetById('custom').dialDefaults.capex || {}).level;
+      const was = CAPEX_START[d.capexBasis] || CAPEX_OWN; const lv = (assetById('custom').dialDefaults.capex || {}).level;
       src += band.inside ? `<span class="c-ka-note">Within the study’s ${esc(bandText(band))}, so the Capex risk still starts at ${LEVEL_NAME[was]}.</span>`
-        : `<span class="c-ka-note">Outside the study’s ${esc(bandText(band))}, so the Capex risk starts at ${LEVEL_NAME[lv] || 'Medium'}${lv && lv !== was ? `, not ${LEVEL_NAME[was]}` : ''}.</span>`;
+        : `<span class="c-ka-note">Outside the study’s ${esc(bandText(band))}, so it counts as your own number and the Capex risk starts at ${LEVEL_NAME[lv] || LEVEL_NAME[CAPEX_OWN]}${lv && lv !== was ? `, not ${LEVEL_NAME[was]}` : ''}.</span>`;
     }
   } else {   // set by several boxes: haulage by its legs and charges, grade and tonnes by the year-by-year plan or the resource
     const [to, where] = r.k === 'logistics' ? ['sum-logistics', 'Haulage and sales'] : r.k === 'capex' && hasCapexD(d) ? ['row-CAPEX', 'capex by year'] : hasSchedD(d) ? ['row-SCHED', 'the year-by-year plan'] : ['sum-deposit', 'the resource'];
@@ -6160,7 +6165,7 @@ function buildsHTML(a) {
   const lv = DIALS.find((d) => d.id === 'capex').levels; const pctOf = (L) => signPct(lv[L].fx.capex); const moOf = (L) => num1(lv[L].fx.depositDelay * 12, 1);
   const tip = `<p>How ${rated.length} builds came in: the final cost, or the latest estimate when the build was not finished or no final figure was published, ÷ the estimate at the decision to build (the study’s, where the documents give no FID figure). A company’s “on budget” counts as 1.0× as reported. First production, or commercial production where that is what the plan dated, against the plan.</p>
     <p>Each build is compared in its own currency and in real terms. The outcome is spent between the decision and the document that gives it, so it is restated from the money of the midpoint of those two dates to the money of the estimate’s date, with that currency’s CPI (Australian by quarter, US CPI-U by calendar year). The estimate is taken to be in the money of its date, as Mt Holland’s states (real 2021 dollars). The table gives each ratio as reported too, and the notes say where the two figures differ in basis or scope. CPI takes out general inflation only: mining costs rose faster in 2021–23, and that excess stays in the ratios. Every figure is from the company’s own announcements, with the page; hover a source for its title, or open it.</p>
-    <p><b>Capex and schedule</b> takes its Low, Medium and High from these builds: their 25th, 50th and 75th percentiles, ${pctOf('L')}, ${pctOf('M')} and ${pctOf('H')} on capex (of ${nBuilds(Q.r.n)}), and ${moOf('L')}, ${moOf('M')} and ${moOf('H')} months on first production (of ${nBuilds(Q.s.n)})${esc(Q.tail)}. A feasibility or pre-feasibility estimate starts at Medium and anything earlier at High. Six builds, most of them during the 2021–23 cost surge, are a small sample.</p>
+    <p><b>Capex and schedule</b> takes its Low, Medium and High from these builds: their 25th, 50th and 75th percentiles, ${pctOf('L')}, ${pctOf('M')} and ${pctOf('H')} on capex (of ${nBuilds(Q.r.n)}), and ${moOf('L')}, ${moOf('M')} and ${moOf('H')} months on first production (of ${nBuilds(Q.s.n)})${esc(Q.tail)}. A feasibility estimate starts at Medium; a pre-feasibility one, anything earlier and your own number at High. Six builds, most of them during the 2021–23 cost surge, are a small sample.</p>
     <p>With a valuation date, a build counts only once the document giving its outcome was public by that date: its final cost and its first production each count from their own document. Untick a build to leave it out. A study whose own build is listed (Kathleen Valley, Finniss) loads with it left out, so the project’s own overrun or delay does not set its own risk: tick it to count it.</p>`;
   const rr = (b) => (b.ratio == null ? -1 : buildReal(b).ratio);
   const rows = [...BUILDS].sort((x, y) => rr(y) - rr(x)).map((b) => {
@@ -8963,11 +8968,13 @@ function runChecks() {
     const lvAt = (o, cx) => depositDialDefaults({ ...cx0, ...o, capex: cx }, Dc).capex.level;
     const whyAt = (o, cx) => depositDialDefaults({ ...cx0, ...o, capex: cx }, Dc).capex.reason;
     const keeps = (o, cx) => /^Capex from a feasibility study/.test(whyAt(o, cx)); const own = (o, cx) => /counts as your own number/.test(whyAt(o, cx));
-    const capexOk = [300, 340, 260].every((cx) => lvAt({}, cx) === 'M' && keeps({}, cx)) && [350, 250].every((cx) => lvAt({}, cx) === 'M' && own({}, cx)) && lvAt({}, null) === 'H'
-      && keeps({ loaded: { id: 'ex-cariboo' } }, 380) && own({ loaded: { id: 'ex-cariboo' } }, 230) && /It starts at Medium/.test(whyAt({}, 300))
-      && lvAt({ capexBasis: 'pfs' }, 360) === 'M' && lvAt({ capexBasis: 'scoping' }, 500) === 'H' && lvAt({ capexStudy: null }, 500) === 'M' && keeps({ capexStudy: null }, 500);
-    add('Capex risk: a study’s capex moved within the accuracy it states keeps its basis; beyond it, it counts as your own number (Medium, a scoping study’s High). A feasibility or pre-feasibility study starts at Medium', capexOk,
-      'feasibility ±15%: +13% keeps the study’s basis, +17% is your own number, both Medium; Cariboo −20% to +30%: +27% keeps it, −23% is your own');
+    const capexOk = [300, 340, 260].every((cx) => lvAt({}, cx) === 'M' && keeps({}, cx)) && [350, 250].every((cx) => lvAt({}, cx) === 'H' && own({}, cx)) && lvAt({}, null) === 'H'
+      && keeps({ loaded: { id: 'ex-cariboo' } }, 380) && own({ loaded: { id: 'ex-cariboo' } }, 230) && lvAt({ loaded: { id: 'ex-cariboo' } }, 230) === 'H' && /It starts at Medium/.test(whyAt({}, 300))
+      && lvAt({ capexBasis: 'pfs' }, 360) === 'H' && /^Capex from a pre-feasibility study/.test(whyAt({ capexBasis: 'pfs' }, 360)) && /It starts at High/.test(whyAt({ capexBasis: 'pfs' }, 360))
+      && lvAt({ capexBasis: 'pfs' }, 400) === 'H' && own({ capexBasis: 'pfs' }, 400) && lvAt({ capexBasis: 'scoping' }, 500) === 'H'
+      && lvAt({ capexStudy: null }, 500) === 'M' && keeps({ capexStudy: null }, 500) && lvAt({ capexBasis: null, capexStudy: null }, 500) === 'H' && /your own number/.test(whyAt({ capexBasis: null, capexStudy: null }, 500));
+    add('Capex risk: a study’s capex moved within the accuracy it states keeps its basis; beyond it, it counts as your own number, at High. A feasibility study starts at Medium, a pre-feasibility study at High', capexOk,
+      'feasibility ±15%: +13% keeps the study’s basis (Medium), +17% is your own number (High); Cariboo −20% to +30%: +27% keeps it, −23% is your own; pre-feasibility ±25%: +20% keeps its basis (High); a capex for a project of your own, High');
     const rowsC = [...document.querySelectorAll('#comps .c-ctab tbody tr')].filter((r) => r.querySelector('[data-cmp-det]'));
     const paired = rowsC.every((r) => { const d = document.getElementById(r.querySelector('[data-cmp-det]').getAttribute('aria-controls')); return !!d && d.classList.contains('c-det') && d.previousElementSibling === r && !r.querySelector('details'); });
     add('Comps: one line a row, its project, basis, sources and notes in a row of their own under it', rowsC.length > 0 && paired, `${rowsC.length} comparables`);
