@@ -471,6 +471,13 @@ tr.c-now > :first-child { background: var(--accent-soft); }
 .c-fhead fieldset.seg { margin: 0; }
 .c-deal-range { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 2px 0 4px; font-size: 13px; }
 .c-deal-range b { font-size: 1.3rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.c-views { margin: 2px 0 6px; }
+.c-views-h { margin: 0 0 2px; font-size: 13px; color: var(--muted); }
+.c-views ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.c-views li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; font-size: 13px; }
+.c-views li b { font-size: 1.05rem; font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.c-views li small { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.c-views .small { margin: 2px 0 0; }
 .c-deal-lt { margin: 10px 0 2px; font-size: 13.5px; line-height: 1.45; }
 .f-band { fill: var(--accent-soft); }
 .f-range { fill: var(--total); opacity: .5; }
@@ -1042,6 +1049,14 @@ function buildReal(b) {
   const out = p0 && p1 ? { ratio: b.ratio * p0 / p1, f: p1 / p0, mid } : { ratio: b.ratio, f: null, mid };
   buildRealMemo.set(b.id, out); return out;
 }
+// The builds fall into two groups: near budget, and a severe overrun (a real ratio above 1.4). Each group's log ratios give a
+// lognormal: its sample spread, at least 0.05, or 0.10 for a group of one (starting assumptions).
+const SEVERE_AT = 1.4; const MIX_S0 = 0.05; const MIX_S1 = 0.10;
+function logGroup(xs) {
+  const L = xs.map(Math.log); const mu = L.reduce((a, x) => a + x, 0) / L.length;
+  const v = L.length > 1 ? L.reduce((a, x) => a + (x - mu) ** 2, 0) / (L.length - 1) : null;
+  return { mu, s: v == null ? MIX_S1 : Math.max(MIX_S0, Math.sqrt(v)), n: L.length, lo: Math.min(...xs), hi: Math.max(...xs) };
+}
 let buildQMemo = null;
 function buildQ() {
   let d = null; try { d = state.dep; } catch (e) { /* before the state exists: every build */ }
@@ -1052,7 +1067,9 @@ function buildQ() {
   const rB = BUILDS.filter((b) => b.ratio != null && !outIds.has(b.id) && known(b.finalKnown)); const sB = BUILDS.filter((b) => b.slip != null && !outIds.has(b.id) && known(b.slipKnown));
   const r = rB.map((b) => buildReal(b).ratio); const sl = sB.map((b) => b.slip);
   const q = { asAt, atText: asAt ? isoText(asAt) : '', outIds, known, rIds: new Set(rB.map((b) => b.id)), sIds: new Set(sB.map((b) => b.id)), left: BUILDS.filter((b) => outIds.has(b.id)).map((b) => b.mine),
-    r: r.length ? quartiles(r) : { q1: 1, median: 1.15, q3: 1.35, n: 0 }, s: sl.length ? quartiles(sl) : { q1: 0, median: 6, q3: 12, n: 0 }, within40: r.filter((x) => x <= 1.4).length };
+    r: r.length ? quartiles(r) : { q1: 1, median: 1.15, q3: 1.35, n: 0 }, s: sl.length ? quartiles(sl) : { q1: 0, median: 6, q3: 12, n: 0 }, within40: r.filter((x) => x <= SEVERE_AT).length };
+  const rLo = r.filter((x) => x <= SEVERE_AT); const rHi = r.filter((x) => x > SEVERE_AT);
+  q.mix = rLo.length && rHi.length ? { body: logGroup(rLo), severe: logGroup(rHi) } : null;   // with no build in one group, capex keeps one lognormal
   q.tail = `${asAt ? ` public by ${q.atText}` : ''}${q.left.length ? `, leaving out ${andList(q.left)}` : ''}`;
   q.levels = { L: capexLevel(q, 'q1', 'the 25th percentile'), M: capexLevel(q, 'median', 'the median'), H: capexLevel(q, 'q3', 'the 75th percentile') };
   buildQMemo = { at, out, q }; return q;
@@ -1730,13 +1747,19 @@ const PRICE_RISK = {
 };
 // For each number a risk moves: [the direction that hurts (+1 higher, -1 lower), n = normal, ln = lognormal (never below zero),
 // lr = a lognormal cost ratio (1 + the overrun: a build can come in under its estimate, as Motheo did in real terms, but never
-// costs nothing), limits]
+// costs nothing; capex itself is drawn from the builds' two groups, see capexMix), limits]
 const MC_KEYS = { grade: [-1, 'n', -0.9, 1], life: [-1, 'n', -0.9, 1], recPts: [-1, 'n', -100, 100], mining: [1, 'n', -0.5, 5], procGa: [1, 'n', -0.5, 5],
   site: [1, 'n', -0.5, 5], capex: [1, 'lr'], finCost: [1, 'ln'], depositDelay: [1, 'ln'] };
 const Z90 = 1.2815515655;   // a standard normal's 90th percentile
 // Random numbers: a small fast generator, seeded afresh for each run and each risk, so moving one risk leaves the others' draws alone.
 function mulberry32(a) { return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function seedOf(...k) { let h = 0x811C9DC5; for (const x of k) { h = Math.imul(h ^ (x >>> 0), 0x01000193); h ^= h >>> 15; h = Math.imul(h, 0x2C1B3C6D); h ^= h >>> 12; } return h >>> 0; }
+// The standard normal's distribution function (Zelen and Severo, good to about 1e-7).
+function normCdf(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z)); const d = 0.3989422804014327 * Math.exp(-z * z / 2);
+  const q = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return z >= 0 ? 1 - q : q;
+}
 // The standard normal's inverse (Acklam's approximation, good to about 1e-9).
 const NI_A = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.3577518672690, -30.66479806614716, 2.506628277459239];
 const NI_B = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
@@ -1752,6 +1775,22 @@ function normInv(p) {
   const q = p - 0.5; const r = q * q; const a = NI_A; const b = NI_B;
   return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
 }
+// Capex at a setting whose level is a mean ratio R: near budget with chance 1 − p, a severe overrun with chance p, where p makes
+// the draws average R. So even Low keeps a chance of a severe overrun. A level beyond a group's average moves that group to it.
+function capexMix(mean) {
+  const M = buildQ().mix; if (!M) return null;
+  const R = 1 + mean; const eB = Math.exp(M.body.mu + M.body.s ** 2 / 2); const eS = Math.exp(M.severe.mu + M.severe.s ** 2 / 2);
+  if (!(eS > eB) || !(R > 0)) return null;
+  const p = Math.max(0, Math.min(1, (R - eB) / (eS - eB)));
+  return { p, muB: p === 0 ? M.body.mu + Math.log(R / eB) : M.body.mu, sB: M.body.s, muS: p === 1 ? M.severe.mu + Math.log(R / eS) : M.severe.mu, sS: M.severe.s };
+}
+// One capex draw from the two groups at normal score z: the lowest 1 − p of scores land near budget, the rest in the severe
+// group, each spread over its own lognormal, so a higher score is always a worse outcome and the delay drawn with it keeps pace.
+function mixValue(m, z) {
+  const u = normCdf(z); const b = 1 - m.p;
+  if (m.p <= 0 || u < b) return Math.exp(m.muB + m.sB * normInv(u / Math.max(b, 1e-12))) - 1;
+  return Math.exp(m.muS + m.sS * normInv((u - b) / m.p)) - 1;
+}
 // A risk setting's number at any point on its scale: the Low-Medium and Medium-High lines, carried on past the ends.
 function dialNum(dial, key, x) { const v = LEVELS.map((L) => dial.levels[L].fx[key] || 0); return x <= 1 ? v[0] + (v[1] - v[0]) * x : v[1] + (v[2] - v[1]) * (x - 1); }
 // What each risk draws from, at today's settings.
@@ -1766,6 +1805,7 @@ function mcPlan(asset, levels) {
       const q = { k, mean, sd, dir, dist, lo, hi };
       if (dist === 'ln' && mean > 0 && sd > 0) { const s2 = Math.log(1 + (sd / mean) ** 2); q.m = Math.log(mean) - s2 / 2; q.s = Math.sqrt(s2); }
       if (dist === 'lr' && mean > -1 && sd > 0) { const R = 1 + mean; const s2 = Math.log(1 + (sd / R) ** 2); q.m = Math.log(R) - s2 / 2; q.s = Math.sqrt(s2); }
+      if (k === 'capex' && d.id === 'capex') { const mx = capexMix(mean); if (mx) { q.dist = 'mix'; q.mix = mx; } }
       keys.push(q);
     }
     return { d, i, x, keys, events: (fx.events || []).filter((e) => e.p > 0),
@@ -1774,7 +1814,7 @@ function mcPlan(asset, levels) {
   }).filter(Boolean);
 }
 // One number a risk moves, at its normal score z (higher is worse).
-const mcValue = (q, z) => (q.dist === 'lr' ? (q.s != null ? Math.exp(q.m + q.s * z) - 1 : q.mean)
+const mcValue = (q, z) => (q.dist === 'mix' ? mixValue(q.mix, z) : q.dist === 'lr' ? (q.s != null ? Math.exp(q.m + q.s * z) - 1 : q.mean)
   : q.dist === 'ln' ? (q.s != null ? Math.exp(q.m + q.s * z) : Math.max(0, q.mean)) : Math.max(q.lo, Math.min(q.hi, q.mean + q.dir * q.sd * z)));
 // The price path's settings: each year's step, and how much is carried into the next.
 function mcPrice(c, o = {}) {
@@ -1807,7 +1847,7 @@ function mcDraws(asset, plan, pp, run, seed) {
     const r = mulberry32(seedOf(seed, run, it.i + 1)); const u = r(); const z = normInv(u);
     for (const q of it.keys) { const v = mcValue(q, z); if (q.k === 'depositDelay') P.delay += v; else P[q.k] += v; }
     P.crpMult += it.crpMult;
-    if (it.keys.length) drawn.push([it.i, z]);
+    if (it.keys.length) { const mx = it.keys.find((q) => q.dist === 'mix'); drawn.push([it.i, mx ? mixValue(mx.mix, z) : z]); }   // capex's two groups jump at a score, so the fit takes the cost drawn
     if (it.royalty || it.state) {
       const from = firstYearOf(asset) + Math.min(MODEL.fiscalWithinYears - 1, Math.floor(r() * MODEL.fiscalWithinYears));
       const pMax = Math.max(it.royalty ? it.royalty.p : 0, it.state ? it.state.p : 0);
@@ -1826,11 +1866,33 @@ function mcDraws(asset, plan, pp, run, seed) {
 // One run: its draws, its value and the numbers the share of the spread is fitted on. Its value is project NPV less the head
 // office it carries: a run cannot see ahead, so it never closes early, and pays head office until its own mine stops, through
 // any year it sits out.
-function mcRun(asset, ctl, plan, pp, run, seed, debt) {
+function mcRun(asset, ctl, plan, pp, run, seed, debt, fund) {
   const { drawn, mc } = mcDraws(asset, plan, pp, run, seed);
   const res = runModel(asset, { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year', mc });
   const dt = debt ? debtTest(res, debt) : null;   // the loan in this run: broken at least once, and its lowest cover
-  return { v: res.npvAttr - (res.pvHeadOffice || 0), drawn, br: dt ? (dt.closed || dt.unpaid || dt.breaks.length ? 1 : 0) : null, md: dt ? (dt.closed ? -Infinity : dt.min) : null };
+  const out = { v: res.npvAttr - (res.pvHeadOffice || 0), drawn, br: dt ? (dt.closed || dt.unpaid || dt.breaks.length ? 1 : 0) : null, md: dt ? (dt.closed ? -Infinity : dt.min) : null };
+  return fund ? Object.assign(out, mcRaise(res, mc.priceF, asset, fund)) : out;
+}
+// A run's own raises. The plan's new shares are sold now, at today's price less the discount. Whenever the run's cash then falls
+// below what is in hand (cash, the partner's money, the loan and that raise), it sells the shortfall that year, at that year's
+// share price: today's, moved beta times that year's change in the commodity price (never more than 95% off), less the
+// discount. pk: its lowest cash; ra: the later raises' present value; sh: their new shares, for each share today.
+function mcRaise(res, priceF, asset, F) {
+  const fy = firstYearOf(asset); const inHand = F.have + F.debt + F.planEq; let cum = 0; let low = 0; let raised = 0; let ra = 0; let sh = 0;
+  for (const y of res.years) {
+    cum += equityFlow(y); if (cum < low) low = cum;
+    const x = -low - inHand - raised; if (!(x > 1)) continue;
+    raised += x; ra += x * y.df;
+    if (F.mcap > 0) sh += x / (F.mcap * Math.max(0.05, 1 + F.beta * ((priceF[y.year - fy] ?? 1) - 1)) * (1 - F.disc));
+  }
+  return { pk: -low, ra, sh };
+}
+// What a run needs to raise its own funding: cash and a partner's money in hand, the loan and the new shares the plan sells now,
+// and what later shares are priced against: the market cap (none when the company is not listed).
+function fundPlan(a) {
+  const d = state.dep; const k = dealInputs(d); const plan = debtPlan(a); const listed = k.price > 0 && k.shares > 0;
+  return { have: k.cash * 1e6 * k.fx + (d.partnerM || 0) * 1e6, debt: plan ? plan.amount : 0, planEq: fundingGap(a, k) * (1 - k.gear),
+    mcap: listed ? k.price * k.fx * k.shares * 1e6 : null, beta: k.beta, disc: Math.min(0.99, Math.max(0, k.disc)) };
 }
 // Every risk and the price at its 1-in-10 bad case at once: the case people get when they stack cautious assumptions.
 function mcStacked(asset, ctl, plan, pp) {
@@ -1856,10 +1918,11 @@ function binomQ(n, p, q) { let c = 0; let pk = Math.pow(1 - p, n); for (let k = 
 function mcStart(asset, ctl, o = {}) {
   const runs = o.runs || MC.runs; const seed = o.seed ?? MC.seed; const plan = mcPlan(asset, ctl.levels); const pp = mcPrice(commodityOf(asset), o.price);
   const vals = new Float64Array(runs); const X = []; let done = 0; const debt = o.debt || null; const br = []; const md = [];
+  const fund = o.fund || null; const pk = new Float64Array(fund ? runs : 0); const ra = new Float64Array(fund ? runs : 0); const sh = new Float64Array(fund ? runs : 0);
   return {
     runs, seed, plan, pp, get done() { return done; },
-    step(k) { const end = Math.min(runs, done + k); for (; done < end; done++) { const r = mcRun(asset, ctl, plan, pp, done, seed, debt); vals[done] = r.v; X.push(r.drawn); if (debt) { br.push(r.br ?? 0); md.push(r.md ?? -Infinity); } } return done >= runs; },
-    result() { const R = mcSummary(vals.slice(0, done), X, plan, mcStacked(asset, ctl, plan, pp), pp, seed);
+    step(k) { const end = Math.min(runs, done + k); for (; done < end; done++) { const r = mcRun(asset, ctl, plan, pp, done, seed, debt, fund); vals[done] = r.v; if (fund) { pk[done] = r.pk; ra[done] = r.ra; sh[done] = r.sh; } X.push(r.drawn); if (debt) { br.push(r.br ?? 0); md.push(r.md ?? -Infinity); } } return done >= runs; },
+    result() { const R = mcSummary(vals.slice(0, done), X, plan, mcStacked(asset, ctl, plan, pp), pp, seed); if (fund) R.fund = { plan: fund, pk: pk.slice(0, done), ra: ra.slice(0, done), sh: sh.slice(0, done) };
       if (debt && br.length) R.debt = { min: debt.min, pBreach: sum(br) / br.length, pBelow1: md.filter((x) => x < 1).length / md.length };
       return R; }
   };
@@ -1990,6 +2053,16 @@ function offtakePrice(off, price, year, first) {
 const OFFTAKE_YEARS = 5; const DEBT_RATE = 6; const DEBT_YEARS = 7; const DSCR_MIN = 1.3;   // assumptions when left blank
 // What must be raised to build: the owner's share of capex, less cash and a strategic partner's investment.
 function fundingGap(a, k = dealInputs(state.dep)) { return Math.max(0, a.derived.capexM * 1e6 * a.ownerShare - k.cash * 1e6 * k.fx - (state.dep.partnerM || 0) * 1e6); }
+// The owner's cash at its lowest from the valuation date, after head office: the build with its overruns and financing costs,
+// head office while it builds, and any losses while it ramps up. What the company must have in hand or raise to get there.
+function cashLow(res) { let cum = 0; let low = 0; let year = null; for (const y of res.years) { cum += equityFlow(y); if (cum < low - 1) { low = cum; year = y.year; } } return { peak: -low, year }; }
+// What must be raised after risks: that low point less cash and a partner's money. The loan stays as planned (the debt share
+// of the funding gap: lenders size it on the study), so the rest, overruns included, comes from new shares.
+function fundNeed(a, res, k = dealInputs(state.dep)) {
+  const lo = cashLow(res); const have = k.cash * 1e6 * k.fx + (state.dep.partnerM || 0) * 1e6; const plan = debtPlan(a); const debt = plan ? plan.amount : 0;
+  const need = Math.max(0, lo.peak - have);
+  return { ...lo, have, need, debt, equity: Math.max(0, need - debt), planEq: fundingGap(a, k) * (1 - k.gear) };
+}
 // The loan: the debt share of the funding gap, its real rate, the years to repay it and the cover it must keep.
 function debtPlan(a) {
   const d = state.dep; const k = dealInputs(d); const amount = fundingGap(a, k) * k.gear;
@@ -2624,9 +2697,15 @@ function depositDialDefaults(d, D) {
     { committed: 'Funding is in place.', unknown: 'Funding not yet known.', none: 'No funding route yet.' }[fu],
     'Who will fund the build, on what terms, and what happens if it overruns or prices fall before financial close?');
   out.funding.applies = true;
-  const ot = D.offtake;   // an offtake for at least half the output for five years or more, with a partner's investment, lowers Funding a step
+  // An offtake for at least half the output for five years or more, with a partner's investment, lowers Funding by the share of
+  // the funding gap the partner's money covers, in quarter steps, a step at most: US$1M against a US$300M gap changes nothing.
+  const ot = D.offtake;
   if (ot && ot.share >= 0.5 && ot.years >= 5 && d.partnerM > 0 && fu !== 'committed') {
-    out.funding = pick(fu === 'none' ? 'M' : 'L', `${out.funding.reason} An offtake for ${pct(ot.share, 0)} of output for ${num1(ot.years, 1)} years and a partner’s US$${num1(d.partnerM, 1)}M lower it a step.`, out.funding.question);
+    const k = dealInputs(d); const gap0 = Math.max(0, (D.capexM * (d.ownership ?? 1) - k.cash * k.fx) * 1e6); const cover = gap0 > 0 ? Math.min(1, d.partnerM * 1e6 / gap0) : 1;
+    const step = Math.round(cover * 4) / 4; const lv = (fu === 'none' ? 2 : 1) - step;
+    const what = `An offtake for ${pct(ot.share, 0)} of output for ${num1(ot.years, 1)} years and a partner’s US$${num1(d.partnerM, 1)}M${gap0 > 0 ? `, ${pct(cover, cover < 0.1 ? 1 : 0)} of the ${money(gap0)} funding gap,` : ''}`;
+    out.funding = pick(step > 0 ? ({ 0: 'L', 1: 'M' }[lv] ?? lv) : out.funding.level,
+      `${out.funding.reason} ${what} ${step > 0 ? `lower it ${{ 0.25: 'a quarter step', 0.5: 'half a step', 0.75: 'three quarters of a step', 1: 'a step' }[step]}` : 'cover too little of it to lower it'}.`, out.funding.question);
     out.funding.applies = true;
   }
   if (isOpD(d)) {   // in production: the team runs it, its permits are granted unless you say otherwise, and only capex still to come is at risk
@@ -3301,6 +3380,7 @@ function quartiles(xs) {
   return { q1: at(0.25), median: at(0.5), q3: at(0.75), n: v.length };
 }
 const FUND_DEBT = 50; const RAISE_DISC = 10;   // assumptions for a fully funded build: half the funding gap as debt, new shares 10% below the price
+const RAISE_BETA = 1.5;   // an assumption: in the range, a developer's shares move 1.5 times the commodity price (a 50% fall takes 75% off)
 
 const routeOf = (d) => (CP[comOf(d)].routes.some(([k]) => k === d.route) ? d.route : CP[comOf(d)].routes[0][0]);
 const OPT = {
@@ -3410,8 +3490,9 @@ const F = {
   debtRate: { label: 'Interest rate', unit: '% real', type: 'num', help: `Real, like the rest of the model: the loan’s rate less inflation. Blank: ${DEBT_RATE}%, an assumption.` },
   debtYears: { label: 'Repayment years', unit: 'yrs', type: 'num', help: `Equal yearly payments from the year after first production; interest is added to the loan until then, through the ramp-up year. Blank: ${DEBT_YEARS}, an assumption.` },
   dscrMin: { label: 'Minimum debt cover', unit: '×', type: 'num', help: `The covenant: the owner’s cash from operations after tax and sustaining capex, ÷ the year’s payment, must stay at or above it. Blank: ${DSCR_MIN}×, an assumption.` },
-  fundDebtPct: { label: 'Build funded by debt', unit: '%', type: 'num', help: `Share of the funding gap (capex less cash) raised as debt; the rest comes from new shares. Blank: ${FUND_DEBT}%, an assumption.` },
-  raiseDiscPct: { label: 'Discount on new shares', unit: '%', type: 'num', help: `Below the share price, for the equity raise. Blank: ${RAISE_DISC}%, an assumption.` }
+  fundDebtPct: { label: 'Build funded by debt', unit: '%', type: 'num', help: `Share of the funding gap (capex less cash) raised as debt; the rest, and whatever more the build needs after risks, comes from new shares. Blank: ${FUND_DEBT}%, an assumption.` },
+  raiseDiscPct: { label: 'Discount on new shares', unit: '%', type: 'num', help: `Below the share price, for the equity raise. Blank: ${RAISE_DISC}%, an assumption.` },
+  raiseBeta: { label: 'Share price beta to the commodity', unit: '×', type: 'num', help: `How far the share price moves for each 1% the commodity price moves, when the range of outcomes prices each run’s raise at its own share price: at 1.5, a 50% fall in the price takes 75% off the shares. It never takes more than 95% off. Blank: ${RAISE_BETA}, an assumption.` }
 };
 // A cost entered in another currency shows that currency, and its typical value, a US$ median, at the exchange rate.
 for (const k of LOCAL_KEYS) {
@@ -3438,7 +3519,7 @@ const SECTIONS = [
     sum: (d) => { const k = dealInputs(d); return `${d.buyer === 'buyer' ? 'Funded buyer · ' : ''}${k.price > 0 && k.shares > 0 ? `${k.sym}${num1(k.price, 3)}, ${num1(k.shares, 0)}M shares` : 'no share price'}`; } },
   { id: 'offtake', title: 'Offtake', keys: ['offtakeShare', 'offtakeYears', 'offtakeTerms', 'offtakePrice', 'offtakeCap'],
     sum: (d, D) => (D.offtake ? `${pct(D.offtake.share, 0)} for ${num1(D.offtake.years, 1)} yrs, ${D.offtake.terms === 'fixed' ? 'fixed' : 'floor'} ${fmtPrice(D.offtake.price, D.commodity)}${D.offtake.cap != null ? `, cap ${fmtPrice(D.offtake.cap, D.commodity)}` : ''}` : D.offtakeNeedsPrice ? 'enter the floor or fixed price' : 'none') },
-  { id: 'finance', title: 'Funding the build', keys: ['fundDebtPct', 'debtRate', 'debtYears', 'dscrMin', 'raiseDiscPct', 'partnerM', 'partnerPremium'],
+  { id: 'finance', title: 'Funding the build', keys: ['fundDebtPct', 'debtRate', 'debtYears', 'dscrMin', 'raiseDiscPct', 'raiseBeta', 'partnerM', 'partnerPremium'],
     sum: (d) => `${num1(d.fundDebtPct ?? FUND_DEBT, 0)}% debt at ${num1(d.debtRate ?? DEBT_RATE, 1)}% real over ${num1(d.debtYears ?? DEBT_YEARS, 0)} yrs${d.partnerM > 0 ? ` · partner US$${num1(d.partnerM, 0)}M` : ''}` }
 ];
 
@@ -3464,7 +3545,7 @@ function blankValue(key, d, D, t) {
   const J = jurisOf(d.juris, comOf(d));
   const m = { capex: Math.round(D.capexTypical / costFxOf(d)), costFx: num1(costFxOf(d), 4), rate: num1(D.rate), planMt: num1(D.planMt, 1), planGrade: num1(D.planGrade), inferredShare: num1(D.inferredShare * 100, 0), ugShare: 30,
     dealFx: num1(fxFor(CCY_SYM[d.dealCcy] ? d.dealCcy : 'USD', d.asAt), 4), concGrade: 6, freight: '', studyNpv: '',
-    miningTax: (J.miningTaxes || []).length ? (J.miningTaxes[0].rate != null ? num1(J.miningTaxes[0].rate * 100, 1) : 'preset') : 0, fundDebtPct: FUND_DEBT, raiseDiscPct: RAISE_DISC, sharePrice: '', sharesM: '', offtakeShare: 0, offtakeYears: OFFTAKE_YEARS, offtakePrice: 'enter', offtakeCap: '', partnerM: 0, partnerPremium: 0, debtRate: DEBT_RATE, debtYears: DEBT_YEARS, dscrMin: DSCR_MIN,
+    miningTax: (J.miningTaxes || []).length ? (J.miningTaxes[0].rate != null ? num1(J.miningTaxes[0].rate * 100, 1) : 'preset') : 0, fundDebtPct: FUND_DEBT, raiseDiscPct: RAISE_DISC, raiseBeta: RAISE_BETA, sharePrice: '', sharesM: '', offtakeShare: 0, offtakeYears: OFFTAKE_YEARS, offtakePrice: 'enter', offtakeCap: '', partnerM: 0, partnerPremium: 0, debtRate: DEBT_RATE, debtYears: DEBT_YEARS, dscrMin: DSCR_MIN,
     decisionYears: D.decision, firstProdIn: D.build, taxBaseM: 0, wcDays: 30, invDays: num1(D.invDays, 0), payDays: num1(D.payDays, 0), rampFixed: 0, restartM: 0, unitCostRep: '', royalty: num1(sum(J.royalties || [], (r) => r.rate) * 100, 2), tax: num1(D.tax * 100, 1), freeCarry: num1((J.carry || 0) * 100, 0) };
   return key in m ? m[key] : 0;
 }
@@ -3623,10 +3704,13 @@ function needBody() {
   if (!N) return '<p class="small muted">Type the price you pay, or the share price and shares under <b>Company and deal</b>, to see the long-term price it needs.</p>';
   const A = NEED_AXES[N.ax]; const tg = N.t.own ? money(N.t.v) : `the market cap, ${money(N.t.v)}`;
   const cell = (r) => (!r ? '–' : r.lt != null ? fmtPrice(r.lt, c) : r.below ? 'any, even zero' : r.above ? `over ${fmtPrice(r.hi, c)}` : 'set by the deck');
-  const rows = N.pts.map((q) => `<tr><th scope="row">${q.s === 0 ? `<b>${esc(q.label)}</b>` : esc(q.label)}</th><td class="n">${q.s === 0 ? `<b>${esc(cell(q.r))}</b>` : esc(cell(q.r))}</td></tr>`).join('');
+  const isRec = N.ax === 'recovery'; const b = (q, t) => (q.s === 0 ? `<b>${esc(t)}</b>` : esc(t));
+  const rows = N.pts.map((q) => `<tr><th scope="row">${b(q, q.label)}</th>${isRec ? `<td class="n">${b(q, q.after)}</td>` : ''}<td class="n">${b(q, cell(q.r))}</td></tr>`).join('');
+  const rp = recRiskPts();
   return `<p class="small muted">The long-term price at which equity value after risks equals ${tg}, with ${esc(A.label.toLowerCase())} moved as shown. The deck’s near-term years, the discount rate and the case’s other moves stay as they are${N.ltUse != null ? `; the dashed line is the long-term price in use, ${fmtPrice(N.ltUse, c)}` : ''}.</p>
     <div class="chart" id="need-chart"></div>
-    <div class="table-wrap"><table class="cmp c-need-t"><thead><tr><th scope="col">${esc(A.label)}${N.ax === 'recovery' ? ', life of mine' : ', from the inputs'}</th><th scope="col">Long-term price needed</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    <div class="table-wrap"><table class="cmp c-need-t"><thead><tr><th scope="col">${esc(A.label)}${isRec ? ', life of mine, as entered' : ', from the inputs'}</th>${isRec ? '<th scope="col">After risks</th>' : ''}<th scope="col">Long-term price needed</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${isRec ? `<p class="small muted">The cash flows use the recovery after risks: as entered${rp ? `, ${num1(Math.abs(rp), 1)} point${Math.abs(rp) === 1 ? '' : 's'} lower at the Recovery risk’s setting` : ', as the Recovery risk takes nothing off at its setting'}. Each year keeps its own recovery from the year-by-year plan, ramp-up included, moved by the same points.</p>` : ''}`;
 }
 function renderNeed(focus) {
   const d = document.getElementById('lts-need-d'); if (!d) return;
@@ -3638,7 +3722,7 @@ function drawNeed() {
   const N = needMemo; const c = comOf(state.dep); const A = NEED_AXES[N.ax];
   const pts = N.pts.filter((q) => q.r && q.r.lt != null).map((q) => ({ x: q.s, r: q.r.lt, tick: q.tick, move: q.label }));
   if (pts.length < 2) { el.innerHTML = ''; return; }
-  el.innerHTML = curveSVG(pts, el.clientWidth || 600, { now: 0, xTitle: N.ax === 'recovery' ? 'Recovery over the life of the mine' : `${A.label}, change from the inputs (${A.unit.trim()})`,
+  el.innerHTML = curveSVG(pts, el.clientWidth || 600, { now: 0, xTitle: N.ax === 'recovery' ? 'Recovery over the life of the mine, as entered' : `${A.label}, change from the inputs (${A.unit.trim()})`,
     fmtY: (v) => fmtPrice(v, c).replace(CP[c].priceSuffix, ''), refY: N.ltUse, refLabel: N.ltUse != null ? `In use ${fmtPrice(N.ltUse, c)}` : '',
     legend: `<span><i class="sw sw-after"></i>Long-term price needed, ${esc(CP[c].price)}</span>`,
     desc: `Long-term price needed against ${A.label.toLowerCase()}: ${pts.map((q) => `${q.move}: ${fmtPrice(q.r, c)}`).join('; ')}.` });
@@ -3687,7 +3771,8 @@ function caseSolveText() {
   if (r.below) return `Equity value after risks stays above ${tg} even with ${nm} ${mv(r.now + (S.up ? r.lo : r.hi))}.`;
   if (r.above) return `No ${nm} as far as ${mv(r.now + (S.up ? r.hi : r.lo))} takes equity value after risks to ${tg}: it reaches ${money(r.best)}.`;
   const tot = r.now + r.m; const R0 = isRec ? depositDerived(state.dep).recovery : null;
-  const lom = R0 != null && Math.abs(tot) >= 0.05 ? ` (life of mine ${num1(R0, 1)}% becomes ${num1(Math.max(0, Math.min(100, R0 + tot)), 1)}%)` : '';
+  const rp = isRec ? recRiskPts() : 0; const clip = (x) => num1(Math.max(0, Math.min(100, x)), 1);
+  const lom = R0 == null ? '' : Math.abs(tot) >= 0.05 ? ` (life of mine ${clip(R0)}% becomes ${clip(R0 + tot)}% as entered, ${clip(R0 + tot + rp)}% after the Recovery risk’s ${signed(Math.round(rp * 10) / 10, ' pts')})` : ` (life of mine ${clip(R0)}% as entered, ${clip(R0 + rp)}% after the Recovery risk’s ${signed(Math.round(rp * 10) / 10, ' pts')})`;
   return `Equity value after risks matches ${tgMid} with ${nm} <b>${Math.abs(tot) < 0.05 ? 'as entered' : mv(tot)}</b>${lom}${r.now ? `, counting the case’s own ${signed(r.now, isRec ? ' pts' : '%')}` : ''}. The deck, the long-term price, the discount rate and the case’s other moves stay as they are.`;
 }
 function useLtSolve() {
@@ -4737,7 +4822,7 @@ const stageOf = (d) => ({ scoping: 'scoping', pfs: 'pfs', fs: 'fs' }[d.capexBasi
 function dealInputs(d) {
   const ccy = CCY_SYM[d.dealCcy] ? d.dealCcy : 'USD';
   return { ccy, sym: CCY_SYM[ccy], fx: d.dealFx > 0 ? d.dealFx : fxFor(ccy, d.asAt), price: d.sharePrice, shares: d.sharesM,
-    cash: d.cashM || 0, debt: d.debtM || 0, other: d.otherM || 0, gear: (d.fundDebtPct ?? FUND_DEBT) / 100, disc: (d.raiseDiscPct ?? RAISE_DISC) / 100 };
+    cash: d.cashM || 0, debt: d.debtM || 0, other: d.otherM || 0, gear: (d.fundDebtPct ?? FUND_DEBT) / 100, disc: (d.raiseDiscPct ?? RAISE_DISC) / 100, beta: Math.max(0, d.raiseBeta ?? RAISE_BETA) };
 }
 // Resource the owner holds, in the unit deals are quoted in.
 function resourceUnits(a) {
@@ -4765,7 +4850,8 @@ function dealValues(a, an) {
   const shares = listed ? k.shares * 1e6 : null; const priceUsd = listed ? k.price * k.fx : null;
   const mcap = listed ? priceUsd * shares : null;
   const ev = listed ? mcap - net : null;
-  const equityRaised = gap * (1 - k.gear); const debtRaised = gap * k.gear;
+  const need = fundNeed(a, an.risk, k);   // after risks: the owner's cash at its lowest, less cash and the partner's money
+  const equityRaised = need.equity; const debtRaised = need.debt;
   const issue = listed ? priceUsd * (1 - k.disc) : null;
   const newShares = listed && issue > 0 ? equityRaised / issue : null;
   const partnerShares = listed && partner > 0 ? partner / (priceUsd * (1 + prem)) : 0;
@@ -4794,7 +4880,11 @@ function dealValues(a, an) {
     note: `${PU.fmt(dq.q1)}–${PU.fmt(dq.q3)} per ${PU.unit} of resource (n = ${dq.n})` });
   const med = (xs) => { const s = [...xs].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const range = methods.length > 1 ? { lo: med(methods.map((m) => m.lo)), hi: med(methods.map((m) => m.hi)) } : { lo: methods[0].lo, hi: methods[0].hi };
-  return { k, net, hoRisk, hoBase, npvRisk: an.risk.npvAttr, npvBase: an.base.npvAttr, eqRisk, eqBase, gap, partner, prem, partnerShares, listed, shares, priceUsd, mcap, ev, equityRaised, debtRaised, issue, newShares, res, methods, range,
+  // Separate views, not one answer: the cash flows; multiples of one NPV (peers, takeovers and the stage multiple all scale the
+  // same NPV, so they share its errors); and deals per unit of resource. Each spans its methods' lows to highs.
+  const VIEW = [['cash', 'Cash flows after risks', ['dcf', 'buyer']], ['npv', `Multiples of ${refText}`, ['trading', 'takeovers', 'stage']], ['resource', 'Deals per unit of resource', ['deals']]];
+  const views = VIEW.map(([id, label, ks]) => { const ms = methods.filter((m) => ks.includes(m.k)); return ms.length ? { id, label, n: ms.length, lo: Math.min(...ms.map((m) => Math.min(m.lo, m.hi))), hi: Math.max(...ms.map((m) => Math.max(m.lo, m.hi))) } : null; }).filter(Boolean);
+  return { k, net, hoRisk, hoBase, npvRisk: an.risk.npvAttr, npvBase: an.base.npvAttr, eqRisk, eqBase, gap, need, partner, prem, partnerShares, listed, shares, priceUsd, mcap, ev, equityRaised, debtRaised, issue, newShares, res, methods, range, views,
     perShare: listed ? eqRisk / shares : null, perShareBase: listed ? eqBase / shares : null,
     funded: listed && newShares != null ? (eqRisk + partner + equityRaised) / (shares + partnerShares + newShares) : null,
     pnavBase: listed && eqBase > 0 ? mcap / eqBase : null, pnavRisk: listed && eqRisk > 0 ? mcap / eqRisk : null,
@@ -4816,12 +4906,14 @@ function dealHTML(a, an) {
   const rows = [   // the financing analysis: how the build is paid for
     ['Funding gap', money(v.gap), v.gap > 0 ? `${num1(k.gear * 100, 0)}% debt, ${num1((1 - k.gear) * 100, 0)}% new shares${v.partner > 0 ? `, after the partner’s ${money(v.partner)}` : ''}` : v.partner > 0 ? 'cash and the partner cover the capex' : 'cash covers the capex']
   ];
+  if (v.need.peak > 0) { const more = v.equityRaised - v.need.planEq;
+    rows.push(['Need after risks', money(v.need.need), `the owner’s deepest cumulative cash shortfall after risks, head office included${v.need.year ? ` (${yearLabel(v.need.year)})` : ''}, less the cash in hand${v.partner > 0 ? ' and the partner’s money' : ''}: ${money(v.equityRaised)} of new shares after the loan${Math.abs(more) >= 0.5e6 ? `, ${money(Math.abs(more))} ${more > 0 ? 'more' : 'less'} than planned` : ''}`]); }
   if (v.partner > 0) rows.push(['Strategic partner', money(v.partner), v.listed ? `${num1(v.partnerShares / 1e6, 1)}M new shares at ${k.sym}${num1(k.price * (1 + v.prem), 3)}, ${num1(v.prem * 100, 0)}% above the price` : 'new money that cuts the funding gap']);
   const dc = debtCases(a, an);
   const broke = (T) => T && (T.closed || T.unpaid > 0 || T.breaks.length > 0);
   if (dc && dc.deck) rows.push(['Debt cover, lowest', dc.deck.closed ? 'not repaid' : `${coverText(dc.deck.min)} in ${yearLabel(dc.deck.minYear)}`, `${dc.down ? (dc.down.closed ? 'not repaid on the Downside deck; ' : `${coverText(dc.down.min)} on the Downside deck; `) : ''}covenant ${coverText(dc.plan.min)}${broke(dc.deck) || broke(dc.down) ? ', broken' : ', kept'}`]);
   if (v.listed) {
-    rows.push(['Fully funded NAV, risked', `${usdSh(v.funded)}${local(v.funded)}`, `a share, after ${v.partner > 0 ? 'the partner’s shares and ' : ''}${num1(v.newShares / 1e6, 0)}M new shares at ${num1(k.disc * 100, 0)}% below the price`]);
+    rows.push(['Fully funded NAV, risked', `${usdSh(v.funded)}${local(v.funded)}`, `a share, after ${v.partner > 0 ? 'the partner’s shares and ' : ''}${num1(v.newShares / 1e6, 0)}M new shares at ${num1(k.disc * 100, 0)}% below the price, for the need after risks`]);
     mkt.push(['Market cap', money(v.mcap), `${num1(k.shares, 1)}M shares at ${k.sym}${num1(k.price, k.price < 1 ? 3 : 2)}`]);
     mkt.push(['P/NAV', v.pnavRisk == null ? 'n/m risked' : `${v.pnavRisk.toFixed(2)}× risked`, `${v.pnavRisk == null ? 'risked equity NAV is below zero; ' : ''}${v.pnavBase == null ? 'unrisked equity NAV is below zero' : `${v.pnavBase.toFixed(2)}× unrisked`}; ${v.upside >= 0 ? 'upside' : 'downside'} ${pct(Math.abs(v.upside), 0)} to risked equity NAV`]);
     const cm = a.derived.commodity;
@@ -4833,8 +4925,8 @@ function dealHTML(a, an) {
     const who = s.t.own ? `Your price, ${money(s.t.v)}${s.t.what ? ` (${s.t.what})` : ''},` : `The market cap, ${money(s.t.v)},`;
     const what = r.lt != null ? `needs a long-term price of <b>${esc(fmtPrice(r.lt, c))}</b> after risks` : r.below ? 'is covered at any long-term price' : `needs a long-term price over <b>${esc(fmtPrice(r.hi, c))}</b>`;
     return `<p class="c-deal-lt">${esc(who)} ${what}; ${esc(ltNowText(r, c))}. <button type="button" class="link-btn" data-go="inputs#lts-pay">Set the price you pay</button></p>`; })();
-  const tip = `<p>For a rough deal price. The project is valued unlevered and after tax: <b>project NPV</b> is the owner’s share of its cash flows after capex, royalties and tax, with no debt. <b>Equity value</b> bridges from it: less the present value of the company’s head office (from 2026 until the mine stops, at the same rate, before tax relief), plus cash, less debt, plus other assets. <b>Fully funded</b> raises the funding gap (capex less cash) as debt and new shares issued below the price, and spreads the value over the new share count.</p>
-    <p>The chart sets the methods side by side: the DCF after risks, and again for a funded, experienced buyer (People and Funding at Low), each with price ±10% and the rate ±1 point; what listed peers trade at and takeovers paid, as multiples of study NPV; the stage multiple from <i>What Drives Mining Project Value</i>; and deals per unit of resource. Each bar is labelled at its low and high ends; the black tick is its mid. The shaded band runs from the median low to the median high; the dashed line is the market cap (the share price when drawn a share), and a solid line marks the price you pay once you enter one under the range of outcomes.</p>
+  const tip = `<p>For a rough deal price. The project is valued unlevered and after tax: <b>project NPV</b> is the owner’s share of its cash flows after capex, royalties and tax, with no debt. <b>Equity value</b> bridges from it: less the present value of the company’s head office (from the valuation date until the mine stops, at the same rate, before tax relief), plus cash, less debt, plus other assets. <b>Fully funded</b> raises what the build needs after risks: the owner’s deepest cumulative cash shortfall, head office included, less the cash in hand and any partner’s money. The loan is the debt share of the planned funding gap (capex less cash), as lenders size it on the study; the rest, overruns and financing costs included, is new shares issued below the price, and the value is spread over the new share count.</p>
+    <p>The chart sets the methods side by side: the DCF after risks, and again for a funded, experienced buyer (People and Funding at Low), each with price ±10% and the rate ±1 point; what listed peers trade at and takeovers paid, as multiples of study NPV; the stage multiple from <i>What Drives Mining Project Value</i>; and deals per unit of resource. Each bar is labelled at its low and high ends; the black tick is its mid. There is no band for a consensus: the multiples all scale the same study NPV, so they are one view rather than three, and the line above the chart gives each view’s span on its own. The dashed line is the market cap (the share price when drawn a share), and a solid line marks the price you pay once you enter one under the range of outcomes.</p>
     <p>Market multiples are quoted against the study NPV as published, so enter it under <b>Company and deal</b>. The <b>Comps</b> tab lists every peer and deal, lets you choose which to use, and sets each against what drives its value. Rows marked Filings were read from the scheme booklets, experts’ reports and company reports, with page references (listed developers: their shares, cash and debt, against a share price from web search); the rest came through web search, with data to 26 November 2026. Takeovers in 2026 paid more than the DCF at the full country premium would allow (Huayou for Atlantic Lithium, in Ghana): a buyer with political-risk cover may set Political to Low.</p>
     <p>Debt ${FUND_DEBT}% of the gap and a ${RAISE_DISC}% discount on new shares are assumptions when left blank. Set the company’s figures under <b>Company and deal</b>.</p>`;
   const kv = (list) => list.map(([t, val, sub]) => `<div><dt>${esc(t)}</dt><dd><b>${esc(val)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('');
@@ -4842,7 +4934,8 @@ function dealHTML(a, an) {
   const meth = v.methods.map((m) => `<tr><th scope="row">${GO[m.k] ? `<button type="button" class="link-btn" data-go="${GO[m.k]}">${esc(m.label)}</button>` : esc(m.label)}<span class="c-mnote">${esc(m.note)}</span></th>${moneyCell(m.lo)}${moneyCell(m.mid)}${moneyCell(m.hi)}<td class="wrap-cell small c-mbasis">${esc(m.note)}</td></tr>`).join('');
   const missing = ['trading', 'takeovers', 'deals'].filter((x) => !v.methods.some((m) => m.k === x));
   return `${panelFold('deal')}<summary class="c-ph"><h2 id="deal-t">Deal price${info('i-deal', tip, 'About the deal price')}</h2>${xpBtn('deal', 'the deal price charts and tables')}</summary>${basisLine()}
-    <p class="c-deal-range"><span class="muted">Indicated equity value</span> <b>${money(v.range.lo)} – ${money(v.range.hi)}</b>${v.listed ? ` <span class="muted">${usdSh(v.range.lo / v.shares)}–${usdSh(v.range.hi / v.shares)} a share</span>` : ''}</p>
+    <div class="c-views"><p class="c-views-h">${v.views.length > 1 ? 'Separate views of equity value, not one answer' : 'Equity value'}</p><ul>${v.views.map((w) => `<li><span>${esc(w.label)}</span><b>${money(w.lo)} – ${money(w.hi)}</b>${v.listed ? `<small>${usdSh(w.lo / v.shares)}–${usdSh(w.hi / v.shares)} a share</small>` : ''}</li>`).join('')}</ul>
+      ${v.views.some((w) => w.id === 'npv' && w.n > 1) ? '<p class="small muted">The multiples all scale the same NPV, so they share its errors: they are one view, not several.</p>' : ''}</div>
     ${bridge}${mkt.length ? `<dl class="c-kn c-kv2" data-xp-name="Market cap and P/NAV">${kv(mkt)}</dl>` : ''}${ltLine}
     <div class="c-fhead"><h3 class="c-fhead-t">Equity value by method</h3>${v.listed ? `<fieldset class="seg c-fseg"><legend class="sr-only">Draw the football field in</legend><input type="radio" name="ffunit" id="ff-m" value="m" data-role="ffunit" ${state.ffUnit !== 'share' ? 'checked' : ''}><label for="ff-m">US$M</label><input type="radio" name="ffunit" id="ff-s" value="share" data-role="ffunit" ${state.ffUnit === 'share' ? 'checked' : ''}><label for="ff-s">A share (${esc(k.sym)})</label></fieldset>` : ''}</div>
     <div class="chart" id="deal-chart"></div>
@@ -4905,8 +4998,6 @@ function fieldSVG(v, width) {
   const txt = (x, y, t, a, cls = 't-ink') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" font-size="11" class="${cls} t-halo">${esc(t)}</text>`;
   let g = '';
   for (const t of ticks) { const x = sx(t); const tx = Math.min(x, W - 2 - tw(tick(t)) / 2); g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${top - 4}" y2="${bottom}" class="${t === 0 ? 's-axis' : 's-grid'}"/><text x="${tx.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="11" class="t-muted">${esc(tick(t))}</text>`; }
-  const b0 = sx(cv(v.range.lo)); const b1 = sx(cv(v.range.hi));
-  g += `<rect x="${Math.min(b0, b1).toFixed(1)}" y="${top - 4}" width="${Math.max(1, Math.abs(b1 - b0)).toFixed(1)}" height="${rows.length * rowH + 4}" class="f-band"/>`;
   const labels = [];
   rows.forEach((m, i) => {
     const y = top + i * rowH + (narrow ? 14 : rowH / 2); const xa = sx(m.lo); const xb = sx(m.hi); const w = Math.max(2, xb - xa);
@@ -4926,7 +5017,7 @@ function fieldSVG(v, width) {
     g += `<line x1="${q.xm.toFixed(1)}" x2="${q.xm.toFixed(1)}" y1="${yT + 3}" y2="${bottom}" class="${q.l.cls}" stroke-width="2"${q.l.dash ? ` stroke-dasharray="${q.l.dash}"` : ''}/>`;
     labels.push(txt(q.x, yT, q.l.t, q.a));
   }
-  const desc = `Equity value by method${per ? ', a share' : ''}: ${rows.map((m) => `${m.label} ${m.tl} to ${m.th}, mid ${lab(m.mid)}`).join('; ')}. Indicated ${lab(cv(v.range.lo))} to ${lab(cv(v.range.hi))}.${lines.map((l) => ` ${l.t}.`).join('')}`;
+  const desc = `Equity value by method${per ? ', a share' : ''}: ${rows.map((m) => `${m.label} ${m.tl} to ${m.th}, mid ${lab(m.mid)}`).join('; ')}. ${v.views.map((w) => `${w.label} ${lab(cv(w.lo))} to ${lab(cv(w.hi))}`).join('; ')}.${lines.map((l) => ` ${l.t}.`).join('')}`;
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(desc)}">${g}${labels.join('')}</svg>`;
 }
 /* ---------- Comps: trading peers, takeovers and precedent EV/resource, each against what drives its value ---------- */
@@ -5598,6 +5689,8 @@ function caseSolveNow() {
   return csMemo;
 }
 let needMemo = null;   // the price needed at each step, keyed by what it rests on
+// The Recovery risk's points at its setting now (−4 at Medium): the cash flows use the recovery entered plus these.
+function recRiskPts() { const dl = DIALS.find((d) => d.id === 'recovery'); const a = assetById('custom'); return dl && a && dialApplies(dl, a) ? dialNum(dl, 'recPts', levelNum(state.levels.custom.recovery)) : 0; }
 function needData() {
   const t = ltTarget(); if (!t) return null; const ax = needBy(); const a = assetById('custom');
   const key = inputsKey({ ...ctlFor(a), deck: deckRaw(a, state.deckBy.custom) }, t.v, ax);
@@ -5607,7 +5700,8 @@ function needData() {
       const tot = now + st; const r = ltSolve(t.v, { ...state.whatIf, [ax]: tot });
       const mv = tot ? signed(tot, A.unit) : 'as entered';
       const label = R0 != null ? `${num1(Math.max(0, Math.min(100, R0 + tot)), 1)}%${tot ? ` (${mv})` : ''}` : mv;
-      return { s: st, tot, r, label: st === 0 && now ? `${label}, the case` : label, tick: R0 != null ? `${num1(Math.max(0, Math.min(100, R0 + tot)), 0)}%` : tot ? signed(tot, A.unit.trim() === 'pts' ? '' : A.unit) : '0' };
+      return { s: st, tot, r, label: st === 0 && now ? `${label}, the case` : label, tick: R0 != null ? `${num1(Math.max(0, Math.min(100, R0 + tot)), 0)}%` : tot ? signed(tot, A.unit.trim() === 'pts' ? '' : A.unit) : '0',
+        after: R0 != null ? `${num1(Math.max(0, Math.min(100, R0 + tot + recRiskPts())), 1)}%` : null };
     });
     const raw = pts[0].r && pts[0].r.raw;
     needMemo = { key, ax, t, pts, ltUse: state.lt.custom != null ? state.lt.custom : raw ? raw.flat : null };
@@ -5628,7 +5722,7 @@ function mcEnsure() {
   const kept = MC_DONE.get(key);
   if (kept) { MC_DONE.delete(key); MC_DONE.set(key, kept); mcJob = { ...kept, prev: null }; return; }   // the most recently used goes last
   const debt = debtPlan(a);
-  const job = { key, ctl, s: mcStart(a, ctl, { price: mcPriceSet(), debt }), res: null, prev: mcJob ? mcJob.res || mcJob.prev : null,
+  const job = { key, ctl, s: mcStart(a, ctl, { price: mcPriceSet(), debt, fund: fundPlan(a) }), res: null, prev: mcJob ? mcJob.res || mcJob.prev : null,
     s0: a.offtake ? mcStart({ ...a, offtake: null }, ctl, { runs: MC_OFF_RUNS, price: mcPriceSet(), debt }) : null };   // the same runs without the offtake, to show what it is worth
   mcJob = job;
   const tick = () => {
@@ -5655,6 +5749,31 @@ function mcFinish(job) {
     while (MC_DONE.size > MC_DONE_MAX) MC_DONE.delete(MC_DONE.keys().next().value);
   }
 }
+// Each run's funding, and what it leaves today's shareholders: their share of the company once every new share is sold, its
+// equity value plus the money raised (later raises at their present value), and never below nothing.
+function mcFund(R, a, an) {
+  const G = R && R.fund; if (!G) return null;
+  const d = state.dep; const k = dealInputs(d); const P = G.plan; const fn = fundNeed(a, an.risk, k); const n = R.n; const listed = P.mcap > 0;
+  const net = (k.cash - k.debt + k.other) * 1e6 * k.fx; const partner = (d.partnerM || 0) * 1e6; const prem = (d.partnerPremium || 0) / 100;
+  const pS = listed && partner > 0 ? partner / (P.mcap * (1 + prem)) : 0; const nPlan = listed ? P.planEq / (P.mcap * (1 - P.disc)) : 0;   // for each share today
+  const X = new Float64Array(n); const eq = new Float64Array(n); const own = listed ? new Float64Array(n) : null; let out = 0;
+  for (let i = 0; i < n; i++) {
+    X[i] = Math.max(0, G.pk[i] - P.have - P.debt); eq[i] = R.vals[i] + net;
+    if (listed) { const nNew = pS + nPlan + G.sh[i]; own[i] = Math.max(0, (eq[i] + partner + P.planEq + G.ra[i]) / (1 + nNew)); if (nNew > 1) out++; }
+  }
+  const q = (arr, p) => { const s = Float64Array.from(arr).sort(); const j = (n - 1) * p; const lo = Math.floor(j); return s[lo] + (s[Math.min(lo + 1, n - 1)] - s[lo]) * (j - lo); };
+  return { fn, P, n, X, own, listed, shares: listed ? k.shares * 1e6 : null, beta: P.beta, disc: P.disc, med: q(X, 0.5), p90: q(X, 0.9), eqMed: q(eq, 0.5), eqP10: q(eq, 0.1),
+    ownMed: listed ? q(own, 0.5) : null, ownP10: listed ? q(own, 0.1) : null, out: out / n, chance: (v) => (listed ? own.filter((x) => x >= v).length / n : null) };
+}
+// The range's funding note, in words.
+function fundNote(F, b, rate) {
+  const fn = F.fn; const P = F.P; const pt = state.dep.partnerM > 0 ? ' and the partner’s money' : '';
+  if (!(F.p90 > 0) && !(fn.equity > 0)) return `Cash${fn.debt > 0 ? ', the loan' : ''}${pt} cover what the build needs in at least 9 runs in 10, so few runs sell new shares.`;
+  const head = `${fn.debt > 0 ? `After the ${money(fn.debt)} loan, the` : 'The'} runs need a median ${money(F.med)} from new shares, 1 in 10 more than ${money(F.p90)}: the owner’s deepest cumulative cash shortfall in each run, head office and any years sat out included, less the cash in hand${pt}. The funding gap plans ${money(P.planEq)}; the main case after risks needs ${money(fn.equity)}.`;
+  if (!F.listed) return `${head} With no share price entered, the new shares are not priced: enter the share price and count under Company and deal.`;
+  const val = (x) => (Math.abs(x) < 5e4 ? 'nothing' : `${money(x)}${F.shares > 0 ? ` (${shareMoney(x / F.shares, 'US$')} a share)` : ''}`);
+  return `${head} The planned shares sell now, ${pct(F.disc, 0)} below today’s price; any more sell in the year they are needed, at that year’s share price, which moves ${num1(F.beta, 2)}% for each 1% the commodity moves. That leaves today’s shareholders a median ${val(F.ownMed)} and a 10th percentile of ${val(F.ownP10)}, against equity values of ${money(F.eqMed)} and ${money(F.eqP10)}${Math.min(F.eqMed, F.eqP10) < 0 ? ': a share cannot fall below nothing' : ''}. New shares outnumber today’s in ${pct(F.out, 0)} of runs. At ${money(b.offer.v)}${b.offer.own ? ', your price' : `, ${b.offer.what}`}, ${pct(F.chance(b.offer.v), 0)} of runs earn ${rate} for today’s shareholders, against ${pct(b.chance, 0)} on equity value.`;
+}
 // The default price to test: the market cap when the company is listed, otherwise the equity value after risks.
 function mcOffer(an) {
   const p = payUsd(); if (p != null) return { v: p, own: true };
@@ -5667,16 +5786,25 @@ function mcBid(R, an) {
   const net = netCash(); const offer = mcOffer(an); const conf = state.mc.conf / 100;   // each run carries its own head office: the bridge adds cash, less debt, plus other assets
   return { net, eq: an.risk.npvAttr - (an.risk.pvHeadOffice || 0) + net, offer, conf, chance: mcChance(R, offer.v - net), walk: R.at(1 - conf) + net };
 }
-const RANGE_TIP = (pp) => `<p>${num1(MC.runs, 0)} runs. Each draws every risk around its setting now and a price path around the deck, and values the project the way the main case does. A risk’s draws average its setting, so the runs centre close to the value after risks. Its middle four runs in five span one setting either side: at Medium, as wide as the gap from Low to High. Capex is drawn as a cost ratio that can fall below the estimate but never to nothing, so a build can come in under budget, as Motheo did in real terms. The parts of one risk move together (a capex overrun comes with its delay); the risks are independent of each other and of the price.</p>
+// Capex in the range: the builds' two groups, and the chance of a severe overrun at this project's setting.
+function capexTipText(plan) {
+  const M = buildQ().mix; const pl = plan && plan.find((x) => x.d.id === 'capex'); const q = pl && pl.keys.find((k) => k.k === 'capex');
+  if (!M) return 'Capex is drawn as a cost ratio that can fall below the estimate but never to nothing, so a build can come in under budget, as Motheo did in real terms.';
+  const grp = (g) => `${g.n === 1 ? 'one build' : nBuilds(g.n)}, ${g.lo.toFixed(2)}${g.n > 1 ? `–${g.hi.toFixed(2)}` : ''}× the estimate in real terms`;
+  const here = q && q.dist === 'mix' ? ` At this project’s setting a run has a ${pct(q.mix.p, 1)} chance of a severe overrun.` : '';
+  return `Capex is drawn differently, because the builds fall into two groups: near budget (${grp(M.body)}) and severe overruns (${grp(M.severe)}). Each run lands in one group or the other, at the chance of a severe overrun that makes the draws average the setting, so even Low keeps one.${here} A build can still come in under budget, as Motheo did in real terms.`;
+}
+const RANGE_TIP = (pp, plan) => `<p>${num1(MC.runs, 0)} runs. Each draws every risk around its setting now and a price path around the deck, and values the project the way the main case does. A risk’s draws average its setting, so the runs centre close to the value after risks. Its middle four runs in five span one setting either side: at Medium, as wide as the gap from Low to High. ${capexTipText(plan)} The parts of one risk move together (a capex overrun comes with its delay); the risks are independent of each other and of the price.</p>
   <p>Stoppages, a royalty rise and a bigger state stake happen or not, at their stated chances. Political risk stays in the discount rate, as the country premium. Prices wander around the deck and are pulled back to it: ${num1(pp.vol, 1)}% a year volatility, with a swing halving in ${num1(pp.half, 1)} years. A run cannot see ahead, so it pauses any year that would lose more than its fixed costs and mines that ore at the end.</p>
   <p>The average can differ from the value after risks where the model is not a straight line: a royalty that slides with the price, tax, pausing in bad years and delays. Costs do not rise and fall with the price here, and exchange rates do not move.</p>
-  <p>Every run uses the same random numbers (seed ${MC.seed}), so changing an input changes the result through that input only. Equity value is a run’s NPV after risks less the head office it carries, plus cash, less debt, plus other assets: a run cannot see ahead, so it never closes early, and pays head office until its mine stops, through any year it sits out. A price earns the rate when the run is worth at least that much.</p>`;
+  <p>Every run uses the same random numbers (seed ${MC.seed}), so changing an input changes the result through that input only. Equity value is a run’s NPV after risks less the head office it carries, plus cash, less debt, plus other assets: a run cannot see ahead, so it never closes early, and pays head office until its mine stops, through any year it sits out. A price earns the rate when the run is worth at least that much.</p>
+  <p>Each run also pays for itself: what it needs beyond cash, the loan and the planned shares, it raises in the year it needs it, by selling shares at that year’s price, which moves with the commodity price (the share price beta under Funding the build). The Funding note says what that leaves today’s shareholders.</p>`;
 function rangeHTML(a, an) { return `<details class="panel c-panel c-cash" id="range" data-open-id="sec-range" aria-labelledby="range-t" ${state.open.has('sec-range') ? 'open' : ''}>${rangeInner(a, an)}</details>`; }
 function rangeInner(a, an) {
   const job = mcJob; const R = job && (job.res || job.prev); const busy = !job || !job.res;
   const pp = mcPrice(commodityOf(a), mcPriceSet());
   const status = busy ? `${R ? 'Updating' : 'Running'}: <span id="mc-prog">${job ? Math.round(job.s.done / job.s.runs * 100) : 0}%</span>` : `${num1(R.n, 0)} runs`;
-  const head = (line) => `<summary id="sum-range"><span class="c-sum-h"><h2 id="range-t">Range of outcomes${info('i-range', RANGE_TIP(pp), 'About the range of outcomes')}</h2>${line ? `<span class="c-sum-l">${line}</span>` : ''}</span><span class="c-sum-st${busy ? ' c-busy' : ''}" id="mc-status">${status}</span>${xpBtn('range', 'the range of outcomes')}</summary>`;
+  const head = (line) => `<summary id="sum-range"><span class="c-sum-h"><h2 id="range-t">Range of outcomes${info('i-range', RANGE_TIP(pp, job && job.s ? job.s.plan : null), 'About the range of outcomes')}</h2>${line ? `<span class="c-sum-l">${line}</span>` : ''}</span><span class="c-sum-st${busy ? ' c-busy' : ''}" id="mc-status">${status}</span>${xpBtn('range', 'the range of outcomes')}</summary>`;
   if (!R) return `${head('')}<p class="small muted">Running ${num1(MC.runs, 0)} cases around your risk settings and the price deck…</p>`;
   const b = mcBid(R, an); const net = b.net; const rate = pct(an.risk.rate, 1);
   const line = `<span>P10 <b>${money(R.p[10] + net)}</b></span> · <span>median <b>${money(R.p[50] + net)}</b></span> · <span>P90 <b>${money(R.p[90] + net)}</b></span> · <b>${pct(b.chance, 0)}</b> of runs earn ${rate} at <span>${money(b.offer.v)}${b.offer.own ? ', your price' : ''}</span>`;
@@ -5706,9 +5834,10 @@ function rangeInner(a, an) {
     </div>
     ${R.off ? `<p class="small c-mc-note"><b>Offtake.</b> On the same ${num1(R.off.n, 0)} runs, the 10th percentile is ${money(R.off.with.p10 + net)} with it and ${money(R.off.without.p10 + net)} without; the average ${money(R.off.with.mean + net)} against ${money(R.off.without.mean + net)}. A floor below the deck adds nothing to the main case: its value is in the bad runs it cuts off.</p>` : ''}
     ${R.debt ? `<p class="small c-mc-note"><b>Debt.</b> ${pct(R.debt.pBreach, 0)} of runs break the ${coverText(R.debt.min)} cover at least once${R.off && R.off.debtWithout ? ` (${pct(R.off.debtWithout.pBreach, 0)} without the offtake)` : ''}. <button type="button" class="link-btn" data-go="dcf#debt-t">Debt cover</button></p>` : ''}
+    ${(() => { const F = mcFund(R, a, an); return F ? `<p class="small c-mc-note" id="mc-fund"><b>Funding.</b> ${fundNote(F, b, rate)}</p>` : ''; })()}
     <p class="small c-mc-note"><b>Stacking cautious cases.</b> Every risk and the price at its 1-in-10 bad case at once gives ${money(R.stacked + net)}; ${R.stackedShare < 1 / R.n ? `none of the ${num1(R.n, 0)} runs came out that low` : `${pct(R.stackedShare, R.stackedShare < 0.01 ? 2 : 1)} of runs came out that low`}. Pricing on it would count the downside many times over.</p>
     ${drv.length ? `<h3 class="c-mv-h">What drives the spread</h3><ul class="c-mv c-drv">${drv.map((d) => `<li><span>${esc(d.name)}</span>${bar(d.share)}<b>${pct(d.share, 0)}</b></li>`).join('')}</ul>
-      <p class="small muted">Each driver’s share of the spread, from a straight-line fit of the runs that explains ${pct(R.drivers.r2 || 0, 0)} of it.</p>` : ''}
+      <p class="small muted">Each driver’s share of what a straight-line fit of the runs explains: its squared standardised slope, as a share of their total. The fit explains ${pct(R.drivers.r2 || 0, 0)} of the spread; the rest comes from risks acting together and the model’s bends. The shares move with the price spread set below: a lower volatility, or swings that halve faster, give the risks more of it.</p>` : ''}
     <details class="more c-mc-set" data-open-id="sec-mc" ${state.open.has('sec-mc') ? 'open' : ''}><summary>Price spread</summary>
       <div class="c-mc-in"><label class="c-ff">Volatility, % a year<input type="number" id="mc-vol" min="0" max="150" step="1" data-role="mc-vol" value="${num1(pp.vol, 1).replace(/,/g, '')}"></label>
         <label class="c-ff">Years for a swing to halve<input type="number" id="mc-half" min="0.5" max="50" step="0.5" data-role="mc-half" value="${num1(pp.half, 1).replace(/,/g, '')}"></label></div>
@@ -6174,6 +6303,10 @@ function rangeRows(a, an) {
     [`Price tested${b.offer.own ? ', your price' : `, ${b.offer.what}`}`, b.offer.v / 1e6, 'US$M for the equity'], ['Runs in which that price earns the rate', b.chance, '%'],
     [`Most to pay to earn the rate in ${state.mc.conf}% of runs`, b.walk / 1e6, 'US$M'],
     ['Every risk and the price at its 1-in-10 bad case at once', (R.stacked + net) / 1e6, 'US$M'], ['Runs that came out that low', R.stackedShare, '%'],
+    ...(() => { const F = mcFund(R, a, an); if (!F) return [];
+      return [['New shares the runs need, median', F.med / 1e6, 'US$M, after the loan as planned: the owner’s deepest cumulative cash shortfall in each run, head office included, less the cash in hand and the partner’s money'], ['New shares the runs need, 90th percentile', F.p90 / 1e6, 'US$M'],
+        ...(F.listed ? [['To today’s shareholders, median', F.ownMed / 1e6, `US$M, once the plan’s new shares are sold now and any more in the year they are needed, at that year’s share price (${num1(F.beta, 2)} times the commodity price), less the discount`], ['To today’s shareholders, 10th percentile', F.ownP10 / 1e6, 'US$M'],
+          ['Runs in which new shares outnumber today’s', F.out, '%'], ['Runs in which the price tested earns the rate for today’s shareholders', F.chance(b.offer.v), '%']] : [])]; })(),
     ['Price volatility', pp.vol, '% a year'], ['Years for a price swing to halve', pp.half, 'years']
   ], drivers: R.drivers.list };
 }
@@ -6203,9 +6336,9 @@ function buildCSV() {
     line('IRR after risks', an.risk.irr == null ? '' : (an.risk.irr * 100).toFixed(1), '%'), line('Discount rate used', (an.risk.rate * 100).toFixed(2), '% real, with country risk'), '');
   out.push(line('Key number', 'Value', 'Unit'), ...keyNumbers(a, an).map((k) => line(k.label, k.csv, k.unit)), '');
   const dv = dealValues(a, an); const dk = dv.k; const n2 = (x, dp = 4) => (x == null || !isFinite(x) ? '' : x.toFixed(dp));
-  out.push(line('Deal', 'Value', 'Unit'), line('Indicated equity value, low', m2(dv.range.lo), 'US$M'), line('Indicated equity value, high', m2(dv.range.hi), 'US$M'),
+  out.push(line('Deal', 'Value', 'Unit'), ...dv.views.flatMap((w) => [line(`${w.label}, low`, m2(w.lo), 'US$M'), line(`${w.label}, high`, m2(w.hi), 'US$M')]),
     line('Project NAV risked, owner’s share', m2(dv.npvRisk), 'US$M'), line('Corporate G&A (head office), present value, risked', m2(-dv.hoRisk), 'US$M'), line('Cash less debt plus other assets', m2(dv.net), 'US$M'),
-    line('Risked equity NAV', m2(dv.eqRisk), 'US$M'), line('Unrisked equity NAV', m2(dv.eqBase), 'US$M'), line('Funding gap', m2(dv.gap), 'US$M'),
+    line('Risked equity NAV', m2(dv.eqRisk), 'US$M'), line('Unrisked equity NAV', m2(dv.eqBase), 'US$M'), line('Funding gap', m2(dv.gap), 'US$M'), line('Funding need after risks', m2(dv.need.need), 'US$M; the owner’s deepest cumulative cash shortfall after risks, head office included, less the cash in hand and the partner’s money'), line('New shares raised for it, after the loan', m2(dv.equityRaised), 'US$M'),
     line('Currency', dk.ccy, `US$${dk.fx.toFixed(4)} per unit`), line('Share price', dk.price ?? '', dk.ccy), line('Shares outstanding', dk.shares ?? '', 'M'),
     line('Risked NAV a share', n2(dv.perShare), 'US$'), line('Fully funded NAV a share, risked', n2(dv.funded), 'US$'), line('Market cap', m2(dv.mcap), 'US$M'),
     line('P/NAV unrisked', n2(dv.pnavBase, 2), '×'), line('P/NAV risked', n2(dv.pnavRisk, 2), '×'), line(`EV per ${CP[D.commodity].resUnit} of resource (owner’s share)`, n2(dv.evPerUnit, D.commodity === 'copper' ? 4 : 0), 'US$'),
@@ -6412,7 +6545,7 @@ function buildXLSX() {
   put('mc', ['Market cap', { f: `IF(B${at.sh}>0,B${at.sh}*B${at.px},"")`, s: 9 }, 'US$M']);
   put(null, ['P/NAV, unrisked', { f: `IF(AND(B${at.sh}>0,B${at.eqB}>0),B${at.mc}/B${at.eqB},"")`, s: 9 }, '×']);
   put(null, ['P/NAV, risked', { f: `IF(AND(B${at.sh}>0,B${at.eqR}>0),B${at.mc}/B${at.eqR},"")`, s: 9 }, '×']);
-  put(null, ['Indicated equity value, low', { v: dv.range.lo / 1e6, s: 9 }, 'US$M']); put(null, ['Indicated equity value, high', { v: dv.range.hi / 1e6, s: 9 }, 'US$M']);
+  for (const w of dv.views) { put(null, [`${w.label}, low`, { v: w.lo / 1e6, s: 9 }, 'US$M']); put(null, [`${w.label}, high`, { v: w.hi / 1e6, s: 9 }, 'US$M']); }
   S.push([], [{ v: 'Key number', s: 1 }, { v: 'Value', s: 1 }, { v: 'Unit', s: 1 }], ...keyNumbers(a, an).map((kn) => [kn.label, kn.csv === '' ? '' : { v: Number(kn.csv), s: 9 }, kn.unit]));
   const sheets = [
     { name: 'Summary', widths: [48, 16, 34], rows: S },
@@ -6491,8 +6624,8 @@ function buildPDF() {
   const head = [['Risked NAV', usd(an.risk.npvAttr)], ['Unrisked NAV', usd(an.base.npvAttr)], ['IRR, risked', irrText(an.risk.irr)], ['Breakeven', beText(an.be)]];
   head.forEach(([t, v], i) => { const x = M + i * (Wp - 2 * M) / 4; text(x, y + 11, t, 8, false, 'left', 0.4); text(x, y - 4, v, 14, true); }); y -= 18;
   heading('Deal price');
-  text(M, y, `Indicated equity value ${usd(dv.range.lo)} to ${usd(dv.range.hi)}${dv.listed ? ` (${perSh(dv.range.lo / dv.shares)} to ${perSh(dv.range.hi / dv.shares)} a share)` : ''}`, 9.5, true); y -= 14;
-  const lines = [`Risked equity NAV ${usd(dv.eqRisk)}: project NAV, owner’s share ${usd(dv.npvRisk)}, less corporate G&A ${usd(dv.hoRisk)}${dv.net ? `, ${dv.net >= 0 ? 'plus' : 'less'} net cash and other assets ${usd(Math.abs(dv.net))}` : ''}; unrisked ${usd(dv.eqBase)}. Funding gap ${usd(dv.gap)} (${num1(k.gear * 100, 0)}% debt, the rest new shares at ${num1(k.disc * 100, 0)}% below the price).`];
+  para(`${dv.views.length > 1 ? 'Separate views, not one answer: ' : ''}${dv.views.map((w) => `${w.label} ${usd(w.lo)} to ${usd(w.hi)}${dv.listed ? ` (${perSh(w.lo / dv.shares)} to ${perSh(w.hi / dv.shares)} a share)` : ''}`).join('; ')}.${dv.views.some((w) => w.id === 'npv' && w.n > 1) ? ' The multiples all scale the same NPV, so they share its errors.' : ''}`, 9);
+  const lines = [`Risked equity NAV ${usd(dv.eqRisk)}: project NAV, owner’s share ${usd(dv.npvRisk)}, less corporate G&A ${usd(dv.hoRisk)}${dv.net ? `, ${dv.net >= 0 ? 'plus' : 'less'} net cash and other assets ${usd(Math.abs(dv.net))}` : ''}; unrisked ${usd(dv.eqBase)}. Funding gap ${usd(dv.gap)} (${num1(k.gear * 100, 0)}% debt, the rest new shares at ${num1(k.disc * 100, 0)}% below the price); after risks the build needs ${usd(dv.need.need)}, head office included, so ${usd(dv.equityRaised)} of new shares after the loan.`];
   if (dv.listed) lines.push(`Market cap ${usd(dv.mcap)} (${num1(k.shares, 1)}M shares at ${shareMoney(k.price, k.sym)}); P/NAV ${dv.pnavRisk == null ? 'n/m' : dv.pnavRisk.toFixed(2) + '×'} risked, ${dv.pnavBase == null ? 'n/m' : dv.pnavBase.toFixed(2) + '×'} unrisked; fully funded NAV ${shareMoney(dv.funded, 'US$')} a share, risked.`);
   { const s = ltSolveNow(); const r = s && s.res; if (r && r.lt != null) lines.push(`${s.t.own ? `The price you pay, ${usd(s.t.v)}${s.t.what ? ` (${s.t.what})` : ''},` : `The market cap, ${usd(s.t.v)},`} needs a long-term price of ${fmtPrice(r.lt)} for equity value after risks to match it; ${ltNowText(r, comOf(state.dep))}.`); }
   const dcp = debtCases(a, an);
@@ -6505,7 +6638,6 @@ function buildPDF() {
   const vals = dv.methods.flatMap((m) => [m.lo, m.hi]).concat(dv.mcap != null ? [dv.mcap] : [], youPay != null ? [youPay] : [], [0]); const lo = Math.min(...vals); const hi = Math.max(...vals);
   const fx0 = M + 150; const fx1 = Wp - M - 52; const sx = (v) => fx0 + (v - lo) / ((hi - lo) || 1) * (fx1 - fx0);
   y -= 14; const top = y + 6;
-  box(sx(dv.range.lo), y - dv.methods.length * 16 + 10, Math.max(1, sx(dv.range.hi) - sx(dv.range.lo)), dv.methods.length * 16, 0.93);
   for (const m of dv.methods) { text(M, y - 2, m.label, 8.2, true); box(sx(Math.min(m.lo, m.hi)), y - 4, Math.max(1.5, Math.abs(sx(m.hi) - sx(m.lo))), 8, 0.62); box(sx(m.mid) - 0.9, y - 6, 1.8, 12, 0.1); text(sx(m.lo) - 3, y - 2, usd(m.lo), 7, false, 'right', 0.35); text(sx(m.hi) + 3, y - 2, usd(m.hi), 7, false, 'left', 0.35); y -= 16; }
   // With both lines drawn, the one to the left is labelled on its left and the other on its right.
   const mcLeft = youPay != null && dv.mcap != null && dv.mcap < youPay;
@@ -6533,7 +6665,8 @@ function buildPDF() {
     para(`At ${usd(b.offer.v)}${b.offer.own ? '' : ` (${b.offer.what})`}, ${pct(b.chance, 0)} of runs earn the rate (solid line; dark bars). ${b.walk > 0 ? `In ${state.mc.conf}% of the simulated runs, paying no more than ${usd(b.walk)} earns it (dashed line).` : `No price earns it in ${state.mc.conf}% of the simulated runs: ${pct(1 - b.conf, 0)} of runs are worth ${usd(b.walk)} or less (dashed line).`}`, 8.4);
     if (R.off) para(`Offtake: on the same ${num1(R.off.n, 0)} runs, the 10th percentile is ${usd(R.off.with.p10 + net)} with it and ${usd(R.off.without.p10 + net)} without; the average ${usd(R.off.with.mean + net)} against ${usd(R.off.without.mean + net)}.`, 8.4);
     if (R.debt) para(`Debt: ${pct(R.debt.pBreach, 0)} of runs break the ${coverText(R.debt.min)} cover at least once${R.off && R.off.debtWithout ? ` (${pct(R.off.debtWithout.pBreach, 0)} without the offtake)` : ''}.`, 8.4);
-    para(`Every risk and the price at its 1-in-10 bad case at once gives ${usd(R.stacked + net)}; ${R.stackedShare < 1 / R.n ? 'no run' : `${pct(R.stackedShare, R.stackedShare < 0.01 ? 2 : 1)} of runs`} came out that low. What drives the spread: ${rr.drivers.filter((x) => x.share >= 0.005).slice(0, 5).map((x) => `${x.name} ${pct(x.share, 0)}`).join(', ')}.`, 8.4);
+    { const F = mcFund(R, a, an); if (F && (F.p90 > 0 || F.fn.equity > 0)) para(`Funding: the runs need a median ${usd(F.med)} of new shares after the loan, 1 in 10 more than ${usd(F.p90)}${F.listed ? `; sold at each run’s share price as needed, they leave today’s shareholders a median ${usd(F.ownMed)} and a 10th percentile of ${usd(F.ownP10)}, against ${usd(F.eqMed)} and ${usd(F.eqP10)} on equity value, and new shares outnumber today’s in ${pct(F.out, 0)} of runs` : ''}.`, 8.4); }
+    para(`Every risk and the price at its 1-in-10 bad case at once gives ${usd(R.stacked + net)}; ${R.stackedShare < 1 / R.n ? 'no run' : `${pct(R.stackedShare, R.stackedShare < 0.01 ? 2 : 1)} of runs`} came out that low. What drives the spread (shares of a straight-line fit that explains ${pct(R.drivers.r2 || 0, 0)} of it): ${rr.drivers.filter((x) => x.share >= 0.005).slice(0, 5).map((x) => `${x.name} ${pct(x.share, 0)}`).join(', ')}.`, 8.4);
   }
   text(Wp - M, M + 2, 'Page 1 of 2', 7, false, 'right', 0.45);
   newPage();
@@ -7889,8 +8022,30 @@ function runChecks() {
     const capM = capexDial.levels.M.fx.capex; const meanC = sum(vc) / N; const meanF = sum(vf) / N; const meanG = sum(vg) / N;
     const sc = [...vc].sort((x, y) => x - y); const c10 = sc[Math.floor(0.1 * N)]; const c90 = sc[Math.floor(0.9 * N)]; const gapC = Math.abs(capexDial.levels.H.fx.capex - capexDial.levels.L.fx.capex);
     const underC = vc.filter((v) => v < 0).length / N;
-    add('A risk’s draws average its setting, and at Medium its middle four in five span the gap from Low to High', Math.abs(meanG - 0.05) < 0.001 && Math.abs(w80 - 0.15) < 0.002 && Math.abs(meanC - capM) < 0.004 && Math.abs((c90 - c10) - gapC) <= 0.1 * gapC + 1e-9 && sc[0] > -1 && Math.abs(meanF - 0.10) < 0.002 && Math.min(...vf) >= 0,
-      `mining cost at Medium: average ${pct(meanG, 2, true)}; 10th to 90th percentile ${pct(sg[Math.floor(0.1 * N)], 1, true)} to ${pct(sg[Math.floor(0.9 * N)], 1, true)}, as wide as Low (no change) to High (+15%). Capex at Medium averages ${pct(meanC, 1, true)} (the builds’ median); 10th to 90th percentile ${pct(c10, 0, true)} to ${pct(c90, 0, true)}, against Low to High ${pct(capexDial.levels.L.fx.capex, 0, true)} to ${pct(capexDial.levels.H.fx.capex, 0, true)}; ${pct(underC, 0)} of builds come in under budget, none costs nothing. Financing costs never go below zero`);
+    add('A risk’s draws average its setting, and at Medium its middle four in five span the gap from Low to High', Math.abs(meanG - 0.05) < 0.001 && Math.abs(w80 - 0.15) < 0.002 && Math.abs(meanF - 0.10) < 0.002 && Math.min(...vf) >= 0,
+      `mining cost at Medium: average ${pct(meanG, 2, true)}; 10th to 90th percentile ${pct(sg[Math.floor(0.1 * N)], 1, true)} to ${pct(sg[Math.floor(0.9 * N)], 1, true)}, as wide as Low (no change) to High (+15%). Financing costs at Medium average ${pct(meanF, 1, true)} of capex and never go below zero`);
+    // Capex: drawn from the builds' two groups at the chance of a severe overrun that averages the setting, so Low keeps one.
+    const planL = mcPlan({ stage: 'deposit' }, { ...state.levels.custom, capex: 0 }); const qL = planL.find((p) => p.d === capexDial).keys.find((q) => q.k === 'capex');
+    const vL = zs.map((z) => mcValue(qL, z)); const meanL = sum(vL) / N; const capL = capexDial.levels.L.fx.capex; const sevL = vL.filter((v) => v > SEVERE_AT - 1).length / N;
+    const MX = buildQ().mix; const pOf = (x) => { const m = capexMix(dialNum(capexDial, 'capex', x)); return m ? m.p : null; }; const pL = pOf(0); const pM = pOf(1); const pH = pOf(2);
+    const grp = (g) => `${g.n} (${g.lo.toFixed(2)}–${g.hi.toFixed(2)}×)`;
+    // Each run's raises: the plan's shares now, any more in the year they are needed, at that year's share price.
+    { const F1 = { have: 0, debt: 0, planEq: 100, mcap: 100, beta: 1.5, disc: 0.1 }; const yrs = (cf) => ({ years: cf.map((x, i) => ({ year: 2030 + i, attrFcf: x, headOffice: 0, df: 1 - 0.1 * i })) });
+      const r1 = mcRaise(yrs([-100, -50]), [1, 0.5], { firstYear: 2030 }, F1); const r2 = mcRaise(yrs([-100, -50]), [1, 0.2], { firstYear: 2030 }, F1); const r3 = mcRaise(yrs([-80, 30, -60]), [1, 1, 1], { firstYear: 2030 }, F1);
+      const Ar = assetById('custom'); const ctlR = ctlFor(Ar); const planR = mcPlan(Ar, ctlR.levels); const ppR = mcPrice(commodityOf(Ar), mcPriceSet()); const FR = { ...fundPlan(Ar), mcap: 1e9, beta: 0 }; let okRun = true;
+      for (let i = 0; i < 3; i++) {
+        const { mc } = mcDraws(Ar, planR, ppR, i, MC.seed); const res = runModel(Ar, { ...ctlR, enabled: ALL_DIALS(), flex: ctlR.flex ?? 'year', mc }); const got = mcRun(Ar, ctlR, planR, ppR, i, MC.seed, null, FR);
+        let cum = 0; let low = 0; for (const y of res.years) { cum += y.attrFcf - (y.headOffice || 0); low = Math.min(low, cum); }
+        const more = Math.max(0, -low - FR.have - FR.debt - FR.planEq);   // with a beta of 0 every share sells at today's price less the discount
+        okRun = okRun && Math.abs(got.pk + low) < 1 && Math.abs(got.sh * FR.mcap * (1 - FR.disc) - more) < 1 && got.ra <= more + 1 && got.ra >= (more > 1 ? more * Math.min(...res.years.map((y) => y.df)) - 1 : -1);
+      }
+      add('Each run sells the plan’s shares now and any more in the year it needs them, at that year’s share price: a commodity price 50% down takes 75% off the shares', Math.abs(r1.pk - 150) < 1e-9 && Math.abs(r1.ra - 45) < 1e-9 && Math.abs(r1.sh - 50 / (100 * 0.25 * 0.9)) < 1e-12
+        && Math.abs(r2.sh - 50 / (100 * 0.05 * 0.9)) < 1e-12 && Math.abs(r3.pk - 110) < 1e-9 && Math.abs(r3.ra - 10 * 0.8) < 1e-9 && okRun,
+        `US$100M in hand, then US$50M more in a year the price is half the deck: ${num1(r1.sh, 2)} new shares for each share today, at a quarter of today’s price less 10%; at a fifth of the deck the shares keep 5% (${num1(r2.sh, 1)}); cash that comes back between is spent first. Three of this example’s runs match their lowest cash`); }
+    add('Capex is drawn from the builds’ two groups, near budget and severe overruns, at the chance of a severe overrun that averages the setting, so even Low keeps one', Math.abs(meanC - capM) < 0.004 && Math.abs(meanL - capL) < 0.004 && sc[0] > -1 && vL.every((v) => v > -1)
+      && (!MX || (pL > 0 && pL <= pM && pM <= pH && Math.abs(sevL - pL) < 0.01)),
+      MX ? `near budget ${grp(MX.body)}, severe ${grp(MX.severe)} in real terms; chance of a severe overrun: Low ${pct(pL, 1)}, Medium ${pct(pM, 1)}, High ${pct(pH, 1)}. At Low the draws average ${pct(meanL, 1, true)} and ${pct(sevL, 1)} overrun by more than ${num1((SEVERE_AT - 1) * 100, 0)}%, the worst ${pct(Math.max(...vL), 0, true)}; at Medium they average ${pct(meanC, 1, true)}, ${pct(underC, 0)} under budget, none costs nothing`
+        : `one group of builds only: capex at Medium averages ${pct(meanC, 1, true)}, 10th to 90th percentile ${pct(c10, 0, true)} to ${pct(c90, 0, true)}, none costs nothing`);
     const r = mulberry32(seedOf(MC.seed, 1, 2)); let hit = 0; const M2 = 200000; for (let i = 0; i < M2; i++) if (r() < 0.05) hit++;
     add('A 5% yearly chance of a stoppage happens in 5% of years', Math.abs(hit / M2 - 0.05) < 0.002, `${pct(hit / M2, 2)} of ${num1(M2, 0)} years`);
     const pp = mcPrice('gold'); const P = 4000; const t1 = 4; const t2 = 30; let s1 = 0; let s2 = 0; let l2 = 0; let q2 = 0;
@@ -8090,8 +8245,11 @@ function runChecks() {
       const okP = Math.abs(dv1.gap - Math.max(0, gapNo - 40e6)) < 1 && (!dv1.listed || Math.abs(dv1.partnerShares - 40e6 / (dv1.priceUsd * 1.25)) < 1);
       add('A partner’s investment cuts the funding gap by its amount and buys shares at its premium', okP, `gap ${money(gapNo)} → ${money(dv1.gap)}${dv1.listed ? `; ${num1(dv1.partnerShares / 1e6, 1)}M shares at 25% above the price` : ''}`);
       Object.assign(state.dep, { offtakeShare: 50, offtakeYears: 5, offtakeTerms: 'floor', offtakePrice: deckLow * 0.5, funding: 'unknown', buyer: null }); rebuildCustom();
-      const fu = assetById('custom').dialDefaults.funding;
-      add('An offtake for half the output for five years, with a partner, starts Funding a step lower', fu.level === 'L' && /lower it a step/.test(fu.reason), `${fu.level}: ${fu.reason}`);
+      const steps = (pm) => { Object.assign(state.dep, { partnerM: pm }); rebuildCustom(); const f = assetById('custom').dialDefaults.funding; return { x: levelNum(f.level), reason: f.reason }; };
+      const kq = dealInputs(state.dep); const g0 = Math.max(0, (A1.derived.capexM * A1.ownerShare - kq.cash * kq.fx) * 1e6);
+      const f1 = steps(1); const fH = steps(g0 / 2e6); const fA = steps(g0 / 1e6 + 1);
+      add('An offtake for half the output for five years lowers Funding by the share of the funding gap the partner covers: nothing for US$1M, half a step for half the gap, a step at most', (g0 > 0 ? f1.x === 1 && /too little/.test(f1.reason) && Math.abs(fH.x - 0.5) < 1e-9 : f1.x === 0) && fA.x === 0 && /lower it a step/.test(fA.reason),
+        g0 > 0 ? `US$1M: ${levelName(f1.x).toLowerCase()}; half the ${money(g0)} gap: ${num1(fH.x, 2)}; all of it: ${levelName(fA.x).toLowerCase()}` : `no funding gap: a step for any partner, ${levelName(f1.x).toLowerCase()}`);
       state.dep = JSON.parse(JSON.stringify(keep)); rebuildCustom(); Object.assign(state.levels.custom, keepLv);
       const A2 = assetById('custom'); const an2 = analyse(A2, ctlFor(A2)); const plan = debtPlan(A2); const T = plan && debtTest(an2.risk, plan);
       if (T && !T.closed) {
@@ -8106,6 +8264,12 @@ function runChecks() {
       const A2z = A2.resolved.byproductPerUnit > 0 ? depositAsset({ ...state.dep, byproduct: 0 }, 'custom', { wi: state.whatIf }) : A2;   // a by-product credit alone can pay the running costs
       const shut = plan && debtTest(runModel(A2z, { ...ctlFor(A2z), flatPrice: 0, enabled: ALL_DIALS() }), plan);
       add('A mine that never pays to run counts as a loan not repaid', !plan || (shut && shut.closed && shut.unpaid === plan.amount), shut ? `at a price of zero${A2z !== A2 ? ' and no by-product credit' : ''}: ${shut.closed ? 'the mine does not run' : 'it runs'}` : 'no loan');
+      { const k3 = dealInputs(state.dep); const dv3 = dealValues(A2, an2); let cum = 0; let low = 0; let yr = null;
+        for (const y of an2.risk.years) { cum += y.attrFcf - (y.headOffice || 0); if (cum < low - 1) { low = cum; yr = y.year; } }
+        const have = k3.cash * 1e6 * k3.fx + (state.dep.partnerM || 0) * 1e6; const need = Math.max(0, -low - have); const loan = plan ? plan.amount : 0; const X = Math.max(0, need - loan);
+        const okN = Math.abs(dv3.need.need - need) < 1 && Math.abs(dv3.equityRaised - X) < 1 && (!dv3.listed || Math.abs(dv3.funded - (dv3.eqRisk + dv3.partner + X) / (dv3.shares + dv3.partnerShares + X / dv3.issue)) < 1e-9);
+        add('Fully funded raises what the build needs after risks: the owner’s deepest cumulative cash shortfall, head office included, less the cash in hand and the partner’s money; the loan stays as planned and new shares pay the rest', okN,
+          `lowest cash ${money(-low)}${yr ? ` (${yearLabel(yr)})` : ''}, need ${money(need)}; loan ${money(loan)}, new shares ${money(X)} against ${money(fundingGap(A2, k3) * (1 - k3.gear))} in the plan`); }
     }
     state.dep = keep; rebuildCustom(); Object.assign(state.levels.custom, keepLv);
   }
