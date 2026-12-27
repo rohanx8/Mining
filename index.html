@@ -854,7 +854,8 @@ details.c-fold { margin-top: 10px; }
 .c-drv li b { text-align: right; }
 .c-bar { display: block; width: 100%; height: 8px; }
 .c-mc-set { margin-top: 10px; }
-.c-mc-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin-bottom: 6px; }
+.c-mc-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 10px 14px; margin-bottom: 6px; }
+.c-mc-links { margin-top: 12px; }
 .c-ret-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 10px 14px; margin: 0 0 8px; }
 .c-ret-px { margin: 0 0 4px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
 .c-ret-px b { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -1077,6 +1078,12 @@ function buildQ() {
 const nBuilds = (n) => `${n} build${n === 1 ? '' : 's'}`;
 const capexLevel = (q, k, name) => { const c = q.r[k] - 1; const mo = Math.max(0, q.s[k]); const of = (n) => (n ? `${name} of ${nBuilds(n)}` : 'a starting assumption: no build left to set it');
   return { text: `Capex ${c < 0 ? '−' : '+'}${Math.abs(c * 100).toFixed(0)}% (${of(q.r.n)}), ${mo % 1 ? mo.toFixed(1) : mo.toFixed(0)} months late (${of(q.s.n)})${q.r.n || q.s.n ? q.tail : ''}`, fx: { capex: c, depositDelay: mo / 12 } }; };
+// Why a feasibility study's capex starts at Medium: how many of all the builds, each estimated at the decision to build, overran
+// by more than 40% in real terms. Every build counts here, whatever the valuation date, since this is the reason for the rule.
+function fsCapexWhy() {
+  const r = BUILDS.filter((b) => b.ratio != null).map((b) => buildReal(b).ratio); const sev = r.filter((x) => x > SEVERE_AT).length;
+  return r.length ? ` It starts at Medium: ${sev} of the ${r.length} builds under Build outcomes, all estimated at the decision to build, overran by more than ${num1((SEVERE_AT - 1) * 100, 0)}% in real terms.` : ' It starts at Medium.';
+}
 // What the three levels rest on, in a line: the two samples' sizes and any builds left out.
 const buildBasisText = (q = buildQ()) => `Low, Medium and High are the 25th, 50th and 75th percentiles of ${q.r.n ? `${nBuilds(q.r.n)}’ costs in real terms` : 'no build’s cost (starting assumptions)'} and ${q.s.n ? `${nBuilds(q.s.n)}’ first production` : 'no build’s first production (starting assumptions)'}${q.tail}.`;
 const signPct = (x) => `${x < 0 ? '−' : '+'}${Math.abs(x * 100).toFixed(0)}%`;
@@ -1502,7 +1509,7 @@ function runCore(asset, o) {
     const extraPts = (tw.royaltyPts || 0) / 100 + (P.royaltyPts / 100) * fiscalOn(r.year, M && M.royaltyFrom, P.royaltyProb);
     const royalties = sum(f.royalties, (q) => royaltyRate(q, price) * (q.base === 'fob' ? gross - freight : gross)) + extraPts * gross;
     const royaltyShare = gross > 0 ? royalties / gross : 0;
-    const unitSite = unitSiteOf(r);
+    const unitSite = unitSiteOf(r) * (M && M.costF ? (M.costF[yi] ?? 1) : 1);   // in a run, site costs can move with the price (Price settings)
     const site = unitSite * 1e6 * (r.ore * MODEL.fixedShare + milled * (1 - MODEL.fixedShare)) + (r.cmOre ? unitSite * 1e6 * r.cmOre * MODEL.fixedShare : 0)
       + (r.rampGap > 0 && c.rampFixed > 0 ? unitSite * 1e6 * r.rampGap * c.rampFixed : 0);   // ramp-up: the fixed share is also charged on the tonnes short of the full rate
     const corporate = oz * c.corporatePerOz;   // a producer's corporate cost per unit, as its AISC reports it
@@ -1745,6 +1752,8 @@ const PRICE_RISK = {
   copper: { vol: 22, half: 5, src: 'Fitted to World Bank Pink Sheet annual averages, 1990–2025 (REQ agrees): 20.7% a year shocks. Half-life 5 years, the bias-corrected 1960–2025 fit (3 years before the correction)' },
   spodumene: { vol: 62, half: 3, src: 'Fitted to REQ quarterly China spodumene prices, 2018–2026: 30% a quarter shocks. Half-life 3 years, the uncorrected fit: one boom and bust is too short a history to correct, so treat it as a rough guide' }
 };
+// Your own price settings, for each commodity: [the key kept, lowest, highest].
+const MC_PRICE_IN = { 'mc-vol': ['vol', 0, 150], 'mc-half': ['half', 0.5, 50], 'mc-rho': ['rho', -1, 1], 'mc-eps': ['eps', 0, 1] };
 // For each number a risk moves: [the direction that hurts (+1 higher, -1 lower), n = normal, ln = lognormal (never below zero),
 // lr = a lognormal cost ratio (1 + the overrun: a build can come in under its estimate, as Motheo did in real terms, but never
 // costs nothing; capex itself is drawn from the builds' two groups, see capexMix), limits]
@@ -1816,11 +1825,12 @@ function mcPlan(asset, levels) {
 // One number a risk moves, at its normal score z (higher is worse).
 const mcValue = (q, z) => (q.dist === 'mix' ? mixValue(q.mix, z) : q.dist === 'lr' ? (q.s != null ? Math.exp(q.m + q.s * z) - 1 : q.mean)
   : q.dist === 'ln' ? (q.s != null ? Math.exp(q.m + q.s * z) : Math.max(0, q.mean)) : Math.max(q.lo, Math.min(q.hi, q.mean + q.dir * q.sd * z)));
-// The price path's settings: each year's step, and how much is carried into the next.
+// The price path's settings: each year's step and how much is carried into the next; and what moves with the price: capex's
+// correlation with the build years' price (rho) and site costs' elasticity to each year's price (eps), both 0 unless set.
 function mcPrice(c, o = {}) {
   const pr = { ...PRICE_RISK[c] || PRICE_RISK.gold, ...o }; const vol = Math.max(0, pr.vol) / 100; const half = pr.half > 0 ? pr.half : Infinity;
   const k = Math.LN2 / half; const phi = Math.exp(-k); const s = k > 0 ? vol * Math.sqrt((1 - phi * phi) / (2 * k)) : vol;
-  return { vol: pr.vol, half: pr.half, phi, s, src: pr.src };
+  return { vol: pr.vol, half: pr.half, phi, s, src: pr.src, rho: Math.max(-1, Math.min(1, +pr.rho || 0)), eps: Math.max(0, Math.min(1, +pr.eps || 0)) };
 }
 // A price path from one normal draw a year: each year's factor is exp(X − variance ÷ 2), so it averages 1.
 function mcPricePath(pp, draw) {
@@ -1834,6 +1844,26 @@ function mcPriceAt(pp, z) {
   for (let t = 0; t < MC.years; t++) { v = pp.phi * pp.phi * v + pp.s * pp.s; out[t] = Math.exp(z * Math.sqrt(v) - v / 2); }
   return out;
 }
+// The build years' price as a standard normal score: the average log price over the first b years (those before the planned
+// first production, at least one), over its spread worked out from the path's settings; null when the price does not move.
+function mcBuildScore(pp, f, b) {
+  const V = []; let v = 0; let m = 0;
+  for (let t = 0; t < b; t++) { v = pp.phi * pp.phi * v + pp.s * pp.s; V.push(v); m += Math.log(f[t]) + v / 2; }
+  let w = 0; for (let t = 0; t < b; t++) { w += V[t]; for (let u = t + 1, ph = pp.phi; u < b; u++, ph *= pp.phi) w += 2 * ph * V[t]; }
+  return w > 0 ? m / Math.sqrt(w) : null;
+}
+// Site costs that move with the price: each year's factor is the price factor to the power of the elasticity, scaled so it
+// still averages 1. After year index k (a sale), the factor a buyer then expects, from the prices as mcPriceAfter carries them on.
+function mcCostF(pp, f, k = -1) {
+  if (!(pp.eps > 0)) return null;
+  const e = pp.eps; const out = new Float64Array(f.length); let v = 0; let vk = 0;
+  for (let t = 0; t < f.length; t++) {
+    v = pp.phi * pp.phi * v + pp.s * pp.s; if (t === k) vk = v;
+    const w = k >= 0 && t > k ? Math.pow(pp.phi, 2 * (t - k)) * vk : v;
+    out[t] = Math.exp(e * (Math.log(f[t]) + w / 2) - e * e * w / 2);
+  }
+  return out;
+}
 const MC_P0 = () => ({ grade: 0, life: 0, recPts: 0, mining: 0, procGa: 0, site: 0, events: [], capex: 0, finCost: 0, delay: 0, royaltyPts: 0, royaltyProb: 0, stateTo: null, stateProb: 0, crpMult: 0 });
 // One run's draws: every risk around its setting, a price path, stoppages and rule changes, and the numbers the share of the
 // spread is fitted on.
@@ -1841,10 +1871,12 @@ function mcDraws(asset, plan, pp, run, seed) {
   const T = MC.years; const P = MC_P0(); const stopBy = new Float64Array(T); let royaltyFrom = null; let stateFrom = null;
   const rp = mulberry32(seedOf(seed, run, 0)); const priceF = mcPricePath(pp, () => normInv(rp()));
   const fy = firstYearOf(asset); const first = asset.schedule.rows && asset.schedule.rows.length ? asset.schedule.rows[0].year : fy; const n = asset.schedule.rows ? asset.schedule.rows.length : 20;
+  const zb = pp.rho ? mcBuildScore(pp, priceF, Math.max(1, Math.min(T, first - fy))) : null;   // the build years' price, for capex drawn with it
   const drawn = [];   // [driver index, what it drew]
   const evRuns = [];
   for (const it of plan) {
-    const r = mulberry32(seedOf(seed, run, it.i + 1)); const u = r(); const z = normInv(u);
+    const r = mulberry32(seedOf(seed, run, it.i + 1)); const u = r(); let z = normInv(u);
+    if (zb != null && it.d.id === 'capex') z = pp.rho * zb + Math.sqrt(1 - pp.rho * pp.rho) * z;   // still a standard normal score, so capex keeps its spread and average
     for (const q of it.keys) { const v = mcValue(q, z); if (q.k === 'depositDelay') P.delay += v; else P[q.k] += v; }
     P.crpMult += it.crpMult;
     if (it.keys.length) { const mx = it.keys.find((q) => q.dist === 'mix'); drawn.push([it.i, mx ? mixValue(mx.mix, z) : z]); }   // capex's two groups jump at a score, so the fit takes the cost drawn
@@ -1861,7 +1893,7 @@ function mcDraws(asset, plan, pp, run, seed) {
   const y0 = Math.max(0, Math.floor(first + P.delay) - fy); const y1 = Math.min(T, y0 + n);
   let pf = 0; for (let t = y0; t < y1; t++) pf += priceF[t]; drawn.push([-1, pf / Math.max(1, y1 - y0)]);
   for (const [i, hits] of evRuns) { let m = 0; for (let t = y0; t < y1; t++) m += hits[t]; drawn.push([i, m]); }
-  return { drawn, mc: { P, stopBy, priceF, royaltyFrom, stateFrom } };
+  return { drawn, mc: { P, stopBy, priceF, costF: mcCostF(pp, priceF), royaltyFrom, stateFrom } };
 }
 // One run: its draws, its value and the numbers the share of the spread is fitted on. Its value is project NPV less the head
 // office it carries: a run cannot see ahead, so it never closes early, and pays head office until its own mine stops, through
@@ -1909,7 +1941,7 @@ function mcStacked(asset, ctl, plan, pp) {
     const k = binomQ(y1 - y0, e.p, 0.9); for (let t = y0; t < y1; t++) stopBy[t] += k * e.months / 12 / Math.max(1, y1 - y0);
   }
   const priceF = mcPriceAt(pp, -Z90);
-  const res = runModel(asset, { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year', mc: { P, stopBy, priceF, royaltyFrom, stateFrom } });
+  const res = runModel(asset, { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year', mc: { P, stopBy, priceF, costF: mcCostF(pp, priceF), royaltyFrom, stateFrom } });
   return res.npvAttr - (res.pvHeadOffice || 0);
 }
 // The smallest k with P(K ≤ k) ≥ q for K ~ Binomial(n, p).
@@ -2016,7 +2048,7 @@ function retRun(asset, ctl, plan, pp, run, seed, T, avg, stopAvg) {
   const P = { ...mc.P, life: avg.life || 0 };
   if (!(res.firstProdYear != null && res.firstProdYear <= T)) for (const q of RET_KNOWN) P[q] = avg[q] || 0;
   const stopBy = Float64Array.from(mc.stopBy, (x, t) => (t <= k ? x : stopAvg));
-  const post = runModel(asset, { ...o, mc: { ...mc, P, stopBy, priceF: mcPriceAfter(pp, mc.priceF, k) } });
+  const pf = mcPriceAfter(pp, mc.priceF, k); const post = runModel(asset, { ...o, mc: { ...mc, P, stopBy, priceF: pf, costF: mcCostF(pp, pf, k) } });
   return { pre: res.years.filter((y) => y.year <= T).map((y) => ({ t: y.t, cf: equityFlow(y) })), exit: valueAtExit(post, T) };
 }
 // A sampler in slices, as the range's: step(n) adds n runs.
@@ -2400,8 +2432,8 @@ function liAssumptions() {
     { label: 'Income tax holiday', value: 'A preset’s holiday (Côte d’Ivoire: five years) charges no income tax from the year of first production for that many years', note: 'Profits made in the holiday use up tax losses carried from before it, an assumption: the codes do not say. Entering an income tax rate drops the holiday.' },
     { label: 'Discounting', value: `Cash flows dated ${yearEndText()} each year and discounted from the valuation date, ${asAtText()}, by actual days`, note: 'As Excel’s XNPV and XIRR do. A later or earlier date relabels the years, and each model year takes a deck’s prices for the calendar days it covers (before a deck’s first year, that year’s price); the Capex and schedule risk then counts only the builds whose outcomes were public by that date. The built-in decks, exchange rates, country premiums and typical costs stay as at late 2026.' },
     { label: 'Cases', value: 'A case moves the price, capex, operating cost, recovery, grade or start date on top of your inputs, which stay as entered. The base case has no moves; a case you save keeps its name and moves in this browser', note: 'The sensitivities are centred on the case in use, so they show what moves the value from there. The discount rate and the price deck are set in the value bar, not as case moves.' },
-    { label: 'Range of outcomes', value: `${num1(MC.runs, 0)} runs, each risk drawn around its setting and the price around the deck`, note: 'A risk’s draws average its setting; its middle four runs in five span one setting either side (Low to High at Medium). Risks are independent of each other and of the price; costs do not follow the price. A run pauses a year that loses more than its fixed costs.' },
-    { label: 'Price spread', value: Object.entries(PRICE_RISK).map(([k, p]) => `${CP[k].name.replace(/ \(.*\)$/, '')} ${p.vol}% a year, halving in ${p.half} years`).join('; '), note: 'Fitted to the World Bank Pink Sheet (gold and copper, annual averages 1990–2025) and REQ quarterly spodumene prices (2018–2026); half-lives anchored on the fits and, for gold, Carpantier (2020). Spodumene rests on one boom and bust.' },
+    { label: 'Range of outcomes', value: `${num1(MC.runs, 0)} runs, each risk drawn around its setting and the price around the deck`, note: 'A risk’s draws average its setting; its middle four runs in five span one setting either side (Low to High at Medium). Risks are independent of each other; capex and site costs follow the price only if you link them under Price settings in the range (both start unlinked). A run pauses a year that loses more than its fixed costs.' },
+    { label: 'Price spread', value: Object.entries(PRICE_RISK).map(([k, p]) => `${CP[k].name.replace(/ \(.*\)$/, '')} ${p.vol}% a year, halving in ${p.half} years`).join('; '), note: 'Fitted to the World Bank Pink Sheet (gold and copper, annual averages 1990–2025) and REQ quarterly spodumene prices (2018–2026); half-lives anchored on the fits and, for gold, Carpantier (2020). Spodumene rests on one boom and bust. Capex’s correlation with the build years’ price and site costs’ elasticity to the price start at 0: six builds are too few to fit the one, and no public source gives the other.' },
     { label: 'Diligence priorities', value: 'Ranked by value at stake: value after risks with the risk at Low, less with it at High', note: 'The other risks stay as set.' },
     { label: 'Returns to an exit', value: 'Your share of every call for cash and every distribution until you sell, then a sale at a multiple of the equity value at that date, at the same rate', note: 'Net cash counts at entry at face value, and a company worth less than nothing sells for nothing. Before fees, carry and tax on gains. Across the runs, the sale is priced on what a buyer could know then.' },
     { label: 'Capex and schedule risk', value: buildLevelsText(), note: buildSampleNote() },
@@ -2679,9 +2711,9 @@ function depositDialDefaults(d, D) {
   const basis = d.capexBasis && (d.capexStudy == null || d.capex === d.capexStudy || (band && band.inside)) ? d.capexBasis : null;
   const ownLv = d.capexBasis === 'scoping' && d.capexStudy != null ? 'H' : 'M';
   const stName = { own: 'your own estimate or the typical value', scoping: 'a scoping study', pfs: 'a pre-feasibility study', fs: 'a feasibility study' };
-  out.capex = pick(!basis ? (d.capex == null ? 'H' : ownLv) : basis === 'fs' ? 'L' : basis === 'pfs' ? 'M' : 'H',
+  out.capex = pick(!basis ? (d.capex == null ? 'H' : ownLv) : basis === 'fs' || basis === 'pfs' ? 'M' : 'H',
     !basis ? (d.capex == null ? 'Capex is the typical value from studies, not an estimate for this deposit.' : band ? `Your capex is outside the study’s ${bandText(band)} around its ${costMoney(d.capexStudy * 1e6, d)}, so it counts as your own number.` : STD)
-      : `Capex from ${stName[basis]}${band && band.changed ? `, moved within its ${bandText(band)}` : ''}.`,
+      : `Capex from ${stName[basis]}${band && band.changed ? `, moved within its ${bandText(band)}` : ''}.${basis === 'fs' ? fsCapexWhy() : ''}`,
     'How mature is the capex estimate, how much contingency does it carry, and what has the contractor delivered before?');
   out.fiscal = pick(D.crp >= 0.08 ? 'H' : D.crp >= 0.03 ? 'M' : 'L', `${D.juris.country}’s country risk premium is ${pct(D.crp, 2)} (Low below 3%, High above 8%).`,
     'Is there a stability agreement fixing royalty, tax and the state’s stake, and for how long?');
@@ -5794,9 +5826,13 @@ function capexTipText(plan) {
   const here = q && q.dist === 'mix' ? ` At this project’s setting a run has a ${pct(q.mix.p, 1)} chance of a severe overrun.` : '';
   return `Capex is drawn differently, because the builds fall into two groups: near budget (${grp(M.body)}) and severe overruns (${grp(M.severe)}). Each run lands in one group or the other, at the chance of a severe overrun that makes the draws average the setting, so even Low keeps one.${here} A build can still come in under budget, as Motheo did in real terms.`;
 }
+// What moves with the price in the runs, in words.
+const mcLinks = (pp) => (pp.rho || pp.eps ? [pp.rho ? `Capex and its delay move with the price in the build years, at a correlation of ${pp.rho < 0 ? MINUS : ''}${num1(Math.abs(pp.rho), 2)}.` : '',
+  pp.eps ? `Site costs move ${num1(pp.eps, 2)}% for each 1% on the price, scaled so they still average your inputs.` : ''].filter(Boolean).join(' ')
+  : 'Capex and site costs do not move with the price unless you link them under Price settings.');
 const RANGE_TIP = (pp, plan) => `<p>${num1(MC.runs, 0)} runs. Each draws every risk around its setting now and a price path around the deck, and values the project the way the main case does. A risk’s draws average its setting, so the runs centre close to the value after risks. Its middle four runs in five span one setting either side: at Medium, as wide as the gap from Low to High. ${capexTipText(plan)} The parts of one risk move together (a capex overrun comes with its delay); the risks are independent of each other and of the price.</p>
   <p>Stoppages, a royalty rise and a bigger state stake happen or not, at their stated chances. Political risk stays in the discount rate, as the country premium. Prices wander around the deck and are pulled back to it: ${num1(pp.vol, 1)}% a year volatility, with a swing halving in ${num1(pp.half, 1)} years. A run cannot see ahead, so it pauses any year that would lose more than its fixed costs and mines that ore at the end.</p>
-  <p>The average can differ from the value after risks where the model is not a straight line: a royalty that slides with the price, tax, pausing in bad years and delays. Costs do not rise and fall with the price here, and exchange rates do not move.</p>
+  <p>The average can differ from the value after risks where the model is not a straight line: a royalty that slides with the price, tax, pausing in bad years and delays. ${mcLinks(pp)} Exchange rates do not move.</p>
   <p>Every run uses the same random numbers (seed ${MC.seed}), so changing an input changes the result through that input only. Equity value is a run’s NPV after risks less the head office it carries, plus cash, less debt, plus other assets: a run cannot see ahead, so it never closes early, and pays head office until its mine stops, through any year it sits out. A price earns the rate when the run is worth at least that much.</p>
   <p>Each run also pays for itself: what it needs beyond cash, the loan and the planned shares, it raises in the year it needs it, by selling shares at that year’s price, which moves with the commodity price (the share price beta under Funding the build). The Funding note says what that leaves today’s shareholders.</p>`;
 function rangeHTML(a, an) { return `<details class="panel c-panel c-cash" id="range" data-open-id="sec-range" aria-labelledby="range-t" ${state.open.has('sec-range') ? 'open' : ''}>${rangeInner(a, an)}</details>`; }
@@ -5820,7 +5856,7 @@ function rangeInner(a, an) {
     : `No price earns ${rate} in <b>${state.mc.conf}%</b> of the simulated runs: ${pct(1 - b.conf, 0)} of runs are worth ${money(b.walk)} or less.`;
   const drv = R.drivers.list.filter((d) => d.share >= 0.005).slice(0, 6);
   const bar = (s) => `<svg class="c-bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="8" rx="2" class="f-track"/><rect width="${Math.max(1, s * 100).toFixed(1)}" height="8" rx="2" class="f-after"/></svg>`;
-  const set = mcPriceSet(); const changed = set.vol != null || set.half != null;
+  const set = mcPriceSet(); const changed = Object.values(MC_PRICE_IN).some(([k]) => set[k] != null); const capOn = dialApplies(DIALS.find((d) => d.id === 'capex'), a);
   return `${head(line)}<div class="${busy ? 'c-stale' : ''}">
     <dl class="c-kn c-mc-kn" data-xp-name="Range of outcomes: percentiles">${kv}</dl>
     <div class="legend c-mc-legend"><span><i class="sw sw-ok"></i>Earns ${rate} at your price</span><span><i class="sw sw-no"></i>Falls short</span><span><i class="sw sw-band"></i>10th to 90th percentile</span></div>
@@ -5837,11 +5873,14 @@ function rangeInner(a, an) {
     ${(() => { const F = mcFund(R, a, an); return F ? `<p class="small c-mc-note" id="mc-fund"><b>Funding.</b> ${fundNote(F, b, rate)}</p>` : ''; })()}
     <p class="small c-mc-note"><b>Stacking cautious cases.</b> Every risk and the price at its 1-in-10 bad case at once gives ${money(R.stacked + net)}; ${R.stackedShare < 1 / R.n ? `none of the ${num1(R.n, 0)} runs came out that low` : `${pct(R.stackedShare, R.stackedShare < 0.01 ? 2 : 1)} of runs came out that low`}. Pricing on it would count the downside many times over.</p>
     ${drv.length ? `<h3 class="c-mv-h">What drives the spread</h3><ul class="c-mv c-drv">${drv.map((d) => `<li><span>${esc(d.name)}</span>${bar(d.share)}<b>${pct(d.share, 0)}</b></li>`).join('')}</ul>
-      <p class="small muted">Each driver’s share of what a straight-line fit of the runs explains: its squared standardised slope, as a share of their total. The fit explains ${pct(R.drivers.r2 || 0, 0)} of the spread; the rest comes from risks acting together and the model’s bends. The shares move with the price spread set below: a lower volatility, or swings that halve faster, give the risks more of it.</p>` : ''}
-    <details class="more c-mc-set" data-open-id="sec-mc" ${state.open.has('sec-mc') ? 'open' : ''}><summary>Price spread</summary>
+      <p class="small muted">Each driver’s share of what a straight-line fit of the runs explains: its squared standardised slope, as a share of their total. The fit explains ${pct(R.drivers.r2 || 0, 0)} of the spread; the rest comes from risks acting together and the model’s bends. The shares move with the price settings below: a lower volatility, or swings that halve faster, give the risks more of it.${pp.rho ? ' Capex is drawn with the price here, so the fit cannot wholly tell the two apart: read their shares together.' : ''}</p>` : ''}
+    <details class="more c-mc-set" data-open-id="sec-mc" ${state.open.has('sec-mc') ? 'open' : ''}><summary>Price settings</summary>
       <div class="c-mc-in"><label class="c-ff">Volatility, % a year<input type="number" id="mc-vol" min="0" max="150" step="1" data-role="mc-vol" value="${num1(pp.vol, 1).replace(/,/g, '')}"></label>
         <label class="c-ff">Years for a swing to halve<input type="number" id="mc-half" min="0.5" max="50" step="0.5" data-role="mc-half" value="${num1(pp.half, 1).replace(/,/g, '')}"></label></div>
       <p class="small muted">${changed ? 'Your own settings. <button type="button" class="link-btn" data-mc-price-reset>Back to the defaults</button>' : esc(pp.src)}. Set the volatility to 0 to see the risks alone, at the deck price.</p>
+      <div class="c-mc-in c-mc-links"><label class="c-ff">Capex and the build years’ price: correlation<input type="number" id="mc-rho" min="-1" max="1" step="0.1" data-role="mc-rho" value="${+pp.rho.toFixed(2)}"></label>
+        <label class="c-ff">Site costs’ elasticity to the price<input type="number" id="mc-eps" min="0" max="1" step="0.05" data-role="mc-eps" value="${+pp.eps.toFixed(2)}"></label></div>
+      <p class="small muted">Both start at 0, so neither moves with the price: six builds are too few to fit a correlation, and no public source gives these mines’ cost elasticity. Above 0, overruns and their delays come with high prices in the years to first production, as boom-time cost inflation brings them; below 0, with low prices, when the shares sold to pay for an overrun are cheapest. An elasticity of 0.3 moves site costs 0.3% for each 1% on the price, scaled so they still average your inputs.${capOn ? '' : ' No capex risk applies to this project, so the correlation does nothing here.'}</p>
     </details></div>`;
 }
 function renderRange() {
@@ -6121,7 +6160,7 @@ function buildsHTML(a) {
   const lv = DIALS.find((d) => d.id === 'capex').levels; const pctOf = (L) => signPct(lv[L].fx.capex); const moOf = (L) => num1(lv[L].fx.depositDelay * 12, 1);
   const tip = `<p>How ${rated.length} builds came in: the final cost, or the latest estimate when the build was not finished or no final figure was published, ÷ the estimate at the decision to build (the study’s, where the documents give no FID figure). A company’s “on budget” counts as 1.0× as reported. First production, or commercial production where that is what the plan dated, against the plan.</p>
     <p>Each build is compared in its own currency and in real terms. The outcome is spent between the decision and the document that gives it, so it is restated from the money of the midpoint of those two dates to the money of the estimate’s date, with that currency’s CPI (Australian by quarter, US CPI-U by calendar year). The estimate is taken to be in the money of its date, as Mt Holland’s states (real 2021 dollars). The table gives each ratio as reported too, and the notes say where the two figures differ in basis or scope. CPI takes out general inflation only: mining costs rose faster in 2021–23, and that excess stays in the ratios. Every figure is from the company’s own announcements, with the page; hover a source for its title, or open it.</p>
-    <p><b>Capex and schedule</b> takes its Low, Medium and High from these builds: their 25th, 50th and 75th percentiles, ${pctOf('L')}, ${pctOf('M')} and ${pctOf('H')} on capex (of ${nBuilds(Q.r.n)}), and ${moOf('L')}, ${moOf('M')} and ${moOf('H')} months on first production (of ${nBuilds(Q.s.n)})${esc(Q.tail)}. A feasibility estimate starts at Low, a pre-feasibility one at Medium and anything earlier at High. Six builds, most of them during the 2021–23 cost surge, are a small sample.</p>
+    <p><b>Capex and schedule</b> takes its Low, Medium and High from these builds: their 25th, 50th and 75th percentiles, ${pctOf('L')}, ${pctOf('M')} and ${pctOf('H')} on capex (of ${nBuilds(Q.r.n)}), and ${moOf('L')}, ${moOf('M')} and ${moOf('H')} months on first production (of ${nBuilds(Q.s.n)})${esc(Q.tail)}. A feasibility or pre-feasibility estimate starts at Medium and anything earlier at High. Six builds, most of them during the 2021–23 cost surge, are a small sample.</p>
     <p>With a valuation date, a build counts only once the document giving its outcome was public by that date: its final cost and its first production each count from their own document. Untick a build to leave it out. A study whose own build is listed (Kathleen Valley, Finniss) loads with it left out, so the project’s own overrun or delay does not set its own risk: tick it to count it.</p>`;
   const rr = (b) => (b.ratio == null ? -1 : buildReal(b).ratio);
   const rows = [...BUILDS].sort((x, y) => rr(y) - rr(x)).map((b) => {
@@ -7480,7 +7519,8 @@ function applySettings(o) {
     if (hasOwn(SOLVE_FOR, o.mc.solveFor)) state.mc.solveFor = o.mc.solveFor;
     if (hasOwn(NEED_AXES, o.mc.need)) state.mc.need = o.mc.need;
     for (const k of Object.keys(PRICE_RISK)) { const p = o.mc.price && o.mc.price[k]; if (!p || typeof p !== 'object') continue; const q = {};
-      if (isFinite(p.vol) && p.vol >= 0 && p.vol <= 150) q.vol = p.vol; if (isFinite(p.half) && p.half >= 0.5 && p.half <= 50) q.half = p.half; if (Object.keys(q).length) state.mc.price[k] = q; }
+      for (const [key, lo, hi] of Object.values(MC_PRICE_IN)) if (typeof p[key] === 'number' && isFinite(p[key]) && p[key] >= lo && p[key] <= hi) q[key] = p[key];
+      if (Object.keys(q).length) state.mc.price[k] = q; }
   }
   if (o.ret && typeof o.ret === 'object') {   // the returns to an exit: each kept only if the page can use it
     for (const [k, lo, hi] of [['cheque', 0, 1e7], ['stake', 0, 100], ['mult', 0, 10]]) { const v = o.ret[k]; if (v == null || (finNum(v) && v >= lo && v <= hi)) state.ret[k] = v ?? null; }
@@ -7803,7 +7843,7 @@ function runChecks() {
     const v0 = wiValue({}); const Dk = assetById('custom').derived;
     const toBuild = !isOpD(state.dep) || Dk.capexM > 0 || Object.values(Dk.expCapex).some((x) => x > 0);   // a mine in production may have nothing left to build
     const dirs = [toBuild ? ['capex +20% lowers it', wiValue({ capex: 20 }) < v0] : ['capex +20% leaves a mine in production with nothing left to build unchanged', Math.abs(wiValue({ capex: 20 }) - v0) < 1], ['operating cost +20% lowers it', wiValue({ opex: 20 }) < v0], ['recovery +5 points raises it', wiValue({ recovery: 5 }) > v0],
-      ['grade +10% raises it', wiValue({ grade: 10 }) > v0], ['discount rate +2 points lowers it', wiValue({ rate: 2 }) < v0]];
+      ['grade +10% raises it', wiValue({ grade: 10 }) > v0], v0 > 0 ? ['discount rate +2 points lowers it', wiValue({ rate: 2 }) < v0] : ['discount rate not tested, as the project is worth less than nothing and a loss shrinks as the rate rises', true]];
     add('Each case slider moves value the right way', dirs.every((x) => x[1]), dirs.map(([n, ok]) => `${n}: ${ok ? 'yes' : 'NO'}`).join('; '));
     const C0 = depositAsset(state.dep, 'custom', { wi: { ...state.whatIf, price: 0 } }); const ctl0 = ctlFor(C0);
     const viaTweak = runModel(C0, { ...ctl0, deck: baseDeckFor(C0), rate: curRateFor(C0), enabled: ALL_DIALS(), tweak: { gold: 1.1 } }).npvAttr;
@@ -7842,9 +7882,10 @@ function runChecks() {
     add('A step between settings blends them in a straight line', Math.abs(half.capex - mid('capex')) < 1e-12 && Math.abs(half.depositDelay - mid('depositDelay')) < 1e-12 && Math.abs(halfF.royaltyProb - 0.375) < 1e-12 && halfF.royaltyPts === 2,
       `Capex halfway from Medium to High: +${pct(half.capex, 1)}, ${half.depositDelay * 12} months late; fiscal: ${pct(halfF.royaltyProb, 1)} chance of +${halfF.royaltyPts} pts`);
     const IS = inputSens(0.1); const more = new Set(['price', 'recovery', 'grade', 'byproduct', 'payDays']);   // more of these is worth more
-    const skipK = ['tonnes', 'rate', ...(opC ? ['wcDays', 'invDays', 'payDays'] : [])];   // a producer's opening working capital is in place and comes back at the end
+    const lossNow = anC.risk.npvAttr < 0;   // a loss shrinks as the rate rises, so the rate's direction is tested only on a project worth more than nothing
+    const skipK = ['tonnes', 'rate', ...(lossNow ? ['drate'] : []), ...(opC ? ['wcDays', 'invDays', 'payDays'] : [])];   // a producer's opening working capital is in place and comes back at the end
     const wrong = IS.rows.filter((r) => !r.one && !skipK.includes(r.k) && (more.has(r.k) ? r.vHi < r.vLo - 1 : r.vHi > r.vLo + 1)).map((r) => r.label);
-    add('Every input moves value the right way', wrong.length === 0, wrong.length ? `Wrong way: ${wrong.join(', ')}` : `${IS.rows.length} inputs, ±10% each; biggest: ${IS.rows[0].label}${opC ? '; working capital days left out, as a producer’s opening working capital is in place and comes back at the end' : ''}`);
+    add('Every input moves value the right way', wrong.length === 0, wrong.length ? `Wrong way: ${wrong.join(', ')}` : `${IS.rows.length} inputs, ±10% each; biggest: ${IS.rows[0].label}${opC ? '; working capital days left out, as a producer’s opening working capital is in place and comes back at the end' : ''}${lossNow ? '; the discount rate left out, as the project is worth less than nothing' : ''}`);
     const capT = typicalIn('spodumene', 'capex_per_annual_t_ore');
     add('Typical capex excludes the existing-plant case and is escalated to the valuation date', !capT.points.some((p) => p[0] === 'S11n') && capT.points.some((p) => /CPI/.test(p[3])), `Median US$${capT.median.toFixed(1)} per t/yr across ${capT.n} own-plant studies`);
   }
@@ -8053,6 +8094,27 @@ function runChecks() {
     const sdLog = Math.sqrt(q2 / P - (l2 / P) ** 2); const vT = pp.s * pp.s * (1 - Math.pow(pp.phi, 2 * (t2 + 1))) / (1 - pp.phi * pp.phi);
     add('Price paths average the deck in every year, with the spread stated', Math.abs(s1 / P - 1) < 0.02 && Math.abs(s2 / P - 1) < 0.03 && Math.abs(sdLog / Math.sqrt(vT) - 1) < 0.05,
       `gold: average factor ${num1(s1 / P, 3)} in ${MODEL.firstYear + t1} and ${num1(s2 / P, 3)} in ${MODEL.firstYear + t2}; spread of the log price ${num1(sdLog, 3)} against ${num1(Math.sqrt(vT), 3)}`);
+    // Price and execution: capex drawn with the build years' price, and site costs that move with each year's price.
+    { const Ab = { stage: 'deposit', firstYear: MODEL.firstYear, schedule: { rows: Array.from({ length: 12 }, (_, i) => ({ year: MODEL.firstYear + 3 + i })) } };
+      const planB = mcPlan(Ab, { ...state.levels.custom, capex: 1 }); const qB = planB.find((q) => q.d === capexDial).keys.find((q) => q.k === 'capex');
+      const ppB = mcPrice('spodumene', { rho: 0.6, eps: 0.3 }); const NB = 4000; const zb = new Float64Array(NB); const cx = new Float64Array(NB); let c5 = 0; let gLo = Infinity; let gHi = -Infinity;
+      for (let i = 0; i < NB; i++) {
+        const { mc } = mcDraws(Ab, planB, ppB, i, MC.seed); zb[i] = mcBuildScore(ppB, mc.priceF, 3); cx[i] = mc.P.capex; c5 += mc.costF[5];
+        const g = Math.log(mc.costF[5]) - 0.3 * Math.log(mc.priceF[5]); gLo = Math.min(gLo, g); gHi = Math.max(gHi, g);
+      }
+      const rank = (x) => { const r = new Float64Array(x.length); Array.from(x.keys()).sort((i, j) => x[i] - x[j]).forEach((i, k) => { r[i] = k; }); return r; };
+      const corr = (x, y) => { const n = x.length; let mx = 0; let my = 0; for (let i = 0; i < n; i++) { mx += x[i] / n; my += y[i] / n; } let sxy = 0; let sxx = 0; let syy = 0;
+        for (let i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; } return sxy / Math.sqrt(sxx * syy); };
+      const rs = corr(rank(cx), rank(zb)); const rs0 = 6 / Math.PI * Math.asin(0.3); const mz = sum(Array.from(zb)) / NB; const sz = Math.sqrt(sum(Array.from(zb), (x) => (x - mz) ** 2) / (NB - 1)); const mC = sum(Array.from(cx)) / NB;
+      add('Capex can move with the price in the build years: at a correlation of 0.6 its draws rank with that price as a normal copula’s do, and still average the setting',
+        Math.abs(rs - rs0) < 0.04 && Math.abs(mz) < 0.05 && Math.abs(sz - 1) < 0.04 && Math.abs(mC - qB.mean) < 0.03,
+        `spodumene, capex at Medium, three years to first production, ${num1(NB, 0)} runs: rank correlation ${num1(rs, 3)} against ${num1(rs0, 3)}; the build years’ price score averages ${mz < 0 ? MINUS : ''}${num1(Math.abs(mz), 3)} with a spread of ${num1(sz, 3)} (0 and 1 expected); capex averages ${pct(mC, 1, true)} against the setting’s ${pct(qB.mean, 1, true)}`);
+      let v5 = 0; for (let t = 0; t <= 5; t++) v5 = ppB.phi * ppB.phi * v5 + ppB.s * ppB.s;
+      const pp1 = mcPrice('spodumene', { eps: 1 }); const r9 = mulberry32(seedOf(MC.seed, 9)); const f1 = mcPricePath(pp1, () => normInv(r9())); const a1 = mcPriceAfter(pp1, f1, 4);
+      const e1 = mcCostF(pp1, f1); const e2 = mcCostF(pp1, a1, 4); const one = f1.every((x, t) => Math.abs(e1[t] / x - 1) < 1e-9) && a1.every((x, t) => Math.abs(e2[t] / x - 1) < 1e-9) && mcCostF(mcPrice('spodumene'), f1) === null;
+      add('Site costs can move with the price: at an elasticity of 0.3 they move 0.3% for each 1% on the price and still average the inputs; at 1 they follow the price one for one, before and after a sale',
+        Math.abs(c5 / NB - 1) < 0.02 && gHi - gLo < 1e-9 && Math.abs(gLo - 0.3 * 0.7 * v5 / 2) < 1e-9 && one,
+        `spodumene in ${MODEL.firstYear + 5}: costs average ${num1(c5 / NB, 3)} of the inputs over ${num1(NB, 0)} runs; log cost less 0.3 × log price is ${num1(gLo, 4)} in every run, the scaling that keeps that average; at 1, costs equal the price factor every year, and after a sale the costs a buyer expects equal the prices it expects`); }
     // The runs centre on the main case and stacking is rare, for every study example.
     const keepDep = state.dep; let worstGap = 0; let worstStack = 0; let gapTxt = ''; let stackTxt = '';
     for (const ex of EXAMPLES) {
@@ -8074,8 +8136,9 @@ function runChecks() {
       const R0 = mcRunAll(A, ctl, { runs: 300, price: { vol: 0 } }); const pr0 = R0.drivers.list.find((d) => d.id === 'price');
       add('With no price spread, the price drives none of the spread', !pr0 || pr0.share < 0.001, pr0 ? `price ${pct(pr0.share, 2)}` : 'price not among the drivers');
       const L = diligence(A, anC); const lv = state.levels.custom;
-      const okD = L.every((q, i) => Math.abs(q.stake - (q.gain - q.loss)) < 1 && q.stake > -1 && (i === 0 || L[i - 1].stake >= q.stake) && (levelNum(lv[q.d.id]) > 0 || Math.abs(q.gain) < 1) && (levelNum(lv[q.d.id]) < 2 || Math.abs(q.loss) < 1));
-      add('Each question’s value at stake is its value at Low less its value at High, and the list runs from most to least', okD, `${L.length} questions; first: ${L[0].d.name} ${money(L[0].stake)}`);
+      const rateLoss = (q) => q.d.id === 'political' && anC.risk.npvAttr < 0;   // a higher country premium shrinks a loss
+      const okD = L.every((q, i) => Math.abs(q.stake - (q.gain - q.loss)) < 1 && (q.stake > -1 || rateLoss(q)) && (i === 0 || L[i - 1].stake >= q.stake) && (levelNum(lv[q.d.id]) > 0 || Math.abs(q.gain) < 1) && (levelNum(lv[q.d.id]) < 2 || Math.abs(q.loss) < 1));
+      add('Each question’s value at stake is its value at Low less its value at High, and the list runs from most to least', okD, `${L.length} questions; first: ${L[0].d.name} ${money(L[0].stake)}${L.some((q) => rateLoss(q) && q.stake < -1) ? '; Political’s is below zero, as the project is worth less than nothing and a higher country premium shrinks the loss' : ''}`);
       // The bug this guards: a year of your own deck typed anew moved the value but left the range on its old runs. Every edit that
       // moves the value must start new runs on the inputs the value uses, the runs must be a fresh run's, and the price solver
       // must follow any change to the deck before its long-term price. Only for a project the page can value: it runs no range for
@@ -8826,8 +8889,8 @@ function runChecks() {
       const planRows = GI.plans.filter((p) => new Set(p).size > 1).length;
       const r0 = state.rateBy.custom; state.rateBy.custom = 0.01; const stp = gridSteps('drate'); state.rateBy.custom = r0;
       state.grid = g0;
-      add('Sensitivity table: the cell for now is the risked NAV; NAV rises with price and falls as the rate rises', Math.abs(mid - an.risk.npvAttr / 1e6) < 1e-6 && upP && dnR,
-        `now ${fM(mid)}; down the price rows ${colP.map(fM).join(', ')}; across the rate ${rowR.map(fM).join(', ')} (US$M)`);
+      add('Sensitivity table: the cell for now is the risked NAV; NAV rises with price and falls as the rate rises', Math.abs(mid - an.risk.npvAttr / 1e6) < 1e-6 && upP && (dnR || an.risk.npvAttr < 0),
+        `now ${fM(mid)}; down the price rows ${colP.map(fM).join(', ')}; across the rate ${rowR.map(fM).join(', ')} (US$M)${an.risk.npvAttr < 0 ? '; the rate’s direction not tested, as the project is worth less than nothing' : ''}`);
       add('Sensitivity table: the rate never steps below zero, and the IRR does not move with it unless the year the mine closes does', stp.length === 7 && stp.every((x) => 1 + x >= -1e-9) && flatI,
         `steps from a 1% rate: ${stp.join(', ')} points; IRR the same across every rate${planRows ? `, where the plan is (the year the mine closes moves with the rate in ${planRows} of ${GI.rs.length} capex rows)` : ''}`);
       const Wd = walkData(a, an); const takes = an.bridge.reduce((t, b) => t + b.delta, 0);
@@ -8898,11 +8961,13 @@ function runChecks() {
     // Capex risk: a loaded study's capex keeps its basis within the study's accuracy, and is your own number beyond it
     const Dc = assetById('custom').derived; const cx0 = { ...state.dep, capexBasis: 'fs', capexStudy: 300, loaded: null, stage: null };   // a project still to be built
     const lvAt = (o, cx) => depositDialDefaults({ ...cx0, ...o, capex: cx }, Dc).capex.level;
-    const capexOk = lvAt({}, 300) === 'L' && lvAt({}, 340) === 'L' && lvAt({}, 260) === 'L' && lvAt({}, 350) === 'M' && lvAt({}, 250) === 'M' && lvAt({}, null) === 'H'
-      && lvAt({ loaded: { id: 'ex-cariboo' } }, 380) === 'L' && lvAt({ loaded: { id: 'ex-cariboo' } }, 230) === 'M'
-      && lvAt({ capexBasis: 'pfs' }, 360) === 'M' && lvAt({ capexBasis: 'scoping' }, 500) === 'H' && lvAt({ capexStudy: null }, 500) === 'L';
-    add('Capex risk: a study’s capex moved within the accuracy it states keeps its starting setting; beyond it, it counts as your own number (Medium, a scoping study’s High)', capexOk,
-      'feasibility ±15%: +13% Low, +17% Medium; Cariboo −20% to +30%: +27% Low, −23% Medium');
+    const whyAt = (o, cx) => depositDialDefaults({ ...cx0, ...o, capex: cx }, Dc).capex.reason;
+    const keeps = (o, cx) => /^Capex from a feasibility study/.test(whyAt(o, cx)); const own = (o, cx) => /counts as your own number/.test(whyAt(o, cx));
+    const capexOk = [300, 340, 260].every((cx) => lvAt({}, cx) === 'M' && keeps({}, cx)) && [350, 250].every((cx) => lvAt({}, cx) === 'M' && own({}, cx)) && lvAt({}, null) === 'H'
+      && keeps({ loaded: { id: 'ex-cariboo' } }, 380) && own({ loaded: { id: 'ex-cariboo' } }, 230) && /It starts at Medium/.test(whyAt({}, 300))
+      && lvAt({ capexBasis: 'pfs' }, 360) === 'M' && lvAt({ capexBasis: 'scoping' }, 500) === 'H' && lvAt({ capexStudy: null }, 500) === 'M' && keeps({ capexStudy: null }, 500);
+    add('Capex risk: a study’s capex moved within the accuracy it states keeps its basis; beyond it, it counts as your own number (Medium, a scoping study’s High). A feasibility or pre-feasibility study starts at Medium', capexOk,
+      'feasibility ±15%: +13% keeps the study’s basis, +17% is your own number, both Medium; Cariboo −20% to +30%: +27% keeps it, −23% is your own');
     const rowsC = [...document.querySelectorAll('#comps .c-ctab tbody tr')].filter((r) => r.querySelector('[data-cmp-det]'));
     const paired = rowsC.every((r) => { const d = document.getElementById(r.querySelector('[data-cmp-det]').getAttribute('aria-controls')); return !!d && d.classList.contains('c-det') && d.previousElementSibling === r && !r.querySelector('details'); });
     add('Comps: one line a row, its project, basis, sources and notes in a row of their own under it', rowsC.length > 0 && paired, `${rowsC.length} comparables`);
@@ -9125,9 +9190,9 @@ document.addEventListener('change', (e) => {
     const g = state.grid; g[role.slice(5)] = t.value; if (g.row === g.col) g.col = g.row === 'price' ? 'drate' : 'price';
     saveSettings(); renderAll(); if (t.id.startsWith('sg-')) openSensSheet('grid'); return;
   }
-  if (role === 'mc-vol' || role === 'mc-half') {   // your own price spread: the runs start again
-    const v = Number(t.value); const [lo, hi] = role === 'mc-vol' ? [0, 150] : [0.5, 50]; const c = comOf(state.dep);
-    if (t.value !== '' && isFinite(v) && v >= lo && v <= hi) { state.mc.price[c] = { ...(state.mc.price[c] || {}), [role === 'mc-vol' ? 'vol' : 'half']: v }; saveSettings(); mcEnsure(); renderRange(); }
+  if (hasOwn(MC_PRICE_IN, role)) {   // your own price settings: the runs start again
+    const v = Number(t.value); const [k, lo, hi] = MC_PRICE_IN[role]; const c = comOf(state.dep);
+    if (t.value !== '' && isFinite(v) && v >= lo && v <= hi) { state.mc.price[c] = { ...(state.mc.price[c] || {}), [k]: v }; saveSettings(); mcEnsure(); renderRange(); }
     return;
   }
   if (role === 'preset') { if (t.value) loadPreset(t.value); return; }
