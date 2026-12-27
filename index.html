@@ -1576,19 +1576,21 @@ function runCore(asset, o) {
   return res;
 }
 
-// An owner stops mining when it stops paying. Once the cash margin (EBITDA less sustaining capex) turns negative, the mine
-// can close for good at the start of any year that loses cash, which saves the sustaining capex too, and the owner closes in
-// whichever such year is worth most: a margin that pays again for a year or two before falling away for good does not keep it
-// mining at a loss. If the margin recovers, a year whose operating loss (EBITDA below zero) is more than the fixed costs a
+// An owner stops mining when it stops paying. The company's head office goes when the mine does, so it counts: once the cash
+// margin (EBITDA less sustaining capex, less the head office) turns negative, the mine can close for good at the start of any
+// year that loses cash, which saves the sustaining capex and the head office too, and the owner closes in whichever such year
+// is worth most to it, after head office: a margin that pays again for a year or two before falling away for good does not keep
+// it mining at a loss. If the margin recovers, a year whose operating loss (EBITDA below zero) is more than the fixed costs a
 // stopped mine still pays can instead be paused, its ore and its sustaining capex moved to the end. Pausing defers the
 // sustaining capex rather than saving it, so it does not count towards the saving. A spell of such years is paused only if
 // what it saves is more than the cost of starting again. A mine that must run is never paused, and closes only once its
-// margin never recovers. The owner takes whichever path is worth most, so the option never lowers value.
+// margin never recovers. The owner takes whichever path is worth most, so the option never lowers the value after head office.
 // o.flex === false turns it off.
 function runModel(asset, o) {
   const r0 = runCore(asset, o);
   if (o.flex === false || o.closeFrom != null || o.pause) return r0;
-  const margin = (y) => y.ebitda - y.sustaining;
+  const margin = (y) => y.ebitda - y.sustaining - (y.headOffice || 0);
+  const own = (r) => r.npvAttr - (r.pvHeadOffice || 0);   // what the path is worth to the owner: the head office it carries counts
   const restart = (asset.resolved && asset.resolved.restartCost) || 0;
   const idle = (y) => y.ebitda + y.site * MODEL.fixedShare;   // below zero: running loses more than standing still
   const worthIt = (ys) => {   // such years, by spell of consecutive years, kept where the spell saves more than a restart
@@ -1606,7 +1608,7 @@ function runModel(asset, o) {
   const loss = prod.filter((y) => margin(y) < 0);
   if (!loss.length) return r0;
   const lastUp = prod.reduce((m, y) => (margin(y) > 0 ? y.year : m), -Infinity);   // the last year whose margin pays
-  let best = r0; const take = (r1, flex) => { if (r1.npvAttr > best.npvAttr) { r1.flex = flex; best = r1; } };
+  let best = r0; const take = (r1, flex) => { if (own(r1) > own(best)) { r1.flex = flex; best = r1; } };
   for (const y of loss) if (!asset.mustRun || y.year > lastUp) take(runCore(asset, { ...o, closeFrom: y.year }), { closedFrom: y.year, paused: [], recovers: y.year < lastUp });
   if (!asset.mustRun && lastUp > loss[0].year) {   // the margin recovers: pausing the worst years may beat running on or closing
     const pause = worthIt(loss.filter((y) => idle(y) < 0));   // pausing beats an operating loss bigger than the fixed costs and the restart
@@ -3367,7 +3369,7 @@ const F = {
   taxBaseM: { label: 'Opening tax base', unit: 'US$M', type: 'num', help: 'Capital already spent and not yet deducted for tax at the valuation date, such as the construction to date: its tax written-down value. It is deducted with new capex as the ore is mined. Spending before the valuation date is sunk, so it is not in capex.' },
   sustaining: { label: 'Sustaining capex', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].sustKey, d) },
   closure: { label: 'Closure', unit: 'US$M', type: 'num', typical: T('closure_usd_m') },
-  corporate: { label: 'Head office', unit: 'US$M/yr', type: 'num', typical: (d) => typicalIn('spodumene', 'corporate_overhead_usd_m', d), help: 'The company’s overhead, from the valuation date until the mine stops. It is valued in the bridge from project NPV to equity value, not in the project NPV, and counts in AISC. Use 0 if an existing company would run the mine.' },
+  corporate: { label: 'Head office', unit: 'US$M/yr', type: 'num', typical: (d) => typicalIn('spodumene', 'corporate_overhead_usd_m', d), help: 'The company’s overhead, from the valuation date until the mine stops. It is valued in the bridge from project NPV to equity value, not in the project NPV, and counts in AISC and in the decision to close a mine that loses cash, since it stops with the mine. Use 0 if an existing company would run the mine.' },
   wcDays: { label: 'Receivables', unit: 'days', type: 'num', help: 'Days of revenue until buyers pay. Blank: 30. Use 0 for none.' },
   invDays: { label: 'Inventory', unit: 'days', type: 'num', help: 'Days of site costs held as stores and product on hand. Blank: 30, or 0 when receivables are 0.' },
   payDays: { label: 'Payables', unit: 'days', type: 'num', help: 'Days of site costs until the mine pays its suppliers. Blank: 45, or 0 when receivables are 0.' },
@@ -5566,9 +5568,10 @@ const solveBy = () => (solveFors().includes(state.mc.solveFor) ? state.mc.solveF
 const needBy = () => (needAxes().includes(state.mc.need) ? state.mc.need : 'recovery');
 // The case move at which equity value after risks equals a target in US$, on top of the case's own move; the deck, the long-term
 // price, the rate and the other moves stay. Value rises with recovery and falls with costs, but not always smoothly: where a
-// bigger cost makes the mine close a year earlier, equity value steps up by a year of head office, so it can reach the target
-// more than once. So the search steps out from no move, doubling, to the first step past the target, and bisects there: an
-// answer near the inputs as they are, though a dip narrower than a step can be stepped over.
+// bigger cost makes another year lose cash, closing from it can be worth more than closing from the next year that does (an
+// earlier close brings tax depreciation forward, as the tax base is spread over less ore), so value can step up and reach the
+// target more than once. So the search steps out from no move, doubling, to the first step past the target, and bisects there:
+// an answer near the inputs as they are, though a dip narrower than a step can be stepped over.
 function caseSolve(key, target) {
   const S = SOLVE_FOR[key]; const a = assetById('custom'); const D = a.derived;
   if (!S || !S.k || !(D.resMt > 0) || D.missing.length || !isFinite(target)) return null;
@@ -6622,7 +6625,8 @@ function cashHTML(a, an) {
 function flexNote(a, r) {
   const fx = r && r.flex; const must = a.mustRun ? ' It must run through loss years, so it never pauses.' : '';
   if (!fx) return must ? `<p class="small muted c-flex-n">${must.trim()}</p>` : '';
-  if (fx.closedFrom != null) return `<p class="small muted c-flex-n">Closes for good from ${yearLabel(fx.closedFrom)}: its cash margin turns negative${fx.recovers ? ', and the later years that would pay again do not make up for the losses,' : ' and never recovers'} on this deck, so the rest of the ore stays in the ground.${must}</p>`;
+  const ho = r.years.some((y) => y.headOffice > 0) ? ', less the head office that stops with it,' : '';
+  if (fx.closedFrom != null) return `<p class="small muted c-flex-n">Closes for good from ${yearLabel(fx.closedFrom)}: its cash margin${ho} turns negative${fx.recovers ? ', and the later years that would pay again do not make up for the losses,' : ' and never recovers'} on this deck, so the rest of the ore stays in the ground.${must}</p>`;
   const ys = fx.paused.slice().sort((p, q) => p - q); const rs = r.years.filter((y) => y.restart > 0);
   const moved = r.years.filter((y) => y.ore > 0 && !y.release).slice(-ys.length).map((y) => y.year);
   return `<p class="small muted c-flex-n">Pauses in ${andList(ys.map(yearLabel))}: ${ys.length === 1 ? 'that year’s' : 'each year’s'} operating loss would be more than the ${pct(MODEL.fixedShare, 0)} of site costs a stopped mine still pays, so ${ys.length === 1 ? 'its' : 'their'} ore and scheduled sustaining capex move to ${andList(moved.map(yearLabel))}${rs.length ? `, and starting again costs ${money(sum(rs, (y) => y.restart))} (${andList(rs.map((y) => yearLabel(y.year)))}, in Other costs)` : ', with no restart cost'}. Set <b>Must run through loss years</b> or a <b>Restart cost</b> under Capital to change this.</p>`;
@@ -6681,8 +6685,11 @@ function gridData() {
   const ax = (k) => !!GRID_AXES[k] && !(k === 'delay' && isOpD(state.dep));   // output already flowing has no start to delay
   const rk = ax(g.row) ? g.row : 'price'; const ck = ax(g.col) && g.col !== rk ? g.col : rk === 'drate' ? 'price' : 'drate';
   const rs = gridSteps(rk); const cs = gridSteps(ck); const met = GRID_METRICS[M];
-  const vals = rs.map((r) => cs.map((c) => met.f(valueWith(gridWi(gridWi(state.whatIf, rk, r), ck, c), false, true), k)));
-  return { rk, ck, M, rs, cs, vals, i0: rs.indexOf(0), j0: cs.indexOf(0), k, listed };
+  const runs = rs.map((r) => cs.map((c) => valueWith(gridWi(gridWi(state.whatIf, rk, r), ck, c), false, true)));
+  const vals = runs.map((row) => row.map((x) => met.f(x, k)));
+  // each cell's plan: the year a mine that loses cash closes can move with a cell's moves, the discount rate included
+  const plans = runs.map((row) => row.map((x) => (x.flex ? (x.flex.closedFrom != null ? `closes ${x.flex.closedFrom}` : `pauses ${x.flex.paused.join('+')}`) : 'runs on')));
+  return { rk, ck, M, rs, cs, vals, plans, i0: rs.indexOf(0), j0: cs.indexOf(0), k, listed };
 }
 function gridTableHTML(G, pre) {
   const met = GRID_METRICS[G.M]; const A = GRID_AXES; const base = G.i0 >= 0 && G.j0 >= 0 ? G.vals[G.i0][G.j0] : null; const sgn = met.lowerBetter ? -1 : 1;
@@ -6704,7 +6711,7 @@ function gridCtlHTML(G, pre) {
     <label class="c-gsel" for="${pre}-metric"><span>Figure</span><select id="${pre}-metric" class="c-pick-sel" data-role="grid-metric">${opt(GRID_METRICS, G.M, (k, x) => x.listed && !G.listed)}</select></label>
     <button type="button" class="link-btn c-gswap" data-grid-swap>Swap rows and columns</button></div>`;
 }
-const gridNote = (G) => { const met = GRID_METRICS[G.M]; return `${esc(met.label)}, ${esc(met.unit(G.k))}. Each move sits on top of the case in use; the outlined cell is now. Blue, ${met.lowerBetter ? 'lower' : 'higher'}; red, ${met.lowerBetter ? 'higher' : 'lower'}.${G.M === 'irr' && (G.rk === 'drate' || G.ck === 'drate') ? ' The IRR does not depend on the discount rate.' : ''}`; };
+const gridNote = (G) => { const met = GRID_METRICS[G.M]; return `${esc(met.label)}, ${esc(met.unit(G.k))}. Each move sits on top of the case in use; the outlined cell is now. Blue, ${met.lowerBetter ? 'lower' : 'higher'}; red, ${met.lowerBetter ? 'higher' : 'lower'}.${G.M === 'irr' && (G.rk === 'drate' || G.ck === 'drate') ? ` The IRR does not depend on the discount rate${(G.plans || []).some((p) => new Set(p).size > 1) ? ', except where the rate changes the year the mine closes' : ''}.` : ''}`; };
 function gridHTML() {
   const G = gridData(); gridNow = G;
   const tip = `<p>Two drivers at once. Pick the rows, the columns and the figure. Each step moves its driver on top of the case in use: price, capex, opex and grade in per cent, recovery and the real discount rate in points, the start in years. Under each move: the figure it gives (the long-term price, the rate, the capex and so on).</p>
@@ -7582,9 +7589,10 @@ function runChecks() {
     const noBy = bestM(C, 0) >= 0 && C.resolved.byproductPerUnit > 0; const CL = noBy ? depositAsset({ ...state.dep, byproduct: 0 }, 'custom', { wi: state.whatIf }) : C;
     let pLo = 0; let pHi = Math.max(1, myDeck().flat) * 4; for (let i = 0; i < 40; i++) { const m = (pLo + pHi) / 2; if (bestM(CL, m) < 0) pLo = m; else pHi = m; }
     const pLoss = pLo / 2; const low = { ...ctlC, enabled: new Set(), flatPrice: pLoss };
+    const ownV = (r) => r.npvAttr - (r.pvHeadOffice || 0);   // what a path is worth to the owner: head office stops with the mine
     const withFlex = runModel(CL, low); const noFlex = runModel(CL, { ...low, flex: false });
-    add('A mine that loses cash closes rather than mining at a loss', bestM(CL, 0) < 0 && withFlex.npvAttr >= noFlex.npvAttr && !!withFlex.flex,
-      `At ${fmtPrice(pLoss)} (half the price at which its best year breaks even${noBy ? '; by-product credit off, as it pays the running costs alone' : ''}): ${money(withFlex.npvAttr)} with the option to close (${withFlex.flex ? 'closes ' + withFlex.flex.closedFrom : 'no stop'}), ${money(noFlex.npvAttr)} without`);
+    add('A mine that loses cash closes rather than mining at a loss', bestM(CL, 0) < 0 && ownV(withFlex) >= ownV(noFlex) && !!withFlex.flex,
+      `At ${fmtPrice(pLoss)} (half the price at which its best year breaks even${noBy ? '; by-product credit off, as it pays the running costs alone' : ''}): ${money(ownV(withFlex))} after head office with the option to close (${withFlex.flex ? 'closes ' + withFlex.flex.closedFrom : 'no stop'}), ${money(ownV(noFlex))} without`);
     {
       // The first year of production sells at no price and the deck's own prices follow, so that year loses more than the
       // fixed costs and prices recover: pausing it is on the table. A by-product credit that pays that year's running costs on
@@ -7596,7 +7604,8 @@ function runChecks() {
       const o0 = { ...ctlC, enabled: new Set(), deck: { ...ctlC.deck, byProdYear: null, prices, flat: prodY.length ? prodY[prodY.length - 1].price : 0 } };
       const saveOf = (A) => { const z = runCore(A, o0).years.find((y) => y.year === y0); return z ? -(z.ebitda + z.site * MODEL.fixedShare) : 0; };   // sustaining moves with the ore, so it is not saved
       const byOff = !(saveOf(CL) > 0) && CL.resolved.byproductPerUnit > 0;
-      const PL = byOff ? depositAsset({ ...state.dep, byproduct: 0 }, 'custom', { wi: state.whatIf }) : CL; const save = saveOf(PL);
+      // with no head office, so that a later year that pays its site costs but not the head office cannot put closing on the table too
+      const PL = depositAsset({ ...state.dep, ...(noBy || byOff ? { byproduct: 0 } : {}), corporate: 0 }, 'custom', { wi: state.whatIf }); const save = saveOf(PL);
       const pays = runCore(PL, { ...ctlC, enabled: new Set() }).years.every((y) => y.release || !(y.ore > 0) || y.year === y0 || y.ebitda - y.sustaining >= 0);   // a mine that loses cash at the deck has no pause to test
       const withR = (m) => ({ ...PL, resolved: { ...PL.resolved, restartCost: m } }); const R = save / 2;
       // what a pause does: the year's ore and its scheduled sustaining capex move to the end, and starting again is an other cost
@@ -7607,12 +7616,12 @@ function runChecks() {
         && (sy == null || (!!fl && Math.abs(fl.sustaining - sy) < 1));
       // the owner's choice: the option never lowers value, a dearer restart never raises it, and a restart dearer than the
       // saving, or a mine that must run, means no pause; closing for good is still open to a mine that must run
-      const none = runModel(PL, { ...o0, flex: false }).npvAttr; const p0 = runModel(PL, o0); const pR = runModel(withR(R), o0);
+      const none = ownV(runModel(PL, { ...o0, flex: false })); const p0 = runModel(PL, o0); const pR = runModel(withR(R), o0);
       const pB = runModel(withR(save * 2), o0); const pM = runModel({ ...PL, mustRun: true }, o0);
       const yr0 = runModel(PL, { ...o0, flex: 'year' }); const yrB = runModel(withR(save * 2), { ...o0, flex: 'year' }); const yrM = runModel({ ...PL, mustRun: true }, { ...o0, flex: 'year' });
-      const paused = (r) => !!(r.flex && r.flex.paused.includes(y0)); const closeM = runModel({ ...CL, mustRun: true }, low).npvAttr;
-      const choice = p0.npvAttr >= none - 1 && pR.npvAttr >= none - 1 && pR.npvAttr <= p0.npvAttr + 1 && !pB.flex && Math.abs(pB.npvAttr - none) < 1
-        && !pM.flex && Math.abs(pM.npvAttr - none) < 1 && paused(yr0) && !yrB.flex && !yrM.flex && Math.abs(closeM - withFlex.npvAttr) < 1;
+      const paused = (r) => !!(r.flex && r.flex.paused.includes(y0)); const closeM = ownV(runModel({ ...CL, mustRun: true }, low));
+      const choice = ownV(p0) >= none - 1 && ownV(pR) >= none - 1 && ownV(pR) <= ownV(p0) + 1 && !pB.flex && Math.abs(ownV(pB) - none) < 1
+        && !pM.flex && Math.abs(ownV(pM) - none) < 1 && paused(yr0) && !yrB.flex && !yrM.flex && Math.abs(closeM - ownV(withFlex)) < 1;
       const note = /Pauses in/.test(flexNote(withR(R), { ...f, flex: { closedFrom: null, paused: [y0] } })) && /starting again costs/.test(flexNote(withR(R), { ...f, flex: { closedFrom: null, paused: [y0] } }))
         && (!paused(p0) || /no restart cost/.test(flexNote(PL, p0))) && /never pauses/.test(flexNote({ ...PL, mustRun: true }, pM));
       if (y0 == null || pays) add('A year whose operating loss is more than the fixed costs pauses only if that saves more than a restart costs; its ore and scheduled sustaining capex move to the end, and a mine that must run never pauses but can still close',
@@ -7628,15 +7637,24 @@ function runChecks() {
         for (const y of r0.years) if (!y.release) prices[y.year] = y.price;
         prodY.forEach((y, i) => { if (i >= h && i !== h + 1) prices[y.year] = pLoss; });
         const oB = { ...ctlC, enabled: new Set(), deck: { ...ctlC.deck, byProdYear: null, prices, flat: pLoss } };
-        const ys = runCore(CL, oB).years.filter((y) => !y.release && y.ore > 0); const mg = (y) => y.ebitda - y.sustaining;
+        const ys = runCore(CL, oB).years.filter((y) => !y.release && y.ore > 0); const mg = (y) => y.ebitda - y.sustaining - (y.headOffice || 0);
         const lastUp = ys.reduce((m, y) => (mg(y) > 0 ? y.year : m), -Infinity);
-        const pick = runModel(CL, oB); const run = runModel(CL, { ...oB, flex: false }).npvAttr;
-        const bestC = ys.filter((y) => mg(y) < 0).map((y) => [y.year, runCore(CL, { ...oB, closeFrom: y.year }).npvAttr]).reduce((b, x) => (x[1] > b[1] ? x : b), [null, -Infinity]);
+        const pick = runModel(CL, oB); const run = ownV(runModel(CL, { ...oB, flex: false }));
+        const bestC = ys.filter((y) => mg(y) < 0).map((y) => [y.year, ownV(runCore(CL, { ...oB, closeFrom: y.year }))]).reduce((b, x) => (x[1] > b[1] ? x : b), [null, -Infinity]);
         const pM = runModel({ ...CL, mustRun: true }, oB); const okM = !pM.flex || (pM.flex.closedFrom != null && pM.flex.closedFrom > lastUp);
         const what = (r) => (r.flex ? (r.flex.closedFrom != null ? `closes ${yearLabel(r.flex.closedFrom)}` : `pauses ${andList(r.flex.paused.map(yearLabel))}`) : 'runs on');
-        add('A margin that pays again for a year does not keep a mine mining at a loss: it can close for good in any year that loses cash and takes the path worth most, and a mine that must run closes only after its last year that pays',
-          pick.npvAttr >= Math.max(run, bestC[1]) - 1 && okM,
-          `${money(pick.npvAttr)} (${what(pick)}) against ${money(run)} running on and ${bestC[0] != null ? `${money(bestC[1])} closing ${yearLabel(bestC[0])}` : 'no year that loses cash'}; must run: ${what(pM)}${pM.flex && lastUp > -Infinity ? `, after ${yearLabel(lastUp)}` : ''}`);
+        add('A margin that pays again for a year does not keep a mine mining at a loss: it can close for good in any year that loses cash after head office and takes the path worth most to the owner, and a mine that must run closes only after its last year that pays',
+          ownV(pick) >= Math.max(run, bestC[1]) - 1 && okM,
+          `${money(ownV(pick))} after head office (${what(pick)}) against ${money(run)} running on and ${bestC[0] != null ? `${money(bestC[1])} closing ${yearLabel(bestC[0])}` : 'no year that loses cash'}; must run: ${what(pM)}${pM.flex && lastUp > -Infinity ? `, after ${yearLabel(lastUp)}` : ''}`);
+        // Head office stops with the mine, so it counts in the decision to close. The path chosen without it is still open to an
+        // owner that counts it (a year that loses cash before head office loses cash after it), so it can never be worth more.
+        const depL = { ...state.dep, ...(noBy ? { byproduct: 0 } : {}) }; const hoM = Math.max(8, (CL.resolved.corporateFixed || 0) / 1e6);
+        const CH = depositAsset({ ...depL, corporate: hoM }, 'custom', { wi: state.whatIf }); const pickH = runModel(CH, oB);
+        const pick0 = runModel(depositAsset({ ...depL, corporate: 0 }, 'custom', { wi: state.whatIf }), oB); const cy0 = pick0.flex ? pick0.flex.closedFrom : null;
+        const runH = ownV(runCore(CH, oB)); const blind = cy0 != null ? ownV(runCore(CH, { ...oB, closeFrom: cy0 })) : runH;
+        add('Head office stops with the mine, so it counts in the decision to close: deciding without it never leaves the owner better off after head office',
+          ownV(pickH) >= Math.max(blind, runH) - 1,
+          `With US$${num1(hoM, 1)}M a year of head office: ${what(pickH)}, ${money(ownV(pickH))} after it; decided without head office: ${what(pick0)}${cy0 != null ? `, ${money(blind)} after it` : ''}; running on: ${money(runH)}`);
       }
     }
     add('After risks ≤ before risks', anC.risk.npvAttr <= anC.base.npvAttr + 1, `${money(anC.risk.npvAttr)} ≤ ${money(anC.base.npvAttr)}`);
@@ -7762,11 +7780,12 @@ function runChecks() {
     // The project is valued unlevered and after tax; the company's head office sits in the bridge to equity value, and still counts in AISC.
     {
       const A8 = depositAsset({ ...state.dep, corporate: 8 }, 'custom', {}); const A0 = depositAsset({ ...state.dep, corporate: 0 }, 'custom', {});
-      const ctlH = { ...ctlFor(A8), enabled: new Set() }; const r8 = runModel(A8, ctlH); const r0 = runModel(A0, ctlH);
+      // the mine's life held as planned: head office can change the year a mine that loses cash closes, which the checks on closing test
+      const ctlH = { ...ctlFor(A8), enabled: new Set(), flex: false }; const r8 = runModel(A8, ctlH); const r0 = runModel(A0, ctlH);
       const pvHand = sum(r8.years, (y) => y.headOffice * y.df);
       const prod8 = r8.years.filter((y) => !y.release && y.oz > 0); const prod0 = r0.years.filter((y) => !y.release && y.oz > 0);
       const dA = unitCosts(A8.derived, prod8).aisc - unitCosts(A0.derived, prod0).aisc; const dHand = sum(prod8, (y) => y.headOffice) / sum(prod8, (y) => y.oz);
-      add('Head office is not a project cash flow: it moves equity value and AISC, not project NPV', Math.abs(r8.npvAttr - r0.npvAttr) < 1 && r0.pvHeadOffice === 0 && Math.abs(r8.pvHeadOffice - pvHand) < 1 && pvHand > 0 && Math.abs(dA - dHand) < 1e-6,
+      add('Head office is not a project cash flow: with the mine’s life as planned, it moves equity value and AISC, not project NPV', Math.abs(r8.npvAttr - r0.npvAttr) < 1 && r0.pvHeadOffice === 0 && Math.abs(r8.pvHeadOffice - pvHand) < 1 && pvHand > 0 && Math.abs(dA - dHand) < 1e-6,
         `project NPV ${money(r8.npvAttr)} with or without it; US$8M a year is worth ${money(r8.pvHeadOffice)} today and adds ${num1(dHand, 2)} to AISC`);
       const anC = ANALYSIS.custom; const dvC = !anC.pending && dealValues(assetById('custom'), anC);
       add('Equity value = project NPV − head office + cash − debt + other assets', !!dvC && Math.abs(dvC.eqRisk - (anC.risk.npvAttr - anC.risk.pvHeadOffice + dvC.net)) < 1 && Math.abs(dvC.eqBase - (anC.base.npvAttr - anC.base.pvHeadOffice + dvC.net)) < 1,
@@ -8519,8 +8538,8 @@ function runChecks() {
       add('A price a share is the same price for the equity, and changing the unit keeps it', !!(r1 && r3 && r1.lt != null && r3.lt != null && Math.abs(r3.lt - r1.lt) < Math.pow(10, -CP[comOf(state.dep)].priceDp)) && Math.abs(back - T / 1e6) < 0.1,
         `${shareMoney(T / (k.shares * 1e6 * k.fx), k.sym)} × ${num1(k.shares, 2)}M shares × ${k.fx.toFixed(4)} = ${money(T)}; back in US$M ${back}; ${r3 && r3.lt != null ? fmtPrice(r3.lt) : 'no answer'}`);
       // a case move instead of the price: the move whose own value is the target comes back. Where the mine closes in a different
-      // year at the move found, equity value steps up there (a year less of head office), so the price can be reached more than
-      // once: then another move worth the price, within US$1M, also counts.
+      // year at the move found, equity value can step there (an earlier close brings tax depreciation forward), so the price can be
+      // reached more than once: then another move worth the price, within US$1M, also counts.
       state.dep.sharesM = keep.sh; state.mc.offerUnit = 'm';
       const runAt = (k, m) => wiValue({ [k]: m }, false, true); const eqOfRun = (r) => r.npvAttr - (r.pvHeadOffice || 0) + netCash();
       const closeOf = (r) => (r.flex ? r.flex.closedFrom ?? null : null);
@@ -8635,13 +8654,15 @@ function runChecks() {
       const G = gridData(); const mid = G.vals[G.i0][G.j0]; const colP = G.vals.map((r) => r[G.j0]); const rowR = G.vals[G.i0];
       const upP = colP.every((x, i) => i === 0 || x > colP[i - 1]); const dnR = rowR.every((x, i) => i === 0 || x < rowR[i - 1]);
       state.grid = { row: 'capex', col: 'drate', metric: 'irr' }; const GI = gridData();
-      const flatI = GI.vals.every((r) => r.every((x) => (x == null && r[0] == null) || Math.abs(x - r[0]) < 1e-9));
+      // the IRR is the same across a row wherever the plan is: the year a mine that loses cash closes can move with the rate
+      const flatI = GI.vals.every((r, i) => r.every((x, j) => { const j1 = GI.plans[i].indexOf(GI.plans[i][j]); return (x == null && r[j1] == null) || Math.abs(x - r[j1]) < 1e-9; }));
+      const planRows = GI.plans.filter((p) => new Set(p).size > 1).length;
       const r0 = state.rateBy.custom; state.rateBy.custom = 0.01; const stp = gridSteps('drate'); state.rateBy.custom = r0;
       state.grid = g0;
       add('Sensitivity table: the cell for now is the risked NAV; NAV rises with price and falls as the rate rises', Math.abs(mid - an.risk.npvAttr / 1e6) < 1e-6 && upP && dnR,
         `now ${fM(mid)}; down the price rows ${colP.map(fM).join(', ')}; across the rate ${rowR.map(fM).join(', ')} (US$M)`);
-      add('Sensitivity table: the rate never steps below zero, and the IRR does not move with it', stp.length === 7 && stp.every((x) => 1 + x >= -1e-9) && flatI,
-        `steps from a 1% rate: ${stp.join(', ')} points; IRR the same across every rate`);
+      add('Sensitivity table: the rate never steps below zero, and the IRR does not move with it unless the year the mine closes does', stp.length === 7 && stp.every((x) => 1 + x >= -1e-9) && flatI,
+        `steps from a 1% rate: ${stp.join(', ')} points; IRR the same across every rate${planRows ? `, where the plan is (the year the mine closes moves with the rate in ${planRows} of ${GI.rs.length} capex rows)` : ''}`);
       const Wd = walkData(a, an); const takes = an.bridge.reduce((t, b) => t + b.delta, 0);
       const small = an.bridge.filter((b) => Math.abs(b.delta) < 0.05e6).reduce((t, b) => t + Math.abs(b.delta), 0);
       const runR = Wd.steps.filter((x) => !x.total && !x.bridge).reduce((t, x) => t + x.d, Wd.steps[0].v); const endW = Wd.steps[Wd.steps.length - 1];
