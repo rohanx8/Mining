@@ -1823,12 +1823,14 @@ function mcDraws(asset, plan, pp, run, seed) {
   for (const [i, hits] of evRuns) { let m = 0; for (let t = y0; t < y1; t++) m += hits[t]; drawn.push([i, m]); }
   return { drawn, mc: { P, stopBy, priceF, royaltyFrom, stateFrom } };
 }
-// One run: its draws, its value and the numbers the share of the spread is fitted on.
+// One run: its draws, its value and the numbers the share of the spread is fitted on. Its value is project NPV less the head
+// office it carries: a run cannot see ahead, so it never closes early, and pays head office until its own mine stops, through
+// any year it sits out.
 function mcRun(asset, ctl, plan, pp, run, seed, debt) {
   const { drawn, mc } = mcDraws(asset, plan, pp, run, seed);
   const res = runModel(asset, { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year', mc });
   const dt = debt ? debtTest(res, debt) : null;   // the loan in this run: broken at least once, and its lowest cover
-  return { v: res.npvAttr, drawn, br: dt ? (dt.closed || dt.unpaid || dt.breaks.length ? 1 : 0) : null, md: dt ? (dt.closed ? -Infinity : dt.min) : null };
+  return { v: res.npvAttr - (res.pvHeadOffice || 0), drawn, br: dt ? (dt.closed || dt.unpaid || dt.breaks.length ? 1 : 0) : null, md: dt ? (dt.closed ? -Infinity : dt.min) : null };
 }
 // Every risk and the price at its 1-in-10 bad case at once: the case people get when they stack cautious assumptions.
 function mcStacked(asset, ctl, plan, pp) {
@@ -1845,7 +1847,8 @@ function mcStacked(asset, ctl, plan, pp) {
     const k = binomQ(y1 - y0, e.p, 0.9); for (let t = y0; t < y1; t++) stopBy[t] += k * e.months / 12 / Math.max(1, y1 - y0);
   }
   const priceF = mcPriceAt(pp, -Z90);
-  return runModel(asset, { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year', mc: { P, stopBy, priceF, royaltyFrom, stateFrom } }).npvAttr;
+  const res = runModel(asset, { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year', mc: { P, stopBy, priceF, royaltyFrom, stateFrom } });
+  return res.npvAttr - (res.pvHeadOffice || 0);
 }
 // The smallest k with P(K ≤ k) ≥ q for K ~ Binomial(n, p).
 function binomQ(n, p, q) { let c = 0; let pk = Math.pow(1 - p, n); for (let k = 0; k <= n; k++) { c += pk; if (c >= q - 1e-12) return k; pk *= (n - k) / (k + 1) * p / (1 - p); } return n; }
@@ -5661,13 +5664,13 @@ function mcOffer(an) {
 }
 // What the range says for a price and a confidence: the chance the price earns the rate, and the most to pay.
 function mcBid(R, an) {
-  const net = netCash() - (an.risk.pvHeadOffice || 0); const offer = mcOffer(an); const conf = state.mc.conf / 100;   // the bridge from project NPV to equity value
-  return { net, offer, conf, chance: mcChance(R, offer.v - net), walk: R.at(1 - conf) + net };
+  const net = netCash(); const offer = mcOffer(an); const conf = state.mc.conf / 100;   // each run carries its own head office: the bridge adds cash, less debt, plus other assets
+  return { net, eq: an.risk.npvAttr - (an.risk.pvHeadOffice || 0) + net, offer, conf, chance: mcChance(R, offer.v - net), walk: R.at(1 - conf) + net };
 }
 const RANGE_TIP = (pp) => `<p>${num1(MC.runs, 0)} runs. Each draws every risk around its setting now and a price path around the deck, and values the project the way the main case does. A risk’s draws average its setting, so the runs centre close to the value after risks. Its middle four runs in five span one setting either side: at Medium, as wide as the gap from Low to High. Capex is drawn as a cost ratio that can fall below the estimate but never to nothing, so a build can come in under budget, as Motheo did in real terms. The parts of one risk move together (a capex overrun comes with its delay); the risks are independent of each other and of the price.</p>
   <p>Stoppages, a royalty rise and a bigger state stake happen or not, at their stated chances. Political risk stays in the discount rate, as the country premium. Prices wander around the deck and are pulled back to it: ${num1(pp.vol, 1)}% a year volatility, with a swing halving in ${num1(pp.half, 1)} years. A run cannot see ahead, so it pauses any year that would lose more than its fixed costs and mines that ore at the end.</p>
   <p>The average can differ from the value after risks where the model is not a straight line: a royalty that slides with the price, tax, pausing in bad years and delays. Costs do not rise and fall with the price here, and exchange rates do not move.</p>
-  <p>Every run uses the same random numbers (seed ${MC.seed}), so changing an input changes the result through that input only. Equity value is NPV after risks plus cash, less debt, plus other assets. A price earns the rate when the run is worth at least that much.</p>`;
+  <p>Every run uses the same random numbers (seed ${MC.seed}), so changing an input changes the result through that input only. Equity value is a run’s NPV after risks less the head office it carries, plus cash, less debt, plus other assets: a run cannot see ahead, so it never closes early, and pays head office until its mine stops, through any year it sits out. A price earns the rate when the run is worth at least that much.</p>`;
 function rangeHTML(a, an) { return `<details class="panel c-panel c-cash" id="range" data-open-id="sec-range" aria-labelledby="range-t" ${state.open.has('sec-range') ? 'open' : ''}>${rangeInner(a, an)}</details>`; }
 function rangeInner(a, an) {
   const job = mcJob; const R = job && (job.res || job.prev); const busy = !job || !job.res;
@@ -5682,7 +5685,7 @@ function rangeInner(a, an) {
     ['10th percentile', money(R.p[10] + net), 'one run in ten is lower'],
     ['Median', money(R.p[50] + net), 'half the runs are lower'],
     ['90th percentile', money(R.p[90] + net), 'one run in ten is higher'],
-    ['Average', money(R.mean + net), `risked equity NAV ${money(an.risk.npvAttr + net)}`]
+    ['Average', money(R.mean + net), `risked equity NAV ${money(b.eq)}`]
   ].map(([t, v, s]) => `<div><dt>${t}</dt><dd><b>${v}</b><small>${s}</small></dd></div>`).join('');
   const vsCap = (x) => (mcap > 0 ? ` <span class="muted">(${pct(Math.abs(x / mcap - 1), 0)} ${x >= mcap ? 'above' : 'below'} the market cap)</span>` : '');
   const walk = b.walk > 0 ? `In <b>${state.mc.conf}%</b> of the simulated runs, paying no more than <b>${money(b.walk)}</b>${vsCap(b.walk)} earns ${rate} or more.`
@@ -6166,7 +6169,7 @@ function rangeRows(a, an) {
   return { R, b, rows: [
     ['Runs', R.n, `the same random numbers every time (seed ${R.seed})`],
     ['10th percentile', (R.p[10] + net) / 1e6, 'US$M, equity value after risks'], ['Median', (R.p[50] + net) / 1e6, 'US$M'], ['90th percentile', (R.p[90] + net) / 1e6, 'US$M'],
-    ['Average', (R.mean + net) / 1e6, 'US$M'], ['Risked equity NAV (no runs)', (an.risk.npvAttr + net) / 1e6, 'US$M'],
+    ['Average', (R.mean + net) / 1e6, 'US$M'], ['Risked equity NAV (no runs)', b.eq / 1e6, 'US$M'],
     ['Runs worth less than nothing', R.pNeg, '%'], ['Discount rate a price must earn', an.risk.rate, '% real, with country risk'],
     [`Price tested${b.offer.own ? ', your price' : `, ${b.offer.what}`}`, b.offer.v / 1e6, 'US$M for the equity'], ['Runs in which that price earns the rate', b.chance, '%'],
     [`Most to pay to earn the rate in ${state.mc.conf}% of runs`, b.walk / 1e6, 'US$M'],
@@ -6516,7 +6519,7 @@ function buildPDF() {
   if (rr) {
     const { R, b } = rr; const net = b.net;
     heading(`Range of outcomes: ${num1(R.n, 0)} runs around the risk settings and the price deck`);
-    para(`10th percentile ${usd(R.p[10] + net)}; median ${usd(R.p[50] + net)}; 90th percentile ${usd(R.p[90] + net)}; average ${usd(R.mean + net)} against ${usd(an.risk.npvAttr + net)} after risks. Equity value, at ${pct(an.risk.rate, 1)} real after country risk.`, 8.4);
+    para(`10th percentile ${usd(R.p[10] + net)}; median ${usd(R.p[50] + net)}; 90th percentile ${usd(R.p[90] + net)}; average ${usd(R.mean + net)} against ${usd(b.eq)} after risks. Equity value, at ${pct(an.risk.rate, 1)} real after country risk.`, 8.4);
     // a small histogram: dark where the price tested earns the rate, light where it falls short
     const lo = R.at(0.005) + net; const hi = R.at(0.995) + net; const nb = 44; const bw = (hi - lo) / nb || 1; const cnt = new Array(nb).fill(0);
     for (const v of R.sorted) cnt[Math.max(0, Math.min(nb - 1, Math.floor((v + net - lo) / bw)))]++;
@@ -7901,7 +7904,7 @@ function runChecks() {
       const a = depositAsset(toMyDeposit(ex, ex.name || ex.id), 'custom'); if (!(a.derived.resMt > 0) || a.derived.missing.length) continue;
       const c = commodityOf(a); const lv = Object.fromEntries(DIALS.map((x) => [x.id, a.dialDefaults[x.id].level]));
       const ctl = { deck: DECKS[c][CP[c].deck] || firstDeck(c), rate: CP[c].rate, levels: lv, ext: 0 };
-      const det = runModel(a, { ...ctl, enabled: ALL_DIALS() }).npvAttr; const R = mcRunAll(a, ctl, { runs: 1000 });
+      const rD = runModel(a, { ...ctl, enabled: ALL_DIALS() }); const det = rD.npvAttr - (rD.pvHeadOffice || 0); const R = mcRunAll(a, ctl, { runs: 1000 });
       const gap = Math.abs(R.mean - det) / R.sd; if (gap > worstGap) { worstGap = gap; gapTxt = `${ex.id.replace('ex-', '')}: average ${money(R.mean)} against ${money(det)}, spread ${money(R.sd)}`; }
       if (R.stackedShare >= worstStack) { worstStack = R.stackedShare; stackTxt = `${ex.id.replace('ex-', '')}: ${pct(R.stackedShare, 2)} of runs at or below ${money(R.stacked)}`; }
     }
@@ -8045,9 +8048,9 @@ function runChecks() {
       const T = d0.T; const plan = mcPlan(A, ctl.levels); const pp = mcPrice(commodityOf(A), mcPriceSet()); const sp = retStart(A, ctl, T, { runs: 5, price: mcPriceSet() }); sp.step(5); let same = true;
       for (let i = 0; i < 5; i++) {
         const { mc } = mcDraws(A, plan, pp, i, MC.seed); const res = runModel(A, { ...ctl, enabled: ALL_DIALS(), flex: ctl.flex ?? 'year', mc }); const pre = res.years.filter((y) => y.year <= T);
-        same = same && mcRun(A, ctl, plan, pp, i, MC.seed).v === res.npvAttr && pre.length === sp.list[i].pre.length && pre.every((y, j) => y.t === sp.list[i].pre[j].t && equityFlow(y) === sp.list[i].pre[j].cf);
+        same = same && mcRun(A, ctl, plan, pp, i, MC.seed).v === res.npvAttr - (res.pvHeadOffice || 0) && pre.length === sp.list[i].pre.length && pre.every((y, j) => y.t === sp.list[i].pre[j].t && equityFlow(y) === sp.list[i].pre[j].cf);
       }
-      add('Each returns run is the range’s run of the same number, up to the sale', same, `the first 5 runs, sold at the end of ${yearLabel(T)}`);
+      add('Each returns run is the range’s run of the same number, up to the sale, each carrying its own head office', same, `the first 5 runs, sold at the end of ${yearLabel(T)}`);
       // An inputs file keeps the cheque, stake, year and multiple; bad values are left out.
       const want = { cheque: 12.5, stake: 7.5, exit: MODEL.firstYear + 4, mult: 1.2 }; state.ret = { ...want };
       const okFile = JSON.stringify(JSON.parse(inputsFileText()).settings.ret) === JSON.stringify(want);
