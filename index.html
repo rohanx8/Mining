@@ -624,6 +624,8 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
   table.res.c-sched-t input { min-width: 36px; padding: 4px 3px; }
   .c-sched-t th, .c-sched-t td { padding-left: 1px; padding-right: 1px; }
   .c-sched-t tbody th, .c-sched-t tfoot th { width: 2em; }
+  table.res.c-sched-t.c-sched-cap input { min-width: 33px; padding: 4px 2px; font-size: 13px; }   /* with Cap., seven figures a row */
+  table.res.c-sched-t.c-sched-cap th, table.res.c-sched-t.c-sched-cap td { padding-left: 1px; padding-right: 1px; }
   .c-x { width: 26px; }
   .c-prof-t th, .c-prof-t td { padding-left: 5px; padding-right: 5px; }
   .c-bridge th, .c-bridge td { padding-left: 6px; padding-right: 6px; }
@@ -2392,7 +2394,7 @@ const RAMPS = { study: [], slow: [0.5, 0.75] };                           // slo
 function liAssumptions() {
   const t = (k) => typical(k);
   return [
-    { label: 'Year-by-year plan', value: 'Where the study gives one, each year’s ore, grade, recovery, strip ratio and underground share come from its schedule; otherwise one grade (or an early-grade period) with flat recovery and strip', note: 'Unit costs per tonne stay flat across the life. A blank cell in the plan takes the life-of-mine input. All nine study presets carry their schedules. Manna, Ewoyaa, Finniss and Copperwood give no yearly recovery, Manna, Finniss and Kathleen Valley no yearly strip, and Finniss no yearly underground share: those use the life-of-mine figure.' },
+    { label: 'Year-by-year plan', value: 'Where the study gives one, each year’s ore, grade, recovery, strip ratio and underground share come from its schedule; otherwise one grade (or an early-grade period) with flat recovery and strip', note: 'Unit costs per tonne stay flat across the life. A blank cell in the plan takes the life-of-mine input. All nine study presets carry their schedules. Manna, Ewoyaa, Finniss and Copperwood give no yearly recovery, Manna, Finniss and Kathleen Valley no yearly strip, and Finniss no yearly underground share: those use the life-of-mine figure. No preset carries plant capacity: enter it for an expansion or a plant still ramping up.' },
     { label: 'Project NPV and equity value', value: 'Project NPV is the owner’s share of the cash flows, unlevered and after tax; equity value = project NPV − head office (present value) + cash − debt + other assets', note: 'Market multiples apply to the study NPV and add cash, debt and other assets only: the multiple already prices the company’s overheads.' },
     { label: 'Concentrate price', value: 'Pro rata to SC6 by concentrate grade', note: 'SC5.5 earns 5.5/6 of the SC6 price. A study that sells a mix of grades (Ewoyaa) is entered at one grade.' },
     { label: 'Mine plan when not given', value: `Resource × ${t('plan_share_of_resource').median.toFixed(0)}% plan share, plus ${t('dilution_pct').median}% dilution at zero grade`, note: `Medians across ${t('plan_share_of_resource').n} and ${t('dilution_pct').n} studies.` },
@@ -2401,7 +2403,7 @@ function liAssumptions() {
     { label: 'Using an existing plant', value: `${t('existing_plant_capex_ratio').median.toFixed(0)}% of the capex of building your own`, note: 'One case (Manna–Nova against the Manna DFS), and that study also buys the plant at an undisclosed price.' },
     { label: 'Capex phasing', value: '1-year build 100%; 1.5 years 67/33; 2 years 40/60; 2.5 years 40/40/20; 3 years 25/45/30; 4 years 10/17/39/34', note: 'Share of initial capex spent in each calendar year of construction. Production starts when the build ends; a half-year build starts production mid-year.' },
     { label: 'Slow ramp-up', value: '50% of nameplate in year 1, 75% in year 2', note: 'An option; studies enter their own ramp-up.' },
-    { label: 'Fixed costs in ramp-up', value: 'When blank, none: site costs move with the tonnes in ramp-up years', note: 'Enter a share to charge it on the tonnes of the rate the plan then reaches in each ramp-up year: the first years below 95% of that rate, at most three.' },
+    { label: 'Fixed costs in ramp-up', value: 'When blank, none: site costs move with the tonnes in ramp-up years', note: 'Enter a share to charge it on the tonnes short of the plant in a year below 95% of the plant’s rate: the plant capacity you enter in the year-by-year plan or, without one, the rate a deposit still to build ramps up to (its first years below 95% of it, at most three). A mine in production runs at its plan’s own tonnes, so a rise in its plan is an expansion, not a ramp-up.' },
     { label: 'Blank inputs', value: 'The median of the published studies in the Data table', note: 'Recovery and processing cost follow the process route; whole-ore flotation takes the DMS + flotation plants’ figures, since no study in the table uses it (the Kathleen Valley example enters its own). Grey numbers in the inputs are these values.' },
     { label: 'Years until construction', value: 'One year when left blank, in whole years', note: 'Enter your own from the permitting timetable. To start within a year, enter capex by year and set the first production in quarters.' },
     { label: 'Capex by year', value: 'Development, the part of it committed, expansion and sustaining, a row a year from the valuation date', note: 'The Capex risk moves development and expansion but not the committed part; the Funding risk’s financing costs fall on development, committed or not. A sustaining figure replaces the rate per unit in a producing year. Spending before the valuation date is sunk: what is left to deduct for tax goes in Opening tax base, depreciated with new capex.' },
@@ -2544,12 +2546,24 @@ function depositDerived(d, wi = {}) {
     let left = planMt; let y = firstProd; let i = 0;
     while (left > 1e-9 && rows.length < 60) { const f = i < ramp.length ? ramp[i] : 1; const ore = Math.min(left, rate * f); rows.push({ year: y, ore, grade: planGrade, rec: rec0, ug: ugIn, wst: wst0 }); left -= ore; y++; i++; }
   }
-  // Ramp-up: the first years below 95% of the rate the plan ramps up to, at most three and never the last. That rate is the highest
-  // of a year-by-year plan's own first three years (times any rate move), so a plan whose second phase starts in year four still
-  // ramps up to its first; without a plan, the highest of the first four years. rampGap is the tonnes short of that rate, so a fixed
-  // share of site costs (rampFixed) can be charged on them as well: a plant at part load costs much the same to run.
+  // Ramp-up and spare capacity: rampGap is a year's tonnes short of the plant it has, so a fixed share of site costs (rampFixed) can
+  // be charged on them as well: a plant at part load costs much the same to run.
+  // - A deposit still to build ramps up to the rate its plan reaches: the first years below 95% of it, at most three and never the
+  //   last. That rate is the highest of a year-by-year plan's own first three years (times any rate move), so a plan whose second
+  //   phase starts in year four still ramps up to its first; without a plan, the highest of the first four years.
+  // - A mine in production is built: with a plan, its plant in a year is what the plan puts through that year (the full rate after
+  //   the plan's last year), so a rise in its plan is an expansion, not a ramp-up, and only a slower ramp-up leaves it short. A
+  //   reported unit cost, fitted to the first year, then never moves with the plan's later years.
+  // - Plant capacity entered in the plan (Mt a year, times any rate move) is that year's plant at any stage: any year but the last
+  //   below 95% of it is short by the difference, so an expansion's ramp-up costs the same in whichever year it comes.
   const rampTo = hasS ? Math.max(0, ...S.slice(0, 3).map((r) => r.ore)) * sc('rate') : Math.max(0, ...rows.slice(0, 4).map((r) => r.ore));
-  for (let k = 0; k < Math.min(3, rows.length - 1) && rows[k].ore < rampTo * 0.95; k++) rows[k].rampGap = rampTo - rows[k].ore;
+  const plantAt = (k) => (op && hasS ? (k < S.length - 1 ? S[k].ore : nameplate) * sc('rate') : rampTo);
+  for (let k = 0; k < Math.min(3, rows.length - 1) && rows[k].ore < plantAt(k) * 0.95; k++) rows[k].rampGap = plantAt(k) - rows[k].ore;
+  for (let k = 0; k < rows.length - 1; k++) {
+    const cap = hasS && k < S.length && S[k].cap > 0 ? S[k].cap * sc('rate') : null;
+    if (cap != null) rows[k].rampGap = rows[k].ore < cap * 0.95 ? cap - rows[k].ore : 0;
+  }
+  const capIn = hasS && S.some((r) => r.cap > 0);   // plant capacity entered for some year
   // Life-of-mine averages: recovery weighted by metal; underground share, strip ratio and mining cost by tonnes.
   const oreT = sum(rows, (r) => r.ore); const metT = sum(rows, (r) => r.ore * r.grade); const opT = sum(rows, (r) => r.ore * (1 - r.ug));
   const recovery = metT > 0 ? sum(rows, (r) => r.ore * r.grade * r.rec) / metT * 100 : recPct(recIn);
@@ -2575,7 +2589,7 @@ function depositDerived(d, wi = {}) {
   const invDays = (d.invDays != null ? d.invDays : wcDays > 0 ? 30 : 0) * sc('invDays');   // stores and product, days of site costs: the Tongon spreadsheet's 30
   const payDays = (d.payDays != null ? d.payDays : wcDays > 0 ? 45 : 0) * sc('payDays');   // suppliers, days of site costs: its 45
   const rampFixed = Math.max(0, Math.min(100, d.rampFixed || 0)) / 100;
-  const rampYears = rows.filter((r) => r.rampGap > 1e-9).map((r) => ({ year: r.year, share: r.ore / (r.ore + r.rampGap) }));
+  const rampYears = rows.filter((r) => r.rampGap > 1e-9).map((r) => ({ year: r.year, share: r.ore / (r.ore + r.rampGap), plant: r.ore + r.rampGap }));
   const tax = (d.tax != null ? d.tax / 100 : (juris.tax != null ? juris.tax : 0.30)) * sc('tax');
   const holidayYears = d.tax == null ? juris.taxHoliday || 0 : 0;   // a preset's income tax holiday, unless you enter the tax rate
   const miningTaxes = d.miningTax != null ? (d.miningTax > 0 ? [{ name: 'Mining tax on profit (your input)', rate: d.miningTax / 100 * sc('tax') }] : [])
@@ -2599,7 +2613,7 @@ function depositDerived(d, wi = {}) {
   return { commodity: c, fxC, depletion, offtake, offtakeNeedsPrice: d.offtakeShare > 0 && !(d.offtakePrice > 0), route, juris, resMt, resGrade, infMt, planMt, planGrade, inferredShare, taylorLife, rate, life: rate > 0 ? planMt / rate : 0, strip, ug, miningPerTOre, miningOp: mOp, miningUg: mUg,
     mineOp: mOp * ox, mineUg: mUg * ox, hasSched: hasS, schedN: S.length, nameplate, stripIn, recIn, ugIn, flatGrade: flatGrade * gradeF,
     recovery, processing, ga, sustaining, freight, concGrade, payability, moisture, tc, rc, refining, perUnit, closureM, otherPerT, byproduct, logisticsPerT, oreHaulPerT, missingRates, capexTypical, capexM, capexRisky, hasCT, ctN: CT.length, devFixed, expCapex, sustYear, decision, build, firstProd, devCapex, rows, early, royalties, miningTaxes, tax, holidayYears, carry, realisation, corporateM, wcDays,
-    invDays, payDays, rampFixed, rampYears, rampTo, crp: cr ? cr[2] : 0, crpBasis: cr ? cr[1] : 'not in Damodaran’s table', concLom: conc, concPerYear: perYear, missing: [...new Set(missing)],
+    invDays, payDays, rampFixed, rampYears, rampTo, capIn, crp: cr ? cr[2] : 0, crpBasis: cr ? cr[1] : 'not in Damodaran’s table', concLom: conc, concPerYear: perYear, missing: [...new Set(missing)],
     logisticsShare: isLi && priceSC6 > 0 ? (logisticsPerT + freight) / (priceSC6 * concGrade / 6) : NaN };
 }
 // A mine in production can be held to the cash cost it reports per unit sold. The site costs (mining, processing, ore haulage and
@@ -2647,10 +2661,11 @@ function firstProdYears(d, CT = capexTableOf(d)) {
 // When that is: the month it falls in, counted from the valuation date.
 function fpWhen(fp) { const t = new Date(asAtUTC() + Math.round(fp * 365.25) * 86400000); return `${MONTHS[t.getUTCMonth()]} ${t.getUTCFullYear()}`; }
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-// The year-by-year plan: d.sched holds one row per production year, [ore Mt, grade, recovery %, strip ratio, underground share %],
+// The year-by-year plan: d.sched holds one row per production year, [ore Mt, grade, recovery %, strip ratio, underground share %,
+// plant capacity Mt a year],
 // with null for a blank cell (it takes the life-of-mine input). Rows without ore are left out; the rest keep their order.
-const SCHED_COLS = ['ore', 'grade', 'rec', 'strip', 'ug'];
-const SCHED_MAX = { ore: 1e4, grade: 1e4, rec: 100, strip: 1e3, ug: 100 };
+const SCHED_COLS = ['ore', 'grade', 'rec', 'strip', 'ug', 'cap'];
+const SCHED_MAX = { ore: 1e4, grade: 1e4, rec: 100, strip: 1e3, ug: 100, cap: 1e4 };
 function schedOf(d) {
   if (!d || !Array.isArray(d.sched)) return [];
   const num = (v, hi) => (v == null || v === '' || !isFinite(+v) ? null : Math.max(0, Math.min(hi, +v)));
@@ -3495,7 +3510,7 @@ const F = {
   payDays: { label: 'Payables', unit: 'days', type: 'num', help: 'Days of site costs until the mine pays its suppliers. Blank: 45, or 0 when receivables are 0.' },
   mustRun: { label: 'Must run through loss years', type: 'bool', help: 'No (blank): the mine can stop when it loses cash. It closes for good in a year that loses cash if that is worth more than running on, even where a later year would pay again; or, if prices recover, a year whose operating loss would be more than the 40% of site costs a stopped mine still pays is paused, and its ore and scheduled sustaining capex move to the end of the mine life. Yes: the mine runs through losses, as contracts, an offtake or the licence may require, and closes for good only once its margin never recovers on the deck.' },
   restartM: { label: 'Restart cost', unit: 'US$M', type: 'num', show: (d) => !d.mustRun, help: 'Paid in the year a paused mine starts again, or starts at all if its first year is paused: recommissioning, re-hiring and rebuilding stocks. A spell of loss years is paused only if what it saves beyond the fixed costs is more than this. Blank: 0, an assumption. Restarts vary widely: Core Lithium’s 2025 restart study for Finniss puts pre-production capital at A$175–200M (p4), but that includes a new underground mine.' },
-  rampFixed: { label: 'Fixed costs in ramp-up', unit: '%', type: 'num', help: 'The share of site costs that stays the same however much ore goes through. In each ramp-up year (the first years below 95% of the rate the plan then reaches, at most three) it is charged on that rate’s tonnes, and the rest on the tonnes mined. Blank: 0, so every site cost moves with the tonnes. For comparison, the model keeps 40% of site costs through a stoppage.' },
+  rampFixed: { label: 'Fixed costs in ramp-up', unit: '%', type: 'num', help: 'The share of site costs that stays the same however much ore goes through. In a year short of its plant (below 95% of the plant’s rate) it is charged on the plant’s tonnes, and the rest on the tonnes mined. The plant is the capacity you enter in the year-by-year plan; for a year without one, a deposit still to build ramps up to the rate its plan then reaches (the first years below 95% of it, at most three), and a mine in production runs at its plan’s own tonnes, so a rise in its plan is an expansion, not a ramp-up. Blank: 0, so every site cost moves with the tonnes. For comparison, the model keeps 40% of site costs through a stoppage.' },
   asAt: { label: 'Valuation date', type: 'date', help: 'Cash flows are discounted to this date and the model’s years run from it, each labelled by the year it ends in. Blank: 1 January 2027. Each model year takes a deck’s prices for the calendar days it covers, so a later date moves the price into each year; your own deck is already a price a year from this date. A date in 2020–2025 values in that year’s money: a loaded study’s figures and the typical costs are restated to it (A$ costs with Australian CPI, C$ with Canadian CPI, the rest with US CPI), the built-in decks too, and costs and the share price turn into US$ at the rate of the date. The Forecast deck is the Resources and Energy Quarterly in force on the date where the page holds it (June 2023, in force 3 Jul to 2 Oct 2023); any other deck dated after the date knows prices that were not yet public. The Capex and schedule risk counts only the builds whose outcomes were public by the date. Country premiums and tax rates are as at 2026.' },
   decisionYears: { label: 'Years to construction', unit: 'yrs', type: 'num', step: 1, show: (d) => !hasCapexD(d) && !isOpD(d), help: 'Whole years from the valuation date until construction starts. To start within a year, enter capex by year and set the first production in quarters.' },
   buildYears: { label: 'Build time', type: 'sel', opts: OPT.build, num: true, show: (d) => !hasCapexD(d) && !isOpD(d) },
@@ -3678,24 +3693,27 @@ function legsRow(d, D) {
 // The year-by-year plan: one row a year from first production. Blank cells show, in grey, the life-of-mine input they take.
 const hasSchedD = (d) => schedOf(d).length > 0;
 const numCell = (x) => (finNum(x) ? x : '');   // a table box holds a number or nothing
-const SCHED_J = { ore: 0, grade: 1, rec: 2, strip: 3, ug: 4 };
+const SCHED_J = { ore: 0, grade: 1, rec: 2, strip: 3, ug: 4, cap: 5 };
 function schedRow(d, D) {
   const S = Array.isArray(d.sched) ? d.sched : [];
   const gu = CP[comOf(d)].grade; const showStrip = d.method !== 'ug'; const showUg = d.method === 'opug';
+  const showCap = d.rampFixed > 0 || !!D.capIn;   // plant capacity counts only with a fixed share of site costs in ramp-up
   const tip = `<p>The study’s production schedule, a row for each year from first production: ore processed, head grade, recovery, the strip ratio (tonnes of waste mined per tonne of open-pit ore; pre-production stripping belongs in capex)${showUg ? ' and the share of ore mined underground' : ''}. Blank cells take the life-of-mine inputs, shown in grey. Rows without ore are skipped.</p>
-    <p>Each year’s mining cost follows its strip ratio${showUg ? ' and underground share' : ''}; its metal follows its grade and recovery. Mining faster or slower, more tonnes and a slow ramp-up lay the same ore into years again, in the plan’s order.</p>`;
+    <p>Each year’s mining cost follows its strip ratio${showUg ? ' and underground share' : ''}; its metal follows its grade and recovery. Mining faster or slower, more tonnes and a slow ramp-up lay the same ore into years again, in the plan’s order.</p>
+    <p>With <b>Fixed costs in ramp-up</b> (Capital) above 0, a <b>Cap.</b> column takes the plant’s capacity, if you know it. Any year but the last that puts less than 95% of it through is short by the difference, and the fixed share of site costs is charged on the tonnes short as well; the plan’s own tonnes don’t change. Use it for an expansion’s first years or a plant still ramping up. Blank: a deposit still to build ramps up to the rate its plan reaches; a mine in production runs at its plan’s own tonnes, so a rise in its plan is an expansion, not a ramp-up.</p>`;
   const btn = (attr, label) => `<button type="button" class="link-btn" ${attr}="">${label}</button>`;
   const head = `<div class="c-fl">Year-by-year plan${info('i-sched', tip, 'About the year-by-year plan')}</div>`;
   if (!S.length) return `<div class="c-f wide" id="row-SCHED">${head}<p class="small muted">None yet: one grade, recovery and strip ratio for the whole life. Add the study’s schedule so they, and output, change from year to year.</p>
     <p class="c-sched-b">${btn('data-sched-paste', 'Paste from a spreadsheet')}${D.resMt > 0 ? ` · ${btn('data-sched-seed', 'Start from these inputs')}` : ''}</p></div>`;
   const ph = { grade: num1(D.flatGrade, 2), rec: num1(D.recIn, 1), strip: num1(D.stripIn, 1), ug: num1(D.ugIn * 100, 0) };
   const cols = [['ore', 'Ore', 'Mt', 'ore processed, Mt'], ['grade', 'Grade', gu, `head grade, ${gu}`], ['rec', '<abbr title="Recovery">Rec.</abbr>', '%', 'recovery, %'],
-    ...(showStrip ? [['strip', 'Strip', 'w:o', 'strip ratio, tonnes of waste per tonne of open-pit ore']] : []), ...(showUg ? [['ug', '<abbr title="Underground share">UG</abbr>', '%', 'share of ore mined underground, %']] : [])];
+    ...(showStrip ? [['strip', 'Strip', 'w:o', 'strip ratio, tonnes of waste per tonne of open-pit ore']] : []), ...(showUg ? [['ug', '<abbr title="Underground share">UG</abbr>', '%', 'share of ore mined underground, %']] : []),
+    ...(showCap ? [['cap', '<abbr title="Plant capacity">Cap.</abbr>', 'Mtpa', 'plant capacity, Mt a year']] : [])];
   const body = S.map((r, i) => { const row = Array.isArray(r) ? r : [];
-    return `<tr><th scope="row">${i + 1}</th>${cols.map(([k, , , lbl]) => `<td><input id="sch-${i}-${k}" data-sched="${i}.${SCHED_J[k]}" type="number" step="any" min="0" inputmode="decimal" value="${numCell(row[SCHED_J[k]])}"${k === 'ore' ? '' : ` placeholder="${ph[k]}"`} aria-label="Year ${i + 1} ${lbl}"></td>`).join('')}<td><button type="button" class="c-x" data-sched-del="${i}" aria-label="Delete year ${i + 1}">×</button></td></tr>`; }).join('');
-  const foot = `<tr><th scope="row">Life</th><td>${num1(D.planMt, 1)}</td><td>${num1(D.planGrade, 2)}</td><td>${num1(D.recovery, 1)}</td>${showStrip ? `<td>${num1(D.strip, 1)}</td>` : ''}${showUg ? `<td>${num1(D.ug * 100, 0)}</td>` : ''}<td></td></tr>`;
+    return `<tr><th scope="row">${i + 1}</th>${cols.map(([k, , , lbl]) => `<td><input id="sch-${i}-${k}" data-sched="${i}.${SCHED_J[k]}" type="number" step="any" min="0" inputmode="decimal" value="${numCell(row[SCHED_J[k]])}"${k === 'ore' || k === 'cap' ? '' : ` placeholder="${ph[k]}"`} aria-label="Year ${i + 1} ${lbl}"></td>`).join('')}<td><button type="button" class="c-x" data-sched-del="${i}" aria-label="Delete year ${i + 1}">×</button></td></tr>`; }).join('');
+  const foot = `<tr><th scope="row">Life</th><td>${num1(D.planMt, 1)}</td><td>${num1(D.planGrade, 2)}</td><td>${num1(D.recovery, 1)}</td>${showStrip ? `<td>${num1(D.strip, 1)}</td>` : ''}${showUg ? `<td>${num1(D.ug * 100, 0)}</td>` : ''}${showCap ? '<td></td>' : ''}<td></td></tr>`;
   return `<div class="c-f wide" id="row-SCHED">${head}
-    <div class="table-wrap c-sched"><table class="res c-sched-t"><thead><tr><th scope="col">Year</th>${cols.map(([, name, u]) => `<th scope="col">${name} <span class="u">${esc(u)}</span></th>`).join('')}<th scope="col"><span class="sr-only">Delete</span></th></tr></thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>
+    <div class="table-wrap c-sched"><table class="res c-sched-t${showCap ? ' c-sched-cap' : ''}"><thead><tr><th scope="col">Year</th>${cols.map(([, name, u]) => `<th scope="col">${name} <span class="u">${esc(u)}</span></th>`).join('')}<th scope="col"><span class="sr-only">Delete</span></th></tr></thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>
     <p class="c-sched-b">${btn('data-sched-add', 'Add a year')} · ${btn('data-sched-paste', 'Paste from a spreadsheet')} · ${btn('data-sched-clear', 'Clear')}</p></div>`;
 }
 // Your own deck: a price a year from the valuation date, in the commodity's real price. Blank years take the year before, shown in grey.
@@ -4123,6 +4141,7 @@ function parseSchedPaste(txt, opt = {}) {
   const num = (c) => { let t = String(c == null ? '' : c).trim().replace(/[\s,$%]/g, ''); if (/^\(.+\)$/.test(t)) t = `-${t.slice(1, -1)}`; if (t === '' || /^[-–—]+$/.test(t)) return null; const v = Number(t); return isFinite(v) ? v : NaN; };
   const isNum = (c) => { const v = num(c); return v !== null && !Number.isNaN(v); };
   const keyOf = (t) => { t = String(t || '').toLowerCase(); if (!t.trim()) return null;
+    if (/capacity|nameplate/.test(t)) return 'cap';
     if (/total|lom|life of mine|average|avg/.test(t) && !/ore|grade|recov|strip|waste|under/.test(t)) return 'total';
     if (/strip|w\s*:\s*o|waste\s*(to|:|\/)\s*ore/.test(t)) return 'strip';
     if (/waste|overburden/.test(t)) return 'waste';
@@ -4132,7 +4151,7 @@ function parseSchedPaste(txt, opt = {}) {
     if (/\bore\b|feed|mill|process|crush|treat|throughput|tonnage|\bmt\b|\bkt\b/.test(t)) return 'ore';
     if (/^\s*(year|yr|period|fy)\b/.test(t)) return 'year';
     return null; };
-  const unitOf = (t) => { t = String(t || '').toLowerCase(); return /\bkt\b|'000|000s?\s*t|thousand/.test(t) ? 'kt' : /\bmt\b|mtpa|million/.test(t) ? 'Mt' : /\btonnes\b|\btons\b|\(t\)|\bt\b/.test(t) ? 't' : null; };
+  const unitOf = (t) => { t = String(t || '').toLowerCase(); return /\bkt\b|ktpa|'000|000s?\s*t|thousand/.test(t) ? 'kt' : /\bmt\b|mtpa|million/.test(t) ? 'Mt' : /\btonnes\b|\btons\b|\(t\)|\bt\b/.test(t) ? 't' : null; };
   const score = (t) => (/process|mill|feed|crush|treat|plant|throughput/i.test(t) ? 2 : /mined/i.test(t) ? 0 : 1);
   // Lines into a label and values. Tab- or semicolon-separated text keeps its columns; text from a PDF splits at the first number.
   const sep = lines.some((l) => l.includes('\t')) ? '\t' : lines.some((l) => l.includes(';')) ? ';' : null;
@@ -4213,15 +4232,16 @@ function parseSchedPaste(txt, opt = {}) {
     strip = series.waste.vals.map((v, i) => { const u = opt.method === 'ug' ? 1 : opt.method === 'op' ? 0 : ug[i] != null ? ug[i] / 100 : (opt.ugIn || 0); const op = (ore[i] || 0) * fOre * (1 - u); return v == null || !(op > 0) ? null : v * f / op; }); }
   if (opt.method === 'ug') strip = [];
   const grade = pick('grade'); const r6 = (v, dp) => (v == null ? null : +v.toFixed(dp));
+  const cap = pick('cap'); const fCap = fOf('cap');   // plant capacity, in the ore's tonnes a year
   const rows = []; let skipped = 0;
   for (let i = 0; i < n; i++) {
     const o = ore[i] == null ? null : ore[i] * fOre;
     if (!(o > 0)) { if (i < n) skipped++; continue; }
-    rows.push([r6(o, 6), r6(grade[i] ?? null, 4), r6(rec[i] ?? null, 2), r6(strip[i] ?? null, 3), r6(ug[i] ?? null, 1)]);
+    rows.push([r6(o, 6), r6(grade[i] ?? null, 4), r6(rec[i] ?? null, 2), r6(strip[i] ?? null, 3), r6(ug[i] ?? null, 1), ...(cap.length ? [cap[i] == null ? null : r6(cap[i] * fCap, 6)] : [])]);
   }
   if (skipped) res.warn.push(`${skipped} year${skipped > 1 ? 's' : ''} without ore left out.`);
-  const got = [['ore', `ore (${oreUnit}${oreUnit === 'Mt' ? '' : ', converted to Mt'})`], ['grade', 'grade'], ['rec', 'recovery'], ['strip', strip.length && !series.strip ? 'strip ratio, from the waste' : 'strip ratio'], ['ug', 'underground share']]
-    .filter(([k]) => (k === 'ore' ? true : k === 'grade' ? grade.length : k === 'rec' ? rec.length : k === 'strip' ? strip.length : ug.length)).map(([, t]) => t);
+  const got = [['ore', `ore (${oreUnit}${oreUnit === 'Mt' ? '' : ', converted to Mt'})`], ['grade', 'grade'], ['rec', 'recovery'], ['strip', strip.length && !series.strip ? 'strip ratio, from the waste' : 'strip ratio'], ['ug', 'underground share'], ['cap', 'plant capacity']]
+    .filter(([k]) => (k === 'ore' ? true : k === 'grade' ? grade.length : k === 'rec' ? rec.length : k === 'strip' ? strip.length : k === 'cap' ? cap.length : ug.length)).map(([, t]) => t);
   const miss = [['grade', grade.length], ['recovery', rec.length], ...(opt.method === 'ug' ? [] : [['strip ratio', strip.length]]), ...(opt.method === 'opug' ? [['underground share', ug.length]] : [])].filter(([, ok]) => !ok).map(([t]) => t);
   res.rows = rows;
   res.note = `Read ${rows.length} year${rows.length === 1 ? '' : 's'}, ${across ? 'across' : 'down the page'}: ${got.join(', ')}.${miss.length ? ` No ${miss.join(' or ')}: the life-of-mine input${miss.length > 1 ? 's apply' : ' applies'}.` : ''}${unused.length ? ` Not used: ${[...new Set(unused)].slice(0, 4).join('; ')}.` : ''}`;
@@ -4230,9 +4250,9 @@ function parseSchedPaste(txt, opt = {}) {
 let schedPasted = null; let pasteTimer = null;   // the plan read from the paste box, until “Use this plan”
 function openSchedPaste() {
   schedPasted = null;
-  openSheet('Paste the year-by-year plan', `<p class="small">Copy the study’s production schedule from a spreadsheet or a table in its PDF and paste it here. Years can run down the page or across it. Rows or columns named ore, grade, recovery, strip ratio (or waste) and underground are picked up; unnamed columns are read in that order. Start at the first production year.</p>
+  openSheet('Paste the year-by-year plan', `<p class="small">Copy the study’s production schedule from a spreadsheet or a table in its PDF and paste it here. Years can run down the page or across it. Rows or columns named ore, grade, recovery, strip ratio (or waste), underground and capacity are picked up; unnamed columns are read as ore, grade, recovery, strip ratio and underground, in that order. Start at the first production year.</p>
     <label class="c-ff c-ff-wide"><span>Schedule</span><textarea id="sp-text" rows="7" spellcheck="false" placeholder="Ore processed (kt)&#9;453&#9;2,000&#9;2,700&#10;Head grade (% Li2O)&#9;1.43&#9;1.29&#9;1.27&#10;Strip ratio&#9;11.7&#9;7.5&#9;8.0"></textarea></label>
-    <label class="c-ff"><span>Ore and waste tonnes in</span><select id="sp-unit"><option value="auto">Read from the labels or the numbers</option><option value="Mt">Million tonnes</option><option value="kt">Thousand tonnes</option><option value="t">Tonnes</option></select></label>
+    <label class="c-ff"><span>Ore, waste and plant tonnes in</span><select id="sp-unit"><option value="auto">Read from the labels or the numbers</option><option value="Mt">Million tonnes</option><option value="kt">Thousand tonnes</option><option value="t">Tonnes</option></select></label>
     <div id="sp-out" aria-live="polite"></div>
     <div class="c-cf-actions"><button type="button" class="btn c-primary" data-sched-apply="" disabled>Use this plan</button><button type="button" class="btn" data-sched-cancel="">Cancel</button></div>`);
   const t = $('#sp-text'); if (t) t.focus();
@@ -4384,7 +4404,7 @@ function findEntries(d = state.dep) {
   for (const sc of SECTIONS) for (const k of [...sc.keys, ...(sc.more ? sc.more.keys : [])]) {
     const sec = sc.more && sc.more.keys.includes(k) ? `${sc.title} · ${sc.more.title}` : sc.title;
     if (k === 'RESOURCE') { out.push({ label: 'Resource: Measured, Indicated and Inferred', sec, target: 'dep-ind-mt', help: 'tonnes grade' }); continue; }
-    if (k === 'SCHED') { out.push({ label: 'Year-by-year plan', sec, target: 'row-SCHED', help: 'schedule production ore grade recovery' }); continue; }
+    if (k === 'SCHED') { out.push({ label: 'Year-by-year plan', sec, target: 'row-SCHED', help: 'schedule production ore grade recovery plant capacity expansion' }); continue; }
     if (k === 'MYDECK') { out.push({ label: 'Your own price deck', sec, target: 'row-MYDECK', help: 'prices year by year forecast broker consensus' }); continue; }
     if (k === 'LTSOLVE') { if (ltRowShown()) out.push({ label: 'Price you pay: the long-term price it needs', sec, target: 'lts-pay', help: 'long-term price implied solve bid offer market cap share price target' }); continue; }
     if (k === 'CAPEX') { out.push({ label: 'Capex by year', sec, target: 'row-CAPEX', help: 'development committed expansion sustaining schedule phasing spend' }); continue; }
@@ -4494,7 +4514,11 @@ function keysLine(rows, d) {
 // Which years the fixed share is charged in: shown under Fixed costs in ramp-up.
 function rampNote() {
   const D = assetById('custom').derived; const R = D.rampYears || [];
-  return `<p class="small muted c-f-note">${R.length ? `Ramp-up years: ${andList(R.map((x) => `${yearLabel(x.year)} at ${num1(x.share * 100, 0)}%`))} of the ${num1(D.rampTo, 2)} Mt a year the plan then reaches.` : 'This plan runs at its full rate from the first year, so this changes nothing. Choose a slow ramp-up, or enter a plan whose first years ramp up.'}</p>`;
+  const op = isOpD(state.dep); const ruled = !D.capIn && !op;   // a build ramping up to its plan's rate
+  return `<p class="small muted c-f-note">${R.length ? (ruled ? `Ramp-up years: ${andList(R.map((x) => `${yearLabel(x.year)} at ${num1(x.share * 100, 0)}%`))} of the ${num1(D.rampTo, 2)} Mt a year the plan then reaches.`
+    : `Years short of the plant, against the tonnes it could put through: ${andList(R.map((x) => `${yearLabel(x.year)} at ${num1(x.share * 100, 0)}% of ${num1(x.plant, 2)} Mt`))}.`)
+    : op ? 'A mine in production is built: it runs at its plan’s own tonnes, and a rise in its plan is an expansion, so no year is short of its plant. Choose a slow ramp-up, or enter the plant capacity in the year-by-year plan for a year that runs below it.'
+    : 'This plan runs at its full rate from the first year, so this changes nothing. Choose a slow ramp-up, enter a plan whose first years ramp up, or enter the plant capacity in the year-by-year plan.'}</p>`;
 }
 function onDepInput(t) {
   const path = t.dataset.dep; const ty = t.dataset.type; const raw = t.value;
@@ -6290,7 +6314,7 @@ function inputsUsed(a) {
     ['Jurisdiction', D.juris.label || D.juris.country, ''], ['Mining method', pick(OPT.method, d.method), ''], ['Process route', pick(OPT.route, d.route), ''],
     ['Commodity', CP[D.commodity].name, ''], ...deckUsed(D.commodity),
     ['Resource', D.resMt.toFixed(2), 'Mt'], ['Resource grade', D.resGrade.toFixed(3), pdfText(CP[D.commodity].grade)], ['Inferred share of the plan', (D.inferredShare * 100).toFixed(1), '%'],
-    ...(D.hasSched ? [['Year-by-year plan', D.schedN, 'years entered: ore, grade, recovery, strip ratio and underground share by year (see the cash-flow lines)']] : []),
+    ...(D.hasSched ? [['Year-by-year plan', D.schedN, `years entered: ore, grade, recovery, strip ratio${D.capIn ? ', underground share and plant capacity' : ' and underground share'} by year (see the cash-flow lines)`]] : []),
     ['Plan tonnes', D.planMt.toFixed(2), 'Mt'], ['Plan grade', D.planGrade.toFixed(3), pdfText(CP[D.commodity].grade)],
     ...(D.early.on ? [['Early grade', D.early.grade.toFixed(3), pdfText(CP[D.commodity].grade)], ['Years at early grade', D.early.years, 'years'], ['Grade after', D.early.later.toFixed(3), pdfText(CP[D.commodity].grade)]] : []), ['Ore per year', D.rate.toFixed(3), 'Mtpa'], ['Strip ratio', D.strip.toFixed(2), 'waste : ore'],
     ['Mining cost', D.miningPerTOre.toFixed(2), 'US$/t ore'], ['Recovery', D.recovery.toFixed(1), '%'], ...(D.commodity === 'gold' ? [['Payability', (D.payability * 100).toFixed(2), '%'], ['Refining, transport and selling', D.refining.toFixed(2), 'US$/oz']] : D.commodity === 'copper' ? [['Concentrate grade', D.concGrade, '% Cu'], ['Payability', (D.payability * 100).toFixed(2), '%'], ['Moisture', (D.moisture * 100).toFixed(1), '%'], ['Treatment charge', D.tc.toFixed(1), 'US$/dmt'], ['Refining charge', D.rc.toFixed(3), 'US$/lb']] : [['Concentrate grade', D.concGrade, '% Li2O']]),
@@ -6300,7 +6324,7 @@ function inputsUsed(a) {
     ['Income tax', (D.tax * 100).toFixed(1), '%'], ['Opening tax losses', (d.openingLosses || 0).toFixed(1), 'US$M'], ...(D.holidayYears ? [['Income tax holiday', D.holidayYears, 'years from first production']] : []), ...D.miningTaxes.map(miningTaxRow), ['State free carry', (D.carry * 100).toFixed(1), '%'], ['Initial capex', D.capexM.toFixed(1), 'US$M, 100%'],
     ['Sustaining capex', D.sustaining.toFixed(2), UNIT_SOLD[D.commodity]], ['Closure', D.closureM.toFixed(1), 'US$M'], ['Head office', D.corporateM.toFixed(1), 'US$M a year, in the bridge to equity value'],
     ['Receivables', D.wcDays.toFixed(0), 'days of revenue'], ['Inventory', D.invDays.toFixed(0), 'days of site costs'], ['Payables', D.payDays.toFixed(0), 'days of site costs'],
-    ...(D.rampFixed > 0 ? [['Fixed costs in ramp-up', `${num1(D.rampFixed * 100, 0)}%`, `of site costs, charged at ${num1(D.rampTo, 2)} Mt a year in ${D.rampYears.length} ramp-up year${D.rampYears.length === 1 ? '' : 's'}`]] : []), ...(D.hasCT ? [...capexTableOf(state.dep).flatMap((r, i) => [['dev', 'development'], ['com', 'of it committed'], ['exp', 'expansion'], ['sus', 'sustaining']].filter(([k]) => r[k] != null).map(([k, t]) => [`Capex ${yearLabel(MODEL.firstYear + i)}, ${t}`, r[k], 'US$M, 100%'])),
+    ...(D.rampFixed > 0 ? [['Fixed costs in ramp-up', `${num1(D.rampFixed * 100, 0)}%`, `of site costs, charged on the tonnes short of the plant in ${D.rampYears.length} year${D.rampYears.length === 1 ? '' : 's'}`]] : []), ...(D.hasCT ? [...capexTableOf(state.dep).flatMap((r, i) => [['dev', 'development'], ['com', 'of it committed'], ['exp', 'expansion'], ['sus', 'sustaining']].filter(([k]) => r[k] != null).map(([k, t]) => [`Capex ${yearLabel(MODEL.firstYear + i)}, ${t}`, r[k], 'US$M, 100%'])),
       ['First production', D.decision + D.build, `years from the valuation date (${fpWhen(D.decision + D.build)})`]]
       : [['Construction starts', yearLabel(MODEL.firstYear + D.decision), 'year'], ['Build time', D.build, 'years'], ['First production', yearLabel(D.firstProd), 'year']]),
     ['Opening tax base', (d.taxBaseM || 0).toFixed(1), 'US$M'], ['Ownership', (d.ownership * 100).toFixed(1), '%'],
@@ -8673,6 +8697,37 @@ function runChecks() {
       const Dp = depositDerived(ph); const gaps = ramps.map((r) => sum(depositDerived({ ...ph, ramp: r }).rows, (y) => y.rampGap || 0));
       add('A plan whose second phase starts in year four ramps up to its first: none short at the plan’s own pace; each year slower leaves 1.5 Mt more short', within(Dp.rampTo, 3, 1e-9) && gaps.every((g, i) => within(g, 1.5 * i, 1e-9)),
         `3 Mt a year for three years, then 4 Mt: ramps up to ${num1(Dp.rampTo, 2)} Mt a year; tonnes short ${gaps.map((g) => `${num1(g, 2)} Mt`).join(', ')} at the plan’s pace and one, two and three years slower`); } }
+  // A mine in production held to its reported unit cost: the multiplier is fitted to its first year, so a plan that differs only
+  // after that year keeps it and the years that match cost the same; a rise in its plan is an expansion, not a ramp-up of the plant
+  // it has. Plant capacity entered is that year's plant at any stage: an expansion's first year is short of it wherever it comes.
+  { const kv = EXAMPLES.find((x) => x.id === 'ex-kathleen'); const kvA = assetById('ex-kathleen');
+    if (kv && kvA) {
+      const row = (t, c) => [t, 1.3, 78, null, 100, c ?? null];
+      const plan = (head, caps = []) => [...head, ...Array(15).fill(4.2)].map((t, i) => row(t, caps[i]));
+      const base = { ...toMyDeposit(kv, 'Producer'), stage: 'operating', rampFixed: 30, capexSched: null, firstProdIn: null, decisionYears: 0, ramp: 'study' };
+      const hE = [2.7, 3.4, 4.0]; const hD = [2.7, 2.8, 2.8, 3.4, 4.0];
+      const g = depositAsset({ ...base, sched: plan(hE), unitCostRep: 1 }, 'chk-uc').resolved.calibration; const U = Math.round(g.gross0 * 1.5 / costFxOf(base) * 100) / 100;
+      const ctl = { ...ctlFor(kvA), enabled: new Set() };   // the lithium deck and rate, whatever project is open
+      const go = (d) => { const a = depositAsset({ ...base, ...d, unitCostRep: U }, 'chk-pf'); const r = runModel(a, ctl); const fit = a.resolved.calibration;
+        return { k: fit && fit.ok ? fit.k : NaN, R: a.derived.rampYears, at: (y) => r.years.find((q) => q.year === y && !q.release) || { site: 0, ore: 0 } }; };
+      const E = go({ sched: plan(hE) }); const Dd = go({ sched: plan(hD) }); const Ec = go({ sched: plan(hE, [2.8, 4, 4]) }); const Dc = go({ sched: plan(hD, [2.8, 2.8, 2.8, 4, 4]) });
+      const Sl = go({ sched: plan(hE), ramp: 'slow' });
+      const y1 = MODEL.firstYear; const yM = y1 + 5;   // by then both plans put 4.2 Mt a year through
+      const charge = (X, Xc, y) => [Xc.at(y).site - X.at(y).site, X.at(y).site / X.at(y).ore * 0.6 * 0.3];   // 0.6 Mt short of a 4 Mt plant, 30% fixed
+      const cE = charge(E, Ec, y1 + 1); const cD = charge(Dd, Dc, y1 + 3);
+      const one = (X, y) => X.R.length === 1 && X.R[0].year === y && within(X.R[0].plant, 4, 1e-9);
+      add('A mine in production held to its reported unit cost: a plan that differs only after the first year keeps the multiplier, and a rise in its plan is an expansion, not a ramp-up; plant capacity entered charges an expansion’s first year wherever it comes',
+        E.k > 0 && within(E.k, Dd.k, 1e-9) && !E.R.length && !Dd.R.length && within(E.at(yM).site, Dd.at(yM).site, 1)
+          && within(Ec.k, E.k, 1e-9) && within(Dc.k, E.k, 1e-9) && one(Ec, y1 + 1) && one(Dc, y1 + 3) && cE[0] > 0 && within(cE[0], cE[1], 1) && within(cD[0], cD[1], 1)
+          && Sl.R.length === 2 && within(Sl.R[0].plant, 2.7, 1e-9) && within(Sl.R[1].plant, 3.4, 1e-9),
+        `expanding at once and two years later both fit ×${num1(E.k, 3)} and cost ${money(E.at(yM).site)} and ${money(Dd.at(yM).site)} in ${yearLabel(yM)}, with no year short; with the plant entered (2.8 Mt a year, then 4), ${yearLabel(y1 + 1)} and ${yearLabel(y1 + 3)} are each 0.6 Mt short, +${money(cE[0])} and +${money(cD[0])}; a slow ramp-up leaves ${andList(Sl.R.map((x) => `${yearLabel(x.year)} at ${num1(x.share * 100, 0)}% of ${num1(x.plant, 1)} Mt`))}`);
+      // At any stage, a year with plant capacity entered is short of it, the last year excepted; a year left blank keeps the rule.
+      const ph = { ...toMyDeposit(kv, 'Phased plan'), sched: [3, 3, 3, ...Array(15).fill(4)].map((t, i) => row(t, i === 0 ? 3.1 : i === 3 ? 4.5 : i === 17 ? 6 : null)), capexSched: null, firstProdIn: null, decisionYears: 0, buildYears: 2, ramp: 'study' };
+      const Dp = depositDerived(ph); const Rp = Dp.rampYears;
+      add('Plant capacity entered in the plan is that year’s plant at any stage: a year below 95% of it is short by the difference, the last year left out',
+        Dp.capIn && Rp.length === 1 && Rp[0].year === Dp.firstProd + 3 && within(Rp[0].plant, 4.5, 1e-9) && within(Rp[0].share, 4 / 4.5, 1e-9),
+        `a build at 3 Mt a year, then 4: 3.1 Mt a year entered in year one leaves it at 97%, not short; 4.5 in year four leaves ${Rp.length ? `${yearLabel(Rp[0].year)} at ${num1(Rp[0].share * 100, 0)}%, ${num1(Rp[0].plant - 4, 2)} Mt short` : 'no year short'}; 6 in the last year is left out`);
+    } }
   group = 'Comparables at a valuation date';
   // Only comparables public by the date count, even ticked by hand; a deal normalised to a later price counts at the price paid.
   { const at = '2023-09-29'; const keepAt = state.dep.asAt; const keepPick = JSON.parse(JSON.stringify(state.comps.pick));
