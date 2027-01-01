@@ -3,7 +3,7 @@
 //   node tools/build-studies.js          rebuild the index after adding or editing a study file
 //   node tools/build-studies.js --check  exit 1 if the index is out of date (a file edited without a rebuild)
 // The page checks every study again when it loads them, field by field; a study it turns away is listed in its
-// Studies panel with the reason, and the checks (node tools/run-checks.js) fail until it is fixed.
+// start screen with the reason, and the checks (node tools/run-checks.js) fail until it is fixed.
 'use strict';
 const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
 
