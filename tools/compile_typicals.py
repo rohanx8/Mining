@@ -1,6 +1,8 @@
 """Compile lithium (spodumene) typical values from the study extractions in data/studies.
 Every number below is copied from a study JSON (with its page) or derived from them with the working shown.
-FX: each study's own assumption (US$ per local unit). Run: python3 -I tools/compile_typicals.py"""
+FX: each study's own assumption (US$ per local unit). It is the working behind the lithium rows of the Typical values sheet of
+reference/reference-data.xlsx: the page reads the workbook, so a change here has to be made there too.
+Run: python3 -I tools/compile_typicals.py"""
 import json, statistics as st
 FX = {"S02": 1.0, "S03": 1.0, "S05": 0.76, "S06": 0.70, "S06b": 0.70, "S07": 1.0, "S11": 0.67, "S11n": 0.69}
 NAME = {"S02": "Ewoyaa DFS 2023 (Ghana)", "S03": "Bougouni FS 2020 (Mali)", "S05": "Shaakichiuwaanaan PEA 2024 (Quebec)",

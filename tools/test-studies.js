@@ -10,14 +10,11 @@ const ROOT = path.resolve(__dirname, '..');
 let fails = 0;
 const ok = (name, cond, detail = '') => { if (!cond) fails++; console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${detail ? `  ->  ${detail}` : ''}`); };
 
-// A copy of the page, its reference data and its studies to damage: index.html, reference/ and studies/ only.
+// A copy of the page, its reference workbook, its studies and its test mines to damage.
 function copySite(edit) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mvt-studies-'));
   fs.copyFileSync(path.join(ROOT, 'index.html'), path.join(dir, 'index.html'));
-  for (const sub of ['reference', 'studies']) {
-    fs.mkdirSync(path.join(dir, sub));
-    for (const f of fs.readdirSync(path.join(ROOT, sub))) fs.copyFileSync(path.join(ROOT, sub, f), path.join(dir, sub, f));
-  }
+  for (const sub of ['reference', 'studies', 'checks']) fs.cpSync(path.join(ROOT, sub), path.join(dir, sub), { recursive: true });
   if (edit) edit(dir);
   return dir;
 }
@@ -142,17 +139,17 @@ function copySite(edit) {
   {
     const { p, ctx } = await page(url, { noWait: true, route: ['**/studies/index.json', async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); }] });
     await p.waitForTimeout(400);
-    const during = await p.evaluate(() => ({ inert: document.getElementById('main').inert && document.getElementById('topbar').inert, text: document.getElementById('inputs').textContent, status: STUDY_DB.status }));
+    const during = await p.evaluate(() => ({ inert: document.getElementById('main').inert && document.getElementById('topbar').inert, text: document.getElementById('boot').innerText, status: STUDY_DB.status }));
     await p.evaluate(() => BOOT);
-    const after = await p.evaluate(() => ({ inert: document.getElementById('main').inert || document.getElementById('topbar').inert, status: STUDY_DB.status }));
-    ok('While the studies are read the page says so and takes no presses; then it opens', during.inert && /Reading the reference data and the studies/.test(during.text) && during.status === 'loading' && !after.inert && after.status === 'ok');
+    const after = await p.evaluate(() => ({ inert: document.getElementById('main').inert || document.getElementById('topbar').inert, status: STUDY_DB.status, said: document.getElementById('boot').getClientRects().length }));
+    ok('While the studies are read the page says so and takes no presses; then it opens', during.inert && /Reading the reference data and the studies/.test(during.text) && during.status === 'loading' && !after.inert && !after.said && after.status === 'ok');
     await ctx.close();
   }
 
-  // 6. Opened as a file, the page says why it cannot read the files beside it: the reference data, read first, and so the studies.
+  // 6. Opened as a file, the page says why it cannot read the files beside it: the reference workbook, read first, and so the studies.
   {
     const ctx = await browser.newContext(); const p = await ctx.newPage(); await p.goto(`file://${path.join(ROOT, 'index.html')}`); await p.evaluate(() => BOOT);
-    const r = await p.evaluate(() => ({ status: REF.status, err: REF.error, title: (document.getElementById('rf-title') || {}).textContent, text: document.getElementById('main').textContent }));
+    const r = await p.evaluate(() => ({ status: REF.status, err: (REF.pubBad || [])[0], title: (document.getElementById('rf-title') || {}).textContent, text: document.getElementById('main').textContent }));
     ok('Opened as a file, the page says a browser will not let it read the files beside it', r.status === 'failed' && /opened as a file/.test(r.err) && /cannot value anything/.test(r.title || '') && /web server/.test(r.text), r.err);
     await ctx.close();
   }

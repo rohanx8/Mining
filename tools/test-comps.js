@@ -4,7 +4,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
-const { serve } = require('./serve');   // the page reads its studies from studies/ beside it, so it is served over http
+const { serve } = require('./serve');   // the page reads its workbook and studies from the folders beside it, so it is served over http
 let URL = '';
 let fails = 0;
 const ok = (name, cond, detail = '') => { if (!cond) fails++; console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ->  ' + detail : ''}`); };

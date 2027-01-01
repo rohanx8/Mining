@@ -1,6 +1,6 @@
 // Headless run of the in-app checks. Usage: node tools/run-checks.js [viewportWidth]
 // Requires Playwright with Chromium available (require('playwright')). The page is served over http (tools/serve.js),
-// since it reads its studies from studies/ beside it.
+// since it reads its reference workbook from reference/ and its studies from studies/ beside it.
 const path = require('path');
 const { chromium } = require('playwright');
 const { serve } = require('./serve');

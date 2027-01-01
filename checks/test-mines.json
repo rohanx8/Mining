@@ -1,7 +1,6 @@
 {
-  "format": "mine-reference-file",
+  "format": "mine-test-mines",
   "formatVersion": 1,
-  "id": "test-mines",
   "about": "Two operating gold mines, kept as test cases for the engine: Run checks values them and reconciles Tongon to its spreadsheet (Tongon_Mining_Model.xlsx) and Tropicana to its 2026 guidance. Both are dated by their sources, 1 January 2026. Their sources and assumptions are listed in the README. dialDefaults are each risk's starting level; a producer's Funding risk starts at Low. tongonReference holds the spreadsheet's outputs (Sensitivity Engine sheet, Spot deck, 5% real).",
   "mines": [
     {

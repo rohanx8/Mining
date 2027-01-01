@@ -3,7 +3,9 @@ per unit of resource. Read from data/research (web-search results, November 2026
 the search returned, not a page read), from data/research/filings (facts read from the deal documents and company
 filings, each with its page), from data/research/comps_web_dec2026.json (twelve rows and one replacement from company
 releases, filings and press coverage, December 2026, each with its sources) and, for the Alta Copper and SolGold deals,
-from *What Drives Mining Project Value* (Ren and Patel, Nov 2026). Writes data/comps.json. Run: python3 -I tools/compile_comps.py
+from *What Drives Mining Project Value* (Ren and Patel, Nov 2026). Writes data/comps.json, the working behind
+the Comparables sheet of reference/reference-data.xlsx. The page reads the workbook, not this file: a change here has to be made
+there too. Run: python3 -I tools/compile_comps.py
 
 Definitions, as in the research files:
   EV  = market cap - cash + debt, in US$ at the FX the research used

@@ -1,9 +1,9 @@
-// A small read-only web server for the tests: the page reads its studies from studies/ beside it, which a browser will not
-// do for a page opened as a file. Usage: node tools/serve.js [folder] [port] (default: this repository, a free port).
+// A small read-only web server for the tests: the page reads its studies from studies/ and its reference workbook from reference/
+// beside it, which a browser will not do for a page opened as a file. Usage: node tools/serve.js [folder] [port] (default: this repository, a free port).
 // In a test: const { serve } = require('./serve'); const srv = await serve(folder); ... page.goto(srv.url + 'index.html') ... await srv.close();
 'use strict';
 const http = require('http'); const fs = require('fs'); const path = require('path');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.md': 'text/plain; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.md': 'text/plain; charset=utf-8', '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
 function serve(root, port = 0) {
   const base = path.resolve(root);
   const server = http.createServer((req, res) => {

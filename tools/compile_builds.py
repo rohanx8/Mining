@@ -1,6 +1,7 @@
 """Compile the build outcomes: final or latest capex against the estimate at the decision to build, and first production
 against plan, from the page-cited records in data/research/build_outcomes/ (one object per mine; figures, documents, pages
-and quotes as extracted from the data pack's announcements). Writes data/build_outcomes.json and the builds and docs of reference/builds.json.
+and quotes as extracted from the data pack's announcements). Writes data/build_outcomes.json, the working behind the Build outcomes
+sheet of reference/reference-data.xlsx. The page reads the workbook, not this file: a change here has to be made there too.
 
 Which figures are compared is a choice, made here once per mine and stated in its flags: the estimate is the one at the
 decision to build (FID) where the documents give it, else the study's; the outcome is the final cost, or the latest
@@ -128,17 +129,6 @@ summary = {'n_ratio': len(R), 'ratio_q1': round(q(R, 0.25), 4), 'ratio_median': 
 out = {'about': __doc__.split('Usage:')[0].strip(), 'documents': 'data pack section A (Outcome_O01a ... O11b1); see manifest notes in the README', 'summary': summary, 'builds': rows}
 json.dump(out, open(os.path.join(ROOT, 'data', 'build_outcomes.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 
-# The app's copy: what the page draws, with the citations (no quotes: they stay in data/research/).
-keep = ['id', 'mine', 'name', 'company', 'commodity', 'country', 'ccy', 'est', 'estStage', 'estDate', 'estSrc', 'study', 'final', 'finalLow', 'finalHigh', 'finalStatus',
-        'finalDate', 'finalSrc', 'ratio', 'planned', 'plannedSrc', 'actual', 'actualSrc', 'slipBasis', 'slip', 'flags', 'finalKnown', 'slipKnown']
-docs = {d['id']: {'t': d['title'], 'd': d['date'], 'u': d['url']} for d in json.load(open(os.path.join(ROOT, 'data', 'research', 'build_outcomes', 'documents.json'), encoding='utf-8'))}
-used = {s['doc'] for b in rows for s in [b['estSrc'], b['finalSrc'], b['plannedSrc'], b['actualSrc'], (b['study'] or {}).get('src')] if s and s.get('doc')}
-missing_docs = sorted(used - set(docs))
-if missing_docs:
-    raise SystemExit(f'documents cited but not listed: {missing_docs}')
-P = os.path.join(ROOT, 'reference', 'builds.json'); ref = json.load(open(P, encoding='utf-8'))
-ref['builds'] = [{k: b[k] for k in keep} for b in rows]; ref['docs'] = {k: docs[k] for k in sorted(used)}
-open(P, 'w', encoding='utf-8').write(json.dumps(ref, ensure_ascii=False, indent=1) + '\n')   # then: node tools/build-reference.js
 print(json.dumps(summary, indent=1))
 for b in rows:
     print(f"{b['id']} {b['mine']:18s} {b['ccy'] or '':4s} est {b['est']} ({b['estStage']}) final {b['final']} ratio {b['ratio']} known {b['finalKnown']} slip {b['slip']} ({b['slipBasis']}) known {b['slipKnown']}")

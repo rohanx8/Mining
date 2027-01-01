@@ -8,7 +8,9 @@ study's own 1.35 per US$ (p600); the other A$ and C$ figures came without the st
 dated 2025 or earlier are brought to November 2026 prices with US CPI-U, as the lithium values are.
 Scale-sensitive copper costs (processing, site G&A, closure) are left out: the two page-cited studies sit at opposite ends
 (Cascabel, a 24 Mtpa block cave, processes at US$7.40/t; Copperwood, a 2.5 Mtpa room-and-pillar mine, at US$14.63/t), so
-a median of the two would misstate both. Run: python3 -I tools/compile_typicals_au_cu.py"""
+a median of the two would misstate both. It is the working behind the gold and copper rows of the Typical values sheet of
+reference/reference-data.xlsx: the page reads the workbook, so a change here has to be made there too.
+Run: python3 -I tools/compile_typicals_au_cu.py"""
 import json, statistics as st
 
 CPI = {2020: 258.811, 2021: 270.970, 2022: 292.655, 2023: 304.702, 2024: 313.689, 2025: 321.943}   # see tools/compile_typicals.py
