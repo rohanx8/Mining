@@ -1,7 +1,7 @@
 {
   "format": "mine-studies",
   "formatVersion": 1,
-  "version": 1,
+  "version": 2,
   "updated": "2027-01-01",
   "default": "ex-manna",
   "studies": [
@@ -13,6 +13,12 @@
     {"id":"ex-bankan","file":"ex-bankan.json","sha256":"13a1d2f56558789411b675ddc9a0ee5c76cc6f03299b67a0242465ff7deb4d37"},
     {"id":"ex-cariboo","file":"ex-cariboo.json","sha256":"eb15324915e83396e34986a06399cbc080c21d2ec49700b5f6a62d345c7036d0"},
     {"id":"ex-cascabel","file":"ex-cascabel.json","sha256":"dd082b1924283c02b58505a83b4e4566927d1df3bd604a2a0e9f30cf2b9c61bb"},
-    {"id":"ex-copperwood","file":"ex-copperwood.json","sha256":"c550b785f1612b98c2aa38541d55a52257cb6c759ba85ddb3159b7b3331e5d56"}
+    {"id":"ex-copperwood","file":"ex-copperwood.json","sha256":"c550b785f1612b98c2aa38541d55a52257cb6c759ba85ddb3159b7b3331e5d56"},
+    {"id":"ex-altura","file":"ex-altura.json","sha256":"f2ee05a83c15f75bd8dff9f21f81f93b06e504237502b517494c270438932c1a"},
+    {"id":"ex-bellevue","file":"ex-bellevue.json","sha256":"b95c274a0e536885d70d1fad344778b3016f9eca08bb11c4df197b8fa62a671c"},
+    {"id":"ex-cote","file":"ex-cote.json","sha256":"a91859d2b54d952321ef19ba681aee8409bcea99addbf2cad621da4515ac74dd"},
+    {"id":"ex-motheo","file":"ex-motheo.json","sha256":"67d077f2aaab1d6f31ebb62b1c01816984f32d30627c99c1c6474ecae07215f4"},
+    {"id":"ex-pilgangoora","file":"ex-pilgangoora.json","sha256":"d8d3de14bece0b53f57489d7e5920f4b8389b8f5df98f4d385b65f0cc7346411"},
+    {"id":"ex-yaoure","file":"ex-yaoure.json","sha256":"f21c0c5557c3d8a0b2e19ce063b33616d36a2481ef6022f89c41601641fc38c3"}
   ]
 }

@@ -1,0 +1,568 @@
+{
+ "id": "S13",
+ "project": "Pilgangoora Lithium-Tantalum Project (Pilbara Minerals), Pilbara, Western Australia",
+ "company": "Pilbara Minerals Limited (100%)",
+ "study": "Definitive Feasibility Study for 2 Mt a year, announced on 20 September 2016",
+ "source": "https://announcements.asx.com.au/asxpdf/20160920/pdf/43b9hfcnxw18g6.pdf",
+ "effective_date": "2016-09-20; reserve of August 2016",
+ "currency": "AUD",
+ "basis": "100% project basis; post-tax, real A$ at US$0.75 per A$; 10% discount rate. Not the 4 Mt a year expansion published the same day, nor the investment decision of June 2017. Pages are those of the PDF.",
+ "resource": {
+  "measured_mt": {
+   "v": 18.0,
+   "unit": "Mt",
+   "page": 27,
+   "quote": "Measured 18.0 1.36 150 245,000 5.9"
+  },
+  "measured_pct": {
+   "v": 1.36,
+   "unit": "% Li2O",
+   "page": 27,
+   "quote": "Measured 18.0 1.36 150 245,000 5.9"
+  },
+  "indicated_mt": {
+   "v": 65.6,
+   "unit": "Mt",
+   "page": 27,
+   "quote": "Indicated 65.6 1.24 131 812,000 19.0"
+  },
+  "indicated_pct": {
+   "v": 1.24,
+   "unit": "% Li2O",
+   "page": 27,
+   "quote": "Indicated 65.6 1.24 131 812,000 19.0"
+  },
+  "inferred_mt": {
+   "v": 45.0,
+   "unit": "Mt",
+   "page": 27,
+   "quote": "Inferred 45.0 1.15 144 515,000 14.2"
+  },
+  "inferred_pct": {
+   "v": 1.15,
+   "unit": "% Li2O",
+   "page": 27,
+   "quote": "Inferred 45.0 1.15 144 515,000 14.2"
+  },
+  "total_mt": {
+   "v": 128.6,
+   "unit": "Mt",
+   "page": 27,
+   "quote": "TOTAL 128.6 1.22 138 1,572,000 39.2"
+  }
+ },
+ "reserve": {
+  "proven_mt": {
+   "v": 17.5,
+   "unit": "Mt",
+   "page": 5,
+   "quote": "Proved 17.5 1.31 143 0.94 230,000 5.55"
+  },
+  "proven_pct": {
+   "v": 1.31,
+   "unit": "% Li2O",
+   "page": 5,
+   "quote": "Proved 17.5 1.31 143 0.94 230,000 5.55"
+  },
+  "probable_mt": {
+   "v": 52.3,
+   "unit": "Mt",
+   "page": 5,
+   "quote": "Probable 52.3 1.25 128 1.07 653,000 14.8"
+  },
+  "probable_pct": {
+   "v": 1.25,
+   "unit": "% Li2O",
+   "page": 5,
+   "quote": "Probable 52.3 1.25 128 1.07 653,000 14.8"
+  },
+  "total_mt": {
+   "v": 69.8,
+   "unit": "Mt",
+   "page": 5,
+   "quote": "TOTAL 69.8 1.26 132 1.04 883,000 20.3"
+  },
+  "total_pct": {
+   "v": 1.26,
+   "unit": "% Li2O",
+   "page": 5,
+   "quote": "TOTAL 69.8 1.26 132 1.04 883,000 20.3"
+  },
+  "ta2o5_ppm": {
+   "v": 132,
+   "unit": "ppm Ta2O5",
+   "page": 5,
+   "quote": "TOTAL 69.8 1.26 132 1.04 883,000 20.3"
+  }
+ },
+ "plan": {
+  "ore_processed_mt": {
+   "v": 69.8,
+   "unit": "Mt",
+   "page": 11,
+   "quote": "LOM Ore Mined Mt 69.8"
+  },
+  "waste_mt": {
+   "v": 284.3,
+   "unit": "Mt",
+   "page": 11,
+   "quote": "LOM Waste Mined Mt 284.3"
+  },
+  "strip_ratio": {
+   "v": 4.07,
+   "unit": "waste:ore (t/t)",
+   "page": 11,
+   "quote": "LOM Strip Ratio (waste:ore) 4.07"
+  },
+  "grade_processed_pct": {
+   "v": 1.26,
+   "unit": "% Li2O",
+   "page": 11,
+   "quote": "Average Lithium Head Grade % 1.26"
+  },
+  "concentrate_ktpa": {
+   "v": 314,
+   "unit": "kt/yr at 6% Li2O",
+   "page": 11,
+   "quote": "Average Spodumene Concentrate Production ktpa 314"
+  },
+  "concentrate_lom_mt": {
+   "v": 11.4,
+   "unit": "Mt at 6% Li2O",
+   "page": 11,
+   "quote": "Average Lithium Recovery % 77.5",
+   "derived": "69.8 Mt at 1.26% and 77.5% recovery / 6%"
+  },
+  "tantalite_klb_pa": {
+   "v": 321,
+   "unit": "klb/yr",
+   "page": 11,
+   "quote": "Average Tantalite Production k lbs pa 321"
+  },
+  "mine_life_years": {
+   "v": 36,
+   "unit": "years",
+   "page": 11,
+   "quote": "Life of Mine (LOM) Years 36"
+  },
+  "inferred_share_pct": {
+   "v": 0,
+   "unit": "%",
+   "page": 5,
+   "quote": "only JORC Mineral Resources in the Measured and Indicated categories.",
+   "derived": "the plan is the Proved and Probable reserve"
+  },
+  "mining_method": {
+   "v": "open pit, trucks and excavators",
+   "unit": "",
+   "page": 5,
+   "quote": "The mining method is based on conventional open pit mining, and was evaluated for truck and hydraulic"
+  }
+ },
+ "plant": {
+  "throughput_mtpa": {
+   "v": 2.0,
+   "unit": "Mt/yr",
+   "page": 11,
+   "quote": "Plant Feed Rate Mtpa 2.0"
+  },
+  "recovery_pct": {
+   "v": 77.5,
+   "unit": "%",
+   "page": 11,
+   "quote": "Average Lithium Recovery % 77.5"
+  },
+  "flotation_recovery_eastern_pct": {
+   "v": 70.0,
+   "unit": "%",
+   "page": 8,
+   "quote": "Eastern 70.0 6.0"
+  },
+  "flotation_recovery_western_pct": {
+   "v": 73.3,
+   "unit": "%",
+   "page": 8,
+   "quote": "Western 73.3 5.5"
+  },
+  "flotation_recovery_central_pct": {
+   "v": 71.6,
+   "unit": "%",
+   "page": 8,
+   "quote": "Central 71.6 6.0"
+  },
+  "process_route": {
+   "v": "crushing, dense media separation, gravity, grinding, flotation and magnetic separation",
+   "unit": "",
+   "page": 7,
+   "quote": "The concentrator has six key areas including; crushing, feed preparation, dense media separation, gravity"
+  },
+  "testwork": {
+   "v": "about 150 batch flotation tests; bulk pilot samples still to come",
+   "unit": "",
+   "page": 8,
+   "quote": "Some 150 batch flotation tests have been conducted to date under various conditions. The flotation"
+  },
+  "pilot_samples": {
+   "v": "not yet available",
+   "unit": "",
+   "page": 14,
+   "quote": "interest to enter into exclusive agency agreements once bulk pilot plant samples are available for testing."
+  },
+  "power": {
+   "v": "power station run by a contractor; the fuel is not stated",
+   "unit": "",
+   "page": 21,
+   "quote": "• Power Station – Contractor Operated;"
+  }
+ },
+ "opex": {
+  "mining_per_t_conc": {
+   "v": 115,
+   "unit": "A$/t concentrate",
+   "page": 12,
+   "quote": "Mining 115 87"
+  },
+  "processing_per_t_conc": {
+   "v": 154,
+   "unit": "A$/t concentrate",
+   "page": 12,
+   "quote": "Processing 154 115"
+  },
+  "transport_loading_per_t_conc": {
+   "v": 48,
+   "unit": "A$/t concentrate",
+   "page": 12,
+   "quote": "Transport and Loading 48 36"
+  },
+  "ga_selling_per_t_conc": {
+   "v": 35,
+   "unit": "A$/t concentrate",
+   "page": 12,
+   "quote": "G&A, and selling costs (incl corporate allocation) 35 26"
+  },
+  "ocean_freight_per_t_conc": {
+   "v": 24,
+   "unit": "A$/t concentrate",
+   "page": 12,
+   "quote": "Ocean Frieght 24 18"
+  },
+  "total_before_credit_per_t_conc": {
+   "v": 376,
+   "unit": "A$/t concentrate",
+   "page": 12,
+   "quote": "Total Cash Operating Costs (before tantalite credit) CFR 376 282"
+  },
+  "tantalite_credit_per_t_conc": {
+   "v": -100,
+   "unit": "A$/t concentrate",
+   "page": 12,
+   "quote": "Less: Tantalite Credit (100) (75)"
+  },
+  "total_after_credit_per_t_conc": {
+   "v": 276,
+   "unit": "A$/t concentrate",
+   "page": 12,
+   "quote": "Total Cash Operating Costs (after tantalite credit) CFR 276 207"
+  },
+  "royalties_native_title_per_t_conc": {
+   "v": 68,
+   "unit": "A$/t concentrate",
+   "page": 12,
+   "quote": "Royalties (gov’t and private royalty; native title) 68 51"
+  },
+  "total_with_royalties_per_t_conc": {
+   "v": 344,
+   "unit": "A$/t concentrate",
+   "page": 12,
+   "quote": "Total Cash Operating Costs adj. for Royalties CFR 344 258"
+  },
+  "transport_loading_usd": {
+   "v": 36,
+   "unit": "US$/t concentrate",
+   "page": 12,
+   "quote": "Transport and Loading 48 36"
+  },
+  "ocean_freight_usd": {
+   "v": 18,
+   "unit": "US$/t concentrate",
+   "page": 12,
+   "quote": "Ocean Frieght 24 18"
+  },
+  "tantalite_credit_usd": {
+   "v": -75,
+   "unit": "US$/t concentrate",
+   "page": 12,
+   "quote": "Less: Tantalite Credit (100) (75)"
+  },
+  "royalties_native_title_usd": {
+   "v": 51,
+   "unit": "US$/t concentrate",
+   "page": 12,
+   "quote": "Royalties (gov’t and private royalty; native title) 68 51"
+  },
+  "first_5_years_usd": {
+   "v": 189,
+   "unit": "US$/t concentrate",
+   "page": 12,
+   "quote": "Importantly, the average LOM cash operating costs for the first 5 years is expected to be a lower US$189/t"
+  },
+  "first_15_years_usd": {
+   "v": 196,
+   "unit": "US$/t concentrate",
+   "page": 12,
+   "quote": "For the first 15 years the cash operating cost is US$196/t (CFR, after tantalite credits) of concentrate"
+  },
+  "pre_production_maud": {
+   "v": 10,
+   "unit": "A$M",
+   "page": 12,
+   "quote": "In addition to these costs, it is expected that pre-production operating costs in the order of $10 million",
+   "note": "On top of the capital estimate"
+  }
+ },
+ "sales": {
+  "basis": {
+   "v": "cost and freight (CFR)",
+   "unit": "",
+   "page": 2,
+   "quote": "3. CFR (“Cost and Freight”) is a trade term requiring the seller to arrange transport."
+  },
+  "average_price": {
+   "v": 537,
+   "unit": "US$/t CFR, real",
+   "page": 11,
+   "quote": "Average Realised Lithium Price US$/t CFR Real 537"
+  },
+  "tantalite_price": {
+   "v": 73,
+   "unit": "US$/lb FOB, real",
+   "page": 11,
+   "quote": "Average Tantalite Forecast Price US$/lb FOB Real 73"
+  },
+  "price_source": {
+   "v": "average of Roskill, Deutsche Bank, Canaccord and Benchmark Minerals",
+   "unit": "",
+   "page": 3,
+   "quote": "forecasters and leading investment banks and brokers including: Roskill, Deutsche Bank, Canaccord and"
+  },
+  "offtake": {
+   "v": "General Lithium: at least 140,000 t a year, priced from lithium carbonate",
+   "unit": "",
+   "page": 13,
+   "quote": "• Minimum quantities of chemical grade spodumene, 140,000tpa (~40% of total nominal"
+  },
+  "port": {
+   "v": "Port Hedland, about 120 km",
+   "unit": "",
+   "page": 23,
+   "quote": "The Pilgangoora Lithium-Tantalum Project is located approximately 120km south of Port Hedland in"
+  },
+  "price_by_year": {
+   "v": {
+    "2018": 553,
+    "2019": 531,
+    "2020": 515,
+    "2021": 513,
+    "2022": 506,
+    "2023": 497,
+    "2024": 511,
+    "2025": 536,
+    "2026": 542
+   },
+   "unit": "US$/t CFR at 6% Li2O, real",
+   "page": 16,
+   "quote": "Figure 7: SC6.0 Spodumene Concentrate Price forecast – Consensus Model",
+   "note": "Measured from the printed chart; flat at US$542 after 2025"
+  }
+ },
+ "fiscal": {
+  "royalties_and_native_title_pct": {
+   "v": 8.33,
+   "unit": "% of price and tantalite credit",
+   "page": 12,
+   "quote": "Royalties (gov’t and private royalty; native title) 68 51",
+   "derived": "51 / (537 + 75)"
+  },
+  "income_tax_pct": {
+   "v": null,
+   "reason": "The study gives post-tax values but prints no tax rate or basis",
+   "unit": "%",
+   "page": 11,
+   "quote": "NPV (10% Discount Rate, Post Tax) A$M 709"
+  }
+ },
+ "capital": {
+  "initial_capex_maud": {
+   "v": 213.9,
+   "unit": "A$M",
+   "page": 12,
+   "quote": "TOTAL $213.9"
+  },
+  "plant_infrastructure_maud": {
+   "v": 171.3,
+   "unit": "A$M",
+   "page": 12,
+   "quote": "Process Plant and Infrastructure $171.3 Como Engineers – Includes Crushing, HPGR, HMS, Milling,"
+  },
+  "owners_maud": {
+   "v": 21.5,
+   "unit": "A$M",
+   "page": 12,
+   "quote": "Owners Costs $21.5 Includes Project Management Costs; Warehouse, Critical"
+  },
+  "other_maud": {
+   "v": 2.8,
+   "unit": "A$M",
+   "page": 12,
+   "quote": "Other Costs $2.8"
+  },
+  "contingency_maud": {
+   "v": 18.3,
+   "unit": "A$M",
+   "page": 12,
+   "quote": "Contingency $18.3 10% of Plant, Infrastructure and Owners costs."
+  },
+  "accuracy": {
+   "v": "+/-15%",
+   "unit": "",
+   "page": 11,
+   "quote": "The costs presented have been estimated to an overall accuracy of ± 15%, which is commensurate with"
+  },
+  "sustaining_maud": {
+   "v": null,
+   "reason": "No sustaining capital is printed",
+   "unit": "A$M",
+   "page": 11,
+   "quote": "Initial Capital Costs2 (including 10% contingency) A$M 214"
+  },
+  "closure_maud": {
+   "v": null,
+   "reason": "A closure plan is in the applications, but no cost is printed",
+   "unit": "A$M",
+   "page": 18,
+   "quote": "• Mining Proposal, including associated Mine Closure Plan"
+  }
+ },
+ "schedule": {
+  "construction_start": {
+   "v": "fourth quarter of 2016 (target)",
+   "unit": "",
+   "page": 2,
+   "quote": "financing and commence construction – which is targeted to commence in the fourth quarter of CY2016"
+  },
+  "commissioning": {
+   "v": "fourth quarter of 2017 (target)",
+   "unit": "",
+   "page": 2,
+   "quote": "with commissioning targeted during Q4 CY2017."
+  },
+  "approvals": {
+   "v": "Mining Proposal, clearing permit and works approvals being completed",
+   "unit": "",
+   "page": 18,
+   "quote": "environmental front to date, with the following environmental approval and licensing applications in the"
+  }
+ },
+ "economics": {
+  "npv10_post_tax_maud": {
+   "v": 709,
+   "unit": "A$M",
+   "page": 11,
+   "quote": "NPV (10% Discount Rate, Post Tax) A$M 709"
+  },
+  "irr_post_tax_pct": {
+   "v": 38.1,
+   "unit": "%",
+   "page": 11,
+   "quote": "IRR % 38.1%"
+  },
+  "discount_rate_pct": {
+   "v": 10,
+   "unit": "%",
+   "page": 11,
+   "quote": "NPV (10% Discount Rate, Post Tax) A$M 709"
+  },
+  "discount_basis": {
+   "v": "the study says its discount factors are nominal",
+   "unit": "",
+   "page": 2,
+   "quote": "1. NPV discount factors are presented on a nominal basis."
+  },
+  "fx": {
+   "v": 0.75,
+   "unit": "US$ per A$",
+   "page": 11,
+   "quote": "Forecast FX Rate AUD:USD 0.75"
+  },
+  "payback_years": {
+   "v": 2.72,
+   "unit": "years",
+   "page": 11,
+   "quote": "Payback Years 2.72"
+  },
+  "revenue_first_15_years": {
+   "v": 4.11,
+   "unit": "A$ billion",
+   "page": 2,
+   "quote": "For the first 15 years of operations, revenues are expected to be A$4.11 billion generating Project EBITDA"
+  },
+  "ebitda_first_15_years": {
+   "v": 1.99,
+   "unit": "A$ billion",
+   "page": 2,
+   "quote": "of A$1.99 billion (real)."
+  },
+  "npv_at_usd500_maud": {
+   "v": 632,
+   "unit": "A$M",
+   "page": 13,
+   "quote": "0.75 Flat 398 632 709 865 1,099"
+  },
+  "npv_at_usd600_maud": {
+   "v": 865,
+   "unit": "A$M",
+   "page": 13,
+   "quote": "0.75 Flat 398 632 709 865 1,099"
+  },
+  "npv_per_usd100_maud": {
+   "v": 233,
+   "unit": "A$M per US$100/t",
+   "page": 13,
+   "quote": "0.75 Flat 398 632 709 865 1,099",
+   "derived": "865 less 632"
+  },
+  "revenue_lom_baud": {
+   "v": 9.23,
+   "unit": "A$ billion",
+   "page": 2,
+   "quote": "LOM Project revenue (real) A$9.23 billion"
+  },
+  "ebitda_lom_baud": {
+   "v": 4.22,
+   "unit": "A$ billion",
+   "page": 2,
+   "quote": "LOM Project EBITDA (pre-tax; real) A$4.22 billion"
+  }
+ },
+ "cashflow": {
+  "table": null,
+  "reason": "The study prints no yearly plan or cash flow",
+  "check": {
+   "revenue_rebuilt_baud": 9.27,
+   "revenue_published_baud": 9.23,
+   "ebitda_rebuilt_baud": 4.23,
+   "ebitda_published_baud": 4.22,
+   "note": "Concentrate of 11.36 Mt at US$537/0.75 a tonne, with the tantalite credit; costs of A$344 a tonne"
+  }
+ },
+ "flags": [
+  "The study says its NPV discount factors are “on a nominal basis” (p2), but its prices, costs and revenue are real. Its price table (p13) moves the NPV by A$233M for each US$100 a tonne, as 10% on real cash flows does.",
+  "Flotation tests recovered 70.0% to 73.3% (p8); the plan uses 77.5% overall (p11), with the dense media plant.",
+  "Page 12 compares US$196 a tonne for the first 15 years with “US$207/t derived from the March 2016 PFS”; US$207 is also this study’s own figure for the life of the mine.",
+  "69.8 Mt at 2 Mt a year is 35 years; the study says 36 (p11).",
+  "The capital of A$213.9M leaves out about A$10M of operating costs before production (p11, p12).",
+  "The resource table on p27 is introduced as “Indicated and Inferred”, but lists Measured tonnes too.",
+  "Some of the output is sold to General Lithium at a price tied to lithium carbonate (p3, p13); that price path is not printed for spodumene.",
+  "The study prints no tax rate, closure or sustaining cost, working-capital days or yearly cash flow."
+ ]
+}

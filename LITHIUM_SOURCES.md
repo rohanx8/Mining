@@ -30,6 +30,8 @@ These span three stages (scoping/PEA, PFS, DFS), several countries, and the whol
 | 9 | AVZ Minerals, **Manono** (DFS) | DR Congo | Extreme logistics (about 2,000 km to the Indian Ocean) and a licence dispute with the state |
 | 10 | Savannah Resources, **Barroso** (latest study) | Portugal | European permitting and a European cost base |
 | 11 | Global Lithium, **Manna**, or Delta Lithium, **Mt Ida** (latest study) | Western Australia | Junior Australian deposits at earlier stages |
+| 12 | Altura Mining, **Pilgangoora** (DFS, September 2016) | Western Australia | Built in 2018 and in receivership by October 2020, so the study can be read against what happened |
+| 13 | Pilbara Minerals, **Pilgangoora** (DFS, September 2016) | Western Australia | The mine next door, built the same year and still running, now as PLS |
 
 ## 3. What I'll extract from each study
 

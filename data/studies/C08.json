@@ -1,0 +1,788 @@
+{
+ "id": "C08",
+ "project": "Motheo Copper Project, T3 deposit, Kalahari Copper Belt, Ghanzi District, Botswana",
+ "company": "Sandfire Resources Ltd (100%, through Tshukudu Metals)",
+ "study": "Definitive Feasibility Study for the 3.2 Mt a year base case, with the final investment decision, 1 December 2020",
+ "source": "https://www.asx.com.au/asxpdf/20201201/pdf/44qgz2pzlylhpk.pdf",
+ "source_2": "March 2019 feasibility study of the same deposit (MOD Resources): https://announcements.asx.com.au/asxpdf/20190328/pdf/443v84g86752m6.pdf",
+ "source_3": "September 2021 study of the expansion to 5.2 Mt a year: https://www.asx.com.au/asxpdf/20210922/pdf/450qy4z29r2zl8.pdf",
+ "effective_date": "2020-12-01",
+ "currency": "USD",
+ "basis": "100% project basis; real US$ at prices of the June quarter of the 2020 financial year; 7% discount rate; flat US$3.16/lb copper. The State may buy up to 15%, paying its share. Pages are those of the PDF.",
+ "resource": {
+  "measured_mt": {
+   "v": null,
+   "reason": "No Measured resource is reported",
+   "unit": "Mt",
+   "page": 8,
+   "quote": "0.3% Indicated 48.8 0.92 446 12.5 19.6"
+  },
+  "indicated_mt": {
+   "v": 48.8,
+   "unit": "Mt",
+   "page": 8,
+   "quote": "0.3% Indicated 48.8 0.92 446 12.5 19.6"
+  },
+  "indicated_cu_pct": {
+   "v": 0.92,
+   "unit": "% Cu",
+   "page": 8,
+   "quote": "0.3% Indicated 48.8 0.92 446 12.5 19.6"
+  },
+  "indicated_ag_gpt": {
+   "v": 12.5,
+   "unit": "g/t Ag",
+   "page": 8,
+   "quote": "0.3% Indicated 48.8 0.92 446 12.5 19.6"
+  },
+  "inferred_mt": {
+   "v": 4.5,
+   "unit": "Mt",
+   "page": 8,
+   "quote": "0.3% Inferred 4.5 0.74 34 14.7 2.1"
+  },
+  "inferred_cu_pct": {
+   "v": 0.74,
+   "unit": "% Cu",
+   "page": 8,
+   "quote": "0.3% Inferred 4.5 0.74 34 14.7 2.1"
+  },
+  "total_cu_kt": {
+   "v": 480,
+   "unit": "kt Cu",
+   "page": 8,
+   "quote": "0.3% Total 53.3 0.90 480 12.7 21.8"
+  },
+  "cutoff_pct": {
+   "v": 0.3,
+   "unit": "% Cu",
+   "page": 8,
+   "quote": "0.3% Total 53.3 0.90 480 12.7 21.8"
+  }
+ },
+ "reserve": {
+  "proven_mt": {
+   "v": null,
+   "reason": "No Proved reserve is reported",
+   "unit": "Mt",
+   "page": 8,
+   "quote": "Proven - - - - -"
+  },
+  "probable_mt": {
+   "v": 39.9,
+   "unit": "Mt",
+   "page": 8,
+   "quote": "Probable 39.9 0.90 360 12.2 15.6"
+  },
+  "probable_cu_pct": {
+   "v": 0.9,
+   "unit": "% Cu",
+   "page": 8,
+   "quote": "Probable 39.9 0.90 360 12.2 15.6"
+  },
+  "probable_ag_gpt": {
+   "v": 12.2,
+   "unit": "g/t Ag",
+   "page": 8,
+   "quote": "Probable 39.9 0.90 360 12.2 15.6"
+  },
+  "contained_cu_kt": {
+   "v": 360,
+   "unit": "kt Cu",
+   "page": 8,
+   "quote": "Probable 39.9 0.90 360 12.2 15.6"
+  },
+  "reserve_copper_price": {
+   "v": 3.21,
+   "unit": "US$/lb",
+   "page": 8,
+   "quote": "3. Ore Reserves are calculated based on a copper price of $3.21/lb and a silver price of $17.92/oz."
+  }
+ },
+ "plan": {
+  "ore_processed_mt": {
+   "v": 39.9,
+   "unit": "Mt",
+   "page": 4,
+   "quote": "Ore Tonnes Mined 39.9Mt"
+  },
+  "copper_grade_pct": {
+   "v": 0.9,
+   "unit": "% Cu",
+   "page": 4,
+   "quote": "Copper Grade 0.9%"
+  },
+  "silver_grade_gpt": {
+   "v": 12.2,
+   "unit": "g/t Ag",
+   "page": 4,
+   "quote": "Silver Grade 12.2g/t"
+  },
+  "copper_in_concentrate_t": {
+   "v": 331727,
+   "unit": "t Cu",
+   "page": 4,
+   "quote": "Copper-in-concentrate – LOM 331,727t"
+  },
+  "strip_with_prestrip": {
+   "v": 6.0,
+   "unit": "waste:ore (t/t)",
+   "page": 4,
+   "quote": "Waste: Ore ratio (including pre-strip) 6.0"
+  },
+  "waste_mt": {
+   "v": 240.1,
+   "unit": "Mt",
+   "page": 10,
+   "quote": "Total 39.9 240.1 280.0 6.0 0.90 12 0.65"
+  },
+  "total_movement_mt": {
+   "v": 280.0,
+   "unit": "Mt",
+   "page": 10,
+   "quote": "Total 39.9 240.1 280.0 6.0 0.90 12 0.65"
+  },
+  "mine_life_years": {
+   "v": 12.5,
+   "unit": "years",
+   "page": 4,
+   "quote": "Life-of-Mine (Processing) 12.5 years"
+  },
+  "average_copper_ktpa": {
+   "v": 30,
+   "unit": "kt/yr, first ten years",
+   "page": 3,
+   "quote": "average ~30kt of contained copper and 1.2Moz of contained silver per annum over the first 10 years of"
+  },
+  "elevated_cutoff_pct": {
+   "v": 0.45,
+   "unit": "% Cu",
+   "page": 32,
+   "quote": "An elevated copper cut-off grade of 0.45% was used for the majority of the life of mine (LOM).",
+   "note": "Ore between the lower cut-off and this one is stockpiled and milled later"
+  },
+  "lowest_period_feed_grade_pct": {
+   "v": 0.44,
+   "unit": "% Cu",
+   "page": 8,
+   "quote": "feed was 0.44% Cu."
+  },
+  "inferred_share_pct": {
+   "v": 0,
+   "unit": "%",
+   "page": 8,
+   "quote": "1. The Probable Ore Reserve is based on the Indicated category of the Mineral Resource. No Inferred category has been included.",
+   "derived": "stated in words"
+  },
+  "mining_method": {
+   "v": "open pit by contractor, four stages",
+   "unit": "",
+   "page": 9,
+   "quote": "It is proposed that T3 will be mined by a mining contractor, utilising a conventional truck and shovel"
+  }
+ },
+ "plant": {
+  "throughput_mtpa": {
+   "v": 3.2,
+   "unit": "Mt/yr",
+   "page": 4,
+   "quote": "Processing Plant Capacity (Base Case) 3.2Mtpa"
+  },
+  "recovery_cu_pct": {
+   "v": 92.15,
+   "unit": "%",
+   "page": 4,
+   "quote": "Metallurgical Recovery Cu – LOM (%) 92.15%"
+  },
+  "recovery_ag_pct": {
+   "v": 87.38,
+   "unit": "%",
+   "page": 4,
+   "quote": "Metallurgical Recovery Ag – LOM (%) 87.38%"
+  },
+  "conc_grade_cu_pct": {
+   "v": 30,
+   "unit": "% Cu",
+   "page": 12,
+   "quote": "• A final concentrate grade of LOM 30% Cu and 380g/t Ag;"
+  },
+  "conc_grade_ag_gpt": {
+   "v": 380,
+   "unit": "g/t Ag",
+   "page": 12,
+   "quote": "• A final concentrate grade of LOM 30% Cu and 380g/t Ag;"
+  },
+  "process_route": {
+   "v": "crushing, grinding to 212 µm, rougher and cleaner flotation with regrind",
+   "unit": "",
+   "page": 12,
+   "quote": "• Optimum flotation circuit was found to be a simple rougher, with two stages of cleaning;"
+  },
+  "testwork": {
+   "v": "49 variability tests, and locked-cycle tests of composites",
+   "unit": "",
+   "page": 34,
+   "quote": "whole. A total of 49 variability tests were carried out to evaluate metallurgy performance with variations"
+  },
+  "availability_pct": {
+   "v": 92,
+   "unit": "%",
+   "page": 11,
+   "quote": "The start-up nameplate plant capacity is based on 3.2Mtpa (dry) of ore at plant availability of 92%. Some of"
+  },
+  "power": {
+   "v": "grid: 14 km 132 kV line",
+   "unit": "",
+   "page": 14,
+   "quote": "From here, a 14km-long 132kV overhead transmission line will run to the substation adjacent to the process"
+  },
+  "power_demand_mw": {
+   "v": 13,
+   "unit": "MW",
+   "page": 14,
+   "quote": "The T3 Motheo Project has an initial maximum power demand of approximately 13MW. Power for the project"
+  }
+ },
+ "opex": {
+  "base_date": {
+   "v": "June quarter of the 2020 financial year, US$",
+   "unit": "",
+   "page": 15,
+   "quote": "Quarter of FY2020."
+  },
+  "mining_per_t_milled": {
+   "v": 17.4,
+   "unit": "US$/t milled",
+   "page": 5,
+   "quote": "Mining 17.4 0.99"
+  },
+  "processing_per_t": {
+   "v": 6.9,
+   "unit": "US$/t milled",
+   "page": 5,
+   "quote": "Processing 6.9 0.39"
+  },
+  "ga_per_t": {
+   "v": 2.4,
+   "unit": "US$/t milled",
+   "page": 5,
+   "quote": "General and Administrative 2.4 0.14"
+  },
+  "logistics_per_t": {
+   "v": 4.6,
+   "unit": "US$/t milled",
+   "page": 5,
+   "quote": "Logistics 4.6 0.26"
+  },
+  "treatment_refining_per_t": {
+   "v": 3.6,
+   "unit": "US$/t milled",
+   "page": 5,
+   "quote": "Treatment and Refining 3.6 0.20"
+  },
+  "silver_credit_per_t": {
+   "v": -5.7,
+   "unit": "US$/t milled",
+   "page": 5,
+   "quote": "By-Product Credit (Silver) (5.7) (0.32)"
+  },
+  "c1_per_t": {
+   "v": 29.2,
+   "unit": "US$/t milled",
+   "page": 5,
+   "quote": "Operating Costs (C1 Cash Costs) 29.2 1.65"
+  },
+  "royalties_per_t": {
+   "v": 1.7,
+   "unit": "US$/t milled",
+   "page": 5,
+   "quote": "Royalties 1.70 0.10"
+  },
+  "sustaining_per_t": {
+   "v": 0.84,
+   "unit": "US$/t milled",
+   "page": 5,
+   "quote": "Sustaining Capital 0.84 0.05"
+  },
+  "closure_per_t": {
+   "v": 0.75,
+   "unit": "US$/t milled",
+   "page": 5,
+   "quote": "Closure 0.75 0.04"
+  },
+  "c1_per_lb": {
+   "v": 1.65,
+   "unit": "US$/lb",
+   "page": 5,
+   "quote": "Operating Costs (C1 Cash Costs) 29.2 1.65"
+  },
+  "aisc_per_lb": {
+   "v": 1.84,
+   "unit": "US$/lb",
+   "page": 5,
+   "quote": "All-in Sustaining Costs 32.5 1.84"
+  },
+  "mining_with_prestrip_per_t_moved": {
+   "v": 2.76,
+   "unit": "US$/t mined",
+   "page": 16,
+   "quote": "$2.76/t mined or $19.36/t ore. Operating costs for the mine are summarised in Table 7."
+  },
+  "mining_with_prestrip_per_t_ore": {
+   "v": 19.36,
+   "unit": "US$/t ore",
+   "page": 16,
+   "quote": "$2.76/t mined or $19.36/t ore. Operating costs for the mine are summarised in Table 7."
+  },
+  "processing_detail_per_t": {
+   "v": 6.87,
+   "unit": "US$/t",
+   "page": 16,
+   "quote": "Subtotal Processing $6.87"
+  },
+  "camp_per_t": {
+   "v": 0.46,
+   "unit": "US$/t",
+   "page": 16,
+   "quote": "Camp $0.46"
+  }
+ },
+ "sales": {
+  "payable_cu_pct": {
+   "v": 96.5,
+   "unit": "%",
+   "page": 9,
+   "quote": "Copper Payability % 96.5"
+  },
+  "payable_ag_pct": {
+   "v": 90.0,
+   "unit": "%",
+   "page": 9,
+   "quote": "Silver Payability % 90.0"
+  },
+  "tc_pit_design": {
+   "v": 90.0,
+   "unit": "US$/t concentrate",
+   "page": 9,
+   "quote": "Treatment Charge US$ / t conc. 90.00",
+   "note": "Used to design the pit"
+  },
+  "rc_pit_design": {
+   "v": 0.09,
+   "unit": "US$/lb",
+   "page": 9,
+   "quote": "Copper Refining Cost US$ / lb 0.09",
+   "note": "Used to design the pit"
+  },
+  "tc_used": {
+   "v": 79,
+   "unit": "US$/t concentrate",
+   "page": 5,
+   "quote": "Treatment and Refining 3.6 0.20",
+   "derived": "the pit-design terms cost US$164M over the life; the cost table’s US$3.6 a tonne milled is US$144M, so both are cut by the same share"
+  },
+  "rc_used": {
+   "v": 0.079,
+   "unit": "US$/lb",
+   "page": 5,
+   "quote": "Treatment and Refining 3.6 0.20",
+   "derived": "as for the treatment charge"
+  },
+  "transport_per_wmt": {
+   "v": 151.9,
+   "unit": "US$/wet t concentrate",
+   "page": 9,
+   "quote": "Transport Cost US$ / wt conc. 151.90"
+  },
+  "route": {
+   "v": "road to Walvis Bay, then sea freight",
+   "unit": "",
+   "page": 35,
+   "quote": "Concentrate transport charges have been applied on road transport to Walvis Bay then sea"
+  },
+  "moisture_pct": {
+   "v": 8,
+   "unit": "%",
+   "page": 20,
+   "quote": "tailings. Pressure filtration of the flotation concentrate could achieve a final moisture content of 8.0%. The",
+   "note": "From the March 2019 study (source_2); the 2020 study gives none"
+  }
+ },
+ "byproducts": {
+  "silver_revenue_musd": {
+   "v": 218,
+   "unit": "US$M",
+   "page": 4,
+   "quote": "Revenue (US$M) 2,448",
+   "derived": "2,448 less 331,727 t x 96.5% x 2,204.62 lb x US$3.16"
+  },
+  "silver_per_lb_cu": {
+   "v": 0.31,
+   "unit": "US$/lb payable Cu",
+   "page": 4,
+   "quote": "Revenue (US$M) 2,448",
+   "derived": "218 / 705.7 Mlb"
+  }
+ },
+ "fiscal": {
+  "royalty_cu_pct": {
+   "v": 3,
+   "unit": "%",
+   "page": 35,
+   "quote": "Government royalties have been applied at the rates of 3% for Copper and 5% for silver."
+  },
+  "royalty_ag_pct": {
+   "v": 5,
+   "unit": "%",
+   "page": 35,
+   "quote": "Government royalties have been applied at the rates of 3% for Copper and 5% for silver."
+  },
+  "private_royalty": {
+   "v": "Metal Tiger, capped at US$2M",
+   "unit": "",
+   "page": 35,
+   "quote": "A royalty is payable to Metal Tiger which is capped at US$2M."
+  },
+  "royalty_pct_of_revenue": {
+   "v": 2.77,
+   "unit": "% of revenue",
+   "page": 5,
+   "quote": "Royalties 1.70 0.10",
+   "derived": "1.70 x 39.9 / 2,448"
+  },
+  "tax_lom_musd": {
+   "v": 224,
+   "unit": "US$M",
+   "page": 2,
+   "quote": "• Post-tax free cash-flow of US$440 million (A$628 million), inclusive of development capital.",
+   "derived": "US$664M before tax (p3) less US$440M after"
+  },
+  "tax_pct_of_profit": {
+   "v": 32,
+   "unit": "%",
+   "page": 2,
+   "quote": "• Post-tax free cash-flow of US$440 million (A$628 million), inclusive of development capital.",
+   "derived": "the flat rate on profit after capital that gives about US$224M in the calculator"
+  },
+  "state_option_pct": {
+   "v": 15,
+   "unit": "%",
+   "page": 17,
+   "quote": "the Mining Licence approval process having a right to acquire up to a 15% fully contributing interest in the",
+   "note": "The State would pay its share"
+  },
+  "mining_tax_formula": {
+   "v": "70% less 1,500 / the profit margin in %, at least 22%",
+   "unit": "",
+   "page": 34,
+   "quote": "Taxation Annual tax rate = 70 minus (1,500/x), where x is taxable income as a",
+   "note": "From the March 2019 study (source_2); the 2020 study prints no rate"
+  }
+ },
+ "capital": {
+  "initial_capex_musd": {
+   "v": 259.3,
+   "unit": "US$M",
+   "page": 15,
+   "quote": "Total Base Case - 3.2Mtpa 259.3"
+  },
+  "overheads_musd": {
+   "v": 17.2,
+   "unit": "US$M",
+   "page": 15,
+   "quote": "Construction Overheads 17.2"
+  },
+  "prestrip_musd": {
+   "v": 73.0,
+   "unit": "US$M",
+   "page": 15,
+   "quote": "Mining Pre-Strip 73.0"
+  },
+  "process_plant_musd": {
+   "v": 46.4,
+   "unit": "US$M",
+   "page": 15,
+   "quote": "Process Plant 46.4"
+  },
+  "infrastructure_musd": {
+   "v": 35.3,
+   "unit": "US$M",
+   "page": 15,
+   "quote": "Infrastructure 35.3"
+  },
+  "tailings_water_musd": {
+   "v": 15.0,
+   "unit": "US$M",
+   "page": 15,
+   "quote": "Tailings Water and Water Management 15.0"
+  },
+  "epcm_musd": {
+   "v": 11.7,
+   "unit": "US$M",
+   "page": 15,
+   "quote": "EPCM 11.7"
+  },
+  "owners_musd": {
+   "v": 36.2,
+   "unit": "US$M",
+   "page": 15,
+   "quote": "Owner’s Project and Operating Costs 36.2"
+  },
+  "contingency_musd": {
+   "v": 24.5,
+   "unit": "US$M",
+   "page": 15,
+   "quote": "Contingency 24.5"
+  },
+  "accuracy": {
+   "v": "+15/-5% plant and infrastructure; +5/-5% pre-strip",
+   "unit": "",
+   "page": 16,
+   "quote": "• +15/-5% Plant Capital Costs."
+  },
+  "extra_for_expansion_musd": {
+   "v": 20,
+   "unit": "US$M",
+   "page": 2,
+   "quote": "• An additional US$20 million (A$28 million) for capital works has also been approved to",
+   "note": "Approved as well, for the later expansion; not in the base case"
+  },
+  "working_capital": {
+   "v": null,
+   "reason": "No days are given",
+   "unit": "",
+   "page": 5,
+   "quote": "financing facility for around 50 per cent of the estimated development costs and working capital"
+  }
+ },
+ "schedule": {
+  "mining_start": {
+   "v": "2022-01-01",
+   "unit": "",
+   "page": 11,
+   "quote": "commencement on 1 January 2022, with processing and ramp-up starting on 1 January 2023. The"
+  },
+  "processing_start": {
+   "v": "2023-01-01",
+   "unit": "",
+   "page": 11,
+   "quote": "commencement on 1 January 2022, with processing and ramp-up starting on 1 January 2023. The"
+  },
+  "environmental_assessment": {
+   "v": "approved 25 June 2020",
+   "unit": "",
+   "page": 17,
+   "quote": "EIA was approved by DEA on 25 June 2020."
+  },
+  "mining_licence": {
+   "v": "to be granted",
+   "unit": "",
+   "page": 17,
+   "quote": "The grant of a Mining Licence represents the last major permitting milestone required for development of"
+  }
+ },
+ "economics": {
+  "cu_price": {
+   "v": 3.16,
+   "unit": "US$/lb",
+   "page": 4,
+   "quote": "Copper Price (US$/lb) 3.16"
+  },
+  "discount_rate_pct": {
+   "v": 7,
+   "unit": "%",
+   "page": 2,
+   "quote": "• Post-tax NPV7% of US$206 million (A$294 million) and IRR of 21%."
+  },
+  "npv7_post_tax_musd": {
+   "v": 206,
+   "unit": "US$M",
+   "page": 2,
+   "quote": "• Post-tax NPV7% of US$206 million (A$294 million) and IRR of 21%."
+  },
+  "irr_post_tax_pct": {
+   "v": 21,
+   "unit": "%",
+   "page": 2,
+   "quote": "• Post-tax NPV7% of US$206 million (A$294 million) and IRR of 21%."
+  },
+  "npv7_pre_tax_musd": {
+   "v": 316,
+   "unit": "US$M",
+   "page": 2,
+   "quote": "• Pre-tax NPV7% of US$316 million (A$451 million) and IRR of 25%."
+  },
+  "irr_pre_tax_pct": {
+   "v": 25,
+   "unit": "%",
+   "page": 2,
+   "quote": "• Pre-tax NPV7% of US$316 million (A$451 million) and IRR of 25%."
+  },
+  "revenue_musd": {
+   "v": 2448,
+   "unit": "US$M",
+   "page": 4,
+   "quote": "Revenue (US$M) 2,448"
+  },
+  "ebitda_musd": {
+   "v": 987,
+   "unit": "US$M",
+   "page": 4,
+   "quote": "EBITDA (US$M) 987"
+  },
+  "net_cash_pre_tax_musd": {
+   "v": 664,
+   "unit": "US$M",
+   "page": 4,
+   "quote": "Net Cash Flow (pre-tax) (US$M) 664"
+  },
+  "net_cash_post_tax_musd": {
+   "v": 440,
+   "unit": "US$M",
+   "page": 2,
+   "quote": "• Post-tax free cash-flow of US$440 million (A$628 million), inclusive of development capital."
+  },
+  "payback_years": {
+   "v": 3.8,
+   "unit": "years",
+   "page": 4,
+   "quote": "Capital Payback Period - from first production (years) 3.8"
+  },
+  "npv_restated_2021_musd": {
+   "v": 210,
+   "unit": "US$M",
+   "page": 5,
+   "quote": "NPV (post-tax, real, 7.0%) US$'M 210 417 99%",
+   "note": "From the September 2021 study (source_3), which restates this case"
+  }
+ },
+ "cashflow": {
+  "table": "Figure 4, mining schedule; the study prints no yearly table",
+  "pages": [
+   11
+  ],
+  "years": [
+   "FY2022",
+   "FY2023",
+   "FY2024",
+   "FY2025",
+   "FY2026",
+   "FY2027",
+   "FY2028",
+   "FY2029",
+   "FY2030",
+   "FY2031",
+   "FY2032",
+   "FY2033",
+   "FY2034"
+  ],
+  "unit_note": "Years to 30 June; mining starts on 1 January 2022 and milling on 1 January 2023",
+  "rows": {
+   "ore_mined_mt": {
+    "v": [
+     0.2,
+     2.33,
+     4.67,
+     3.15,
+     3.91,
+     2.86,
+     3.68,
+     4.09,
+     3.68,
+     3.44,
+     3.97,
+     3.21,
+     0.41
+    ],
+    "lom": 39.6,
+    "unit": "Mt",
+    "page": 11,
+    "quote": "Figure 4: Mining Schedule",
+    "note": "Measured from the printed chart"
+   },
+   "ore_grade_pct": {
+    "v": [
+     1.06,
+     0.88,
+     0.98,
+     0.84,
+     0.99,
+     1.28,
+     0.95,
+     0.84,
+     0.86,
+     0.81,
+     0.79,
+     0.66,
+     0.64
+    ],
+    "lom": 0.894,
+    "unit": "% Cu",
+    "page": 11,
+    "quote": "Figure 4: Mining Schedule",
+    "note": "Measured from the printed chart"
+   },
+   "waste_mined_mt": {
+    "v": [
+     15.2,
+     31.4,
+     29.5,
+     30.4,
+     29.9,
+     30.6,
+     29.6,
+     17.7,
+     5.7,
+     5.8,
+     5.7,
+     6.5,
+     0.6
+    ],
+    "lom": 238.6,
+    "unit": "Mt",
+    "page": 11,
+    "quote": "Figure 4: Mining Schedule",
+    "note": "Measured from the printed chart"
+   },
+   "stockpile_mt": {
+    "v": [
+     0.05,
+     0.97,
+     2.39,
+     2.31,
+     2.98,
+     2.98,
+     3.77,
+     4.64,
+     5.1,
+     5.37,
+     6.04,
+     6.04,
+     3.24
+    ],
+    "lom": null,
+    "unit": "Mt at year end",
+    "page": 11,
+    "quote": "Figure 4: Mining Schedule",
+    "note": "Measured from the printed chart"
+   }
+  },
+  "check": {
+   "ore_measured_mt": 39.6,
+   "ore_published_mt": 39.9,
+   "waste_measured_mt": 238.6,
+   "waste_published_mt": 240.1,
+   "copper_in_concentrate_measured_kt": 326.4,
+   "copper_in_concentrate_published_kt": 331.7
+  }
+ },
+ "flags": [
+  "The treatment and refining terms used to design the pit (US$90 a tonne and US$0.09/lb, p9) come to about US$164M; the cost table has US$3.6 a tonne milled, or US$144M (p5).",
+  "The silver credit is US$5.7 a tonne milled (p5), or US$227M; revenue less payable copper at US$3.16/lb leaves US$218M (p4).",
+  "Mining is US$17.4 a tonne milled in the cost table (p5) and US$19.36 with the pre-strip (p16).",
+  "Ore tonnes at the plant carry a strip ratio of 6.0 with the pre-strip (p4); the September 2021 study gives 6.1 for this case.",
+  "The study prints no tax rate or basis, and no yearly cash flow.",
+  "The capital accuracy is +15/-5% for plant and infrastructure but only +5/-5% for the pre-strip, 28% of the total (p16).",
+  "The State may take up to 15%, paying its share (p5, p17); the values are for 100%."
+ ]
+}

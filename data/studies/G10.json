@@ -1,0 +1,1270 @@
+{
+ "id": "G10",
+ "project": "Côté Gold Project, near Gogama, Ontario, Canada",
+ "company": "IAMGOLD Corporation, in joint venture with Sumitomo Metal Mining Co., Ltd. (70/30)",
+ "study": "NI 43-101 Technical Report on Feasibility Study, prepared by Wood, November 2018; the Base Case without mining equipment leases",
+ "source": "https://s202.q4cdn.com/468687163/files/doc_downloads/cote_gold_project/technical_reports/Feasibility_2018_11_1.pdf",
+ "effective_date": "2018-11 (report); resources 2018-07-26; reserves 2018-10-01",
+ "currency": "USD",
+ "basis": "100% project basis; real US$ of the third quarter of 2018, at C$1.30 per US$; 5% discount rate; flat US$1,250/oz gold; the first of two pre-production years (2019) is not discounted. Pages are those of the PDF.",
+ "resource": {
+  "measured_mt": {
+   "v": 171.9,
+   "unit": "Mt",
+   "page": 44,
+   "quote": "Measured 0.3 171.9 0.96 5,310"
+  },
+  "measured_gpt": {
+   "v": 0.96,
+   "unit": "g/t Au",
+   "page": 44,
+   "quote": "Measured 0.3 171.9 0.96 5,310"
+  },
+  "indicated_mt": {
+   "v": 183.5,
+   "unit": "Mt",
+   "page": 44,
+   "quote": "Indicated 0.3 183.5 0.79 4,660"
+  },
+  "indicated_gpt": {
+   "v": 0.79,
+   "unit": "g/t Au",
+   "page": 44,
+   "quote": "Indicated 0.3 183.5 0.79 4,660"
+  },
+  "inferred_mt": {
+   "v": 112.8,
+   "unit": "Mt",
+   "page": 44,
+   "quote": "Inferred 0.3 112.8 0.67 2,430"
+  },
+  "inferred_gpt": {
+   "v": 0.67,
+   "unit": "g/t Au",
+   "page": 44,
+   "quote": "Inferred 0.3 112.8 0.67 2,430"
+  },
+  "mi_koz": {
+   "v": 9970,
+   "unit": "koz Au",
+   "page": 44,
+   "quote": "Measured & Indicated 0.3 355.4 0.87 9,970"
+  },
+  "inferred_koz": {
+   "v": 2430,
+   "unit": "koz Au",
+   "page": 44,
+   "quote": "Inferred 0.3 112.8 0.67 2,430"
+  },
+  "inclusive_of_reserves": {
+   "v": "inclusive",
+   "unit": "",
+   "page": 44,
+   "quote": "Mineral Resources are reported using the 2014 CIM Definition Standards, and are stated inclusive of Mineral Reserves."
+  },
+  "resource_gold_price": {
+   "v": 1500,
+   "unit": "US$/oz",
+   "page": 44,
+   "quote": "used to prepare the conceptual pit include: metal price of US$1500/oz Au; base mining cost of US$1.61 /t mined;"
+  }
+ },
+ "reserve": {
+  "proven_mt": {
+   "v": 134.3,
+   "unit": "Mt",
+   "page": 48,
+   "quote": "Proven 134.3 1.03 4,440"
+  },
+  "proven_gpt": {
+   "v": 1.03,
+   "unit": "g/t Au",
+   "page": 48,
+   "quote": "Proven 134.3 1.03 4,440"
+  },
+  "probable_mt": {
+   "v": 68.7,
+   "unit": "Mt",
+   "page": 48,
+   "quote": "Probable 68.7 0.88 1,950"
+  },
+  "probable_gpt": {
+   "v": 0.88,
+   "unit": "g/t Au",
+   "page": 48,
+   "quote": "Probable 68.7 0.88 1,950"
+  },
+  "total_mt": {
+   "v": 203.0,
+   "unit": "Mt",
+   "page": 48,
+   "quote": "Proven and Probable 203.0 0.98 6,391"
+  },
+  "total_gpt": {
+   "v": 0.98,
+   "unit": "g/t Au",
+   "page": 48,
+   "quote": "Proven and Probable 203.0 0.98 6,391"
+  },
+  "total_koz": {
+   "v": 6391,
+   "unit": "koz Au",
+   "page": 48,
+   "quote": "Proven and Probable 203.0 0.98 6,391"
+  },
+  "reserve_gold_price": {
+   "v": 1200,
+   "unit": "US$/oz",
+   "page": 48,
+   "quote": "3. Mineral Reserves used the following assumptions: gold price of $1,200/oz; fixed process recovery of 91.8%;"
+  },
+  "extended_case_total_mt": {
+   "v": 233.0,
+   "unit": "Mt",
+   "page": 48,
+   "quote": "Proven and Probable 233.0 0.97 7,284",
+   "note": "The larger Extended Case; not used here"
+  }
+ },
+ "plan": {
+  "ore_processed_mt": {
+   "v": 203.0,
+   "unit": "Mt",
+   "page": 48,
+   "quote": "Proven and Probable 203.0 0.98 6,391"
+  },
+  "grade_processed_gpt": {
+   "v": 0.98,
+   "unit": "g/t Au",
+   "page": 48,
+   "quote": "Proven and Probable 203.0 0.98 6,391"
+  },
+  "recovered_koz": {
+   "v": 5868,
+   "unit": "koz Au",
+   "page": 365,
+   "quote": "Au recovered koz 5,868 427 408 439 560 537 349 319 325 394 475 479 425 269 201 167 95"
+  },
+  "waste_mt": {
+   "v": 486.663,
+   "unit": "Mt",
+   "page": 365,
+   "quote": "Waste kmt 486,663 7,733 28,862 47,021 44,660 42,446 39,750 40,176 48,910 48,911 48,910 44,935 27,229 11,103 4,902 955 159",
+   "note": "The reserve table gives 491.7 Mt of mine rock (p48)"
+  },
+  "strip_ratio": {
+   "v": 2.4,
+   "unit": "waste:ore (t/t)",
+   "page": 49,
+   "quote": "of waste for a resulting stripping ratio of 2.4:1. The 203 Mt processed fits within the"
+  },
+  "waste_in_production_mt": {
+   "v": 450.1,
+   "unit": "Mt",
+   "page": 365,
+   "quote": "Waste kmt 486,663 7,733 28,862 47,021 44,660 42,446 39,750 40,176 48,910 48,911 48,910 44,935 27,229 11,103 4,902 955 159",
+   "derived": "486.663 less the 7.733 and 28.862 Mt mined in 2019 and 2020"
+  },
+  "mine_life_years": {
+   "v": 16,
+   "unit": "years",
+   "page": 54,
+   "quote": "Over the proposed Base Case LOM of 16 years, tailings production is approximately"
+  },
+  "mining_method": {
+   "v": "open pit, 220 t autonomous trucks and 34 m3 shovels",
+   "unit": "",
+   "page": 49,
+   "quote": "The Base Case is designed as a truck-shovel operation assuming 220 t autonomous"
+  },
+  "inferred_share_pct": {
+   "v": 0,
+   "unit": "%",
+   "page": 44,
+   "quote": "Only Mineral Resources that were classified as Measured and Indicated were given",
+   "derived": "the plan is the Proven and Probable reserve"
+  }
+ },
+ "plant": {
+  "throughput_tpd": {
+   "v": 36000,
+   "unit": "t/d",
+   "page": 52,
+   "quote": "destruction. Plant throughput will be 36,000 t/d and it is expected that a ramp-up"
+  },
+  "throughput_mtpa": {
+   "v": 13.14,
+   "unit": "Mt/yr",
+   "page": 365,
+   "quote": "Mill Direct Feed kmt 144,234 4,692 10,201 11,355 13,140 13,140 13,140 13,139 13,140 13,140 13,140 11,438 11,729 2,563 276",
+   "derived": "13,140 kt a year in the full years of Table 22-2"
+  },
+  "recovery_pct": {
+   "v": 91.8,
+   "unit": "%",
+   "page": 250,
+   "quote": "The average recovery estimate remains as set during the pre-feasibility study at 91.8%"
+  },
+  "testwork": {
+   "v": "pilot plant for the high-pressure grinding rolls",
+   "unit": "",
+   "page": 244,
+   "quote": "Work was also performed at the pilot plant level for HPGR testing at COREM. COREM"
+  },
+  "ramp_up_months": {
+   "v": 10,
+   "unit": "months",
+   "page": 52,
+   "quote": "period of 10 months will be required to reach the design throughput."
+  },
+  "mill_power_mw": {
+   "v": 50.7,
+   "unit": "MW",
+   "page": 52,
+   "quote": "The mill will require approximately 50.7 MW of power to operate at full capacity."
+  },
+  "power": {
+   "v": "grid: new 44 km 115 kV line",
+   "unit": "",
+   "page": 52,
+   "quote": "new 44 km-long 115 kV electrical power transmission line from Shining Tree Junction"
+  }
+ },
+ "opex": {
+  "mining_lom_musd": {
+   "v": 1366,
+   "unit": "US$M",
+   "page": 358,
+   "quote": "Mining operating 1,366 46"
+  },
+  "mining_per_t_ore": {
+   "v": 6.73,
+   "unit": "US$/t milled",
+   "page": 358,
+   "quote": "Mining 6.73"
+  },
+  "mining_per_t_moved_used": {
+   "v": 2.09,
+   "unit": "US$/t moved",
+   "page": 365,
+   "quote": "Mining 000 US$ 943,666 1,366,205 95,774 102,138 119,049 106,067 106,979 132,475 107,995 107,060 122,779 104,592 84,629 63,054 41,220 32,793 21,598 18,003",
+   "derived": "1,366.2 / (203.0 Mt milled + 450.1 Mt of waste moved in production)"
+  },
+  "processing_lom_musd": {
+   "v": 1283,
+   "unit": "US$M",
+   "page": 358,
+   "quote": "Processing 1,283 44"
+  },
+  "processing_per_t": {
+   "v": 6.32,
+   "unit": "US$/t milled",
+   "page": 358,
+   "quote": "Processing 6.32"
+  },
+  "ga_lom_musd": {
+   "v": 298,
+   "unit": "US$M",
+   "page": 358,
+   "quote": "G&A 298 10"
+  },
+  "ga_per_t": {
+   "v": 1.47,
+   "unit": "US$/t milled",
+   "page": 358,
+   "quote": "G&A 1.47"
+  },
+  "total_per_t": {
+   "v": 14.52,
+   "unit": "US$/t milled",
+   "page": 358,
+   "quote": "Total 14.52"
+  }
+ },
+ "sales": {
+  "payable_koz": {
+   "v": 5866,
+   "unit": "koz Au",
+   "page": 365,
+   "quote": "Au payable koz 5,866 425 408 439 560 537 349 319 325 394 475 479 425 269 201 167 95"
+  },
+  "refining_transport_per_oz": {
+   "v": 1.75,
+   "unit": "US$/oz",
+   "page": 361,
+   "quote": "estimating costs at approximately $1.75/oz Au, which has been used in the cashflow"
+  },
+  "refining_transport_lom_kusd": {
+   "v": 10268,
+   "unit": "US$'000",
+   "page": 365,
+   "quote": "Dore refining, transport, insurance and other charges 000 US$ 6,957 10,268 747 714 768 981 940 610 559 568 689 831 838 743 471 351 292 167"
+  }
+ },
+ "fiscal": {
+  "royalties_lom_musd": {
+   "v": 68,
+   "unit": "US$M",
+   "page": 361,
+   "quote": "approximately $68 M over the life of the Project."
+  },
+  "royalty_range": {
+   "v": "0% to 1.5% by zone of the pit",
+   "unit": "",
+   "page": 361,
+   "quote": "The royalty rates are presented in Section 4. Royalties range from 0% to a maximum of"
+  },
+  "owners_other_costs_lom_musd": {
+   "v": 243,
+   "unit": "US$M",
+   "page": 361,
+   "quote": "amount to approximately $243 M over the life of the Project.",
+   "note": "Commitments to stakeholders"
+  },
+  "royalty_and_other_pct": {
+   "v": 4.25,
+   "unit": "% of revenue",
+   "page": 365,
+   "quote": "Total royalties and owner's other costs 000 US$ 213,261 311,705 24,473 20,412 23,430 37,245 35,170 14,245 9,260 12,896 14,961 31,176 33,535 28,648 13,051 6,861 3,951 2,391",
+   "derived": "311.7 / 7,332.7"
+  },
+  "federal_income_tax_pct": {
+   "v": 15,
+   "unit": "%",
+   "page": 362,
+   "quote": "Income Tax Act (Canada). The applicable Federal income tax rate is 15% of taxable"
+  },
+  "ontario_income_tax_pct": {
+   "v": 11.5,
+   "unit": "%",
+   "page": 362,
+   "quote": " Income tax is payable to the Province of Ontario at a tax rate of 11.5% of taxable"
+  },
+  "ontario_mining_tax_pct": {
+   "v": 10,
+   "unit": "%",
+   "page": 362,
+   "quote": " Ontario Mining Tax (OMT) is levied at a rate of 10% on taxable profit in excess of"
+  },
+  "income_taxes_lom_musd": {
+   "v": 515,
+   "unit": "US$M",
+   "page": 362,
+   "quote": " On a non-discounted basis LOM, the model provides for $515 M of Federal and"
+  },
+  "mining_tax_lom_musd": {
+   "v": 214,
+   "unit": "US$M",
+   "page": 362,
+   "quote": "Provincial income taxes, and $214 M of Ontario Mining Tax"
+  },
+  "taxes_lom_kusd": {
+   "v": 736684,
+   "unit": "US$'000",
+   "page": 365,
+   "quote": "Taxes 000 US$ 449,730 736,684 - - - - - 50,975 96,620 31,571 34,254 40,140 66,929 104,067 113,133 101,202 49,124 26,616 16,457 5,596 - - -"
+  },
+  "opening_losses_musd": {
+   "v": 191,
+   "unit": "US$M",
+   "page": 362,
+   "quote": " On a non-discounted basis LOM, the model provides for $515 M of Federal and",
+   "note": "Not stated in the report",
+   "derived": "operating profit 4,063.6 less capital and closure 1,715.4, mining tax 214 and 515/26.5%"
+  }
+ },
+ "capital": {
+  "initial_capex_musd": {
+   "v": 1281,
+   "unit": "US$M",
+   "page": 352,
+   "quote": "Total initial capital cost 1,281"
+  },
+  "initial_capex_kusd": {
+   "v": 1281382,
+   "unit": "US$'000",
+   "page": 365,
+   "quote": "Total Initial Capital 000 US$ 1,241,630 1,281,382 446,594 834,789"
+  },
+  "mining_musd": {
+   "v": 323,
+   "unit": "US$M",
+   "page": 352,
+   "quote": "Mining 323"
+  },
+  "infrastructure_musd": {
+   "v": 143,
+   "unit": "US$M",
+   "page": 352,
+   "quote": "On-site infrastructure 143"
+  },
+  "plant_musd": {
+   "v": 346,
+   "unit": "US$M",
+   "page": 352,
+   "quote": "Processing plant 346"
+  },
+  "tailings_musd": {
+   "v": 67,
+   "unit": "US$M",
+   "page": 352,
+   "quote": "Tailings 67"
+  },
+  "off_site_musd": {
+   "v": 42,
+   "unit": "US$M",
+   "page": 352,
+   "quote": "Off-site facilities 42"
+  },
+  "indirects_musd": {
+   "v": 188,
+   "unit": "US$M",
+   "page": 352,
+   "quote": "Indirects 188"
+  },
+  "owners_costs_musd": {
+   "v": 27,
+   "unit": "US$M",
+   "page": 352,
+   "quote": "Owner’s costs 27"
+  },
+  "contingency_musd": {
+   "v": 100,
+   "unit": "US$M",
+   "page": 352,
+   "quote": "Contingency 100"
+  },
+  "additional_indirect_musd": {
+   "v": 45,
+   "unit": "US$M",
+   "page": 352,
+   "quote": "Additional indirect costs 45"
+  },
+  "initial_capex_with_leases_musd": {
+   "v": 1147,
+   "unit": "US$M",
+   "page": 352,
+   "quote": "a total initial capital cost of $1,147 M net of mining equipment leasing. The capital",
+   "note": "Not used here"
+  },
+  "accuracy": {
+   "v": "+15%/-10%",
+   "unit": "",
+   "page": 348,
+   "quote": "with an expected accuracy of +15%/-10% of the final Project cost."
+  },
+  "sustaining_capex_lom_kusd": {
+   "v": 371027,
+   "unit": "US$'000",
+   "page": 365,
+   "quote": "Sustaining Capital 000 US$ 254,831 371,027 35,086 30,066 30,172 35,641 18,436 23,852 19,382 28,337 40,027 22,541 17,337 21,223 16,026 15,980 16,903 19"
+  },
+  "closure_kusd": {
+   "v": 62952,
+   "unit": "US$'000",
+   "page": 365,
+   "quote": "Closure Costs 000 US$ 26,666 62,952 73 146 576 285 358 467 845 927 636 2,179 1,126 3,510 848 3,966 967 4,058 1,229 40,757",
+   "note": "Net of bond fees and salvage (p352)"
+  },
+  "working_capital": {
+   "v": "payables 45 days, receivables 30 days, inventories US$18.7M",
+   "unit": "",
+   "page": 361,
+   "quote": "paid within 45 days and accounts receivable received within 30 days, with an additional"
+  },
+  "inventory_kusd": {
+   "v": 18905,
+   "unit": "US$'000",
+   "page": 365,
+   "quote": "Working inventory 000 US$ 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905"
+  },
+  "inventory_days_used": {
+   "v": 36,
+   "unit": "days of site costs",
+   "page": 365,
+   "quote": "Working inventory 000 US$ 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905 18,905",
+   "derived": "18,905 x 365 x the 15.5 years of full-rate milling / 2,947,118"
+  }
+ },
+ "schedule": {
+  "construction_months": {
+   "v": 30,
+   "unit": "months",
+   "page": 348,
+   "quote": "cost estimate is based on a 30-month Base Case development schedule starting upon"
+  },
+  "pre_production_years": {
+   "v": 2,
+   "unit": "years",
+   "page": 364,
+   "quote": "Note: base case NPV is highlighted. * Payback period is after two years of pre-production",
+   "derived": "stated in words"
+  },
+  "environmental_assessment": {
+   "v": "approved by the Province; no new federal assessment needed",
+   "unit": "",
+   "page": 53,
+   "quote": "IAMGOLD received Provincial ministerial approval of the 2015 Environmental"
+  }
+ },
+ "economics": {
+  "gold_price": {
+   "v": 1250,
+   "unit": "US$/oz",
+   "page": 365,
+   "quote": "Gold US$/oz 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250 1,250"
+  },
+  "fx": {
+   "v": 1.3,
+   "unit": "C$ per US$",
+   "page": 361,
+   "quote": "analysis, the assumed exchange rate for the LOM is US$1.00:C$1.30. The exchange rate"
+  },
+  "discount_rate_pct": {
+   "v": 5,
+   "unit": "%",
+   "page": 363,
+   "quote": "The Base Case after-tax NPV 5% is $788 M. The after-tax IRR is 14.5%. The after-tax"
+  },
+  "npv5_post_tax_musd": {
+   "v": 788,
+   "unit": "US$M",
+   "page": 364,
+   "quote": "NPV 5% US$M 1,238 788"
+  },
+  "npv5_post_tax_kusd": {
+   "v": 788226,
+   "unit": "US$'000",
+   "page": 365,
+   "quote": "NPV 5% 000 US$ 788,226"
+  },
+  "npv5_pre_tax_musd": {
+   "v": 1238,
+   "unit": "US$M",
+   "page": 364,
+   "quote": "NPV 5% US$M 1,238 788"
+  },
+  "npv8_post_tax_musd": {
+   "v": 462,
+   "unit": "US$M",
+   "page": 364,
+   "quote": "NPV 8% US$M 803 462"
+  },
+  "npv10_post_tax_musd": {
+   "v": 290,
+   "unit": "US$M",
+   "page": 364,
+   "quote": "NPV 10% US$M 577 290"
+  },
+  "irr_post_tax_pct": {
+   "v": 14.5,
+   "unit": "%",
+   "page": 364,
+   "quote": "IRR % 17.8 14.5"
+  },
+  "irr_pre_tax_pct": {
+   "v": 17.8,
+   "unit": "%",
+   "page": 364,
+   "quote": "IRR % 17.8 14.5"
+  },
+  "payback_years": {
+   "v": 4.5,
+   "unit": "years",
+   "page": 364,
+   "quote": "Payback period* year 4.2 4.5"
+  },
+  "undiscounted_post_tax_musd": {
+   "v": 1612,
+   "unit": "US$M",
+   "page": 364,
+   "quote": "Cumulative cash flow US$M 2,348 1,612"
+  },
+  "cash_cost_per_oz": {
+   "v": 594,
+   "unit": "US$/oz",
+   "page": 363,
+   "quote": "The LOM total cash cost is $594/oz Au derived from mining, processing, on-site G&A,"
+  },
+  "aisc_per_oz": {
+   "v": 668,
+   "unit": "US$/oz",
+   "page": 363,
+   "quote": "$668/oz Au derived from total cash costs plus sustaining capital (including interest on"
+  },
+  "npv5_with_leases_musd": {
+   "v": 795,
+   "unit": "US$M",
+   "page": 367,
+   "quote": "NPV 5% US$M 1,242 795",
+   "note": "Not used here"
+  },
+  "npv5_extended_case_musd": {
+   "v": 898,
+   "unit": "US$M",
+   "page": 451,
+   "quote": "NPV 5% US$M 1,400 898",
+   "note": "Not used here"
+  }
+ },
+ "cashflow": {
+  "table": "Table 22-2, Base Case financial model without mining equipment leasing",
+  "pages": [
+   365
+  ],
+  "years": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026,
+   2027,
+   2028,
+   2029,
+   2030,
+   2031,
+   2032,
+   2033,
+   2034,
+   2035,
+   2036,
+   2037,
+   2038,
+   2039
+  ],
+  "unit_note": "Calendar years as printed; 2019 and 2020 are before production. Blank cells are 0. The page prints the present value and the life-of-mine total before the years.",
+  "rows": {
+   "ore_mined_kt": {
+    "v": [
+     2,
+     9155,
+     10503,
+     14451,
+     17819,
+     22300,
+     21874,
+     13140,
+     13139,
+     13140,
+     17115,
+     19656,
+     18297,
+     14095,
+     2984,
+     410,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lom": 208078,
+    "unit": "kt",
+    "page": 365,
+    "quote": "Ore kmt 208,078 2 9,155 10,503 14,451 17,819 22,300 21,874 13,140 13,139 13,140 17,115 19,656 18,297 14,095 2,984 410"
+   },
+   "waste_mined_kt": {
+    "v": [
+     7733,
+     28862,
+     47021,
+     44660,
+     42446,
+     39750,
+     40176,
+     48910,
+     48911,
+     48910,
+     44935,
+     27229,
+     11103,
+     4902,
+     955,
+     159,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lom": 486663,
+    "unit": "kt",
+    "page": 365,
+    "quote": "Waste kmt 486,663 7,733 28,862 47,021 44,660 42,446 39,750 40,176 48,910 48,911 48,910 44,935 27,229 11,103 4,902 955 159"
+   },
+   "mill_direct_feed_kt": {
+    "v": [
+     0,
+     0,
+     4692,
+     10201,
+     11355,
+     13140,
+     13140,
+     13140,
+     13139,
+     13140,
+     13140,
+     13140,
+     11438,
+     11729,
+     2563,
+     276,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lom": 144234,
+    "unit": "kt",
+    "page": 365,
+    "quote": "Mill Direct Feed kmt 144,234 4,692 10,201 11,355 13,140 13,140 13,140 13,139 13,140 13,140 13,140 11,438 11,729 2,563 276"
+   },
+   "gold_recovered_koz": {
+    "v": [
+     0,
+     0,
+     427,
+     408,
+     439,
+     560,
+     537,
+     349,
+     319,
+     325,
+     394,
+     475,
+     479,
+     425,
+     269,
+     201,
+     167,
+     95,
+     0,
+     0,
+     0
+    ],
+    "lom": 5868,
+    "unit": "koz",
+    "page": 365,
+    "quote": "Au recovered koz 5,868 427 408 439 560 537 349 319 325 394 475 479 425 269 201 167 95"
+   },
+   "gold_payable_koz": {
+    "v": [
+     0,
+     0,
+     425,
+     408,
+     439,
+     560,
+     537,
+     349,
+     319,
+     325,
+     394,
+     475,
+     479,
+     425,
+     269,
+     201,
+     167,
+     95,
+     0,
+     0,
+     0
+    ],
+    "lom": 5866,
+    "unit": "koz",
+    "page": 365,
+    "quote": "Au payable koz 5,866 425 408 439 560 537 349 319 325 394 475 479 425 269 201 167 95"
+   },
+   "revenue_kusd": {
+    "v": [
+     0,
+     0,
+     531858,
+     509831,
+     548592,
+     700469,
+     671763,
+     435690,
+     399224,
+     405852,
+     492267,
+     593769,
+     598472,
+     530861,
+     336098,
+     250676,
+     208258,
+     119044,
+     0,
+     0,
+     0
+    ],
+    "lom": 7332724,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Au value 000 US$ 4,967,557 7,332,724 531,858 509,831 548,592 700,469 671,763 435,690 399,224 405,852 492,267 593,769 598,472 530,861 336,098 250,676 208,258 119,044"
+   },
+   "refining_transport_kusd": {
+    "v": [
+     0,
+     0,
+     747,
+     714,
+     768,
+     981,
+     940,
+     610,
+     559,
+     568,
+     689,
+     831,
+     838,
+     743,
+     471,
+     351,
+     292,
+     167,
+     0,
+     0,
+     0
+    ],
+    "lom": 10268,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Dore refining, transport, insurance and other charges 000 US$ 6,957 10,268 747 714 768 981 940 610 559 568 689 831 838 743 471 351 292 167"
+   },
+   "mining_kusd": {
+    "v": [
+     0,
+     0,
+     95774,
+     102138,
+     119049,
+     106067,
+     106979,
+     132475,
+     107995,
+     107060,
+     122779,
+     104592,
+     84629,
+     63054,
+     41220,
+     32793,
+     21598,
+     18003,
+     0,
+     0,
+     0
+    ],
+    "lom": 1366205,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Mining 000 US$ 943,666 1,366,205 95,774 102,138 119,049 106,067 106,979 132,475 107,995 107,060 122,779 104,592 84,629 63,054 41,220 32,793 21,598 18,003"
+   },
+   "processing_kusd": {
+    "v": [
+     0,
+     0,
+     76622,
+     82640,
+     82640,
+     82640,
+     82640,
+     82640,
+     82632,
+     82640,
+     82640,
+     82640,
+     82640,
+     82640,
+     82640,
+     82640,
+     82640,
+     49649,
+     0,
+     0,
+     0
+    ],
+    "lom": 1283229,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Process 000 US$ 833,130 1,283,229 76,622 82,640 82,640 82,640 82,640 82,640 82,632 82,640 82,640 82,640 82,640 82,640 82,640 82,640 82,640 49,649"
+   },
+   "ga_kusd": {
+    "v": [
+     0,
+     0,
+     16346,
+     19269,
+     19269,
+     19269,
+     19269,
+     19269,
+     19267,
+     19269,
+     19269,
+     19269,
+     19269,
+     19269,
+     19269,
+     19269,
+     19269,
+     11576,
+     0,
+     0,
+     0
+    ],
+    "lom": 297684,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "G&A 000 US$ 192,878 297,684 16,346 19,269 19,269 19,269 19,269 19,269 19,267 19,269 19,269 19,269 19,269 19,269 19,269 19,269 19,269 11,576"
+   },
+   "royalty_kusd": {
+    "v": [
+     0,
+     0,
+     4829,
+     4614,
+     5060,
+     6680,
+     6474,
+     3634,
+     3339,
+     3730,
+     4187,
+     5849,
+     5909,
+     5295,
+     3262,
+     2358,
+     1879,
+     1186,
+     0,
+     0,
+     0
+    ],
+    "lom": 68286,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Royalty 000 US$ 46,090 68,286 4,829 4,614 5,060 6,680 6,474 3,634 3,339 3,730 4,187 5,849 5,909 5,295 3,262 2,358 1,879 1,186"
+   },
+   "owners_other_kusd": {
+    "v": [
+     0,
+     0,
+     19644,
+     15798,
+     18371,
+     30564,
+     28696,
+     10611,
+     5921,
+     9165,
+     10774,
+     25326,
+     27626,
+     23353,
+     9789,
+     4502,
+     2072,
+     1205,
+     0,
+     0,
+     0
+    ],
+    "lom": 243418,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Owner's Other Costs 000 US$ 167,171 243,418 19,644 15,798 18,371 30,564 28,696 10,611 5,921 9,165 10,774 25,326 27,626 23,353 9,789 4,502 2,072 1,205"
+   },
+   "operating_profit_kusd": {
+    "v": [
+     0,
+     0,
+     317896,
+     284658,
+     303436,
+     454267,
+     426765,
+     186450,
+     179512,
+     183419,
+     251928,
+     355261,
+     377560,
+     336506,
+     179448,
+     108762,
+     80508,
+     37257,
+     0,
+     0,
+     0
+    ],
+    "lom": 4063634,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Operating profit 000 US$ 2,777,665 4,063,634 317,896 284,658 303,436 454,267 426,765 186,450 179,512 183,419 251,928 355,261 377,560 336,506 179,448 108,762 80,508 37,257"
+   },
+   "taxes_kusd": {
+    "v": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     50975,
+     96620,
+     31571,
+     34254,
+     40140,
+     66929,
+     104067,
+     113133,
+     101202,
+     49124,
+     26616,
+     16457,
+     5596,
+     0,
+     0,
+     0
+    ],
+    "lom": 736684,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Taxes 000 US$ 449,730 736,684 - - - - - 50,975 96,620 31,571 34,254 40,140 66,929 104,067 113,133 101,202 49,124 26,616 16,457 5,596 - - -"
+   },
+   "initial_capital_kusd": {
+    "v": [
+     446594,
+     834789,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lom": 1281382,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Total Initial Capital 000 US$ 1,241,630 1,281,382 446,594 834,789"
+   },
+   "sustaining_capital_kusd": {
+    "v": [
+     0,
+     0,
+     35086,
+     30066,
+     30172,
+     35641,
+     18436,
+     23852,
+     19382,
+     28337,
+     40027,
+     22541,
+     17337,
+     21223,
+     16026,
+     15980,
+     16903,
+     19,
+     0,
+     0,
+     0
+    ],
+    "lom": 371027,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Sustaining Capital 000 US$ 254,831 371,027 35,086 30,066 30,172 35,641 18,436 23,852 19,382 28,337 40,027 22,541 17,337 21,223 16,026 15,980 16,903 19"
+   },
+   "closure_kusd": {
+    "v": [
+     0,
+     0,
+     0,
+     73,
+     146,
+     576,
+     285,
+     358,
+     467,
+     845,
+     927,
+     636,
+     2179,
+     1126,
+     3510,
+     848,
+     3966,
+     967,
+     4058,
+     1229,
+     40757
+    ],
+    "lom": 62952,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Closure Costs 000 US$ 26,666 62,952 73 146 576 285 358 467 845 927 636 2,179 1,126 3,510 848 3,966 967 4,058 1,229 40,757"
+   },
+   "cashflow_pre_tax_kusd": {
+    "v": [
+     -446594,
+     -834789,
+     246631,
+     257709,
+     272401,
+     405713,
+     410251,
+     182140,
+     159016,
+     154028,
+     206089,
+     323527,
+     355489,
+     316433,
+     171249,
+     97129,
+     61374,
+     37926,
+     -4370,
+     -1229,
+     -21852
+    ],
+    "lom": 2348273,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Cash flow 000 US$ 1,237,957 2,348,273 (446,594) (834,789) 246,631 257,709 272,401 405,713 410,251 182,140 159,016 154,028 206,089 323,527 355,489 316,433 171,249 97,129 61,374 37,926 (4,370) (1,229) ("
+   },
+   "cashflow_after_tax_kusd": {
+    "v": [
+     -446594,
+     -834789,
+     246631,
+     257709,
+     272401,
+     354738,
+     313631,
+     150569,
+     124762,
+     113887,
+     139160,
+     219461,
+     242356,
+     215231,
+     122125,
+     70513,
+     44917,
+     32330,
+     -4370,
+     -1229,
+     -21852
+    ],
+    "lom": 1611589,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Cash flow 000 US$ 788,226 1,611,589 (446,594) (834,789) 246,631 257,709 272,401 354,738 313,631 150,569 124,762 113,887 139,160 219,461 242,356 215,231 122,125 70,513 44,917 32,330 (4,370) (1,229) (21"
+   },
+   "mill_stockpile_feed_kt": {
+    "v": [
+     0,
+     0,
+     6455,
+     2939,
+     1785,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1702,
+     1411,
+     10577,
+     12864,
+     13140,
+     7894,
+     0,
+     0,
+     0
+    ],
+    "lom": 58766,
+    "unit": "kt",
+    "page": 365,
+    "quote": "Stockpile Mill Feed kmt 58,766 6,455 2,939 1,785 1,702 1,411 10,577 12,864 13,140 7,894",
+    "note": "Years placed so that the two feeds add up to 13,140 kt"
+   },
+   "working_capital_kusd": {
+    "v": [
+     0,
+     0,
+     -36179,
+     3190,
+     -718,
+     -12337,
+     2208,
+     19899,
+     -647,
+     -209,
+     -4885,
+     -8557,
+     -2555,
+     2275,
+     11337,
+     5194,
+     1735,
+     1656,
+     -313,
+     0,
+     18905
+    ],
+    "lom": 0,
+    "unit": "US$'000",
+    "page": 365,
+    "quote": "Change in working capital 000 US$ (16,581) 0 (36,179) 3,190 (718) (12,337) 2,208 19,899 (647) (209) (4,885) (8,557) (2,555) 2,275 11,337 5,194 1,735 1,656 (313) 18,905"
+   }
+  },
+  "check": {
+   "largest_gap_rebuilding_pre_tax_cash_flow_kusd": 1,
+   "largest_gap_after_taxes_kusd": 1,
+   "npv5_first_year_undiscounted_kusd": 788225,
+   "npv5_every_year_discounted_kusd": 750690,
+   "published_kusd": 788226,
+   "note": "The printed cash flows give the published NPV only when 2019 is not discounted."
+  }
+ },
+ "flags": [
+  "Taxes are US$736.7M in Table 22-2 (p365); the text gives US$515M of income tax and US$214M of mining tax, US$729M (p362).",
+  "The build takes 30 months (p348), but the cash flow spends the initial capital in two calendar years, 2019 and 2020 (p365).",
+  "Ore mined is 208.1 Mt in Table 22-2 and ore milled 203.0 Mt (p365); the reserve is 203.0 Mt (p48).",
+  "Waste is 486.7 Mt in Table 22-2 (p365) and 491.7 Mt in the reserve table (p48).",
+  "Page 363 cites “Table 21-1” for the financial results; they are in Table 22-1 (p364).",
+  "The inventories listed on p361 (US$15M, US$2M and US$1.7M) add to US$18.7M; Table 22-2 carries US$18.9M (p365).",
+  "The report does not state the tax pools brought forward. Its income tax implies deductions of about US$191M beyond this project’s own capital and mining tax.",
+  "Table 22-2 (p365) prints the gold recovered by year, but no head grade."
+ ]
+}

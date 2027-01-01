@@ -403,7 +403,9 @@ table.res.c-sched-t input { min-width: 50px; padding: 4px 5px; appearance: textf
 .c-sp-t td { font-variant-numeric: tabular-nums; }
 .c-prof { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 10px 22px; align-items: start; }
 .c-prof-t { width: 100%; }
-.c-bridge { margin: 4px 0 10px; }
+.c-prof .table-wrap > p { margin: 0; padding: 7px 10px 8px; border-top: 1px solid var(--line); }
+.c-bridge { margin: 0; }
+.c-bridge tfoot tr:last-child > * { border-bottom: 0; }
 .c-bridge th[scope="row"] { text-align: left; }
 .c-bridge thead th:first-child { text-align: left; }
 .c-bridge tfoot th, .c-bridge tfoot td { font-weight: 700; border-top: 1px solid var(--line-strong); }
@@ -1097,8 +1099,8 @@ const isoText = (iso) => dateText(Date.parse(`${iso}T00:00:00Z`));
 // and Quebrada Blanca 2's implies (it leaves out escalation). A date no index covers keeps the ratio as reported.
 function priceAt(ccy, iso) {
   const m = /^(\d{4})-(\d{2})/.exec(iso || ''); if (!m) return null; const y = +m[1]; const mo = +m[2];
-  if (ccy === 'AUD') { const i = (y - 2019) * 4 + Math.floor((mo - 1) / 3); return i >= 0 && i < AU_CPI_Q.length ? AU_CPI_Q[i] : null; }
-  if (ccy === 'CAD') { const i = (y - 2019) * 12 + mo - 1; return i >= 0 && i < CA_CPI_M.length ? CA_CPI_M[i] : null; }
+  if (ccy === 'AUD') { const i = (y - CPI_FROM.AUD) * 4 + Math.floor((mo - 1) / 3); return i >= 0 && i < AU_CPI_Q.length ? AU_CPI_Q[i] : null; }
+  if (ccy === 'CAD') { const i = (y - CPI_FROM.CAD) * 12 + mo - 1; return i >= 0 && i < CA_CPI_M.length ? CA_CPI_M[i] : null; }
   if (ccy === 'USD') return CPI_U[y] || (y === MONEY_BASE.real ? CPI_TO : null);
   return null;
 }
@@ -1538,8 +1540,9 @@ function runCore(asset, o) {
     const growth = (c.growthCapex[r.year] || 0) + (c.expCapex && r.year <= endYear ? (c.expCapex[r.year] || 0) * (1 + P.capex) : 0);
     const development = ((c.devCapex[r.year] || 0) * (1 + P.capex) + ((c.devFixed && c.devFixed[r.year]) || 0)) * (1 + P.finCost);
     const capex = sustaining + growth + development;
+    // Capital is deducted for tax as the ore is mined (units of production) or, if chosen, as fast as profits allow. What is left goes in the final year.
     const share = last ? 1 : (remOre > 0 ? r.ore / remOre : 0);
-    const depreciation = (taxBase + capex) * Math.min(1, share);
+    const depreciation = f.writeOffFirst && !last ? Math.min(taxBase + capex, Math.max(0, ebitda)) : (taxBase + capex) * Math.min(1, share);
     taxBase = taxBase + capex - depreciation; remOre -= r.ore;
     let taxable = ebitda - depreciation;
     // Mining taxes on profit, charged each year on mining profit (EBITDA less tax depreciation) and deductible for income tax.
@@ -2361,7 +2364,7 @@ function liAssumptions() {
     { label: 'Stoppages', value: 'Counted as expected values: a p% yearly chance of an n-month stoppage cuts each year’s output by p × n/12', note: '40% of site costs carry on through a stoppage.' },
     { label: 'Rule changes “within three years”', value: 'Equally likely in each of years 1–3', note: 'The expected royalty rise ramps in at min(1, t/3).' },
     { label: 'Higher state stake', value: 'Taken without payment, and funds nothing, like the free carry', note: 'The owner’s share of positive cash flows falls pro rata; negative cash flows fall on the owner at its share before the rise.' },
-    { label: 'Tax depreciation', value: 'Units of production', note: 'Whatever is left is deducted in the final year.' },
+    { label: 'Tax depreciation', value: 'Units of production, or as soon as profits allow if you choose it under Fiscal', note: 'Whatever is left is deducted in the final year.' },
     { label: 'Mining taxes on profit', value: 'Charged each year on mining profit (EBITDA less tax depreciation) and deducted for income tax', note: `Flat (Ontario, Nevada), by profit-margin slice (Quebec; Peru’s regalía, with its floor on sales, and IEM), BC’s ${pc(BC_TAX.netCurrentProceeds)} then ${pc(BC_TAX.netRevenue)} once capital is recovered, or Chile’s Ley 21.591 by tonnes sold, copper share and margin, with its cap. Peru’s workers’ share is charged on profit after its regalía and IEM. Each preset’s rates are under Fiscal. No loss carry-forward for the mining tax; other exemptions and minimum taxes are not modelled.` },
     { label: 'Income tax holiday', value: 'A preset’s holiday charges no income tax from the year of first production for that many years', note: 'Profits made in the holiday use up tax losses carried from before it, an assumption: the codes do not say. Entering an income tax rate drops the holiday.' },
     { label: 'Discounting', value: `Cash flows dated ${yearEndText()} each year and discounted from the valuation date, ${asAtText()}, by actual days`, note: `As Excel’s XNPV and XIRR do. A later or earlier date relabels the years, and each model year takes a deck’s prices for the calendar days it covers (before a deck’s first year, that year’s price); the Capex and schedule risk then counts only the builds whose outcomes were public by that date. The reference data’s decks, exchange rates, country premiums and typical costs stay as at ${dataToText()}.` },
@@ -2715,7 +2718,7 @@ function depositAsset(d, id, opts = {}) {
       growthCapex: {}, devCapex: D.devCapex, devFixed: D.devFixed, expCapex: D.expCapex, sustYear: D.sustYear, corporatePerOz: 0, corporateFixed: D.corporateM * 1e6, rampFixed: D.rampFixed, restartCost: Math.max(0, d.restartM || 0) * 1e6 * costFxOf(d), explorationPerOz: 0, haulagePerT: 0, logisticsPerUnit: D.logisticsPerT * D.perUnit, otherPerUnit: D.otherPerT,
       freightPerUnit: D.freight * D.perUnit, byproductPerUnit: D.byproduct, siteMult: 1, calibration: null },
     fiscal: { royalties: D.royalties, miningTaxes: D.miningTaxes, depletion: D.depletion, taxRate: D.tax, holidayYears: D.holidayYears, taxBase: Math.max(0, d.taxBaseM || 0) * 1e6, closure: D.closureM * 1e6,
-      wc: { receivableDays: D.wcDays, inventoryDays: D.invDays, payableDays: D.payDays }, wcReleaseHorizon: null, lossCarryForward: true, openingLosses: (d.openingLosses || 0) * 1e6 },
+      wc: { receivableDays: D.wcDays, inventoryDays: D.invDays, payableDays: D.payDays }, wcReleaseHorizon: null, lossCarryForward: true, openingLosses: (d.openingLosses || 0) * 1e6, writeOffFirst: d.taxWriteOff === 'first' },
     wht: (d.wht || 0) / 100,
     stream: null, transaction: null, offtake: D.offtake, mustRun: !!d.mustRun,
     crp: { value: D.crp },
@@ -2752,12 +2755,13 @@ const STUDY_ASSETS = new Set();   // the studies' own assets, valued by the chec
 // decks, presets and build outcomes, so another workbook checks them all again.
 const STUDY_RAW = [];
 const studyById = (id) => EXAMPLES.find((x) => x.id === id) || null;
-const STUDY_FIELDS = ['format', 'formatVersion', 'id', 'label', 'year', 'ccy', 'fx', 'stage', 'extract', 'study', 'company', 'mine', 'mineNote', 'byproductReprice', 'ownBuild', 'capexAccuracy', 'pages', 'd', 'notes'];
+const STUDY_FIELDS = ['format', 'formatVersion', 'id', 'label', 'year', 'ccy', 'fx', 'stage', 'extract', 'study', 'company', 'mine', 'mineNote', 'byproductReprice', 'ownBuild', 'built', 'capexAccuracy', 'pages', 'd', 'notes'];
 const STUDY_STAGE_NAME = { scoping: 'Scoping study', pfs: 'Pre-feasibility study', fs: 'Feasibility study' };
 // The study's own notes on the inputs, with the values the page reads them as; the rest of a study's inputs are the project inputs.
 const STUDY_NOTE_FIELDS = { testwork: ['pilot', 'bench', 'none'], power: ['grid', 'gas', 'diesel', 'hybrid'], permits: ['granted', 'progress', 'none'], operator: ['similar', 'other', 'none'], capexBasis: ['fs', 'pfs', 'scoping'] };
 const COMPANY_FIELDS = ['dealCcy', 'sharePrice', 'sharesM', 'cashM', 'debtM'];
 const PAGE_REF = /^\d{1,4}([,–-] ?\d{1,4}){0,5}$/;   // a page, or pages: "34", "34, 36", "72-74"
+const MONTH_OR_DAY = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;   // "2018-07" or "2018-07-25"
 const plainObj = (v) => v != null && typeof v === 'object' && !Array.isArray(v);
 const plainText = (v, n) => typeof v === 'string' && v.length <= n && !/[\u0000-\u001f\u007f]/.test(v);   // one line, no control characters
 
@@ -2774,7 +2778,7 @@ function checkStudy(o) {
   const ccy = o.ccy == null ? 'USD' : o.ccy;
   if (!hasOwn(PRICE_LEVEL, ccy)) no('its "ccy" is not USD, AUD or CAD');
   else if (ccy !== 'USD' ? !(finNum(o.fx) && o.fx > 0.05 && o.fx < 20) : o.fx != null && o.fx !== 1) no('its "fx" is not the study’s rate, US$ per unit of its currency');
-  if (!(Number.isInteger(o.year) && o.year >= 2018 && o.year <= 2030 && levelOf(hasOwn(PRICE_LEVEL, ccy) ? ccy : 'USD', o.year) > 0)) no('its "year" is not one the price indices cover');
+  if (!(Number.isInteger(o.year) && o.year <= 2030 && levelOf(hasOwn(PRICE_LEVEL, ccy) ? ccy : 'USD', o.year) > 0)) no('its "year" is not one the price indices cover');
   if (o.stage != null && !hasOwn(STUDY_STAGE_NAME, o.stage)) no('its "stage" is not scoping, pfs or fs');
   if (o.extract != null && !(plainText(o.extract, 120) && /^[\w./-]+$/.test(o.extract))) no('its "extract" is not a file path');
   const s = o.study;
@@ -2806,6 +2810,7 @@ function checkStudy(o) {
     && finNum(r.goldPerLb) && r.goldPerLb > 0 && r.goldPerLb < 100 && finNum(r.atGold) && r.atGold > 0 && finNum(r.otherPerLb) && r.otherPerLb >= 0 && comOf(ctx) === 'copper')) no('"byproductReprice" is not a gold credit per pound of copper');
   if (o.mineNote != null && !(plainText(o.mineNote, 300) && (o.mineNote.match(/\{[^}]*\}/g) || []).every((t) => t === '{goldLT}' && r != null))) no('"mineNote" is over 300 characters or holds a placeholder other than {goldLT}');
   if (o.ownBuild != null && !(typeof o.ownBuild === 'string' && BUILDS.some((b) => b.id === o.ownBuild))) no('"ownBuild" is not one of the build outcomes');
+  if (o.built != null && !(typeof o.built === 'string' && MONTH_OR_DAY.test(o.built) && +o.built.slice(0, 4) >= o.year && o.ownBuild == null)) no('"built" is not a month or day of first production after the study, such as "2018-07" (a study with "ownBuild" has it in the build outcomes)');
   const a = o.capexAccuracy;
   if (a != null && !(Array.isArray(a) && a.length === 3 && finNum(a[0]) && a[0] >= -0.5 && a[0] < 0 && finNum(a[1]) && a[1] > 0 && a[1] <= 1 && typeof a[2] === 'string' && PAGE_REF.test(a[2]))) no('"capexAccuracy" is not [low, high, page], such as [-0.15, 0.15, "41"]');
   if (o.pages != null && !(plainObj(o.pages) && Object.entries(o.pages).every(([k, v]) => hasOwn(F, k) && typeof v === 'string' && PAGE_REF.test(v)))) no('"pages" is not a page for each input');
@@ -3164,7 +3169,7 @@ const REF_SHEETS = [
     ['ed', 'Edition', RC.date('month'), 11, 'The edition’s month.', need], ['on', 'Released', RC.date('day'), 13, 'The day it came out.', need], ['book', 'Has a forecast workbook', RC.yes, 14, 'No if the edition came without one: its prices cannot be added to Past forecasts.', need]] },
   { id: 'indices', tab: 'Price indices', group: 'prices', what: 'Consumer prices, which bring every cost to one year’s money.', by: ['ix', 'at'], cols: [
     ['ix', 'Index', RC.pick({ 'US CPI': 'us', 'Australian CPI': 'au', 'Canadian CPI': 'ca' }), 15, 'US CPI, Australian CPI or Canadian CPI.', need],
-    ['at', 'Period', RC.date('year', 'quarter', 'month'), 11, 'US CPI: a year for its average, and the month Settings gives as Money. Australian CPI: a quarter, such as 2026-Q3, from 2019-Q1 with none missing. Canadian CPI: a month from Jan 2019 with none missing.', need],
+    ['at', 'Period', RC.date('year', 'quarter', 'month'), 11, 'US CPI: a year for its average, and the month Settings gives as Money. Australian CPI: a quarter, such as 2026-Q3. Canadian CPI: a month. Both start in 2019 or earlier, with none missing: a study can be as old as its currency’s index.', need],
     ['v', 'Value', RC.num(1, 1e5), 11, 'The index.', need], ['src', 'Source', RC.text(600), 90, 'The series, and when it was published.']] },
   { id: 'fx', tab: 'Exchange rates', group: 'prices', what: 'Today’s exchange rates, and past ones for a valuation date in the past.', by: ['quote', 'use', 'at'], cols: [
     ['quote', 'Quoted as', RC.pick(FX_QUOTE), 13, 'Which way round the rate is, such as US$ per A$ or C$ per US$.', need], ['use', 'Use', RC.pick({ Today: 'today', Past: 'past' }), 8, 'Today: the one rate the page converts at now. Past: the history.', need],
@@ -3337,20 +3342,22 @@ function refJoin(T, say, out) {
   const countries = []; const cAt = new Map();
   for (const r of T.risk) { const k = plainKey(r.country); if (cAt.has(k)) { no('risk', r, 'Country', `“${r.country}” is also on row ${cAt.get(k).r}`); continue; } cAt.set(k, r); countries.push({ country: r.country, basis: r.basis || 'no rating given', crp: r.crp, tax: r.tax, act: r.act, src: r.src }); }
   const country = (id, r) => { const c = cAt.get(plainKey(r.country)); if (!c) no(id, r, 'Country', `“${cut40(r.country)}” is not on the Country risk sheet`); return c ? c.country : r.country; };
-  // Price indices: US CPI by year and at the money month; Australian by quarter and Canadian by month from 2019, none missing
-  const cpi = { annual: {}, latest: null, au: [], ca: [] }; const ixName = { us: 'US CPI', au: 'Australian CPI', ca: 'Canadian CPI' }; const ix = { us: new Map(), au: new Map(), ca: new Map() };
+  // Price indices: US CPI by year and at the money month; Australian by quarter and Canadian by month, from the start of 2019 or of an earlier year, none missing
+  const cpi = { annual: {}, latest: null, au: [], ca: [], auFrom: 2019, caFrom: 2019 }; const ixName = { us: 'US CPI', au: 'Australian CPI', ca: 'Canadian CPI' }; const ix = { us: new Map(), au: new Map(), ca: new Map() };
   for (const r of T.indices) { const k = dateForm(r.at); const ok = r.ix === 'us' ? k !== 'quarter' : k === (r.ix === 'au' ? 'quarter' : 'month');
     if (!ok) { no('indices', r, 'Period', `“${r.t.at}” is not ${r.ix === 'us' ? 'a year or a month: US CPI is held by year, with the month Settings gives as Money' : r.ix === 'au' ? 'a quarter, such as 2026-Q3' : 'a month, such as Sep 2026'}`); continue; }
     if (ix[r.ix].has(r.at)) no('indices', r, 'Period', `${ixName[r.ix]} for ${periodText(r.at)} is also on row ${ix[r.ix].get(r.at).r}`); else ix[r.ix].set(r.at, r); }
-  const run = (id, m, from, name) => { const ks = [...m.keys()].sort(); const vals = []; if (!ks.length) { no(id, null, null, `has no ${name} rows`); return vals; } if (ks[0] !== from) { no(id, m.get(ks[0]), null, `${name} starts at ${periodText(ks[0])}: it must start at ${periodText(from)}`); return vals; }
-    let k = from; for (const have of ks) { if (have !== k) { no(id, m.get(have), null, `${name} has no row for ${periodText(k)}`); return vals; } vals.push(m.get(have).v); k = nextPeriod(k); } return vals; };
+  const run = (id, m, from, name, back) => { const ks = [...m.keys()].sort(); const vals = []; if (!ks.length) { no(id, null, null, `has no ${name} rows`); return vals; }
+    if (ks[0] !== from && !(back && ks[0] < from && ks[0].slice(4) === from.slice(4))) { no(id, m.get(ks[0]), null, `${name} starts at ${periodText(ks[0])}: it must start at ${periodText(from)}${back ? `, or ${/Q/.test(from) ? 'the first quarter' : 'January'} of an earlier year` : ''}`); return vals; }
+    if (back) cpi[back] = +ks[0].slice(0, 4);   // the year it starts
+    let k = ks[0]; for (const have of ks) { if (have !== k) { no(id, m.get(have), null, `${name} has no row for ${periodText(k)}`); return vals; } vals.push(m.get(have).v); k = nextPeriod(k); } return vals; };
   for (const [k, r] of ix.us) if (dateForm(k) === 'year') cpi.annual[k] = r.v; else if (k === set.money) cpi.latest = r.v;
   { const other = [...ix.us.keys()].filter((k) => dateForm(k) === 'month' && k !== set.money); if (other.length) say.note(S.indices, `US CPI for ${andList(other.map(periodText))} is not used: Settings gives ${monthText(set.money)} as Money`); }
   if (cpi.latest == null) no('indices', null, null, `has no US CPI row for ${monthText(set.money)}, the month Settings gives as Money`);
-  cpi.au = run('indices', ix.au, '2019-Q1', 'Australian CPI'); cpi.ca = run('indices', ix.ca, '2019-01', 'Canadian CPI');
+  cpi.au = run('indices', ix.au, '2019-Q1', 'Australian CPI', 'auFrom'); cpi.ca = run('indices', ix.ca, '2019-01', 'Canadian CPI', 'caFrom');
   for (let y = set.from; y < my; y++) {
     if (!(cpi.annual[y] > 0)) no('indices', null, null, `has no US CPI row for ${y}, a year from ${set.from} to the year before Money`);
-    if (cpi.au.length && yearAvg(cpi.au, 4, y) == null) no('indices', null, null, `does not have Australian CPI for all of ${y}`); if (cpi.ca.length && yearAvg(cpi.ca, 12, y) == null) no('indices', null, null, `does not have Canadian CPI for all of ${y}`);
+    if (cpi.au.length && yearAvg(cpi.au, cpi.auFrom, 4, y) == null) no('indices', null, null, `does not have Australian CPI for all of ${y}`); if (cpi.ca.length && yearAvg(cpi.ca, cpi.caFrom, 12, y) == null) no('indices', null, null, `does not have Canadian CPI for all of ${y}`);
   }
   const cpiOf = (id, r, h, year) => { if (year == null || year >= my) return 1; if (!(cpi.annual[year] > 0)) { no(id, r, h, `is ${year}, which has no US CPI row on Price indices`); return 1; } return cpi.latest > 0 ? cpi.latest / cpi.annual[year] : 1; };
   // Exchange rates
@@ -3490,7 +3497,7 @@ const relist = (to, from) => { to.length = 0; to.push(...from); return to; };
 // Puts a workbook's tables where the engine reads them, and forgets what was worked out from the ones before.
 function applyReference(D) {
   MONEY_BASE.month = D.money; MONEY_BASE.real = +D.money.slice(0, 4); relist(MONEY_YEARS, D.years);
-  refill(CPI_U, D.cpi.annual); CPI_TO = D.cpi.latest; relist(AU_CPI_Q, D.cpi.au); relist(CA_CPI_M, D.cpi.ca); relist(FX_AUD_EOM, D.fx.aud); relist(FX_CAD_M, D.fx.cad);
+  refill(CPI_U, D.cpi.annual); CPI_TO = D.cpi.latest; relist(AU_CPI_Q, D.cpi.au); relist(CA_CPI_M, D.cpi.ca); CPI_FROM.AUD = D.cpi.auFrom; CPI_FROM.CAD = D.cpi.caFrom; relist(FX_AUD_EOM, D.fx.aud); relist(FX_CAD_M, D.fx.cad);
   const t = D.fx.today; refill(FX_DEFAULT, { USD: 1, AUD: t.AUD.usd, CAD: t.CAD.usd, GBP: t.GBP.usd }); refill(FX_DEFAULT_AT, { AUD: t.AUD.at, CAD: t.CAD.at, GBP: t.GBP.at });
   for (const c of Object.keys(DECKS)) { refill(DECKS[c], D.decks[c]); refill(TYPICALS[c], D.typicals[c]); relist(JURIS_BY[c], D.presets[c]); }
   refill(REQ_VINTAGES, D.vintages); refill(REQ_RELEASED, D.releases); relist(REQ_NO_WORKBOOK, D.noBook); refill(PRICE_RISK, D.swings); refill(SOURCES, D.sources);
@@ -3653,10 +3660,11 @@ const costMoney = (v, d) => { const c = localCcy(d); const t = money(v); return 
 const CPI_U = {};   // US CPI-U by year, annual averages
 let CPI_TO = 0;   // its latest index, for the month of the page's money (MONEY_BASE)
 const cpiFactor = (year) => (CPI_U[year] ? CPI_TO / CPI_U[year] : 1);
-// Australian CPI by quarter and Canadian CPI by month, from January 2019, for A$ and C$ costs and the money of a past valuation date; and
-// the exchange rates of a past date, from January 2019: A$ at each month end (US$ per A$, [date, rate]), C$ as each month's average (C$ per US$).
+// Australian CPI by quarter and Canadian CPI by month, from the start of the year CPI_FROM gives (2019 or earlier), for A$ and C$ costs and the
+// money of a past valuation date; and the exchange rates of a past date, from January 2019: A$ at each month end (US$ per A$, [date, rate]), C$ as each month's average (C$ per US$).
 const AU_CPI_Q = [];
 const CA_CPI_M = [];
+const CPI_FROM = { AUD: 2019, CAD: 2019 };
 const FX_AUD_EOM = [];
 const FX_CAD_M = [];
 // When each Resources and Energy Quarterly came out (Forecast releases): an edition is in force from its release to the next one. The
@@ -3667,11 +3675,11 @@ const REQ_NO_WORKBOOK = [];
 // values in that year's money, each index's average for the year (a REQ forecast's real prices are in the money of its year); a blank date, or
 // one before or after them, in the page's money, each index's latest. A study dated in the year of that money or later is in it already.
 const MONEY_YEARS = [];   // [first, last]
-const yearAvg = (arr, per, y) => { const i = (y - 2019) * per; if (!(i >= 0) || i + per > arr.length) return null; let t = 0; for (let k = i; k < i + per; k++) t += arr[k]; return t / per; };
+const yearAvg = (arr, from, per, y) => { const i = (y - from) * per; if (!(i >= 0) || i + per > arr.length) return null; let t = 0; for (let k = i; k < i + per; k++) t += arr[k]; return t / per; };
 const PRICE_LEVEL = {
   USD: { name: 'US CPI', year: (y) => CPI_U[y] || null, get now() { return CPI_TO; } },
-  AUD: { name: 'Australian CPI', year: (y) => yearAvg(AU_CPI_Q, 4, y), get now() { return AU_CPI_Q[AU_CPI_Q.length - 1]; } },
-  CAD: { name: 'Canadian CPI', year: (y) => yearAvg(CA_CPI_M, 12, y), get now() { return CA_CPI_M[CA_CPI_M.length - 1]; } }
+  AUD: { name: 'Australian CPI', year: (y) => yearAvg(AU_CPI_Q, CPI_FROM.AUD, 4, y), get now() { return AU_CPI_Q[AU_CPI_Q.length - 1]; } },
+  CAD: { name: 'Canadian CPI', year: (y) => yearAvg(CA_CPI_M, CPI_FROM.CAD, 12, y), get now() { return CA_CPI_M[CA_CPI_M.length - 1]; } }
 };
 const isoOk = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(`${s}T00:00:00Z`));
 const moneyYearOf = (s) => { if (!isoOk(s)) return null; const y = +s.slice(0, 4); return y >= MONEY_YEARS[0] && y <= MONEY_YEARS[1] ? y : null; };
@@ -4088,6 +4096,7 @@ const OPT = {
   plant: [['own', 'Own plant on site'], ['existing', 'Existing plant']],
   mode: [['truck', 'Truck'], ['rail', 'Rail'], ['conveyor', 'Conveyor'], ['barge', 'Barge']],
   base: [['gross', 'Gross revenue'], ['fob', 'FOB value']],
+  writeOff: [['ore', 'As the ore is mined'], ['first', 'As soon as profits allow']],
   build: [['1', '1 year'], ['1.5', '18 months'], ['2', '2 years'], ['2.5', '30 months'], ['3', '3 years'], ['4', '4 years']],
   ramp: [['study', 'Full rate in year 1'], ['slow', 'Slow: 50%, 75%, then full']],
   ccy: [['USD', 'US$'], ['AUD', 'A$'], ['CAD', 'C$'], ['GBP', '£ sterling']],
@@ -4148,6 +4157,7 @@ const F = {
   capex: { label: 'Initial capex', unit: 'US$M', type: 'num', show: (d) => !hasCapexD(d) && !isOpD(d) },
   firstProdIn: { label: 'First production', unit: 'yrs from now', type: 'num', step: 0.25, show: (d) => hasCapexD(d) && !isOpD(d), help: 'Years from the valuation date to the first production, in quarters: 0 starts at once, 0.75 nine months on. Blank: the start of the year after the last development spend. The ramp-up and the plan run from here.' },
   taxBaseM: { label: 'Opening tax base', unit: 'US$M', type: 'num', help: 'Capital already spent and not yet deducted for tax at the valuation date, such as the construction to date: its tax written-down value. It is deducted with new capex as the ore is mined. Spending before the valuation date is sunk, so it is not in capex.' },
+  taxWriteOff: { label: 'Capital deducted for tax', type: 'sel', opts: OPT.writeOff, help: 'When capital is taken off taxable profit: the initial and sustaining capex and any opening tax base. As the ore is mined (blank): each year takes the share of the capital left that its ore is of the ore left. As soon as profits allow: no tax on profit until the capital is written off, as where a new mine can deduct its build at once. Either way the same capital is deducted. With one tax rate the faster choice pays the same tax later, so it is worth more. It can be worth less in a tax holiday, when the deductions run on, and where the rate rises with the profit margin (Botswana, Chile, Peru and Quebec), as later years are then taxed at more.' },
   sustaining: { label: 'Sustaining capex', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].sustKey, d) },
   closure: { label: 'Closure', unit: 'US$M', type: 'num', typical: T('closure_usd_m') },
   corporate: { label: 'Head office', unit: 'US$M/yr', type: 'num', typical: (d) => typicalIn('spodumene', 'corporate_overhead_usd_m', d), help: 'The company’s overhead, from the valuation date until the mine stops. It is valued in the bridge from project NPV to equity value, not in the project NPV, and counts in AISC and in the decision to close a mine that loses cash, since it stops with the mine. Use 0 if an existing company would run the mine.' },
@@ -4210,7 +4220,7 @@ const SECTIONS = [
   { id: 'process', title: 'Processing', keys: ['route', 'recovery', 'concGrade', 'concGradeCu', 'payability', 'processing', 'ga', 'byproduct', 'unitCostRep', 'unitCostBasis'], sum: (d, D) => `${(CP[comOf(d)].routes.find(([k]) => k === D.route) || ['', ''])[1]} · ${num1(D.recovery, 1)}%${isLiD(d) ? ` · SC${D.concGrade}` : ''}` },
   { id: 'logistics', title: 'Haulage and sales', keys: ['plantMode', 'oreHaulKm', 'oreHaulRate', 'LEGS', 'port', 'freight', 'moisture', 'tc', 'rc', 'refining', 'otherPerT', 'infraCapex'],
     sum: (d, D) => (isAuD(d) ? `US$${num1(D.refining + D.otherPerT, 1)}/oz to refine and sell` : isCuD(d) ? `US$${num1(D.logisticsPerT + D.freight, 0)}/wmt to buyer · TC US$${num1(D.tc, 0)}` : `US$${num1(D.logisticsPerT + D.freight, 0)}/t to buyer`) },
-  { id: 'fiscal', title: 'Fiscal', keys: ['juris', 'royalty', 'royaltyBase', 'tax', 'miningTax', 'privateRoyalty', 'openingLosses', 'taxBaseM'], sum: (d, D) => d.juris == null ? 'choose the country' : `${D.juris.label} · tax ${pct(D.tax, 0)}${D.holidayYears ? ` after a ${D.holidayYears}-year holiday` : ''}${D.miningTaxes.length ? ' + mining tax' : ''}${D.carry > 0 ? ` · carry ${pct(D.carry, 0)}` : ''}`,
+  { id: 'fiscal', title: 'Fiscal', keys: ['juris', 'royalty', 'royaltyBase', 'tax', 'miningTax', 'privateRoyalty', 'openingLosses', 'taxBaseM', 'taxWriteOff'], sum: (d, D) => d.juris == null ? 'choose the country' : `${D.juris.label} · tax ${pct(D.tax, 0)}${D.holidayYears ? ` after a ${D.holidayYears}-year holiday` : ''}${D.miningTaxes.length ? ' + mining tax' : ''}${D.carry > 0 ? ` · carry ${pct(D.carry, 0)}` : ''}`,
     more: { title: 'Free carry and withholding tax', keys: ['freeCarry', 'wht'], sum: (d, D) => `${pct(D.carry, 0)} · ${num1(d.wht || 0, 0)}%` } },
   { id: 'capital', title: 'Capital', keys: ['capex', 'CAPEX', 'firstProdIn', 'sustaining', 'closure', 'wcDays', 'invDays', 'payDays', 'decisionYears', 'buildYears', 'ramp', 'rampFixed', 'mustRun', 'restartM'],
     sum: (d, D) => (isOpD(d) ? `In production${D.hasCT ? ` · US$${num1(D.capexM + sum(Object.values(D.expCapex), (x) => x) / 1e6, 0)}M still to spend` : ''}`
@@ -4937,7 +4947,7 @@ let sens10 = null;   // each input ±10% on its own, worked out once a redraw fo
 const sensNow = () => sens10 || (sens10 = inputSens(0.1));
 const sameIn = (x, y) => (x == null && y == null) || (typeof x === 'number' && typeof y === 'number' ? Math.abs(x - y) < 1e-9 : JSON.stringify(x) === JSON.stringify(y));
 // What a choice left blank means: what the model takes, and what its menu shows (a blank stage follows the capex estimate's basis, stageOf).
-const SEL_BLANK = { commodity: 'spodumene', method: 'op', includeInferred: false, plantMode: 'own', royaltyBase: 'gross', buildYears: 2, ramp: 'study', unitCostBasis: 'gross', mustRun: false, costCcy: 'USD', dealCcy: 'USD', buyer: 'junior', offtakeTerms: 'floor' };
+const SEL_BLANK = { commodity: 'spodumene', method: 'op', includeInferred: false, plantMode: 'own', royaltyBase: 'gross', taxWriteOff: 'ore', buildYears: 2, ramp: 'study', unitCostBasis: 'gross', mustRun: false, costCcy: 'USD', dealCcy: 'USD', buyer: 'junior', offtakeTerms: 'floor' };
 const unitOf = (key, d) => { const u = (F[key] || {}).unit; return (typeof u === 'function' ? u(d) : u) || ''; };
 // An input's figure as text, with its unit.
 function inText(key, v, d) {
@@ -5085,8 +5095,13 @@ function findPick(target) {
 const inputsFileHTML = () => `<div class="c-file"><p class="small muted c-file-n">This browser keeps your inputs and settings between visits. Keep this run in a file too: an Excel sheet with every input, risk setting and deck, to change there and open here again. The CSV and Excel exports open the same way.</p>
   <p class="c-file-a"><button type="button" class="btn" data-inputs-save${canExport ? '' : ' hidden'}>Save inputs (Excel)</button><button type="button" class="btn" data-run-open>Open a file</button></p></div>`;
 // A study example is a snapshot of its study: its team, stage, permits and schedule as the study had them. Where the mine has since
-// been built, its build record (Build outcomes) says when it started and what it cost.
-const builtSince = (d) => { const ex = d && d.loaded ? studyById(d.loaded.id) : null; const id = ex && ex.ownBuild; const b = id ? BUILDS.find((x) => x.id === id) : null; return b && b.actual ? b : null; };
+// been built, its build record (Build outcomes) says when it started and what it cost; for a mine with no record there, the study's
+// file says when ("built").
+const builtSince = (d) => {
+  const ex = d && d.loaded ? studyById(d.loaded.id) : null; if (!ex) return null;
+  const b = ex.ownBuild ? BUILDS.find((x) => x.id === ex.ownBuild) : null;
+  return b && b.actual ? b : ex.built ? { actual: ex.built, final: null } : null;
+};
 function snapshotText(d) {
   const L = d && d.loaded; if (!L || !L.year) return '';
   const b = builtSince(d); const sym = b ? CCY_SYM[b.ccy] || `${b.ccy} ` : '';
@@ -6992,7 +7007,7 @@ function inputsUsed(a) {
     ...(D.rampFixed > 0 ? [['Fixed costs in ramp-up', `${num1(D.rampFixed * 100, 0)}%`, `of site costs, charged on the tonnes short of the plant in ${D.rampYears.length} year${D.rampYears.length === 1 ? '' : 's'}`]] : []), ...(D.hasCT ? [...capexTableOf(state.dep).flatMap((r, i) => [['dev', 'development'], ['com', 'of it committed'], ['exp', 'expansion'], ['sus', 'sustaining']].filter(([k]) => r[k] != null).map(([k, t]) => [`Capex ${yearLabel(MODEL.firstYear + i)}, ${t}`, r[k], `${costSym(d)}M, 100%`])),
       ['First production', D.decision + D.build, `years from the valuation date (${fpWhen(D.decision + D.build)})`]]
       : [['Construction starts', yearLabel(MODEL.firstYear + D.decision), 'year'], ['Build time', D.build, 'years'], ['First production', yearLabel(D.firstProd), 'year']]),
-    ['Opening tax base', (d.taxBaseM || 0).toFixed(1), 'US$M'], ['Ownership', ((d.ownership ?? 1) * 100).toFixed(1), '%'],
+    ['Opening tax base', (d.taxBaseM || 0).toFixed(1), 'US$M'], ['Capital deducted for tax', pick(OPT.writeOff, d.taxWriteOff || SEL_BLANK.taxWriteOff), ''], ['Ownership', ((d.ownership ?? 1) * 100).toFixed(1), '%'],
     ...(D.offtake ? [['Offtake share of output', (D.offtake.share * 100).toFixed(1), '%'], ['Offtake term', D.offtake.years, 'years from first production'], ['Offtake terms', { floor: 'market price with a floor', collar: 'market price, floor and cap', fixed: 'fixed price' }[D.offtake.terms], ''],
       [D.offtake.terms === 'fixed' ? 'Offtake fixed price' : 'Offtake floor', D.offtake.price, CP[D.commodity].price], ...(D.offtake.cap != null ? [['Offtake cap', D.offtake.cap, CP[D.commodity].price]] : [])] : []),
     ...(d.partnerM > 0 ? [['Strategic partner’s investment', d.partnerM, 'US$M'], ['Partner’s premium to the share price', d.partnerPremium || 0, '%']] : []),
@@ -8919,7 +8934,7 @@ function cashTable(a, r) {
 const TONGON_REFERENCE = {};
 
 function runChecks() {
-  // The checks value the published workbook's figures, the two test mines and the database's nine studies: without them, one failing check says why.
+  // The checks value the published workbook's figures, the two test mines and nine of the database's studies: without them, one failing check says why.
   if (!REF.pub || REF.use !== REF.pub || REF.mines) {
     return [{ group: 'Reference data', name: 'The published reference workbook and the two test mines are read: the checks value both', ok: false,
       detail: REF.mines ? `the test mines were not read: ${REF.mines.join('; ')}` : `the published workbook was not read: ${(REF.pubBad || ['no reason was given']).slice(0, 3).join('; ')}` }];
@@ -8964,10 +8979,13 @@ function runChecks() {
     const missed = []; for (const [what, tab, h, test, cell] of faults) { const b = copy(); const s = sheetIn(b, tab); const i = rowIn(s, test); if (i < 1) { missed.push(`${what} (no such row)`); continue; } s.rows[i].cells[colIn(s, h)] = cell; const got = readRefBook(b); if (got.data || !got.bad.some((t) => t.startsWith(`${tab}, row ${s.rows[i].r}, ${h}: `))) missed.push(what); }
     const gapped = copy(); { const s = sheetIn(gapped, 'Price indices'); s.rows.splice(rowIn(s, (at) => at('Index') === 'Australian CPI' && at('Period') === '2021-Q2'), 1); }
     const noTab = copy(); noTab.sheets = noTab.sheets.filter((s) => s.name !== 'Price decks');
-    for (const [what, b, part] of [['a quarter missing from an index', gapped, 'no row for 2021-Q2'], ['a sheet that is not there', noTab, 'no sheet called “Price decks”']]) { const got = readRefBook(b); if (got.data || !got.bad.some((t) => t.includes(part))) missed.push(what); }
+    const auRows = (drop) => { const b = copy(); const s = sheetIn(b, 'Price indices'); const c = [colIn(s, 'Index'), colIn(s, 'Period')]; s.rows = s.rows.filter((r, i) => !i || cellStr(r.cells[c[0]]) !== 'Australian CPI' || !drop(cellStr(r.cells[c[1]]))); return b; };
+    const first = `${CPI_FROM.AUD}-Q1`; const midYear = auRows((t) => t === first);
+    for (const [what, b, part] of [['a quarter missing from an index', gapped, 'no row for 2021-Q2'], ['an index that starts part way through a year', midYear, `Australian CPI starts at ${CPI_FROM.AUD}-Q2: it must start at 2019-Q1, or the first quarter of an earlier year`], ['a sheet that is not there', noTab, 'no sheet called “Price decks”']]) { const got = readRefBook(b); if (got.data || !got.bad.some((t) => t.includes(part))) missed.push(what); }
     const back = readRefBook(copy()); const same = !!back.data && JSON.stringify(back.data) === JSON.stringify(R.data);
-    add('A workbook is turned away for any cell the page cannot use, naming its sheet, row and column, and passes unchanged when nothing is', !missed.length && same,
-      missed.length ? `missed: ${andList(missed)}` : same ? `${faults.length + 2} faults turned away; the workbook, as read, passes` : 'the workbook, read again, gives other tables');
+    const late = readRefBook(auRows((t) => t < '2019')).data; const from19 = !!late && late.cpi.auFrom === 2019 && late.cpi.au[0] === AU_CPI_Q[(2019 - CPI_FROM.AUD) * 4];   // a workbook saved before the index went further back
+    add('A workbook is turned away for any cell the page cannot use, naming its sheet, row and column, and passes unchanged when nothing is', !missed.length && same && from19,
+      missed.length ? `missed: ${andList(missed)}` : !same ? 'the workbook, read again, gives other tables' : `${faults.length + 3} faults turned away; the workbook, as read, passes, and ${from19 ? 'so does' : 'so should'} one whose Australian prices start in 2019`);
     // Rows added as someone would in Excel: no ID, and only the columns that must be filled.
     const more = copy(); const grow = (tab, o) => { const s = sheetIn(more, tab); const cells = []; for (const [h, x] of Object.entries(o)) cells[colIn(s, h)] = x; s.rows.push({ r: s.rows[s.rows.length - 1].r + 1, cells }); };
     grow('Price decks', { Metal: text('Gold'), Deck: text('My bank'), Kind: text('Forecast'), Unit: text('US$/oz'), 'Later years': numb(3000), Basis: text('Sourced'), Source: text('A note') });
@@ -8985,7 +9003,8 @@ function runChecks() {
     const ex0 = studyById('ex-manna'); const raw = () => { const o = { format: 'mine-study', formatVersion: 1, ...JSON.parse(JSON.stringify(ex0)) }; delete o.sha; delete o.src; return o; };
     const faults = [['a recovery over 100%', (o) => { o.d.recovery = 150; }], ['a field the page does not read', (o) => { o.run = 'x'; }], ['an id the page uses itself', (o) => { o.id = 'custom'; }],
       ['a process route the page does not have', (o) => { o.d.route = 'magic'; }], ['words in the mine plan', (o) => { o.d.sched = [[1, 'x']]; }], ['a placeholder other than {goldLT}', (o) => { o.mineNote = 'see {price}'; }],
-      ['a deck the page does not have', (o) => { o.d.deck = 'mine'; }], ['a page reference that is not a page', (o) => { o.pages = { capex: 'p9' }; }]];
+      ['a deck the page does not have', (o) => { o.d.deck = 'mine'; }], ['a page reference that is not a page', (o) => { o.pages = { capex: 'p9' }; }],
+      ['a first production before the study', (o) => { o.built = '2019-05'; }]];
     const passed = faults.filter(([, f]) => { const o = raw(); f(o); return !!checkStudy(o).ex; }).map(([t]) => t);
     const back = checkStudy(raw()); const same = !!back.ex && JSON.stringify(toMyDeposit(back.ex, 'x')) === JSON.stringify(toMyDeposit(ex0, 'x'));
     add('A study record is turned away for any field out of bounds, and passes unchanged when nothing is', !passed.length && same,
@@ -9264,6 +9283,19 @@ function runChecks() {
       `Bankan year 1: ${num1(b0.ore, 2)} Mt at ${num1(b0.grade, 2)} g/t, recovery ${num1(b0.rec * 100, 1)}%, underground ${num1(b0.ug * 100, 1)}%, open-pit waste ${num1(b0.wst, 2)} t per t of ore`);
     const Dm = depositDerived(exM);
     add('Blank cells in a plan take the life-of-mine inputs', Dm.hasSched && Dm.rows.every((r) => Math.abs(r.rec - exM.recovery / 100) < 1e-9 && Math.abs(r.wst - (1 - r.ug) * exM.strip) < 1e-9), `Manna: recovery ${exM.recovery}% and strip ratio ${exM.strip} in every year`);
+    // What a study falls back on once its year-by-year plan is cleared: its plan tonnes, grade, early grade and recovery are that plan's own.
+    const offPlan = []; let nPlan = 0; let farPlan = [0, ''];
+    for (const x of CHECK_STUDIES) {
+      const s = x.d.sched; if (!s) continue; nPlan++;
+      const ore = (rows) => sum(rows, (r) => r[0]); const met = (rows) => sum(rows, (r) => r[0] * r[1]); const early = s.slice(0, x.d.earlyYears || 0);
+      for (const [what, v, w] of [['plan tonnes', x.d.planMt, ore(s)], ['plan grade', x.d.planGrade, met(s) / ore(s)], ['early grade', early.length ? x.d.earlyGrade : null, met(early) / ore(early)],
+        ['recovery', s.every((r) => r[2] != null) ? x.d.recovery : null, sum(s, (r) => r[0] * r[1] * r[2]) / met(s)]]) {
+        if (v == null) continue; const gap = Math.abs(v / w - 1); if (gap > farPlan[0]) farPlan = [gap, `${x.label}: ${what}`];
+        if (!(gap <= 0.02)) offPlan.push(`${x.label}: ${what} ${num1(v, 2)} against ${num1(w, 2)}`);
+      }
+    }
+    add('Each study’s plan tonnes, grade, early grade and recovery are those of its year-by-year plan, within 2%', nPlan > 0 && !offPlan.length,
+      offPlan.length ? offPlan.join('; ') : `${nPlan} studies; the furthest apart is ${farPlan[1]}, by ${num1(farPlan[0] * 100, 1)}%`);
     const Dr = depositDerived(exB, { scale: { rate: 1.25 } }); const Ds = depositDerived({ ...exB, ramp: 'slow' }); const Dt = depositDerived(exB, { scale: { tonnes: 1.1 } });
     add('Mining faster, a slower ramp-up or more tonnes lay the same plan into years again, keeping its ore, metal, waste and underground ore', same(tot(Dr.rows), tot(Db.rows)) && same(tot(Ds.rows), tot(Db.rows)) && same(tot(Dt.rows), tot(Db.rows), 1.1)
       && Dr.rows.length < Db.rows.length && Dt.rows.length > Db.rows.length && Math.abs(Dr.rows[0].ore - 1.25 * s0[0]) < 1e-9 && Math.abs(Ds.rows[0].ore - 0.5 * Db.nameplate) < 1e-9,
@@ -9735,6 +9767,11 @@ function runChecks() {
       add('Côte d’Ivoire: no income tax for five years from first production, then 25%; entering a rate drops the holiday; the State carries 10%',
         ci.derived.holidayYears === 5 && ci25.derived.holidayYears === 0 && hol.every((y) => y.tax === 0) && aft.some((y) => y.tax > 0) && rci.npvAttr > r25.npvAttr && Math.abs(ci.freeCarry - 0.10) < 1e-12,
         `Bankan’s plan: income tax US$${num1(sum(hol, (y) => y.tax) / 1e6, 1)}M in the first five years and US$${num1(sum(aft, (y) => y.tax) / 1e6, 0)}M after; value US$${num1(rci.npvAttr / 1e6, 0)}M against US$${num1(r25.npvAttr / 1e6, 0)}M with no holiday`);
+      // Botswana: the rate is 70 less 1,500 / x, where x is taxable profit as a percentage of sales, and never below the company rate. The preset holds it as slices of the margin.
+      const { r: rb } = run({ ...cw.d, juris: 'BW', royalty: null, tax: null, miningTax: null }, 'chk-bw'); let worstB = 0; let nB = 0; let topB = 0;
+      for (const y of rb.years) { const g = y.revenue + y.byproduct; const p0 = y.ebitda - y.depreciation; if (!(g > 0)) continue; if (p0 < 0) break; nB++; const top = 0.70 * p0 - 0.15 * g; if (top > 0.245 * p0) topB++; worstB = Math.max(worstB, Math.abs(y.tax + y.miningTax - Math.max(0.245 * p0, top)) / g); }
+      add('Botswana: each year’s tax on a mine’s profit is 70% less 1,500 ÷ its margin, and never under the 24.5% company rate', nB > 5 && topB > 0 && topB < nB && worstB < 1e-4,
+        `Copperwood’s plan on Botswana’s terms: ${nB} years, ${topB} of them above the company rate; largest gap ${num1(worstB * 100, 4)}% of the year’s sales`);
       // Chile: a gold mine counts its sales in tonnes of copper at the copper deck's price; a copper mine at the year's copper price, all its sales copper.
       const cuT = firstDeck('copper').flat * LB_PER_T; const chk = (r, cu) => r.years.filter((y) => y.revenue + y.byproduct > 0).map((y) => {
         const g = y.revenue + y.byproduct; const ri = y.ebitda - y.depreciation; const t = g / (cu ? y.price * LB_PER_T : cuT);
@@ -9788,6 +9825,13 @@ function runChecks() {
       add('Expansion a year later moves the project NPV by its spend times the change in discount factor (no tax)', df(y0 + 5) != null && Math.abs((X2.npv - X1.npv) - hand) < 0.1e6, `${money(X2.npv - X1.npv)} against ${money(hand)} by hand`);
       const T = run({ ...d0, taxBaseM: C * 0.5 }); const dep = sum(T.years, (y) => y.depreciation); const capT = sum(T.years, (y) => y.capex);
       add('The opening tax base is deducted in full over the mine’s life, and lowers tax', Math.abs(dep - capT - C * 0.5e6) < 1 && sum(T.years, (y) => y.tax) <= sum(A.years, (y) => y.tax) + 1, `deductions ${money(dep)} = capex ${money(capT)} + base ${money(C * 0.5e6)}; tax ${money(sum(A.years, (y) => y.tax))} → ${money(sum(T.years, (y) => y.tax))}`);
+      {   // a flat tax on profit, no holiday, sliding mining tax or US depletion: then only the timing differs
+        const runW = (wo) => { const a = depositAsset({ ...d0, tax: 30, miningTax: 0, openingLosses: 0, taxWriteOff: wo }, 'chk-capex'); a.fiscal.depletion = null; return runCore(a, { ...ctl, enabled: new Set() }); };
+        const W0 = runW(null); const W1 = runW('first'); const cum = (r) => { let t = 0; return r.years.map((y) => (t += y.tax)); };
+        const c0 = cum(W0); const c1 = cum(W1); const same = Math.abs(sum(W0.years, (y) => y.depreciation) - sum(W1.years, (y) => y.depreciation)) < 1;
+        add('Capital written off as soon as profits allow: the same capital deducted, never more tax paid by any year, and value no lower', same && c1.every((t, i) => t <= c0[i] + 1) && W1.npv >= W0.npv - 1,
+          `first year with tax ${yearLabel((W0.years.find((y) => y.tax > 1) || {}).year || y0)} → ${yearLabel((W1.years.find((y) => y.tax > 1) || {}).year || y0)}; tax ${money(c0[c0.length - 1])} → ${money(c1[c1.length - 1])}; project NPV ${money(W0.npv)} → ${money(W1.npv)} at a 30% rate`);
+      }
       const ore1 = (r) => (r.years.find((y) => y.year === y0) || {}).ore || 0;
       const F0 = run({ ...d0, capexSched: [[C, null, null, null]], firstProdIn: 0 }); const F3 = run({ ...d0, capexSched: [[C, null, null, null]], firstProdIn: 0.75 });
       add('First production at 0 produces in the first year; at 0.75, a quarter of that year', ore1(F0) > 0 && Math.abs(ore1(F3) - ore1(F0) * 0.25) < 1e-9, `${num1(ore1(F0), 3)} Mt and ${num1(ore1(F3), 3)} Mt in ${yearLabel(y0)}`);
@@ -10044,9 +10088,12 @@ function runChecks() {
     const txt = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     const bk = txt(inputsBarHTML(kv)); const bm = txt(inputsBarHTML(mn)); const pk = depositDialDefaults(kv, depositDerived(kv)).people.reason;
     const pOwn = depositDialDefaults({ ...kv, operator: 'similar' }, depositDerived(kv)).people.reason;
+    const own = CHECK_STUDIES.filter((x) => x.built); const dumb = own.filter((x) => { const d = withStudy(x, x.label);   // mines with no build record, which say when in their own files
+      return !(txt(inputsBarHTML(d)).includes(`The mine has since been built: first production ${ymText(x.built)}.`) && /the mine has since been built/.test(depositDialDefaults(d, depositDerived(d)).people.reason)); });
     add('A study example says it is a snapshot of its study; where the mine has since been built, the inputs bar and the people risk say when',
       /Snapshot of the 2021 study/.test(bk) && /first production 31 Jul 2024/.test(bk) && /A\$951M \(latest estimate\) against A\$473M/.test(bk) && /As at the 2021 study; the mine has since been built\./.test(pk)
-        && /Snapshot of the 2025 study/.test(bm) && !/since been built/.test(bm) && !/As at/.test(pOwn), `${pk} · ${bk.slice(bk.indexOf('Snapshot'), bk.indexOf('Snapshot') + 160)}…`);
+        && /Snapshot of the 2025 study/.test(bm) && !/since been built/.test(bm) && !/As at/.test(pOwn) && !dumb.length,
+      dumb.length ? `silent: ${andList(dumb.map((x) => x.label))}` : `${pk} · ${bk.slice(bk.indexOf('Snapshot'), bk.indexOf('Snapshot') + 160)}…${own.length ? ` · ${own.length} more say when from their own files` : ''}`);
   }
   // Loading another project clears the price you pay, which was for another company's shares; Undo brings it back.
   { const u0 = { dep: JSON.parse(JSON.stringify(state.dep)), levels: { ...state.levels.custom }, whatIf: { ...state.whatIf }, deck: state.deckBy.custom, rate: state.rateBy.custom, lt: state.lt.custom, ret: { ...state.ret }, mc: { ...state.mc, price: { ...state.mc.price } } };

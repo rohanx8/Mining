@@ -1,0 +1,639 @@
+{
+ "id": "G11",
+ "project": "Bellevue Gold Project, 40 km north of Leinster, Western Australia",
+ "company": "Bellevue Gold Limited",
+ "study": "Stage Two Feasibility Study (the study calls itself FS2), announced on 2 September 2021",
+ "source": "https://company-announcements.afr.com/asx/bgl/0c2e5874-0b7e-11ec-8c97-96cc4725f6a1.pdf",
+ "effective_date": "2021-09-02; Mineral Resources of July 2021",
+ "currency": "AUD",
+ "basis": "100% project basis, ungeared; real A$ of the second quarter of 2021; 5% discount rate; flat A$2,400/oz gold; discounted from the first cash drawdown, February 2022. Pages are those of the PDF.",
+ "resource": {
+  "measured_mt": {
+   "v": null,
+   "reason": "No Measured resource is reported",
+   "unit": "Mt",
+   "page": 11,
+   "quote": "Indicated Mineral Resources 3.9 11.0 1.4"
+  },
+  "indicated_mt": {
+   "v": 3.9,
+   "unit": "Mt",
+   "page": 11,
+   "quote": "Indicated Mineral Resources 3.9 11.0 1.4"
+  },
+  "indicated_gpt": {
+   "v": 11.0,
+   "unit": "g/t Au",
+   "page": 11,
+   "quote": "Indicated Mineral Resources 3.9 11.0 1.4"
+  },
+  "indicated_moz": {
+   "v": 1.4,
+   "unit": "Moz Au",
+   "page": 11,
+   "quote": "Indicated Mineral Resources 3.9 11.0 1.4"
+  },
+  "inferred_mt": {
+   "v": 5.6,
+   "unit": "Mt",
+   "page": 11,
+   "quote": "Inferred Mineral Resources 5.6 9.0 1.6"
+  },
+  "inferred_gpt": {
+   "v": 9.0,
+   "unit": "g/t Au",
+   "page": 11,
+   "quote": "Inferred Mineral Resources 5.6 9.0 1.6"
+  },
+  "inferred_moz": {
+   "v": 1.6,
+   "unit": "Moz Au",
+   "page": 11,
+   "quote": "Inferred Mineral Resources 5.6 9.0 1.6"
+  },
+  "cutoff_gpt": {
+   "v": 3.5,
+   "unit": "g/t Au",
+   "page": 11,
+   "quote": "Mineral Resources are reported at a 3.5g/t lower cut-off and inclusive of Ore Reserves."
+  },
+  "inclusive_of_reserves": {
+   "v": "inclusive",
+   "unit": "",
+   "page": 11,
+   "quote": "Mineral Resources are reported at a 3.5g/t lower cut-off and inclusive of Ore Reserves."
+  }
+ },
+ "reserve": {
+  "proven_mt": {
+   "v": null,
+   "reason": "All of the reserve is Probable",
+   "unit": "Mt",
+   "page": 11,
+   "quote": "Total Ore Reserve 5.3 6.1 1.04"
+  },
+  "probable_mt": {
+   "v": 5.3,
+   "unit": "Mt",
+   "page": 11,
+   "quote": "Total Ore Reserve 5.3 6.1 1.04"
+  },
+  "probable_gpt": {
+   "v": 6.1,
+   "unit": "g/t Au",
+   "page": 11,
+   "quote": "Total Ore Reserve 5.3 6.1 1.04"
+  },
+  "probable_moz": {
+   "v": 1.04,
+   "unit": "Moz Au",
+   "page": 11,
+   "quote": "Total Ore Reserve 5.3 6.1 1.04"
+  },
+  "open_pit_mt": {
+   "v": 0.15,
+   "unit": "Mt",
+   "page": 11,
+   "quote": "Probable Open Pit Ore Reserve 0.15 4.3 0.02"
+  },
+  "reserve_gold_price": {
+   "v": 1750,
+   "unit": "A$/oz",
+   "page": 11,
+   "quote": "Ore Reserves are reported using a $1,750 AUD gold price basis for cut-off grade calculations."
+  }
+ },
+ "plan": {
+  "inventory_mt": {
+   "v": 8.1,
+   "unit": "Mt",
+   "page": 11,
+   "quote": "Total LOM Resources and Reserves Inventory (MII) 8.1 6.0 1.56"
+  },
+  "inventory_gpt": {
+   "v": 6.0,
+   "unit": "g/t Au",
+   "page": 11,
+   "quote": "Total LOM Resources and Reserves Inventory (MII) 8.1 6.0 1.56"
+  },
+  "inventory_moz": {
+   "v": 1.56,
+   "unit": "Moz Au",
+   "page": 11,
+   "quote": "Total LOM Resources and Reserves Inventory (MII) 8.1 6.0 1.56"
+  },
+  "inferred_share_pct": {
+   "v": 29.8,
+   "unit": "% of ounces",
+   "page": 11,
+   "quote": "The total LOM production includes 29.8% Inferred Resources ounces, 3.8% Indicated Resource ounces outside of Reserve and"
+  },
+  "milled_after_ramp_up_mt": {
+   "v": 7.92,
+   "unit": "Mt",
+   "page": 49,
+   "quote": "Total 1,185 149.57 799",
+   "derived": "A$1,185M / A$149.57 a tonne milled"
+  },
+  "recovered_koz": {
+   "v": 1481,
+   "unit": "koz Au",
+   "page": 50,
+   "quote": "Gross Revenue $M 3,554 3,554 3,406 3,406",
+   "derived": "A$3,554M / A$2,400/oz; the study rounds this to 1.5 Moz"
+  },
+  "mining_method": {
+   "v": "underground, mechanised; about 50 km of capital and 77 km of operating development",
+   "unit": "",
+   "page": 17,
+   "quote": "o Conventional mechanised underground mining methods"
+  },
+  "open_pit_ore_mt": {
+   "v": 0.3,
+   "unit": "Mt",
+   "page": 27,
+   "quote": "Total Open Pit Ore Tonnes Mt 0.3"
+  },
+  "mine_life_years": {
+   "v": 8.1,
+   "unit": "years",
+   "page": 50,
+   "quote": "Life of Mine years 8.1 8.1 8.1 8.1"
+  },
+  "average_koz_years_1_5": {
+   "v": 200,
+   "unit": "koz/yr",
+   "page": 50,
+   "quote": "Year 1 to 5 average gold production koz 200 200 200 200"
+  }
+ },
+ "plant": {
+  "throughput_mtpa": {
+   "v": 1.0,
+   "unit": "Mt/yr",
+   "page": 17,
+   "quote": "o Nameplate capacity of 1,000,000 tonnes per annum on-site conventional gravity and CIL processing"
+  },
+  "process_route": {
+   "v": "gravity and CIL",
+   "unit": "",
+   "page": 18,
+   "quote": "o Conventional gravity and CIL processing facility with LOM average recovery of 97%"
+  },
+  "recovery_pct": {
+   "v": 97,
+   "unit": "%",
+   "page": 18,
+   "quote": "o Conventional gravity and CIL processing facility with LOM average recovery of 97%"
+  },
+  "recovery_reserve_pct": {
+   "v": 97.3,
+   "unit": "%",
+   "page": 68,
+   "quote": "Overall Ore Reserve – 97.3%"
+  },
+  "testwork": {
+   "v": "laboratory tests on core and assay rejects",
+   "unit": "",
+   "page": 41,
+   "quote": "gold project. The tests were completed using a combination of core and photon assay reject samples that"
+  },
+  "ramp_up_months": {
+   "v": 3,
+   "unit": "months",
+   "page": 50,
+   "quote": "Process plant ramp-up2 months 3"
+  },
+  "power": {
+   "v": "gas-fired power station, built and run by others, with renewables",
+   "unit": "",
+   "page": 39,
+   "quote": "5.7 Power A contract with an established Independent Power Producer (IPP) will be sought to construct a predominantly gas- fired island power station with a material renewables contribution."
+  },
+  "last_operated": {
+   "v": "1986 to 1997",
+   "unit": "",
+   "page": 22,
+   "quote": "The project was last operated between 1986 and 1997 producing ~800,000 ounces at ~15g/t gold head grade"
+  }
+ },
+ "opex": {
+  "base_date": {
+   "v": "second quarter of 2021, A$, not inflated",
+   "unit": "",
+   "page": 15,
+   "quote": "escalated to Q2 CY21 Australian dollars and not inflated. Cashflow discounting begins in the period of first"
+  },
+  "mining_per_t": {
+   "v": 81.99,
+   "unit": "A$/t milled",
+   "page": 49,
+   "quote": "Underground & Open Pit Mining 649 81.99 438"
+  },
+  "mining_lom_maud": {
+   "v": 649,
+   "unit": "A$M",
+   "page": 49,
+   "quote": "Underground & Open Pit Mining 649 81.99 438"
+  },
+  "grade_control_per_t": {
+   "v": 7.29,
+   "unit": "A$/t milled",
+   "page": 49,
+   "quote": "Grade Control 58 7.29 39"
+  },
+  "processing_per_t": {
+   "v": 30.4,
+   "unit": "A$/t milled",
+   "page": 49,
+   "quote": "Processing 241 30.40 162"
+  },
+  "processing_lom_maud": {
+   "v": 241,
+   "unit": "A$M",
+   "page": 49,
+   "quote": "Processing 241 30.40 162"
+  },
+  "ga_per_t": {
+   "v": 9.05,
+   "unit": "A$/t milled",
+   "page": 49,
+   "quote": "G&A 72 9.05 48"
+  },
+  "ga_lom_maud": {
+   "v": 72,
+   "unit": "A$M",
+   "page": 49,
+   "quote": "G&A 72 9.05 48"
+  },
+  "royalties_per_t": {
+   "v": 20.84,
+   "unit": "A$/t milled",
+   "page": 49,
+   "quote": "Royalties 165 20.84 111"
+  },
+  "total_per_t": {
+   "v": 149.57,
+   "unit": "A$/t milled",
+   "page": 49,
+   "quote": "Total 1,185 149.57 799"
+  },
+  "total_lom_maud": {
+   "v": 1185,
+   "unit": "A$M",
+   "page": 49,
+   "quote": "Total 1,185 149.57 799"
+  }
+ },
+ "sales": {
+  "refining": {
+   "v": null,
+   "reason": "Allowed for, but no figure is given",
+   "unit": "A$/oz",
+   "page": 99,
+   "quote": "The basis for forecasting or source of treatment and refining Typical Western Australian gold doré treatment and refining charges, and payabilities have been allowed."
+  }
+ },
+ "fiscal": {
+  "state_royalty_pct": {
+   "v": 2.5,
+   "unit": "%",
+   "page": 68,
+   "quote": "WA state royalties % 2.5"
+  },
+  "other_royalty_pct": {
+   "v": 2.0,
+   "unit": "%",
+   "page": 68,
+   "quote": "Other royalties % 2.0 (plus A$25/oz for the first 100,000 ounces)",
+   "note": "Plus A$25/oz on the first 100,000 oz"
+  },
+  "royalties_lom_maud": {
+   "v": 165,
+   "unit": "A$M",
+   "page": 49,
+   "quote": "Royalties 165 20.84 111"
+  },
+  "other_royalty_pct_used": {
+   "v": 2.14,
+   "unit": "% of revenue",
+   "page": 49,
+   "quote": "Royalties 165 20.84 111",
+   "derived": "165 / 3,554 less the State’s 2.5%"
+  },
+  "income_tax_pct": {
+   "v": 30,
+   "unit": "%",
+   "page": 50,
+   "quote": "Corporate tax rate % 30"
+  },
+  "tax_losses_maud": {
+   "v": 192,
+   "unit": "A$M",
+   "page": 50,
+   "quote": "Accumulated Tax losses1 A$M 192"
+  },
+  "capital_deduction": {
+   "v": "at once, under temporary full expensing",
+   "unit": "",
+   "page": 83,
+   "quote": "Temporary full expensing measure (TFE)"
+  }
+ },
+ "capital": {
+  "initial_capex_maud": {
+   "v": 267,
+   "unit": "A$M",
+   "page": 48,
+   "quote": "Total 267 217"
+  },
+  "before_contingency_maud": {
+   "v": 252,
+   "unit": "A$M",
+   "page": 48,
+   "quote": "Sub Total 252 217"
+  },
+  "contingency_maud": {
+   "v": 15,
+   "unit": "A$M",
+   "page": 48,
+   "quote": "Contingency2 15 -"
+  },
+  "site_maud": {
+   "v": 66,
+   "unit": "A$M",
+   "page": 48,
+   "quote": "Site Capital 66 22"
+  },
+  "processing_plant_maud": {
+   "v": 82,
+   "unit": "A$M",
+   "page": 48,
+   "quote": "Processing Plant 82 -"
+  },
+  "open_pit_maud": {
+   "v": 14,
+   "unit": "A$M",
+   "page": 48,
+   "quote": "Open Pit 14 3"
+  },
+  "underground_maud": {
+   "v": 132,
+   "unit": "A$M",
+   "page": 48,
+   "quote": "Underground1 132 192"
+  },
+  "capitalised_operating_costs_maud": {
+   "v": 19,
+   "unit": "A$M",
+   "page": 48,
+   "quote": "Capitalised operating costs 19 -"
+  },
+  "capitalised_revenue_maud": {
+   "v": -61,
+   "unit": "A$M",
+   "page": 48,
+   "quote": "Capitalised revenue (61) -"
+  },
+  "accuracy": {
+   "v": null,
+   "reason": "No range is stated, only “a feasibility study level of accuracy”",
+   "unit": "",
+   "page": 70,
+   "quote": "• Other costs have been provided by independent engineering firms at a feasibility study level of accuracy"
+  },
+  "sustaining_per_oz": {
+   "v": 217,
+   "unit": "A$/oz",
+   "page": 48,
+   "quote": "Total 267 217"
+  },
+  "sustaining_lom_maud": {
+   "v": 316,
+   "unit": "A$M",
+   "page": 49,
+   "quote": "Sustaining Capital (shown in Table 16) 316 40.56 217"
+  },
+  "closure_maud": {
+   "v": null,
+   "reason": "Not given on its own: it is inside sustaining capital",
+   "unit": "A$M",
+   "page": 48,
+   "quote": "Post-production site capital is comprised of periodic staged tailings storage expansions and mine closure costs."
+  },
+  "decline_repair": {
+   "v": null,
+   "reason": "Left out of the capital: paid for from existing cash",
+   "unit": "A$M",
+   "page": 48,
+   "quote": "pumping reticulation, and provision for emergency egress. The current rehabilitation of the existing decline to"
+  }
+ },
+ "schedule": {
+  "plant_construction_months": {
+   "v": 13,
+   "unit": "months",
+   "page": 50,
+   "quote": "On-ground EPC process plant construction period months 13"
+  },
+  "first_drawdown": {
+   "v": "2022-02",
+   "unit": "",
+   "page": 51,
+   "quote": "5. Discounting commences when the project expects first cash drawdown, being February 2022."
+  },
+  "approvals": {
+   "v": "process started; Mining Proposal and Closure Plan in preparation",
+   "unit": "",
+   "page": 54,
+   "quote": "As the FS2 is finalised, the Project has commenced the approvals and permitting process. The project is wholly"
+  }
+ },
+ "economics": {
+  "gold_price": {
+   "v": 2400,
+   "unit": "A$/oz",
+   "page": 50,
+   "quote": "Gold Price A$ 2,400"
+  },
+  "fx": {
+   "v": 0.77,
+   "unit": "US$ per A$",
+   "page": 98,
+   "quote": "were $AUD1.00:USD0.77 (for approximately A$0.2m), $AUD1.00:CNY4.98 (approximately A$3.6m) and $AUD1.00:EUR0.63",
+   "note": "The rate used for the purchases in US dollars; the study gives no other"
+  },
+  "discount_rate_pct": {
+   "v": 5,
+   "unit": "%",
+   "page": 50,
+   "quote": "Discounted cashflow (5%)5 $M 1,311 943 1,199 864"
+  },
+  "npv5_post_tax_maud": {
+   "v": 943,
+   "unit": "A$M",
+   "page": 50,
+   "quote": "Discounted cashflow (5%)5 $M 1,311 943 1,199 864"
+  },
+  "npv5_pre_tax_maud": {
+   "v": 1311,
+   "unit": "A$M",
+   "page": 50,
+   "quote": "Discounted cashflow (5%)5 $M 1,311 943 1,199 864"
+  },
+  "irr_post_tax_pct": {
+   "v": 62,
+   "unit": "%",
+   "page": 50,
+   "quote": "Internal Rate of Return (IRR) % 72 62 67 57"
+  },
+  "irr_pre_tax_pct": {
+   "v": 72,
+   "unit": "%",
+   "page": 50,
+   "quote": "Internal Rate of Return (IRR) % 72 62 67 57"
+  },
+  "revenue_maud": {
+   "v": 3554,
+   "unit": "A$M",
+   "page": 50,
+   "quote": "Gross Revenue $M 3,554 3,554 3,406 3,406"
+  },
+  "free_cash_post_tax_maud": {
+   "v": 1289,
+   "unit": "A$M",
+   "page": 50,
+   "quote": "Free cashflow $M 1,782 1,289 1,638 1,188"
+  },
+  "free_cash_pre_tax_maud": {
+   "v": 1782,
+   "unit": "A$M",
+   "page": 50,
+   "quote": "Free cashflow $M 1,782 1,289 1,638 1,188"
+  },
+  "ebitda_maud": {
+   "v": 2412,
+   "unit": "A$M",
+   "page": 50,
+   "quote": "EBITDA3 $M 2,412 N/A 2,268 N/A"
+  },
+  "payback_years": {
+   "v": 1.4,
+   "unit": "years",
+   "page": 50,
+   "quote": "Payback period (after ramp-up) years 1.4 1.4 1.5 1.5"
+  },
+  "c1_per_oz": {
+   "v": 709,
+   "unit": "A$/oz",
+   "page": 50,
+   "quote": "C1 costs1 $/oz 709 N/A 709 N/A"
+  },
+  "aisc_per_oz": {
+   "v": 1014,
+   "unit": "A$/oz",
+   "page": 50,
+   "quote": "AISC2 $/oz 1,014 N/A 1,009 N/A"
+  },
+  "npv5_at_2300_maud": {
+   "v": 864,
+   "unit": "A$M",
+   "page": 50,
+   "quote": "Discounted cashflow (5%)5 $M 1,311 943 1,199 864"
+  },
+  "npv5_at_2000_maud": {
+   "v": 628,
+   "unit": "A$M",
+   "page": 51,
+   "quote": "NPV5%1 $M 628 864 943 1,021 1,413"
+  }
+ },
+ "cashflow": {
+  "table": "Figures 26 and 27, annual gold production with AISC and EBITDA; the study prints no yearly table",
+  "pages": [
+   52
+  ],
+  "years": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "unit_note": "Years after ramp-up",
+  "rows": {
+   "gold_koz": {
+    "v": [
+     167.9,
+     211.2,
+     214.2,
+     195.4,
+     209.5,
+     170.6,
+     174.2,
+     131.0
+    ],
+    "lom": 1474.0,
+    "unit": "koz",
+    "page": 52,
+    "quote": "Figure 26: Annual Gold Production and AISC",
+    "note": "Measured from the printed chart, so good to about 1%"
+   },
+   "aisc_per_oz": {
+    "v": [
+     969,
+     827,
+     857,
+     977,
+     984,
+     1183,
+     1204,
+     1230
+    ],
+    "lom": null,
+    "unit": "A$/oz",
+    "page": 52,
+    "quote": "Figure 26: Annual Gold Production and AISC",
+    "note": "Measured from the printed chart, so good to about 1%"
+   },
+   "ebitda_maud": {
+    "v": [
+     239,
+     315,
+     379,
+     318,
+     366,
+     240,
+     259,
+     280
+    ],
+    "lom": 2396,
+    "unit": "A$M",
+    "page": 52,
+    "quote": "Figure 27: Annual Gold Production and EBITDA",
+    "note": "Measured from the printed chart, so good to about 1%; the last bar is read to the nearest A$10M"
+   }
+  },
+  "check": {
+   "gold_koz_measured": 1474.0,
+   "gold_koz_from_revenue": 1481,
+   "ebitda_measured_maud": 2396,
+   "ebitda_published_maud": 2412,
+   "average_koz_years_1_5_measured": 199.6,
+   "average_koz_years_1_5_published": 200
+  }
+ },
+ "flags": [
+  "The headline capital of A$252M (p17) leaves out the A$15M contingency; the capital table’s total is A$267M (p48), the figure in the cash flow (p50).",
+  "All-in sustaining cost is A$1,014/oz and total site cost A$1,016/oz; the study puts the difference down to stockpile movements and closure (p49).",
+  "Average recovery is 97% for the plan (p18) and 97.3% for the reserve (p68).",
+  "The shares of ounces on p11 (29.8%, 3.8% and 66.7%) add to 100.3%.",
+  "Page 17 calls the whole 5.3 Mt reserve underground; 0.15 Mt of it is open pit (p11).",
+  "Table 26 (p68) gives a head grade of 6.0 g/t “Reserve only”; the reserve is 6.1 g/t (p11) and the whole plan 6.0 g/t.",
+  "The plan relies on Inferred resources for 29.8% of its ounces (p11).",
+  "The study gives no accuracy range for its capital estimate."
+ ]
+}
