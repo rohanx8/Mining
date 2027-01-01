@@ -89,7 +89,7 @@ p { margin: 0; }
 
 /* ---------- Top bar and value bar ---------- */
 .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--brand); color: var(--on-brand); border-bottom: 1px solid var(--brand-deep); }
-.topbar .c-top > select:focus-visible, .c-theme:focus-visible { outline-color: var(--on-brand); }
+.topbar .c-top > .c-start:focus-visible, .c-theme:focus-visible { outline-color: var(--on-brand); }
 .c-top { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 750; font-size: 16.5px; letter-spacing: -.015em; }
 .brand svg { flex: none; }
@@ -107,7 +107,9 @@ p { margin: 0; }
 .c-credit a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .topbar .c-credit a:focus-visible { outline-color: var(--on-brand); outline-offset: 1px; border-radius: 4px; }
 .c-li { flex: none; display: block; }
-select.c-start { flex: none; min-height: 36px; padding: 4px 8px; border: 1px solid var(--brand-deep); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 650; cursor: pointer; }
+.c-start { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 4px 12px; border: 1px solid var(--brand-deep); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 650; cursor: pointer; }
+.c-start:hover { background: var(--surface-2); }
+.c-start svg { flex: none; display: block; color: var(--brand-ink); }
 .c-valuebar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--top-h, 57px)); z-index: 29; background: var(--surface); border-bottom: 1px solid var(--line); }
 .c-vb { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 22px; padding-block: 8px 10px; }
 .c-kpis { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 22px; min-width: 0; }
@@ -568,6 +570,25 @@ dialog.sheet::backdrop { background: rgba(10, 14, 18, .45); }
 .sheet-head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .sheet-body { padding: 16px; display: grid; gap: 14px; overflow-wrap: anywhere; }
 .sheet-body h3 { margin-top: 4px; }
+/* ---------- Studies panel: the database's studies by metal, new projects, your own files ---------- */
+.c-db-stat { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); color: var(--ink-2); }
+.c-db-bad { background: var(--bad-bg); color: var(--bad-ink); }
+.c-db-note { padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--ink); }
+.c-db-note p, .c-db-note ul { margin: 0; }
+.c-db-note ul { padding-left: 18px; }
+.c-db-rej summary { cursor: pointer; font-weight: 650; color: var(--bad-ink); }
+.c-db-rej ul { margin: 6px 0 0; padding-left: 18px; }
+.c-study-g h3 { margin: 0 0 8px; font-size: 14px; }
+.c-studies { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px; }
+.c-studies li { min-width: 0; }
+.c-study { display: grid; align-content: start; gap: 2px; width: 100%; height: 100%; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.c-study:hover { border-color: var(--brand-ink); background: var(--surface-2); }
+.c-study-on { border-color: var(--brand-ink); box-shadow: inset 3px 0 0 var(--brand-ink); }
+.c-study-n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14.5px; }
+.c-study-m { font-size: 12.5px; color: var(--muted); }
+.c-study-v { font-size: 12.5px; color: var(--ink-2); }
+.c-study-new { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.c-boot { margin: 24px 0; color: var(--muted); }
 .c-assume li { margin-bottom: 4px; }
 .kv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; font-size: 13.5px; }
 .kv > :nth-child(even) { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -595,7 +616,7 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
 @media (max-width: 640px) {   /* the name and the credit on the first row, so neither is cut short; Start from and the theme button below, in their reading order */
   .c-top { flex-wrap: wrap; row-gap: 8px; }
   .brand { flex: 1 1 0; }
-  select.c-start { flex: 1 1 calc(100% - 60px); min-width: 0; }
+  .c-start { flex: 1 1 calc(100% - 60px); min-width: 0; }
 }
 @media (max-width: 560px) {
   .c-kpi-x { display: none; }
@@ -672,7 +693,7 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
 @media (max-width: 400px) { .c-sec-s { white-space: normal; } }
 /* Touch screens: 16px text stops iPhones zooming in on a field; bigger thumbs are easier to drag */
 @media (pointer: coarse) {
-  .c-in input, .c-in select, .c-bid-in input, .c-bid-in select, .c-ret-in input, .c-ret-in select, table.res input, table.res select, select.c-start, .c-pick-sel { font-size: 16px; }
+  .c-in input, .c-in select, .c-bid-in input, .c-bid-in select, .c-ret-in input, .c-ret-in select, table.res input, table.res select, .c-pick-sel { font-size: 16px; }
   input.lvl, input.c-range { height: 36px; }
   input.lvl::-webkit-slider-thumb, input.c-range::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -11px; }
   input.c-range::-webkit-slider-thumb { margin-top: -12px; }
@@ -895,14 +916,14 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
       <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="false" tabindex="-1">Overview</button>
     </div></nav>
     <p class="c-credit"><span>Created by</span> <a href="https://www.linkedin.com/in/rohan-patel-136562130/" target="_blank" rel="noopener noreferrer" aria-label="Rohan Patel on LinkedIn">Rohan Patel<svg class="c-li" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></p>
-    <select class="c-start" id="start-from" data-role="preset" aria-label="Start from a published study or a new deposit"></select>
+    <button type="button" class="c-start" id="studies-btn" data-open="studies" aria-haspopup="dialog" title="Load a published study, start a new project or open a file"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 7 19V5a1.5 1.5 0 0 1 1-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 11.5h6M10 15h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 7v12.5A1.5 1.5 0 0 0 5.5 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Studies</span></button>
     <button type="button" class="c-theme" id="theme-btn" aria-label="Dark theme" aria-pressed="false" title="Switch to the dark theme"><svg class="c-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><svg class="c-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></g></svg></button>
   </div>
 </header>
 <div class="c-valuebar" id="valuebar"></div>
 
 <main class="wrap c-main" id="main">
-  <section class="c-tab" role="tabpanel" id="panel-inputs" aria-labelledby="tab-inputs"><div class="c-inputs" id="inputs"></div>
+  <section class="c-tab" role="tabpanel" id="panel-inputs" aria-labelledby="tab-inputs"><div class="c-inputs" id="inputs"><p class="c-boot">Reading the studies database…</p></div>
     <nav class="c-next" aria-label="Next step"><button type="button" class="btn c-next-b" data-next="dcf"><b>Next: DCF</b><small>Risks, cases, sensitivities and debt cover</small><span class="c-next-a" aria-hidden="true">→</span></button></nav></section>
   <section class="c-tab" role="tabpanel" id="panel-dcf" aria-labelledby="tab-dcf" hidden><div class="c-tinker" id="tinker"></div>
     <nav class="c-next" aria-label="Next step"><button type="button" class="btn c-next-b" data-next="comps"><b>Next: Comps</b><small>Trading peers, takeovers, experts and build outcomes</small><span class="c-next-a" aria-hidden="true">→</span></button></nav></section>
@@ -914,7 +935,7 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
 <div class="c-tip" id="tip" role="tooltip" hidden></div>
 <footer class="wrap c-foot">
   <p class="c-made"><svg class="c-mark" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="var(--mark)"/><path d="M5 22.5V18L9.5 12.5L13 16.5L17.5 10L20.5 13.5L23 6.5V22.5Z" fill="var(--brand-deep)" stroke="var(--brand-deep)" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>Mine Valuation Tool</b></span></p>
-  <p>Cash flows discounted to <span id="foot-asat">1 January 2027</span> · market data and filings to 26 November 2026 · <span id="foot-money">real US$</span> · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></p>
+  <p>Cash flows discounted to <span id="foot-asat">1 January 2027</span> · market data and filings to 26 November 2026 · <span id="foot-money">real US$</span> · <button type="button" class="link-btn" data-open="studies" id="foot-db">studies database</button> · risk settings are estimates · a screening tool, not investment advice · <button type="button" class="link-btn" data-open="data">Data</button> · <button type="button" class="link-btn" data-open="checks">Checks</button></p>
 </footer>
 <div class="c-pop" id="pop" role="dialog" aria-label="More information" hidden></div>
 <div class="c-toast" id="toast" role="status" hidden></div>
@@ -1208,6 +1229,7 @@ const ASSETS = [
     dialDefaults: startAt({ resource: 'M', recovery: 'M', ground: 'M', infra: 'L', people: 'M', capex: 'L', fiscal: 'M', community: 'M', political: 'M' })
   }
 ];
+const ENGINE_ASSET_IDS = ASSETS.map((a) => a.id);   // the engine's own test mines; a study may not take their ids
 
 /* =====================================================================
    2. ENGINE. Pure functions: inputs in, outputs out. No DOM access.
@@ -2684,16 +2706,14 @@ function unitsPerTOre(c, grade, recovery, concGrade, payability) {
 }
 
 // How far a loaded study's capex can move and still count as the study's estimate: the accuracy range the study states, with
-// its page (data/studies: Manna DFS p9, Ewoyaa DFS p41, Kathleen Valley DFS p33, Diamba Sud FS p246, Cariboo FS p562, Cascabel PFS
-// p283, Copperwood FS p413). A study that states none (Bankan, Finniss 2021) takes its class's usual range among those that do: feasibility
-// ±15% (the median of the six feasibility studies above), pre-feasibility ±25% (Cascabel, AACE Class 4) and scoping ±30% (the
-// Shaakichiuwaanaan PEA's ±25–30% and Finniss's Carlton ±30%). Beyond it, the capex is your own number.
-const CAPEX_ACC = { 'ex-manna': [-0.15, 0.15, '9'], 'ex-ewoyaa': [-0.15, 0.15, '41'], 'ex-kathleen': [-0.15, 0.15, '33'], 'ex-diamba': [-0.15, 0.15, '246'], 'ex-cariboo': [-0.20, 0.30, '562'],
-  'ex-cascabel': [-0.25, 0.25, '283'], 'ex-copperwood': [-0.10, 0.15, '413'] };
+// its page (capexAccuracy in the study's file). A study that states none takes its class's usual range among the studies that
+// did when these were set (January 2027: the Manna, Ewoyaa and Kathleen Valley DFSs, the Diamba Sud, Cariboo and Copperwood FSs and
+// the Cascabel PFS; Bankan and Finniss 2021 state none): feasibility ±15% (the median of the six feasibility studies), pre-feasibility
+// ±25% (Cascabel, AACE Class 4) and scoping ±30% (the Shaakichiuwaanaan PEA's ±25–30% and Finniss's Carlton ±30%). Beyond it, the capex is your own number.
 const CAPEX_ACC_CLASS = { fs: [-0.15, 0.15], pfs: [-0.25, 0.25], scoping: [-0.30, 0.30] };
 function capexBand(d) {
   if (!d.capexBasis || d.capexStudy == null || !(d.capexStudy > 0)) return null;
-  const own = d.loaded && CAPEX_ACC[d.loaded.id]; const r = own || CAPEX_ACC_CLASS[d.capexBasis]; if (!r) return null;
+  const own = d.loaded && (studyById(d.loaded.id) || {}).capexAccuracy; const r = own || CAPEX_ACC_CLASS[d.capexBasis]; if (!r) return null;
   const lo = d.capexStudy * (1 + r[0]); const hi = d.capexStudy * (1 + r[1]);
   return { r, pg: own ? own[2] : null, stated: !!own, changed: d.capex !== d.capexStudy, inside: d.capex != null && d.capex >= lo - 1e-6 && d.capex <= hi + 1e-6 };
 }
@@ -2802,168 +2822,206 @@ function depositAsset(d, id, opts = {}) {
   return A;
 }
 
-// Four studies, in US$ at each study's own FX. Each keeps its published NPV so the calculator can be checked against it.
-const LI_EXAMPLES = [
-  { id: 'ex-manna', year: 2025, ccy: 'AUD', fx: 0.67,
-    // Global Lithium (GL1) on 23 Nov 2026, via web search: A$0.955 a share (Yahoo Finance), 277.49M shares (Morningstar), A$26.2M cash and no debt
-    // at 30 Jun 2026 (annual report). GL1 is under a A$1.15 cash offer from Titan, and the market price reflects the Manna-Nova plan.
-    company: { dealCcy: 'AUD', sharePrice: 0.955, sharesM: 277.49, cashM: 26.2, debtM: 0 },
-    d: {
-      // Year-by-year plan read from the crusher feed chart (Figure 3, p8) by measuring its bars and grade lines: 23.66 Mt at 0.88% Li2O, open pit 0.91% and underground 0.83%, underground 34.7% of feed (the study: 23.7 Mt, 0.91%, 0.83%, 34.6%). The study gives no recovery or waste by year, so 72.8% and the 14.9 strip apply; the open-pit feed at about 0.54% in Years 9-13 is probably stockpiled low-grade ore, so mining cost there is likely overstated and earlier years’ understated.
-      sched: [[1.28, 1.16, null, null, 0], [1.8, 0.83, null, null, 0], [1.8, 0.97, null, null, 0], [1.8, 0.97, null, null, 0], [1.8, 0.9, null, null, 0], [1.8, 0.98, null, null, 0], [1.8, 0.98, null, null, 0], [1.8, 0.95, null, null, 32], [1.8, 0.8, null, null, 91], [1.8, 0.71, null, null, 57], [1.8, 0.78, null, null, 86], [1.8, 0.79, null, null, 85], [1.35, 0.66, null, null, 49], [0.92, 0.87, null, null, 100], [0.31, 0.87, null, null, 100]],
-      name: 'Manna (WA): DFS inputs', juris: 'AU-WA', mea: { mt: 0, g: 0 }, ind: { mt: 32.9, g: 1.04 }, inf: { mt: 18.7, g: 0.92 }, includeInferred: true,
-      method: 'opug', ugShare: 34.6, strip: 14.9, planMt: 23.7, planGrade: 0.88, inferredShare: 18, rate: 1.66, miningOp: 3.08, miningUg: 56.28,
-      route: 'dms', testwork: 'pilot', recovery: 72.8, concGrade: 5.5, processing: 20.1, ga: 0, byproduct: 0,
-      plantMode: 'own', legs: [{ mode: 'truck', km: 0, rate: null }], port: 58.1, freight: 30, infraCapex: 0,
-      royalty: 6.06, royaltyName: 'WA state and native-title royalties (derived from the study’s A$315M total)', royaltyBase: 'gross', tax: 30, freeCarry: 0,
-      power: 'gas', permits: 'progress', operator: 'none', capex: 294.2, capexBasis: 'fs', sustaining: 16.7, closure: 6.7, decisionYears: 0, buildYears: 1.5, ramp: 'study',
-      deck: 'req', deckOverride: { flat: 1400, desc: 'US$1,400/t SC6 CIF flat (study)', source: 'Manna DFS, p4' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
-    study: { label: 'Manna DFS (Dec 2025)', npv: 472.4e6 * 0.67, irr: 0.257, rate: 0.08, npvText: 'post-tax NPV8 A$472.4M = US$316.5M at 0.67, IRR 25.7% (p84)' } },
-  { id: 'ex-ewoyaa', year: 2023, mine: { royalty: null, privateRoyalty: 1, freeCarry: null }, d: {
-      // Year-by-year plan from Table 10 (p18): ore processed and grade, and the strip as waste per tonne processed (the table’s own ratio divides by ore mined, which includes Inferred ore stockpiled). Year 1 is the 14-month early production phase, 453 kt through modular DMS. Mining US$3.82/t mined by the contractor and US$0.10 for the owner’s management (p38).
-      sched: [[0.453, 1.43, null, 11.7, null], [2, 1.29, null, 7.5, null], [2.7, 1.27, null, 8, null], [2.707, 1.09, null, 13.34, null], [2.7, 1.24, null, 13.96, null], [2.7, 1.3, null, 13.41, null], [2.7, 1.2, null, 15.15, null], [2.707, 1.22, null, 15.74, null], [2.7, 1.18, null, 17.33, null], [2.589, 1.13, null, 17.84, null], [2.385, 1.25, null, 17.02, null], [0.979, 1.24, null, 6.64, null]],
-      name: 'Ewoyaa (Ghana): DFS inputs', juris: 'GH', mea: { mt: 3.5, g: 1.37 }, ind: { mt: 24.5, g: 1.25 }, inf: { mt: 7.4, g: 1.16 }, includeInferred: true,
-      method: 'op', strip: 12.3, planMt: 27.3, planGrade: 1.22, inferredShare: 6, rate: 2.7, miningOp: 3.92, miningUg: null,
-      route: 'dms', testwork: 'pilot', recovery: 62.1, concGrade: 6.0, processing: 7.75, ga: 6.17, byproduct: 245,
-      plantMode: 'own', legs: [{ mode: 'truck', km: 110, rate: 0.271 }], port: 43, freight: 0, infraCapex: 0,
-      royalty: 7, royaltyName: 'Government 5% + third-party 1% + levy 1%', royaltyBase: 'gross', tax: 35, freeCarry: 10,
-      power: 'grid', permits: 'progress', operator: 'none', capex: 185.2, capexBasis: 'fs', sustaining: 31.3, closure: 45.8, decisionYears: 0, buildYears: 1, ramp: 'study',   // one year to the plan's first year: the early production plant makes product seven months after ground-break (Sep-24 to Apr-25, Table 16 p36) while the main plant is built (first ore Jan-26); all capex then falls in the build year, a little earlier than the study spends it
-      deck: 'req', deckOverride: { byProdYear: [3000, 2557, 2000, 1841, 1770, 1666, 1560, 1452, 1410, 1410, 1410, 1410], flat: 1410, desc: 'Study deck, US$/t SC6 FOB Ghana: US$3,000 falling to US$1,410', source: 'Ewoyaa DFS, p44' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
-    study: { label: 'Ewoyaa DFS (Jun 2023)', npv: 1498e6, irr: 1.05, rate: 0.08, npvText: 'post-tax NPV8 US$1,498M, IRR 105% (p4)' } },
-  { id: 'ex-finniss', year: 2021, ccy: 'AUD', fx: 0.70, d: {
-      // Year-by-year plan from Table 7 (p24): ore crushed and grade by financial year, FY22 to FY29; recovery 71.7% in every year. Mining moves between the pits and underground with stockpiles in between (Table 6, p23), so the life-of-mine strip and underground share apply.
-      sched: [[0.085, 1.47, null, null, null], [1.08, 1.43, null, null, null], [1.09, 1.43, null, null, null], [1.1, 1.33, null, null, null], [1.1, 1.45, null, null, null], [1.0975, 1.19, null, null, null], [1.14, 1.09, null, null, null], [0.74965, 1.23, null, null, null]],
-      name: 'Finniss (NT): 2021 DFS inputs', juris: 'AU-NT', mea: { mt: 4.09, g: 1.48 }, ind: { mt: 4.18, g: 1.36 }, inf: { mt: 6.45, g: 1.19 }, includeInferred: true,
-      method: 'opug', ugShare: 56.6, strip: 21.6, planMt: 7.442, planGrade: 1.31, inferredShare: 2, rate: 1.0, miningOp: 1.75, miningUg: 38.1,
-      route: 'dms', testwork: 'pilot', recovery: 71.7, concGrade: 5.8, processing: 16.7, ga: 1.78, byproduct: 0,
-      plantMode: 'own', legs: [{ mode: 'truck', km: 88.31, rate: 0.136 }], port: 0, freight: 20, infraCapex: 0,
-      royalty: 4.8, royaltyName: 'LRC 2.5% + NT royalty (derived from the study’s US$36/t)', royaltyBase: 'gross', tax: 30, freeCarry: 0, openingLosses: 52.7,
-      power: 'diesel', permits: 'progress', operator: 'none', capex: 62.2, capexBasis: 'fs', sustaining: 40.5, closure: 5.6, decisionYears: 0, buildYears: 1, ramp: 'study',
-      deck: 'req', deckOverride: { byProdYear: [761, 708, 806, 872, 811, 787, 771, 723, 726], flat: 726, desc: 'Study deck (Roskill Apr 2021, SC6 CIF China, real): US$761 to US$726', source: 'Finniss DFS 2021, p38' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
-    study: { label: 'Finniss DFS (Jul 2021)', npv: 170e6 * 0.70, irr: 0.471, rate: 0.08, npvText: 'post-tax NPV8 A$170M = US$119M at 0.70, IRR 47.1% (p2)' } },
-  { id: 'ex-kathleen', year: 2021, ccy: 'AUD', fx: 0.73, d: {
-      // Liontown, Kathleen Valley DFS (11 Nov 2021, data/studies/S01b.json), at the study's A$1 = US$0.73 (p12). Year-by-year plan for calendar 2024-2046, read by
-      // measuring Figure 8 (ore processed, p23) and Figure 9 (SC6 produced and feed grade, p23): 82.8 Mt at 1.30% and 13.98 Mt of SC6, as the study's 82.7 Mt, 1.30% and
-      // A$26.66B of revenue imply. Each year's recovery is its SC6 x 6% / (ore x grade): 78.1% over the life (78%, p12). Open-pit ore is processed in 2024 and part of
-      // 2025 (Figure 8), the rest is underground. Mining A$28/t of open-pit ore (over 1 + the 6.8 strip, per tonne moved) and A$45/t underground (p12); processing and
-      // G&A US$93 and US$37 per tonne of SC6 (Table 12, p34) x 13.98 Mt SC6 / 82.7 Mt ore. Sustaining A$449M and the 4 Mtpa expansion A$65.6M (Tables 10 and 11, p33)
-      // as US$26.9 per tonne of SC6, as Cascabel carries its expansion. Royalties: WA 5%, private 2% and the Tjiwarl royalty (p63) at the study's US$106/t over the
-      // life (p11). The study gives no closure cost, so the typical applies. NPV at FID (Q2 2022, p12), first production H1 2024 (Table 16, p38): an 18-month build.
-      sched: [[2.2, 1.2, 72.9, null, 0], [2.49, 1.36, 78, null, 58], [2.42, 1.59, 80.4, null, 100], [2.48, 1.64, 80.1, null, 100], [2.53, 1.63, 79.4, null, 100], [3.73, 1.39, 78.9, null, 100], [4, 1.4, 79.3, null, 100], [4, 1.35, 78.2, null, 100], [4, 1.33, 78.5, null, 100], [4, 1.25, 77.5, null, 100], [4, 1.25, 78.2, null, 100], [4, 1.32, 78.8, null, 100], [4, 1.31, 78.7, null, 100], [4, 1.24, 77.8, null, 100], [4, 1.23, 77.7, null, 100], [4, 1.31, 78.4, null, 100], [4, 1.36, 78.6, null, 100], [4, 1.31, 77.8, null, 100], [4, 1.15, 76.6, null, 100], [4, 1.13, 76.9, null, 100], [4, 1.14, 76.6, null, 100], [4, 1.12, 76.8, null, 100], [2.97, 1.16, 75.2, null, 100]],
-      name: 'Kathleen Valley (WA): DFS inputs', juris: 'AU-WA', mea: { mt: 20, g: 1.3 }, ind: { mt: 109, g: 1.4 }, inf: { mt: 27, g: 1.3 }, includeInferred: true,
-      method: 'opug', ugShare: 96.1, strip: 6.8, planMt: 82.7, planGrade: 1.30, inferredShare: 17.2, rate: 4, miningOp: 2.62, miningUg: 32.85,
-      route: 'wof', testwork: 'pilot', recovery: 78, concGrade: 6.0, processing: 15.72, ga: 6.26, byproduct: 47,
-      plantMode: 'own', legs: [{ mode: 'truck', km: 0, rate: null }], port: 55, freight: 30, infraCapex: 0,
-      royalty: 7.37, royaltyName: 'WA state 5% + private 2% + Tjiwarl native-title royalty (derived from the study’s US$106/t)', royaltyBase: 'fob', tax: 30, freeCarry: 0, openingLosses: 40.2,
-      permits: 'progress', operator: 'none', capex: 344.9, capexBasis: 'fs', sustaining: 26.9, closure: null, decisionYears: 0, buildYears: 1.5, ramp: 'study',
-      deck: 'req', deckOverride: { byProdYear: [1135, 1164, 1189, 1257, 1239, 1300, 1363, 1427, 1431, 1455, 1458, 1464, 1480, 1486, 1497, 1500, 1513, 1511, 1511, 1511, 1511, 1511, 1511], flat: 1511, desc: 'Study deck (Roskill Nov 2021, SC6 CIF China, real): US$1,135 rising to US$1,511', source: 'Kathleen Valley DFS, p13' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
-    study: { label: 'Kathleen Valley DFS (Nov 2021)', npv: 4.2e9 * 0.73, irr: 0.57, rate: 0.08, npvText: 'post-tax NPV8 A$4.2B = US$3.07B at 0.73, IRR 57% (p11)' } }
-];
+/* ---------- The studies database: the published studies, kept apart from the engine ----------
+   The page holds no study of its own. It reads them from the studies folder beside it: studies/index.json lists each study file
+   with the SHA-256 of its bytes, and each file holds one study (the format is in the README). Nothing in a file runs: it is read as
+   JSON, its bytes are checked against the index, and every field is checked against what the page accepts (the inputs by the same
+   rules as an inputs file). A study with any field out of bounds is turned away with its reasons, listed in the Studies panel, and is
+   never valued; it is not patched. A study file you open from your own computer is checked the same way and kept for the visit. */
+const STUDY_DIR = 'studies/';
+const STUDY_DB = { status: 'loading', version: null, updated: null, hash: null, listed: 0, def: null, rejected: [], error: null };
+const EXAMPLES = [];   // the studies that passed: the database's in its order, then the ones you opened
+const BLANK_PRESETS = [['blank', 'New lithium deposit'], ['blank-gold', 'New gold project'], ['blank-copper', 'New copper project']];
+const PRESETS = [...BLANK_PRESETS];   // [id, name] for each study, then the new projects
+const STUDY_ASSETS = new Set();   // the studies' own assets, valued by the checks
+const studyById = (id) => EXAMPLES.find((x) => x.id === id) || null;
+const STUDY_FIELDS = ['format', 'formatVersion', 'id', 'label', 'year', 'ccy', 'fx', 'stage', 'extract', 'study', 'company', 'mine', 'mineNote', 'byproductReprice', 'ownBuild', 'capexAccuracy', 'pages', 'd', 'notes'];
+const STUDY_STAGE_NAME = { scoping: 'Scoping study', pfs: 'Pre-feasibility study', fs: 'Feasibility study' };
+// The study's own notes on the inputs, with the values the page reads them as; the rest of a study's inputs are the project inputs.
+const STUDY_NOTE_FIELDS = { testwork: ['pilot', 'bench', 'none'], power: ['grid', 'gas', 'diesel', 'hybrid'], permits: ['granted', 'progress', 'none'], operator: ['similar', 'other', 'none'], capexBasis: ['fs', 'pfs', 'scoping'] };
+const COMPANY_FIELDS = ['dealCcy', 'sharePrice', 'sharesM', 'cashM', 'debtM'];
+const PAGE_REF = /^\d{1,4}([,–-] ?\d{1,4}){0,5}$/;   // a page, or pages: "34", "34, 36", "72-74"
+const plainObj = (v) => v != null && typeof v === 'object' && !Array.isArray(v);
+const plainText = (v, n) => typeof v === 'string' && v.length <= n && !/[\u0000-\u001f\u007f]/.test(v);   // one line, no control characters
 
-// Gold and copper studies, from the uploaded reports (data/studies/G02.json, G03.json, G07.json and C07.json; pages are the report's own).
-// In US$; Cariboo's C$ at the study's 1.35 per US$ (p600). Early grade: the study's own first years, from its production table.
-const AU_EXAMPLES = [
-  { id: 'ex-diamba', year: 2026, label: 'Diamba Sud FS (Senegal)', stage: 'fs',
-    // Fortuna Mining, NI 43-101 FS effective 30 Jun 2026, US$ real 2026, valued at the start of construction, 100% basis (the State's 10% not deducted, p259).
-    // Indicated: the 20.5 Mt Probable reserve plus 3.36 Mt of Indicated resource outside it (resources are reported exclusive of reserves, p163-164).
-    // Early grade: the first four production years, 9.17 Mt at 2.30 g/t (p261). Refining US$3M / 1,053 koz (p251). Sustaining US$64.0M / 1,053 koz (p256).
-    // Investment tax credit of 40% of upfront capital (p263), entered as tax losses of the same value: 0.40 x US$397.5M / 30% = US$530M
-    // (its five-year limit and cap at half of taxable income are not modelled).
-    d: {
-      // Year-by-year plan: ore milled, grade and recovery by production year (p261), and waste by year (p188) per tonne milled; the Year 0 pre-strip is in the capex.
-      sched: [[2.166, 2.85, 93, 7.11, null], [2.374, 2.09, 93, 6.99, null], [2.25, 2.49, 94, 7.24, null], [2.376, 1.84, 93, 6.73, null], [2.416, 1.38, 87, 6.87, null], [2.25, 1.51, 93, 7.73, null], [2.25, 1.51, 90, 5.64, null], [2.231, 1.07, 86, 3.63, null], [2.031, 1.01, 87, 3.35, null], [0.155, 0.86, 86, 0.65, null]],
-      name: 'Diamba Sud (Senegal): FS inputs', commodity: 'gold', juris: 'SN-2003', mea: { mt: 0, g: 0 }, ind: { mt: 23.86, g: 1.66 }, inf: { mt: 1.632, g: 1.30 }, includeInferred: true,
-      method: 'op', strip: 6.3, planMt: 20.5, planGrade: 1.75, inferredShare: 0, earlyGrade: 2.30, earlyYears: 4, rate: 2.25, miningOp: 4.79, miningUg: null,
-      route: 'cil', testwork: 'pilot', recovery: 91.5, payability: 100, refining: 2.85, processing: 16.09, ga: 8.65, byproduct: 0,
-      royalty: null, tax: null, freeCarry: null, openingLosses: 530, wht: 10,
-      power: 'hybrid', permits: 'progress', operator: 'similar', capex: 397.5, capexBasis: 'fs', sustaining: 60.8, closure: 14.5, decisionYears: 0, buildYears: 2.5, ramp: 'study',
-      deck: 'req', deckOverride: { flat: 3500, desc: 'US$3,500/oz flat (study)', source: 'Diamba Sud FS, p258' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
-    study: { label: 'Diamba Sud FS (Jun 2026)', npv: 1009e6, irr: 0.60, rate: 0.05, npvText: 'post-tax NPV5 US$1,009M on a 100% basis, IRR 60% (p259)' } },
-  { id: 'ex-bankan', year: 2025, label: 'Bankan DFS (Guinea)', stage: 'fs', mine: { freeCarry: null },
-    // Predictive Discovery DFS (Jun 2025), US$ real Q1 2025, valued at the investment decision (Q2 2026), 100% basis with no state stake (p493);
-    // your project takes Guinea's 15% free carry. Early grade: the first six years, 26.7 Mt at 1.89 g/t (p498).
-    // Processing includes tailings handling: (US$873.7M + 174.6M) / 51.39 Mt (p51, p498). Sustaining US$164.3M / 2,712 koz (p51, p498).
-    // Closure US$39.6M, leaving out the US$28M salvage (p52, p498). Opening tax losses: the US$142.0M of sunk costs the study deducts (p494; it spreads them over the life).
-    d: {
-      // Year-by-year plan: mill feed, head grade and recovery (p498); open-pit waste (p299) per tonne of open-pit feed; underground ore (p290) as a share of feed. Pre-production waste and ore are in the capex.
-      sched: [[4.22, 1.99, 93, 1.37, 27.6], [4.5, 2, 93, 1.26, 31.2], [4.5, 1.99, 92.9, 3.1, 31.2], [4.5, 1.77, 93, 3.86, 30.3], [4.5, 1.92, 93.2, 3.55, 29.3], [4.5, 1.65, 92.9, 2.99, 21.3], [4.5, 1.12, 92.1, 2, 0], [4.5, 1.08, 92.1, 1.33, 0], [4.5, 1.31, 92.2, 1.42, 0], [4.5, 1.98, 92.6, 0.98, 0], [4.5, 2.43, 92.8, 0.27, 0], [2.17, 2.26, 92.7, 0, 0]],
-      name: 'Bankan (Guinea): DFS inputs', commodity: 'gold', juris: 'GN', mea: { mt: 0, g: 0 }, ind: { mt: 83.7, g: 1.54 }, inf: { mt: 16.8, g: 2.28 }, includeInferred: true,
-      method: 'opug', ugShare: 15, strip: 1.9, planMt: 51.39, planGrade: 1.77, inferredShare: 0, earlyGrade: 1.89, earlyYears: 6, rate: 4.5, miningOp: 4.97, miningUg: 57.39,
-      route: 'cil', testwork: 'pilot', recovery: 92.8, payability: 100, refining: 8.45, processing: 20.4, ga: 3.21, byproduct: 0,
-      royalty: null, tax: null, freeCarry: 0, openingLosses: 142,
-      power: 'hybrid', permits: 'progress', capex: 463, capexBasis: 'fs', sustaining: 60.58, closure: 39.6, decisionYears: 0, buildYears: 2, ramp: 'study',
-      deck: 'req', deckOverride: { flat: 2400, desc: 'US$2,400/oz flat (study: consensus long-term price)', source: 'Bankan DFS, p493' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
-    study: { label: 'Bankan DFS (Jun 2025)', npv: 1445e6, irr: 0.46, rate: 0.05, npvText: 'post-tax NPV5 US$1,445M on a 100% basis, IRR 46% (p53)' } },
-  { id: 'ex-cariboo', year: 2025, ccy: 'CAD', fx: 1 / 1.35, label: 'Cariboo FS (British Columbia)', stage: 'fs',
-    // Osisko Development FS (effective 25 Apr 2025), C$ real Q2 2025, valued at the start of construction, 100% basis.
-    // Commercial production only, 17.35 Mt at 3.61 g/t (p605): the pre-production ore's cost, less its revenue, is in the C$880.8M capex (p561).
-    // Indicated: the 17.8 Mt Probable reserve plus 17.3 Mt of Indicated resource outside it (resources exclusive of reserves, p72-74). Early grade: first five years, 8.85 Mt at 3.84 g/t (p605).
-    // Payability 98.8% of recovered gold: doré 99.97%, concentrate 97.75% (p526-527, p605). Refining and transport US$56/oz: doré refining and the
-    // concentrate's trucking, freight, treatment and refining, C$139.6M / 1.35 / 1,844 koz (p605). Site G&A includes water and waste (C$4.97/t) and the
-    // power-line fee (C$4.93/t, p601). Osisko Gold Royalties' 5% NSR = 4.88% of gross revenue (C$291.7M of C$5,974M, p605).
-    // Opening tax pools: the report says they include C$38.6M of sunk costs (p603); its C$385.4M of income tax implies about C$534M in all
-    // (C$3,622M operating profit, less C$1,660M of capital, closure, mineral and carbon tax deductions, less C$385.4M / 27%), here US$396M.
-    d: {
-      // Year-by-year plan: ore processed, grade and recovery in Years 1-11 of commercial production (p605).
-      sched: [[1.6951, 3.8, 97, null, null], [1.7886, 4.16, 94.2, null, null], [1.789, 3.91, 93.1, null, null], [1.7869, 3.96, 92.3, null, null], [1.7934, 3.36, 92.1, null, null], [1.7831, 3.52, 91, null, null], [1.7885, 3.5, 92.1, null, null], [1.7886, 3.4, 91.6, null, null], [1.7934, 3.29, 91.3, null, null], [1.2727, 3, 92.3, null, null], [0.0715, 3.55, 90.7, null, null]],
-      name: 'Cariboo (BC): FS inputs', commodity: 'gold', juris: 'CA-BC', mea: { mt: 0.047, g: 5.06 }, ind: { mt: 35.15, g: 3.25 }, inf: { mt: 18.77, g: 3.09 }, includeInferred: true,
-      method: 'ug', planMt: 17.35, planGrade: 3.61, inferredShare: 0, earlyGrade: 3.84, earlyYears: 5, rate: 1.79, miningOp: null, miningUg: 46.11,
-      route: 'flot', testwork: 'pilot', recovery: 92.6, payability: 98.8, refining: 56.1, processing: 17.19, ga: 18.71, byproduct: 0,
-      royalty: null, privateRoyalty: 4.88, tax: null, freeCarry: 0, openingLosses: 396,
-      power: 'grid', permits: 'granted', capex: 652.4, capexBasis: 'fs', sustaining: 171.2, closure: 99.9, decisionYears: 0, buildYears: 2.5, ramp: 'study',
-      deck: 'req', deckOverride: { flat: 2400, desc: 'US$2,400/oz flat (study)', source: 'Cariboo FS, p599' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
-    study: { label: 'Cariboo FS (Jun 2025)', npv: 943.5e6 / 1.35, irr: 0.221, rate: 0.05, npvText: 'post-tax NPV5 C$943.5M = US$698.9M at 1.35, IRR 22.1% (p604)' } }
-];
-const CU_EXAMPLES = [
-  { id: 'ex-cascabel', year: 2023, label: 'Cascabel PFS (Ecuador)', stage: 'pfs',
-    mine: { royalty: null, privateRoyalty: 2.14, byproduct: +(1.905 * PRICE_DECKS.req.flat / 1750 + 0.042).toFixed(2) },
-    mineNote: `Ecuador’s sliding royalty and the gold credit at the gold Forecast deck’s long-term US$${PRICE_DECKS.req.flat.toLocaleString('en-US')}/oz`,
-    // SolGold PFS (report 8 Mar 2024, effective 31 Dec 2023), US$ real Q4 2023, valued at the start of construction, 100% basis with no state stake (p25, p309).
-    // Block cave: about five years at 12 Mtpa, then 24 Mtpa (ramp from the production table, p311, Year 1 including 1.15 Mt of development ore).
-    // Early grade: the first ten years, 170 Mt at 0.82% Cu (p311). Gold and silver: US$1.91 and US$0.04 per lb of payable copper at US$1,750/oz and US$22.50/oz (p306).
-    // Site G&A includes tailings, port and surface infrastructure (US$0.15, 0.19 and 0.34/t, p299). Trucking US$75/wmt over 208 km to Esmeraldas (p301); sold FOB.
-    // Royalties at the study's prices: government 5% of NSR, Franco-Nevada 1.71% and Osisko 0.6% = 6.76% of gross revenue (US$2,357M of US$34,874M, p312).
-    // Your project takes Ecuador's sliding royalty at your prices, plus the two private royalties as 2.14% of gross (2.31% of NSR, which is 92.6% of gross),
-    // and the gold credit repriced from US$1,750/oz to the gold Forecast deck's long-term price (silver stays at the study's price).
-    // Income tax 20% assumes the investment protection agreement (p306). Sustaining and expansion US$2,573M / 6,015 Mlb payable (p291, p311).
-    d: {
-      // Year-by-year plan: ore and copper grade in Years 1-28 (p311), with the 1.15 Mt of pre-production development ore at 0.57% added to Year 1; recovery from the copper recovered (88.9% over the life). The gold and silver credit stays at its life-of-mine average per pound, although the early years carry more gold (1.43 g/t in Year 3, 0.26 g/t in Year 28).
-      sched: [[4.522, 0.69, 88.9, null, null], [9.266, 0.83, 91, null, null], [12.441, 0.96, 92.3, null, null], [12.119, 0.94, 92.5, null, null], [12.115, 0.99, 92.6, null, null], [24.031, 0.97, 92.5, null, null], [23.969, 0.89, 91.2, null, null], [23.958, 0.76, 90.1, null, null], [23.953, 0.66, 89.7, null, null], [23.922, 0.59, 88.7, null, null], [23.899, 0.54, 87.3, null, null], [23.233, 0.48, 86.9, null, null], [23.862, 0.47, 86.7, null, null], [23.956, 0.53, 87.8, null, null], [22.366, 0.55, 87.2, null, null], [23.939, 0.52, 87.5, null, null], [23.914, 0.49, 87.5, null, null], [23.851, 0.5, 86.6, null, null], [23.824, 0.5, 87.5, null, null], [23.814, 0.52, 86.5, null, null], [23.825, 0.52, 86.8, null, null], [23.843, 0.51, 86.9, null, null], [23.845, 0.5, 86.7, null, null], [17.722, 0.46, 87.1, null, null], [11.918, 0.44, 85.4, null, null], [11.918, 0.43, 86.4, null, null], [11.9, 0.42, 85.8, null, null], [7.797, 0.41, 84.7, null, null]],
-      name: 'Cascabel (Ecuador): PFS inputs', commodity: 'copper', juris: 'EC', mea: { mt: 1576, g: 0.43 }, ind: { mt: 1437, g: 0.28 }, inf: { mt: 607, g: 0.26 }, includeInferred: true,
-      method: 'ug', planMt: 539.7, planGrade: 0.60, inferredShare: 0, earlyGrade: 0.82, earlyYears: 10, rate: 24, miningOp: null, miningUg: 6.15,
-      route: 'flot', testwork: 'pilot', recovery: 88.4, concGradeCu: 22, payability: 95.3, moisture: 8, tc: 79, rc: 0.079, processing: 7.40, ga: 1.70, byproduct: 1.95,
-      plantMode: 'own', legs: [{ mode: 'truck', km: 208, rate: 0.3606 }], port: 0, freight: 0, infraCapex: 0,
-      royalty: 6.76, royaltyName: 'Government 5% of NSR + Franco-Nevada 1.71% + Osisko 0.6% (at the study’s prices)', royaltyBase: 'gross', tax: 20, freeCarry: 0,
-      power: 'grid', permits: 'progress', capex: 1554, capexBasis: 'pfs', sustaining: 0.428, closure: 82, decisionYears: 0, buildYears: 4, ramp: 'study',
-      deck: 'req', deckOverride: { flat: 3.85, desc: 'US$3.85/lb flat (study; gold US$1,750/oz)', source: 'Cascabel PFS, p301' }, ownership: 1, corporate: 0, wcDays: 0, realisation: 0 },
-    study: { label: 'Cascabel PFS (Mar 2024)', npv: 3221e6, irr: 0.24, rate: 0.08, npvText: 'post-tax NPV8 US$3,221M on a 100% basis, IRR 24% (p309)' } },
-  { id: 'ex-copperwood', year: 2023, label: 'Copperwood FS (Michigan)', stage: 'fs',
-    // Highland Copper, Feasibility Study Update (NI 43-101, G Mining Services, effective 6 Mar 2023), US$ real Q1 2023, valued at the start of construction, 100% basis (p441, p451).
-    // Underground room and pillar at 2.5 Mtpa (6,800 t/d); the first two years mill 2,201 and 2,409 kt (88% and 96%, p443). Plan 25.7 Mt at 1.45% Cu, no Inferred (p443, p268).
-    // Early grade: the first four years average 1.67% Cu at the mill (1.64, 1.75, 1.67 and 1.60%, p443). Resource: Measured 28.0 Mt at 1.66% and Indicated 26.2 Mt at 1.31%, LCBS and UCBS summed (p260).
-    // Costs per tonne milled in operations: mining US$24.02, processing 14.63, G&A 4.03, which includes head office and insurance (p430, p438). Recovery 86%, concentrate 24.7% Cu at 9% moisture (p443, p332, p338).
-    // Payable copper 95.76% of recovered (p443). TC US$65/dmt and RC US$0.065/lb, the Section 19 terms the model's US$126M fits (p396; Summary Table 1.9 says 70 and 0.070).
-    // Concentrate goes 180 km by road train to Champion, then by rail to the Horne smelter: US$98.89/wmt in all (p398-399), the road leg as haulage and the rail, transload and car leases (US$72.64) as a per-tonne charge.
-    // Silver: US$0.04/lb of payable copper at US$25/oz (p448). Royalties (leaseholder sliding NSR at its 4% top rate, Osisko 1.5% copper NSR, 11.5% of silver) and Michigan's 2.75% severance tax
-    // are 7.41% of gross revenue at the study's prices (US$136M + US$62.7M of US$2,683M, p448, p450). Federal income tax 21%; the severance tax replaces Michigan's income tax (p449-450).
-    // Capex US$425.1M including US$37.6M contingency, before US$34M of pre-production revenue (p446); two-year spend 33/67 (p453). Sustaining US$269.9M / 675 Mlb payable (p446, p443). Closure US$37.1M net of salvage (p447).
-    // Receivables 45 days (p447). The study's headline is its "with equity" cash flow, US$56M above the rows printed above it and not explained (p453).
-    d: {
-      // Year-by-year plan: ore milled and head grade, 2026-2036 (p443), with the 85 kt milled in 2025 added to the first year; recovery 86% in every year (the table’s copper recovered gives 85.6-86.3%).
-      sched: [[2.286, 1.632, null, null, null], [2.409, 1.75, null, null, null], [2.5, 1.67, null, null, null], [2.5, 1.6, null, null, null], [2.5, 1.37, null, null, null], [2.5, 1.35, null, null, null], [2.5, 1.26, null, null, null], [2.5, 1.26, null, null, null], [2.5, 1.31, null, null, null], [2.5, 1.33, null, null, null], [1.008, 1.34, null, null, null]],
-      name: 'Copperwood (Michigan): FS inputs', commodity: 'copper', juris: 'United States', mea: { mt: 28.0, g: 1.66 }, ind: { mt: 26.2, g: 1.31 }, inf: { mt: 2.3, g: 1.12 }, includeInferred: false,
-      method: 'ug', planMt: 25.703, planGrade: 1.45, inferredShare: 0, earlyGrade: 1.67, earlyYears: 4, rate: 2.5, miningOp: null, miningUg: 24.02,
-      route: 'flot', testwork: 'pilot', recovery: 86.0, concGradeCu: 24.7, payability: 95.76, moisture: 9, tc: 65, rc: 0.065, processing: 14.63, ga: 4.03, byproduct: 0.04,
-      plantMode: 'own', legs: [{ mode: 'truck', km: 180, rate: 0.1458 }], port: 72.64, freight: 0, infraCapex: 0,
-      royalty: 7.41, royaltyName: 'Leaseholder sliding NSR (4%), Osisko 1.5% Cu NSR, 11.5% of silver and Michigan’s 2.75% severance tax (at the study’s prices)', royaltyBase: 'gross', tax: 21, miningTax: 0, freeCarry: 0,
-      power: 'grid', permits: 'granted', capex: 425.1, capexBasis: 'fs', sustaining: 0.40, closure: 37.1, decisionYears: 0, buildYears: 2, ramp: 'study',
-      deck: 'req', deckOverride: { flat: 4.00, byProdYear: [4.15], desc: 'US$4.15/lb in the first year of production, then US$4.00 (study; silver US$25/oz)', source: 'Copperwood FS, p393' }, ownership: 1, corporate: 0, wcDays: 45, realisation: 0 },
-    study: { label: 'Copperwood FS (Mar 2023)', npv: 167.6e6, irr: 0.176, rate: 0.08, npvText: 'post-tax NPV8 US$167.6M on a 100% basis, IRR 17.6% (p451)',
-      // The checks test the engine against the study's own after-tax rows (p453) at its 8% and mid-year timing: the headline adds a "with equity" line, US$56M above them, that the report does not explain.
-      check: { npv: 118.7e6, irr: 0.144, text: 'the study’s own after-tax rows (p453), without the “with equity” line it does not explain (headline US$168M)' } } }
-];
-const EXAMPLES = [...LI_EXAMPLES, ...AU_EXAMPLES, ...CU_EXAMPLES];
-// The deposit being priced. It starts as a copy of the Manna study until the user changes it.
+// A study record, field by field. Returns the study as the page keeps it, or the reasons it is turned away.
+function checkStudy(o) {
+  const bad = []; const no = (t) => { if (bad.length < 12) bad.push(t); };
+  if (!plainObj(o)) return { ex: null, bad: ['it is not a study record (a JSON object)'] };
+  if (o.format !== 'mine-study') no('its "format" is not "mine-study"');
+  if (o.formatVersion !== 1) no('its "formatVersion" is not 1, the version this page reads');
+  for (const k of Object.keys(o)) if (!STUDY_FIELDS.includes(k)) no(`"${k}" is not a field the page reads`);
+  const reserved = ['custom', ...BLANK_PRESETS.map(([k]) => k), ...ENGINE_ASSET_IDS];
+  if (!(typeof o.id === 'string' && /^[a-z0-9][a-z0-9-]{0,47}$/.test(o.id)) || reserved.includes(o.id)) no('its "id" is not lower-case letters, digits and hyphens (and not one the page uses itself)');
+  if (!plainText(o.label, 60) || !o.label.trim()) no('its "label" is missing or over 60 characters');
+  const ccy = o.ccy == null ? 'USD' : o.ccy;
+  if (!hasOwn(PRICE_LEVEL, ccy)) no('its "ccy" is not USD, AUD or CAD');
+  else if (ccy !== 'USD' ? !(finNum(o.fx) && o.fx > 0.05 && o.fx < 20) : o.fx != null && o.fx !== 1) no('its "fx" is not the study’s rate, US$ per unit of its currency');
+  if (!(Number.isInteger(o.year) && o.year >= 2018 && o.year <= 2030 && levelOf(hasOwn(PRICE_LEVEL, ccy) ? ccy : 'USD', o.year) > 0)) no('its "year" is not one the price indices cover');
+  if (o.stage != null && !hasOwn(STUDY_STAGE_NAME, o.stage)) no('its "stage" is not scoping, pfs or fs');
+  if (o.extract != null && !(plainText(o.extract, 120) && /^[\w./-]+$/.test(o.extract))) no('its "extract" is not a file path');
+  const s = o.study;
+  if (!plainObj(s)) no('it has no published result ("study")');
+  else {
+    for (const k of Object.keys(s)) if (!['label', 'npv', 'irr', 'rate', 'npvText', 'check'].includes(k)) no(`"study.${k}" is not a field the page reads`);
+    if (!plainText(s.label, 80) || !s.label.trim()) no('"study.label" is missing or over 80 characters');
+    if (!finNum(s.npv)) no('"study.npv" is not a number (US$)');
+    if (!(s.irr == null || (finNum(s.irr) && s.irr > -1 && s.irr < 10))) no('"study.irr" is not a rate');
+    if (!(finNum(s.rate) && s.rate > 0 && s.rate <= 0.3)) no('"study.rate" is not a discount rate above 0 and up to 30%');
+    if (!plainText(s.npvText, 300)) no('"study.npvText" is missing or over 300 characters');
+    const c = s.check;
+    if (c != null && !(plainObj(c) && Object.keys(c).every((k) => ['npv', 'irr', 'text'].includes(k)) && finNum(c.npv) && (c.irr == null || finNum(c.irr)) && plainText(c.text, 300))) no('"study.check" is not an NPV, an IRR and a note');
+  }
+  const d = o.d;
+  if (!plainObj(d)) no('it has no inputs ("d")');
+  else checkStudyInputs(d, no);
+  const ctx = plainObj(d) ? d : {};
+  if (o.company != null) {
+    if (!plainObj(o.company)) no('"company" is not an object');
+    else for (const k of Object.keys(o.company)) if (!COMPANY_FIELDS.includes(k) || !(o.company[k] == null || fieldOk(k, o.company[k], ctx))) no(`"company.${k}" is not a company figure the page accepts`);
+  }
+  if (o.mine != null) {   // the terms that have changed since the study, set on your project
+    if (!plainObj(o.mine)) no('"mine" is not an object');
+    else for (const k of Object.keys(o.mine)) if (!hasOwn(F, k) || !(o.mine[k] == null || fieldOk(k, o.mine[k], ctx))) no(`"mine.${k}" is not an input the page accepts`);
+  }
+  const r = o.byproductReprice;   // a by-product credit repriced with a gold deck's long-term price: credit = goldPerLb × deck ÷ atGold + otherPerLb
+  if (r != null && !(plainObj(r) && Object.keys(r).every((k) => ['deck', 'goldPerLb', 'atGold', 'otherPerLb'].includes(k)) && hasOwn(PRICE_DECKS, r.deck)
+    && finNum(r.goldPerLb) && r.goldPerLb > 0 && r.goldPerLb < 100 && finNum(r.atGold) && r.atGold > 0 && finNum(r.otherPerLb) && r.otherPerLb >= 0 && comOf(ctx) === 'copper')) no('"byproductReprice" is not a gold credit per pound of copper');
+  if (o.mineNote != null && !(plainText(o.mineNote, 300) && (o.mineNote.match(/\{[^}]*\}/g) || []).every((t) => t === '{goldLT}' && r != null))) no('"mineNote" is over 300 characters or holds a placeholder other than {goldLT}');
+  if (o.ownBuild != null && !(typeof o.ownBuild === 'string' && BUILDS.some((b) => b.id === o.ownBuild))) no('"ownBuild" is not one of the build outcomes');
+  const a = o.capexAccuracy;
+  if (a != null && !(Array.isArray(a) && a.length === 3 && finNum(a[0]) && a[0] >= -0.5 && a[0] < 0 && finNum(a[1]) && a[1] > 0 && a[1] <= 1 && typeof a[2] === 'string' && PAGE_REF.test(a[2]))) no('"capexAccuracy" is not [low, high, page], such as [-0.15, 0.15, "41"]');
+  if (o.pages != null && !(plainObj(o.pages) && Object.entries(o.pages).every(([k, v]) => hasOwn(F, k) && typeof v === 'string' && PAGE_REF.test(v)))) no('"pages" is not a page for each input');
+  if (o.notes != null && !(Array.isArray(o.notes) && o.notes.length <= 40 && o.notes.every((n) => plainObj(n) && Object.keys(n).every((k) => ['about', 'text'].includes(k))
+    && plainText(n.text, 4000) && n.text.trim() && (n.about == null || (plainText(n.about, 60) && /^[\w.]+$/.test(n.about)))))) no('"notes" is not a list of notes');
+  if (bad.length) return { ex: null, bad };
+  const ex = JSON.parse(JSON.stringify(o)); delete ex.format; delete ex.formatVersion;   // the page's own copy
+  if (r) {
+    const lt = PRICE_DECKS[r.deck].flat;
+    ex.mine = { ...(ex.mine || {}), byproduct: +(r.goldPerLb * lt / r.atGold + r.otherPerLb).toFixed(2) };
+    if (ex.mineNote) ex.mineNote = ex.mineNote.split('{goldLT}').join(lt.toLocaleString('en-US'));
+  }
+  return { ex, bad: [] };
+}
+// A study's inputs: each one a box the page has and a value that box accepts; a blank (null) is left to the typical value.
+function checkStudyInputs(d, no) {
+  for (const k of Object.keys(d)) {
+    const v = d[k]; const at = `"d.${k}"`;
+    if (hasOwn(F, k)) { if (v != null && !(fieldOk(k, v, d) && (F[k].type !== 'text' || plainText(v, 200)))) no(`${at} is not a value its box accepts`); }
+    else if (hasOwn(STUDY_NOTE_FIELDS, k)) { if (v != null && !STUDY_NOTE_FIELDS[k].includes(v)) no(`${at} is not one of ${STUDY_NOTE_FIELDS[k].join(', ')}`); }
+    else if (k === 'royaltyName') { if (v != null && !plainText(v, 200)) no(`${at} is over 200 characters`); }
+    else if (k === 'sched') { if (v != null && !(numGrid(v, SCHED_COLS.length, 100) && v.length)) no(`${at} is not a table of up to 100 years of ${SCHED_COLS.length} figures`); }
+    else if (k === 'capexSched') { if (v != null && !numGrid(v, CAPEX_COLS.length, CAPEX_MAX_Y)) no(`${at} is not a table of capex by year`); }
+    else if (k === 'mea' || k === 'ind' || k === 'inf') { if (!(plainObj(v) && Object.keys(v).every((q) => q === 'mt' || q === 'g') && ['mt', 'g'].every((q) => v[q] == null || (finNum(v[q]) && v[q] >= 0)))) no(`${at} is not tonnes and grade`); }
+    else if (k === 'legs') { const c = cleanLegs(v); if (!c || JSON.stringify(c) !== JSON.stringify(v)) no(`${at} is not up to two haulage legs`); }
+    else if (k === 'buildsOut') { if (v != null && !(Array.isArray(v) && v.every((id) => BUILDS.some((b) => b.id === id)))) no(`${at} is not a list of build outcomes`); }
+    else if (k === 'deckOverride') {
+      if (!(plainObj(v) && Object.keys(v).every((q) => ['flat', 'byProdYear', 'desc', 'source'].includes(q)) && finNum(v.flat) && v.flat > 0
+        && (v.byProdYear == null || (Array.isArray(v.byProdYear) && v.byProdYear.length <= 100 && v.byProdYear.every((p) => finNum(p) && p > 0)))
+        && (v.desc == null || plainText(v.desc, 200)) && (v.source == null || plainText(v.source, 200)))) no(`${at} is not the study’s price deck: a long-term price, prices by year of production, a description and a source`);
+    } else no(`${at} is not an input the page reads`);
+  }
+  if (!plainText(d.name, 200) || !d.name.trim()) no('"d.name" is missing');
+  if (!plainObj(d.deckOverride)) no('"d.deckOverride", the study’s own prices, is missing');
+  if (!(finNum(d.capex) && d.capex > 0)) no('"d.capex" is missing');
+  if (!((Array.isArray(d.sched) && d.sched.length) || (finNum(d.planMt) && d.planMt > 0 && finNum(d.planGrade) && d.planGrade > 0))) no('it has no mine plan: a year-by-year plan, or tonnes and grade');
+}
+// The index: the database's version, its default study, and each file with its hash.
+function checkStudyIndex(ix) {
+  if (!plainObj(ix) || ix.format !== 'mine-studies' || ix.formatVersion !== 1) return 'its index is not a studies index this page reads';
+  if (!(Number.isInteger(ix.version) && ix.version > 0) || !(ix.updated === '' || isoOk(ix.updated))) return 'its index has no version or date';
+  if (!Array.isArray(ix.studies) || !ix.studies.length || ix.studies.length > 200) return 'its index lists no studies';
+  const ids = new Set();
+  for (const e of ix.studies) {
+    if (!(plainObj(e) && Object.keys(e).every((k) => ['id', 'file', 'sha256'].includes(k)) && typeof e.id === 'string' && /^[a-z0-9][a-z0-9-]{0,47}$/.test(e.id)
+      && e.file === `${e.id}.json` && typeof e.sha256 === 'string' && /^[0-9a-f]{64}$/.test(e.sha256)) || ids.has(e.id)) return 'its index has an entry that is not an id, its file and a hash';
+    ids.add(e.id);
+  }
+  return ids.has(ix.default) ? null : 'its index’s default study is not in its list';
+}
+
+// SHA-256 of a file's bytes: the browser's own where it has one, otherwise the same sum in a few lines (a page opened over plain http).
+const SHA_K = (() => { const p = []; for (let n = 2; p.length < 64; n++) if (p.every((q) => n % q)) p.push(n); const fr = (x) => ((x - Math.floor(x)) * 4294967296) >>> 0;
+  return { k: p.map((q) => fr(Math.cbrt(q))), h: p.slice(0, 8).map((q) => fr(Math.sqrt(q))) }; })();
+function sha256Js(bytes) {
+  const n = bytes.length; const words = new Uint32Array(Math.ceil((n + 9) / 64) * 16);
+  for (let i = 0; i < n; i++) words[i >> 2] |= bytes[i] << (24 - (i % 4) * 8);
+  words[n >> 2] |= 0x80 << (24 - (n % 4) * 8); words[words.length - 1] = n * 8; words[words.length - 2] = Math.floor(n / 536870912);
+  const H = SHA_K.h.slice(); const K = SHA_K.k; const w = new Uint32Array(64); const rot = (x, r) => (x >>> r) | (x << (32 - r));
+  for (let j = 0; j < words.length; j += 16) {
+    for (let t = 0; t < 64; t++) w[t] = t < 16 ? words[j + t] : (((rot(w[t - 2], 17) ^ rot(w[t - 2], 19) ^ (w[t - 2] >>> 10)) + w[t - 7] + (rot(w[t - 15], 7) ^ rot(w[t - 15], 18) ^ (w[t - 15] >>> 3)) + w[t - 16]) >>> 0);
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let t = 0; t < 64; t++) {
+      const t1 = (h + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + w[t]) >>> 0; const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    [a, b, c, d, e, f, g, h].forEach((x, i) => { H[i] = (H[i] + x) >>> 0; });
+  }
+  return H.map((x) => x.toString(16).padStart(8, '0')).join('');
+}
+async function sha256Hex(buf) {
+  const c = typeof crypto !== 'undefined' ? crypto : null;
+  if (c && c.subtle && typeof c.subtle.digest === 'function') { try { return [...new Uint8Array(await c.subtle.digest('SHA-256', buf))].map((b) => b.toString(16).padStart(2, '0')).join(''); } catch (e) { /* the sum below */ } }
+  return sha256Js(new Uint8Array(buf));
+}
+async function fetchBytes(url, ms = 8000) {
+  const ac = typeof AbortController === 'function' ? new AbortController() : null; const t = ac ? setTimeout(() => ac.abort(), ms) : 0;
+  try {
+    const r = await fetch(url, { cache: 'no-cache', signal: ac ? ac.signal : undefined });
+    if (!r.ok) throw new Error(`${url} answered ${r.status}`);
+    const b = await r.arrayBuffer(); if (b.byteLength > 2e6) throw new Error(`${url} is over 2 MB`);
+    return b;
+  } finally { clearTimeout(t); }
+}
+// One study file: its bytes against the index's hash, then its fields.
+async function readStudyFile(e) {
+  try {
+    const b = await fetchBytes(`${STUDY_DIR}${e.file}`); const h = await sha256Hex(b);
+    if (h !== e.sha256) return { id: e.id, bad: ['its bytes do not match the hash in the index: the file was changed or damaged after the index was built'] };
+    let o = null; try { o = JSON.parse(new TextDecoder().decode(b)); } catch (x) { return { id: e.id, bad: ['it is not JSON'] }; }
+    if (!plainObj(o) || o.id !== e.id) return { id: e.id, bad: ['its "id" is not the one the index gives'] };
+    const r = checkStudy(o); if (r.ex) { r.ex.sha = h; r.ex.src = 'db'; }
+    return { id: e.id, ...r };
+  } catch (x) { return { id: e.id, bad: [x && x.name === 'AbortError' ? 'it took too long to arrive' : String((x && x.message) || x)] }; }
+}
+async function loadStudyDb() {
+  STUDY_DB.status = 'loading';
+  try {
+    const ib = await fetchBytes(`${STUDY_DIR}index.json`);
+    let ix = null; try { ix = JSON.parse(new TextDecoder().decode(ib)); } catch (e) { throw new Error('its index is not JSON'); }
+    const why = checkStudyIndex(ix); if (why) throw new Error(why);
+    const got = await Promise.all(ix.studies.map(readStudyFile));
+    Object.assign(STUDY_DB, { version: ix.version, updated: ix.updated || null, hash: await sha256Hex(ib), listed: ix.studies.length, def: ix.default,
+      rejected: got.filter((g) => !g.ex).map((g) => ({ id: g.id, bad: g.bad })), error: null, status: 'ok' });
+    setStudies([...got.filter((g) => g.ex).map((g) => g.ex), ...EXAMPLES.filter((x) => x.src === 'file')]);
+  } catch (e) {
+    STUDY_DB.status = 'failed';
+    STUDY_DB.error = location.protocol === 'file:' ? 'the page was opened as a file, and a browser will not let a file read the files beside it'
+      : e && e.name === 'AbortError' ? 'it took too long to arrive' : /fetch|network|load/i.test(String(e && e.message)) ? 'it could not be reached' : String((e && e.message) || e);
+  }
+}
+// The studies that passed become the studies you can load, and the study assets the checks value, before your project.
+function setStudies(list) {
+  EXAMPLES.length = 0; EXAMPLES.push(...list);
+  PRESETS.length = 0; PRESETS.push(...list.map((ex) => [ex.id, ex.label]), ...BLANK_PRESETS);
+  for (let i = ASSETS.length - 1; i >= 0; i--) if (STUDY_ASSETS.has(ASSETS[i].id)) ASSETS.splice(i, 1);
+  STUDY_ASSETS.clear();
+  const add = list.map((ex) => { STUDY_ASSETS.add(ex.id); return depositAsset(ex.d, ex.id); });
+  const at = ASSETS.findIndex((a) => a.id === 'custom'); ASSETS.splice(at < 0 ? ASSETS.length : at, 0, ...add);
+  for (const a of add) {
+    if (!state.levels[a.id]) state.levels[a.id] = Object.fromEntries(DIALS.map((x) => [x.id, a.dialDefaults[x.id].level]));
+    if (state.ext[a.id] == null) state.ext[a.id] = 0;
+  }
+}
+// The database in a few words, for the footer and the Studies panel.
+function studyDbText() {
+  const D = STUDY_DB;
+  if (D.status === 'loading') return 'Studies database: loading';
+  if (D.status !== 'ok') return `Studies database not read: ${D.error}`;
+  const n = EXAMPLES.filter((x) => x.src === 'db').length;
+  return `Studies database v${D.version}${D.updated ? ` of ${dateText(Date.parse(`${D.updated}T00:00:00Z`))}` : ''}: ${n} ${n === 1 ? 'study' : 'studies'}${D.rejected.length ? `, ${D.rejected.length} turned away` : ''}`;
+}
+// The deposit being priced: your project, kept in this browser. A first visit opens the studies database's default study.
 const DEP_STORE = 'mre-deposit-v1';
 // Spot rates for converting a share price to US$ (blank exchange-rate input). Sources: RBA 4 pm rate, 26 Nov 2026;
 // Bank of Canada daily rate, 10 Nov 2026 (1.4181 CAD per USD); GBP/USD market quote, 25 Nov 2026 (Trading Economics).
@@ -3038,9 +3096,8 @@ function fxDated(ccy, iso) {
 }
 const fxFor = (ccy, iso) => { const x = fxDated(ccy, iso); return x ? x.fx : FX_DEFAULT[ccy]; };
 const COST_KEYS = ['miningOp', 'miningUg', 'processing', 'ga', 'port', 'oreHaulRate', 'capex', 'infraCapex', 'sustaining', 'closure', 'otherPerT'];
-// A study whose own build is among the build outcomes leaves it out of its Capex and schedule risk, so the project's own overrun or
-// delay does not set its own risk; tick it under Build outcomes to count it.
-const OWN_BUILD = { 'ex-kathleen': 'O01', 'ex-finniss': 'O02' };
+// A study whose own build is among the build outcomes (ownBuild in its file) leaves it out of its Capex and schedule risk, so the
+// project's own overrun or delay does not set its own risk; tick it under Build outcomes to count it.
 const MONEY_KEYS = ['freight', 'refining', 'tc', 'rc', 'byproduct'];   // the study's other money: charges and credits (until the rule of December 2026, left in the study's own money)
 const STUDY_RULE = 4;   // 2: a study's prices, credits and charges come to today's money with its costs; 3: its costs in A$ or C$ stay in that money; 4: those costs restated with Australian or Canadian CPI, and every figure in the money of the valuation date
 const toNow = (v, f) => (Math.abs(v * f) >= 10 ? +(v * f).toFixed(2) : +(v * f).toPrecision(4));
@@ -3070,26 +3127,12 @@ function toMyDeposit(ex, name, usd = false, asAt = null, rule = STUDY_RULE) {
   const desc = sd && f !== 1 ? `${sd.desc || 'Study deck'}, in ${ex.year} money; here ×${f.toFixed(3)} to ${moneyName(my)}` : (sd && sd.desc) || '';
   return { ...d, ...(ex.mine || {}), ...(ex.company || {}), name, deckOverride: null, corporate: null, wcDays: null, realisation: null, capexStudy: d.capex,
     studyDeck: sd && sd.flat > 0 ? { flat: pr(sd.flat), byProdYear: sd.byProdYear ? sd.byProdYear.map(pr) : null, desc, source: sd.source || '' } : null, studyNpv: ex.study ? +(ex.study.npv / 1e6).toFixed(1) : null, stage: ex.stage || 'fs',
-    buildsOut: OWN_BUILD[ex.id] ? [OWN_BUILD[ex.id]] : d.buildsOut || null };
+    buildsOut: ex.ownBuild ? [ex.ownBuild] : d.buildsOut || null };
 }
-// Where each example's key inputs sit in its study, by the report's own page numbers (data/studies, and the notes above). A figure turned
-// into the model's units (another currency, a total spread per tonne or per ounce) cites the page of the figure it comes from; an input
-// with no page here is the example's own setting, or worked out from figures on several pages.
-const STUDY_PAGES = {
-  'ex-manna': { capex: '81', recovery: '44', strip: '63', miningOp: '9', miningUg: '9', processing: '9', ga: '9', freight: '84', royalty: '83', sustaining: '83', closure: '83', planMt: '68', planGrade: '68' },
-  'ex-ewoyaa': { capex: '41', recovery: '4', strip: '4', miningOp: '38', processing: '38', ga: '21', freight: '44', tax: '43', sustaining: '21', closure: '42', planGrade: '4', rate: '4' },
-  'ex-finniss': { capex: '32', recovery: '2', strip: '23', processing: '34', ga: '34', freight: '38', royalty: '34, 36', tax: '36', sustaining: '33', closure: '33', planMt: '23', planGrade: '2', rate: '2' },
-  'ex-kathleen': { capex: '33', recovery: '12', strip: '12', miningOp: '12', miningUg: '12', processing: '34', ga: '34', byproduct: '34', port: '34', freight: '13', royalty: '11, 63', tax: '12', openingLosses: '12', sustaining: '33', planMt: '12', planGrade: '12', rate: '12' },
-  'ex-diamba': { capex: '246', recovery: '141', strip: '32', miningOp: '255', processing: '251', ga: '262', refining: '251', sustaining: '256', closure: '261', planMt: '260', planGrade: '260', rate: '274' },
-  'ex-bankan': { capex: '50', recovery: '52', strip: '52', miningOp: '51', miningUg: '51', processing: '51, 498', ga: '51', refining: '400', sustaining: '51, 498', closure: '52, 498', planMt: '498', planGrade: '52', rate: '43' },
-  'ex-cariboo': { capex: '601', recovery: '81', miningUg: '600', processing: '601', ga: '601', refining: '605', sustaining: '601', closure: '580', planMt: '605', planGrade: '605' },
-  'ex-cascabel': { capex: '290', recovery: '221', miningUg: '299', processing: '299', ga: '299', tax: '306', sustaining: '291, 311', closure: '308', byproduct: '306', planMt: '214', rate: '220' },
-  'ex-copperwood': { capex: '446', recovery: '443', miningUg: '430', processing: '430', ga: '430', royalty: '448, 450', tax: '449', sustaining: '446, 443', closure: '447', byproduct: '448', planMt: '443', planGrade: '443', rate: '443' }
-};
 // A study loaded as your project keeps a copy of itself as loaded, so the page can show what you changed and put any of it back.
 function withStudy(ex, name, usd = false, asAt = null, rule = STUDY_RULE) {
   const d = toMyDeposit(ex, name, usd, asAt, rule);
-  d.loaded = { id: ex.id, label: ex.study ? ex.study.label : name, year: ex.year, rule, money: rule >= 4 ? moneyYearOf(asAt) : null, d: JSON.parse(JSON.stringify(d)) };
+  d.loaded = { id: ex.id, label: ex.study ? ex.study.label : name, year: ex.year, rule, money: rule >= 4 ? moneyYearOf(asAt) : null, sha: ex.sha || null, db: ex.src === 'db' ? STUDY_DB.version : null, d: JSON.parse(JSON.stringify(d)) };
   return d;
 }
 // A project saved under the earlier rule: an input still at the study's own figure in the study's money takes that figure in today's
@@ -3136,16 +3179,17 @@ function attachStudy(d) {
   const p = PRESETS.find(([, l]) => l === d.name); const ex = p && EXAMPLES.find((x) => x.id === p[0]);
   if (ex && comOf(ex.d) === comOf(d)) d.loaded = withStudy(ex, d.name, !d.costCcy).loaded;
 }
-function loadDep() {
+function loadDep() {   // your project as you left it in this browser, or none: a first visit opens the database's default study once it is read
   try { const t = localStorage.getItem(DEP_STORE); if (t) return JSON.parse(t); } catch (e) { /* storage unavailable */ }
-  return withStudy(LI_EXAMPLES[0], 'Manna DFS (WA)');
+  return null;
 }
 function saveDep(d) { try { localStorage.setItem(DEP_STORE, JSON.stringify(d)); } catch (e) { /* storage unavailable */ } }
 
-const INITIAL_DEP = loadDep();
-// Built at start-up, once the formatters exist: the study examples and the deposit being priced.
+const SAVED_DEP = loadDep();
+const INITIAL_DEP = SAVED_DEP || { ...blankDeposit(), name: 'New lithium deposit' };   // until the studies are read
+// Built at start-up, once the formatters exist and the studies are read: the deposit being priced (the studies' own assets, valued by
+// the checks, came with the database).
 function initDeposits() {
-  for (const ex of EXAMPLES) ASSETS.push(depositAsset(ex.d, ex.id));
   ASSETS.push(depositAsset(state.dep, 'custom', { wi: state.whatIf }));
   for (const a of ASSETS) {
     if (!state.levels[a.id]) state.levels[a.id] = Object.fromEntries(DIALS.map((d) => [d.id, a.dialDefaults[d.id].level]));
@@ -4327,7 +4371,7 @@ function keySource(key, d = state.dep) {
     if (L && !same) src.was = inText(key, s0, L.d);
     return src;
   }
-  if (same) { const pg = (STUDY_PAGES[L.id] || {})[key];
+  if (same) { const pg = ((studyById(L.id) || {}).pages || {})[key];   // the report's own page, from the study's file: a figure turned into the model's units cites the page it comes from
     return { k: 'study', text: pg ? `Study p${pg}` : 'Study', title: `${L.label}${pg ? `, page ${pg}` : ': the example’s own setting, or worked out from figures on several pages'}` }; }
   return { k: 'yours', text: 'Yours', was: L ? inText(key, s0, L.d) : null };
 }
@@ -4444,7 +4488,7 @@ const inputsFileHTML = () => `<div class="c-file"><p class="small muted c-file-n
   <p class="c-file-a"><button type="button" class="btn" data-inputs-save${canExport ? '' : ' hidden'}>Save inputs</button><button type="button" class="btn" data-inputs-open>Open inputs</button><input type="file" id="inputs-file" accept=".json,application/json" aria-label="Open an inputs file" hidden></p></div>`;
 // A study example is a snapshot of its study: its team, stage, permits and schedule as the study had them. Where the mine has since
 // been built, its build record (Build outcomes) says when it started and what it cost.
-const builtSince = (d) => { const id = d && d.loaded && OWN_BUILD[d.loaded.id]; const b = id ? BUILDS.find((x) => x.id === id) : null; return b && b.actual ? b : null; };
+const builtSince = (d) => { const ex = d && d.loaded ? studyById(d.loaded.id) : null; const id = ex && ex.ownBuild; const b = id ? BUILDS.find((x) => x.id === id) : null; return b && b.actual ? b : null; };
 function snapshotText(d) {
   const L = d && d.loaded; if (!L || !L.year) return '';
   const b = builtSince(d); const sym = b ? CCY_SYM[b.ccy] || `${b.ccy} ` : '';
@@ -4457,9 +4501,11 @@ function inputsBarHTML(d) {
     <input id="ka-find" class="c-find-i" type="search" role="combobox" aria-autocomplete="list" aria-controls="ka-find-list" aria-expanded="${open}"${findLive() ? ` aria-activedescendant="ka-o-${findAt}"` : ''} autocomplete="off" spellcheck="false" placeholder="Royalty, freight, strip ratio…" value="${esc(findQ)}">
     <ul class="c-find-list" id="ka-find-list" role="listbox" aria-label="Inputs found"${open ? '' : ' hidden'}>${findListHTML()}</ul></div></div>`;
   const bar = (st) => `<div class="panel c-tools" id="ka-tools">${find}<div class="c-tools-st">${st}</div>${inputsFileHTML()}</div>`;
-  if (!L) return bar('<p class="small muted c-keys-src">Your own project: no study to compare with. Pick a study in the menu at the top for its pages and your changes from it.</p>');
+  if (!L) return bar('<p class="small muted c-keys-src">Your own project: no study to compare with. Load one from Studies at the top for its pages and your changes from it.</p>');
   const mn = studyMoneyNote(EXAMPLES.find((x) => x.id === L.id), d);
-  const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${mn ? `, ${esc(mn)}` : ''}. Pages are the report’s own.</p><p class="small c-keys-src c-snap"><span class="pill flag-snap">Snapshot</span> ${esc(snapshotText(d))}</p>`;
+  const exL = studyById(L.id); const moved = STUDY_DB.status !== 'ok' ? '' : !exL ? ' This study is not in the studies database now: your inputs are as loaded.'
+    : L.sha && exL.sha !== L.sha ? ' The database’s copy of this study has changed since you loaded it: load it again from Studies to take its new figures.' : '';
+  const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${mn ? `, ${esc(mn)}` : ''}. Pages are the report’s own.${esc(moved)}</p><p class="small c-keys-src c-snap"><span class="pill flag-snap">Snapshot</span> ${esc(snapshotText(d))}</p>`;
   const list = ch.length ? `<details class="c-chg" id="ka-chg" data-open-id="ka-chg" ${state.open.has('ka-chg') ? 'open' : ''}><summary><span class="c-chg-c">${ch.length}</span> ${ch.length === 1 ? 'change' : 'changes'} from the study</summary>
     <ul class="c-chg-l">${ch.map((x) => `<li><span class="c-chg-k">${esc(x.label)}</span><span class="c-chg-v"><b>${esc(x.now)}</b> · study ${esc(x.was)}</span><button type="button" class="link-btn" data-ka-reset="${esc(x.path)}" aria-label="Reset ${esc(x.label)} to the study’s ${esc(x.was)}">Reset</button></li>`).join('')}</ul>
     ${ch.length > 1 ? '<p class="c-chg-a"><button type="button" class="btn" data-ka-reset-all>Reset all to the study</button></p>' : ''}</details>`
@@ -4620,8 +4666,6 @@ function barControls(pending) {
 function renderTop() {
   const a = assetById('custom'); const an = ANALYSIS.custom;
   $('#brand-asset').textContent = state.dep.name || 'New deposit';
-  const pick = $('#start-from'); if (!pick.options.length) pick.innerHTML = `<option value="">Start from…</option>${options(PRESETS, '')}`;
-  pick.value = '';
   if (an.pending) { morph($('#valuebar'), `<div class="wrap c-vb"><span class="muted c-vb-wait">${an.missing && an.missing.length ? `Enter ${an.missing.length} more input${an.missing.length > 1 ? 's' : ''} to see a value.` : 'Enter the resource to see a value.'}</span>${barControls(true)}</div>`); return; }
   const ps = perShare(an.risk, an.base); const rr = an.risk.rate; const cn = caseNow();
   morph($('#valuebar'), `<div class="wrap c-vb"><div class="c-kpis">
@@ -7331,9 +7375,54 @@ function dataHTML() {
     <h3>Assumptions</h3><ul class="small c-assume">${liAssumptions().map((x) => `<li><b>${esc(x.label)}:</b> ${esc(x.value)}.${x.note ? ` <span class="muted">${esc(x.note)}</span>` : ''}</li>`).join('')}</ul>`;
 }
 
-/* ---------- Start from a study or a blank deposit ---------- */
-const PRESETS = [['ex-manna', 'Manna DFS (WA)'], ['ex-ewoyaa', 'Ewoyaa DFS (Ghana)'], ['ex-finniss', 'Finniss DFS (NT)'], ['ex-kathleen', 'Kathleen Valley DFS (WA)'], ...[...AU_EXAMPLES, ...CU_EXAMPLES].map((ex) => [ex.id, ex.label]),
-  ['blank', 'New lithium deposit'], ['blank-gold', 'New gold project'], ['blank-copper', 'New copper project']];
+/* ---------- Load a study, or start a new project ---------- */
+/* ---------- The Studies panel: load a study, start a new project, or open study files of your own ---------- */
+let studyNote = '';   // what opening study files found, shown at the top of the panel until it closes
+function studyRowHTML(ex, cur) {
+  const c = comOf(ex.d); const j = jurisOf(ex.d.juris, c);
+  const meta = [STUDY_STAGE_NAME[ex.stage || 'fs'], j && j.label, ex.src === 'file' ? 'from your file, for this visit' : ''].filter(Boolean).join(' · ');
+  const on = ex.id === cur;
+  return `<li><button type="button" class="c-study${on ? ' c-study-on' : ''}" data-load-study="${esc(ex.id)}"${on ? ' aria-current="true"' : ''}>
+    <span class="c-study-n"><b>${esc(ex.label)}</b>${on ? ' <span class="pill flag-sourced">Open now</span>' : ''}${ex.src === 'file' ? ' <span class="pill flag-snap">Your file</span>' : ''}</span>
+    <span class="c-study-m">${esc(ex.study.label)} · ${esc(meta)}</span><span class="c-study-v">${esc(ex.study.npvText)}</span></button></li>`;
+}
+function studiesHTML() {
+  const D = STUDY_DB; const cur = state.dep.loaded && typeof state.dep.loaded.id === 'string' ? state.dep.loaded.id : null;
+  const groups = Object.keys(CP).map((c) => [c, EXAMPLES.filter((x) => comOf(x.d) === c)]).filter(([, l]) => l.length);
+  const stat = D.status === 'ok'
+    ? `<p class="small c-db-stat"><b>${esc(studyDbText())}.</b> The page holds no study itself: it reads each one from the database, checks its bytes against the database’s index (SHA-256) and every field against what the page accepts, and values only those that pass. Loading one replaces your project, with one step back.</p>`
+    : `<p class="small c-db-stat c-db-bad" role="alert"><b>${esc(studyDbText())}.</b> ${D.status === 'loading' ? '' : 'Your own project still works, and you can open a study file below or start a new project.'}</p>`;
+  const bad = D.rejected.length ? `<details class="c-db-rej" open><summary>${D.rejected.length} ${D.rejected.length === 1 ? 'study' : 'studies'} turned away</summary><ul class="small">${D.rejected.map((r) => `<li><b>${esc(r.id)}</b>: ${esc(r.bad.join('; '))}.</li>`).join('')}</ul></details>` : '';
+  const list = groups.map(([c, l]) => `<section class="c-study-g" aria-labelledby="sg-${c}"><h3 id="sg-${c}">${esc(CP[c].name)}</h3><ul class="c-studies">${l.map((ex) => studyRowHTML(ex, cur)).join('')}</ul></section>`).join('');
+  return `${studyNote ? `<div class="c-db-note small" role="status">${studyNote}</div>` : ''}${stat}${bad}${list}
+    <section class="c-study-g" aria-labelledby="sg-new"><h3 id="sg-new">A new project</h3><p class="c-study-new">${BLANK_PRESETS.map(([k, l]) => `<button type="button" class="btn" data-load-study="${k}">${esc(l)}</button>`).join('')}</p></section>
+    <section class="c-study-g" aria-labelledby="sg-own"><h3 id="sg-own">Your own files</h3>
+      <p class="small muted">A study file in the database’s format (see the README) is checked the same way and kept for this visit; an inputs file is a run you saved from this page.</p>
+      <p class="c-study-new"><button type="button" class="btn" data-study-open>Open study files</button><input type="file" id="study-file" accept=".json,application/json" multiple aria-label="Open study files" hidden><button type="button" class="btn" data-inputs-open>Open an inputs file</button></p></section>`;
+}
+function openStudies() { studyNote = ''; openSheet('Studies', studiesHTML()); $('#sheet-body').dataset.kind = 'studies'; }
+const studiesOpen = () => { const s = $('#sheet'); return !!(s && s.open && $('#sheet-body').dataset.kind === 'studies'); };
+// Study files from your own computer: read as text, checked like the database's, kept for this visit. One that passes alone is loaded.
+async function openStudyFiles(files) {
+  const out = [];
+  for (const f of [...files].slice(0, 20)) {
+    if (f.size > 2e6) { out.push({ name: f.name, bad: ['it is over 2 MB'] }); continue; }
+    try {
+      const b = await f.arrayBuffer(); let o = null;
+      try { o = JSON.parse(new TextDecoder().decode(b)); } catch (e) { out.push({ name: f.name, bad: ['it is not JSON'] }); continue; }
+      const r = checkStudy(o);
+      if (r.ex && EXAMPLES.some((x) => x.id === r.ex.id && x.src === 'db')) { out.push({ name: f.name, bad: [`the database already has a study with the id “${r.ex.id}”: give yours another id`] }); continue; }
+      if (r.ex) { r.ex.sha = await sha256Hex(b); r.ex.src = 'file'; }
+      out.push({ name: f.name, ...r });
+    } catch (e) { out.push({ name: f.name, bad: ['it could not be read'] }); }
+  }
+  const okList = out.filter((x) => x.ex).map((x) => x.ex);
+  if (okList.length) setStudies([...EXAMPLES.filter((x) => !okList.some((y) => y.id === x.id)), ...okList]);
+  const no = out.filter((x) => !x.ex);
+  if (okList.length === 1 && !no.length) { closeSheet(); loadPreset(okList[0].id); return; }
+  studyNote = `${okList.length ? `<p><b>Added for this visit:</b> ${esc(andList(okList.map((x) => x.label)))}. Load ${okList.length === 1 ? 'it' : 'one'} below.</p>` : ''}${no.length ? `<p><b>Turned away:</b></p><ul>${no.map((x) => `<li><b>${esc(x.name)}</b>: ${esc(x.bad.join('; '))}.</li>`).join('')}</ul>` : ''}`;
+  if (studiesOpen()) { $('#sheet-body').innerHTML = studiesHTML(); } else { openSheet('Studies', studiesHTML()); $('#sheet-body').dataset.kind = 'studies'; }
+}
 function blankDeposit() {
   return { name: 'New deposit', juris: 'AU-WA', mea: { mt: null, g: null }, ind: { mt: null, g: null }, inf: { mt: null, g: null }, includeInferred: true,
     sched: null, method: 'op', ugShare: null, strip: null, planMt: null, planGrade: null, inferredShare: null, planShare: null, dilution: null, earlyGrade: null, earlyYears: null, rate: null, miningOp: null, miningUg: null,
@@ -7361,9 +7450,9 @@ function loadPreset(v) {
   rebuildCustom();
   const a = assetById('custom'); for (const d of DIALS) state.levels.custom[d.id] = a.dialDefaults[d.id].level;
   renderAll(true);
-  const notes = [ex ? esc(studyMoneyNote(ex, state.dep)) : '', ex && ex.mine ? (ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
+  const notes = [ex ? esc(studyMoneyNote(ex, state.dep)) : '', ex && ex.mine ? esc(ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
   const built = ex ? builtSince(state.dep) : null;
-  showToast(`${esc(p[1])} loaded${notes.length ? `, with ${notes.join(' and ')}` : ''}.${built ? ` A snapshot of the ${ex.year} study: the mine has since been built (first production ${esc(ymText(built.actual))}).` : ''} <button type="button" class="link-btn" data-undo-load>Undo</button>`);
+  showToast(`${esc(p[1])} loaded${ex && ex.src === 'file' ? ' from your file' : ''}${notes.length ? `, with ${notes.join(' and ')}` : ''}.${built ? ` A snapshot of the ${ex.year} study: the mine has since been built (first production ${esc(ymText(built.actual))}).` : ''} <button type="button" class="link-btn" data-undo-load>Undo</button>`);
   if (!ex) {   // a blank deposit: open the Deposit group at the resource table
     setTab('inputs', { keepScroll: true });
     const sec = document.querySelector('[data-open-id="sec-deposit"]'); sec.open = true; state.open.add('sec-deposit');
@@ -7412,7 +7501,7 @@ function cleanJSON(v, depth = 0) {
   const o = {}; for (const [k, x] of Object.entries(v)) if (/^[A-Za-z][A-Za-z0-9_-]{0,40}$/.test(k)) o[k] = cleanJSON(x, depth + 1);
   return o;
 }
-// The study's own notes and its figures as loaded come from the page's copy of that study, never from a file.
+// The study's own notes and its figures as loaded come from the studies database's copy of that study, never from the inputs file.
 const STUDY_META = ['testwork', 'royaltyName', 'power', 'permits', 'operator', 'capexBasis', 'deckOverride', 'capexStudy', 'studyDeck'];
 const hasOwn = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
 const finNum = (v) => typeof v === 'number' && isFinite(v);
@@ -7477,6 +7566,8 @@ function openInputs(txt, name) {
   if (!(Number(o.version) >= 1)) return no('it has no version');
   if (Number(o.version) > INPUTS_VERSION) return no('it comes from a newer version of this page');
   const dep = cleanDeposit(o.deposit); if (!dep) return no('it holds no project');
+  const rawL = plainObj(o.deposit) && plainObj(o.deposit.loaded) ? o.deposit.loaded : null; const exF = dep.loaded ? studyById(dep.loaded.id) : null;
+  const revised = !!(rawL && exF && typeof rawL.sha === 'string' && rawL.sha !== exF.sha);   // the study changed in the database after the file was saved
   const raw = cleanJSON(o.deposit); const NAMES = { sched: 'Year-by-year plan', capexSched: 'Capex by year', legs: 'Haulage legs', mea: 'Measured resource', ind: 'Indicated resource', inf: 'Inferred resource', buildsOut: 'Builds left out' };
   const dropped = Object.keys(raw).filter((k) => raw[k] != null && hasOwn(dep, k) && dep[k] == null && !STUDY_META.includes(k) && k !== 'loaded').map((k) => (F[k] ? F[k].label : NAMES[k] || k));   // what the file held that the page could not use
   const set = cleanJSON(o.settings) || {};
@@ -7500,7 +7591,8 @@ function openInputs(txt, name) {
   const nm = dropped.length > 4 ? [...dropped.slice(0, 3), `${dropped.length - 3} more`] : dropped;
   const lost = dropped.length ? ` ${dropped.length === 1 ? 'One of its inputs' : `${dropped.length} of its inputs`} could not be used and ${dropped.length === 1 ? 'is' : 'are'} left blank: ${esc(andList(nm))}.` : '';
   const when = typeof o.saved === 'string' && /^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(o.saved) ? `, saved ${o.saved}` : '';
-  showToast(`Opened <b>${esc(dep.name || name)}</b>${when}${same}.${lost} <button type="button" class="link-btn" data-undo-load>Undo</button>`);
+  const rev = revised ? ` Its study, ${esc(exF.label)}, has changed in the studies database since the file was saved: your inputs are as saved, and the study’s figures shown beside them are the new ones.` : '';
+  showToast(`Opened <b>${esc(dep.name || name)}</b>${when}${same}.${lost}${rev} <button type="button" class="link-btn" data-undo-load>Undo</button>`);
 }
 function rebuildCustom() {
   const old = assetById('custom');
@@ -7719,12 +7811,46 @@ const TONGON_REFERENCE = {
 };
 
 function runChecks() {
+  // The checks value the studies database's studies and use these nine as test cases: without them, one failing check says why.
+  const FIXTURES = ['ex-manna', 'ex-ewoyaa', 'ex-finniss', 'ex-kathleen', 'ex-diamba', 'ex-bankan', 'ex-cariboo', 'ex-cascabel', 'ex-copperwood'];
+  const CHECK_STUDIES = EXAMPLES.filter((x) => x.src === 'db'); const gone = FIXTURES.filter((id) => !CHECK_STUDIES.some((x) => x.id === id));
+  if (STUDY_DB.status !== 'ok' || gone.length) {
+    return [{ group: 'Studies database', name: 'The studies database is read and holds the nine studies the checks use', ok: false,
+      detail: STUDY_DB.status !== 'ok' ? `${studyDbText()}: the checks value its studies, so they cannot run without it` : `missing from the database: ${gone.join(', ')}` }];
+  }
   recompute();   // every asset, not only the one on screen
   const out = [];
   UCTX = 'gold';   // unit labels for the gold checks; the lithium group switches them
   let group = '';
   const add = (name, ok, detail) => out.push({ group, name, ok: !!ok, detail });
   const within = (got, target, tol) => Math.abs(got - target) <= tol;
+  group = 'Studies database: the studies kept apart from the engine';
+  {
+    add('The database was read, and every study in its index matched its hash and passed the field checks', !STUDY_DB.rejected.length && CHECK_STUDIES.length === STUDY_DB.listed,
+      `${studyDbText()}; index SHA-256 ${String(STUDY_DB.hash).slice(0, 12)}…${STUDY_DB.rejected.length ? `; turned away: ${STUDY_DB.rejected.map((r) => `${r.id} (${r.bad[0]})`).join(', ')}` : ''}`);
+    const ex0 = studyById('ex-manna'); const raw = () => { const o = { format: 'mine-study', formatVersion: 1, ...JSON.parse(JSON.stringify(ex0)) }; delete o.sha; delete o.src; return o; };
+    const faults = [['a recovery over 100%', (o) => { o.d.recovery = 150; }], ['a field the page does not read', (o) => { o.run = 'x'; }], ['an id the page uses itself', (o) => { o.id = 'custom'; }],
+      ['a process route the page does not have', (o) => { o.d.route = 'magic'; }], ['words in the mine plan', (o) => { o.d.sched = [[1, 'x']]; }], ['a placeholder other than {goldLT}', (o) => { o.mineNote = 'see {price}'; }],
+      ['a deck the page does not have', (o) => { o.d.deck = 'mine'; }], ['a page reference that is not a page', (o) => { o.pages = { capex: 'p9' }; }]];
+    const passed = faults.filter(([, f]) => { const o = raw(); f(o); return !!checkStudy(o).ex; }).map(([t]) => t);
+    const back = checkStudy(raw()); const same = !!back.ex && JSON.stringify(toMyDeposit(back.ex, 'x')) === JSON.stringify(toMyDeposit(ex0, 'x'));
+    add('A study record is turned away for any field out of bounds, and passes unchanged when nothing is', !passed.length && same,
+      passed.length ? `passed despite ${andList(passed)}` : `${faults.length} faults turned away; the Manna record, as read, passes and loads as before`);
+    const evil = raw(); evil.id = 'check-markup'; evil.label = '<img src=x onerror=alert(1)>'; evil.study.npvText = '<b>x</b>'; evil.study.label = '<svg onload=alert(1)>';
+    const ev = checkStudy(evil).ex; const h = ev ? studyRowHTML(ev, null) : '';
+    add('A study’s own words are shown as text, never as markup', !!ev && !/<img|<b>x|<svg/i.test(h) && h.includes('&lt;img') && h.includes('&lt;svg'), ev ? 'its label and result in the Studies panel are escaped' : 'the test record was turned away');
+    const ix = { format: 'mine-studies', formatVersion: 1, version: 1, updated: '', default: 'a', studies: [{ id: 'a', file: 'a.json', sha256: '0'.repeat(64) }] };
+    const ixFaults = [(x) => { x.studies[0].file = '../a.json'; }, (x) => { x.studies.push({ ...x.studies[0] }); }, (x) => { x.studies[0].sha256 = 'abc'; }, (x) => { x.default = 'b'; }, (x) => { x.studies[0].url = 'https://x'; }];
+    const ixPassed = ixFaults.filter((f) => { const x = JSON.parse(JSON.stringify(ix)); f(x); return !checkStudyIndex(x); }).length;
+    const sums = [['', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'], ['abc', 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'],
+      ['a'.repeat(55), '9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318'], ['a'.repeat(56), 'b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a']].every(([t, hx]) => sha256Js(new TextEncoder().encode(t)) === hx);
+    add('The index is read strictly, and the page’s own SHA-256 gives the standard digests', !checkStudyIndex(ix) && !ixPassed && sums,
+      `${ixFaults.length - ixPassed} of ${ixFaults.length} faulty indexes turned away (a path out of the folder, a repeated study, a bad hash, a missing default, an unknown field); digests ${sums ? 'match' : 'do not match'} the standard ones`);
+    const cb = studyById('ex-cascabel'); const lt = PRICE_DECKS.req.flat;
+    add('Cascabel’s gold credit is repriced by the rule in its file, not by code: US$1.905/lb at US$1,750/oz, to the gold Forecast deck’s long-term price',
+      cb.mine.byproduct === +(1.905 * lt / 1750 + 0.042).toFixed(2) && cb.mineNote.includes(`US$${lt.toLocaleString('en-US')}/oz`) && cb.d.byproduct === 1.95,
+      `US$${cb.mine.byproduct}/lb of payable copper at US$${lt.toLocaleString('en-US')}/oz, on your project; the study’s own US$${cb.d.byproduct}/lb in its example`);
+  }
   const T = assetById('tongon');
   const none = new Set(); const levelsT = state.levels.tongon;
   const baseO = { deck: PRICE_DECKS.spot, rate: 0.05, levels: levelsT, enabled: none, ext: 0 };
@@ -7762,7 +7888,7 @@ function runChecks() {
   add('Mine life +1 year ≈ +US$57M', within(p1 / 1e6, 57, tol1(57, 0.5)), money(p1, { plus: true }));
   add('Mine life −1 year ≈ −US$66M', within(m1 / 1e6, -66, tol1(66, 0.5)), money(m1, { plus: true }));
   group = 'Calculator against published studies (pass band ±20%: the studies’ own year-by-year plans, with flat unit costs)';
-  for (const ex of EXAMPLES) {
+  for (const ex of CHECK_STUDIES) {
     const a = assetById(ex.id); UCTX = commodityOf(a);
     const r = runModel(a, { deck: a.deckOverride, rate: ex.study.rate, levels: state.levels[a.id], enabled: new Set(), ext: 0 });
     const tgt = ex.study.check || ex.study; const diff = r.npv / tgt.npv - 1;
@@ -8146,7 +8272,7 @@ function runChecks() {
         `spodumene in ${MODEL.firstYear + 5}: costs average ${num1(c5 / NB, 3)} of the inputs over ${num1(NB, 0)} runs; log cost less 0.3 × log price is ${num1(gLo, 4)} in every run, the scaling that keeps that average; at 1, costs equal the price factor every year, and after a sale the costs a buyer expects equal the prices it expects`); }
     // The runs centre on the main case and stacking is rare, for every study example.
     const keepDep = state.dep; let worstGap = 0; let worstStack = 0; let gapTxt = ''; let stackTxt = '';
-    for (const ex of EXAMPLES) {
+    for (const ex of CHECK_STUDIES) {
       const a = depositAsset(toMyDeposit(ex, ex.name || ex.id), 'custom'); if (!(a.derived.resMt > 0) || a.derived.missing.length) continue;
       const c = commodityOf(a); const lv = Object.fromEntries(DIALS.map((x) => [x.id, a.dialDefaults[x.id].level]));
       const ctl = { deck: DECKS[c][CP[c].deck] || firstDeck(c), rate: CP[c].rate, levels: lv, ext: 0 };
@@ -8229,7 +8355,7 @@ function runChecks() {
   group = 'Returns to an exit';
   {
     const keepRet = { ...state.ret }; const keepDep = state.dep; const exs = [];
-    for (const ex of EXAMPLES) {
+    for (const ex of CHECK_STUDIES) {
       const a = depositAsset(toMyDeposit(ex, ex.name || ex.id), 'custom'); if (!(a.derived.resMt > 0) || a.derived.missing.length) continue;
       const c = commodityOf(a); const lv = Object.fromEntries(DIALS.map((x) => [x.id, a.dialDefaults[x.id].level]));
       const ctl = { deck: DECKS[c][CP[c].deck] || firstDeck(c), rate: CP[c].rate, levels: lv, ext: 0 };
@@ -8763,7 +8889,7 @@ function runChecks() {
     add('Loading another project clears the price you pay; Undo brings it back', cleared && back, cleared ? (back ? 'Ewoyaa loaded: no price you pay; Undo: US$123.4M again' : 'Undo did not bring it back') : 'the price you pay stayed'); }
   {
     const blanks = [{ ...blankDeposit(), name: 'New lithium deposit' }, ...['gold', 'copper'].map((c) => ({ ...blankDeposit(), commodity: c, juris: defaultJuris(c) }))];
-    const same = [...PRESETS.filter(([id]) => EXAMPLES.some((e) => e.id === id)).map(([id, label]) => withStudy(EXAMPLES.find((e) => e.id === id), label)), ...blanks]
+    const same = [...PRESETS.filter(([id]) => CHECK_STUDIES.some((e) => e.id === id)).map(([id, label]) => withStudy(EXAMPLES.find((e) => e.id === id), label)), ...blanks]
       .map((d0) => { const d = JSON.parse(JSON.stringify(d0)); return JSON.stringify(cleanDeposit(JSON.parse(JSON.stringify(d)))) === JSON.stringify(d); });
     const f = JSON.parse(inputsFileText()); const back = cleanDeposit(f.deposit); const set = cleanJSON(f.settings);
     add('Every example and this run come back from an inputs file unchanged', same.every(Boolean) && JSON.stringify(back) === JSON.stringify(state.dep) && f.format === INPUTS_FORMAT && f.version === INPUTS_VERSION
@@ -9145,7 +9271,8 @@ function renderAll(silent) {
   renderTop(); renderInputs(); renderTinker(); drawCharts();
   syncBar(); saveSettings();
   { const fa = document.getElementById('foot-asat'); if (fa && fa.textContent !== asAtText(true)) fa.textContent = asAtText(true);
-    const fm = document.getElementById('foot-money'); const ml = moneyLabel(); if (fm && fm.textContent !== ml) fm.textContent = ml; }
+    const fm = document.getElementById('foot-money'); const ml = moneyLabel(); if (fm && fm.textContent !== ml) fm.textContent = ml;
+    const fd = document.getElementById('foot-db'); const dt = STUDY_DB.status === 'ok' ? `studies database v${STUDY_DB.version}` : STUDY_DB.status === 'loading' ? 'studies database loading' : 'studies database not read'; if (fd && fd.textContent !== dt) fd.textContent = dt; }
   if (active && !silent) { const el = document.getElementById(active); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); }
 }
 
@@ -9257,10 +9384,10 @@ document.addEventListener('change', (e) => {
     if (t.value !== '' && isFinite(v) && v >= lo && v <= hi) { state.mc.price[c] = { ...(state.mc.price[c] || {}), [k]: v }; saveSettings(); mcEnsure(); renderRange(); }
     return;
   }
-  if (role === 'preset') { if (t.value) loadPreset(t.value); return; }
   if (role === 'cf-kind' || (t.closest && t.closest('#cf-form'))) { syncCompForm(); return; }
+  if (t.id === 'study-file' && t.files && t.files.length) { const fs = [...t.files]; t.value = ''; openStudyFiles(fs); return; }   // study files: read as JSON and checked; nothing in them runs
   if (t.id === 'inputs-file' && t.files && t.files[0]) {   // read the chosen file as text; nothing in it runs
-    const f = t.files[0]; t.value = '';
+    const f = t.files[0]; t.value = ''; if (studiesOpen()) closeSheet();
     if (f.size > 2e6) { showToast(`<b>${esc(f.name)}</b> was not opened: it is over 2 MB, too big for an inputs file.`); return; }
     f.text().then((txt) => openInputs(txt, f.name), () => showToast(`<b>${esc(f.name)}</b> could not be read.`));
     return;
@@ -9391,6 +9518,9 @@ document.addEventListener('click', (e) => {
   if (el.dataset.schedDel != null) { const i = Number(el.dataset.schedDel); const S = (state.dep.sched || []).filter((_, k) => k !== i); setSched(S, `Year ${i + 1} deleted.`); const f = document.querySelector(`[data-sched-del="${Math.min(i, S.length - 1)}"]`) || document.querySelector('[data-sched-paste]'); if (f) f.focus(); return; }
   if (el.hasAttribute('data-reset-all')) { const a = assetById('custom'); for (const d of DIALS) state.levels.custom[d.id] = a.dialDefaults[d.id].level; renderAll(true); return; }
   if (el.dataset.open === 'data') { openSheet('Data', dataHTML()); return; }
+  if (el.dataset.open === 'studies') { openStudies(); return; }
+  if (el.dataset.loadStudy) { const id = el.dataset.loadStudy; closeSheet(); loadPreset(id); return; }
+  if (el.hasAttribute('data-study-open')) { const f = $('#study-file'); if (f) f.click(); return; }
   if (el.dataset.open === 'checks') { openSheet('Checks', checksHTML()); return; }
   if (el.id === 'sheet-close') closeSheet();
 });
@@ -9437,7 +9567,15 @@ $('#theme-btn').addEventListener('click', () => {
 });
 setTheme(document.documentElement.getAttribute('data-mre-theme') === 'dark');
 
-(function start() {
+// BOOT settles once the studies are read and the page is drawn (the tests wait for it).
+const BOOT = (async function start() {
+  const shell = [$('#topbar'), $('#valuebar'), $('#main'), document.querySelector('.c-foot')].filter(Boolean);
+  for (const el of shell) el.inert = true;   // nothing to press until the studies and your project are in
+  await loadStudyDb();
+  if (!SAVED_DEP) {   // a first visit: the database's default study
+    const ex = studyById(STUDY_DB.def) || EXAMPLES.find((x) => x.src === 'db');
+    if (ex) { state.dep = withStudy(ex, ex.label); const c = comOf(state.dep); state.deckBy.custom = CP[c].deck; state.rateBy.custom = CP[c].rate; }
+  }
   refreshStudy(state.dep); attachStudy(state.dep); rebaseStudy(state.dep);
   initDeposits();
   loadSettings(); loadCases(); rebuildCustom();
@@ -9445,6 +9583,11 @@ setTheme(document.documentElement.getAttribute('data-mre-theme') === 'dark');
   setTab(state.tab, { keepScroll: true, redraw: true });
   loadLocalComps();   // this browser's comparables; the published page's shared ones arrive when its database answers
   renderAll(true);
+  for (const el of shell) el.inert = false;
+  if (STUDY_DB.status !== 'ok') {   // the page still values your own project; a first visit's blank project is not kept, so the next visit opens the default study
+    if (!SAVED_DEP) { try { localStorage.removeItem(DEP_STORE); } catch (e) { /* storage unavailable */ } }
+    showToast(`${esc(studyDbText())}. ${SAVED_DEP ? 'Your project is as you left it.' : 'A new lithium deposit is open instead of a study.'} <button type="button" class="link-btn" data-open="studies">Studies</button>`);
+  }
   initExport(); initCompStore();
 })();
 </script>

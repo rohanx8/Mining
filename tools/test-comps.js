@@ -4,7 +4,8 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
-const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
+const { serve } = require('./serve');   // the page reads its studies from studies/ beside it, so it is served over http
+let URL = '';
 let fails = 0;
 const ok = (name, cond, detail = '') => { if (!cond) fails++; console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ->  ' + detail : ''}`); };
 
@@ -48,12 +49,13 @@ const rowText = (page, kind) => page.evaluate((k) => [...document.querySelectorA
 const tradingLo = (page) => page.evaluate(() => dealValues(assetById('custom'), ANALYSIS.custom).methods.find((x) => x.k === 'trading').lo);
 
 (async () => {
+  const srv = await serve(path.resolve(__dirname, '..')); URL = `${srv.url}index.html`;
   const browser = await chromium.launch(); const errors = [];
   const fresh = async (mock) => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true }); const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push(e.message));
     if (mock) await page.addInitScript(installMock, mock);
-    await page.goto(URL); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForTimeout(150);
+    await page.goto(URL); await page.evaluate(() => BOOT); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.evaluate(() => BOOT); await page.waitForTimeout(150);
     await page.evaluate(() => loadPreset('ex-manna')); await page.click('#tab-comps'); await page.waitForTimeout(150);
     return { ctx, page };
   };
@@ -74,7 +76,7 @@ const tradingLo = (page) => page.evaluate(() => dealValues(assetById('custom'), 
     ok('Local: the new peer appears, marked as added in this browser', /Test Spodumene Ltd/.test(t1) && /Added in this browser/.test(t1), t1.match(/Test Spodumene Ltd.{0,80}/)?.[0] || '');
     const lo1 = await tradingLo(page);
     ok('Local: the new peer is used in the trading range', lo1 !== lo0, `${Math.round(lo0)} → ${Math.round(lo1)}`);
-    await page.reload(); await page.waitForTimeout(200);
+    await page.reload(); await page.evaluate(() => BOOT); await page.waitForTimeout(200);
     ok('Local: it is still there after a reload', /Test Spodumene Ltd/.test(await rowText(page, 'trading')));
     const id = await page.evaluate(() => compStore.local[0].id);
     await page.click(`[data-cmp-edit="${id}"]`); await page.waitForTimeout(80);
@@ -170,5 +172,5 @@ const tradingLo = (page) => page.evaluate(() => dealValues(assetById('custom'), 
   }
   ok('No page errors', errors.length === 0, errors.join(' | '));
   console.log(fails ? `\n${fails} FAILED` : '\nall passed');
-  await browser.close(); process.exit(fails ? 1 : 0);
+  await browser.close(); await srv.close(); process.exit(fails ? 1 : 0);
 })();

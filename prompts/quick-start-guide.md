@@ -25,7 +25,7 @@ Write the guide in Markdown to `QUICK_START.md` beside `index.html`, unless you 
    - the `<title>`;
    - the two CSS sections that show how the layout changes on a phone, headed `/* ---------- Phones` and `/* ---------- Tabs: in the header on a laptop, along the bottom on a phone`. Their comments are enough; you don't need every rule.
 2. **The page skeleton**, from `</style>` to the line that is just `<script>`, about 45 lines. Read all of it. It holds:
-   - the header, with the product name and the **Start from…** menu;
+   - the header, with the product name and the **Studies** button;
    - the four tabs (`role="tab"`, `data-tab="inputs"`, `"dcf"`, `"comps"`, `"overview"`);
    - the value bar (`id="valuebar"`);
    - the panels each tab fills: `#inputs`, `#tinker` (the DCF tab), `#comps` and `#overview`;
@@ -46,7 +46,7 @@ How to move through the JavaScript:
     - `const INPUT_COLS` gives the columns and their headings;
     - `const SECTIONS` gives each group's title and fields;
     - the line that starts `const F = {` (search `^const F = {`) holds every field's label and help. Two other lines contain `const F =` inside functions; ignore them.
-  - Projects to start from: `const PRESETS` (the **Start from…** menu), the gold and copper studies in `const AU_EXAMPLES` and `const CU_EXAMPLES`, and the "Start from a study or a blank deposit" section.
+  - Projects to start from: the "studies database" section (`loadStudyDb`, `checkStudy`) and the "Studies panel" section (`studiesHTML`, the panel the **Studies** button opens). The studies themselves are not in `index.html`: each is a JSON file in `studies/` beside it, listed in `studies/index.json`. For each, read its `label`, `stage`, `study.npvText` and the top of its `d`, not the whole file.
   - Price decks: `const DECKS` and `myDecks` (the decks you can choose).
   - The DCF tab:
     - `function renderTinker` gives the order of its panels;
@@ -100,7 +100,7 @@ Use these sections, in this order. Keep the guide to 2,000 words or fewer, count
 - **Use only the file.** Everything in the guide must come from `index.html`. Don't add features, figures, sources or advice from general knowledge.
 - **No invented numbers.** Use a figure (a count, a date, a percentage) only if you found it in the file; otherwise leave it out. Don't quote valuation results, such as a project's NAV: they change with the data and with the user's inputs.
 - **Counts you make yourself are allowed**, such as the number of risks or of example projects, if you counted the entries in the code. If the page's own text gives a different count, use neither: list both under "Notes for the author".
-- **What bold is for.** Bold marks words the reader will see on the page: control labels, tab and panel titles, menu items, and the terms your glossary defines. Write each exactly as the page shows it, including capitals and ellipses: **Start from…**, not "the project dropdown". Bold a label the first time it appears in a section, not every time. Use bold for nothing else: if a step or a bullet needs a lead-in in your own words, put it in italics.
+- **What bold is for.** Bold marks words the reader will see on the page: control labels, tab and panel titles, menu items, and the terms your glossary defines. Write each exactly as the page shows it, including capitals and ellipses: **Studies**, not "the study picker"; **Find an input**, not "the search box". Bold a label the first time it appears in a section, not every time. Use bold for nothing else: if a step or a bullet needs a lead-in in your own words, put it in italics.
 - **Check each bold item before you keep it.** Search the file for every bold item in your draft. You must find it as visible text: in the markup, in a template string or in an `info(` text. If you can't, remove it, or describe the control without naming it. A glossary term the page uses only in running text still passes; a term the page never uses doesn't belong in the glossary. A label built while the page runs, with a number inside (such as a count of changes), can be written with the number as N.
 - **What only the code shows.** You may describe behaviour that the page doesn't state but the code makes plain, such as what it keeps in the browser, if it helps a first-time user. Say it plainly, without code words, and list each such statement in your report so the author can confirm it.
 - **Phone and laptop.** Say that the page behaves differently on a phone and on a laptop only if the file shows it: in the two CSS sections named in part 1, or in what you saw at both widths in the browser.

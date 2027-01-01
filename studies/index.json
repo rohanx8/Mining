@@ -1,0 +1,18 @@
+{
+  "format": "mine-studies",
+  "formatVersion": 1,
+  "version": 1,
+  "updated": "2027-01-01",
+  "default": "ex-manna",
+  "studies": [
+    {"id":"ex-manna","file":"ex-manna.json","sha256":"8429e92ea463fd82453144a4019c8910b619ecf86e19a81e5c3a974b0b12f465"},
+    {"id":"ex-ewoyaa","file":"ex-ewoyaa.json","sha256":"225626da9e60c218f6df01e90219a0ed363c9ae15beb79a6b5c40972dd30a4e6"},
+    {"id":"ex-finniss","file":"ex-finniss.json","sha256":"514e2d90abecefcbce1dbc97bec7bf08b296554df64e5381ff623e416a37904d"},
+    {"id":"ex-kathleen","file":"ex-kathleen.json","sha256":"db5afbc6d698e64d3046954709a4deb2540b79d64a3ab4c4130d6ba321bc53d3"},
+    {"id":"ex-diamba","file":"ex-diamba.json","sha256":"96b44d2825937277813c6a41c164f8a87708b45dd58213f80a4e4f2cd79c6f92"},
+    {"id":"ex-bankan","file":"ex-bankan.json","sha256":"13a1d2f56558789411b675ddc9a0ee5c76cc6f03299b67a0242465ff7deb4d37"},
+    {"id":"ex-cariboo","file":"ex-cariboo.json","sha256":"eb15324915e83396e34986a06399cbc080c21d2ec49700b5f6a62d345c7036d0"},
+    {"id":"ex-cascabel","file":"ex-cascabel.json","sha256":"dd082b1924283c02b58505a83b4e4566927d1df3bd604a2a0e9f30cf2b9c61bb"},
+    {"id":"ex-copperwood","file":"ex-copperwood.json","sha256":"c550b785f1612b98c2aa38541d55a52257cb6c759ba85ddb3159b7b3331e5d56"}
+  ]
+}
