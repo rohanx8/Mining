@@ -1,6 +1,6 @@
 # Prompt: a quick start guide from `index.html`
 
-Give the prompt below to Claude where it can read and search files (Claude Code, or any agent with file tools), with `index.html` in the working folder. It writes `QUICK_START.md`: a short guide for a first-time user of the Mine Valuation Tool.
+Give the prompt below to Claude where it can read and search files (Claude Code, or any agent with file tools), with `index.html` in the working folder and its `reference/` and `studies/` folders beside it. It writes `QUICK_START.md`: a short guide for a first-time user of the Mine Valuation Tool.
 
 Run it again whenever the page changes. The guide is built from the file each time, so it stays current. The prompt names places in the code to start from; if one has been renamed, the prompt says to search for the label you can see on the page instead.
 
@@ -29,13 +29,13 @@ Write the guide in Markdown to `QUICK_START.md` beside `index.html`, unless you 
    - the four tabs (`role="tab"`, `data-tab="inputs"`, `"dcf"`, `"comps"`, `"overview"`);
    - the value bar (`id="valuebar"`);
    - the panels each tab fills: `#inputs`, `#tinker` (the DCF tab), `#comps` and `#overview`;
-   - the footer, with its **Data** and **Checks** buttons.
+   - the footer, with its **reference data**, **studies database** and **Checks** buttons.
 3. **The JavaScript**: everything after that `<script>` line. The page is built from it, so the visible labels, the help text and the order of the panels are all here.
 
 How to move through the JavaScript:
 
 - **Get the map first.** List its section headers, the lines that start with `/* ---------- `, with `awk 'f && /\/\* ---------- /; /^<script>$/ {f=1}' index.html | cut -c1-160`. Each one names a part of the tool in plain words. The CSS has headers of the same shape; apart from the two above, skip them.
-- **Never print whole lines blindly.** Eight lines are embedded data, of about 4,000 to 70,000 characters each: `const BUILDS`, `const BUILD_DOCS`, `const LI_TYPICALS`, `const COUNTRY_RISK`, `const AU_TYPICALS`, `const CU_TYPICALS`, `const COMPS` and `const EXPERTS`. List any others with `awk 'length > 2000 {print NR}' index.html`. Don't read those lines; at most you need a count from them. Whenever you print matching lines, cut them short (for example `cut -c1-300`).
+- **Never print whole lines blindly.** The page holds no data of its own: the prices, indices, tax laws, typical values, comparables and build outcomes are JSON files in `reference/` beside it, listed in `reference/index.json`, and read when the page opens. Their lines can be long; if you need a count or a name from one, take it with a short script rather than printing the file. List any long lines in the page itself with `awk 'length > 2000 {print NR}' index.html`. Whenever you print matching lines, cut them short (for example `cut -c1-300`).
 - **Read these places next.** They say what each tab holds, and in what order. Search for each name; if one has been renamed, search for the label you can see on the page instead.
   - Tabs and their order: `function setTab` and the tab buttons in the skeleton.
   - The value bar: the "Value bar" section, `function renderTop`, and `const EXPORT_MENU` (its export menu).
@@ -58,9 +58,9 @@ How to move through the JavaScript:
     - the "Downloads" section (`buildCSV`, `buildXLSX`, `buildPDF`);
     - the "Export one chart or table" section, and `xpMenuHTML` (each panel's own export menu);
     - the "Inputs file" section.
-  - Trust: the footer's two sheets. `function checksHTML` and `function runChecks` make the **Checks** sheet; `function dataHTML` and `liAssumptions` make the **Data** sheet and the assumptions it lists.
+  - Trust: the footer's two sheets. `function checksHTML` and `function runChecks` make the **Checks** sheet; `function dataHTML` and `liAssumptions` make the Data sheet, which the footer's **reference data** opens, and the assumptions it lists.
 - **Use the help text.** The help behind each "i" button is passed to `info(` as HTML. Those strings are the author's own explanations and the best source for what a panel means. Use what they say; don't copy their markup.
-- **Open the page in a browser if you possibly can.** It is the surest way to get the labels and the order of the panels right. It needs no server: open the file itself, at a `file://` address, in a fresh browser profile (the page remembers edits in the browser). With Playwright and Chromium, for example:
+- **Open the page in a browser if you possibly can.** It is the surest way to get the labels and the order of the panels right. Serve its folder first, with `node tools/serve.js` (it prints the address), since a page opened as a file can't read its reference data and studies and values nothing; open it in a fresh browser profile (the page remembers edits in the browser). With Playwright and Chromium, for example:
   - load it 1280 pixels wide and look at the first screen;
   - click each of the four tabs in turn and list the panel titles you see;
   - load it again 375 pixels wide to see the phone layout.

@@ -1,6 +1,6 @@
 """Compile the build outcomes: final or latest capex against the estimate at the decision to build, and first production
 against plan, from the page-cited records in data/research/build_outcomes/ (one object per mine; figures, documents, pages
-and quotes as extracted from the data pack's announcements). Writes data/build_outcomes.json and the BUILDS line in index.html.
+and quotes as extracted from the data pack's announcements). Writes data/build_outcomes.json and the builds and docs of reference/builds.json.
 
 Which figures are compared is a choice, made here once per mine and stated in its flags: the estimate is the one at the
 decision to build (FID) where the documents give it, else the study's; the outcome is the final cost, or the latest
@@ -131,19 +131,14 @@ json.dump(out, open(os.path.join(ROOT, 'data', 'build_outcomes.json'), 'w', enco
 # The app's copy: what the page draws, with the citations (no quotes: they stay in data/research/).
 keep = ['id', 'mine', 'name', 'company', 'commodity', 'country', 'ccy', 'est', 'estStage', 'estDate', 'estSrc', 'study', 'final', 'finalLow', 'finalHigh', 'finalStatus',
         'finalDate', 'finalSrc', 'ratio', 'planned', 'plannedSrc', 'actual', 'actualSrc', 'slipBasis', 'slip', 'flags', 'finalKnown', 'slipKnown']
-line = 'const BUILDS = ' + json.dumps([{k: b[k] for k in keep} for b in rows], ensure_ascii=False, separators=(',', ':')) + ';'
 docs = {d['id']: {'t': d['title'], 'd': d['date'], 'u': d['url']} for d in json.load(open(os.path.join(ROOT, 'data', 'research', 'build_outcomes', 'documents.json'), encoding='utf-8'))}
 used = {s['doc'] for b in rows for s in [b['estSrc'], b['finalSrc'], b['plannedSrc'], b['actualSrc'], (b['study'] or {}).get('src')] if s and s.get('doc')}
 missing_docs = sorted(used - set(docs))
 if missing_docs:
     raise SystemExit(f'documents cited but not listed: {missing_docs}')
-line_docs = 'const BUILD_DOCS = ' + json.dumps({k: docs[k] for k in sorted(used)}, ensure_ascii=False, separators=(',', ':')) + ';'
-P = os.path.join(ROOT, 'index.html'); html = open(P, encoding='utf-8').read()
-for pat, ln in ((r'^const BUILDS = .*;$', line), (r'^const BUILD_DOCS = .*;$', line_docs)):
-    html, n = re.subn(pat, lambda m: ln, html, flags=re.M)
-    if n != 1:
-        raise SystemExit(f'expected one line matching {pat} in index.html, found {n}')
-open(P, 'w', encoding='utf-8').write(html)
+P = os.path.join(ROOT, 'reference', 'builds.json'); ref = json.load(open(P, encoding='utf-8'))
+ref['builds'] = [{k: b[k] for k in keep} for b in rows]; ref['docs'] = {k: docs[k] for k in sorted(used)}
+open(P, 'w', encoding='utf-8').write(json.dumps(ref, ensure_ascii=False, indent=1) + '\n')   # then: node tools/build-reference.js
 print(json.dumps(summary, indent=1))
 for b in rows:
     print(f"{b['id']} {b['mine']:18s} {b['ccy'] or '':4s} est {b['est']} ({b['estStage']}) final {b['final']} ratio {b['ratio']} known {b['finalKnown']} slip {b['slip']} ({b['slipBasis']}) known {b['slipKnown']}")

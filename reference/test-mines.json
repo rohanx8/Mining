@@ -1,0 +1,235 @@
+{
+  "format": "mine-reference-file",
+  "formatVersion": 1,
+  "id": "test-mines",
+  "about": "Two operating gold mines, kept as test cases for the engine: Run checks values them and reconciles Tongon to its spreadsheet (Tongon_Mining_Model.xlsx) and Tropicana to its 2026 guidance. Both are dated by their sources, 1 January 2026. Their sources and assumptions are listed in the README. dialDefaults are each risk's starting level; a producer's Funding risk starts at Low. tongonReference holds the spreadsheet's outputs (Sensitivity Engine sheet, Spot deck, 5% real).",
+  "mines": [
+    {
+      "id": "tropicana",
+      "name": "Tropicana",
+      "stage": "operating",
+      "ownerShare": 1,
+      "stateStake": 0,
+      "firstYear": 2026,
+      "valuationDate": "2026-01-01",
+      "schedule": {
+        "kind": "sources",
+        "startYear": 2026,
+        "millRate": 9.3,
+        "groupCaps": {"ug": 2, "op": 4.3},
+        "sources": [
+          {"id": "ug", "tonnes": 9.3, "grade": 2.9, "group": "ug", "priority": 1},
+          {"id": "op", "tonnes": 14.4, "grade": 1.7, "group": "op", "priority": 2},
+          {"id": "sp", "tonnes": 15.1, "grade": 0.5, "priority": 4}
+        ],
+        "extension": {"maxYears": 5, "ugRate": 2, "ugGrade": 2.4, "fillGrade": 0.5, "ugPriority": 3, "fillPriority": 5}
+      },
+      "processing": {"recovery": 0.896, "payability": 0.999},
+      "costs": {
+        "calibrate": {
+          "aiscLowLocal": 2630,
+          "aiscHighLocal": 2950,
+          "fx": 0.7,
+          "realisedLocal": 6088,
+          "sustainingQuarterLocal": {"devAndWaste": 17, "plantEquip": 6},
+          "quarterShare": 0.3,
+          "growth": {"year": 2026, "lowLocal": 15, "highLocal": 25, "share": 0.3},
+          "splitFrom": "tongon"
+        },
+        "corporatePerOz": 0,
+        "explorationPerOz": 0
+      },
+      "fiscal": {
+        "royalties": [{"name": "WA state gold royalty", "rate": 0.025}],
+        "taxRate": 0.3,
+        "taxBase": 500000000,
+        "closure": 100000000,
+        "wc": {"receivableDays": 5, "inventoryDays": 30, "payableDays": 45},
+        "wcReleaseHorizon": null
+      },
+      "stream": null,
+      "transaction": null,
+      "crp": {"value": 0},
+      "dialDefaults": {
+        "resource": "L",
+        "recovery": "L",
+        "ground": "M",
+        "infra": "L",
+        "people": "L",
+        "capex": "L",
+        "fiscal": "L",
+        "community": "L",
+        "political": "L"
+      }
+    },
+    {
+      "id": "tongon",
+      "name": "Tongon",
+      "stage": "operating",
+      "ownerShare": 0.897,
+      "stateStake": 0.1,
+      "firstYear": 2026,
+      "valuationDate": "2026-01-01",
+      "schedule": {
+        "kind": "fixed",
+        "rows": [
+          {"year": 2026, "ore": 4, "grade": 1.2},
+          {"year": 2027, "ore": 4, "grade": 1.17},
+          {"year": 2028, "ore": 4, "grade": 1.13},
+          {"year": 2029, "ore": 4, "grade": 1.1}
+        ],
+        "extension": {"rows": [{"year": 2030, "ore": 4, "grade": 1.05}]}
+      },
+      "processing": {"recovery": 0.82, "payability": 0.999},
+      "costs": {
+        "split": {"mining": 23, "processing": 21.5, "transport": 0.5, "ga": 14.5},
+        "corporatePerOz": 15,
+        "explorationPerOz": 25,
+        "sustainingPerT": 7.5,
+        "growthCapex": {},
+        "devCapex": {}
+      },
+      "fiscal": {
+        "royalties": [{"name": "Ad valorem royalty", "rate": 0.08}, {"name": "Local development fund", "rate": 0.005}],
+        "taxRate": 0.25,
+        "taxBase": 150000000,
+        "closure": 40000000,
+        "wc": {"receivableDays": 5, "inventoryDays": 30, "payableDays": 45},
+        "wcReleaseHorizon": 2030
+      },
+      "stream": {
+        "holderPayment": 0.005,
+        "tiers": [{"upTo": 400000, "rate": 0.0358}, {"upTo": 600000, "rate": 0.0293}, {"upTo": null, "rate": 0.0081}]
+      },
+      "transaction": {
+        "upfront": 192000000,
+        "contingentTotal": 113000000,
+        "contingentPaidShare": 0.5,
+        "contingentYears": [2026, 2027, 2028]
+      },
+      "crp": {"value": 0.038953},
+      "dialDefaults": {
+        "resource": "M",
+        "recovery": "M",
+        "ground": "M",
+        "infra": "L",
+        "people": "M",
+        "capex": "L",
+        "fiscal": "M",
+        "community": "M",
+        "political": "M"
+      }
+    }
+  ],
+  "tongonReference": {
+    "source": "Tongon_Mining_Model.xlsx, Sensitivity Engine rows 5–25 and Mining Model rows 116–223",
+    "cases": [
+      {"name": "Base case", "tweak": {}, "npv": 322438495.573328, "txNpv": 45934811.2951102, "irr": 0.157549604592115},
+      {"name": "Gold −20%", "tweak": {"gold": 0.8}, "npv": 102429018.505853, "txNpv": -151413689.634415, "irr": null},
+      {
+        "name": "Gold −10%",
+        "tweak": {"gold": 0.9},
+        "npv": 216493737.411125,
+        "txNpv": -49097636.776386,
+        "irr": -0.0815498978450068
+      },
+      {
+        "name": "Gold +10%",
+        "tweak": {"gold": 1.1},
+        "npv": 428081587.9777,
+        "txNpv": 140696665.181831,
+        "irr": 0.355087734518906
+      },
+      {
+        "name": "Gold +20%",
+        "tweak": {"gold": 1.2},
+        "npv": 533724680.382071,
+        "txNpv": 235458519.068553,
+        "irr": 0.534580622480752
+      },
+      {
+        "name": "Grade −10%",
+        "tweak": {"grade": 0.9},
+        "npv": 217093311.84364,
+        "txNpv": -48559818.5104196,
+        "irr": -0.0803810571966605
+      },
+      {
+        "name": "Grade +10%",
+        "tweak": {"grade": 1.1},
+        "npv": 427384606.853521,
+        "txNpv": 140071473.113443,
+        "irr": 0.353500169666359
+      },
+      {
+        "name": "Mine life −1 year",
+        "trim": 1,
+        "npv": 256224947.107419,
+        "txNpv": -13458741.6788101,
+        "irr": 0.006899457819926
+      },
+      {
+        "name": "Mine life +1 year",
+        "ext": 1,
+        "npv": 378996361.110848,
+        "txNpv": 96667216.6822657,
+        "irr": 0.229356674617261
+      },
+      {
+        "name": "Site cost −10%",
+        "tweak": {"site": 0.9},
+        "npv": 386504501.986183,
+        "txNpv": 103402019.047441,
+        "irr": 0.279035866250372
+      },
+      {
+        "name": "Site cost +10%",
+        "tweak": {"site": 1.1},
+        "npv": 258372489.160473,
+        "txNpv": -11532396.4572204,
+        "irr": 0.0208277424317467
+      },
+      {
+        "name": "Longer hauls +US$3/t",
+        "tweak": {"haul": 3},
+        "npv": 290136307.466006,
+        "txNpv": 16959748.5628427,
+        "irr": 0.0911367593039643
+      },
+      {
+        "name": "Royalty +2 points",
+        "tweak": {"royaltyPts": 2},
+        "npv": 298551196.396,
+        "txNpv": 24507903.9330469,
+        "irr": 0.108685931355511
+      },
+      {
+        "name": "Stream removed",
+        "tweak": {"stream": false},
+        "npv": 363915206.678873,
+        "txNpv": 83139421.1567839,
+        "irr": 0.238723478126994
+      },
+      {
+        "name": "Closure +50%",
+        "tweak": {"closure": 1.5},
+        "npv": 305984446.07749,
+        "txNpv": 31175528.8973439,
+        "irr": 0.127865881223829
+      }
+    ],
+    "grid": {
+      "rates": [0.05, 0.065, 0.08, 0.1],
+      "gold": [0.8, 0.9, 1, 1.1, 1.2],
+      "npv": [
+        [102429018.505853, 216493737.411125, 322438495.573328, 428081587.9777, 533724680.382071],
+        [100104807.038679, 210170642.61776, 312555970.32799, 414656271.839224, 516756573.350458],
+        [97864032.3737567, 204152204.263573, 303169779.24607, 401917835.970914, 500665892.695758],
+        [94999842.4998055, 196568128.365168, 291370458.339725, 385922343.253116, 480474228.166506]
+      ]
+    },
+    "year2026": {"payableOz": 126418.793155626, "fcf": 107454274.745594, "aisc": 2474.43797211846},
+    "fcf": [107454274.745594, 102491150.010002, 96135834.8961652, 57457439.0181221, -4088742.99220761],
+    "attributableNpv": 289227330.529275
+  }
+}

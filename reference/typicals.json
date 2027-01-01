@@ -1,0 +1,781 @@
+{
+  "format": "mine-reference-file",
+  "formatVersion": 1,
+  "id": "typicals",
+  "about": "Typical values: the median, low and high of each figure across the studies that report it, in November 2026 money (US$ figures from earlier studies brought forward with US CPI-U), each point [study, value, page, working]. A blank input takes the median. Lithium from data/lithium_typicals.json (tools/compile_typicals.py); gold and copper from data/gold_typicals.json and data/copper_typicals.json (tools/compile_typicals_au_cu.py). sources names each study a point cites.",
+  "money": "2026-11",
+  "spodumene": {
+    "recovery_dms": {
+      "label": "Lithia recovery, dense-media separation (DMS) only",
+      "unit": "%",
+      "median": 72.25,
+      "low": 62.1,
+      "high": 78,
+      "n": 6,
+      "note": "Operating benchmarks: Kathleen Valley 60-63% in ramp-up (Liontown Sep Q 2026, p2).",
+      "points": [
+        ["S02", 62.1, 38, "to SC6 (67.2% to SC5.5)"],
+        ["S05", 69.5, 11, "LOM average"],
+        ["S06", 78, 4, "global"],
+        ["S06b", 71.7, 2, "DFS"],
+        ["S11", 72.8, 46, "ore sorting + DMS, LOM"],
+        ["S11n", 72.85, 16, "ROM to product"]
+      ]
+    },
+    "recovery_flotation": {
+      "label": "Lithia recovery, with flotation",
+      "unit": "%",
+      "median": 74.7,
+      "low": 71,
+      "high": 87.4,
+      "n": 3,
+      "note": "PLS last five quarters 74.7-78.2% (p8).",
+      "points": [
+        ["S03", 71, 4, "flotation, no DMS"],
+        ["S07", 87.4, 3, "conventional flotation"],
+        ["PLS", 74.7, 2, "Sep Q 2026 actual, DMS + flotation"]
+      ]
+    },
+    "head_grade": {
+      "label": "Head grade to plant",
+      "unit": "% Li2O",
+      "median": 1.245,
+      "low": 0.87,
+      "high": 1.31,
+      "n": 8,
+      "note": "",
+      "points": [
+        ["S02", 1.22, 22, ""],
+        ["S03", 1.03, 4, ""],
+        ["S05", 1.31, 11, ""],
+        ["S06", 1.27, 4, ""],
+        ["S06b", 1.31, 2, ""],
+        ["S07", 0.87, 3, ""],
+        ["S11", 0.88, 68, ""],
+        ["LTR", 1.3, 2, "Sep Q 2026 actual"]
+      ]
+    },
+    "mining_cost_op_per_t_material": {
+      "label": "Open-pit mining cost per tonne of material moved (ore + waste)",
+      "unit": "US$/t",
+      "median": 3.505,
+      "low": 3.211,
+      "high": 4.213,
+      "n": 4,
+      "note": "",
+      "points": [
+        ["S02", 4.213, 38, "US$3.82/t mined; × CPI 1.103 (2023 to Nov 2026 prices)"],
+        ["S03", 3.415, 3, "US$2.63/t material; × CPI 1.298 (2020 to Nov 2026 prices)"],
+        ["S07", 3.594, 3, "US$27.05/t ore ÷ (1 + strip 7.3); × CPI 1.103 (2023 to Nov 2026 prices)"],
+        ["S11", 3.211, 9, "A$73/t ore × 0.67 ÷ (1 + strip 14.9); × CPI 1.044 (2025 to Nov 2026 prices)"]
+      ]
+    },
+    "mining_cost_ug_per_t_ore": {
+      "label": "Underground mining cost per tonne of ore",
+      "unit": "US$/t",
+      "median": 54.032,
+      "low": 49.319,
+      "high": 58.744,
+      "n": 2,
+      "note": "",
+      "points": [
+        ["S06", 49.319, 4, "A$63-72/t mined, mid A$67.5 × 0.70; × CPI 1.044 (2025 to Nov 2026 prices)"],
+        ["S11", 58.744, 9, "A$84/t ore × 0.67; × CPI 1.044 (2025 to Nov 2026 prices)"]
+      ]
+    },
+    "processing_cost_dms": {
+      "label": "Processing cost, DMS route, per tonne of ore",
+      "unit": "US$/t",
+      "median": 20.288,
+      "low": 8.569,
+      "high": 31.418,
+      "n": 4,
+      "note": "",
+      "points": [
+        ["S02", 8.569, 38, "× CPI 1.103 (2023 to Nov 2026 prices)"],
+        ["S06", 31.418, 4, "A$40-46/t incl. tailings, mid × 0.70; × CPI 1.044 (2025 to Nov 2026 prices)"],
+        ["S11", 20.98, 9, "A$30/t incl. site G&A × 0.67; × CPI 1.044 (2025 to Nov 2026 prices)"],
+        ["S11n", 19.596, 16, "A$28.4/t crushed × 0.69"]
+      ]
+    },
+    "processing_cost_flotation": {
+      "label": "Processing cost, flotation route, per tonne of ore",
+      "unit": "US$/t",
+      "median": 22.066,
+      "low": 21.203,
+      "high": 22.928,
+      "n": 2,
+      "note": "",
+      "points": [
+        ["S03", 21.203, 3, "× CPI 1.298 (2020 to Nov 2026 prices)"],
+        ["S07", 22.928, 3, "× CPI 1.103 (2023 to Nov 2026 prices)"]
+      ]
+    },
+    "site_ga_per_t_ore": {
+      "label": "Site G&A per tonne of ore",
+      "unit": "US$/t",
+      "median": 6.503,
+      "low": 3.791,
+      "high": 17.579,
+      "n": 4,
+      "note": "",
+      "points": [
+        ["S02", 6.065, 38, "US$47/t conc × 3.58 Mt conc ÷ 30.6 Mt ore; × CPI 1.103 (2023 to Nov 2026 prices)"],
+        ["S03", 3.791, 3, "× CPI 1.298 (2020 to Nov 2026 prices)"],
+        ["S06", 6.941, 4, "A$9-10/t, mid × 0.70; × CPI 1.044 (2025 to Nov 2026 prices)"],
+        ["S07", 17.579, 3, "remote James Bay; × CPI 1.103 (2023 to Nov 2026 prices)"]
+      ]
+    },
+    "capex_per_annual_t_ore": {
+      "label": "Initial capex per tonne of annual ore capacity",
+      "unit": "US$ per t/yr",
+      "median": 98.826,
+      "low": 75.648,
+      "high": 322.36,
+      "n": 6,
+      "note": "Own-plant builds only; converting an existing plant has its own ratio (Manna-Nova, 41% of standalone). Greenfield sites need their own power, camp and roads.",
+      "points": [
+        ["S02", 75.648, 41, "US$185.2M ÷ 2.7 Mtpa; × CPI 1.103 (2023 to Nov 2026 prices)"],
+        ["S03", 83.487, 4, "US$128.6M ÷ 2.0 Mtpa; × CPI 1.298 (2020 to Nov 2026 prices)"],
+        ["S06b", 77.174, 32, "A$88.9M × 0.70 ÷ 1.0 Mtpa; × CPI 1.240 (2021 to Nov 2026 prices)"],
+        [
+          "S06", 114.164, 4,
+          "A$175-200M mid × 0.70 ÷ 1.2 Mtpa (restart, underground); × CPI 1.044 (2025 to Nov 2026 prices)"
+        ],
+        ["S07", 322.36, 12, "US$470.6M ÷ 1.61 Mtpa (remote Quebec); × CPI 1.103 (2023 to Nov 2026 prices)"],
+        ["S11", 170.6, 81, "A$439.1M × 0.67 ÷ 1.8 Mtpa; × CPI 1.044 (2025 to Nov 2026 prices)"]
+      ]
+    },
+    "contingency_pct": {
+      "label": "Capex contingency, % of initial capex",
+      "unit": "%",
+      "median": 9.1,
+      "low": 6.587,
+      "high": 21.395,
+      "n": 6,
+      "note": "PEA ~21%; feasibility studies 7-10%.",
+      "points": [
+        ["S02", 6.587, 41, "US$12.2M ÷ 185.2M"],
+        ["S03", 10.009, 4, "10% on US$116.9M"],
+        ["S05", 21.395, 12, "C$162.9M ÷ 761.4M (PEA)"],
+        ["S07", 9.074, 12, ""],
+        ["S11", 9.094, 81, "growth + contingency"],
+        ["S11n", 9.106, 4, ""]
+      ]
+    },
+    "road_haul_per_t_km": {
+      "label": "Road haulage rate per tonne-kilometre",
+      "unit": "US$/t-km",
+      "median": 0.141,
+      "low": 0.084,
+      "high": 0.299,
+      "n": 4,
+      "note": "Long hauls: Shaakichiuwaanaan pays C$226/t (US$172) for 834 km of road plus a rail leg to Bécancour (PEA p14, p64).",
+      "points": [
+        ["S06b", 0.084, 83, "A$8.62/t ÷ 88.31 km × 0.70 (2021, road only); × CPI 1.240 (2021 to Nov 2026 prices)"],
+        [
+          "S06", 0.195, 4,
+          "A$22-25/t ÷ 88 km × 0.70 (2025; may include port charges); × CPI 1.044 (2025 to Nov 2026 prices)"
+        ],
+        ["S11n", 0.087, 80, "A$17.01/t ore ÷ 135 km × 0.69 (140 t road trains, dedicated corridor)"],
+        [
+          "S02", 0.299, 39,
+          "US$29.81/t ÷ ~110 km, site to ship incl. port loading; × CPI 1.103 (2023 to Nov 2026 prices)"
+        ]
+      ]
+    },
+    "ocean_freight": {
+      "label": "Ocean freight to Asia, per tonne of concentrate",
+      "unit": "US$/t",
+      "median": 25,
+      "low": 20,
+      "high": 30,
+      "n": 2,
+      "note": "",
+      "points": [["S06b", 20, 38, "Darwin, 2021"], ["S11", 30, 84, "Esperance, 2025"]]
+    },
+    "sustaining_capex_per_t_conc": {
+      "label": "Sustaining capex per tonne of concentrate",
+      "unit": "US$/t",
+      "median": 35.194,
+      "low": 11.686,
+      "high": 75.709,
+      "n": 6,
+      "note": "",
+      "points": [
+        ["S03", 11.686, 4, "× CPI 1.298 (2020 to Nov 2026 prices)"],
+        ["S05", 35.823, 14, "C$44/t × 0.76; × CPI 1.071 (2024 to Nov 2026 prices)"],
+        ["S06b", 50.846, 34, "incl. underground development; × CPI 1.240 (2021 to Nov 2026 prices)"],
+        ["S11", 19.931, 83, "A$28.5/t incl. closure × 0.67; × CPI 1.044 (2025 to Nov 2026 prices)"],
+        [
+          "S02", 34.564, 42,
+          "US$112.2M ÷ 3.58 Mt conc (incl. US$98.9M resettlement); × CPI 1.103 (2023 to Nov 2026 prices)"
+        ],
+        ["S07", 75.709, 12, "US$237.8M ÷ (203.8 kt × 17 yr); × CPI 1.103 (2023 to Nov 2026 prices)"]
+      ]
+    },
+    "strip_ratio_op": {
+      "label": "Open-pit strip ratio (waste : ore)",
+      "unit": "x",
+      "median": 7.3,
+      "low": 3.7,
+      "high": 14.9,
+      "n": 5,
+      "note": "",
+      "points": [
+        ["S02", 12.3, 14, ""],
+        ["S05", 3.7, 1, "open-pit portion"],
+        ["S07", 7.3, 6, ""],
+        ["S11", 14.9, 57, ""],
+        ["PLS", 6.7, 2, "(11.5 - 1.5) ÷ 1.5, Sep Q 2026"]
+      ]
+    },
+    "discount_rate": {
+      "label": "Discount rate used by the study (real)",
+      "unit": "%",
+      "median": 8,
+      "low": 7,
+      "high": 8,
+      "n": 7,
+      "note": "",
+      "points": [
+        ["S02", 8, 4, ""],
+        ["S03", 7, 5, ""],
+        ["S05", 8, 11, ""],
+        ["S06b", 8, 2, ""],
+        ["S07", 8, 3, ""],
+        ["S11", 8, 84, ""],
+        ["S11n", 8, 4, ""]
+      ]
+    },
+    "dilution_pct": {
+      "label": "Mining dilution",
+      "unit": "%",
+      "median": 5.75,
+      "low": 5,
+      "high": 16,
+      "n": 4,
+      "note": "",
+      "points": [["S02", 5, 21, ""], ["S05", 16, 41, ""], ["S11", 5, 60, "open pit"], ["S06b", 6.5, 80, "Grants open pit"]]
+    },
+    "plan_share_of_resource": {
+      "label": "Share of resource tonnes in the mine plan",
+      "unit": "%",
+      "median": 48.243,
+      "low": 35.876,
+      "high": 77.337,
+      "n": 4,
+      "note": "PLS Pilgangoora: reserve 249 Mt is 62% of its 403 Mt resource (Sep 2026).",
+      "points": [
+        ["S02", 77.337, 18, "27.3 Mt processed ÷ 35.3 Mt resource"],
+        ["S11", 45.93, 68, "23.7 Mt mill feed ÷ 51.6 Mt resource"],
+        ["S06b", 50.557, 23, "7.44 Mt plan ÷ 14.72 Mt resource"],
+        ["S06", 35.876, 40, "17.3 Mt plan ÷ 48.2 Mt resource"]
+      ]
+    },
+    "closure_usd_m": {
+      "label": "Closure cost",
+      "unit": "US$M",
+      "median": 18.418,
+      "low": 6.945,
+      "high": 50.51,
+      "n": 5,
+      "note": "",
+      "points": [
+        ["S02", 50.51, 42, "× CPI 1.103 (2023 to Nov 2026 prices)"],
+        ["S06b", 6.945, 36, "A$8.0M × 0.70; × CPI 1.240 (2021 to Nov 2026 prices)"],
+        ["S07", 18.418, 12, "× CPI 1.103 (2023 to Nov 2026 prices)"],
+        ["S11", 6.993, 81, "A$10M × 0.67; × CPI 1.044 (2025 to Nov 2026 prices)"],
+        ["S11n", 36.57, 4, "A$53M × 0.69"]
+      ]
+    },
+    "existing_plant_capex_ratio": {
+      "label": "Capex using an existing plant, as a share of building your own",
+      "unit": "%",
+      "median": 41.016,
+      "low": 41.016,
+      "high": 41.016,
+      "n": 1,
+      "note": "One case only; the integration study also buys the plant, camp, power and tailings at a price it does not disclose.",
+      "points": [["S11n", 41.016, 4, "Manna-Nova integration A$180.1M ÷ Manna standalone DFS A$439.1M"]]
+    },
+    "realisation_discount_pct": {
+      "label": "Price received below the SC6 benchmark",
+      "unit": "%",
+      "median": 3.966,
+      "low": 1.33,
+      "high": 6.603,
+      "n": 2,
+      "note": "Covers grade and impurity adjustments, contract terms and timing. PLS's September-quarter revenue also carried A$69M of negative provisional pricing adjustments (PLS note 4).",
+      "points": [
+        ["LTR", 6.603, 2, "US$1,966/dmt SC6e realised vs US$2,105/t Fastmarkets SC6 CIF China, Jul-Sep 2026 average"],
+        ["PLS", 1.33, 1, "US$2,077/t SC6-equivalent realised vs the same US$2,105/t benchmark"]
+      ]
+    },
+    "corporate_overhead_usd_m": {
+      "label": "Head-office overhead, per year",
+      "unit": "US$M",
+      "median": 14.893,
+      "low": 14.893,
+      "high": 14.893,
+      "n": 1,
+      "note": "One producer's figure; a junior holding one project spends less, a multi-asset producer more.",
+      "points": [
+        [
+          "LTR", 14.893, 18,
+          "Appendix 5B item 1.2(e) administration and corporate costs A$5.557M in the quarter × 4 × 0.67"
+        ]
+      ]
+    }
+  },
+  "gold": {
+    "recovery_cil": {
+      "label": "Gold recovery, mill (CIL/CIP)",
+      "unit": "%",
+      "median": 91.15,
+      "low": 90.4,
+      "high": 92.8,
+      "n": 4,
+      "note": "Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [
+        ["G02", 92.8, 52, "LOM average"],
+        ["G03", 91.5, 141, "LOM: 1,053 koz recovered of 1,151 koz (the economic model rounds to 91%, p258)"],
+        ["G05", 90.8, null, "plant metallurgical recovery"],
+        ["G06", 90.4, null, ""]
+      ]
+    },
+    "recovery_flot": {
+      "label": "Gold recovery, mill with gravity and flotation",
+      "unit": "%",
+      "median": 92.6,
+      "low": 92.6,
+      "high": 92.6,
+      "n": 1,
+      "note": "",
+      "points": [["G07", 92.6, 81, "gravity to doré 42.7% plus flotation concentrate 49.9% (p631)"]]
+    },
+    "recovery_heap": {
+      "label": "Gold recovery, heap leach",
+      "unit": "%",
+      "median": 73.7,
+      "low": 73.7,
+      "high": 73.7,
+      "n": 1,
+      "note": "Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [["G04", 73.7, null, "heap leach"]]
+    },
+    "processing_cost_cil": {
+      "label": "Processing cost, mill (CIL/CIP), per tonne of ore",
+      "unit": "US$/t",
+      "median": 16.09,
+      "low": 11.189,
+      "high": 21.292,
+      "n": 3,
+      "note": "Scale matters: larger plants cost less per tonne. Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [
+        [
+          "G02", 21.292, 51,
+          "US$873.7M processing + US$174.6M tailings handling / 51.39 Mt (p51, p498), 4.5 Mtpa; x CPI 1.044 (2025 to Nov 2026 prices)"
+        ],
+        ["G03", 16.09, 251, "LOM, 2.25 Mtpa"],
+        ["G08", 11.189, null, "US$/t processed, 30,000 t/d; x CPI 1.044 (2025 to Nov 2026 prices)"]
+      ]
+    },
+    "processing_cost_flot": {
+      "label": "Processing cost, mill with gravity and flotation, per tonne of ore",
+      "unit": "US$/t",
+      "median": 17.945,
+      "low": 17.945,
+      "high": 17.945,
+      "n": 1,
+      "note": "",
+      "points": [
+        [
+          "G07", 17.945, 601,
+          "C$23.21/t (mill C$13.53 + paste plant C$9.63) at C$1.35 per US$, 1.79 Mtpa; x CPI 1.044 (2025 to Nov 2026 prices)"
+        ]
+      ]
+    },
+    "site_ga_per_t_ore": {
+      "label": "Site G&A per tonne of ore",
+      "unit": "US$/t",
+      "median": 6.001,
+      "low": 2.672,
+      "high": 11.876,
+      "n": 4,
+      "note": "Mostly fixed: higher per tonne at smaller mines. Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [
+        ["G02", 3.351, 51, "US$14.3M a year at 4.5 Mtpa; x CPI 1.044 (2025 to Nov 2026 prices)"],
+        ["G03", 8.65, 262, "US$177M LOM / 20.5 Mt"],
+        ["G07", 11.876, 601, "C$15.36/t at 1.35; x CPI 1.044 (2025 to Nov 2026 prices)"],
+        [
+          "G08", 2.672, null,
+          "US$/t (basis not stated; likely per tonne processed); x CPI 1.044 (2025 to Nov 2026 prices)"
+        ]
+      ]
+    },
+    "mining_cost_op_per_t_material": {
+      "label": "Open-pit mining cost per tonne of material moved (ore + waste)",
+      "unit": "US$/t",
+      "median": 4.989,
+      "low": 4.79,
+      "high": 5.188,
+      "n": 2,
+      "note": "",
+      "points": [
+        [
+          "G02", 5.188, 51,
+          "operating period; pre-production stripping capitalised; x CPI 1.044 (2025 to Nov 2026 prices)"
+        ],
+        ["G03", 4.79, 255, "operating; mobilisation and pre-strip capitalised"]
+      ]
+    },
+    "mining_cost_ug_per_t_ore": {
+      "label": "Underground mining cost per tonne of ore",
+      "unit": "US$/t",
+      "median": 54.017,
+      "low": 48.13,
+      "high": 59.903,
+      "n": 2,
+      "note": "",
+      "points": [
+        [
+          "G02", 59.903, 51,
+          "long-hole stoping with paste fill; development in sustaining capital; x CPI 1.044 (2025 to Nov 2026 prices)"
+        ],
+        [
+          "G07", 48.13, 600,
+          "C$62.25/t at 1.35, including definition drilling and underground ore handling; x CPI 1.044 (2025 to Nov 2026 prices)"
+        ]
+      ]
+    },
+    "sustaining_capex_per_oz": {
+      "label": "Sustaining capex per ounce",
+      "unit": "US$/oz",
+      "median": 63.231,
+      "low": 60.779,
+      "high": 178.67,
+      "n": 3,
+      "note": "Underground mines carry their development in sustaining capital.",
+      "points": [
+        ["G02", 63.231, 51, "US$164.3M / 2,712 koz (p51, p498); x CPI 1.044 (2025 to Nov 2026 prices)"],
+        ["G03", 60.779, 256, "US$64.0M / 1,053 koz (p256, p265)"],
+        [
+          "G07", 178.67, 601,
+          "C$426.1M / 1.35 / 1,844 koz; mostly underground development; x CPI 1.044 (2025 to Nov 2026 prices)"
+        ]
+      ]
+    },
+    "refining_per_oz": {
+      "label": "Refining and transport of doré",
+      "unit": "US$/oz",
+      "median": 2.849,
+      "low": 2.56,
+      "high": 8.45,
+      "n": 3,
+      "note": "",
+      "points": [
+        ["G02", 8.45, 400, "transport US$4.60 + refining 2.50 + financing 1.35"],
+        ["G03", 2.849, 251, "US$3M LOM / 1,053 koz"],
+        ["G07", 2.56, 526, "doré"]
+      ]
+    },
+    "payability_pct": {
+      "label": "Gold payability, doré",
+      "unit": "%",
+      "median": 100,
+      "low": 99.97,
+      "high": 100,
+      "n": 3,
+      "note": "",
+      "points": [["G02", 100, 400, ""], ["G03", 100, 265, ""], ["G07", 99.97, 526, "doré"]]
+    },
+    "capex_per_annual_t_ore": {
+      "label": "Initial capex per tonne of annual ore capacity",
+      "unit": "US$ per t/yr",
+      "median": 142.031,
+      "low": 105.237,
+      "high": 380.454,
+      "n": 4,
+      "note": "Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [
+        ["G02", 107.394, 50, "US$463.0M / 4.5 Mtpa; x CPI 1.044 (2025 to Nov 2026 prices)"],
+        ["G03", 176.667, 246, "US$397.5M / 2.25 Mtpa average (p246, p274)"],
+        ["G07", 380.454, 601, "C$880.8M / 1.35 / 1.79 Mtpa; underground; x CPI 1.044 (2025 to Nov 2026 prices)"],
+        ["G08", 105.237, null, "US$1,104M / 10.95 Mtpa (30,000 t/d); x CPI 1.044 (2025 to Nov 2026 prices)"]
+      ]
+    },
+    "closure_usd_m": {
+      "label": "Closure cost",
+      "unit": "US$M",
+      "median": 41.543,
+      "low": 14.5,
+      "high": 104.232,
+      "n": 4,
+      "note": "Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [
+        [
+          "G02", 41.334, 52,
+          "including US$3.2M of monitoring; US$28M salvage not netted; x CPI 1.044 (2025 to Nov 2026 prices)"
+        ],
+        ["G03", 14.5, 261, ""],
+        [
+          "G07", 104.232, 580,
+          "C$134.8M at 1.35, including 30 years of monitoring; x CPI 1.044 (2025 to Nov 2026 prices)"
+        ],
+        ["G08", 41.751, null, "x CPI 1.044 (2025 to Nov 2026 prices)"]
+      ]
+    },
+    "strip_ratio_op": {
+      "label": "Open-pit strip ratio (waste : ore)",
+      "unit": "x",
+      "median": 2.7,
+      "low": 1.9,
+      "high": 6.3,
+      "n": 4,
+      "note": "Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [["G02", 1.9, 52, ""], ["G03", 6.3, 32, ""], ["G04", 2.4, null, ""], ["G08", 3, null, "overall"]]
+    },
+    "dilution_pct": {
+      "label": "Mining dilution",
+      "unit": "%",
+      "median": 6.85,
+      "low": 3.6,
+      "high": 10.1,
+      "n": 2,
+      "note": "",
+      "points": [["G02", 3.6, 255, "open pit"], ["G07", 10.1, 367, "underground stoping"]]
+    },
+    "plan_share_of_resource": {
+      "label": "Share of resource tonnes in the mine plan",
+      "unit": "%",
+      "median": 51.134,
+      "low": 33.01,
+      "high": 80.405,
+      "n": 3,
+      "note": "",
+      "points": [
+        ["G02", 51.134, 36, "51.39 Mt plan / 100.5 Mt resource, inclusive of reserves (p36, p498)"],
+        ["G03", 80.405, 164, "20.5 Mt reserve / 25.5 Mt: the reserve plus the resource outside it"],
+        ["G07", 33.01, 74, "17.8 Mt reserve / 54.0 Mt: the reserve plus the resource outside it"]
+      ]
+    },
+    "discount_rate": {
+      "label": "Discount rate used by the study",
+      "unit": "%",
+      "median": 5,
+      "low": 5,
+      "high": 8,
+      "n": 6,
+      "note": "Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [
+        ["G02", 5, 493, ""],
+        ["G03", 5, 258, ""],
+        ["G07", 5, 600, ""],
+        ["G04", 8, null, ""],
+        ["G06", 5, null, ""],
+        ["G08", 5, null, ""]
+      ]
+    }
+  },
+  "copper": {
+    "recovery_cu": {
+      "label": "Copper recovery to concentrate",
+      "unit": "%",
+      "median": 87.2,
+      "low": 86,
+      "high": 91.1,
+      "n": 4,
+      "note": "Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [
+        ["C07", 88.4, 221, "LOM average"],
+        ["C01", 86, null, "sulphide concentrator"],
+        ["C02", 91.1, null, ""],
+        ["C03", 86, 443, "flat over the life, from locked-cycle variability tests"]
+      ]
+    },
+    "conc_grade_cu_pct": {
+      "label": "Concentrate grade",
+      "unit": "% Cu",
+      "median": 24.6,
+      "low": 22,
+      "high": 25,
+      "n": 4,
+      "note": "Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [
+        ["C07", 22, 220, "fixed target"],
+        ["C02", 24.5, null, ""],
+        ["C03", 24.7, 332, "expected average (Table 19.3)"],
+        ["C06", 25, null, "approximately 25%"]
+      ]
+    },
+    "payability_cu_pct": {
+      "label": "Copper payability",
+      "unit": "%",
+      "median": 95.512,
+      "low": 95.264,
+      "high": 95.76,
+      "n": 2,
+      "note": "",
+      "points": [
+        ["C07", 95.264, 311, "payable / recovered copper; the 1-unit minimum deduction governs at 22% Cu"],
+        [
+          "C03", 95.76, 443,
+          "payable / recovered copper, with 0.2% lost in transit (96.5% of the copper in concentrate, 1-unit deduction, p396)"
+        ]
+      ]
+    },
+    "tc_per_dmt": {
+      "label": "Treatment charge",
+      "unit": "US$/dmt",
+      "median": 72,
+      "low": 65,
+      "high": 79,
+      "n": 2,
+      "note": "Studies' long-term assumptions: short-term smelter terms in 2025-26 were far lower.",
+      "points": [
+        ["C07", 79, 302, "long-term terms, Europe and Asia"],
+        ["C03", 65, 396, "Section 19 terms, which the model's US$126M fits (Summary Table 1.9 says US$70, p56)"]
+      ]
+    },
+    "rc_per_lb": {
+      "label": "Refining charge",
+      "unit": "US$/lb",
+      "median": 0.072,
+      "low": 0.065,
+      "high": 0.079,
+      "n": 2,
+      "note": "Studies' long-term assumptions: short-term smelter terms in 2025-26 were far lower.",
+      "points": [
+        ["C07", 0.079, 302, "long-term terms"],
+        ["C03", 0.065, 396, "Section 19 terms (Summary Table 1.9 says US$0.070, p56)"]
+      ]
+    },
+    "moisture_pct": {
+      "label": "Concentrate moisture, as shipped",
+      "unit": "%",
+      "median": 8.5,
+      "low": 8,
+      "high": 9,
+      "n": 2,
+      "note": "",
+      "points": [["C07", 8, 175, "shipping moisture (filter cake 11%, p225)"], ["C03", 9, 338, "filter cake target"]]
+    },
+    "capex_per_annual_t_ore": {
+      "label": "Initial capex per tonne of annual ore capacity",
+      "unit": "US$ per t/yr",
+      "median": 67.724,
+      "low": 54.232,
+      "high": 187.528,
+      "n": 4,
+      "note": "Big mines sit at the bottom; small underground mines at the top. Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [
+        [
+          "C07", 71.409, 290,
+          "US$1,554M / 24 Mtpa; block cave, four-year build; x CPI 1.103 (2023 to Nov 2026 prices)"
+        ],
+        ["C01", 64.039, null, "US$1,270M / 20.7 Mtpa; x CPI 1.044 (2025 to Nov 2026 prices)"],
+        ["C02", 54.232, null, "US$2,441M / 49.64 Mtpa (136,000 t/d); x CPI 1.103 (2023 to Nov 2026 prices)"],
+        [
+          "C03", 187.528, 446,
+          "US$425.1M including contingency / 2.5 Mtpa (6,800 t/d), underground room and pillar; x CPI 1.103 (2023 to Nov 2026 prices)"
+        ]
+      ]
+    },
+    "mining_cost_ug_per_t_ore": {
+      "label": "Underground mining cost per tonne of ore",
+      "unit": "US$/t",
+      "median": 16.636,
+      "low": 6.783,
+      "high": 26.49,
+      "n": 2,
+      "note": "Block caving costs far less per tonne than room-and-pillar or stoping.",
+      "points": [
+        [
+          "C07", 6.783, 299,
+          "block cave, including underground crushing, conveying and dewatering; x CPI 1.103 (2023 to Nov 2026 prices)"
+        ],
+        ["C03", 26.49, 430, "room and pillar, operations-period average; x CPI 1.103 (2023 to Nov 2026 prices)"]
+      ]
+    },
+    "sustaining_capex_per_lb": {
+      "label": "Sustaining capex per pound of copper",
+      "unit": "US$/lb",
+      "median": 0.441,
+      "low": 0.189,
+      "high": 0.472,
+      "n": 3,
+      "note": "Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [
+        [
+          "C07", 0.472, 291,
+          "US$2,573M sustaining and expansion / 6,015 Mlb payable (p291, p311); x CPI 1.103 (2023 to Nov 2026 prices)"
+        ],
+        [
+          "C02", 0.189, null,
+          "US$1,500M / (152.9 kt a year x 26 years x 2,204.6 lb/t); copper produced, payable share not stated; x CPI 1.103 (2023 to Nov 2026 prices)"
+        ],
+        [
+          "C03", 0.441, 446,
+          "US$269.9M sustaining / 675 Mlb payable (p446, p443); x CPI 1.103 (2023 to Nov 2026 prices)"
+        ]
+      ]
+    },
+    "strip_ratio_op": {
+      "label": "Open-pit strip ratio (waste : ore)",
+      "unit": "x",
+      "median": 1.3,
+      "low": 1.3,
+      "high": 1.3,
+      "n": 1,
+      "note": "Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [["C06", 1.3, null, "including pre-strip"]]
+    },
+    "discount_rate": {
+      "label": "Discount rate used by the study",
+      "unit": "%",
+      "median": 8,
+      "low": 7,
+      "high": 8,
+      "n": 7,
+      "note": "Points without a page came from the company's announcement via web search; page not checked.",
+      "points": [
+        ["C07", 8, 309, ""],
+        ["C01", 8, null, ""],
+        ["C02", 8, null, ""],
+        ["C03", 8, 451, ""],
+        ["C04", 8, null, ""],
+        ["C05", 7, null, ""],
+        ["C06", 7, null, "real"]
+      ]
+    }
+  },
+  "sources": {
+    "S02": {"source": "Atlantic Lithium, Ewoyaa Lithium Project DFS (29 Jun 2023)", "url": ""},
+    "S03": {"source": "Kodal Minerals, Bougouni Lithium Project feasibility study (27 Jan 2020)", "url": ""},
+    "S05": {"source": "Patriot Battery Metals, Shaakichiuwaanaan PEA (21 Aug 2024)", "url": ""},
+    "S06": {"source": "Core Lithium, Finniss restart study (14 May 2025)", "url": ""},
+    "S06b": {"source": "Core Lithium, Finniss Stage 1 DFS (26 Jul 2021)", "url": ""},
+    "S07": {"source": "Critical Elements, Rose feasibility study (29 Aug 2023)", "url": ""},
+    "S11": {"source": "Global Lithium, Manna Lithium Project DFS (Dec 2025)", "url": ""},
+    "S11n": {"source": "Global Lithium, Manna–Nova integration study (Sep 2026)", "url": ""},
+    "PLS": {"source": "PLS Group, September 2026 Quarterly Activities Report (28 Oct 2026)", "url": ""},
+    "LTR": {"source": "Liontown, Quarterly Activities Report to 30 Sep 2026 (29 Oct 2026)", "url": ""},
+    "TAYLOR": {"source": "Taylor’s rule (H.K. Taylor, 1977): mine life in years ≈ 0.2 × (ore tonnes)^0.25", "url": ""},
+    "G01": {"source": "Montage Gold, Koné Updated FS (Feb 2024), Côte d'Ivoire", "url": ""},
+    "G02": {"source": "Predictive Discovery, Bankan DFS (Jun 2025), Guinea", "url": ""},
+    "G03": {"source": "Fortuna Mining, Diamba Sud FS (Jun 2026), Senegal", "url": ""},
+    "G04": {"source": "Saturn Metals, Apollo Hill PFS (Dec 2025), Western Australia", "url": ""},
+    "G05": {"source": "Rox Resources, Youanmi DFS (Nov 2025), Western Australia", "url": ""},
+    "G06": {"source": "Ausgold, Katanning updated DFS (Dec 2025), Western Australia", "url": ""},
+    "G07": {"source": "Osisko Development, Cariboo FS (Jun 2025), British Columbia", "url": ""},
+    "G08": {"source": "First Mining Gold, Springpole updated PFS (Nov 2025), Ontario", "url": ""},
+    "C01": {"source": "Hot Chili, Costa Fuego PFS (Mar 2025), Chile", "url": ""},
+    "C02": {"source": "Los Andes Copper, Vizcachitas PFS (Feb 2023), Chile", "url": ""},
+    "C03": {"source": "Highland Copper, Copperwood FS update (Mar 2023), Michigan", "url": ""},
+    "C04": {"source": "Western Copper and Gold, Casino FS (Jun 2022), Yukon", "url": ""},
+    "C05": {"source": "New World Resources, Antler PFS (Jul 2024), Arizona", "url": ""},
+    "C06": {"source": "Caravel Minerals, Caravel PFS (2022-23), Western Australia", "url": ""},
+    "C07": {"source": "SolGold, Cascabel PFS (Mar 2024), Ecuador", "url": ""}
+  }
+}

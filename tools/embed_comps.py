@@ -1,19 +1,23 @@
-"""Embed data/comps.json in index.html as the COMPS and EXPERTS lines. Run after tools/compile_comps.py: python3 -I tools/embed_comps.py"""
-import json, re
+"""Write data/comps.json into reference/comps.json (comps and experts). Run after tools/compile_comps.py: python3 -I tools/embed_comps.py,
+then node tools/build-reference.js to lay the file out and update the index."""
+import json, os
 
-P = 'index.html'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def put(file, **keys):
+    """Writes these keys into a reference file, keeping the rest. Then run: node tools/build-reference.js"""
+    p = os.path.join(ROOT, 'reference', file)
+    o = json.load(open(p, encoding='utf-8'))
+    for k, v in keys.items():
+        if k not in o:
+            raise SystemExit(f'reference/{file} has no "{k}"')
+        o[k] = v
+    open(p, 'w', encoding='utf-8').write(json.dumps(o, ensure_ascii=False, indent=1) + '\n')
+
+
 KEEP = ('id', 'commodity', 'kind', 'name', 'short', 'acquirer', 'ticker', 'project', 'country', 'stage', 'date', 'ev', 'nav', 'pnav', 'perUnit', 'asPaid', 'normDate',
         'studyPrice', 'studyPriceText', 'studyRate', 'defaultIn', 'outReason', 'note', 'src', 'checked')
-data = json.load(open('data/comps.json', encoding='utf-8'))
+data = json.load(open(os.path.join(ROOT, 'data', 'comps.json'), encoding='utf-8'))
 recs = [{k: r[k] for k in KEEP if r.get(k) not in (None, '', [])} | {'defaultIn': r['defaultIn']} for r in data['records']]
-s = open(P, encoding='utf-8').read()
-js = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
-line = f"const COMPS = {js(recs)};   // generated from data/comps.json by tools/embed_comps.py"
-s, n = re.subn(r'^const COMPS = .*$', lambda m: line, s, count=1, flags=re.M)
-assert n == 1, 'no COMPS line in index.html'
-xl = f"const EXPERTS = {js(data.get('experts', []))};   // independent experts' valuations, from data/comps.json by tools/embed_comps.py"
-s, n = re.subn(r'^const EXPERTS = .*$', lambda m: xl, s, count=1, flags=re.M)
-if not n:   # first run: put it on the line after COMPS
-    s = s.replace(line, line + '\n' + xl, 1)
-open(P, 'w', encoding='utf-8').write(s)
-print('embedded', len(recs), 'comparables and', len(data.get('experts', [])), 'expert valuations')
+put('comps.json', comps=recs, experts=data.get('experts', []))
+print('wrote', len(recs), 'comparables and', len(data.get('experts', [])), 'expert valuations to reference/comps.json')

@@ -1,0 +1,195 @@
+{
+  "format": "mine-reference-file",
+  "formatVersion": 1,
+  "id": "decks",
+  "about": "Price decks, in real 2026 US$: gold in US$/oz, spodumene concentrate (SC6, 6% Li2O, CIF China unless stated) in US$/t, copper in US$/t as the REQ quotes it (the page prices copper per pound). asOf is when a deck's prices were set (a day or a month) and kind is spot, forecast or scenario, for its staleness. reqVintages holds past editions of the Resources and Energy Quarterly for a backtest: at a valuation date you set, the Forecast deck is the edition in force that day (reqReleased) where the page holds it, in the real US$ of its year, to its last forecast year and then flat (CC BY 4.0, Department of Industry, Science and Resources, Commonwealth of Australia). June and September 2022 have no forecast workbook; no March 2026 edition is listed. priceRisk sets the range of outcomes' price paths: vol, the volatility of the log price, % a year; half, the years for a deviation from the deck to halve. Fitted in data/price_spreads.json (tools/fit_price_spreads.py): the shock size from annual averages 1990-2025 (World Bank Pink Sheet; REQ Table 6 agrees) or quarterly spodumene 2018-2026 (REQ Table 30); the half-lives are anchored on the fits, which pin down how fast prices revert far less well than how much they move.",
+  "real": 2026,
+  "gold": {
+    "req": {
+      "id": "req",
+      "label": "Forecast",
+      "asOf": "2026-09",
+      "kind": "forecast",
+      "prices": {"2026": 4613, "2027": 4471, "2028": 4252, "2029": 4077, "2030": 3846, "2031": 3760},
+      "flat": 3760,
+      "desc": "REQ Sep 2026 real forecast: US$4,613/oz (2026) falling to US$3,760/oz (2031), then flat",
+      "source": "Department of Industry, Science and Resources, Resources and Energy Quarterly, Sep 2026, Table 9.1 (real 2026 US$); flat after 2031 is an assumption",
+      "url": "https://www.industry.gov.au/publications/resources-and-energy-quarterly",
+      "flag": "sourced"
+    },
+    "spot": {
+      "id": "spot",
+      "label": "Spot",
+      "asOf": "2026-11-19",
+      "kind": "spot",
+      "prices": {},
+      "flat": 3700,
+      "desc": "US$3,700/oz flat",
+      "source": "Trading Economics, gold spot about US$3,692 on 19 Nov 2026, rounded",
+      "url": "https://tradingeconomics.com/commodity/gold",
+      "flag": "sourced"
+    },
+    "consensus": {
+      "id": "consensus",
+      "label": "Consensus",
+      "asOf": "2026-11-14",
+      "kind": "forecast",
+      "prices": {"2026": 4150, "2027": 4650, "2028": 4500, "2029": 4500, "2030": 4500},
+      "flat": 4500,
+      "desc": "US$4,150 (2026), 4,650 (2027), then 4,500 flat",
+      "source": "Goldman Sachs end-2026 and end-2027 forecasts (5 and 14 Nov 2026) via Golden Ark Reserve; US$4,500 from 2028 is an assumption",
+      "url": "https://goldenarkreserve.com/insights/gold-price-forecast-november-2026/",
+      "flag": "assumption"
+    },
+    "downside": {
+      "id": "downside",
+      "label": "Downside",
+      "kind": "scenario",
+      "prices": {},
+      "flat": 3000,
+      "desc": "US$3,000/oz flat",
+      "source": "Downside deck set in the build brief",
+      "url": "",
+      "flag": "assumption"
+    }
+  },
+  "spodumene": {
+    "req": {
+      "id": "req",
+      "label": "Forecast",
+      "asOf": "2026-09",
+      "kind": "forecast",
+      "prices": {"2026": 2411, "2027": 2287, "2028": 2100, "2029": 1813, "2030": 1615, "2031": 1498},
+      "flat": 1498,
+      "desc": "REQ Sep 2026 real forecast: US$2,411/t (2026) falling to US$1,498/t (2031), then flat",
+      "source": "Department of Industry, Science and Resources, Resources and Energy Quarterly, Sep 2026, Table 14.1 (real 2026 US$); flat after 2031 is an assumption",
+      "url": "https://www.industry.gov.au/publications/resources-and-energy-quarterly",
+      "flag": "sourced"
+    },
+    "spot": {
+      "id": "spot",
+      "label": "Spot",
+      "asOf": "2026-09-30",
+      "asOfNote": "the Jul–Sep 2026 average",
+      "kind": "spot",
+      "prices": {},
+      "flat": 2105,
+      "desc": "US$2,105/t SC6 flat",
+      "source": "Fastmarkets spodumene min 6% Li2O CIF China, Jul–Sep 2026 trading-day average, as reported by Liontown (29 Oct 2026, p2)",
+      "url": "",
+      "flag": "sourced"
+    },
+    "study": {
+      "id": "study",
+      "label": "PLS study",
+      "asOf": "2026-10-28",
+      "kind": "scenario",
+      "prices": {},
+      "flat": 1620,
+      "desc": "US$1,620/t SC6 flat",
+      "source": "Long-term price in PLS’s P2000 feasibility study (PLS quarterly report, 28 Oct 2026, p3)",
+      "url": "",
+      "flag": "sourced"
+    },
+    "downside": {
+      "id": "downside",
+      "label": "Downside",
+      "asOf": "2026-09",
+      "kind": "scenario",
+      "prices": {},
+      "flat": 817,
+      "desc": "US$817/t SC6 flat, the 2025 average in real terms",
+      "source": "REQ Sep 2026, Table 14.1: 2025 average, real 2026 US$ (the last trough)",
+      "url": "",
+      "flag": "sourced"
+    }
+  },
+  "copper": {
+    "req": {
+      "id": "req",
+      "label": "Forecast",
+      "asOf": "2026-09",
+      "kind": "forecast",
+      "perT": {"2026": 13466, "2027": 13291, "2028": 12718, "2029": 12156, "2030": 11821, "2031": 11604},
+      "flatPerT": 11604,
+      "desc": "REQ Sep 2026 real forecast: US$6.11/lb (2026) falling to US$5.26/lb (2031), then flat",
+      "source": "Department of Industry, Science and Resources, Resources and Energy Quarterly, Sep 2026, Table 11.1, p106 (LME, real 2026 US$: US$13,466/t falling to US$11,604/t); flat after 2031 is an assumption",
+      "url": "https://www.industry.gov.au/publications/resources-and-energy-quarterly",
+      "flag": "sourced"
+    },
+    "longterm": {
+      "id": "longterm",
+      "label": "Long term",
+      "asOf": "2026-09",
+      "kind": "forecast",
+      "perT": {},
+      "flatPerT": 11604,
+      "desc": "US$5.26/lb flat, the REQ’s 2031 price",
+      "source": "REQ Sep 2026, Table 11.1, p106: 2031, real 2026 US$ (US$11,604/t)",
+      "url": "",
+      "flag": "sourced"
+    },
+    "downside": {
+      "id": "downside",
+      "label": "Downside",
+      "asOf": "2026-09",
+      "kind": "scenario",
+      "perT": {},
+      "flatPerT": 10106,
+      "desc": "US$4.58/lb flat, the 2025 average in real terms",
+      "source": "REQ Sep 2026, Table 11.1, p106: 2025 average, real 2026 US$ (US$10,106/t)",
+      "url": "",
+      "flag": "sourced"
+    }
+  },
+  "reqVintages": {
+    "2023-06": {
+      "real": 2023,
+      "note": "Vol. 13, No. 2, data dated 23 Jun 2023",
+      "spodumene": {"sheet": "Lithium", "prices": {"2023": 4356.59, "2024": 2677.53, "2025": 2057.05}},
+      "gold": {"sheet": "Gold", "prices": {"2023": 1905.63, "2024": 1796.96, "2025": 1698.24}},
+      "copper": {"sheet": "Copper", "perT": {"2023": 8644.04, "2024": 8309.67, "2025": 8101.15}}
+    }
+  },
+  "reqReleased": {
+    "2021-03": "2021-03-29",
+    "2021-06": "2021-06-28",
+    "2021-09": "2021-09-30",
+    "2021-12": "2021-12-20",
+    "2022-03": "2022-04-01",
+    "2022-06": "2022-07-04",
+    "2022-09": "2022-10-04",
+    "2022-12": "2022-12-19",
+    "2023-03": "2023-04-03",
+    "2023-06": "2023-07-03",
+    "2023-09": "2023-10-03",
+    "2023-12": "2023-12-18",
+    "2024-03": "2024-03-28",
+    "2024-06": "2024-07-01",
+    "2024-09": "2024-09-30",
+    "2024-12": "2024-12-20",
+    "2025-03": "2025-03-31",
+    "2025-06": "2025-06-30",
+    "2025-09": "2025-10-07",
+    "2025-12": "2025-12-19",
+    "2026-06": "2026-07-03"
+  },
+  "reqNoWorkbook": ["2022-06", "2022-09"],
+  "priceRisk": {
+    "gold": {
+      "vol": 13,
+      "half": 7,
+      "src": "Fitted to World Bank Pink Sheet annual averages, 1990–2025 (REQ agrees): 12.2% a year shocks. Half-life 7 years from Carpantier (2020, 77–104 months); the fit alone gives 6"
+    },
+    "copper": {
+      "vol": 22,
+      "half": 5,
+      "src": "Fitted to World Bank Pink Sheet annual averages, 1990–2025 (REQ agrees): 20.7% a year shocks. Half-life 5 years, the bias-corrected 1960–2025 fit (3 years before the correction)"
+    },
+    "spodumene": {
+      "vol": 62,
+      "half": 3,
+      "src": "Fitted to REQ quarterly China spodumene prices, 2018–2026: 30% a quarter shocks. Half-life 3 years, the uncorrected fit: one boom and bust is too short a history to correct, so treat it as a rough guide"
+    }
+  }
+}
