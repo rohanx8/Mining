@@ -45,7 +45,7 @@ Send me the filled rows or the PDFs and I'll load them, flag them, and add check
   - Defends: fiscal presets beyond today's five, and fixes Quebec (mining tax missing) and Mali (pre-2023 terms).
 - [ ] **Haulage rates other than road.** Rail tariffs (WA, Quebec), conveyor and barge costs per tonne-km, and port tariffs (Port Hedland, Esperance, Geraldton, Darwin East Arm, Takoradi, Quebec ports).
   - Defends: typical values for rail, conveyor, barge and port in the Haulage step; today a leg without a rate counts as zero.
-- [ ] **More spodumene studies.** Goulamina (Mali), Mt Holland (WA), Bald Hill (WA), Grota do Cirilo (Brazil), Whabouchi (Quebec), Arcadia (Zimbabwe).
+- [ ] **More spodumene studies.** Goulamina (Mali), Mt Holland (WA), Bald Hill (WA), Grota do Cirilo (Brazil), Whabouchi (Quebec), Arcadia (Zimbabwe), Manono (DR Congo), Barroso (Portugal).
   - Capture: the same fields as the files in `data/research-notes/`, each with its page.
   - Defends: the thin medians (underground mining and flotation processing rest on 2 studies each, ocean freight on 2, the existing-plant ratio on 1).
 - [ ] **Capex outcomes against studies.** Final capex against feasibility capex for recent builds (Kathleen Valley, Mt Holland, Goulamina, Finniss Stage 1, and Altura and Pilbara's Pilgangoora mines, whose 2016 studies are filed).
@@ -68,6 +68,10 @@ Send me the filled rows or the PDFs and I'll load them, flag them, and add check
   - Defends: the Fiscal dial's state-action rule and the zero defaults for withholding tax and duty.
 - [ ] **Market values and deal prices of lithium developers against their study NPVs.**
   - Defends: calibrating the risk settings against what buyers actually pay.
+- [ ] **Share prices of the listed developers, all from one day, each quarter.** One CSV: ticker, exchange, company, date, close, currency, shares on issue, that count's date and source, and where the price came from.
+  - Which: the 18 trading peers on the workbook's *Comparables* sheet, and Savannah, Frontier Lithium, Rox, Toubani and Mayfair, which have no row yet. With each, its latest resource statement, study results and quarterly report.
+  - How: one trading day's closing prices from a public quote page, share counts from the latest exchange filing, and a blank rather than an estimate.
+  - Defends: the trading multiples, whose share prices come from web searches on different days.
 - [ ] **Infrastructure capex per kilometre** (access roads, power lines, rail spurs) from studies or public works data.
   - Defends: a typical value for "roads, rail or port you must build".
 
