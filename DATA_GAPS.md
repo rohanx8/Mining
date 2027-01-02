@@ -1,6 +1,6 @@
 # Data gaps
 
-These are the gaps hit while building the app, with why each matters and where to look. Tongon and Tropicana are no longer on the page; they stay in the engine as test cases, so their gaps matter only for those checks. Loulo-Gounkoto, which never had enough public data for an NPV, has been removed.
+These are the gaps hit while building the app, with why each matters and where to look. Tongon isn't a project on the page: it's the test case the built-in checks run, so its gaps matter only there. Two other gold mines have been removed: Loulo-Gounkoto, which never had enough public data for an NPV, and Tropicana, the second test case.
 
 ## Deal price and market data
 
@@ -114,24 +114,6 @@ These are the gaps hit while building the app, with why each matters and where t
 | Opening tax base, closure cost, sustaining capex, corporate G&A, exploration | US$150M, US$40M, US$7.50/t, US$15/oz, US$25/oz (spreadsheet assumptions) | EITI Côte d'Ivoire payment data; Tongon closure plan; Barrick Tongon sustaining capex history |
 | Infrastructure and community evidence | Infrastructure default Low, Community default Medium, both without public evidence | Site visit; grid reliability data; local press; ESIA |
 | Reserves beyond 2029 | Drives the Resource dial and the +1 year case | Updated reserve statement under Atlantic Group |
-
-## Tropicana (Western Australia)
-
-These come from the data pack's own Data gaps sheet, plus gaps the model hit.
-
-| Gap | Effect in the app | Where to look |
-|---|---|---|
-| Site unit costs (mining A$/t moved, processing A$/t milled, G&A) | Site cost is back-solved from guided AISC (US$60.40/t) and split in Tongon's proportions | AngloGold 20-F or annual report cost tables; Regis annual report segment note |
-| Life-of-mine plan beyond reserves | Reserve life is 4.2 years; the extension stepper is a flagged resource-conversion case | AngloGold Mineral Resource and Ore Reserve Report 2025 |
-| Closure provision amount | US$100M assumed | Regis annual report rehabilitation provision (30% share) |
-| Tax base of Tropicana assets | US$500M assumed | Regis annual report (30% share of PP&E) |
-| Tailings facility design and capacity; water source and permits | Community and Infrastructure dial evidence only | WA DEMIRS approvals; Global Tailings Portal; AngloGold sustainability report |
-| Havana Underground capex at 100% | Growth capex taken as FY27 guidance midpoint ÷ 30% (about US$47M) | Regis 9 Sep 2024 release (full table) |
-| Tropicana 2025 AISC in US$ (AngloGold basis) | No cross-check on the A$ calibration; 2024 was US$1,297/oz | AngloGold 2025 Form 20-F |
-| FX | 0.70 US$/A$ assumed (Regis uses 0.72; the reserve price implies 0.66) | House view |
-| Cost by ore source | Average cost per tonne milled overstates costs in stockpile-only years (no mining cost there). This matters little within reserves but more for the extension case. | Unit costs by source from the operator |
-
-Closed: Australia's row in Damodaran's January 2026 table is confirmed at 0% (Moody's Aaa; `data/country_risk_2026.json`).
 
 ## Model-wide
 

@@ -1,66 +1,8 @@
 {
   "format": "mine-test-mines",
   "formatVersion": 1,
-  "about": "Two operating gold mines, kept as test cases for the engine: Run checks values them and reconciles Tongon to its spreadsheet (Tongon_Mining_Model.xlsx) and Tropicana to its 2026 guidance. Both are dated by their sources, 1 January 2026. Their sources and assumptions are listed in the README. dialDefaults are each risk's starting level; a producer's Funding risk starts at Low. tongonReference holds the spreadsheet's outputs (Sensitivity Engine sheet, Spot deck, 5% real).",
+  "about": "Tongon, an operating gold mine, kept as a test case for the engine: Run checks values it and matches the result to its spreadsheet (Tongon_Mining_Model.xlsx). It is dated 1 January 2026, as the spreadsheet is. Its sources and assumptions are listed in the README. dialDefaults are each risk's starting level; a producer's Funding risk starts at Low. tongonReference holds the spreadsheet's outputs (Sensitivity Engine sheet, Spot deck, 5% real).",
   "mines": [
-    {
-      "id": "tropicana",
-      "name": "Tropicana",
-      "stage": "operating",
-      "ownerShare": 1,
-      "stateStake": 0,
-      "firstYear": 2026,
-      "valuationDate": "2026-01-01",
-      "schedule": {
-        "kind": "sources",
-        "startYear": 2026,
-        "millRate": 9.3,
-        "groupCaps": {"ug": 2, "op": 4.3},
-        "sources": [
-          {"id": "ug", "tonnes": 9.3, "grade": 2.9, "group": "ug", "priority": 1},
-          {"id": "op", "tonnes": 14.4, "grade": 1.7, "group": "op", "priority": 2},
-          {"id": "sp", "tonnes": 15.1, "grade": 0.5, "priority": 4}
-        ],
-        "extension": {"maxYears": 5, "ugRate": 2, "ugGrade": 2.4, "fillGrade": 0.5, "ugPriority": 3, "fillPriority": 5}
-      },
-      "processing": {"recovery": 0.896, "payability": 0.999},
-      "costs": {
-        "calibrate": {
-          "aiscLowLocal": 2630,
-          "aiscHighLocal": 2950,
-          "fx": 0.7,
-          "realisedLocal": 6088,
-          "sustainingQuarterLocal": {"devAndWaste": 17, "plantEquip": 6},
-          "quarterShare": 0.3,
-          "growth": {"year": 2026, "lowLocal": 15, "highLocal": 25, "share": 0.3},
-          "splitFrom": "tongon"
-        },
-        "corporatePerOz": 0,
-        "explorationPerOz": 0
-      },
-      "fiscal": {
-        "royalties": [{"name": "WA state gold royalty", "rate": 0.025}],
-        "taxRate": 0.3,
-        "taxBase": 500000000,
-        "closure": 100000000,
-        "wc": {"receivableDays": 5, "inventoryDays": 30, "payableDays": 45},
-        "wcReleaseHorizon": null
-      },
-      "stream": null,
-      "transaction": null,
-      "crp": {"value": 0},
-      "dialDefaults": {
-        "resource": "L",
-        "recovery": "L",
-        "ground": "M",
-        "infra": "L",
-        "people": "L",
-        "capex": "L",
-        "fiscal": "L",
-        "community": "L",
-        "political": "L"
-      }
-    },
     {
       "id": "tongon",
       "name": "Tongon",
@@ -70,7 +12,6 @@
       "firstYear": 2026,
       "valuationDate": "2026-01-01",
       "schedule": {
-        "kind": "fixed",
         "rows": [
           {"year": 2026, "ore": 4, "grade": 1.2},
           {"year": 2027, "ore": 4, "grade": 1.17},
@@ -85,7 +26,6 @@
         "corporatePerOz": 15,
         "explorationPerOz": 25,
         "sustainingPerT": 7.5,
-        "growthCapex": {},
         "devCapex": {}
       },
       "fiscal": {

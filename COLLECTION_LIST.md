@@ -73,11 +73,11 @@ Send me the filled rows or the PDFs and I'll load them, flag them, and add check
 
 ---
 
-## Priority 1: Gold test cases
+## Priority 1: The gold test case
 
-Tongon and Tropicana now serve only as test cases for the engine (Loulo-Gounkoto has been removed), so these matter less than the lithium items above.
+Tongon now serves only as the test case for the engine (Loulo-Gounkoto and Tropicana have been removed), so these matter less than the lithium items above.
 
-### A. Tongon (Côte d'Ivoire): replace the spreadsheet's own assumptions
+### Tongon (Côte d'Ivoire): replace the spreadsheet's own assumptions
 
 The spreadsheet says it is "best guesses from public information, not Tongon's actual mine plan". Barrick disclosed Tongon operating data every quarter until the sale, so most of the guesses can be replaced.
 
@@ -105,26 +105,6 @@ The spreadsheet says it is "best guesses from public information, not Tongon's a
 - [ ] **Tongon closure plan or ESIA; Atlantic Group's operator team and mining contractor.**
   - Where: ANDE (Côte d'Ivoire environment agency) notices, Atlantic Group releases, local press.
   - Defends: US$40M closure, the People dial (Medium because the owner hasn't run a mine), and the Community and Infrastructure dials, which have no public evidence yet.
-
-### B. Tropicana (Western Australia): replace back-solved costs
-
-- [ ] **AngloGold Ashanti 2025 Form 20-F, Tropicana section.**
-  - Where: reports.anglogoldashanti.com/25/download/AGA-20F25.pdf.
-  - Collect: per-mine AISC and total cash cost in US$, tonnes, recovery, and capex by type.
-  - Defends: a direct cross-check on the A$ AISC calibration and the 0.70 FX assumption.
-- [ ] **AngloGold Mineral Resource and Ore Reserve Report 2025.**
-  - Collect: life-of-mine plan beyond reserves, underground conversion history, and unit costs if given.
-  - Defends: the life-extension stepper, which is today a flagged resource-conversion case.
-- [ ] **Regis FY26 annual report (to 30 Jun 2026), Tropicana segment and notes.**
-  - Collect: the rehabilitation provision (30% share), PP&E (30%), D&A and segment costs.
-  - Defends: the US$100M closure and US$500M tax base assumptions.
-- [ ] **Havana Underground release (9 Sep 2024), full table.**
-  - Collect: capex at 100%.
-  - Defends: growth capex (now the FY27 guidance midpoint ÷ 30%).
-- [ ] **Tailings and water.**
-  - Where: Global Tailings Portal (tailing.grida.no), WA DEMIRS approvals, DWER water licences.
-  - Collect: TSF capacity and consequence class, and water source and licence limits.
-  - Defends: the Infrastructure and Community dial evidence.
 
 ---
 
@@ -213,8 +193,7 @@ Every dial level is a starting assumption today. Base rates from comparable mine
 
 ## Fastest wins
 
-If you only have an afternoon, these three remove the most flagged assumptions:
+If you only have an afternoon, this removes the most flagged assumptions:
 
 1. Barrick Tongon quarterly Mine Stats for 2019–2025, which replace Tongon's throughput, grade and recovery guesses.
 2. ~~Damodaran's January 2026 archived file~~ (received; Côte d'Ivoire is 3.895%, Ba2).
-3. AngloGold's 2025 Form 20-F, Tropicana section, which cross-checks the Tropicana cost calibration.

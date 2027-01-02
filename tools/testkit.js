@@ -14,7 +14,7 @@ const group = (fn) => groups.push(fn);
 const tempDir = (name = 'test') => { const d = fs.mkdtempSync(path.join(os.tmpdir(), `mvt-${name}-`)); temps.push(d); return d; };
 // A folder's address: the repository's own unless another is given.
 async function site(dir = ROOT) { if (!servers.has(dir)) servers.set(dir, serve(dir)); return (await servers.get(dir)).url; }
-// A copy of the page with its workbook, studies and test mines, changed by `edit`.
+// A copy of the page with its workbook, studies and test mine, changed by `edit`.
 async function damaged(edit) {
   const dir = tempDir('site'); fs.copyFileSync(path.join(ROOT, 'index.html'), path.join(dir, 'index.html'));
   for (const sub of ['reference', 'studies', 'checks']) fs.cpSync(path.join(ROOT, sub), path.join(dir, sub), { recursive: true });
