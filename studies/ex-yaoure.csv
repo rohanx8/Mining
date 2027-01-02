@@ -23,26 +23,27 @@ What its risks start from,Test work,Bench scale only,,,,not known: the risk star
 What its risks start from,Power,Grid,,,,not known: the risk starts at Medium,"Grid, Gas, Diesel or Fuel oil and solar hybrid",power,As at the study. It sets where the Infrastructure risk starts.
 What its risks start from,Permits,Not yet applied for,,,,not known: the risk starts at Medium,"Granted, In progress or Not yet applied for",permits,As at the study. It sets where the Community and environment risk starts.
 What its risks start from,Operating team,Has built and run a similar mine,,,,not known: the risk starts at Medium,"Has built and run a similar mine, Has built another kind of mine or Has not built a mine",operator,As at the study. It sets where the People and operator risk starts.
-Deposit,Measured tonnes,0,Mt,,,none,a number of 0 or more,mea.mt,
-Deposit,Measured grade,0,g/t Au,,,none,a number of 0 or more,mea.g,
-Deposit,Indicated tonnes,43.1,Mt,,,none,a number of 0 or more,ind.mt,
-Deposit,Indicated grade,1.39,g/t Au,,,none,a number of 0 or more,ind.g,
-Deposit,Inferred tonnes,46,Mt,,,none,a number of 0 or more,inf.mt,
-Deposit,Inferred grade,1,g/t Au,,,none,a number of 0 or more,inf.g,
-Deposit,Count Inferred resource,Yes,,,,No,Yes or No,includeInferred,"Studies often do (Ewoyaa 6% of the plan, Manna 18%). It raises the resource risk."
-Deposit,Mining method,Open pit,,,,Open pit,"Open pit, Underground or Open pit + underground",method,
-Deposit,Underground share,,%,,,30,a number from 0 to 100,ugShare,Share of ore mined underground. Blank: 30%. Blank cells in a year-by-year plan use it.
-Deposit,Strip ratio,4.99,x,p273,,the typical value,a number of 0 or more,strip,Tonnes of waste mined per tonne of open-pit ore. Blank cells in a year-by-year plan use it.
+The basics,Country or state,Côte d’Ivoire,,,,needed,"a country or tax preset, by the name the page gives it",juris,"Sets royalty, tax and the country risk premium."
+The basics,Measured tonnes,0,Mt,,,none,a number of 0 or more,mea.mt,
+The basics,Measured grade,0,g/t Au,,,none,a number of 0 or more,mea.g,
+The basics,Indicated tonnes,43.1,Mt,,,none,a number of 0 or more,ind.mt,
+The basics,Indicated grade,1.39,g/t Au,,,none,a number of 0 or more,ind.g,
+The basics,Inferred tonnes,46,Mt,,,none,a number of 0 or more,inf.mt,
+The basics,Inferred grade,1,g/t Au,,,none,a number of 0 or more,inf.g,
+The basics,Count Inferred resource,Yes,,,,No,Yes or No,includeInferred,"Studies often do (Ewoyaa 6% of the plan, Manna 18%). It raises the resource risk."
+Mine plan,Mining method,Open pit,,,,Open pit,"Open pit, Underground or Open pit + underground",method,
+Mine plan,Underground share,,%,,,30,a number from 0 to 100,ugShare,Share of ore mined underground. Blank: 30%. Blank cells in a year-by-year plan use it.
 Mine plan,Plan tonnes,26.76,Mt,"p26, 274",,the year-by-year plan’s: needed if there is none,a number of 0 or more,planMt,"From a study, if there is one. Blank: worked out from the resource."
-Mine plan,Plan grade,1.76,g/t Au,"p26, 274",,the year-by-year plan’s: needed if there is none,a number of 0 or more,planGrade,
-Mine plan,Inferred share of plan,0,%,,,from the resource,a number from 0 to 100,inferredShare,
+Mine plan,Plan grade,1.76,g/t Au,"p26, 274",,the year-by-year plan’s: needed if there is none,a number of 0 or more,planGrade,"The grade of the ore sent to the plant. Blank: the resource’s, less dilution. Blank cells in a year-by-year plan use it."
 Mine plan,Share of resource mined,,%,,,the typical value,a number from 0 to 100,planShare,
 Mine plan,Dilution,,%,,,the typical value,a number from 0 to 100,dilution,"Waste mined with the ore, at zero grade."
-Mine plan,Early grade,2.27,g/t Au,,,one grade for the whole life,a number of 0 or more,earlyGrade,"Many mines start on higher-grade ore. The first years run at this grade and the later years at the grade that keeps the plan’s metal, so the total is unchanged. Blank: one grade for the whole life."
-Mine plan,Years at early grade,5,yrs,,,0,a number of 0 or more,earlyYears,"Production years at the early grade, counted from first production."
+Mine plan,Inferred share of plan,0,%,,,from the resource,a number from 0 to 100,inferredShare,
 Mine plan,Ore per year,3.3,Mtpa,"p26, 269",,"the year-by-year plan’s; without one, Taylor’s rule for its tonnes",a number of 0 or more,rate,"Blank: Taylor’s rule (1977), which sets mine life from deposit size: life ≈ 0.2 × tonnes^0.25."
+Mine plan,Strip ratio,4.99,x,p273,,the typical value,a number of 0 or more,strip,Tonnes of waste mined per tonne of open-pit ore. Blank cells in a year-by-year plan use it.
 Mine plan,Open-pit cost,3.28,US$/t moved,"p269, 273",,the typical value,a number of 0 or more,miningOp,Per tonne of ore and waste moved.
 Mine plan,Underground cost,,US$/t ore,,,the typical value,a number of 0 or more,miningUg,
+Mine plan,Early grade,2.27,g/t Au,,,one grade for the whole life,a number of 0 or more,earlyGrade,"Many mines start on higher-grade ore. The first years run at this grade and the later years at the grade that keeps the plan’s metal, so the total is unchanged. Blank: one grade for the whole life."
+Mine plan,Years at early grade,5,yrs,,,0,a number of 0 or more,earlyYears,"Production years at the early grade, counted from first production."
 Processing,Process route,Mill and CIL,,,,Mill and CIL,"Mill and CIL, Mill, gravity and flotation or Heap leach",route,"For lithium, whole-ore flotation has no benchmarks of its own here: its typical recovery and processing cost are those of the DMS + flotation plants, so enter the study’s figures."
 Processing,Recovery,90.1,%,p273,,the typical value,a number from 0 to 100,recovery,Share of the metal in the ore that ends up in the product sold. Blank cells in a year-by-year plan use it.
 Processing,Payability,99.95,%,p272,,the typical value,a number from 0 to 100,payability,Share of the metal the buyer or refiner pays for.
@@ -52,7 +53,16 @@ Processing,By-product credit,0,US$/oz,,,0,a number of 0 or more,byproduct,"Credi
 Haulage and sales,"Refining, transport and selling",2.24,US$/oz,"p270, 272",,the typical value,a number of 0 or more,refining,"Every cost of selling the gold, per ounce: refining, transport and insurance of the doré, and any marketing or other selling costs."
 Haulage and sales,Other costs,,US$/oz,,,0,a number of 0 or more,otherPerT,"Carbon costs, marketing fees and the like, per unit sold. For gold, put them in the selling cost above."
 Haulage and sales,Infrastructure capex,,US$M,,,0,a number of 0 or more,infraCapex,"Roads, rail or port you must build. Added to capex. With capex by year, put it in that year’s development."
-Fiscal,Country or state,Côte d’Ivoire,,,,needed,"a country or tax preset, by the name the page gives it",juris,"Sets royalty, tax and the country risk premium."
+Capital,Initial capex,262.7,US$M,p268,,"needed, here or in Capex by year",a number of 0 or more,capex,
+Capital,Years to construction,0,yrs,,,1,a whole number from 0 to 30,decisionYears,"Whole years from the valuation date until construction starts. To start within a year, enter capex by year and set the first production in quarters."
+Capital,Build time,18 months,,p272,,2 years,"1 year, 18 months, 2 years, 30 months, 3 years or 4 years",buildYears,
+Capital,Ramp-up,As in the year-by-year plan,,,,As in the year-by-year plan,"As in the year-by-year plan or Slow: 50%, 75%, then full; or each year’s share of the full rate, such as 50%; 75%",ramp,
+Capital,Sustaining capex,25.36,US$/oz,"p272, 274",,the typical value,a number of 0 or more,sustaining,
+Capital,Closure,0,US$M,p272,,the typical value,a number of 0 or more,closure,
+"Working capital, fixed costs and pauses",Receivables,,days,,,0 in the study’s own value; your project takes 30,a number from 0 to 365,wcDays,Days of revenue until buyers pay. Blank: 30. Use 0 for none.
+"Working capital, fixed costs and pauses",Inventory,,days,,,"0 when receivables are 0, else 30",a number from 0 to 365,invDays,"Days of site costs held as stores and product on hand. Blank: 30, or 0 when receivables are 0."
+"Working capital, fixed costs and pauses",Payables,,days,,,"0 when receivables are 0, else 45",a number from 0 to 365,payDays,"Days of site costs until the mine pays its suppliers. Blank: 45, or 0 when receivables are 0."
+Price and rate,Ownership,100,%,,,100,a number from 0 to 100,ownership,
 Fiscal,Royalty,3.5,%,"p271, 272",blank,the country’s terms,a number from 0 to 100,royalty,Total rate. Blank: the preset for the country or state.
 Fiscal,Royalty on,,,,,Gross revenue,Gross revenue or FOB value,royaltyBase,
 Fiscal,What the royalty is made of,"State royalty at the study’s US$1,250/oz (3.5%)",,,,not given,"words, up to 200 characters",royaltyName,"In a few words, such as WA 5% on lithium concentrate + native title 1%."
@@ -63,16 +73,6 @@ Fiscal,Opening tax losses,,US$M,,,0,a number of 0 or more,openingLosses,"Past lo
 Fiscal,Capital deducted for tax,,,,,As the ore is mined,As the ore is mined or As soon as profits allow,taxWriteOff,"When capital is taken off taxable profit: the initial and sustaining capex and any opening tax base. As the ore is mined (blank): each year takes the share of the capital left that its ore is of the ore left. As soon as profits allow: no tax on profit until the capital is written off, as where a new mine can deduct its build at once. Either way the same capital is deducted. With one tax rate the faster choice pays the same tax later, so it is worth more. It can be worth less in a tax holiday, when the deductions run on, and where the rate rises with the profit margin (Botswana, Chile, Peru and Quebec), as later years are then taxed at more."
 Free carry and withholding tax,State free carry,0,%,,blank,the country’s terms,a number from 0 to 100,freeCarry,Share the state holds without paying for it. Blank: the preset for the country or state.
 Free carry and withholding tax,Dividend withholding tax,,%,,,0,a number from 0 to 100,wht,For a foreign owner; depends on tax treaties.
-Capital,Initial capex,262.7,US$M,p268,,"needed, here or in Capex by year",a number of 0 or more,capex,
-Capital,Sustaining capex,25.36,US$/oz,"p272, 274",,the typical value,a number of 0 or more,sustaining,
-Capital,Closure,0,US$M,p272,,the typical value,a number of 0 or more,closure,
-Capital,Receivables,,days,,,0 in the study’s own value; your project takes 30,a number from 0 to 365,wcDays,Days of revenue until buyers pay. Blank: 30. Use 0 for none.
-Capital,Inventory,,days,,,"0 when receivables are 0, else 30",a number from 0 to 365,invDays,"Days of site costs held as stores and product on hand. Blank: 30, or 0 when receivables are 0."
-Capital,Payables,,days,,,"0 when receivables are 0, else 45",a number from 0 to 365,payDays,"Days of site costs until the mine pays its suppliers. Blank: 45, or 0 when receivables are 0."
-Capital,Years to construction,0,yrs,,,1,a whole number from 0 to 30,decisionYears,"Whole years from the valuation date until construction starts. To start within a year, enter capex by year and set the first production in quarters."
-Capital,Build time,18 months,,p272,,2 years,"1 year, 18 months, 2 years, 30 months, 3 years or 4 years",buildYears,
-Capital,Ramp-up,As in the year-by-year plan,,,,As in the year-by-year plan,"As in the year-by-year plan or Slow: 50%, 75%, then full; or each year’s share of the full rate, such as 50%; 75%",ramp,
-Price and rate,Ownership,100,%,,,100,a number from 0 to 100,ownership,
 Company and deal,Currency,,,,,US$,"US$, A$, C$ or £ sterling",dealCcy,"For the share price, cash, debt and other assets below."
 Company and deal,Share price,,per share,,,none,a number of 0 or more,sharePrice,"With shares outstanding, gives market cap, price ÷ NAV and value a share."
 Company and deal,Shares outstanding,,M,,,none,a number of 0 or more,sharesM,Fully diluted: add options and convertibles that are in the money.
@@ -128,4 +128,4 @@ Receivables,"The report gives no working-capital days, so there are none."
 NPV,"The report’s yearly cash flows (p273) give its NPV only if the first construction period is not discounted. The calculator discounts every year from its end, which takes 5% off, more than the whole gap."
 Year-by-year plan,"Years 1-9: ore milled, head grade and recovery, and the waste mined in the year per tonne milled (Table 22-2, p273). Mining ends in Year 6; the last three years mill low-grade ore from stockpiles."
 First production since,"First gold was poured on 17 December 2020 (Perseus Mining, 18 December 2020, p1-2: https://perseusmining.com/wp-content/uploads/2020/12/02323997.pdf)."
-Research extract,"data/studies/G09.csv, with the page and words each figure was taken from."
+Research extract,"data/research-notes/G09.csv, with the page and words each figure was taken from."

@@ -1,5 +1,5 @@
 """Compile gold and copper typical values. Two kinds of source:
-- the five uploaded study reports, extracted page by page into data/studies/G02.csv, G03.csv, G07.csv, C07.csv and C03.csv:
+- the five uploaded study reports, extracted page by page into data/research-notes/G02.csv, G03.csv, G07.csv, C07.csv and C03.csv:
   each point gives the report's own page;
 - the November 2026 web-search research in data/research (gold_studies.json, copper_studies.json, unit_costs.json):
   points without a page, taken from the company's announcement as search returned it (page not checked).

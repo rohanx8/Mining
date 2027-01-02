@@ -249,8 +249,15 @@ table.c-cases tr.strong > * { font-weight: 750; }
 .c-back-b .c-next-a { grid-column: 1; }
 
 /* ---------- Key assumptions: the inputs that move value, where each comes from, and what you changed ---------- */
-.c-inputs > .c-keys, .c-inputs > .c-tools { grid-column: 1 / -1; }
-details.c-keys > summary h2 { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.c-inputs > :is(.c-wide, .c-all) { grid-column: 1 / -1; }
+.c-wide > summary h2, .c-all h2 { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.c-step { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: var(--ok-bg); color: var(--brand-ink); font-size: 13px; font-variant-numeric: tabular-nums; }   /* a project of your own: what to do first, next and last */
+.c-all { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 8px 2px -2px; }
+.c-all h2 { font-size: 15px; font-weight: 750; }
+.c-basics > summary { align-items: center; }
+.c-basics-n { padding-bottom: 8px; }
+.c-two { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 36px; align-items: start; }
+@media (min-width: 900px) { .c-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .c-two .c-f:not(.wide) { grid-template-columns: minmax(0, 1fr) minmax(200px, 290px); } }
 details.c-keys > summary.c-sum-x { grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; padding-block: 6px; }   /* title, summary, export, chevron */
 .c-keys .c-sec-b { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 @media (max-width: 560px) {   /* a phone: the line naming the inputs goes under the title */
@@ -262,10 +269,10 @@ details.c-keys > summary.c-sum-x { grid-template-columns: auto minmax(0, 1fr) au
 table.c-ka th, table.c-ka td { padding: 3px 8px; vertical-align: middle; }
 table.c-ka tr > :first-child { padding-left: 0; white-space: normal; min-width: 8.5rem; font-size: 13.5px; font-weight: 600; }
 table.c-ka tr > :last-child { padding-right: 0; }
-table.c-ka thead th { padding-top: 0; font-size: 11.5px; }
+table.c-ka thead tr > :is(th, :first-child) { padding-top: 0; font-size: 11.5px; }
 table.c-ka td.c-ka-v { width: 1%; text-align: left; }
 table.c-ka th.n { text-align: right; }
-table.c-ka .c-in { grid-template-columns: 100px minmax(56px, auto); gap: 6px; }
+table.c-ka .c-in { grid-template-columns: 100px max-content; gap: 6px; }
 table.c-ka .c-in input { min-height: 30px; padding: 2px 8px; }
 table.c-ka td.c-ka-s { text-align: left; white-space: normal; min-width: 10rem; line-height: 1.5; }
 .c-ka-was { font-size: 12px; color: var(--muted); white-space: nowrap; }
@@ -273,15 +280,12 @@ table.c-ka td.c-ka-s { text-align: left; white-space: normal; min-width: 10rem; 
 .c-ka-from { font-size: 12.5px; color: var(--muted); }
 .c-ka-note { display: block; font-size: 12px; line-height: 1.35; color: var(--asm-ink); }
 .pill.c-you { background: var(--accent-soft); color: var(--ink); }
-.c-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 28px; align-items: start; padding: 12px 14px; }   /* over the folds: find an input, the changes from the study, the run’s file */
-.c-tools-st { display: grid; gap: 8px; min-width: 0; align-content: start; }
-@media (min-width: 980px) {   /* a laptop: the three side by side, each led by its control */
-  .c-tools { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr) minmax(250px, 310px); }
-  .c-tools .c-file { display: flex; flex-direction: column; border-top: 0; padding-top: 0; }
-  .c-tools .c-file-a { order: -1; margin: 0 0 6px; }
-}
-.c-find { display: grid; gap: 4px; }
-.c-find-l { font-size: 12.5px; font-weight: 650; color: var(--ink-2); }
+.c-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 10px 14px; }   /* over the folds: find an input, open or save a run, and the study it came from */
+.c-tools-r { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.c-find { flex: 1 1 240px; max-width: 440px; min-width: 0; }
+.c-tools-st { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-width: 0; padding-top: 10px; border-top: 1px solid var(--line); }
+.c-tools-st > .c-snap { flex: 1 1 100%; }
+.c-tools-st > details[open] { flex-basis: 100%; }
 .c-find-w { position: relative; }
 .c-find-i { width: 100%; min-height: 36px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 14px; }
 .c-find-i::placeholder { color: var(--muted); opacity: 1; }
@@ -304,9 +308,7 @@ details.c-chg > summary:focus-visible { outline: 2px solid var(--focus); outline
 .c-chg-a { margin-top: 8px; }
 .c-chg0 { font-size: 13px; }
 .c-keys-src { line-height: 1.45; }
-.c-file { border-top: 1px solid var(--line); padding-top: 10px; }
-.c-file-n { margin: 0; line-height: 1.45; }
-.c-file-a { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.c-file-a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
 
 /* ---------- Folding groups: the inputs and the cash flow ---------- */
 details.c-sec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; box-shadow: var(--lift); }
@@ -597,9 +599,10 @@ dialog.sheet::backdrop { background: rgba(10, 14, 18, .45); }
 .st-card:has(.st-pick[aria-expanded="true"]), .st-pick-on, .st-drag .st-drop { border-color: var(--brand-ink); }   /* the card and the list it opened, or where a file will land */
 .st-drag .st-drop { background: var(--ok-bg); }
 .st-groups { display: grid; gap: 16px 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: start; }
-.st-ref { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 18px; }
-.st-ref p { color: var(--ink-2); }
-.st-ref .c-file-a { margin: 0; align-items: center; }
+.st-ref { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 18px; }
+.st-ref-r { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+.st-ref-r > div { flex: 1 1 420px; min-width: 0; }
+.st-ref p { margin-top: 2px; color: var(--ink-2); }
 .st-ref .c-file-a .link-btn { margin-left: 4px; font-size: 13.5px; }
 @media (min-width: 761px) {
   .st-two { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); }
@@ -737,11 +740,11 @@ pre.log { font-family: var(--font-num); font-size: 12px; background: var(--surfa
   table.c-ka tr > :nth-child(2) { grid-row: 2; grid-column: 1; width: auto; }
   table.c-ka tr > :nth-child(4) { grid-row: 2; grid-column: 2; }
   table.c-ka tr > :nth-child(5) { grid-row: 2; grid-column: 3; }
-  table.c-ka td[data-l]::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+  table.c-ka td[data-l]:not(:empty)::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
   table.c-ka td[data-hi] .u { display: none; }
   table.c-ka td.c-ka-v { min-width: 0; }
   table.c-ka .c-in { grid-template-columns: 84px minmax(0, 1fr); }
-  table.c-ka .c-in .u { overflow-wrap: anywhere; }
+  table.c-ka .c-in .u { white-space: normal; }
   table.c-ka tr:has(.c-ka-was, .c-ka-note) > :nth-child(3) { grid-row: 3; grid-column: 1 / -1; text-align: left; }   /* a changed figure: its source on a line of its own */
 }
 @media (max-width: 400px) { .c-sec-s { white-space: normal; } }
@@ -2381,6 +2384,8 @@ function liAssumptions() {
   ];
 }
 
+// A resource line counted with tonnes and no grade, which would value its ore at nothing.
+const gradeGap = (d) => ['mea', 'ind', 'inf'].find((k) => d[k] && d[k].mt > 0 && !(d[k].g > 0) && (k !== 'inf' || d.includeInferred));
 // Everything the model needs, derived from the inputs. Pure: inputs in, numbers out.
 // wi holds the what-if moves (percent or points), all zero for your inputs as entered, and wi.scale multiplies single
 // inputs for the sensitivity of each input. A blank input takes the typical value from the studies before it is scaled.
@@ -2401,6 +2406,7 @@ function depositDerived(d, wi = {}) {
   // A year-by-year plan, if you entered or loaded one, sets the tonnes, grades and rate; its blank cells take the inputs below.
   const S = schedOf(d); const hasS = S.length > 0; const blankIn = (k) => hasS && S.some((r) => r[k] == null);
   const share = (d.planShare != null ? d.planShare : needIf(!hasS && d.planMt == null, 'plan_share_of_resource', 'share of resource mined')) / 100;
+  if (gradeGap(d) && d.planGrade == null && (!hasS || blankIn('grade'))) missing.push('the resource’s grade');
   const dil = (d.dilution != null ? d.dilution : needIf(hasS ? blankIn('grade') && d.planGrade == null : d.planMt == null || d.planGrade == null, 'dilution_pct', 'dilution')) / 100;
   const gradeF = (1 + (wi.grade || 0) / 100) * sc('grade');
   const flatGrade = d.planGrade != null ? d.planGrade : resGrade / (1 + dil);   // the plan grade, and the grade of a blank cell in a year-by-year plan
@@ -2743,7 +2749,7 @@ function depositAsset(d, id, opts = {}) {
    reasons, listed under the studies on the start screen, and is never valued; it is not patched. A study file you open from your own
    computer is checked the same way and kept for the visit. */
 const STUDY_DIR = 'studies/'; const STUDY_INDEX = 'index.csv';
-const STUDY_DB = { status: 'loading', version: null, updated: null, listed: 0, rejected: [], error: null };
+const STUDY_DB = { status: 'loading', version: null, updated: null, listed: 0, rejected: [], error: null, lost: false };   // lost: the list, or a study in rejected, did not arrive, and may if it is asked for again
 const EXAMPLES = [];   // the studies that passed: the database's in its order, then the ones you opened
 const BLANK_PRESETS = [['blank', 'New lithium project'], ['blank-gold', 'New gold project'], ['blank-copper', 'New copper project']];
 const PRESETS = [...BLANK_PRESETS];   // [id, name] for each study, then the new projects
@@ -2808,14 +2814,29 @@ function sha256Js(bytes) {
 }
 // Why a file could not be read, in words for the page.
 const loadReason = (e) => (location.protocol === 'file:' ? 'the page was opened as a file, and a browser will not let a file read the files beside it' : e && e.name === 'AbortError' ? 'it took too long to arrive' : /fetch|network|load/i.test(String(e && e.message)) ? 'it could not be reached' : String((e && e.message) || e));
-async function fetchBytes(url, ms = 8000, max = 2e6) {
-  const ac = typeof AbortController === 'function' ? new AbortController() : null; const t = ac ? setTimeout(() => ac.abort(), ms) : 0;
+// Whether a request that failed may work when it is made again: the line dropped, the server was busy, or nothing came. Not when there is no such file.
+const canPass = (e) => location.protocol !== 'file:' && !!e && (e.status ? [408, 425, 429].includes(e.status) || e.status >= 500 : e.name === 'AbortError' || e instanceof TypeError);
+// One request for a file beside the page, given up once nothing has come for ms: a slow line that still brings something is waited for.
+async function fetchOnce(url, ms, max) {
+  const ac = typeof AbortController === 'function' ? new AbortController() : null; let t = 0; const wait = () => { clearTimeout(t); if (ac) t = setTimeout(() => ac.abort(), ms); };
+  const fits = (n) => { if (n > max) throw new Error(`it is over ${+(max / 1e6).toFixed(0)} MB`); };
+  wait();
   try {
     const r = await fetch(url, { cache: 'no-cache', signal: ac ? ac.signal : undefined });
-    if (!r.ok) throw new Error(r.status === 404 ? 'it was not found (404)' : `the server answered ${r.status}`);
-    const b = await r.arrayBuffer(); if (b.byteLength > max) throw new Error(`it is over ${+(max / 1e6).toFixed(0)} MB`);
-    return b;
-  } finally { clearTimeout(t); }
+    if (!r.ok) throw Object.assign(new Error(r.status === 404 ? 'it was not found (404)' : `the server answered ${r.status}`), { status: r.status });
+    if (!r.body || !r.body.getReader) { const b = await r.arrayBuffer(); fits(b.byteLength); return b; }
+    const rd = r.body.getReader(); const parts = []; let n = 0;
+    for (;;) { const q = await rd.read(); if (q.done) break; wait(); n += q.value.length; fits(n); parts.push(q.value); }
+    const b = new Uint8Array(n); let at = 0; for (const p of parts) { b.set(p, at); at += p.length; }
+    return b.buffer;
+  } catch (e) { if (ac) ac.abort(); throw e; } finally { clearTimeout(t); }
+}
+// The same, asked for up to three times when it fails in a way that can pass, or twice when nothing came at all: after 5 s of silence, then after ms.
+async function fetchBytes(url, ms = 6000, max = 2e6) {
+  for (let n = 1; ; n++) {
+    try { return await fetchOnce(url, n > 1 ? ms : Math.min(ms, 5000), max); } catch (e) { if (!canPass(e) || n >= (e.name === 'AbortError' ? 2 : 3)) throw e; }
+    await new Promise((go) => setTimeout(go, 300 * n + Math.random() * 300));   // a short wait, not the same one for every file
+  }
 }
 // A text file's words: UTF-8, or the UTF-16 and Windows-1252 that Excel also saves.
 function fileText(b) {
@@ -2826,27 +2847,48 @@ const fetchCSV = async (name) => fileText(new Uint8Array(await fetchBytes(`${STU
 // One file of the index, as cells. They are checked with the others' (recheckStudies).
 async function readStudyFile(e) {
   if (e.bad) return e;
-  try { const t = csvTable(await fetchCSV(e.file)); return t.why ? { ...e, bad: [t.why] } : { ...e, book: t.book }; } catch (x) { return { ...e, bad: [loadReason(x)] }; }
+  try { const t = csvTable(await fetchCSV(e.file)); return t.why ? { ...e, bad: [t.why] } : { ...e, book: t.book }; } catch (x) { return { ...e, bad: [loadReason(x)], lost: canPass(x) }; }
+}
+// The studies, six at a time: a browser asks for no more at once, and one that waits its turn there would be timed as if it were asked for.
+// Those still to come after half a minute, or after 10 s when nothing at all has, are left for Try again: a poor connection does not hold the page.
+const STUDY_LANES = 6; const STUDY_WAIT = 30000; const STUDY_NONE = 10000;
+async function readStudyFiles(list) {
+  const got = []; let next = 0; let came = 0; let lost = 0; const t0 = Date.now();
+  const lane = async () => {
+    while (next < list.length) {
+      const i = next++; const e = list[i]; const ms = Date.now() - t0; const stop = !e.bad && (ms > STUDY_WAIT || (!came && (lost >= STUDY_LANES || ms > STUDY_NONE)));   // out of time, or nothing at all is coming
+      got[i] = stop ? { ...e, bad: ['it took too long to arrive'], lost: true } : await readStudyFile(e); if (got[i].book) came++; else if (got[i].lost) lost++;
+    }
+  };
+  await Promise.all(Array.from({ length: STUDY_LANES }, lane)); return got;
 }
 async function loadStudyDb() {
-  STUDY_DB.status = 'loading';
+  Object.assign(STUDY_DB, { status: 'loading', lost: false });
   try {
-    const ix = readStudyIndex(csvBook(await fetchCSV(STUDY_INDEX))); const got = await Promise.all(ix.files.map(readStudyFile));
+    const ix = readStudyIndex(csvBook(await fetchCSV(STUDY_INDEX))); const got = await readStudyFiles(ix.files);
     Object.assign(STUDY_DB, { version: ix.version, updated: ix.updated, listed: ix.files.length, error: null, status: 'ok' });
     relist(STUDY_RAW, [...got.map((g) => ({ ...g, src: 'db' })), ...STUDY_RAW.filter((r) => r.src === 'file')]); recheckStudies();
   } catch (e) {
-    STUDY_DB.status = 'failed'; STUDY_DB.error = loadReason(e);
+    Object.assign(STUDY_DB, { status: 'failed', error: loadReason(e), lost: canPass(e) });
   }
 }
-// A study from its cells: as the page keeps it, with its fingerprint, or the reasons it is turned away.
+// Try again: only those that did not arrive are asked for, or the whole database when its list did not. A project open here finds its study once it is in.
+async function studiesAgain(b) {
+  b.disabled = true; b.textContent = 'Asking again…';
+  if (STUDY_DB.status === 'ok') { for (const g of await readStudyFiles(STUDY_RAW.filter((r) => r.lost).map(({ id, file, mark, was }) => ({ id, file, mark, was })))) STUDY_RAW[STUDY_RAW.findIndex((r) => r.src === 'db' && r.id === g.id)] = { ...g, src: 'db' }; recheckStudies(); }
+  else await loadStudyDb();
+  refreshStudy(state.dep); attachStudy(state.dep); rebaseStudy(state.dep); rebuildCustom(); renderAll(true); if (onStart()) drawStart();
+  const f = onStart() ? document.querySelector('#start [data-studies-again]') || $('#st-pick') || $('#st-title') : document.querySelector('#inputs [data-studies-again]') || $('#tab-inputs'); if (f) f.focus({ preventScroll: true });
+}
+// A study from its cells: as the page keeps it, with its fingerprint, or the reasons it is turned away, and its draft if all it lacks is figures.
 function takeStudy(r) {
-  const { o, bad } = readStudy(r.book); if (!o) return { ex: null, bad };
+  const { o, bad, draft } = readStudy(r.book); if (!o) return { ex: null, bad, draft };
   const sha = studyPrint(o); return { ex: Object.assign(studyFrom(o, r.id), { sha, was: r.was || [], src: r.src, edited: !!r.mark && r.mark !== sha }), bad };
 }
 // Every study read, row by row against the page and the workbook in use: those that pass are the ones you can load.
 function recheckStudies() {
   const got = STUDY_RAW.map((r) => (r.book ? { id: r.id, ...takeStudy(r) } : r));
-  STUDY_DB.rejected = got.filter((g) => !g.ex).map((g) => ({ id: g.id, bad: g.bad }));
+  STUDY_DB.rejected = got.filter((g) => !g.ex).map((g) => ({ id: g.id, bad: g.bad, lost: !!g.lost }));
   for (const id of STUDY_ASSETS) delete state.levels[id];   // a study's own asset starts its risks where its figures put them
   setStudies(got.filter((g) => g.ex).map((g) => g.ex));
 }
@@ -2868,8 +2910,8 @@ function studyDbText() {
   const D = STUDY_DB;
   if (D.status === 'loading') return 'Studies database: loading';
   if (D.status !== 'ok') return `Studies database not read: ${D.error}`;
-  const own = EXAMPLES.filter((x) => x.src === 'db'); const n = own.filter((x) => x.edited).length;
-  return `Studies database${D.version ? ` v${D.version}` : ''}${D.updated ? ` of ${isoText(D.updated)}` : ''}: ${nOf(own.length, 'study', 'studies')}${n ? `, ${n} edited since` : ''}${D.rejected.length ? `, ${D.rejected.length} turned away` : ''}`;
+  const own = EXAMPLES.filter((x) => x.src === 'db'); const n = own.filter((x) => x.edited).length; const late = D.rejected.filter((r) => r.lost).length;
+  return `Studies database${D.version ? ` v${D.version}` : ''}${D.updated ? ` of ${isoText(D.updated)}` : ''}: ${nOf(own.length, 'study', 'studies')}${n ? `, ${n} edited since` : ''}${late ? `, ${late} did not arrive` : ''}${D.rejected.length > late ? `, ${D.rejected.length - late} turned away` : ''}`;
 }
 
 /* ---------- The reference data: one Excel workbook, kept apart from the engine ----------
@@ -3753,7 +3795,7 @@ const state = {
   levels: Object.fromEntries(ASSETS.map((a) => [a.id, Object.fromEntries(DIALS.map((d) => [d.id, a.dialDefaults[d.id].level]))])),
   ext: Object.fromEntries(ASSETS.map((a) => [a.id, 0])),
   tableMode: 'risk',
-  open: new Set(PANEL_FOLDS.map((id) => `pn-${id}`)),   // open folds: the panels start open; the key assumptions, the input groups and the folds inside panels start shut
+  open: new Set(PANEL_FOLDS.map((id) => `pn-${id}`)),   // open folds: the panels start open; the input groups and the folds inside panels start shut, but for the first two steps of a project of your own
   whatIf: { price: 0, capex: 0, opex: 0, recovery: 0, grade: 0, delay: 0, rate: 0 },   // what-if moves on top of your inputs (your project only)
   sheet: { view: 'all', move: 10, item: 'wi:price' },   // the full-size sensitivity view
   undo: null,                             // the inputs before a study was loaded, for one step back
@@ -3938,12 +3980,14 @@ function morph(el, html) {
   const tpl = document.createElement('template'); tpl.innerHTML = html;
   morphKids(el, tpl.content);
 }
+let pressEl = null;   // the button being pressed: a redraw under the press puts a new one in its place rather than change what it does
+const doesSame = (a, b) => { const x = { ...a.dataset }; const y = { ...b.dataset }; return Object.keys({ ...x, ...y }).every((k) => x[k] === y[k]); };
 function morphKids(cur, next) {
   const want = [...next.childNodes];
   want.forEach((n, i) => {
     const c = cur.childNodes[i];
     if (!c) { cur.appendChild(n.cloneNode(true)); return; }
-    const same = c.nodeType === n.nodeType && c.nodeName === n.nodeName && (c.nodeType !== 1 || (c.id || '') === (n.id || ''));
+    const same = c.nodeType === n.nodeType && c.nodeName === n.nodeName && (c.nodeType !== 1 || (c.id || '') === (n.id || '')) && (c !== pressEl || doesSame(c, n));
     if (!same) { cur.replaceChild(n.cloneNode(true), c); return; }
     if (c.nodeType !== 1) { if (c.nodeValue !== n.nodeValue) c.nodeValue = n.nodeValue; return; }
     const keep = c.tagName === 'DETAILS' ? 'open' : null;   // a group the reader opened or closed stays that way
@@ -4045,7 +4089,7 @@ const F = {
   earlyGrade: { label: 'Early grade', unit: (d) => CP[comOf(d)].grade, type: 'num', show: (d) => !hasSchedD(d), help: 'Many mines start on higher-grade ore. The first years run at this grade and the later years at the grade that keeps the plan’s metal, so the total is unchanged. Blank: one grade for the whole life.' },
   earlyYears: { label: 'Years at early grade', unit: 'yrs', type: 'num', show: (d) => d.earlyGrade != null && !hasSchedD(d), help: 'Production years at the early grade, counted from first production.' },
   planMt: { label: 'Plan tonnes', unit: 'Mt', type: 'num', show: (d) => !hasSchedD(d), help: 'From a study, if there is one. Blank: worked out from the resource.' },
-  planGrade: { label: 'Plan grade', unit: (d) => CP[comOf(d)].grade, type: 'num', show: (d) => d.planMt != null && !hasSchedD(d) },
+  planGrade: { label: 'Plan grade', unit: (d) => CP[comOf(d)].grade, type: 'num', show: (d) => !hasSchedD(d) || schedOf(d).some((r) => r.grade == null), help: 'The grade of the ore sent to the plant. Blank: the resource’s, less dilution. Blank cells in a year-by-year plan use it.' },
   inferredShare: { label: 'Inferred share of plan', unit: '%', type: 'num', show: (d) => d.planMt != null || hasSchedD(d) },
   rate: { label: 'Ore per year', unit: 'Mtpa', type: 'num', show: (d) => !hasSchedD(d), help: 'Blank: Taylor’s rule (1977), which sets mine life from deposit size: life ≈ 0.2 × tonnes^0.25.' },
   miningOp: { label: 'Open-pit cost', unit: 'US$/t moved', type: 'num', typical: T('mining_cost_op_per_t_material'), show: (d) => d.method !== 'ug', help: 'Per tonne of ore and waste moved.' },
@@ -4062,7 +4106,7 @@ const F = {
   processing: { label: 'Processing cost', unit: 'US$/t ore', type: 'num', typical: (d) => typicalIn(comOf(d), CP[comOf(d)].procKey[routeOf(d)], d) },
   ga: { label: 'Site G&A', unit: 'US$/t ore', type: 'num', typical: T('site_ga_per_t_ore'), help: 'Use 0 if the processing cost includes it.' },
   byproduct: { label: 'By-product credit', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', help: 'Credits for other metals sold, per unit of the main product. Lithium example: tantalite at Rose, about US$66 per tonne of concentrate.' },
-  unitCostRep: { label: 'Reported unit cost', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', show: isOpD, help: 'For a mine in production: the cash cost it reports per unit sold, in today’s money and the cost currency (Costs in, under Price and rate). The site costs (mining, processing, site G&A) are scaled so the first year of the model costs this, with haulage to the point of sale as entered (lithium: FOB; gold: with refining; copper: C1, with sea freight and treatment and refining charges). Before royalties, sustaining capex and head office. Net of by-products it can be below zero, as for many copper mines with a large gold credit. Blank: the costs as entered.' },
+  unitCostRep: { label: 'Reported unit cost', unit: (d) => UNIT_SOLD[comOf(d)], type: 'num', show: isOpD, help: 'For a mine in production: the cash cost it reports per unit sold, in today’s money and the cost currency (Costs in, in The basics). The site costs (mining, processing, site G&A) are scaled so the first year of the model costs this, with haulage to the point of sale as entered (lithium: FOB; gold: with refining; copper: C1, with sea freight and treatment and refining charges). Before royalties, sustaining capex and head office. Net of by-products it can be below zero, as for many copper mines with a large gold credit. Blank: the costs as entered.' },
   unitCostBasis: { label: 'Reported cost is', type: 'sel', opts: [['gross', 'Gross of by-products'], ['net', 'Net of by-products']], show: (d) => isOpD(d) && typeof d.unitCostRep === 'number' && isFinite(d.unitCostRep), help: 'Net of by-products: the reported figure already takes the by-product credit off (copper C1 usually does), so the credit is added back before the site costs are set and is not counted twice. Blank: gross.' },
   plantMode: { label: 'Plant', type: 'sel', opts: OPT.plant, on: isLiD, help: 'Manna–Nova trucks ore 135 km to an existing plant: capex 59% lower, operating cost about 8% higher.' },
   oreHaulKm: { label: 'Ore haul to plant', unit: 'km', type: 'num', on: isLiD, show: (d) => d.plantMode === 'existing' },
@@ -4138,26 +4182,31 @@ for (const k of LOCAL_KEYS) {
   if (t0) f.typical = (d) => { const t = t0(d); const c = localCcy(d); if (!t || !c) return t; const x = costFxOf(d);
     return { ...t, median: t.median / x, low: t.low / x, high: t.high / x, unit: String(t.unit || '').replace('US$', CCY_SYM[c]), raw: t }; };
 }
+/* The groups of inputs, in the order of the tab: the basics, which are enough for a first value, then the mine from the ground to the build, and what
+   it sells for, the taxes and the company's money. `more` is a fold inside a group, for what few projects change. The search, the exports and the
+   study files follow this order. */
 const SECTIONS = [
-  { id: 'deposit', title: 'Deposit', keys: ['name', 'commodity', 'stage', 'RESOURCE', 'includeInferred', 'method', 'ugShare', 'strip'], sum: (d, D) => `${num1(D.resMt, 1)} Mt at ${num1(D.resGrade)}${CP[comOf(d)].gradeEnd}${isLiD(d) ? ' Li₂O' : isAuD(d) ? ' Au' : ' Cu'}` },
-  { id: 'plan', title: 'Mine plan', keys: ['SCHED', 'planMt', 'planGrade', 'inferredShare', 'planShare', 'dilution', 'earlyGrade', 'earlyYears', 'rate', 'miningOp', 'miningUg'],
+  { id: 'deposit', title: 'The basics', keys: ['name', 'commodity', 'juris', 'stage', 'costCcy', 'costFx', 'RESOURCE', 'includeInferred'],
+    sum: (d, D) => `${d.juris == null ? 'no country yet' : D.juris.label} · ${D.resMt > 0 ? `${num1(D.resMt, 1)} Mt at ${num1(D.resGrade)}${CP[comOf(d)].gradeEnd}${isLiD(d) ? ' Li₂O' : isAuD(d) ? ' Au' : ' Cu'}` : 'no resource yet'}` },
+  { id: 'plan', title: 'Mine plan', keys: ['method', 'ugShare', 'planMt', 'planGrade', 'planShare', 'dilution', 'inferredShare', 'rate', 'strip', 'miningOp', 'miningUg', 'earlyGrade', 'earlyYears', 'SCHED'],
     sum: (d, D) => (D.hasSched ? `${D.schedN}-year plan · ${num1(D.planMt, 1)} Mt at ${num1(D.planGrade, 2)}${CP[comOf(d)].gradeEnd} · ${num1(D.nameplate)} Mtpa`
       : `${num1(D.planMt, 1)} Mt · ${num1(D.rate)} Mtpa · ${num1(D.life, 1)} yrs${D.early.ok ? '' : ' · early grade ignored: more metal than the plan holds'}`) },
   { id: 'process', title: 'Processing', keys: ['route', 'recovery', 'concGrade', 'concGradeCu', 'payability', 'processing', 'ga', 'byproduct', 'unitCostRep', 'unitCostBasis'], sum: (d, D) => `${(CP[comOf(d)].routes.find(([k]) => k === D.route) || ['', ''])[1]} · ${num1(D.recovery, 1)}%${isLiD(d) ? ` · SC${D.concGrade}` : ''}` },
   { id: 'logistics', title: 'Haulage and sales', keys: ['plantMode', 'oreHaulKm', 'oreHaulRate', 'LEGS', 'port', 'freight', 'moisture', 'tc', 'rc', 'refining', 'otherPerT', 'infraCapex'],
     sum: (d, D) => (isAuD(d) ? `US$${num1(D.refining + D.otherPerT, 1)}/oz to refine and sell` : isCuD(d) ? `US$${num1(D.logisticsPerT + D.freight, 0)}/wmt to buyer · TC US$${num1(D.tc, 0)}` : `US$${num1(D.logisticsPerT + D.freight, 0)}/t to buyer`) },
-  { id: 'fiscal', title: 'Fiscal', keys: ['juris', 'royalty', 'royaltyBase', 'tax', 'miningTax', 'privateRoyalty', 'openingLosses', 'taxBaseM', 'taxWriteOff'], sum: (d, D) => d.juris == null ? 'choose the country' : `${D.juris.label} · tax ${pct(D.tax, 0)}${D.holidayYears ? ` after a ${D.holidayYears}-year holiday` : ''}${D.miningTaxes.length ? ' + mining tax' : ''}${D.carry > 0 ? ` · carry ${pct(D.carry, 0)}` : ''}`,
-    more: { title: 'Free carry and withholding tax', keys: ['freeCarry', 'wht'], sum: (d, D) => `${pct(D.carry, 0)} · ${num1(d.wht || 0, 0)}%` } },
-  { id: 'capital', title: 'Capital', keys: ['capex', 'CAPEX', 'firstProdIn', 'sustaining', 'closure', 'wcDays', 'invDays', 'payDays', 'decisionYears', 'buildYears', 'ramp', 'rampFixed', 'mustRun', 'restartM'],
+  { id: 'capital', title: 'Capital', keys: ['capex', 'decisionYears', 'buildYears', 'ramp', 'sustaining', 'closure', 'CAPEX', 'firstProdIn'],
     sum: (d, D) => (isOpD(d) ? `In production${D.hasCT ? ` · US$${num1(D.capexM + sum(Object.values(D.expCapex), (x) => x) / 1e6, 0)}M still to spend` : ''}`
-      : D.hasCT ? `US$${num1(D.capexM, 0)}M by year · first production ${fpWhen(D.build + D.decision)}` : `US$${num1(D.capexM, 0)}M · first production ${yearLabel(D.firstProd)}`) },
-  { id: 'price', title: 'Price and rate', keys: ['asAt', 'deck', 'MYDECK', 'lt', 'LTSOLVE', 'realisation', 'costCcy', 'costFx', 'rateIn', 'ownership'], sum: () => { const g = deckAge(myDeck()); return `${asAtSet() ? `${asAtText()} · ` : ''}${myDeck().label}${g && g.flag ? ` (${g.flag.toLowerCase()})` : ''} · ${pct(state.rateBy.custom, 1)} real`; } },
+      : D.hasCT ? `US$${num1(D.capexM, 0)}M by year · first production ${fpWhen(D.build + D.decision)}` : `US$${num1(D.capexM, 0)}M · first production ${yearLabel(D.firstProd)}`),
+    more: { title: 'Working capital, fixed costs and pauses', keys: ['wcDays', 'invDays', 'payDays', 'rampFixed', 'mustRun', 'restartM'], sum: (d, D) => `${num1(D.wcDays, 0)} days’ receivables` } },
+  { id: 'price', title: 'Price and rate', keys: ['deck', 'lt', 'realisation', 'rateIn', 'asAt', 'ownership', 'MYDECK', 'LTSOLVE'], sum: () => { const g = deckAge(myDeck()); return `${asAtSet() ? `${asAtText()} · ` : ''}${myDeck().label}${g && g.flag ? ` (${g.flag.toLowerCase()})` : ''} · ${pct(state.rateBy.custom, 1)} real`; } },
+  { id: 'fiscal', title: 'Fiscal', keys: ['royalty', 'royaltyBase', 'tax', 'miningTax', 'privateRoyalty', 'openingLosses', 'taxBaseM', 'taxWriteOff'], sum: (d, D) => d.juris == null ? 'set by the country' : `${D.juris.label} · tax ${pct(D.tax, 0)}${D.holidayYears ? ` after a ${D.holidayYears}-year holiday` : ''}${D.miningTaxes.length ? ' + mining tax' : ''}${D.carry > 0 ? ` · carry ${pct(D.carry, 0)}` : ''}`,
+    more: { title: 'Free carry and withholding tax', keys: ['freeCarry', 'wht'], sum: (d, D) => `${pct(D.carry, 0)} · ${num1(d.wht || 0, 0)}%` } },
   { id: 'deal', title: 'Company and deal', keys: ['buyer', 'studyNpv', 'dealCcy', 'dealFx', 'sharePrice', 'sharesM', 'cashM', 'debtM', 'otherM', 'corporate'],
     sum: (d) => { const k = dealInputs(d); return `${d.buyer === 'buyer' ? 'Funded buyer · ' : ''}${k.price > 0 && k.shares > 0 ? `${k.sym}${num1(k.price, 3)}, ${num1(k.shares, 0)}M shares` : 'no share price'}`; } },
-  { id: 'offtake', title: 'Offtake', keys: ['offtakeShare', 'offtakeYears', 'offtakeTerms', 'offtakePrice', 'offtakeCap'],
-    sum: (d, D) => (D.offtake ? `${pct(D.offtake.share, 0)} for ${num1(D.offtake.years, 1)} yrs, ${D.offtake.terms === 'fixed' ? 'fixed' : 'floor'} ${fmtPrice(D.offtake.price, D.commodity)}${D.offtake.cap != null ? `, cap ${fmtPrice(D.offtake.cap, D.commodity)}` : ''}` : D.offtakeNeedsPrice ? 'enter the floor or fixed price' : 'none') },
   { id: 'finance', title: 'Funding the build', keys: ['fundDebtPct', 'debtRate', 'debtYears', 'dscrMin', 'raiseDiscPct', 'raiseBeta', 'partnerM', 'partnerPremium'],
-    sum: (d) => `${num1(d.fundDebtPct ?? FUND_DEBT, 0)}% debt at ${num1(d.debtRate ?? DEBT_RATE, 1)}% real over ${num1(d.debtYears ?? DEBT_YEARS, 0)} yrs${d.partnerM > 0 ? ` · partner US$${num1(d.partnerM, 0)}M` : ''}` }
+    sum: (d) => `${num1(d.fundDebtPct ?? FUND_DEBT, 0)}% debt at ${num1(d.debtRate ?? DEBT_RATE, 1)}% real over ${num1(d.debtYears ?? DEBT_YEARS, 0)} yrs${d.partnerM > 0 ? ` · partner US$${num1(d.partnerM, 0)}M` : ''}` },
+  { id: 'offtake', title: 'Offtake', keys: ['offtakeShare', 'offtakeYears', 'offtakeTerms', 'offtakePrice', 'offtakeCap'],
+    sum: (d, D) => (D.offtake ? `${pct(D.offtake.share, 0)} for ${num1(D.offtake.years, 1)} yrs, ${D.offtake.terms === 'fixed' ? 'fixed' : 'floor'} ${fmtPrice(D.offtake.price, D.commodity)}${D.offtake.cap != null ? `, cap ${fmtPrice(D.offtake.cap, D.commodity)}` : ''}` : D.offtakeNeedsPrice ? 'enter the floor or fixed price' : 'none') }
 ];
 
 // What a blank field means, shown in grey.
@@ -4165,7 +4214,7 @@ function blankValue(key, d, D, t) {
   if (t) return num1(t.median, dpFor(t.median));
   if (d.juris == null && ['royalty', 'tax', 'freeCarry', 'miningTax'].includes(key)) return '';   // the country sets these
   const J = jurisOf(d.juris, comOf(d));
-  const m = { ownership: 100, capex: Math.round(D.capexTypical / costFxOf(d)), costFx: num1(costFxOf(d), 4), rate: num1(D.rate), planMt: num1(D.planMt, 1), planGrade: num1(D.planGrade), inferredShare: num1(D.inferredShare * 100, 0), ugShare: 30,
+  const m = { ownership: 100, capex: Math.round(D.capexTypical / costFxOf(d)), costFx: num1(costFxOf(d), 4), rate: num1(D.rate), planMt: num1(D.planMt, 1), planGrade: num1(hasSchedD(d) ? D.flatGrade : D.planGrade), inferredShare: num1(D.inferredShare * 100, 0), ugShare: 30,
     dealFx: num1(fxFor(CCY_SYM[d.dealCcy] ? d.dealCcy : 'USD', d.asAt), 4), concGrade: 6, freight: '', studyNpv: '',
     miningTax: (J.miningTaxes || []).length ? (J.miningTaxes[0].rate != null ? num1(J.miningTaxes[0].rate * 100, 1) : 'preset') : 0, fundDebtPct: FUND_DEBT, raiseDiscPct: RAISE_DISC, raiseBeta: RAISE_BETA, sharePrice: '', sharesM: '', offtakeShare: 0, offtakeYears: OFFTAKE_YEARS, offtakePrice: 'enter', offtakeCap: '', partnerM: 0, partnerPremium: 0, debtRate: DEBT_RATE, debtYears: DEBT_YEARS, dscrMin: DSCR_MIN,
     decisionYears: D.decision, firstProdIn: D.build, taxBaseM: 0, wcDays: 30, invDays: num1(D.invDays, 0), payDays: num1(D.payDays, 0), rampFixed: 0, restartM: 0, unitCostRep: '', royalty: num1(sum(J.royalties || [], (r) => royaltyRate(r, curDeckFor(assetById('custom')).flat)) * 100, 2), tax: num1(D.tax * 100, 1), freeCarry: num1((J.carry || 0) * 100, 0) };
@@ -4184,6 +4233,10 @@ function fieldInfo(key, f, d, t, v) {
   return parts.length ? info(`i-${key}`, parts.join(''), `About ${f.label}`) : '';
 }
 
+// The countries without terms of their own here. One that has them under the same name is left out, unless the project is on its tax rate alone.
+function plainCountries(c, now) { const has = new Set(jurisList(c).map((j) => plainKey(j.label))); return COUNTRY_RISK.map((r) => r.country).filter((n) => n === now || !has.has(plainKey(n))); }
+// Whether the page waits for this input before it can value the project.
+const asksFor = (key, d) => { const an = ANALYSIS.custom; return !!(an && an.pending) && needKeys(d, an.missing || []).includes(key); };
 // A field's box and unit: in its group (id dep-...) and in the key assumptions (ka-...), both feeding the same input.
 function fieldControl(key, d, D, id = `dep-${key}`) {
   const f = F[key]; const v = getPath(d, key); const t = f.typical ? f.typical(d) : null;
@@ -4198,14 +4251,19 @@ function fieldControl(key, d, D, id = `dep-${key}`) {
     const extra = cur === 'custom' ? [['custom', 'From the study']] : opts.some(([o]) => o === cur) ? [] : key === 'route' || key === 'commodity' ? [] : [[cur, f.oddLabel ? f.oddLabel(cur) : cur]];   // a study value outside the options, e.g. SC5.8
     control = `<select id="${id}" data-dep="${key}" data-type="${f.num ? 'numsel' : 'sel'}">${options(opts.concat(extra), key === 'route' ? routeOf(d) : key === 'commodity' ? comOf(d) : cur)}</select>`;
   } else if (f.type === 'juris') {
-    control = `<select id="${id}" data-dep="juris" data-type="sel">${v == null ? '<option value="" selected disabled>Choose the country</option>' : ''}${jurisList(comOf(d)).length ? `<optgroup label="Presets">${options(jurisList(comOf(d)).map((j) => [j.id, j.label]), v)}</optgroup>` : ''}<optgroup label="Other countries">${options(COUNTRY_RISK.map((r) => [r.country, r.country]), v)}</optgroup></select>`;
+    control = `<select id="${id}" data-dep="juris" data-type="sel">${v == null ? '<option value="" selected disabled>Choose one</option>' : ''}${jurisList(comOf(d)).length ? `<optgroup label="With royalty and tax terms">${options(jurisList(comOf(d)).map((j) => [j.id, j.label]), v)}</optgroup>` : ''}<optgroup label="Tax rate only: you enter the royalty">${options(plainCountries(comOf(d), v).map((n) => [n, n]), v)}</optgroup></select>`;
   } else if (f.type === 'deck') control = `<select id="${id}" data-dep-deck="1">${options(Object.values(myDecks()).map((k) => [k.id, k.label]), myDeck().id)}</select>`;
   else if (f.type === 'rate') control = number('data-dep-rate="1" step="0.5" max="20"', (state.rateBy.custom * 100).toFixed(1));
   else if (f.type === 'lt') control = number('data-dep-lt="1" step="any"', state.lt.custom ?? '', +myDeck().flat.toFixed(CP[comOf(d)].priceDp));
   else if (f.type === 'pct') control = number(`data-dep="${key}" data-type="pct" step="any" max="100"`, v != null ? +(v * 100).toFixed(4) : '', blankValue(key, d, D, t));
-  else control = number(`data-dep="${key}" data-type="num" step="${f.step || 'any'}"`, v ?? '', f.typical && !t && v == null ? 'enter' : blankValue(key, d, D, t));
+  else control = number(`data-dep="${key}" data-type="num" step="${f.step || 'any'}"`, v ?? '', (f.typical && !t && v == null) || asksFor(key, d) ? 'enter' : blankValue(key, d, D, t));
   const unit = control.startsWith('<input') && f.type !== 'text' ? `<span class="u">${esc(unitText || '')}</span>` : '';
   return { control, unit, t, v };
+}
+// A country with no tax preset gives its company tax rate alone: its royalty counts as nothing until one is entered.
+function jurisNote(d) {
+  if (d.juris == null || d.royalty != null || jurisOf(d.juris, comOf(d)).royalties) return '';
+  return `<p class="small c-warn c-f-note">The reference data holds no royalty for ${esc(jurisOf(d.juris, comOf(d)).label)}, so it counts as 0%. <button type="button" class="link-btn" data-go="inputs#dep-royalty">Enter the royalty</button></p>`;
 }
 function fieldRow(key, d, D) {
   if (key === 'RESOURCE') return resourceRow(d);
@@ -4217,7 +4275,7 @@ function fieldRow(key, d, D) {
   if (key === 'LEGS') return legsRow(d, D);
   const f = F[key]; if (!f || !fieldShows(f, d)) return '';
   const { control, unit, t, v } = fieldControl(key, d, D);
-  const note = key === 'rampFixed' ? rampNote() : key === 'unitCostRep' ? unitCostNote() : key === 'deck' ? deckNote() : key === 'asAt' && asAtSet() ? asAtNote() : '';
+  const note = key === 'juris' ? jurisNote(d) : key === 'rampFixed' ? rampNote() : key === 'unitCostRep' ? unitCostNote() : key === 'deck' ? deckNote() : key === 'asAt' && asAtSet() ? asAtNote() : '';
   return `<div class="c-f" id="row-${key}"><div class="c-fl"><label for="dep-${key}">${esc(f.label)}</label>${fieldInfo(key, f, d, t, v)}</div><div class="c-in">${control}${unit}</div>${note}</div>`;
 }
 
@@ -4851,24 +4909,45 @@ function schedPreview() {
     <tfoot><tr><th scope="row">All</th><td>${num1(ore, 2)}</td><td>${g != null ? num1(g, 2) : ''}</td><td colspan="3"></td></tr></tfoot></table></div>`;
 }
 
-// Two columns: the project itself, from the ground to the build; then what it sells for, the taxes and the company's money.
-// Financing analysis comes last and apart: how the build is paid for, which a standalone project value leaves out.
-const INPUT_COLS = [[['The project', ['deposit', 'plan', 'process', 'logistics', 'capital']]],
+/* The tab, top to bottom: a bar to find an input and to keep the run in a file; the basics, which are enough for a first value; the inputs that
+   move it most; then every input by group, in two columns: the mine itself, and what it sells for, the taxes and the company's money. Financing
+   analysis comes last and apart: how the build is paid for, which a standalone project value leaves out. Your own project has its steps numbered. */
+const INPUT_COLS = [[['The mine', ['plan', 'process', 'logistics', 'capital']]],
   [['Prices, tax and company', ['price', 'fiscal', 'deal']], ['Financing analysis', ['finance', 'offtake'], 'How the build is paid for: the funding gap, dilution and debt cover. Project NPV leaves these out, except an offtake’s prices and, with a partner, a lower Funding risk.']]];
+const stepNo = (n, d) => (d.loaded ? '' : `<span class="c-step">${n}</span>`);
+const openIf = (id) => (state.open.has(id) ? ' open' : '');
 function renderInputs() {
-  const d = state.dep; const D = depositDerived(d);
+  const d = state.dep; const D = depositDerived(d); const rows = (keys) => keys.map((k) => fieldRow(k, d, D)).join('');
   const more = (s) => { const m = s.more; if (!m) return ''; const id = `more-${s.id}`;
-    return `<details class="c-more" data-open-id="${id}" ${state.open.has(id) ? 'open' : ''}><summary><span>${esc(m.title)}</span><span class="c-more-s">${esc(m.sum(d, D))}</span></summary>${m.keys.map((k) => fieldRow(k, d, D)).join('')}</details>`; };
-  const sec = (id) => { const s = SECTIONS.find((x) => x.id === id); return `<details class="c-sec" data-open-id="sec-${s.id}" ${state.open.has(`sec-${s.id}`) ? 'open' : ''}>
-      <summary id="sum-${s.id}"><span class="c-sec-t">${esc(s.title)}</span><span class="c-sec-s">${esc(D.resMt > 0 || s.id === 'deposit' ? s.sum(d, D) : '')}</span></summary>
-      <div class="c-sec-b">${s.keys.map((k) => fieldRow(k, d, D)).join('')}${more(s)}</div></details>`; };
-  morph($('#inputs'), inputsBarHTML(d) + keysHTML(d, D) + INPUT_COLS.map((groups) => `<div class="c-col">${groups.map(([t, ids, note]) => `<h2 class="c-grp">${t}</h2>${note ? `<p class="c-grp-n">${esc(note)}</p>` : ''}${ids.map(sec).join('')}`).join('')}</div>`).join(''));
+    return `<details class="c-more" data-open-id="${id}"${openIf(id)}><summary><span>${esc(m.title)}</span><span class="c-more-s">${esc(m.sum(d, D))}</span></summary>${rows(m.keys)}</details>`; };
+  const line = (s) => { const n = s.keys.filter((k) => asksFor(k, d)).length; return n ? `${n} to fill in` : (INPUT_COLS[0][0][1].includes(s.id) ? D.planMt : D.resMt) > 0 ? s.sum(d, D) : ''; };   // the mine's groups have nothing to say before there is a plan
+  const sec = (id) => { const s = SECTIONS.find((x) => x.id === id); return `<details class="c-sec" data-open-id="sec-${s.id}"${openIf(`sec-${s.id}`)}>
+      <summary id="sum-${s.id}"><span class="c-sec-t">${esc(s.title)}</span><span class="c-sec-s">${esc(line(s))}</span></summary>
+      <div class="c-sec-b">${rows(s.keys)}${more(s)}</div></details>`; };
+  morph($('#inputs'), `${inputsBarHTML(d)}${basicsHTML(d, D, rows)}${keysHTML(d, D)}<div class="c-all"><h2 id="all-t">${stepNo(3, d)}All inputs, by group</h2><p class="small muted">A box left blank takes the grey figure in it.</p></div>${
+    INPUT_COLS.map((groups) => `<div class="c-col">${groups.map(([t, ids, note]) => `<h3 class="c-grp">${t}</h3>${note ? `<p class="c-grp-n">${esc(note)}</p>` : ''}${ids.map(sec).join('')}`).join('')}</div>`).join('')}`);
+}
+// The basics: what the project is on the left, its resource on the right. A project of your own says what they are enough for.
+function basicsHTML(d, D, rows) {
+  const s = SECTIONS[0]; const at = s.keys.indexOf('RESOURCE'); const c = comOf(d); const asks = !d.loaded && depositDerived(blankDeposit(c)).missing.some((x) => x !== 'the country');
+  const say = d.loaded ? '' : `<p class="small muted c-basics-n">${asks ? `The country and the resource come first, then the figures asked for under them: the reference data holds no typical ${METAL_NAME[c].toLowerCase()} ones.` : 'The country and the resource are enough for a first value.'} The rest starts on typical figures and the country’s own tax terms, in grey, until you type yours.</p>`;
+  return `<details class="c-sec c-wide c-basics" id="basics" data-open-id="sec-${s.id}" aria-labelledby="basics-t"${openIf(`sec-${s.id}`)}><summary id="sum-${s.id}"><h2 class="c-sec-t" id="basics-t">${stepNo(1, d)}${esc(s.title)}</h2><span class="c-sec-s">${esc(s.sum(d, D))}</span></summary>
+    <div class="c-sec-b">${say}<div class="c-two"><div>${rows(s.keys.slice(0, at))}</div><div>${rows(s.keys.slice(at))}</div></div></div></details>`;
 }
 
 /* ---------- Key assumptions: the inputs that move value most, where each comes from, and every change from the study ---------- */
 // The field that sets each sensitivity's input. Haulage has no one field, and a year-by-year plan sets the grade, tonnes and rate.
-const SENS_FIELD = { price: 'lt', drate: 'rateIn', carry: 'freeCarry', delay: 'decisionYears', grade: 'planGrade', tonnes: 'planMt' };
+const SENS_FIELD = { price: 'lt', drate: 'rateIn', carry: 'freeCarry', delay: 'decisionYears', grade: 'planGrade', tonnes: 'planMt', fx: 'costFx' };
 const KEY_N = 12;
+// The input that takes each figure the page cannot value a project without. Plan tonnes and grade stand in for the share of the resource mined and
+// the dilution, which they make needless: a report gives those.
+const NEED_IN = { 'the country': 'juris', 'share of resource mined': 'planShare', dilution: 'dilution', 'strip ratio': 'strip', 'open-pit mining cost': 'miningOp', 'underground mining cost': 'miningUg', recovery: 'recovery', 'processing cost': 'processing',
+  'site G&A': 'ga', 'sustaining capex': 'sustaining', 'concentrate grade': 'concGradeCu', payability: 'payability', 'concentrate moisture': 'moisture', 'treatment charge': 'tc', 'refining charge': 'rc', 'refining and transport': 'refining',
+  'ocean freight': 'freight', 'initial capex': 'capex', 'closure cost': 'closure' };
+function needKeys(d, missing) {
+  const box = (k) => (k === 'planShare' ? 'planMt' : k !== 'dilution' || d.planShare != null ? k : d.planGrade != null ? 'planMt' : 'planGrade');
+  return [...new Set(missing.map((x) => NEED_IN[x]).filter((k) => k && k !== 'juris').map(box))];
+}
 let sens10 = null;   // each input ±10% on its own, worked out once a redraw for the card and the DCF tab's chart
 const sensNow = () => sens10 || (sens10 = inputSens(0.1));
 // A figure or a table without its blanks, for telling whether two say the same: no empty fields, and no empty cells at the end of a row.
@@ -4880,6 +4959,9 @@ function tidy(v) {
 const sameIn = (x, y) => (typeof x === 'number' && typeof y === 'number' ? Math.abs(x - y) < 1e-9 : JSON.stringify(tidy(x)) === JSON.stringify(tidy(y)));
 // What a choice left blank means: what the model takes, and what its menu shows (a blank stage follows the capex estimate's basis, stageOf).
 const SEL_BLANK = { commodity: 'spodumene', method: 'op', includeInferred: false, plantMode: 'own', royaltyBase: 'gross', taxWriteOff: 'ore', buildYears: 2, ramp: 'study', unitCostBasis: 'gross', mustRun: false, costCcy: 'USD', dealCcy: 'USD', buyer: 'junior', offtakeTerms: 'floor' };
+// Where the grey figure of a blank box comes from, when the project itself gives it.
+const BLANK_FROM = { planMt: { text: 'Resource', title: 'Worked out from the resource: the share of it mined, with dilution' }, planGrade: { text: 'Resource', title: 'The resource’s grade, less dilution' }, rate: { text: 'Taylor’s rule', title: 'Mine life from deposit size: life ≈ 0.2 × tonnes^0.25' },
+  costFx: { text: 'Market rate', title: 'The rate of the valuation date, from the reference data' } };
 const unitOf = (key, d) => { const u = (F[key] || {}).unit; return (typeof u === 'function' ? u(d) : u) || ''; };
 // An input's figure as text, with its unit.
 function inText(key, v, d) {
@@ -4907,7 +4989,7 @@ function keySource(key, d = state.dep) {
     const src = t ? { k: 'typical', text: 'Typical', title: `Median of ${t.n} ${t.n === 1 ? 'study' : 'studies'}: ${num1(t.median, dpFor(t.median))} ${t.unit}` }
       : key === 'capex' ? { k: 'typical', text: 'Typical', title: 'Typical capex for the plant’s yearly ore capacity' }
         : ['royalty', 'tax', 'freeCarry', 'miningTax'].includes(key) ? { k: 'preset', text: 'Preset', title: `${jurisOf(d.juris, c).label}: the country or state’s terms` }
-          : { k: 'default', text: 'Default', title: 'The model’s own figure for a blank box' };
+          : { k: 'default', ...(BLANK_FROM[key] || { text: 'Default', title: 'The model’s own figure for a blank box' }) };
     if (L && !same) src.was = inText(key, s0, L.d);
     return src;
   }
@@ -5024,8 +5106,7 @@ function findPick(target) {
   findQ = ''; findAt = 0; const box = document.getElementById('ka-find'); if (box) box.value = ''; findSync();
   go(`inputs#${target}`);
 }
-const inputsFileHTML = () => `<div class="c-file"><p class="small muted c-file-n">This browser keeps your inputs and settings between visits. Keep this run in a file too: an Excel sheet with every input, risk setting and deck, to change there and open here again. The CSV and Excel exports open the same way.</p>
-  <p class="c-file-a"><button type="button" class="btn" data-inputs-save${canExport ? '' : ' hidden'}>Save inputs (Excel)</button><button type="button" class="btn" data-run-open>Open a file</button></p></div>`;
+const inputsFileHTML = () => `<p class="c-file-a"><button type="button" class="btn" data-run-open>Open a file</button><button type="button" class="btn" data-inputs-save${canExport ? '' : ' hidden'}>Save inputs (Excel)</button>${info('i-file', '<p>This browser keeps your inputs and settings between visits. <b>Save inputs (Excel)</b> keeps the run in a file too: one sheet with every input, risk setting and deck, to change there and open here again.</p><p><b>Open a file</b> takes that sheet, the CSV and Excel exports, a filled-in blank form and a study file. It opens in place of this project, with one step back.</p>', 'About saving and opening a run')}</p>`;
 // A study example is a snapshot of its study: its team, stage, permits and schedule as the study had them. Where the mine has since
 // been built, its build record (Build outcomes) says when it started and what it cost; for a mine with no record there, the study's
 // file says when (First production since).
@@ -5038,24 +5119,33 @@ function snapshotText(d) {
   const L = d && d.loaded; if (!L || !L.year) return '';
   const b = builtSince(d); const sym = b ? CCY_SYM[b.ccy] || `${b.ccy} ` : '';
   const since = b ? ` The mine has since been built: first production ${ymText(b.actual)}${b.final != null ? `, capex ${sym}${num1(b.final, 0)}M (${b.finalStatus}) against ${sym}${num1(b.est, 0)}M at the decision to build` : ''}. To value it as it runs now, set Stage to In production and enter its reported unit cost.` : '';
-  return `of the ${L.year} study: its team, stage, permits and schedule as the study had them, not as they stand today.${since}`;
+  return `of the ${L.year} study: its team, stage, permits and schedule as they stood then.${since}`;
 }
 function inputsBarHTML(d) {
-  const L = d.loaded; const ch = studyChanges(d); const open = !!findQ.trim();
-  const find = `<div class="c-find"><label for="ka-find" class="c-find-l">Find an input</label><div class="c-find-w">
-    <input id="ka-find" class="c-find-i" type="search" role="combobox" aria-autocomplete="list" aria-controls="ka-find-list" aria-expanded="${open}"${findLive() ? ` aria-activedescendant="ka-o-${findAt}"` : ''} autocomplete="off" spellcheck="false" placeholder="Royalty, freight, strip ratio…" value="${esc(findQ)}">
-    <ul class="c-find-list" id="ka-find-list" role="listbox" aria-label="Inputs found"${open ? '' : ' hidden'}>${findListHTML()}</ul></div></div>`;
-  const bar = (st) => `<div class="panel c-tools" id="ka-tools">${find}<div class="c-tools-st">${st}</div>${inputsFileHTML()}</div>`;
-  if (!L) return bar('<p class="small muted c-keys-src">Your own project: no study to compare with. One opened from New or open at the top shows its pages here, and your changes from it.</p>');
-  const mn = studyMoneyNote(EXAMPLES.find((x) => x.id === L.id), d);
-  const exL = studyById(L.id); const moved = STUDY_DB.status !== 'ok' ? '' : !exL ? ' This study is not in the studies database now: your inputs are as loaded.'
-    : L.sha && !sameStudy(exL, L.sha) ? ' The database’s copy of this study has changed since you loaded it: open it again from New or open to take its new figures.' : '';
-  const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${mn ? `, ${esc(mn)}` : ''}. Pages are the report’s own.${esc(moved)}</p><p class="small c-keys-src c-snap"><span class="pill flag-snap">Snapshot</span> ${esc(snapshotText(d))}</p>`;
-  const list = ch.length ? `<details class="c-chg" id="ka-chg" data-open-id="ka-chg" ${state.open.has('ka-chg') ? 'open' : ''}><summary><span class="c-chg-c">${ch.length}</span> ${ch.length === 1 ? 'change' : 'changes'} from the study</summary>
+  const L = d.loaded; const open = !!findQ.trim();
+  const bar = (st) => `<div class="panel c-wide c-tools" id="ka-tools"><div class="c-tools-r"><div class="c-find"><label for="ka-find" class="sr-only">Find an input</label><div class="c-find-w">
+    <input id="ka-find" class="c-find-i" type="search" role="combobox" aria-autocomplete="list" aria-controls="ka-find-list" aria-expanded="${open}"${findLive() ? ` aria-activedescendant="ka-o-${findAt}"` : ''} autocomplete="off" spellcheck="false" placeholder="Find an input: royalty, freight…" value="${esc(findQ)}">
+    <ul class="c-find-list" id="ka-find-list" role="listbox" aria-label="Inputs found"${open ? '' : ' hidden'}>${findListHTML()}</ul></div></div>${inputsFileHTML()}</div>${st}</div>`;
+  if (!L) return bar('');
+  const ex = studyById(L.id); const ch = studyChanges(d); const mn = studyMoneyNote(ex, d); const late = STUDY_DB.lost || STUDY_DB.rejected.some((r) => r.id === L.id && r.lost);
+  const moved = late ? ` Its study file did not arrive, so its pages do not show. ${AGAIN_BTN}` : STUDY_DB.status !== 'ok' ? '' : !ex ? ' This study is not in the studies database now: your inputs are as loaded.'
+    : L.sha && !sameStudy(ex, L.sha) ? ' The database’s copy of this study has changed since you loaded it: open it again from New or open to take its new figures.' : '';
+  const list = ch.length ? `<details class="c-chg" id="ka-chg" data-open-id="ka-chg"${openIf('ka-chg')}><summary><span class="c-chg-c">${ch.length}</span> ${ch.length === 1 ? 'change' : 'changes'} from the study</summary>
     <ul class="c-chg-l">${ch.map((x) => `<li><span class="c-chg-k">${esc(x.label)}</span><span class="c-chg-v"><b>${esc(x.now)}</b> · study ${esc(x.was)}</span><button type="button" class="link-btn" data-ka-reset="${esc(x.path)}" aria-label="Reset ${esc(x.label)} to the study’s ${esc(x.was)}">Reset</button></li>`).join('')}</ul>
     ${ch.length > 1 ? '<p class="c-chg-a"><button type="button" class="btn" data-ka-reset-all>Reset all to the study</button></p>' : ''}</details>`
     : '<p class="c-chg0"><span class="pill flag-sourced">No changes</span> from the study</p>';
-  return bar(list + src);
+  return bar(`<div class="c-tools-st"><p class="small c-keys-src">From <b>${esc(L.label)}</b> ${info('i-study', `<p>Your project is a copy of the study: change what you like, and the study stays as it is.</p>${mn ? `<p>${esc(cap1(mn))}.</p>` : ''}<p>The pages under Key assumptions are the report’s own.</p>`, 'About the study you loaded')}${moved}</p>${list}<p class="small c-keys-src c-snap"><span class="pill flag-snap">Snapshot</span> ${esc(snapshotText(d))}</p></div>`);
+}
+/* The rows of the card, ranked. While you type in one they keep their places, so none moves from under the cursor: one that comes to matter joins at
+   the foot, and a figure the page had to ask for keeps its row once it is in. An edit anywhere else ranks them afresh. A row the sensitivities do not
+   hold, such as one just set to zero, shows its box alone. here: the last edit was typed in the card. */
+const keyHold = { dep: null, rows: [], here: false };
+function keyRows(d) {
+  const an = ANALYSIS.custom; const ok = !!an && !an.pending; const all = ok ? sensNow().rows : []; const byField = (f) => (Object.entries(SENS_FIELD).find(([, x]) => x === f) || [f])[0];
+  if (keyHold.dep !== d || !keyHold.here) keyHold.rows = [];
+  keyHold.dep = d; const now = ok ? all.slice(0, KEY_N).map((r) => r.k) : needKeys(d, (an && an.missing) || []).map(byField);
+  for (const k of now) if (!keyHold.rows.includes(k)) keyHold.rows.push(k);
+  return keyHold.rows.map((k) => all.find((r) => r.k === k) || (F[SENS_FIELD[k] || k] && fieldShows(F[SENS_FIELD[k] || k], d) ? { k, alone: true } : null)).filter(Boolean);
 }
 function keyField(r, d) {   // the box a key row edits, when one box sets it
   const fk = r.k === 'delay' && hasCapexD(d) ? 'firstProdIn' : SENS_FIELD[r.k] || r.k; const f = F[fk];
@@ -5067,8 +5157,8 @@ function keyRowHTML(r, d, D) {
   if (live) {
     const { control, unit } = fieldControl(fk, d, D, `ka-${fk}`);
     name = `<label for="ka-${fk}">${esc(f.label)}</label>`;
-    now = `<div class="c-in" data-xp-skip>${control}${unit}</div><span class="c-xpv">${esc(fmtRaw(r.now))} ${esc(r.unit)}</span>`;
-    src = sourceHTML(fk, keySource(fk, d), f.label);
+    now = `<div class="c-in" data-xp-skip>${control}${unit}</div><span class="c-xpv">${r.alone ? esc(inText(fk, getPath(d, fk), d)) : `${esc(fmtRaw(r.now))} ${esc(r.unit)}`}</span>`;
+    src = asksFor(fk, d) ? '<span class="pill flag-snap">Needed</span>' : sourceHTML(fk, keySource(fk, d), f.label);
     const band = fk === 'capex' ? capexBand(d) : null;
     if (band && band.changed && d.capex != null) {
       const was = CAPEX_START[d.capexBasis] || CAPEX_OWN; const lv = (assetById('custom').dialDefaults.capex || {}).level;
@@ -5081,23 +5171,24 @@ function keyRowHTML(r, d, D) {
     now = `<span class="c-ka-ro">${esc(fmtRaw(r.now))} <span class="u">${esc(r.unit)}</span></span>`;
     src = `<span class="c-ka-from">From <button type="button" class="link-btn" data-go="inputs#${to}">${esc(where)}</button></span>`;
   }
-  const cell = (v, at, l, extra = '') => `<td class="n ${v != null && v < 0 ? 'neg' : ''}" data-${at}="" data-l="${l}"${v != null && isFinite(v) ? ` data-n="${+(v / 1e6).toFixed(3)}"` : ''}>${v == null ? '–' : money(v, { plus: true })}${extra}</td>`;
+  const pending = !!(ANALYSIS.custom && ANALYSIS.custom.pending);   // nothing to move yet
+  const cell = (v, at, l, extra = '') => `<td class="n ${v != null && v < 0 ? 'neg' : ''}" data-${at}="" data-l="${l}"${v != null && isFinite(v) ? ` data-n="${+(v / 1e6).toFixed(3)}"` : ''}>${v == null ? (pending ? '' : '–') : money(v, { plus: true })}${extra}</td>`;
   return `<tr data-k="${r.k}"><th scope="row">${name}</th><td class="c-ka-v">${now}</td><td class="c-ka-s">${src}</td>${cell(r.dlo, 'lo', 'If −10%')}${cell(r.dhi, 'hi', r.one ? 'A year later' : 'If +10%', r.one ? ' <span class="u" data-xp-skip>a year later</span>' : '')}</tr>`;
 }
 function keysHTML(d, D) {
-  const an = ANALYSIS.custom;
-  const tip = '<p>The inputs that move value most, biggest first: each moved 10% down and up on its own, with value after risks, as in the DCF tab’s sensitivities (years to construction moves a year later). Change one here or in its group below. The rest are in the groups: type a name in <b>Find an input</b> to go to one.</p><p><b>Source.</b> <b>Study</b>: the loaded study’s figure, with its page in the report; a figure turned into the model’s units, such as a total spread per tonne, cites the page of the figure it comes from. <b>Typical</b>: a blank box, which takes the median of published studies. <b>Preset</b>: the country or state’s fiscal terms. <b>Default</b>: the model’s own figure for a blank box. <b>Yours</b>: a figure you entered, with the study’s beside it and Reset.</p><p>Every change from the study is listed in the bar above, each with its own Reset. The ±10% figures keep the risk settings as they are. A capex you change still counts as the study’s estimate while it stays within the accuracy the study states (±15% for most feasibility studies); beyond that it is your own number, and the Capex risk starts at High rather than the Medium of a feasibility study. The capex row says which.</p>';
-  const ok = an && !an.pending; const rows = ok ? sensNow().rows.slice(0, KEY_N) : [];
-  const body = ok ? `<div class="table-wrap c-ka-w"><table class="cmp c-ka" data-xp-name="Key assumptions"><thead><tr><th scope="col">Input</th><th scope="col">Now</th><th scope="col">Source</th><th scope="col" class="n">If −10%</th><th scope="col" class="n">If +10%</th></tr></thead><tbody>${rows.map((r) => keyRowHTML(r, d, D)).join('')}</tbody></table></div>
-    <p class="small muted">If −10% and If +10%: the change in value after risks when that input alone moves.</p>${basisLine()}`
-    : `<p class="small muted">The inputs that move value most show here once the project can be valued: ${an && an.noResource ? 'enter the resource under Deposit' : `enter ${esc(((an && an.missing) || []).join(', ') || 'the missing inputs')}`}.</p>`;
-  return `<details class="c-sec c-keys" id="keys" data-open-id="sec-keys" aria-labelledby="keys-t" ${state.open.has('sec-keys') ? 'open' : ''}><summary id="sum-keys"${ok ? ' class="c-sum-x"' : ''}><h2 class="c-sec-t" id="keys-t">Key assumptions${info('i-keys', tip, 'About the key assumptions')}</h2><span class="c-sec-s">${esc(keysLine(rows, d))}</span>${ok ? xpBtn('keys', 'the key assumptions') : ''}</summary>
+  const an = ANALYSIS.custom; const ok = !!an && !an.pending; const rows = keyRows(d);
+  const tip = '<p>The inputs that move value most, biggest first: each moved 10% down and up on its own, with value after risks, as in the DCF tab’s sensitivities (years to construction moves a year later). A box here and the one in its group below are the same input. While you type in one, the rows keep their places; an edit anywhere else ranks them afresh.</p><p><b>Source.</b> <b>Study</b>: the loaded study’s figure, with its page in the report; a figure turned into the model’s units, such as a total spread per tonne, cites the page of the figure it comes from. <b>Typical</b>: a blank box, which takes the median of published studies. <b>Preset</b>: the country or state’s fiscal terms. <b>Default</b>: the model’s own figure for a blank box. <b>Needed</b>: the page has no figure for it, so it waits for yours. <b>Yours</b>: a figure you entered, with the study’s beside it and Reset.</p><p>The ±10% figures keep the risk settings as they are. A capex you change still counts as the study’s estimate while it stays within the accuracy the study states (±15% for most feasibility studies); beyond that it is your own number, and the Capex risk starts at High rather than the Medium of a feasibility study. The capex row says which.</p>';
+  const say = ok ? (d.loaded ? '' : '<p class="small muted">Check these next: they move value most. A grey figure is typical of published studies, or the country’s or the model’s own, until you type yours.</p>')
+    : rows.length ? `<p class="small muted">The reference data holds no typical ${METAL_NAME[comOf(d)].toLowerCase()} figure for these, so take them from your study.</p>` : '<p class="small muted">Fill in the basics first. The inputs that move value most then show here, the biggest first.</p>';
+  const body = `${say}${rows.length ? `<div class="table-wrap c-ka-w"><table class="cmp c-ka" data-xp-name="Key assumptions"><thead><tr><th scope="col">Input</th><th scope="col">Now</th><th scope="col">Source</th><th scope="col" class="n">${ok ? 'If −10%' : ''}</th><th scope="col" class="n">${ok ? 'If +10%' : ''}</th></tr></thead><tbody>${rows.map((r) => keyRowHTML(r, d, D)).join('')}</tbody></table></div>` : ''}${ok ? `
+    <p class="small muted">If −10% and If +10%: the change in value after risks when that input alone moves.</p>${basisLine()}` : ''}`;
+  return `<details class="c-sec c-wide c-keys" id="keys" data-open-id="sec-keys" aria-labelledby="keys-t"${openIf('sec-keys')}><summary id="sum-keys"${ok ? ' class="c-sum-x"' : ''}><h2 class="c-sec-t" id="keys-t">${stepNo(2, d)}Key assumptions${info('i-keys', tip, 'About the key assumptions')}</h2><span class="c-sec-s">${esc(keysLine(rows, d))}</span>${ok ? xpBtn('keys', 'the key assumptions') : ''}</summary>
     <div class="c-sec-b">${body}</div></details>`;
 }
-// Folded, the key assumptions name the three inputs that move value most.
+// Folded, the key assumptions name the three inputs that move value most, or say what the page waits for.
 function keysLine(rows, d) {
-  if (!rows.length) return 'Shows once the project can be valued';
-  const names = rows.map((r) => { const K = keyField(r, d); return K.live ? K.f.label : r.label; });
+  const an = ANALYSIS.custom; if (!an || an.pending) { const n = needKeys(d, (an && an.missing) || []).length; return n ? `${nOf(n, 'figure')} to fill in` : 'after the basics'; }
+  const names = sensNow().rows.slice(0, KEY_N).map((r) => { const K = keyField(r, d); return K.live ? K.f.label : r.label; });
   return `${names.slice(0, 3).join(' · ')}${names.length > 3 ? ` · ${names.length - 3} more` : ''}`;
 }
 
@@ -5134,7 +5225,7 @@ function onDepInput(t) {
   if (path === 'juris') { state.dep.royalty = null; state.dep.tax = null; state.dep.freeCarry = null; }
   if (path === 'route') { state.dep.recovery = null; state.dep.processing = null; }   // the typical values for the new route apply
   if (path === 'commodity' && v !== comOf(state.dep)) { switchCommodity(v); return; }
-  if (path === 'planMt' && v == null) { state.dep.planGrade = null; state.dep.inferredShare = null; }
+  if (path === 'planMt' && v == null) state.dep.inferredShare = null;
   if (path.startsWith('legs.')) state.dep.legs = legsTo(state.dep, Number(path.split('.')[1]));
   setPath(state.dep, path, v);
   if (path === 'asAt') rebaseStudy(state.dep);   // the study's figures come to the money of the new date
@@ -5200,13 +5291,12 @@ function setKpis(a, risk, base, be) {
 }
 // The menus beside the value: price deck, discount rate (real, in half points), case, and the exports.
 const RATE_STEPS = Array.from({ length: 31 }, (_, i) => i / 200);   // 0% to 15% real
-const exportMenu = () => `<p class="c-menu-h">Export this valuation</p><div class="c-menu">
-  <button type="button" class="c-menu-b" data-export="xlsx"><b>Excel model</b><small>Every input, the yearly cash flow and the bridge, with live formulas</small></button>
-  <button type="button" class="c-menu-b" data-export="pdf"><b>PDF memo</b><small>Deal price, key numbers, risks and the range of outcomes</small></button>
-  <button type="button" class="c-menu-b" data-export="csv"><b>CSV</b><small>Every figure, then every input</small></button>
-  <button type="button" class="c-menu-b" data-export="inputs"><b>Inputs only (Excel)</b><small>One sheet to fill in or change</small></button>
-  <button type="button" class="c-menu-b" data-export="study"><b>Study file (CSV)</b><small>${state.dep.loaded && studyById(state.dep.loaded.id) ? 'The study this project came from, as published, without your changes' : 'Your inputs laid out as a study, with what it found left to fill in'}</small></button></div>
-  <p class="c-menu-n small muted">The Excel and CSV files open again in this page: a study file as a study, the others as this run.</p>`;
+function exportMenu() {
+  const ex = state.dep.loaded && studyById(state.dep.loaded.id); const n = ex ? (studyChanges(state.dep) || []).length : 0; const b = (k, t, s) => `<button type="button" class="c-menu-b" data-export="${k}"><b>${t}</b><small>${s}</small></button>`; const l = (k, t) => `<button type="button" class="link-btn" data-export="${k}">${t}</button>`;
+  return `<p class="c-menu-h">Export this valuation</p><div class="c-menu">${b('xlsx', 'Excel model', 'Every input, the yearly cash flow and the bridge, with live formulas')}${b('csv', 'CSV', 'Every input, then every figure')}${b('pdf', 'PDF memo', 'Deal price, key numbers, risks and the range of outcomes')}</div>
+  <p class="c-menu-n small muted">The Excel model and the CSV open again here as this run, your changes included.</p>
+  <p class="c-menu-n small muted">Also: ${l('inputs', 'Inputs only (Excel)')}, and ${ex ? `${l('study', 'The study as published (CSV)')}${n ? `, without your ${nOf(n, 'change')}` : ''}` : `${l('study', 'Study file (CSV)')}, to add this project to the studies`}.</p>`;
+}
 function barControls(pending) {
   const cur = myDeck().id; const r = state.rateBy.custom; const on = (x) => Math.abs(x - r) < 5e-5;
   const steps = RATE_STEPS.some(on) ? RATE_STEPS : [...RATE_STEPS, r].sort((x, y) => x - y);
@@ -5216,13 +5306,14 @@ function barControls(pending) {
     <label><span class="c-ctl-k">Deck${warn ? ` <span class="c-ctl-w">· ${esc(g.flag.toLowerCase())}</span>` : ''}</span><select class="c-pick${warn ? ' c-pick-w' : ''}" id="vb-deck" data-dep-deck="1"${warn ? ` title="${esc(warn)}" aria-describedby="vb-deck-w"` : ''}>${Object.values(myDecks()).map((k) => `<option value="${k.id}"${k.id === cur ? ' selected' : ''}>${esc(k.label)}</option>`).join('')}</select></label>${warn ? `<span class="sr-only" id="vb-deck-w">${esc(warn)}</span>` : ''}
     <label><span class="c-ctl-k">Rate, real</span><select class="c-pick" id="vb-rate" data-dep-rate="1">${steps.map((x) => `<option value="${+(x * 100).toFixed(3)}"${on(x) ? ' selected' : ''}>${pct(x, 1)}</option>`).join('')}</select></label>
     <label><span class="c-ctl-k">Case</span><select class="c-pick" id="vb-case" data-role="case"><option value=""${cn.id === '' ? ' selected' : ''}>Base case</option>${state.cases.map((c) => `<option value="${esc(c.id)}"${c.id === cn.id ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}${cn.id === '~' ? '<option value="~" selected>Unsaved</option>' : ''}</select></label>
-    <button type="button" class="btn c-vb-exp" id="export" data-info="vb-export" aria-controls="pop" aria-expanded="false" aria-label="Export: Excel, PDF memo, CSV or inputs only"${canExport && !pending ? '' : ' hidden'}>${ICON_DOWNLOAD}<span>Export</span></button></div>`;
+    <button type="button" class="btn c-vb-exp" id="export" data-info="vb-export" aria-controls="pop" aria-expanded="false" aria-label="Export: Excel model, CSV, PDF memo and more"${canExport && !pending ? '' : ' hidden'}>${ICON_DOWNLOAD}<span>Export</span></button></div>`;
 }
-// What the page still has to be given before it can value the project: the resource and the country lead to their boxes.
+// What the page still has to be given before it can value the project, each led to its box: the resource and the country in the basics, the rest in Key
+// assumptions.
 function stillNeeds(an, max = 3) {
-  const m = an.missing || []; const to = (id, t) => `<button type="button" class="link-btn" data-go="inputs#${id}">${t}</button>`;
-  const all = [...(an.noResource ? [to('dep-ind-mt', 'the resource')] : []), ...m.map((x) => (x === 'the country' ? to('dep-juris', x) : esc(x)))];
-  return andList(all.length > max ? [...all.slice(0, max - 1), `${all.length - max + 1} more inputs`] : all);
+  const m = an.missing || []; const to = (id, t) => `<button type="button" class="link-btn" data-go="inputs#${id}">${esc(t)}</button>`; const names = Object.fromEntries(Object.entries(NEED_IN).map(([t, k]) => [k, t]));
+  const L = [...(an.noResource ? [['dep-ind-mt', 'the resource']] : []), ...(m.includes('the resource’s grade') ? [[`dep-${gradeGap(state.dep) || 'ind'}-g`, 'the resource’s grade']] : []), ...(m.includes('the country') ? [['dep-juris', 'the country']] : []), ...needKeys(state.dep, m).map((k) => [`ka-${k}`, names[k] || F[k].label.toLowerCase()])];
+  return andList((L.length > max ? [...L.slice(0, max - 1), [L[max - 1][0], `${L.length - max + 1} more inputs`]] : L).map((x) => to(...x)));
 }
 function renderTop() {
   const a = assetById('custom'); const an = ANALYSIS.custom;
@@ -6883,7 +6974,7 @@ function drawCharts() {
 /* ---------- Downloads: a CSV of everything, an Excel workbook with live formulas, a one-page PDF memo ---------- */
 // Inside claude.ai the viewer confirms each save; a page of its own downloads directly. A page framed elsewhere offers nothing.
 let saver = null; let canExport = window.self === window.top;
-const syncExport = () => { const b = document.getElementById('export'); if (b) b.hidden = !canExport || !!(ANALYSIS.custom && ANALYSIS.custom.pending); for (const el of document.querySelectorAll('.c-cmp-dl, [data-inputs-save], [data-ref-save]')) el.hidden = !canExport; };
+const syncExport = () => { const b = document.getElementById('export'); if (b) b.hidden = !canExport || !!(ANALYSIS.custom && ANALYSIS.custom.pending); for (const el of document.querySelectorAll('.c-cmp-dl, .st-form, [data-inputs-save], [data-ref-save]')) el.hidden = !canExport; };
 function initExport() {
   if (!window.claude || typeof window.claude.use !== 'function') return;
   window.claude.use('downloads').then((d) => { saver = d; canExport = !!d || window.self === window.top; syncExport(); }, () => {});
@@ -7013,9 +7104,10 @@ function buildCSV() {
   const line = (...cells) => csvOut(cells);
   const m2 = (x) => (x == null || !isFinite(x) ? '' : (x / 1e6).toFixed(2));
   const deck = myDeck();
-  const out = [line('Mine Valuation Tool', projectName(d)), line(`Cash flows discounted to ${asAtText(true)}; years to ${yearEndText()}; market data and filings to ${dataToText()}; ${moneyLabel()}; owner’s share unless stated`), line('Basis', basisText()), '', ''];   // the fourth line is filled in at the end
+  const out = [line('Mine Valuation Tool', projectName(d)), line(`Cash flows discounted to ${asAtText(true)}; years to ${yearEndText()}; market data and filings to ${dataToText()}; ${moneyLabel()}; owner’s share unless stated`), line('Basis', basisText()), '', ''];   // the fourth line is filled in at the end, with the rows the inputs are in
   out.push(line('Result', 'Value', 'Unit'), line('Risked NAV', m2(an.risk.npvAttr), 'US$M'), line('Unrisked NAV', m2(an.base.npvAttr), 'US$M'),
     line('IRR after risks', an.risk.irr == null ? '' : (an.risk.irr * 100).toFixed(1), '%'), line('Discount rate used', (an.risk.rate * 100).toFixed(2), '% real, with country risk'), '');
+  const cut = out.length;   // the inputs go in here, and the other results after them
   out.push(line('Key number', 'Value', 'Unit'), ...keyNumbers(a, an).map((k) => line(k.label, k.csv, k.unit)), '');
   const dv = dealValues(a, an); const dk = dv.k; const n2 = (x, dp = 4) => (x == null || !isFinite(x) ? '' : x.toFixed(dp));
   out.push(line('Deal', 'Value', 'Unit'), ...dv.views.flatMap((w) => [line(`${w.label}, low`, m2(w.lo), 'US$M'), line(`${w.label}, high`, m2(w.hi), 'US$M')]),
@@ -7068,9 +7160,9 @@ function buildCSV() {
     row('Mining tax on profit', (y) => m2(-(y.miningTax || 0))), row('Working capital', (y) => m2(-y.dWC)), row('Closure', (y) => m2(-y.closure)), row('Free cash flow', (y) => m2(y.fcf)),
     row('Owner’s share of positive cash flow, after the free carry and withholding tax (%)', (y) => (paidShare(a, y) * 100).toFixed(1)), row('Owner’s share of negative cash flow (%)', (y) => (y.fundShare * 100).toFixed(1)),
     row('Owner’s cash flow', (y) => m2(y.attrFcf)), row('Discount factor', (y) => y.df.toFixed(4)), row('Owner’s present value', (y) => m2(y.pvAttr)), '');
-  out[3] = line('To open this run again', `Give this file to the page: ${RUN_OPEN}. It reads the inputs from row ${out.length + 1} on, so edit those to change the run.`);
-  out.push(...runTable().rows.map((r) => line(...r.map(runCSV))));
-  return out.join('\r\n') + '\r\n';
+  const T = runTable().rows.map((r) => line(...r.map(runCSV)));
+  out[3] = line('To open this run again', `Give this file to the page: ${RUN_OPEN}. Its inputs are in rows ${cut + 1} to ${cut + T.length}: change those to change the run.`);
+  return [...out.slice(0, cut), ...T, '', line(RUN_END, 'What the inputs above gave when the file was saved. The page does not read these rows back: it works them out again.'), '', ...out.slice(cut)].join('\r\n') + '\r\n';
 }
 
 /* Excel: a store-only zip of SpreadsheetML parts. Cash-flow lines come from the model; totals, the owner's share,
@@ -7458,8 +7550,8 @@ function flexNote(a, r) {
 }
 
 function pendingHTML(an) {
-  const own = (an.missing || []).filter((x) => x !== 'the country').length; const one = own === 1;
-  return `<section class="panel c-panel"><p class="muted">Enter ${stillNeeds(an, Infinity)} to see the value.${own ? ` The reference data gives no typical value for ${own === (an.missing || []).length && !an.noResource ? (one ? 'it' : 'these') : one ? 'the last one' : `the last ${own}`}, so take ${one ? 'it' : 'them'} from your study.` : ''}</p><p><button type="button" class="btn" data-go="inputs">Go to Inputs</button></p></section>`;
+  const m = an.missing || []; const own = needKeys(state.dep, m).length; const one = own === 1; const first = an.noResource || m.includes('the country') || m.includes('the resource’s grade');
+  return `<section class="panel c-panel"><p class="muted">Enter ${stillNeeds(an, Infinity)} to see the value.${own ? ` The reference data gives no typical value for ${!first ? (one ? 'it' : 'these') : one ? 'the last one' : `the last ${own}`}, so take ${one ? 'it' : 'them'} from your study.` : ''}</p><p><button type="button" class="btn" data-go="inputs">Go to Inputs</button></p></section>`;
 }
 // The Overview: the deal price on the left; the key numbers, the diligence priorities, the range of outcomes and the returns to an exit on the right.
 const overviewHTML = (a, an) => `<div class="c-col">${dealHTML(a, an)}</div><div class="c-col">${keyNumbersHTML(a, an)}${dilHTML(a, an)}${rangeHTML(a, an)}${retHTML(a, an)}</div>`;
@@ -7971,7 +8063,7 @@ function refPanelHTML() {
 // back, while your project is the same one and has chosen nothing else. `was`: what the page called them before.
 function settleProject(was = {}) {
   const d = state.dep; const c = comOf(d); const told = []; const L = REF.lost && REF.lost.dep === d ? REF.lost : (REF.lost = { dep: d, juris: null, deck: null });
-  if (d.juris != null && !fieldOk('juris', d.juris, d)) { told.push(`It has no “${was.juris || d.juris}” among its tax presets and countries: choose your project’s country again, under Fiscal.`); L.juris = d.juris; d.juris = null; }
+  if (d.juris != null && !fieldOk('juris', d.juris, d)) { told.push(`It has no “${was.juris || d.juris}” among its tax presets and countries: choose your project’s country again, in The basics.`); L.juris = d.juris; d.juris = null; }
   else if (d.juris == null && L.juris != null && fieldOk('juris', L.juris, d)) { d.juris = L.juris; L.juris = null; told.push(`It has “${jurisOf(d.juris, c).label}”, so your project is back there.`); }
   const id = was.deckId || state.deckBy.custom;
   if (!myDecks()[id]) { state.deckBy.custom = CP[c].deck; if (id !== 'mydeck' && id !== 'studydeck') { L.deck = id; told.push(`It has no ${was.deck || `“${id}” deck`} for ${METAL_NAME[c].toLowerCase()}: your project is at the ${deckName(myDeck())} now.`); } }
@@ -8075,14 +8167,20 @@ function studyRowHTML(ex, cur) {
     <span class="c-study-n"><b>${esc(ex.label)}</b>${on ? ' <span class="pill flag-sourced">Open now</span>' : ''}${ex.src === 'file' ? ' <span class="pill flag-snap">Your file</span>' : ex.edited ? ' <span class="pill flag-snap" title="Its file has changed since the database’s index was written">Edited</span>' : ''}</span>
     <span class="c-study-m">${esc(meta)}</span><span class="c-study-v">${esc(cap1(ex.study.npvText))}</span></button></li>`;
 }
+// Studies that did not arrive, with a button to ask for them again.
+const AGAIN_BTN = '<button type="button" class="link-btn" data-studies-again>Try again</button>';
+function studiesLateHTML() {
+  const late = STUDY_DB.status === 'ok' ? STUDY_DB.rejected.filter((r) => r.lost) : []; if (!late.length) return '';
+  return `<p class="small c-db-stat c-db-bad" role="status"><b>${nOf(late.length, 'study', 'studies')} did not arrive</b> (${esc(andList(late.slice(0, 4).map((r) => r.id.replace(/^ex-/, '')).concat(late.length > 4 ? [`${late.length - 4} more`] : [])))}): the connection was slow or dropped. ${AGAIN_BTN}</p>`;
+}
 // The studies to choose from, by metal, then the database they were read from and any it turned away.
 function studyListHTML() {
   const D = STUDY_DB; const cur = state.begun && state.dep.loaded && typeof state.dep.loaded.id === 'string' ? state.dep.loaded.id : null;
   const groups = Object.keys(CP).map((c) => [c, EXAMPLES.filter((x) => comOf(x.d) === c)]).filter(([, l]) => l.length);
   const list = groups.map(([c, l]) => `<section class="c-study-g" aria-labelledby="sg-${c}"><h3 id="sg-${c}">${esc(METAL_NAME[c])}</h3><ul class="c-studies">${l.map((ex) => studyRowHTML(ex, cur)).join('')}</ul></section>`).join('');
-  const stat = D.status === 'ok' ? `<p class="small muted c-db-say">${esc(studyDbText())}. The page checks every cell of a study before it lists it. Opening one takes a copy, so your changes are yours alone.</p>`
-    : `<p class="small c-db-stat c-db-bad" role="alert"><b>${esc(studyDbText())}.</b> The other two ways in still work.</p>`;
-  const bad = D.rejected.length ? `<details class="c-db-rej" open><summary>${D.rejected.length} ${D.rejected.length === 1 ? 'study' : 'studies'} turned away</summary><ul class="small">${D.rejected.map((r) => `<li><b>${esc(r.id)}</b>: ${esc(r.bad.join('; '))}.</li>`).join('')}</ul></details>` : '';
+  const stat = D.status === 'ok' ? `<p class="small muted c-db-say">${esc(studyDbText())}. Opening a study takes a copy, so your changes are yours alone.</p>`
+    : `<p class="small c-db-stat c-db-bad" role="alert"><b>${esc(studyDbText())}.</b> The other two ways in still work.${D.lost ? ` ${AGAIN_BTN}` : ''}</p>`;
+  const turned = D.rejected.filter((r) => !r.lost); const bad = turned.length ? `<details class="c-db-rej" open><summary>${nOf(turned.length, 'study', 'studies')} turned away</summary><ul class="small">${turned.map((r) => `<li><b>${esc(r.id)}</b>: ${esc(r.bad.join('; '))}.</li>`).join('')}</ul></details>` : '';
   return `<section class="st-list${groups.length ? ' st-pick-on' : ''}" id="st-list" aria-labelledby="st-list-t"><h2 id="st-list-t">${groups.length ? 'Choose a study' : 'No study to choose from'}</h2>${startView.note ? `<div class="c-db-note small" id="st-note" role="status">${startView.note}</div>` : ''}
     ${D.status === 'ok' ? '' : stat}${list ? `<div class="st-groups">${list}</div>` : ''}${bad}${D.status === 'ok' ? stat : ''}
     <p class="small muted">${groups.length ? 'You can also <button type="button" class="link-btn" data-run-open>open study files</button> of your own for this visit.' : 'A study file of your own opens for this visit.'} A study is a CSV file, laid out like this page’s own export: to make one, choose Export in an open project, then Study file.</p></section>`;
@@ -8099,17 +8197,17 @@ function startHTML() {
   const card = (k, title, text, act) => `<section class="st-card${k === 'file' ? ' st-drop' : ''}" aria-labelledby="st-${k}">${startIcon(k)}<h2 id="st-${k}">${title}</h2>${text}<div class="st-b">${act}</div></section>`;
   return `<div class="st-top${go ? ' st-two' : ''}"><div class="st-h"><h1 id="st-title" tabindex="-1">Start a valuation</h1><p>Choose where the inputs come from.</p></div>${go}</div>
     <div class="st-cards">
-    ${card('blank', 'Blank slate', '<p>Nothing is filled in. Type in the resource, the country and your own figures; typical values show in grey as you go.</p>',
+    ${card('blank', 'Blank slate', '<p>Type your own project in. The country and the resource come first.</p>',
       BLANK_PRESETS.map(([id, l]) => `<button type="button" class="btn" data-load-study="${id}" aria-label="${esc(l)}">${esc(METAL_NAME[blankMetal(id)])}</button>`).join(''))}
-    ${card('study', 'A previous study', `<p>${ready ? `${nOf(EXAMPLES.length, 'published study', 'published studies')}, with the report’s page beside each main input. Value one as it stands, or change it.` : 'The published studies could not be read: see below.'}</p>${def ? `<p>New here? Open <button type="button" class="link-btn" data-load-study="${esc(def.id)}">${esc(def.label)}</button> as a worked example.</p>` : ''}`,
+    ${card('study', 'A previous study', `<p>${ready ? `${nOf(EXAMPLES.length, 'published study', 'published studies')}, to value as ${EXAMPLES.length === 1 ? 'it stands' : 'they stand'} or to change.` : 'The published studies could not be read: see below.'}</p>${def ? `<p>New here? Open <button type="button" class="link-btn" data-load-study="${esc(def.id)}">${esc(def.label)}</button>.</p>` : ''}${studiesLateHTML()}`,
       ready ? `<button type="button" class="btn st-pick" id="st-pick" aria-expanded="${list}" aria-controls="st-list">Choose a study</button>` : '<button type="button" class="btn" data-run-open>Open study files</button>')}
     ${list ? studyListHTML() : ''}
-    ${card('file', 'A file you exported', `<p>A CSV or Excel file saved from this page opens as the same run, with any changes you made to it. A study file opens here too.</p><p class="st-drop-n">You can also drop it anywhere on this screen.</p><div id="st-said" role="status">${S.said ? `<div class="c-ref-said small">${S.said}</div>` : ''}</div>`,
+    ${card('file', 'A file you exported', `<p>A CSV or Excel file saved from this page, or a study file.<span class="st-drop-n"> You can drop it on this screen.</span></p><p class="st-form"${canExport ? '' : ' hidden'}>No file yet? Fill in a blank form in Excel: ${andList(Object.keys(CP).map((c) => `<button type="button" class="link-btn" data-form="${c}" aria-label="Blank form for a ${METAL_NAME[c].toLowerCase()} project (Excel)">${METAL_NAME[c].toLowerCase()}</button>`)).replace(' and ', ' or ')}.</p><div id="st-said" role="status">${S.said ? `<div class="c-ref-said small">${S.said}</div>` : ''}</div>`,
       '<button type="button" class="btn" data-run-open>Choose a file</button>')}
     </div>
-    <section class="panel st-ref" aria-labelledby="st-ref-t"><h2 id="st-ref-t">Reference data</h2>
-      <p>Prices, indices, exchange rates, tax rates, typical values and comparables come from one Excel workbook. In use: ${refLineHTML()} To change them, download it, edit it in Excel and upload it here.</p>${refAsideHTML()}
-      ${refButtonsHTML('<button type="button" class="link-btn" data-open="data">What it holds</button>')}${refSaidHTML('st-ref-said')}</section>`;
+    <section class="panel st-ref" aria-labelledby="st-ref-t"><div class="st-ref-r"><div><h2 id="st-ref-t">Reference data</h2>
+      <p>Prices, tax rates, typical values and comparables come from one Excel workbook: ${refLineHTML()}</p></div>
+      ${refButtonsHTML('<button type="button" class="link-btn" data-open="data">What it holds</button>')}</div>${refAsideHTML()}${refSaidHTML('st-ref-said')}</section>`;
 }
 function drawStart() { morph($('#start'), startHTML()); syncExport(); }
 // Whether this browser tab was showing the project: loaded again, it goes straight back to it.
@@ -8124,18 +8222,21 @@ function showStart(list) {
 }
 // The project's tabs take the screen: as you left them or, for a project just opened, from Inputs or the tab the address named.
 function enterProject(fresh) {
+  if (fresh) openSteps();
   const from = document.body.dataset.view; if (from === 'app') return;
   if (fresh) { for (const t of TABS) tabScroll[t] = 0; state.tab = startView.tab || 'inputs'; }
   Object.assign(startView, { note: '', said: '', lost: '', tab: null }); REF.said = null; keepOpen(true);
   setView('app'); setTab(state.tab, { redraw: true, focus: from === 'start' });
 }
 // Study files of your own, as fileHolds gives them: checked like the database's and kept for this visit. One that passes alone is loaded. One
-// the database already has opens that; another with the name of one of its studies goes by that name and a number.
+// the database already has opens that; another with the name of one of its studies goes by that name and a number. One that is not finished, given
+// alone, opens as a project of yours (openDraft).
 function openStudies(got) {
   const taken = new Set(STUDY_RAW.filter((r) => r.src === 'db').map((r) => r.id)); const add = []; const ok = []; const no = []; const cited = (x) => JSON.stringify(Object.entries(x.pages).sort());
   for (const g of got) {
     if (!g.study) { no.push([g.name, g.why || 'it is a run, not a study. Open it by itself.']); continue; }
-    const raw = { id: studyIdOf(g.name), src: 'file', book: g.study }; const { ex, bad } = takeStudy(raw); if (!ex) { no.push([g.name, `${esc(bad.join('; '))}.`]); continue; }
+    const raw = { id: studyIdOf(g.name), src: 'file', book: g.study }; const { ex, bad, draft } = takeStudy(raw); if (!ex && draft && got.length === 1 && openDraft(draft, g.name)) return true;
+    if (!ex) { no.push([g.name, `${esc(bad.join('; '))}.${draft ? ' Fill that in and open it again. A project of your own opens again as it was from its CSV or Excel export.' : ''}`]); continue; }
     const twin = EXAMPLES.find((x) => x.src === 'db' && x.sha === ex.sha && cited(x) === cited(ex)); if (twin) { ok.push(twin.id); continue; }
     const base = raw.id; for (let n = 2; taken.has(raw.id); n++) raw.id = `${base}-${n}`;
     taken.add(raw.id); add.push(raw); ok.push(raw.id);
@@ -8178,23 +8279,30 @@ function startProject(dep) {
   renderAll(true); enterProject(true);
 }
 const undoButton = () => (state.undo ? ' <button type="button" class="link-btn" data-undo-load>Undo</button>' : '');
-// A new project of a metal, open at its Deposit group. `keep` is what stays when you change the metal of the one you have.
+// Folds opened in the page and kept open. Redrawing leaves a fold as it is, so each is opened on the page too. A project of your own opens with its
+// first two steps unfolded: the basics, then what to fill in next.
+function openFolds(...ids) { for (const id of ids) { state.open.add(id); const el = document.querySelector(`[data-open-id="${id}"]`); if (el) el.open = true; } }
+const openSteps = () => { if (!state.dep.loaded) openFolds('sec-deposit', 'sec-keys'); };
+// A new project of a metal, open at the top. `keep` is what stays when you change the metal of the one you have.
 function newProject(c, keep) {
-  startProject({ ...blankDeposit(c), ...keep }); setTab('inputs', { keepScroll: true });
-  const sec = document.querySelector('[data-open-id="sec-deposit"]'); sec.open = true; state.open.add('sec-deposit');
+  const was = state.begun ? projectName() : ''; startProject({ ...blankDeposit(c), ...keep }); setTab('inputs', { keepScroll: true });
   if (keep) $('#dep-commodity').focus({ preventScroll: true });
-  else { sec.scrollIntoView({ block: 'start' }); if (window.matchMedia('(pointer: fine)').matches) $('#dep-name').focus({ preventScroll: true }); }
-  showToast(`<b>${esc(newName(c))}</b>: nothing is filled in${keep && keep.name ? ' but its name' : ''}. Start with the resource and the country. A box you leave blank takes the grey figure in it.${undoButton()}`);
+  else { window.scrollTo(0, 0); if (window.matchMedia('(pointer: fine)').matches) $('#dep-name').focus({ preventScroll: true }); }
+  const kept = keep ? [keep.name && 'name', keep.juris != null && 'country', keep.stage && 'stage'].filter(Boolean) : [];
+  if (state.undo) showToast(keep ? `<b>Now a ${METAL_NAME[c].toLowerCase()} project.</b> Most inputs mean something else for another metal, so they start again${kept.length ? `; its ${andList(kept)} stayed` : ''}.${undoButton()}` : `<b>${esc(newName(c))}</b> is open in place of ${esc(was)}.${undoButton()}`);
 }
-// Nearly every input means something different for another metal, so changing it starts the project again.
-const switchCommodity = (c) => { const d = state.dep; newProject(c, { name: d.loaded ? null : d.name, buyer: d.buyer ?? null, dealCcy: d.dealCcy ?? null }); };
+// Nearly every input means something different for another metal, so changing it starts the project again. What says which project it is stays: for one
+// of yours its name, its stage, and its country where the new metal has it too.
+function switchCommodity(c) {
+  const d = state.dep; const own = !d.loaded; newProject(c, { name: own ? d.name : null, stage: own ? d.stage ?? null : null, juris: own && d.juris != null && fieldOk('juris', d.juris, { commodity: c }) ? d.juris : null, costCcy: own ? d.costCcy ?? null : null, buyer: d.buyer ?? null, dealCcy: d.dealCcy ?? null });
+}
 function loadPreset(v) {
   const p = PRESETS.find(([k]) => k === v); if (!p) return;
   const ex = studyById(v); if (!ex) { newProject(blankMetal(v)); return; }
   startProject(withStudy(ex, p[1]));
-  const notes = [esc(studyMoneyNote(ex, state.dep)), ex.mine ? esc(ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
+  const notes = [studyMoneyNote(ex, state.dep) ? `its ${ex.year} figures in ${esc(moneyName(moneyYearOf(state.dep.asAt)))}` : '', ex.mine ? esc(ex.mineNote || `${jurisOf(ex.d.juris, comOf(ex.d)).label}’s terms today`) : ''].filter(Boolean);
   const built = builtSince(state.dep);
-  showToast(`${esc(p[1])} loaded${ex.src === 'file' ? ' from your file' : ''}${notes.length ? `, with ${notes.join(' and ')}` : ''}.${built ? ` A snapshot of the ${ex.year} study: the mine has since been built (first production ${esc(ymText(built.actual))}).` : ''}${undoButton()}`);
+  showToast(`<b>${esc(p[1])}</b> is open${ex.src === 'file' ? ' from your file' : ''}${notes.length ? `, with ${notes.join(' and ')}` : ''}.${built ? ` The mine has since been built: first production ${esc(ymText(built.actual))}.` : ''}${undoButton()}`);
 }
 function undoLoad() {
   const u = state.undo; if (!u) return;
@@ -8294,8 +8402,9 @@ function cleanDeposit(x) {
   return d;
 }
 // Open a run: the project and its settings replace the ones here, with one step back. One the page cannot value is not opened.
-// `o` is an older inputs file's JSON, or the table of a CSV or Excel export as readRun gives it, with what that could not use in `odd`.
-function openRun(o, name, odd = []) {
+// `o` is an older inputs file's JSON, or the table of a CSV or Excel export as readRun gives it, with what that could not use in `odd`. `more`
+// is what else to say of it.
+function openRun(o, name, odd = [], more = '') {
   const no = (why) => { openSay(`<b>${esc(name)}</b> was not opened: ${why}.`); return false; };
   if (!(Number(o.version) >= 1)) return no('it has no version');
   if (Number(o.version) > INPUTS_VERSION) return no('it comes from a newer version of this page');
@@ -8336,7 +8445,7 @@ function openRun(o, name, odd = []) {
   const rev = revised ? ` Its study, ${esc(exF.label)}, has changed in the studies database since the file was saved: your inputs are as saved, and the study’s figures shown beside them are the new ones.`
     : gone ? ` The study it started from, ${esc(rawL.id)}, is not in the studies database here: your inputs are as saved, without its page references.` : '';
   const ref = moved ? ` It was saved with other reference data (${esc(book)}), so a blank input can take another value now.` : '';
-  const said = `Opened <b>${esc(dep.name || name)}</b>${when}${same}.${lost}${rev}${ref}`; const undoBtn = undoButton();
+  const said = `Opened <b>${esc(dep.name || name)}</b>${when}${same}.${lost}${rev}${ref}${more}`; const undoBtn = undoButton();
   if (!left.length) { openSay(`${said}${undoBtn}`); return true; }
   const one = left.length === 1; const where = (q) => `${q.r == null ? '' : `Row ${q.r}, `}${esc(q.label)}`;
   openSheet('Opened, with some cells left out', `<p>${said}</p><p><b>The page could not use ${one ? 'one cell' : `${left.length} cells`}</b> of ${esc(name)}, so ${one ? 'it is' : 'they are'} as if left blank:</p>
@@ -8355,13 +8464,26 @@ function openInputs(txt, name) {
   if (!o || typeof o !== 'object' || o.format !== INPUTS_FORMAT) { openSay(`<b>${esc(name)}</b> was not opened: it is not an inputs file from this page.`); return false; }
   return openRun(o, name);
 }
-/* A file of yours: a run exported from the page (the CSV, either Excel workbook, or an older inputs file, .json) or a study file (the CSV, or
-   that saved from Excel). What it is comes from what it holds, not from its name: { run }, { old: its text }, { study: its cells }, or { why }
-   when it is none of them. Nothing in it runs. */
+/* A file of yours: a run exported from the page (the CSV, either Excel workbook, or an older inputs file, .json), a form filled in, or a study
+   file (the CSV, or that saved from Excel). What it is comes from what it holds, not from its name: { run }, { old: its text }, { study: its
+   cells }, or { why } when it is none of them. Nothing in it runs. */
 const RUN_MAX = 8e6;
+// What a file with no table of inputs is, by its first two rows: one of the other files that go with this page or come from it, and where it goes, or
+// none of them.
+function otherFile(book) {
+  const rows = book.sheets.flatMap((s) => s.rows.slice(0, 2)).map((q) => Array.from(q.cells, (x) => (x ? cellStr(x) : ''))); const top = (rows[0] || []).map(plainKey); const first = top[0] || '';
+  if (/^research notes\b/.test(first)) {   // data/research-notes
+    const m = /([a-z0-9-]+\.csv) is the study file/i.exec((rows[1] || []).join(' ')); const ex = m && studyById(studyIdOf(m[1]));
+    return `it holds notes on a published report, for people to read: the page cannot value them. ${ex ? `Their study is in the list: <button type="button" class="link-btn" data-load-study="${esc(ex.id)}">Open ${esc(ex.label)}</button>` : m ? `The study file made from them is ${esc(m[1])}.` : 'No study file has been made from them yet.'}`;
+  }
+  if (/^the studies the mine valuation tool lists/.test(first)) return 'it is the page’s own list of its studies, which it reads by itself. Choose one under A previous study.';
+  if (top.includes('kind') && top.includes('name')) return `it is a list of comparables. Import it on the ${state.begun ? '<button type="button" class="link-btn" data-go="comps">Comps tab</button>' : 'Comps tab, once a project is open'}.`;
+  if (/^basis: /.test(plainKey((rows[1] || [])[0] || ''))) return 'it is one table from this page, saved on its own: it holds results, not the inputs behind them. For a file that opens again, open the project, press <b>Export</b> at the top and choose CSV or Excel model.';   // xpTableLines
+  return first === 'mine valuation tool' ? 'it comes from an earlier version of this page, whose exports held the results and not the inputs behind them.'
+    : 'it holds no table of inputs. This page opens the CSV and Excel files it saves, its study files and the blank form: each has a row with the headings Input and Value, and an input on each row under it.';
+}
 async function fileHolds(file) {
   const no = (why) => ({ why }); if (file.size > RUN_MAX) return no(`it is over ${RUN_MAX / 1e6} MB.`);
-  const old = 'it comes from an earlier version of this page, whose exports held the results and not the inputs behind them.'; const none = 'it holds no table of inputs. The page looks for the one its exports and its study files carry, with the headings Input, Value and Key.';
   let b = null; try { b = new Uint8Array(await file.arrayBuffer()); } catch (e) { return no('it could not be read.'); }
   if (!b.length) return no('it is empty.');
   const sig = Array.from(b.slice(0, 4), (x) => x.toString(16).padStart(2, '0')).join(''); let book = null;
@@ -8371,7 +8493,7 @@ async function fileHolds(file) {
       book = await readXlsx(b.buffer, (n) => plainKey(n) === plainKey(RUN_SHEET)); const tabs = new Set(book.sheets.map((s) => plainKey(s.name)));
       if (!tabs.has(plainKey(RUN_SHEET))) {
         if ([...REF_TABS].filter((t) => tabs.has(t)).length > 2) return no('it is a reference workbook, with prices, tax terms and comparables in place of a project. Upload it under <button type="button" class="link-btn" data-open="data">Reference data</button>.');
-        if (tabs.has('cash flow after risks')) return no(old);
+        if (tabs.has('cash flow after risks')) return no('it comes from an earlier version of this page, whose exports held the results and not the inputs behind them.');
         book = await readXlsx(b.buffer);
       }
     } else {
@@ -8379,13 +8501,8 @@ async function fileHolds(file) {
       if (/^\s*\{/.test(text)) { let o = null; try { o = JSON.parse(text); } catch (e) { return no('it is cut short or damaged.'); } return o.format === 'mine-study' ? no('it is a study in the JSON form of early January 2027. Studies are CSV files now, laid out like this page’s own export.') : { old: text }; }
       const t = csvTable(text); book = t.book;
       if (t.split) return no(`${t.why}. Save it as an Excel workbook (.xlsx) and open that.`);
-      if (t.why) {
-        const top = ((book.sheets[0].rows[0] || {}).cells || []).map((x) => (x ? plainKey(cellStr(x)) : ''));
-        if (top.includes('kind') && top.includes('name')) return no(`it is a list of comparables. Import it on the ${state.begun ? '<button type="button" class="link-btn" data-go="comps">Comps tab</button>' : 'Comps tab, once a project is open'}.`);
-        return no(top[0] === 'mine valuation tool' ? old : none);
-      }
     }
-    const T = inputsIn(book); if (!T) return no(none); if (T.study) return { study: book };
+    const T = inputsIn(book); if (!T) return no(otherFile(book)); if (T.study) return { study: book };
     const R = readRun(book); return R.why ? no(`${esc(R.why)}.`) : { run: R };
   } catch (e) { return no(`${esc(plainReason(e))}.`); }
 }
@@ -8453,11 +8570,12 @@ function applySettings(o) {
 }
 
 /* ---------- The run as a table: every input and setting, for people to read and change, and for the page to open again ---------- */
-// The last section of the CSV export, and the Your inputs sheet of the Excel ones. Each input has a row, found again by its Key; the
+// Near the top of the CSV export, and the Your inputs sheet of the Excel ones. Each input has a row, found again by its Key or its name; the
 // tables with a row a year follow. Opening one checks every cell against what its box takes: one the page cannot use is left blank and named.
 const RUN_SHEET = 'Your inputs'; const RUN_LISTS = 'Choices';
 const RUN_OPEN = 'New or open, then A file you exported';   // where the page takes one back
 const RUN_COLS = ['Section', 'Input', 'Value', 'Unit', 'If blank', 'What it takes', 'Key', 'What it is'];
+const RUN_END = 'Results of this run';   // in the CSV, the row where the inputs end
 const RUN_WIDTHS = [25, 38, 26, 15, 38, 50, 15, 90];
 const RUN_YES = [[true, 'Yes'], [false, 'No']];
 const runGet = (o, at) => at.reduce((x, k) => (hasOwn(x, k) ? x[k] : null), o) ?? null;
@@ -8622,13 +8740,31 @@ function runSheets(T = runTable()) {
     { name: RUN_LISTS, widths: L.map(([, l]) => Math.min(48, Math.max(12, ...[l.title, ...l.items].map((t) => t.length + 2)))), freeze: [0, 1], rows: [L.map(([, l]) => ({ v: l.title, s: 1 })), ...Array.from({ length: n }, (_, i) => L.map(([, l]) => l.items[i] ?? ''))] }];
 }
 const buildRunXLSX = () => xlsxPack(runSheets());
+/* A blank form for a metal: the inputs a report gives, in the same table and order, short enough to fill in away from the page. It opens here as any
+   run does, and the page asks for whatever it still needs. */
+const FORM_KEYS = new Set(['name', 'commodity', 'juris', 'stage', 'costCcy', ...['mea', 'ind', 'inf'].flatMap((k) => [`${k}.mt`, `${k}.g`]), 'includeInferred', 'method', 'planMt', 'planGrade', 'rate', 'strip', 'miningOp', 'miningUg', 'route', 'recovery', 'concGrade', 'concGradeCu',
+  'processing', 'ga', 'freight', 'refining', 'capex', 'sustaining', 'closure', 'decisionYears', 'buildYears', 'lt', 'rateIn', 'asAt', 'royalty', 'tax', 'dealCcy', 'sharePrice', 'sharesM', 'cashM', 'debtM', 'file.version']);
+function formTable(c) {
+  const d = blankDeposit(c); const lists = new Map(); const must = new Set(['juris', ...needKeys(d, depositDerived(d).missing)]); const res = /^(mea|ind|inf)[.]/;
+  const fill = (v, f) => { if (f.list && !lists.has(f.list)) lists.set(f.list, { title: f.list === 'yes' ? 'Yes or No' : f.label, items: f.of.map((x) => x[1]) }); return { v, k: 'in', list: f.list, free: f.free }; };
+  const rows = [[{ v: `Blank form: a ${METAL_NAME[c].toLowerCase()} project`, k: 't' }],
+    [runNote(`Fill in the Value column, save the file and give it to the page: ${RUN_OPEN}. Only the rows marked “needed” must be filled in: a blank cell takes what If blank says.`)],
+    [runNote('The page has the rest: a plan or capex year by year, haulage, tax detail and the risk settings. Open this there first, then Save inputs (Excel) gives the full table.')], []];
+  const head = rows.length; rows.push(RUN_COLS.map((v) => ({ v, k: 'h' })));
+  for (const f of runFields(d)) {
+    if (!FORM_KEYS.has(f.key)) continue;
+    const v = f.key === 'file.version' ? INPUTS_VERSION : runCell(f, runGet({ deposit: d, settings: {} }, f.at), d); const need = must.has(f.key) ? 'needed' : res.test(f.key) ? 'needed for at least one of the three' : '';   // filled in only where a blank project on the page is
+    rows.push([f.sec, f.label, f.about ? v : fill(v, f), f.unit, need ? { v: need, k: 'h' } : runBlank(f, d), runTakes(f), runNote(f.key), f.help]);
+  }
+  return { rows, lists, head };
+}
 
 /* Reading one back. A problem is { r: its row, label, why }; the run opens with that cell as if it were blank. */
 // The sheet's heading row: where it is, and the column of each heading.
 function runHead(sheet) {
   for (let i = 0; i < sheet.rows.length; i++) {
     const col = new Map(); sheet.rows[i].cells.forEach((x, j) => { const k = x ? plainKey(cellStr(x)) : ''; if (k && !col.has(k)) col.set(k, j); });
-    if (col.has('value') && col.has('input') && (col.has('key') || col.has('section'))) return { i, col };
+    if (col.has('value') && col.has('input')) return { i, col };   // the other headings help, and a plain list of inputs will do
   }
   return null;
 }
@@ -8640,6 +8776,11 @@ function runNum(f, x) {
   const w = Math.min(f.hi ?? Infinity, Math.max(f.lo ?? -Infinity, f.step ? Math.round(v / f.step) * f.step : v));
   if (Math.abs(w - v) > 1e-9 * Math.max(1, Math.abs(v)) || (f.over != null && !(v > f.over))) cellNo(`${quoted(x)} is not ${runRange(f)}`);
   return f.mul ? +(v / f.mul).toPrecision(12) : v;
+}
+// A month that a spreadsheet saved as its first day, in the order of its own country: 07/01/2018 and 01/07/2018 are both Jul 2018.
+function monthSaved(t) {
+  const m = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2}|\d{4})$/.exec(t); if (!m) return null; const a = +m[1]; const b = +m[2]; const mo = a === 1 ? b : b === 1 ? a : 0;
+  return mo >= 1 && mo <= 12 ? `${m[3].length === 2 ? '20' : ''}${m[3]}-${String(mo).padStart(2, '0')}` : null;
 }
 // One cell of a row, as the run keeps it.
 function runRead(f, x) {
@@ -8656,7 +8797,7 @@ function runRead(f, x) {
       const v = t.split(';').map((s) => s.trim()).filter(Boolean).map((s) => { const m = /^(.*?)\s*%$/.exec(s); const n = typedNum(m ? m[1] : s); return n == null ? NaN : m ? +(n / 100).toPrecision(12) : n; });
       return v.length && v.length <= 6 && v.every((n) => n >= 0 && n <= 1) ? v : no(`${orList(f.of.map((q) => q[1]))}, or up to six shares such as 50%; 75%`); }
     case 'year': case 'yr': return /^\d{4}$/.test(t) ? +t : no('a year, such as 2034');
-    case 'when': return CELL.date({ as: ['day', 'month'] }, x);
+    case 'when': return monthSaved(t) || CELL.date({ as: ['day', 'month'] }, x);
     case 'list': return t.split(';').map((s) => s.trim()).filter(Boolean).map((s) => (named(f.of, s) || cellNo(`“${cut40(s)}” is not one of the page’s build outcomes`))[0]);
     default: return null;
   }
@@ -8699,7 +8840,7 @@ function inputsIn(book) {
   const cell = (row, name) => { const j = H.col.get(name); return j == null ? null : row.cells[j] || null; }; const str = (row, name) => { const x = cell(row, name); return x ? cellStr(x) : ''; };
   const titles = new Map([...runTables({}), ...studyTables({})].map((T) => [plainKey(T.first), T.title])); const parts = [{ rows: [] }];
   for (const row of S.rows.slice(H.i + 1)) {
-    if (!row.cells.some(Boolean)) continue;
+    if (!row.cells.some(Boolean)) continue; if (row.cells[0] && plainKey(cellStr(row.cells[0])) === plainKey(RUN_END)) break;
     const j = row.cells.findIndex((x) => x && x.t === 's' && titles.has(plainKey(cellStr(x)))); const rows = parts[parts.length - 1].rows;
     if (j < 0) { rows.push(row); continue; }
     const k = plainKey(cellStr(row.cells[j])); const title = titles.get(k); const last = rows[rows.length - 1];
@@ -8710,14 +8851,15 @@ function inputsIn(book) {
 }
 // Which metal a table is for, or why the page cannot tell.
 function tableMetal(T) {
-  const row = T.rows.find((q) => plainKey(T.str(q, 'key')) === 'commodity') || T.rows.find((q) => plainKey(T.str(q, 'input')) === 'commodity'); const x = row && T.cell(row, 'value');
+  const row = T.rows.find((q) => plainKey(T.str(q, 'key')) === 'commodity') || T.rows.find((q) => ['commodity', 'metal'].includes(plainKey(T.str(q, 'input')))); const x = row && T.cell(row, 'value');
   if (!x) return { why: 'its Commodity row is blank or missing, so the page cannot tell which metal it is' };
   try { return { c: runRead({ t: 'pick', key: 'commodity', of: OPT.commodity }, x) }; } catch (e) { if (!e.cell) throw e; return { why: `its Commodity ${e.message}` }; }
 }
-// What a row is: by its key or, where that is blank, by its section and name.
+// What a row is: by its key or, where that is blank, by its section and name, or its name alone (the project's own input, where a risk shares it).
+const ROW_ALSO = { ...Object.fromEntries(Object.entries(NEED_IN).map(([t, k]) => [plainKey(t), k])), metal: 'commodity', country: 'juris', state: 'juris' };   // other names for these, the page's own among them
 function rowField(T, FS) {
-  const byKey = new Map(FS.map((f) => [plainKey(f.key), f])); const byName = new Map(FS.map((f) => [`${plainKey(f.sec)}|${plainKey(f.label)}`, f]));
-  return (row) => { const key = T.str(row, 'key'); return (key ? byKey.get(plainKey(key)) : byName.get(`${plainKey(T.str(row, 'section'))}|${plainKey(T.str(row, 'input'))}`)) || null; };
+  const byKey = new Map(FS.map((f) => [plainKey(f.key), f])); const byName = new Map(FS.map((f) => [`${plainKey(f.sec)}|${plainKey(f.label)}`, f])); const byLabel = new Map([...FS].reverse().map((f) => [plainKey(f.label), f]));
+  return (row) => { const key = T.str(row, 'key'); if (key) return byKey.get(plainKey(key)) || null; const t = plainKey(T.str(row, 'input')); return byName.get(`${plainKey(T.str(row, 'section'))}|${t}`) || byLabel.get(t) || (hasOwn(ROW_ALSO, t) && byKey.get(plainKey(ROW_ALSO[t]))) || null; };
 }
 // A run from a file's sheets: { o: the run, odd: what could not be used }, { why } when it cannot be opened, or null when it holds no such table.
 function readRun(book) {
@@ -8726,17 +8868,18 @@ function readRun(book) {
   const odd = []; const d = { commodity: c }; const FS = runFields(d); const fieldOfRow = rowField(T, FS);
   const o = { table: true, deposit: { mea: { mt: null, g: null }, ind: { mt: null, g: null }, inf: { mt: null, g: null }, deck: 'req', sched: null, capexSched: null, legs: null, buildsOut: null }, settings: { mc: {}, ret: {}, comps: {} }, file: {}, soft: {} };
   for (const f of FS) if (f.f && f.at[0] === 'deposit') o.deposit[f.key] = null;
-  const seen = new Set(); let exit = null;
+  const seen = new Set(); const there = new Set(); let exit = null;   // the rows that hold something, and every row there is
   for (const row of T.rows) {
     const key = T.str(row, 'key'); const x = T.cell(row, 'value'); const label = T.str(row, 'input') || key;
     const f = fieldOfRow(row) || (/^pick\.[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(key) ? runPick(key.slice(5)) : null);
     if (f && f.t === 'level' && !x) { const s = plainKey(T.str(row, 'if blank').split(',')[0]); const l = LEVELS.find((q) => plainKey(LEVEL_NAME[q]) === s); if (l) o.soft[f.at[2]] = l; }   // where it stood when saved
-    if (!x) continue;
+    if (f) there.add(f.key); if (!x) continue;
     if (!f) { odd.push({ r: row.r, label: label || 'A row with no name', why: hasOwn(F, key) ? `it is not an input for ${METAL_NAME[c].toLowerCase()}` : 'the page has no such input' }); continue; }
     if (seen.has(f.key)) { odd.push({ r: row.r, label: f.label, why: 'it is there twice: the first one is used' }); continue; }
     seen.add(f.key);
     try { const v = runRead(f, x); if (f.f && f.at[0] === 'deposit' && !fieldOk(f.key, v, d)) cellNo(`${quoted(x)} is not something this input takes`); if (f.t === 'year') exit = { r: row.r, f, v }; else runSet(o, f.at, v); } catch (e) { if (!e.cell) throw e; odd.push({ r: row.r, label: f.label, why: e.message }); }
   }
+  if (!there.has('includeInferred')) o.deposit.includeInferred = true;   // a plain list that does not say: counted, as in a project typed into the page
   d.asAt = o.deposit.asAt; d.costCcy = o.deposit.costCcy;   // the years below are named from the valuation date in the file
   if (exit) { const v = exit.v - yearOffOf(d.asAt); if (v >= MODEL.firstYear && v < MODEL.firstYear + MC.years) runSet(o, exit.f.at, v); else odd.push({ r: exit.r, label: exit.f.label, why: `${exit.v} is not a year from ${MODEL.firstYear + yearOffOf(d.asAt)}` }); }
   const TS = new Map(runTables(d).map((t) => [plainKey(t.first), t])); const had = new Set();
@@ -8856,10 +8999,11 @@ function studyTable(o) {
   return rows;
 }
 const studyCSV = (o) => `${studyTable(o).map((r) => csvOut(r.map(runCSV))).join('\r\n')}\r\n`;
-// A study from a file's sheets: { o: its record, bad: [] }, or { o: null, bad: why it is turned away }, each by its row in the file.
+// A study from a file's sheets: { o: its record, bad: [] }, or { o: null, bad: why it is turned away }, each by its row in the file. When nothing
+// in it is wrong and it only lacks something, draft is { o, lacks: what, by name }.
 function readStudy(book) {
   const T = inputsIn(book); const M = T ? tableMetal(T) : { why: 'it holds no table of inputs' }; if (M.why) return { o: null, bad: [M.why] };
-  const bad = []; const no = (r, label, why) => bad.push(`${r == null ? '' : `row ${r}, `}${label}: ${why}`); const metal = METAL_NAME[M.c].toLowerCase(); const ours = 'it is set in your project, not in a study: leave it blank';
+  const bad = []; const lacks = []; const no = (r, label, why) => bad.push(`${r == null ? '' : `row ${r}, `}${label}: ${why}`); const metal = METAL_NAME[M.c].toLowerCase(); const ours = 'it is set in your project, not in a study: leave it blank';
   const o = { study: {}, facts: {}, deposit: {}, prices: null, mine: {}, pages: {}, notes: [], version: null }; const d = { commodity: M.c, costCcy: null };
   const of0 = rowField(T, studyFields(d)); const cRow = T.rows.find((row) => (of0(row) || {}).key === 'costCcy'); const cx = cRow && T.cell(cRow, 'value');   // the currency first: the rows are in it
   if (cx) try { d.costCcy = runRead({ t: 'pick', of: OPT.ccy }, cx); } catch (e) { if (!e.cell) throw e; }
@@ -8891,18 +9035,34 @@ function readStudy(book) {
       if (about.length > 60 || text.length > 4000) no(row.r, t.title, `a note takes up to 4,000 characters, and what it is about up to 60`); else if (o.notes.length >= t.max) { no(row.r, t.title, `there are more than ${t.max}`); break; } else o.notes.push([about, text]);
     }
   }
-  const miss = FS.filter((f) => f.need && !hurt.has(f.key) && runGet(o, f.at) == null).map((f) => f.label); if (miss.length) bad.push(`it needs a value for ${andList(miss)}`);
-  const s = o.study; const D = o.deposit; const ccy = D.costCcy || 'USD'; const say = (k, why) => { if (!hurt.has(k)) no(seen.get(k), FS.find((f) => f.key === k).label, why); };
-  if (!hurt.has('costCcy') && (ccy !== 'USD' ? D.costFx == null : D.costFx != null && D.costFx !== 1)) say('costFx', ccy !== 'USD' ? `costs in ${CCY_SYM[ccy]} need the rate the study turns them into US$ at` : 'its costs are in US$: leave it blank');
+  const miss = FS.filter((f) => f.need && !hurt.has(f.key) && runGet(o, f.at) == null).map((f) => f.label); if (miss.length) lacks.push([`it needs a value for ${andList(miss)}`, ...miss]);
+  const s = o.study; const D = o.deposit; const ccy = D.costCcy || 'USD'; const nameOf = (k) => FS.find((f) => f.key === k).label; const say = (k, why) => { if (!hurt.has(k)) no(seen.get(k), nameOf(k), why); };
+  const lack = (k, why) => { if (!hurt.has(k)) lacks.push([`${seen.has(k) ? `row ${seen.get(k)}, ` : ''}${nameOf(k)}: ${why}`, nameOf(k)]); };
+  if (!hurt.has('costCcy') && ccy !== 'USD' && D.costFx == null) lack('costFx', `costs in ${CCY_SYM[ccy]} need the rate the study turns them into US$ at`);
+  if (!hurt.has('costCcy') && ccy === 'USD' && D.costFx != null && D.costFx !== 1) say('costFx', 'its costs are in US$: leave it blank');
   if (s.year != null && !(s.year <= 2030 && levelOf(ccy, s.year) > 0)) say('study.year', `${s.year} is not a year the price indices in the reference data cover`);
-  if ((s.accLo == null) !== (s.accHi == null)) say(s.accLo == null ? 'study.accLo' : 'study.accHi', 'the accuracy needs both, how far below and how far above');
+  if ((s.accLo == null) !== (s.accHi == null)) lack(s.accLo == null ? 'study.accLo' : 'study.accHi', 'the accuracy needs both, how far below and how far above');
   if (s.built != null && (s.ownBuild != null || +s.built.slice(0, 4) < s.year)) say('study.built', s.ownBuild != null ? 'its own build, above, gives this: leave one of the two blank' : `it is before the study’s own year, ${s.year}`);
-  if (s.checkNpv != null ? !s.checkText : s.checkIrr != null || s.checkText) say(s.checkNpv != null ? 'study.checkText' : 'study.checkNpv', 'an NPV to check against needs both the figure and why that one');
-  if (!(D.capex > 0) && !hasCapexD(D)) say('capex', 'it is needed, here or in Capex by year');
-  if (!hasSchedD(D) && !(D.planMt > 0 && D.planGrade > 0)) bad.push('it has no mine plan: fill in the year-by-year plan, or Plan tonnes and Plan grade');
+  if (s.checkNpv != null ? !s.checkText : s.checkIrr != null || s.checkText) lack(s.checkNpv != null ? 'study.checkText' : 'study.checkNpv', 'an NPV to check against needs both the figure and why that one');
+  if (!(D.capex > 0) && !hasCapexD(D)) lack('capex', 'it is needed, here or in Capex by year');
+  if (!hasSchedD(D) && !(D.planMt > 0 && D.planGrade > 0)) lacks.push(['it has no mine plan: fill in the year-by-year plan, or Plan tonnes and Plan grade', 'a mine plan']);
   const gap = (o.prices || []).findIndex((p) => p == null); if (gap >= 0) no(null, 'The study’s prices', `year ${gap + 1} has no price, and a later one has`);
   if (o.version > STUDY_VERSION) no(seen.get('file.version'), 'Version of this table', `this page reads versions up to ${STUDY_VERSION}`);
-  return bad.length ? { o: null, bad: bad.length > 12 ? [...bad.slice(0, 11), `and ${bad.length - 11} more`] : bad } : { o, bad: [] };
+  const all = [...bad, ...lacks.map((x) => x[0])]; return all.length ? { o: null, bad: all.length > 12 ? [...all.slice(0, 11), `and ${all.length - 11} more`] : all, draft: bad.length ? null : { o, lacks: lacks.flatMap((x) => x.slice(1)) } } : { o, bad: [] };
+}
+// What an entry under Since changed to gives your project: blank, a figure, or a gold credit at today's gold price.
+const swapNow = (v) => (v === SWAP_BLANK ? null : plainObj(v) ? +(v.per * PRICE_DECKS.req.flat / v.at + v.rest).toFixed(2) : v);
+/* A study file with something still to fill in, as the page's own one for a project of yours is, opens as your own project: its inputs, what has
+   changed since in place of the study's, its discount rate and its price. Returns false for one in another year's money, or with a price for
+   each year: those are a report's figures, and wait for the rest of it. */
+function openDraft({ o, lacks }, name) {
+  const s = o.study; if ((s.year != null && s.year !== MONEY_BASE.real) || o.prices) return false;
+  const D = { ...blankDeposit(comOf(o.deposit)), ...o.deposit, ...Object.fromEntries(Object.entries(o.mine).map(([k, v]) => [k, swapNow(v)])), loaded: null };
+  if (D.costFx != null && D.costFx === +costFxOf({ ...D, costFx: null }).toPrecision(6)) D.costFx = null;   // today's rate, which a blank takes
+  if (s.npv != null) D.studyNpv = +(s.npv * costFxOf(D)).toFixed(1);
+  const odd = STUDY_FACTS.filter(([k]) => o.facts[k] != null).map(([, label, risk]) => ({ r: null, label, why: `it sets where a study’s ${DIALS.find((q) => q.id === risk).name} risk starts. Set that risk itself on the DCF tab` }));
+  return openRun({ table: true, version: INPUTS_VERSION, deposit: D, settings: { lt: s.price ?? null, ...(s.rate != null ? { rate: s.rate } : {}), mc: {}, ret: {}, comps: {} }, file: {}, soft: {}, asAt: null }, name, odd,
+    ` It is a study file that is not finished, so it opened as your own project. To list it as a study, fill in ${esc(andList(lacks))}.`);
 }
 // A study's fingerprint: the SHA-256 of what it says, whatever the layout of its file. Its notes and pages are left out, since they value nothing.
 function studyPrint(o) {
@@ -8919,7 +9079,7 @@ function studyFrom(o, id) {
   const title = s.label.replace(/\s*\([^()]*\)$/, ''); const at = (k) => (hasOwn(o.pages, k) ? o.pages[k] : null); const P = (p) => fmtPrice(p, c); const M = (v, q = ccy) => `${v < 0 ? MINUS : ''}${CCY_SYM[q]}${num1(Math.abs(v), Math.abs(v) < 1000 ? 1 : 0)}M`;
   d.deckOverride = { flat: s.price, ...(o.prices ? { byProdYear: o.prices } : {}), source: `${title}${at('study.price') ? `, p${at('study.price')}` : ''}`,
     desc: `${o.prices ? `${P(o.prices[0])} in production year 1, ${P(s.price)} from year ${o.prices.length + 1}` : `${P(s.price)} flat`} (study${s.basis ? `: ${s.basis}` : ''})` };
-  const mine = Object.fromEntries(Object.entries(o.mine).map(([k, v]) => [k, v === SWAP_BLANK ? null : plainObj(v) ? +(v.per * PRICE_DECKS.req.flat / v.at + v.rest).toFixed(2) : v])); const some = (x) => (Object.keys(x).length ? x : null);
+  const mine = Object.fromEntries(Object.entries(o.mine).map(([k, v]) => [k, swapNow(v)])); const some = (x) => (Object.keys(x).length ? x : null);
   return { id, label: D.name, year: s.year, ccy, fx, stage: D.stage || 'fs', d, mine: some(mine), mineNote: s.note || null, company: some(Object.fromEntries(COMPANY_FIELDS.filter((k) => D[k] != null).map((k) => [k, D[k]]))),
     study: { label: s.label, npv: usd(s.npv) * 1e6, irr: s.irr ?? null, rate: s.rate, check: s.checkNpv == null ? null : { npv: usd(s.checkNpv) * 1e6, irr: s.checkIrr ?? null, text: s.checkText },
       npvText: `post-tax NPV${+(s.rate * 100).toFixed(2)} ${M(s.npv)}${ccy === 'USD' ? '' : ` = ${M(usd(s.npv), 'USD')} at ${fx.toFixed(Math.min(4, Math.max(2, String(fx).length - 2)))}`}${s.irr == null ? '' : `, IRR ${+(s.irr * 100).toFixed(1)}%`}${at('study.npv') ? ` (p${at('study.npv')})` : ''}` },
@@ -9139,7 +9299,7 @@ function runChecks() {
     add('Every study, written as a CSV in the page’s own layout and read back, is the same study', records.length === STUDY_DB.listed && !lost.length, lost.length ? `not the same: ${andList(lost)}` : `${records.length} studies, with their pages, their tables and ${sum(records, ([, o]) => o.notes.length)} notes`);
     // Manna's table with one cell changed, each a way to get a study wrong. Each has to be turned away for that cell alone, named by its row.
     const manna = rec('ex-manna'); const ex0 = studyById('ex-manna'); const grid = () => csvRows(studyCSV(manna)); const col = (h) => STUDY_COLS.indexOf(h); const KEY = col('Key'); const at = (g, key) => g.find((r) => r[KEY] === key);
-    const put = (key, v, h = 'Value') => (g) => { const r = at(g, key); r[col(h)] = v; return r; }; const extra = (label, v, key) => (g) => { const r = ['Deposit', label, v, '', '', '', '', '', key, '']; g.splice(g.indexOf(at(g, 'rate')), 0, r); return r; };
+    const put = (key, v, h = 'Value') => (g) => { const r = at(g, key); r[col(h)] = v; return r; }; const extra = (label, v, key) => (g) => { const r = ['The basics', label, v, '', '', '', '', '', key, '']; g.splice(g.indexOf(at(g, 'rate')), 0, r); return r; };
     const faults = [['a recovery over 100%', put('recovery', '150')], ['a row the page does not have', extra('Ore colour', 'red', 'oreColour')], ['a process route the page does not have', put('route', 'magic')], ['words in the year-by-year plan', (g) => { const r = g[g.findIndex((q) => q[0] === 'Plan year') + 2]; r[1] = 'about 2'; return r; }],
       ['a page that is not one', put('capex', 'the capital table', 'Page')], ['a first production before the study', put('study.built', 'May 2019')], ['a discount rate of 80%', put('study.rate', '80')], ['costs in pounds', put('costCcy', '£ sterling')], ['a price deck, which is your project’s to choose', extra('Price deck', 'Spot', 'deck')],
       ['a gold credit in a lithium study', put('byproduct', 'gold ÷ 1750 × 1.905', 'Since changed to')], ['a change to a row that takes none', put('commodity', 'Gold', 'Since changed to')], ['a row that is there twice', extra('Recovery', '70', 'recovery')]];
@@ -9147,6 +9307,14 @@ function runChecks() {
     const none = grid(); for (const k of ['study.npv', 'study.price', 'juris']) at(none, k)[col('Value')] = ''; const needs = read(none).bad; const named = needs.length === 1 && ['NPV', 'Long-term price', 'Country or state'].every((t) => needs[0].includes(t));
     const back = read(grid()).o; const same = !!back && JSON.stringify(toMyDeposit(studyFrom(back, 'ex-manna'), 'x')) === JSON.stringify(toMyDeposit(ex0, 'x'));
     add('A study is turned away for any cell the page cannot use, by its row, and for any it needs that is blank; with none, it loads as it was', !passed.length && named && same, passed.length ? `not turned away as they should be: ${andList(passed)}` : !named ? `with three needed cells blank: ${needs.join('; ') || 'it passed'}` : `${faults.length} faults in Manna’s file turned away; ${needs[0]}`);
+    const draft = read(none).draft; const spoilt = grid(); put('recovery', '150')(spoilt); at(spoilt, 'study.npv')[col('Value')] = ''; const text = (h) => h.replace(/<[^>]+>/g, '');
+    add('A study file that only lacks something is kept as your own project, with what it lacks by name; one with a wrong cell is not', !!draft && draft.lacks.join() === 'NPV,Long-term price,Country or state' && draft.o.mine.recovery == null && draft.o.deposit.recovery === manna.deposit.recovery && read(spoilt).draft === null, draft ? `it lacks ${andList(draft.lacks)}` : 'not kept');
+    // The other files that go with the page, each told from its first two rows.
+    const notes = (t) => otherFile(csvBook(`Research notes S01: a mine\r\n"What the study says. The Mine Valuation Tool does not read these notes${t}"\r\nFigure,Value\r\n`)); const says = [notes(': studies/ex-manna.csv is the study file made from them.'), notes('.'), otherFile(csvBook('The studies the Mine Valuation Tool lists, in this order.\r\nVersion,3')), otherFile(csvBook('kind,commodity,name\r\ndeal,lithium,X')), otherFile(csvBook(xpTableLines({ name: 'Key numbers', el: document.createElement('table') }).map(csvLine).join('\r\n'))), otherFile(csvBook('a,b\r\n1,2'))];
+    const want = [/notes on a published report, for people to read.*data-load-study="ex-manna"/, /No study file has been made from them yet/, /the page’s own list of its studies/, /a list of comparables/, /one table from this page, saved on its own.*choose CSV or Excel model/, /holds no table of inputs.*a row with the headings Input and Value/];
+    add('Research notes, the list of studies, a list of comparables, one panel’s table and a file of something else are each told what they are, and notes lead to their study', want.every((re, i) => re.test(says[i])), text(says[want.findIndex((re, i) => !re.test(says[i]))] || says[0]));
+    const months = [['07/01/2018', '2018-07'], ['01/07/2018', '2018-07'], ['1.7.18', '2018-07'], ['01/01/2018', '2018-01'], ['03/04/2018', null], ['Jul 2018', null]];
+    add('A month a spreadsheet saved as its first day is the same month in either order of day and month', months.every(([t, m]) => monthSaved(t) === m), months.map(([t]) => `${t}: ${monthSaved(t) || 'not one'}`).join('; '));
     const evil = JSON.parse(JSON.stringify(manna)); evil.deposit.name = '<img src=x onerror=alert(1)>'; evil.study.label = '<svg onload=alert(1)>'; const ev = again(evil); const h = ev ? studyRowHTML(studyFrom(ev, 'check-markup'), null) : '';
     add('A study’s own words are shown as text, never as markup', !!ev && !/<img|<svg/i.test(h) && h.includes('&lt;img') && h.includes('&lt;svg'), ev ? 'its name and title in the list of studies are escaped' : 'the test study was turned away');
     const z = '0'.repeat(64); const ix = (...rows) => { const t = ['The studies,,,', 'Version,7,,', 'Updated,2 Jan 2027,,', ',,,', 'File,Study,Fingerprint,Earlier fingerprints', `a.csv,A,sha256 ${z},sha256 ${'1'.repeat(64)}`, ...rows].join('\n'); return readStudyIndex(csvBook(t)); };
@@ -9169,6 +9337,20 @@ function runChecks() {
     const faults = metals.flatMap((c) => { const d = blankDeposit(c); const D = depositDerived(d); const set = Object.keys(d).filter((k) => !kept.includes(k) && (plainObj(d[k]) ? Object.values(d[k]).some((v) => v != null) : d[k] != null));
       return [...set.map((k) => `${METAL_NAME[c]}: ${k} is filled in`), ...(D.resMt > 0 || !D.missing.includes('the country') ? [`${METAL_NAME[c]}: the resource or the country is not asked for`] : [])]; });
     add('A blank slate has nothing filled in for any metal, and the page asks for the resource and the country', !faults.length, faults.slice(0, 3).join('; ') || `${metals.length} metals: every figure, the country and the process route blank`);
+    // The blank form has the page's own rows, asks for what the page asks for, and read back unfilled is a blank project.
+    const forms = metals.map((c) => { const F2 = formTable(c); const book = csvBook(F2.rows.map((r) => csvOut(r.map(runCSV))).join('\r\n')); const R = readRun(book); const H = RUN_COLS.indexOf('Key'); const B = RUN_COLS.indexOf('If blank'); const rows = F2.rows.slice(F2.head + 1); const cell = (x) => (plainObj(x) ? x.v : x);
+      const asks = rows.filter((r) => cell(r[B]) === 'needed').map((r) => cell(r[H])).sort().join(); const d = blankDeposit(c); const back = R && R.o ? cleanDeposit(R.o.deposit) : null; const plain = (o) => JSON.stringify(tidy({ ...SEL_BLANK, ...Object.fromEntries(Object.entries(o).filter(([, v]) => v != null)) }));
+      return { c, n: rows.length, asks, ok: !!back && !R.odd.length && asks === ['juris', ...needKeys(d, depositDerived(d).missing)].sort().join() && plain(back) === plain(d) && has(`.st-form [data-form="${c}"]`) }; });
+    add('The blank form of each metal is on the start screen, marks as needed what the page asks for, and unfilled is a blank project', forms.every((f) => f.ok), forms.map((f) => `${METAL_NAME[f.c]}: ${f.n} rows, needs ${f.asks.split(',').length} and the resource${f.ok ? '' : ' (wrong)'}`).join('; '));
+    // A plain list of inputs: each goes by its label, or by the name the page asks for it by.
+    const lists = metals.map((c) => { const FS = new Set(runFields(blankDeposit(c)).map((f) => f.key)); const want = Object.entries(NEED_IN).filter(([, k]) => k !== 'juris' && FS.has(k));
+      const R = readRun(csvBook(['Input,Value', `Metal,${METAL_NAME[c]}`, 'Country,Kenya', ...want.map(([t], i) => `${cap1(t)},${i + 1}`)].join('\r\n'))); return { c, n: want.length, bad: R && R.o ? want.filter(([, k]) => !(R.o.deposit[k] > 0)).map(([t]) => t) : ['the list itself'] }; });
+    add('In a plain list of inputs, each goes by the name the page asks for it by, as well as by its label', lists.every((x) => x.n > 9 && !x.bad.length), lists.map((x) => `${METAL_NAME[x.c]}: ${x.bad.length ? `not understood: ${andList(x.bad)}` : `${x.n} names`}`).join('; '));
+    // Tonnes with no grade, and a country the workbook has no royalty for.
+    const mis = (o) => depositDerived({ ...blankDeposit('gold'), juris: 'GH', ind: { mt: 30, g: null }, ...o }).missing.includes('the resource’s grade');
+    add('Resource tonnes with no grade are asked for it, unless a plan grade stands in or that class is not counted', mis({}) && mis({ ind: { mt: 30, g: 1.5 }, inf: { mt: 5, g: null } }) && !mis({ ind: { mt: 30, g: 1.5 } }) && !mis({ planGrade: 1.4 }) && !mis({ ind: { mt: 30, g: 1.5 }, inf: { mt: 5, g: null }, includeInferred: false }), 'gold, 30 Mt Indicated');
+    const bare = plainCountries('gold').find((n) => !jurisOf(n, 'gold').royalties); const say = (o) => jurisNote({ ...blankDeposit('gold'), ...o });
+    add('A country with no royalty in the reference data says it counts as 0%, until you enter one', !!bare && /holds no royalty for .* counts as 0%/.test(say({ juris: bare })) && say({ juris: bare, royalty: 5 }) === '' && say({ juris: 'GH' }) === '' && say({}) === '', bare ? say({ juris: bare }).replace(/<[^>]+>/g, ' ').trim() : 'every country has one');
     // The second leg is drawn as a railway before there is one: a distance typed there must be costed as its row says.
     const d = { ...blankDeposit(), legs: legsTo({ legs: null }, 1) }; d.legs[1].km = 120; const shown = document.createElement('div'); shown.innerHTML = legsRow(blankDeposit(), { missingRates: [] }); const D = depositDerived(d);
     add('A distance typed in a haulage leg not used before keeps the mode its row shows, and a railway with no rate is asked for one', shown.querySelector('#dep-leg1-mode').value === d.legs[1].mode && D.missingRates.join() === d.legs[1].mode && depositDerived({ ...d, legs: [d.legs[0], { ...d.legs[1], rate: 0.05 }] }).logisticsPerT > D.logisticsPerT,
@@ -10394,7 +10576,7 @@ function runChecks() {
     add('Free carry and withholding tax sit in a fold under Fiscal', inFold.join() === 'freeCarry,wht' && !!fiscal && fiscal.contains(fold), inFold.length ? `in the fold: ${inFold.join(', ')}` : 'no fold');
     const heads = [...document.querySelectorAll('#inputs .c-grp')]; const fh = heads.find((h) => h.textContent === 'Financing analysis');
     const after = fh ? [...fh.parentElement.children].slice([...fh.parentElement.children].indexOf(fh)).map((e) => e.dataset.openId).filter(Boolean) : [];
-    add('Partner, offtake and the raise discount sit in a Financing analysis group, after the company', heads.map((h) => h.textContent).join('|') === 'The project|Prices, tax and company|Financing analysis' && after.join() === 'sec-finance,sec-offtake'
+    add('Partner, offtake and the raise discount sit in a Financing analysis group, after the company', heads.map((h) => h.textContent).join('|') === 'The mine|Prices, tax and company|Financing analysis' && after.join() === 'sec-finance,sec-offtake'
       && SECTIONS.find((x) => x.id === 'finance').keys.includes('partnerM') && SECTIONS.find((x) => x.id === 'finance').keys.includes('raiseDiscPct'), `${heads.map((h) => h.textContent).join(' · ')}; after the last: ${after.join(', ')}`);
     const gd = EXAMPLES.find((x) => x.id === 'ex-bankan').d; const Dg = depositDerived(gd); const g5 = { ...gd, otherPerT: 5 }; const Dg5 = depositDerived(g5);
     const li = EXAMPLES.find((x) => x.id === 'ex-manna').d;
@@ -10600,7 +10782,7 @@ const TABS = ['inputs', 'dcf', 'comps', 'overview'];
 const tabScroll = {};   // where you were on each tab
 function setTab(id, o = {}) {
   if (!TABS.includes(id)) id = 'inputs';
-  const was = state.tab; if (was !== id) tabScroll[was] = window.scrollY;
+  const was = state.tab; if (was !== id) { tabScroll[was] = window.scrollY; keyHold.here = false; }
   state.tab = id;
   for (const t of TABS) {
     const on = t === id; const b = document.getElementById(`tab-${t}`);
@@ -10626,7 +10808,7 @@ function showTabFor(el) {
   for (let d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) if (!d.open && !(own && own.parentElement === d)) { d.open = true; if (d.dataset.openId) state.open.add(d.dataset.openId); }
 }
 function go(target) {
-  const [tab, anchor] = target.split('#'); setTab(tab);
+  const [tab, anchor] = target.split('#'); setTab(tab); document.documentElement.classList.remove('c-barfocus');   // a link in the sticky bars turned the scroll padding off
   const el = anchor && document.getElementById(anchor);
   openRiskRow(el);
   if (el) { for (let d = el.tagName === 'DETAILS' ? el : el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true; el.scrollIntoView({ block: el.matches('input, select') ? 'center' : 'start' }); if (el.matches('input, select')) el.focus({ preventScroll: true }); }
@@ -10707,7 +10889,7 @@ function quickUpdate() {
 
 // Inputs apply as you type (after a short pause), and at once on Enter or when you leave the field.
 function applyField(t) {
-  const ds = t.dataset;
+  const ds = t.dataset; keyHold.here = !!t.closest('#keys');
   if (ds.dep) { onDepInput(t); return; }
   if (ds.sched) { onSchedInput(t); return; }
   if (ds.mydeck) { onMyDeckInput(t); return; }
@@ -10717,6 +10899,13 @@ function applyField(t) {
   if (ds.depLt) { const v = t.value === '' ? null : Number(t.value); if (v == null || (isFinite(v) && v > 0)) { state.lt.custom = v; renderAll(); } }
 }
 let typeTimer = null;
+/* Pressing a button while a box still holds what you typed: leaving the box applies it, and the redraw could move the button from under the
+   pointer before it comes up, so the press would be lost. What was typed waits for the press to end, and is applied before it is acted on. */
+let heldEdit = null; let pressOn = false;
+const applyHeld = () => { const t = heldEdit; heldEdit = null; if (t) applyField(t); };
+document.addEventListener('mousedown', (e) => { pressEl = (e.target.closest && e.target.closest('button, a, summary, label')) || null; pressOn = !!pressEl; }, true);
+document.addEventListener('mouseup', () => { pressOn = false; setTimeout(() => { applyHeld(); pressEl = null; }, 0); }, true);
+document.addEventListener('click', applyHeld, true);
 let compUndo = null;   // the row just deleted, for Undo
 let caseDelUndo = null;   // the case just deleted, for Undo
 document.addEventListener('submit', (e) => {
@@ -10789,7 +10978,10 @@ document.addEventListener('change', (e) => {
   if (t.id === 'dp-text') { clearTimeout(pasteTimer); deckPreview(); return; }
   if (t.id === 'cx-text') { clearTimeout(pasteTimer); capexPreview(); return; }
   if (ds.mydeckSrc) { const m = state.myDeck[comOf(state.dep)]; if (m) { m.src = t.value.trim().slice(0, 120); renderAll(true); } return; }
-  if (ds.dep || ds.depDeck || ds.depRate || ds.depLt || ds.sched || ds.mydeck || ds.capex) { clearTimeout(typeTimer); applyField(t); }
+  if (ds.dep || ds.depDeck || ds.depRate || ds.depLt || ds.sched || ds.mydeck || ds.capex) {
+    clearTimeout(typeTimer); if (!pressOn) { applyField(t); return; }
+    heldEdit = t; setTimeout(applyHeld, 1000);   // should the press never end, as when it is let go outside the window
+  }
 });
 document.addEventListener('toggle', (e) => {
   const d = e.target; if (!d.dataset || !d.dataset.openId) return;
@@ -10853,7 +11045,9 @@ document.addEventListener('click', (e) => {
   if (el.dataset.deckUse) { state.deckBy.custom = el.dataset.deckUse; renderAll(true); const f = document.getElementById('vb-deck'); if (f) f.focus({ preventScroll: true }); return; }
   if (el.hasAttribute('data-lt-use')) { useLtSolve(); return; }
   if (el.hasAttribute('data-inputs-save')) { saveInputs(); return; }
+  if (el.dataset.form) { saveFile(`${METAL_NAME[el.dataset.form].toLowerCase()}-project-form.xlsx`, xlsxPack(runSheets(formTable(el.dataset.form))), REF_XLSX); return; }
   if (el.hasAttribute('data-run-open')) { $('#run-file').click(); return; }
+  if (el.hasAttribute('data-studies-again')) { studiesAgain(el); return; }
   if (el.hasAttribute('data-builds-all')) { state.dep.buildsOut = null; rebuildCustom(); renderAll(); const f = $('#bu-' + BUILDS[0].id); if (f) f.focus({ preventScroll: true }); return; }
   if (el.hasAttribute('data-mc-price-reset')) { delete state.mc.price[comOf(state.dep)]; saveSettings(); mcEnsure(); renderRange(); $('#mc-vol') && $('#mc-vol').focus(); return; }
   if (el.hasAttribute('data-wi-reset')) { for (const k of Object.keys(state.whatIf)) state.whatIf[k] = 0; rebuildCustom(); renderAll(true); return; }
@@ -10986,6 +11180,7 @@ async function openPage() {
   loadLocalComps();   // this browser's comparables; the published page's shared ones arrive when its database answers
   const h = location.hash.slice(1); if (TABS.includes(h)) { state.tab = h; startView.tab = h; }   // a link to a tab opens the project there
   renderAll(true);
+  if (state.begun) openSteps();
   const back = state.begun && h !== 'start' && wasOpen(); if (back) enterProject(); else { showStart(); if (lost.length) { startView.lost = `The reference workbook has changed since your last visit. ${lost.join(' ')}`; drawStart(); } }
   quiet(false);
   if (back) {   // the start screen says these in their places

@@ -39,18 +39,47 @@ group(async (ok) => {
   ok('…with no Undo, since nothing was open before it', !/Undo/.test(f.toast) && !errors.length, errors.join(' | ')); await ctx.close();
 });
 
-// A blank slate, for each metal: nothing filled in, and the page asks for what it needs.
+// A blank slate, for each metal: nothing filled in, and the page asks for what it needs, a box at a time. Copper has no typical plan or costs, so
+// its seven figures are listed under Key assumptions.
+const COPPER = { planMt: '24', planGrade: '1', miningOp: '3', processing: '11', ga: '3', freight: '60', closure: '40' };
 for (const [metal, id, country] of [['Lithium', 'spodumene', 'AU-WA'], ['Gold', 'gold', 'Canada'], ['Copper', 'copper', 'Chile']]) group(async (ok) => {
   const { p, ctx, errors } = await open(await site()); await p.click(`.st-card [data-load-study="${{ spodumene: 'blank', gold: 'blank-gold', copper: 'blank-copper' }[id]}"]`); const a = await now(p);
-  const box = await p.evaluate(() => ({ filled: [...document.querySelectorAll('#inputs input[type="number"], #inputs input[type="text"], #inputs input[inputmode]')].filter((e) => e.value !== '' && !['dep-asat', 'dep-rateIn', 'ka-find'].includes(e.id)).map((e) => `${e.id}=${e.value}`), country: document.getElementById('dep-juris').value, grey: [...document.querySelectorAll('#inputs input')].filter((e) => e.placeholder).length, dep: Object.entries(state.dep).filter(([, v]) => v != null && typeof v !== 'object').map(([k, v]) => `${k}=${v}`), open: document.querySelector('[data-open-id="sec-deposit"]').open }));
+  const box = await p.evaluate(() => ({ filled: [...document.querySelectorAll('#inputs input[type="number"], #inputs input[type="text"], #inputs input[inputmode]')].filter((e) => e.value !== '' && !['dep-asat', 'dep-rateIn', 'ka-find'].includes(e.id)).map((e) => `${e.id}=${e.value}`), country: document.getElementById('dep-juris').value, grey: [...document.querySelectorAll('#inputs input')].filter((e) => e.placeholder).length, dep: Object.entries(state.dep).filter(([, v]) => v != null && typeof v !== 'object').map(([k, v]) => `${k}=${v}`), open: document.querySelector('[data-open-id="sec-deposit"]').open,
+    seen: ['dep-name', 'dep-commodity', 'dep-juris', 'dep-ind-mt', 'dep-ind-g'].every((k) => { const r = document.getElementById(k).getBoundingClientRect(); return r.top >= document.getElementById('valuebar').getBoundingClientRect().bottom && r.bottom <= innerHeight; }) }));
   ok(`${metal}: a blank slate opens on Inputs with nothing filled in, the country included`, a.view === 'app' && a.tab === 'inputs' && a.metal === id && a.nav == null && !box.filled.length && box.country === '' && box.open, box.filled.join(', ') || box.dep.join(', '));
-  ok(`${metal}: typical values show in grey, and the page says what it needs first`, box.grey > 10 && /^Enter .*the resource.*the country.* to see a value\./.test(a.bar) && /nothing is filled in/.test(a.toast) && !/Undo/.test(a.toast), a.bar.slice(0, 120));
-  await p.click('#valuebar [data-go="inputs#dep-ind-mt"]'); const g1 = (await now(p)).focus; await p.fill('#dep-ind-mt', '30'); await p.fill('#dep-ind-g', { spodumene: '1.2', gold: '1.8', copper: '1.1' }[id]);
-  await p.click('#valuebar [data-go="inputs#dep-juris"]'); const g2 = (await now(p)).focus; ok(`${metal}: what it needs leads to its box`, g1 === 'dep-ind-mt' && g2 === 'dep-juris', `${g1}, ${g2}`); await p.selectOption('#dep-juris', country);
-  for (const k of await p.evaluate(() => (ANALYSIS.custom.missing || []).length ? Object.keys(F).filter((k) => fieldOn(F[k], state.dep) && (ANALYSIS.custom.missing || []).includes(F[k].label.toLowerCase())) : [])) await p.evaluate((k) => { const e = document.getElementById(`dep-${k}`); e.value = String(F[k].eg || 5); e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); }, k);
+  ok(`${metal}: Name is ready to type in with the country and the resource in view, typical values show in grey, and the page says what it needs`, a.focus === 'dep-name' && a.y === 0 && box.seen && !a.toast && box.grey > 10 && /^Enter the resource(,| and) the country.* to see a value\./.test(a.bar), a.bar.slice(0, 80));
+  await p.click('#valuebar [data-go="inputs#dep-ind-mt"]'); const g1 = (await now(p)).focus; await p.keyboard.type('30'); await p.keyboard.press('Tab'); const g = await now(p);
+  ok(`${metal}: tonnes with no grade are not valued: the page asks for the grade`, g.nav == null && g.focus === 'dep-ind-g' && /^Enter the resource’s grade/.test(g.bar), g.bar.slice(0, 80));
+  await p.keyboard.type({ spodumene: '1.2', gold: '1.8', copper: '1.1' }[id]); await p.click('#valuebar [data-go="inputs#dep-juris"]'); const g2 = (await now(p)).focus; ok(`${metal}: what it needs leads to its box, pressed straight after typing`, g1 === 'dep-ind-mt' && g2 === 'dep-juris', `${g1}, ${g2}`); await p.selectOption('#dep-juris', country);
+  const noted = () => p.evaluate(() => (document.querySelector('#row-juris .c-f-note') || {}).textContent || ''); const note = await noted();
+  if (id === 'gold') {
+    await p.click('#row-juris [data-go="inputs#dep-royalty"]'); const f = (await now(p)).focus; await p.keyboard.type('3'); await p.keyboard.press('Tab');
+    ok('Gold: a country with no royalty in the reference data says so beside it, and leads to the box', /holds no royalty for Canada, so it counts as 0%/.test(note) && f === 'dep-royalty' && await noted() === '', note);
+  }
+  if (id === 'copper') {
+    const list = () => p.evaluate(() => [...document.querySelectorAll('#keys input[id^="ka-"]')].map((e) => e.id.slice(3))); const first = await list(); const asked = await p.evaluate(() => [...document.querySelectorAll('#keys input[id^="ka-"]')].every((e) => e.placeholder === 'enter' && /Needed/.test(e.closest('tr').textContent))); const off = [];
+    await p.focus(`#ka-${first[0]}`); for (const k of first) { const at = (await now(p)).focus; if (at !== `ka-${k}`) off.push(`${at} in place of ${k}`); await p.keyboard.type(COPPER[k] || '0'); await p.keyboard.press('Tab'); if (k !== first[first.length - 1] && (await list()).slice(0, first.length).join() !== first.join()) off.push(`the rows moved after ${k}`); }
+    ok('Copper: the seven figures it has no typical value for are listed together, and Tab goes from each to the next while the rows stay put', first.join() === Object.keys(COPPER).join() && asked && !off.length, off.join('; ') || first.join(', '));
+  }
   const b = await now(p); const miss = await p.evaluate(() => ANALYSIS.custom.missing || []);
-  ok(`${metal}: with the resource and the country in, it is valued, or names the inputs it has no typical value for`, (Number.isFinite(b.nav) && !miss.length) || (id === 'copper' && miss.length > 0 && /to see a value/.test(b.bar)), b.nav != null ? `equity NAV US$${(b.nav / 1e6).toFixed(1)}M` : `still asks for ${miss.join(', ')}`);
+  ok(`${metal}: with ${id === 'copper' ? 'those, ' : ''}the resource and the country in, it is valued`, Number.isFinite(b.nav) && !miss.length, b.nav != null ? `equity NAV US$${(b.nav / 1e6).toFixed(1)}M` : `still asks for ${miss.join(', ')}`);
   ok(`${metal}: the header names it, and it is kept in this browser`, b.head === `New ${metal.toLowerCase()} project` && b.kept.length === 2 && !errors.length, errors.join(' | ')); await ctx.close();
+});
+
+// Changing the metal starts the figures again and keeps what says which project it is, with one step back.
+group(async (ok) => {
+  const { p, ctx, errors } = await open(await site()); await p.click('.st-card [data-load-study="blank-gold"]'); await p.fill('#dep-name', 'Our mine'); await p.selectOption('#dep-juris', 'Kenya'); await p.selectOption('#dep-stage', 'pfs'); await p.fill('#dep-ind-mt', '30'); await p.press('#dep-ind-mt', 'Tab');
+  await p.selectOption('#dep-commodity', 'copper'); const a = await now(p); const d = await p.evaluate(() => JSON.parse(JSON.stringify(state.dep)));
+  ok('Changing the metal keeps the name, the country and the stage, and starts the figures again', a.metal === 'copper' && d.name === 'Our mine' && d.juris === 'Kenya' && d.stage === 'pfs' && d.ind.mt == null && a.focus === 'dep-commodity' && /^Now a copper project\. .*its name, country and stage stayed\. ?Undo$/.test(a.toast), line(a.toast));
+  await p.click('#toast [data-undo-load]'); const b = await p.evaluate(() => ({ c: comOf(state.dep), mt: state.dep.ind.mt, name: state.dep.name })); ok('…and Undo brings the gold project back', b.c === 'gold' && b.mt === 30 && b.name === 'Our mine' && !errors.length, errors.join(' | ')); await ctx.close();
+});
+
+// A press straight after typing: what was typed counts first, and the press still does what its button said, though the page redraws under it.
+group(async (ok) => {
+  const { p, ctx, errors } = await start(await site()); await setRecovery(p, '61.5'); await p.click('#ka-chg > summary'); await p.evaluate(() => go('inputs#dep-strip')); await p.fill('#dep-strip', '9');
+  const list = () => p.evaluate(() => [...document.querySelectorAll('.c-chg-l [data-ka-reset]')].map((b) => b.dataset.kaReset)); const was = await list(); await p.click('.c-chg-l [data-ka-reset="recovery"]'); const d = await p.evaluate(() => ({ strip: state.dep.strip, rec: state.dep.recovery, study: state.dep.loaded.d.recovery })); const then = await list();
+  ok('Reset pressed straight after typing in another box resets its own input, and the typing stays', was.join() === 'recovery' && d.rec === d.study && d.strip === 9 && then.join() === 'strip', `recovery back at ${d.rec}%, strip ratio ${d.strip}`);
+  await p.fill('#dep-strip', '8'); await p.click('#tab-dcf'); const e = await now(p); ok('A tab pressed straight after typing opens, with what was typed', e.tab === 'dcf' && await p.evaluate(() => state.dep.strip === 8) && !errors.length, errors.join(' | ')); await ctx.close();
 });
 
 const setRecovery = async (p, v) => { await p.evaluate(() => go('inputs#dep-recovery')); await p.fill('#dep-recovery', v); await p.press('#dep-recovery', 'Tab'); };   // opens the group it is in, and types
@@ -105,7 +134,7 @@ group(async (ok) => {
 // Keyboard alone, and narrow screens.
 group(async (ok) => {
   const url = await site(); const { p, ctx, errors } = await open(url); const order = []; for (let i = 0; i < 14; i++) { await p.keyboard.press('Tab'); order.push(await p.evaluate(() => { const e = document.activeElement; return e.textContent.trim().replace(/\s+/g, ' ') || e.getAttribute('aria-label') || e.tagName; })); }
-  const at = (t) => order.findIndex((x) => x.startsWith(t)); ok('Tab goes through the three cards in order, then the workbook', at('Lithium') > -1 && at('Lithium') < at('Gold') && at('Gold') < at('Copper') && at('Copper') < at('Manna') && at('Manna') < at('Choose a study') && at('Choose a study') < at('Choose a file') && at('Choose a file') < at('Download the workbook'), order.join(' · ').slice(0, 230));
+  const at = (t) => order.findIndex((x) => x.startsWith(t)); ok('Tab goes through the three cards in order, then the workbook', at('Lithium') > -1 && at('Lithium') < at('Gold') && at('Gold') < at('Copper') && at('Copper') < at('Manna') && at('Manna') < at('Choose a study') && at('Choose a study') < at('lithium') && at('lithium') < at('copper') && at('copper') < at('Choose a file') && at('Choose a file') < at('Download the workbook'), order.join(' · ').slice(0, 230));
   await p.focus('#st-pick'); await p.keyboard.press('Enter'); await p.keyboard.press('Tab'); const first = await p.evaluate(() => document.activeElement.dataset.loadStudy); await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); const a = await now(p);
   ok('The list follows its button: Tab reaches the first study, and Enter opens one', first === index.studies[0].id || /^ex-/.test(first) && a.view === 'app' && a.id && a.id !== first, `${first}, then ${a.id} opened`); ok('…and the project’s tab takes the focus', a.focus === 'tab-inputs' && !errors.length, a.focus); await ctx.close();
   for (const [w, touch] of [[320, true], [375, true], [768, false]]) { const s = await open(url, { width: w, touch }); await s.p.click('#st-pick'); const r = await now(s.p); const small = await s.p.evaluate(() => [...document.querySelectorAll('#start button:not(.link-btn)')].filter((b) => b.getBoundingClientRect().height < 34).map((b) => b.textContent)); ok(`At ${w} px nothing runs off the side and every button is tall enough to press`, r.over <= 0 && !small.length && !s.errors.length, small.join(', ')); await s.ctx.close(); }

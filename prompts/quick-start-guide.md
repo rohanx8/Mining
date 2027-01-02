@@ -39,14 +39,14 @@ How to move through the JavaScript:
 - **Never print whole lines blindly.** List the page's long lines with `awk 'length > 2000 {print NR}' index.html`. Whenever you print matching lines, cut them short (for example `cut -c1-300`).
 - **The page holds no data of its own.** The prices, indices, tax laws, typical values, comparables and build outcomes are in one Excel workbook beside it, `reference/reference-data.xlsx`, which the page reads when it opens. It has a sheet for each table: `const REF_SHEETS` in the page names them and says what each one holds. If you need a count or a name from the workbook, print it a line a row with `node tools/build-reference.js --text | cut -c1-300` (this needs Playwright; any spreadsheet library reads the file too).
 - **Read these places next.** They say what each tab holds, and in what order. Search for each name; if one has been renamed, search for the label you can see on the page instead.
-  - The start screen: the section of that name. `startHTML` builds its three cards and the reference data under them, `studyListHTML` the list of studies, and `startGoHTML` the button back to a project this browser kept. `blankDeposit` holds what a blank project starts with.
+  - The start screen: the section of that name. `startHTML` builds its three cards and the reference data under them, `studyListHTML` the list of studies, and `startGoHTML` the button back to a project this browser kept. `blankDeposit` holds what a blank project starts with, `newProject` and `openSteps` say what it opens on, and `formTable` makes the blank form a reader can fill in away from the page.
   - Tabs and their order: `function setTab` and the tab buttons in the skeleton.
-  - The value bar: the "Value bar" section, `function renderTop`, and `const EXPORT_MENU` (its export menu).
+  - The value bar: the "Value bar" section, `function renderTop`, `function stillNeeds` (what it says until the page can value the project), and `function exportMenu` (its export menu).
   - The Inputs tab:
     - `function renderInputs` gives the order of its panels;
     - `inputsBarHTML` builds the bar at the top, and `inputsFileHTML` the two file buttons inside it;
-    - `keysHTML` builds Key assumptions;
-    - `const INPUT_COLS` gives the columns and their headings;
+    - `basicsHTML` builds The basics, and `keysHTML` Key assumptions, which also lists what is still needed;
+    - `const INPUT_COLS` gives the columns of the other groups and their headings;
     - `const SECTIONS` gives each group's title and fields;
     - the line that starts `const F = {` (search `^const F = {`) holds every field's label and help. Two other lines contain `const F =` inside functions; ignore them.
   - The studies to choose from: the "studies database" section (`loadStudyDb`). The studies themselves are not in `index.html`: each is a CSV file in `studies/` beside it, listed in `studies/index.csv`. For each, read its first 30 or so lines (the study's name, stage, date and what it found), not the whole file. The "A study as a table" section says how a study file is laid out, and how a reader makes one.
@@ -59,14 +59,15 @@ How to move through the JavaScript:
   - The Overview tab: `const overviewHTML` and the panels it names: `dealHTML` (which also holds `decksHTML`, the value on each price deck), `keyNumbersHTML`, `dilHTML`, `rangeHTML` and `retHTML`.
   - Downloads and files:
     - the "Downloads" section (`buildCSV`, `buildXLSX`, `buildPDF`);
-    - the "One run" and "The run as a table" sections: `buildRunXLSX` saves the inputs on their own, `studyFile` saves a project as a study file, and `openFiles` opens an exported file again as the same project, or study files of the reader's own;
+    - the "One run" and "The run as a table" sections: `buildRunXLSX` saves the inputs on their own, `studyFile` saves a project as a study file, and `openFiles` opens an exported file again as the same project, a blank form filled in, or study files of the reader's own (`fileHolds` tells them apart, and `otherFile` says what a file is when it's none of them);
     - the "Export one chart or table" section, and `xpMenuHTML` (each panel's own export menu).
   - The reference workbook: the "reference workbook in use" section. `refPanelHTML` and `refButtonsHTML` show how a reader downloads it and uploads their own, `refLineHTML` says who then sees it, and `uploadRefBook` says what happens to one the page can't use.
   - Trust: the footer's two sheets. `function checksHTML` and `function runChecks` make the **Checks** sheet; `function dataHTML` and `liAssumptions` make the Data sheet, which the footer's **reference data** opens, and the assumptions it lists; the reference workbook is at its top.
 - **Use the help text.** The help behind each "i" button is passed to `info(` as HTML. Those strings are the author's own explanations and the best source for what a panel means. Use what they say; don't copy their markup.
 - **Open the page in a browser if you possibly can.** It is the surest way to get the labels and the order of the panels right. Serve its folder first, with `node tools/serve.js` (it prints the address), since a page opened as a file can't read its workbook or its studies, and only asks for a workbook; open it in a fresh browser profile (the page remembers edits in the browser). With Playwright and Chromium, for example:
   - load it 1280 pixels wide and look at the first screen, which is the start screen;
-  - open the study it offers as a worked example, then click each of the four tabs in turn and list the panel titles you see;
+  - open the study it offers someone new, then click each of the four tabs in turn and list the panel titles you see;
+  - go back to the start screen and start a blank project, to see what the page asks for first and where it says so;
   - do the same 375 pixels wide, in another fresh profile, to see the phone layout.
 
   If you can't open it, rely on the code.
@@ -85,7 +86,7 @@ Use these sections, in this order. Keep the guide to 2,000 words or fewer, count
 
    Include the page's own caveat that it is a screening tool, not investment advice, in the page's words.
 3. **The screen at a glance.** A table with the columns *Area*, *What it shows* and *What you do there*, in six to eight rows. Cover the start screen, the header, the value bar, the four tabs and the footer.
-4. **Your first ten minutes.** First, one sentence on each way of starting a project that the start screen offers. Then six to ten numbered steps, from opening the worked example to saving the run. Each step names the exact control, and what to look at after using it (for example, which figure on the value bar changes).
+4. **Your first ten minutes.** First, one sentence on each way of starting a project that the start screen offers. Then six to ten numbered steps, from opening the study it offers someone new to saving the run. Each step names the exact control, and what to look at after using it (for example, which figure on the value bar changes).
 5. **The four tabs.** One short subsection per tab, in the page's order. Give each three to six bullets that name its panels as the page titles them and say what each one answers.
 6. **Reading the numbers.** A glossary of ten to fourteen terms: the value bar's figures and the terms a newcomer meets first, for example risked and unrisked value, risk settings, a case, a price deck, the valuation date, and the source labels on inputs. One or two sentences each, as the page defines them.
 7. **Saving, sharing and exporting.** Cover:

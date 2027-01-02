@@ -35,7 +35,7 @@ Send me the filled rows or the PDFs and I'll load them, flag them, and add check
 - [x] PLS and Liontown September 2026 quarterly reports (operating recovery, strip ratio, head grade; Kathleen Valley ramp-up)
 - [x] Damodaran country risk tables, January and July 2026 (`data/country_risk_2026.json`)
 - [x] *Resources and Energy Quarterly*, September 2026 (Australian Department of Industry, Science and Resources; the Forecast price deck)
-- [x] Studies, filed in `data/studies/`: Ewoyaa DFS (S02), Bougouni FS (S03), Shaakichiuwaanaan PEA and both feasibility studies (S05, S05b, S05c), Finniss restart study and Stage 1 DFS (S06, S06b), Rose FS (S07), Manna DFS (S11), Manna–Nova integration study (S11n), Kathleen Valley DFS and update (S01b, S01), Altura Pilgangoora DFS (S12), Pilbara Pilgangoora DFS (S13)
+- [x] Studies, filed in `data/research-notes/`: Ewoyaa DFS (S02), Bougouni FS (S03), Shaakichiuwaanaan PEA and both feasibility studies (S05, S05b, S05c), Finniss restart study and Stage 1 DFS (S06, S06b), Rose FS (S07), Manna DFS (S11), Manna–Nova integration study (S11n), Kathleen Valley DFS and update (S01b, S01), Altura Pilgangoora DFS (S12), Pilbara Pilgangoora DFS (S13)
 - [x] Gold and copper studies from the same sources pack: Yaouré DFS (G09), Côté Gold FS (G10), Bellevue Stage Two FS (G11), Motheo T3 DFS (C08)
 
 ### Next, most useful first
@@ -46,7 +46,7 @@ Send me the filled rows or the PDFs and I'll load them, flag them, and add check
 - [ ] **Haulage rates other than road.** Rail tariffs (WA, Quebec), conveyor and barge costs per tonne-km, and port tariffs (Port Hedland, Esperance, Geraldton, Darwin East Arm, Takoradi, Quebec ports).
   - Defends: typical values for rail, conveyor, barge and port in the Haulage step; today a leg without a rate counts as zero.
 - [ ] **More spodumene studies.** Goulamina (Mali), Mt Holland (WA), Bald Hill (WA), Grota do Cirilo (Brazil), Whabouchi (Quebec), Arcadia (Zimbabwe).
-  - Capture: the same fields as the files in `data/studies/`, each with its page.
+  - Capture: the same fields as the files in `data/research-notes/`, each with its page.
   - Defends: the thin medians (underground mining and flotation processing rest on 2 studies each, ocean freight on 2, the existing-plant ratio on 1).
 - [ ] **Capex outcomes against studies.** Final capex against feasibility capex for recent builds (Kathleen Valley, Mt Holland, Goulamina, Finniss Stage 1, and Altura and Pilbara's Pilgangoora mines, whose 2016 studies are filed).
   - Defends: the Capex dial's +15% and +35% levels. Shaakichiuwaanaan's +44% from PEA to FS is the only case so far.
