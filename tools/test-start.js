@@ -2,8 +2,8 @@
 // exported, with your own project one press away when this browser kept one. Usage: node tools/test-start.js
 'use strict';
 const fs = require('fs'); const path = require('path');
-const { ROOT, again, choose, damaged, file, group, line, open, run, save, site, start } = require('./testkit');
-const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'studies', 'index.json'), 'utf8')); const study = (id) => JSON.parse(fs.readFileSync(path.join(ROOT, 'studies', `${id}.json`), 'utf8'));
+const { ROOT, again, choose, damaged, file, group, line, open, run, save, site, start, studyIndex, studyText, typeInCSV } = require('./testkit');
+const index = studyIndex();
 const MINE = ['mre-deposit-v1', 'mre-settings-v1'];   // what this browser keeps of a project
 
 // What a visitor sees: which view, what shows, what is open and what this browser has kept.
@@ -35,7 +35,7 @@ group(async (ok) => {
   await p.evaluate(() => window.dispatchEvent(new Event('beforeunload'))); const d = await now(p);
   ok('Looking round keeps nothing in this browser', !d.kept.length && !d.begun); await again(p); const e = await now(p); ok('…so the next visit is a first visit too', e.view === 'start' && !e.go && !e.begun);
   await p.click('.st-card .link-btn[data-load-study]'); const f = await now(p);
-  ok('The worked example is one press away: it opens on Inputs, valued, and is kept in this browser', f.view === 'app' && f.tab === 'inputs' && f.id === index.default && Number.isFinite(f.nav) && f.kept.length === 2 && f.shows.length === 5, f.toast.slice(0, 90));
+  ok('The worked example is one press away: it opens on Inputs, valued, and is kept in this browser', f.view === 'app' && f.tab === 'inputs' && f.id === index.studies[0].id && Number.isFinite(f.nav) && f.kept.length === 2 && f.shows.length === 5, f.toast.slice(0, 90));
   ok('…with no Undo, since nothing was open before it', !/Undo/.test(f.toast) && !errors.length, errors.join(' | ')); await ctx.close();
 });
 
@@ -93,8 +93,9 @@ group(async (ok) => {
   await no('The reference workbook is not a project: the page says where it goes', [file('my prices.xlsx', fs.readFileSync(path.join(ROOT, 'reference', 'reference-data.xlsx')))], /^my prices\.xlsx was not opened: it is a reference workbook.*Upload it under Reference data/);
   await no('A list of comparables is told where it goes', [file('comps.csv', 'kind,commodity,name,ticker\ntrading,lithium,Somebody,ASX: X\n', 'text/csv')], /list of comparables\. Import it on the Comps tab, once a project is open/);
   await no('A name with markup is shown as text', [file('<img src=x onerror="window.__evil=1">.csv', 'a,b\n', 'text/csv')], /^<img src=x onerror="window\.__evil=1">\.csv was not opened/); ok('…and never run', !await p.evaluate(() => window.__evil || document.querySelectorAll('#start img').length));
-  await no('Two files dropped at once: one at a time', [csv, xlsx], /^Nothing was opened: drop one file at a time/, 'drop');
-  const d = await drop(p, [csv]); await settled(p); const a = await now(p); ok('A CSV from this page, dropped on the screen, opens as the same run', d.marked && d.taken && a.view === 'app' && a.tab === 'inputs' && a.id === 'ex-manna' && near(a.nav, want) && /as when it was saved/.test(a.toast) && !/Undo/.test(a.toast), line(a.toast));
+  await no('Two runs dropped at once: each says to open it by itself', [csv, xlsx], /2 not opened: manna run\.csv: it is a run, not a study\. Open it by itself\. manna model\.xlsx: it is a run, not a study/, 'drop');
+  const two = await drop(p, [file('one.csv', studyText('ex-finniss'), 'text/csv'), file('two.csv', typeInCSV(studyText('ex-bankan'), { name: 'Our Bankan' }), 'text/csv')]); await settled(p); const s = await now(p); ok('Study files can be dropped together, and wait in the list', two.taken && s.view === 'start' && !s.begun && /Here for this visit: Finniss DFS \(NT\), Our Bankan\./.test(s.list) && s.rows === index.studies.length + 1, line(s.list, 120));
+  await p.evaluate(() => { startView.note = ''; drawStart(); }); const d = await drop(p, [csv]); await settled(p); const a = await now(p); ok('A CSV from this page, dropped on the screen, opens as the same run', d.marked && d.taken && a.view === 'app' && a.tab === 'inputs' && a.id === 'ex-manna' && near(a.nav, want) && /as when it was saved/.test(a.toast) && !/Undo/.test(a.toast), line(a.toast));
   await p.click('#start-btn'); await p.click('.st-card [data-load-study="blank-gold"]'); await p.click('#start-btn'); await choose(p, '.st-card [data-run-open]', [xlsx]); await settled(p); const b = await now(p);
   ok('The Excel export opens the same way, with Undo when a project was open', b.view === 'app' && near(b.nav, want) && /Undo$/.test(b.toast), line(b.toast)); await p.click('#toast [data-undo-load]'); const c = await now(p); ok('…and Undo goes back to that one', c.metal === 'gold' && c.nav == null, c.name);
   await p.click('#start-btn'); await p.click('.st-ref [data-ref-open]', { trial: true }); await p.evaluate(() => { REF.said = ''; }); await choose(p, '.st-ref [data-ref-open]', [xlsx]); await p.waitForFunction(() => !document.getElementById('st-ref-said').hidden); const r = await p.evaluate(() => document.getElementById('st-ref-said').innerText);
@@ -112,7 +113,7 @@ group(async (ok) => {
 
 // A project this browser kept from an earlier version of the page, and a reference workbook that no longer holds its country.
 group(async (ok) => {
-  const url = await site(); const old = { ...study('ex-finniss').d, name: 'Finniss DFS (NT)', commodity: 'spodumene' }; const seed = [(d) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('mre-deposit-v1', d); sessionStorage.setItem('seeded', '1'); } }, JSON.stringify(old)];
+  const url = await site(); const q = await open(url); const old = { ...await q.p.evaluate(() => studyById('ex-finniss').d), name: 'Finniss DFS (NT)' }; await q.ctx.close(); const seed = [(d) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('mre-deposit-v1', d); sessionStorage.setItem('seeded', '1'); } }, JSON.stringify(old)];
   const s = await open(url, { init: seed }); const a = await now(s.p); ok('A project kept by an earlier version of the page is offered first', a.view === 'start' && /^Continue with Finniss DFS \(NT\)/.test(a.go) && a.begun && !s.errors.length, a.go.slice(0, 90)); await s.p.click('[data-continue]'); const b = await now(s.p); ok('…and values when you go on with it', b.view === 'app' && Number.isFinite(b.nav), `equity NAV US$${(b.nav / 1e6).toFixed(1)}M`); await s.ctx.close();
   const gone = [(d) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('mre-deposit-v1', d); sessionStorage.setItem('seeded', '1'); } }, JSON.stringify({ ...old, name: 'Mine', juris: 'Atlantis' })]; const t = await open(url, { init: gone }); const c = await now(t.p); ok('A country the workbook no longer has is said on the start screen, before you go on', /The reference workbook has changed since your last visit\. It has no “Atlantis”/.test(c.go) && !t.errors.length, c.go.slice(0, 220)); await t.ctx.close();
   const bad = await open(url, { init: [() => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('mre-deposit-v1', '{"name":"cut sh'); localStorage.setItem('mre-settings-v1', 'not json'); sessionStorage.setItem('seeded', '1'); } }] }); const d = await now(bad.p); ok('A damaged store is the same as none: a first visit', d.view === 'start' && !d.go && !d.begun && !bad.errors.length, bad.errors.join(' | ')); await bad.ctx.close();
@@ -121,10 +122,10 @@ group(async (ok) => {
 // No studies to choose from: the other ways in still work, and so does a study file of your own.
 group(async (ok) => {
   const { url } = await damaged((d) => fs.rmSync(path.join(d, 'studies'), { recursive: true })); const { p, ctx, errors } = await open(url); const a = await now(p);
-  ok('Without the studies the second card says so and offers study files instead', a.view === 'start' && /No study to choose from/.test(a.list) && /Studies database not read/.test(a.list) && /The other two ways in still work/.test(a.list) && await p.evaluate(() => !document.getElementById('st-pick') && !!document.querySelector('.st-b [data-study-open]')), line(a.list));
+  ok('Without the studies the second card says so and offers study files instead', a.view === 'start' && /No study to choose from/.test(a.list) && /Studies database not read/.test(a.list) && /The other two ways in still work/.test(a.list) && await p.evaluate(() => !document.getElementById('st-pick') && !!document.querySelector('#st-study ~ .st-b [data-run-open]')), line(a.list));
   await p.click('#foot-db'); const f = await now(p); ok('…and the footer’s link still goes to the start screen', f.view === 'start' && f.focus === 'st-title');
   await p.click('.st-card [data-load-study="blank"]'); const b = await now(p); ok('A blank slate still opens', b.view === 'app' && b.metal === 'spodumene' && b.nav == null); await p.click('#start-btn');
-  await choose(p, '.st-b [data-study-open]', [file('m.json', { ...study('ex-manna'), id: 'my-manna' }, 'application/json')]); await settled(p); const c = await now(p); ok('…and a study file of your own opens and is valued', c.view === 'app' && c.id === 'my-manna' && Number.isFinite(c.nav) && !errors.length, line(c.toast, 90)); await ctx.close();
+  await choose(p, '#st-study ~ .st-b [data-run-open]', [file('My manna.csv', studyText('ex-manna'), 'text/csv')]); await settled(p); const c = await now(p); ok('…and a study file of your own opens and is valued', c.view === 'app' && c.id === 'my-manna' && Number.isFinite(c.nav) && !errors.length, line(c.toast, 90)); await ctx.close();
 });
 
 run();

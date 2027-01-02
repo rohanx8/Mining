@@ -1,8 +1,7 @@
 // Runs kept as files: every export, saved from the page as a real download, opens again on the start screen as the same run; a person can
 // fill one in or change it in between; and a file the page cannot use is turned away with the reason. Usage: node tools/test-runs.js
 'use strict';
-const zlib = require('zlib');
-const { again, choose, file, group, line, open, run, save, site, start } = require('./testkit');
+const { again, cells, choose, file, group, line, open, pack, run, save, site, start, typeInCSV } = require('./testkit');
 
 const now = (p) => p.evaluate(() => ({ view: document.body.dataset.view, name: projectName(), metal: comOf(state.dep), id: state.dep.loaded ? state.dep.loaded.id : null, pending: !!(ANALYSIS.custom && ANALYSIS.custom.pending), nav: ANALYSIS.custom && !ANALYSIS.custom.pending ? equityNow() : null, toast: document.getElementById('toast').hidden ? '' : document.getElementById('toast').textContent,
   said: (document.getElementById('st-said') || {}).textContent || '', sheet: document.getElementById('sheet').open ? `${document.getElementById('sheet-title').textContent}. ${document.getElementById('sheet-body').innerText}` : '', csv: ANALYSIS.custom && !ANALYSIS.custom.pending ? buildCSV() : '' }));
@@ -14,18 +13,8 @@ const openFile = async (p, f) => { await p.evaluate(() => { startView.said = '';
 const fromMenu = async (p, kind) => { await p.click('#export'); return save(p, `#pop [data-export="${kind}"]`); };
 const near = (a, b) => a != null && b != null && Math.abs(a - b) < 1;
 
-// A workbook the page wrote: its parts, each stored as it is; and a workbook of parts, packed as Excel packs one.
+// A workbook the page wrote: its parts, each stored as it is.
 function partsOf(b) { const out = []; for (let i = 0; b.readUInt32LE(i) === 0x04034b50;) { const n = b.readUInt16LE(i + 26); const at = i + 30 + n + b.readUInt16LE(i + 28); const size = b.readUInt32LE(i + 18); out.push([b.toString('utf8', i + 30, i + 30 + n), b.toString('utf8', at, at + size)]); i = at + size; } return out; }
-function pack(parts) {
-  const out = []; const dir = []; let at = 0;
-  for (const [name, text] of parts) {
-    const raw = Buffer.from(text, 'utf8'); const data = zlib.deflateRawSync(raw); const n = Buffer.from(name, 'utf8'); const crc = zlib.crc32(raw); const h = Buffer.alloc(30); const c = Buffer.alloc(46);
-    h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt16LE(8, 8); h.writeUInt32LE(crc, 14); h.writeUInt32LE(data.length, 18); h.writeUInt32LE(raw.length, 22); h.writeUInt16LE(n.length, 26);
-    c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); c.writeUInt16LE(20, 6); c.writeUInt16LE(8, 10); c.writeUInt32LE(crc, 16); c.writeUInt32LE(data.length, 20); c.writeUInt32LE(raw.length, 24); c.writeUInt16LE(n.length, 28); c.writeUInt32LE(at, 42);
-    out.push(h, n, data); dir.push(c, n); at += 30 + n.length + data.length;
-  }
-  const d = Buffer.concat(dir); const e = Buffer.alloc(22); e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(parts.length, 8); e.writeUInt16LE(parts.length, 10); e.writeUInt32LE(d.length, 12); e.writeUInt32LE(at, 16); return Buffer.concat([...out, d, e]);
-}
 // Types into the Value column of a workbook's first sheet, by the row's key, as a person does in Excel.
 function typeIn(buffer, values) {
   const parts = partsOf(buffer); const s = parts.find(([n]) => n === 'xl/worksheets/sheet1.xml');
@@ -35,10 +24,6 @@ function typeIn(buffer, values) {
   }
   return pack(parts);
 }
-// The same in a CSV: a row's Value by its key, or the row taken out (null).
-const cells = (l) => { const out = []; for (const m of l.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)) out.push(m[1] != null ? m[1].replace(/""/g, '"') : m[2]); return out; };
-const quote = (v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
-function typeInCSV(csv, values) { return csv.split('\r\n').flatMap((l) => { const c = cells(l); if (c.length < 7 || !(c[6] in values)) return [l]; if (values[c[6]] === null) return []; c[2] = String(values[c[6]]); return [c.map(quote).join(',')]; }).join('\r\n'); }
 
 // Each export of a changed study, one study to a metal, given to another person's page.
 const CHANGED = {

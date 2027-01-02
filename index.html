@@ -1001,8 +1001,7 @@ ol.c-q li::marker { font-weight: 750; color: var(--muted); font-variant-numeric:
   <div class="sheet-head"><h2 id="sheet-title">Details</h2><button type="button" class="btn" id="sheet-close">Close</button></div>
   <div class="sheet-body" id="sheet-body"></div>
   <input type="file" id="ref-file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Upload a reference workbook" hidden>
-  <input type="file" id="run-file" accept=".csv,.xlsx,.json,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Open a file you exported" hidden>
-  <input type="file" id="study-file" accept=".json,application/json" multiple aria-label="Open study files" hidden>
+  <input type="file" id="run-file" accept=".csv,.xlsx,.json,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple aria-label="Open a file you exported, or study files" hidden>
 </dialog>
 
 <script>
@@ -1770,8 +1769,8 @@ const PRICE_RISK = {};   // by commodity: { vol, half, src }
 // Your own price settings, for each commodity: [the key kept, lowest, highest].
 const MC_PRICE_IN = { 'mc-vol': ['vol', 0, 150], 'mc-half': ['half', 0.5, 50], 'mc-rho': ['rho', -1, 1], 'mc-eps': ['eps', 0, 1] };
 // For each number a risk moves: [the direction that hurts (+1 higher, -1 lower), n = normal, ln = lognormal (never below zero),
-// lr = a lognormal cost ratio (1 + the overrun: a build can come in under its estimate, as Motheo did in real terms, but never
-// costs nothing; capex itself is drawn from the builds' two groups, see capexMix), limits]
+// lr = a lognormal cost ratio (1 + the overrun: a build can come in under its estimate, but never costs nothing; capex itself is
+// drawn from the builds' two groups, see capexMix), limits]
 const MC_KEYS = { grade: [-1, 'n', -0.9, 1], life: [-1, 'n', -0.9, 1], recPts: [-1, 'n', -100, 100], mining: [1, 'n', -0.5, 5], procGa: [1, 'n', -0.5, 5],
   site: [1, 'n', -0.5, 5], capex: [1, 'lr'], finCost: [1, 'ln'], depositDelay: [1, 'ln'] };
 const Z90 = 1.2815515655;   // a standard normal's 90th percentile
@@ -1800,7 +1799,8 @@ function normInv(p) {
   return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
 }
 // Capex at a setting whose level is a mean ratio R: near budget with chance 1 − p, a severe overrun with chance p, where p makes
-// the draws average R. So even Low keeps a chance of a severe overrun. A level beyond a group's average moves that group to it.
+// the draws average R. So Low keeps a chance of a severe overrun too, unless its R is no higher than what the near-budget group
+// averages on its own. A level beyond a group's average moves that group to it.
 function capexMix(mean) {
   const M = buildQ().mix; if (!M) return null;
   const R = 1 + mean; const eB = Math.exp(M.body.mu + M.body.s ** 2 / 2); const eS = Math.exp(M.severe.mu + M.severe.s ** 2 / 2);
@@ -2619,7 +2619,7 @@ function unitsPerTOre(c, grade, recovery, concGrade, payability) {
 }
 
 // How far a loaded study's capex can move and still count as the study's estimate: the accuracy range the study states, with
-// its page (capexAccuracy in the study's file). A study that states none takes its class's usual range among the studies that
+// its page (Capex accuracy in the study's file). A study that states none takes its class's usual range among the studies that
 // did when these were set (January 2027: the Manna, Ewoyaa and Kathleen Valley DFSs, the Diamba Sud, Cariboo and Copperwood FSs and
 // the Cascabel PFS; Bankan and Finniss 2021 state none): feasibility ±15% (the median of the six feasibility studies), pre-feasibility
 // ±25% (Cascabel, AACE Class 4) and scoping ±30% (the Shaakichiuwaanaan PEA's ±25–30% and Finniss's Carlton ±30%). Beyond it, the capex is your own number.
@@ -2736,13 +2736,13 @@ function depositAsset(d, id, opts = {}) {
 }
 
 /* ---------- The studies database: the published studies, kept apart from the engine ----------
-   The page holds no study of its own. It reads them from the studies folder beside it: studies/index.json lists each study file
-   with the SHA-256 of its bytes, and each file holds one study (the format is in the README). Nothing in a file runs: it is read as
-   JSON, its bytes are checked against the index, and every field is checked against what the page accepts (the inputs by the same
-   rules as a run opened from a file). A study with any field out of bounds is turned away with its reasons, listed under the studies on the start screen, and is
-   never valued; it is not patched. A study file you open from your own computer is checked the same way and kept for the visit. */
-const STUDY_DIR = 'studies/';
-const STUDY_DB = { status: 'loading', version: null, updated: null, hash: null, listed: 0, def: null, rejected: [], error: null };
+   The page holds no study of its own. It reads them from the studies folder beside it: a CSV file to a study, laid out like the page's own
+   export (see A study as a table), and studies/index.csv, which lists the files in order. Nothing in a file runs. Every cell is checked
+   against what its row takes, by the rules that read an exported run back. A study with one the page cannot use is turned away with its
+   reasons, listed under the studies on the start screen, and is never valued; it is not patched. A study file you open from your own
+   computer is checked the same way and kept for the visit. */
+const STUDY_DIR = 'studies/'; const STUDY_INDEX = 'index.csv';
+const STUDY_DB = { status: 'loading', version: null, updated: null, listed: 0, rejected: [], error: null };
 const EXAMPLES = [];   // the studies that passed: the database's in its order, then the ones you opened
 const BLANK_PRESETS = [['blank', 'New lithium project'], ['blank-gold', 'New gold project'], ['blank-copper', 'New copper project']];
 const PRESETS = [...BLANK_PRESETS];   // [id, name] for each study, then the new projects
@@ -2751,118 +2751,42 @@ const newName = (c) => BLANK_PRESETS.find(([k]) => blankMetal(k) === c)[1];
 // A project goes by its name; until it has one, by what a new project of its metal is called.
 const projectName = (d = state.dep) => String(d.name || '').trim() || newName(comOf(d));
 const STUDY_ASSETS = new Set();   // the studies' own assets, valued by the checks
-// Each study as read, { id, src, sha, o }, or why it could not be, { id, src, bad }. A study is checked against the reference workbook's
-// decks, presets and build outcomes, so another workbook checks them all again.
+// Each study as read: { id, src: 'db' or 'file', book: its cells } and, from the index, mark and was, its fingerprints; or { id, src, bad }, why
+// it could not be. A study is checked against the reference workbook's decks, presets and build outcomes, so another workbook checks them again.
 const STUDY_RAW = [];
 const studyById = (id) => EXAMPLES.find((x) => x.id === id) || null;
-const STUDY_FIELDS = ['format', 'formatVersion', 'id', 'label', 'year', 'ccy', 'fx', 'stage', 'extract', 'study', 'company', 'mine', 'mineNote', 'byproductReprice', 'ownBuild', 'built', 'capexAccuracy', 'pages', 'd', 'notes'];
 const STUDY_STAGE_NAME = { scoping: 'Scoping study', pfs: 'Pre-feasibility study', fs: 'Feasibility study' };
-// The study's own notes on the inputs, with the values the page reads them as; the rest of a study's inputs are the project inputs.
-const STUDY_NOTE_FIELDS = { testwork: ['pilot', 'bench', 'none'], power: ['grid', 'gas', 'diesel', 'hybrid'], permits: ['granted', 'progress', 'none'], operator: ['similar', 'other', 'none'], capexBasis: ['fs', 'pfs', 'scoping'] };
 const COMPANY_FIELDS = ['dealCcy', 'sharePrice', 'sharesM', 'cashM', 'debtM'];
 const PAGE_REF = /^\d{1,4}([,–-] ?\d{1,4}){0,5}$/;   // a page, or pages: "34", "34, 36", "72-74"
-const MONTH_OR_DAY = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;   // "2018-07" or "2018-07-25"
 const plainObj = (v) => v != null && typeof v === 'object' && !Array.isArray(v);
 const plainText = (v, n) => typeof v === 'string' && v.length <= n && !/[\u0000-\u001f\u007f]/.test(v);   // one line, no control characters
+// A study goes by its file's name, in lower-case letters, digits and hyphens: a project loaded from it finds it again by that.
+function studyIdOf(file) {
+  const t = file.replace(/\.(csv|xlsx)$/i, '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 48).replace(/^-+|-+$/g, '');
+  return !t || ['custom', ...BLANK_PRESETS.map(([k]) => k), ...ENGINE_ASSET_IDS].includes(t) ? `study${t && '-'}${t}` : t;
+}
+// A fingerprint of this study: as it is now or, from the index, as it was before its file was laid out another way.
+const sameStudy = (ex, sha) => sha === ex.sha || ex.was.includes(sha);
 
-// A study record, field by field. Returns the study as the page keeps it, or the reasons it is turned away.
-function checkStudy(o) {
-  const bad = []; const no = (t) => { if (bad.length < 12) bad.push(t); };
-  if (!plainObj(o)) return { ex: null, bad: ['it is not a study record (a JSON object)'] };
-  if (o.format !== 'mine-study') no('its "format" is not "mine-study"');
-  if (o.formatVersion !== 1) no('its "formatVersion" is not 1, the version this page reads');
-  for (const k of Object.keys(o)) if (!STUDY_FIELDS.includes(k)) no(`"${k}" is not a field the page reads`);
-  const reserved = ['custom', ...BLANK_PRESETS.map(([k]) => k), ...ENGINE_ASSET_IDS];
-  if (!(typeof o.id === 'string' && /^[a-z0-9][a-z0-9-]{0,47}$/.test(o.id)) || reserved.includes(o.id)) no('its "id" is not lower-case letters, digits and hyphens (and not one the page uses itself)');
-  if (!plainText(o.label, 60) || !o.label.trim()) no('its "label" is missing or over 60 characters');
-  const ccy = o.ccy == null ? 'USD' : o.ccy;
-  if (!hasOwn(PRICE_LEVEL, ccy)) no('its "ccy" is not USD, AUD or CAD');
-  else if (ccy !== 'USD' ? !(finNum(o.fx) && o.fx > 0.05 && o.fx < 20) : o.fx != null && o.fx !== 1) no('its "fx" is not the study’s rate, US$ per unit of its currency');
-  if (!(Number.isInteger(o.year) && o.year <= 2030 && levelOf(hasOwn(PRICE_LEVEL, ccy) ? ccy : 'USD', o.year) > 0)) no('its "year" is not one the price indices cover');
-  if (o.stage != null && !hasOwn(STUDY_STAGE_NAME, o.stage)) no('its "stage" is not scoping, pfs or fs');
-  if (o.extract != null && !(plainText(o.extract, 120) && /^[\w./-]+$/.test(o.extract))) no('its "extract" is not a file path');
-  const s = o.study;
-  if (!plainObj(s)) no('it has no published result ("study")');
-  else {
-    for (const k of Object.keys(s)) if (!['label', 'npv', 'irr', 'rate', 'npvText', 'check'].includes(k)) no(`"study.${k}" is not a field the page reads`);
-    if (!plainText(s.label, 80) || !s.label.trim()) no('"study.label" is missing or over 80 characters');
-    if (!finNum(s.npv)) no('"study.npv" is not a number (US$)');
-    if (!(s.irr == null || (finNum(s.irr) && s.irr > -1 && s.irr < 10))) no('"study.irr" is not a rate');
-    if (!(finNum(s.rate) && s.rate > 0 && s.rate <= 0.3)) no('"study.rate" is not a discount rate above 0 and up to 30%');
-    if (!plainText(s.npvText, 300)) no('"study.npvText" is missing or over 300 characters');
-    const c = s.check;
-    if (c != null && !(plainObj(c) && Object.keys(c).every((k) => ['npv', 'irr', 'text'].includes(k)) && finNum(c.npv) && (c.irr == null || finNum(c.irr)) && plainText(c.text, 300))) no('"study.check" is not an NPV, an IRR and a note');
+/* The index: the database's version and date, then a row a file, in the order the page lists them. Only File has to be filled in. Fingerprint
+   is that of the study when the index was written, so the page can say which one has been edited since; Earlier fingerprints are those of the
+   same study in files laid out another way, which projects saved then still hold. */
+function readStudyIndex(book) {
+  const rows = book.sheets[0].rows.map((q) => ({ r: q.r, t: Array.from(q.cells, (x) => (x ? cellStr(x) : '')) })); const at = rows.findIndex((q) => q.t.some((t) => plainKey(t) === 'file'));
+  if (at < 0) throw new Error(`${STUDY_INDEX} has no File column`);
+  const col = (h) => rows[at].t.findIndex((t) => plainKey(t) === h); const [cFile, cMark, cWas] = ['file', 'fingerprint', 'earlier fingerprints'].map(col);
+  const say = (k) => { const q = rows.slice(0, at).find((x) => plainKey(x.t[0] || '') === k); return (q && q.t[1]) || ''; }; const marks = (t) => (String(t || '').toLowerCase().match(/\b[0-9a-f]{64}\b/g) || []);
+  const files = []; const seen = new Set();
+  for (const { r, t } of rows.slice(at + 1)) {
+    const file = t[cFile] || ''; if (!file) continue;
+    const id = studyIdOf(file); const why = !/^[^/\\:*?"<>|]{1,100}\.csv$/i.test(file) ? 'it is not the name of a CSV file in the same folder' : seen.has(id) ? 'it is listed twice' : null;
+    seen.add(id); files.push(why ? { id: cut40(file), bad: [`${STUDY_INDEX}, row ${r}: ${why}`] } : { id, file, mark: marks(t[cMark])[0] || null, was: marks(t[cWas]) });
   }
-  const d = o.d;
-  if (!plainObj(d)) no('it has no inputs ("d")');
-  else checkStudyInputs(d, no);
-  const ctx = plainObj(d) ? d : {};
-  if (o.company != null) {
-    if (!plainObj(o.company)) no('"company" is not an object');
-    else for (const k of Object.keys(o.company)) if (!COMPANY_FIELDS.includes(k) || !(o.company[k] == null || fieldOk(k, o.company[k], ctx))) no(`"company.${k}" is not a company figure the page accepts`);
-  }
-  if (o.mine != null) {   // the terms that have changed since the study, set on your project
-    if (!plainObj(o.mine)) no('"mine" is not an object');
-    else for (const k of Object.keys(o.mine)) if (!hasOwn(F, k) || !(o.mine[k] == null || fieldOk(k, o.mine[k], ctx))) no(`"mine.${k}" is not an input the page accepts`);
-  }
-  const r = o.byproductReprice;   // a by-product credit repriced with a gold deck's long-term price: credit = goldPerLb × deck ÷ atGold + otherPerLb
-  if (r != null && !(plainObj(r) && Object.keys(r).every((k) => ['deck', 'goldPerLb', 'atGold', 'otherPerLb'].includes(k)) && hasOwn(PRICE_DECKS, r.deck)
-    && finNum(r.goldPerLb) && r.goldPerLb > 0 && r.goldPerLb < 100 && finNum(r.atGold) && r.atGold > 0 && finNum(r.otherPerLb) && r.otherPerLb >= 0 && comOf(ctx) === 'copper')) no('"byproductReprice" is not a gold credit per pound of copper');
-  if (o.mineNote != null && !(plainText(o.mineNote, 300) && (o.mineNote.match(/\{[^}]*\}/g) || []).every((t) => t === '{goldLT}' && r != null))) no('"mineNote" is over 300 characters or holds a placeholder other than {goldLT}');
-  if (o.ownBuild != null && !(typeof o.ownBuild === 'string' && BUILDS.some((b) => b.id === o.ownBuild))) no('"ownBuild" is not one of the build outcomes');
-  if (o.built != null && !(typeof o.built === 'string' && MONTH_OR_DAY.test(o.built) && +o.built.slice(0, 4) >= o.year && o.ownBuild == null)) no('"built" is not a month or day of first production after the study, such as "2018-07" (a study with "ownBuild" has it in the build outcomes)');
-  const a = o.capexAccuracy;
-  if (a != null && !(Array.isArray(a) && a.length === 3 && finNum(a[0]) && a[0] >= -0.5 && a[0] < 0 && finNum(a[1]) && a[1] > 0 && a[1] <= 1 && typeof a[2] === 'string' && PAGE_REF.test(a[2]))) no('"capexAccuracy" is not [low, high, page], such as [-0.15, 0.15, "41"]');
-  if (o.pages != null && !(plainObj(o.pages) && Object.entries(o.pages).every(([k, v]) => hasOwn(F, k) && typeof v === 'string' && PAGE_REF.test(v)))) no('"pages" is not a page for each input');
-  if (o.notes != null && !(Array.isArray(o.notes) && o.notes.length <= 40 && o.notes.every((n) => plainObj(n) && Object.keys(n).every((k) => ['about', 'text'].includes(k))
-    && plainText(n.text, 4000) && n.text.trim() && (n.about == null || (plainText(n.about, 60) && /^[\w.]+$/.test(n.about)))))) no('"notes" is not a list of notes');
-  if (bad.length) return { ex: null, bad };
-  const ex = JSON.parse(JSON.stringify(o)); delete ex.format; delete ex.formatVersion;   // the page's own copy
-  if (r) {
-    const lt = PRICE_DECKS[r.deck].flat;
-    ex.mine = { ...(ex.mine || {}), byproduct: +(r.goldPerLb * lt / r.atGold + r.otherPerLb).toFixed(2) };
-    if (ex.mineNote) ex.mineNote = ex.mineNote.split('{goldLT}').join(lt.toLocaleString('en-US'));
-  }
-  return { ex, bad: [] };
-}
-// A study's inputs: each one a box the page has and a value that box accepts; a blank (null) is left to the typical value.
-function checkStudyInputs(d, no) {
-  for (const k of Object.keys(d)) {
-    const v = d[k]; const at = `"d.${k}"`;
-    if (hasOwn(F, k)) { if (v != null && !(fieldOk(k, v, d) && (F[k].type !== 'text' || plainText(v, 200)))) no(`${at} is not a value its box accepts`); }
-    else if (hasOwn(STUDY_NOTE_FIELDS, k)) { if (v != null && !STUDY_NOTE_FIELDS[k].includes(v)) no(`${at} is not one of ${STUDY_NOTE_FIELDS[k].join(', ')}`); }
-    else if (k === 'royaltyName') { if (v != null && !plainText(v, 200)) no(`${at} is over 200 characters`); }
-    else if (k === 'sched') { if (v != null && !(numGrid(v, SCHED_COLS.length, 100) && v.length)) no(`${at} is not a table of up to 100 years of ${SCHED_COLS.length} figures`); }
-    else if (k === 'capexSched') { if (v != null && !numGrid(v, CAPEX_COLS.length, CAPEX_MAX_Y)) no(`${at} is not a table of capex by year`); }
-    else if (k === 'mea' || k === 'ind' || k === 'inf') { if (!(plainObj(v) && Object.keys(v).every((q) => q === 'mt' || q === 'g') && ['mt', 'g'].every((q) => v[q] == null || (finNum(v[q]) && v[q] >= 0)))) no(`${at} is not tonnes and grade`); }
-    else if (k === 'legs') { const c = cleanLegs(v); if (!c || JSON.stringify(c) !== JSON.stringify(v)) no(`${at} is not up to two haulage legs`); }
-    else if (k === 'buildsOut') { if (v != null && !(Array.isArray(v) && v.every((id) => BUILDS.some((b) => b.id === id)))) no(`${at} is not a list of build outcomes`); }
-    else if (k === 'deckOverride') {
-      if (!(plainObj(v) && Object.keys(v).every((q) => ['flat', 'byProdYear', 'desc', 'source'].includes(q)) && finNum(v.flat) && v.flat > 0
-        && (v.byProdYear == null || (Array.isArray(v.byProdYear) && v.byProdYear.length <= 100 && v.byProdYear.every((p) => finNum(p) && p > 0)))
-        && (v.desc == null || plainText(v.desc, 200)) && (v.source == null || plainText(v.source, 200)))) no(`${at} is not the study’s price deck: a long-term price, prices by year of production, a description and a source`);
-    } else no(`${at} is not an input the page reads`);
-  }
-  if (!plainText(d.name, 200) || !d.name.trim()) no('"d.name" is missing');
-  if (!plainObj(d.deckOverride)) no('"d.deckOverride", the study’s own prices, is missing');
-  if (!(finNum(d.capex) && d.capex > 0)) no('"d.capex" is missing');
-  if (!((Array.isArray(d.sched) && d.sched.length) || (finNum(d.planMt) && d.planMt > 0 && finNum(d.planGrade) && d.planGrade > 0))) no('it has no mine plan: a year-by-year plan, or tonnes and grade');
-}
-// The index: the database's version, its default study, and each file with its hash.
-function checkStudyIndex(ix) {
-  if (!plainObj(ix) || ix.format !== 'mine-studies' || ix.formatVersion !== 1) return 'its index is not a studies index this page reads';
-  if (!(Number.isInteger(ix.version) && ix.version > 0) || !(ix.updated === '' || isoOk(ix.updated))) return 'its index has no version or date';
-  if (!Array.isArray(ix.studies) || !ix.studies.length || ix.studies.length > 200) return 'its index lists no studies';
-  const ids = new Set();
-  for (const e of ix.studies) {
-    if (!(plainObj(e) && Object.keys(e).every((k) => ['id', 'file', 'sha256'].includes(k)) && typeof e.id === 'string' && /^[a-z0-9][a-z0-9-]{0,47}$/.test(e.id)
-      && e.file === `${e.id}.json` && typeof e.sha256 === 'string' && /^[0-9a-f]{64}$/.test(e.sha256)) || ids.has(e.id)) return 'its index has an entry that is not an id, its file and a hash';
-    ids.add(e.id);
-  }
-  return ids.has(ix.default) ? null : 'its index’s default study is not in its list';
+  if (!files.length) throw new Error(`${STUDY_INDEX} lists no studies`);
+  const day = typedDate(say('updated')); return { version: typedNum(say('version')), updated: isoOk(day) ? day : null, files: files.slice(0, 200) };
 }
 
-// SHA-256 of a file's bytes: the browser's own where it has one, otherwise the same sum in a few lines (a page opened over plain http).
+// SHA-256 of some bytes, for the fingerprints. The browser's own answers later and only over https, so the sum is here, in a few lines.
 const SHA_K = (() => { const p = []; for (let n = 2; p.length < 64; n++) if (p.every((q) => n % q)) p.push(n); const fr = (x) => ((x - Math.floor(x)) * 4294967296) >>> 0;
   return { k: p.map((q) => fr(Math.cbrt(q))), h: p.slice(0, 8).map((q) => fr(Math.sqrt(q))) }; })();
 function sha256Js(bytes) {
@@ -2881,11 +2805,6 @@ function sha256Js(bytes) {
   }
   return H.map((x) => x.toString(16).padStart(8, '0')).join('');
 }
-async function sha256Hex(buf) {
-  const c = typeof crypto !== 'undefined' ? crypto : null;
-  if (c && c.subtle && typeof c.subtle.digest === 'function') { try { return [...new Uint8Array(await c.subtle.digest('SHA-256', buf))].map((b) => b.toString(16).padStart(2, '0')).join(''); } catch (e) { /* the sum below */ } }
-  return sha256Js(new Uint8Array(buf));
-}
 // Why a file could not be read, in words for the page.
 const loadReason = (e) => (location.protocol === 'file:' ? 'the page was opened as a file, and a browser will not let a file read the files beside it' : e && e.name === 'AbortError' ? 'it took too long to arrive' : /fetch|network|load/i.test(String(e && e.message)) ? 'it could not be reached' : String((e && e.message) || e));
 async function fetchBytes(url, ms = 8000, max = 2e6) {
@@ -2897,32 +2816,35 @@ async function fetchBytes(url, ms = 8000, max = 2e6) {
     return b;
   } finally { clearTimeout(t); }
 }
-// One study file: its bytes against the index's hash. Its fields are checked with the others' (recheckStudies).
+// A text file's words: UTF-8, or the UTF-16 and Windows-1252 that Excel also saves.
+function fileText(b) {
+  const as = (enc, o) => new TextDecoder(enc, o).decode(b); if (b[0] === 0xff && b[1] === 0xfe) return as('utf-16le'); if (b[0] === 0xfe && b[1] === 0xff) return as('utf-16be');
+  try { return as('utf-8', { fatal: true }); } catch (e) { return as('windows-1252'); }
+}
+const fetchCSV = async (name) => fileText(new Uint8Array(await fetchBytes(`${STUDY_DIR}${encodeURIComponent(name)}`)));
+// One file of the index, as cells. They are checked with the others' (recheckStudies).
 async function readStudyFile(e) {
-  try {
-    const b = await fetchBytes(`${STUDY_DIR}${e.file}`); const h = await sha256Hex(b);
-    if (h !== e.sha256) return { id: e.id, bad: ['its bytes do not match the hash in the index: the file was changed or damaged after the index was built'] };
-    let o = null; try { o = JSON.parse(new TextDecoder().decode(b)); } catch (x) { return { id: e.id, bad: ['it is not JSON'] }; }
-    if (!plainObj(o) || o.id !== e.id) return { id: e.id, bad: ['its "id" is not the one the index gives'] };
-    return { id: e.id, sha: h, o };
-  } catch (x) { return { id: e.id, bad: [loadReason(x)] }; }
+  if (e.bad) return e;
+  try { const t = csvTable(await fetchCSV(e.file)); return t.why ? { ...e, bad: [t.why] } : { ...e, book: t.book }; } catch (x) { return { ...e, bad: [loadReason(x)] }; }
 }
 async function loadStudyDb() {
   STUDY_DB.status = 'loading';
   try {
-    const ib = await fetchBytes(`${STUDY_DIR}index.json`);
-    let ix = null; try { ix = JSON.parse(new TextDecoder().decode(ib)); } catch (e) { throw new Error('its index is not JSON'); }
-    const why = checkStudyIndex(ix); if (why) throw new Error(why);
-    const got = await Promise.all(ix.studies.map(readStudyFile));
-    Object.assign(STUDY_DB, { version: ix.version, updated: ix.updated || null, hash: await sha256Hex(ib), listed: ix.studies.length, def: ix.default, error: null, status: 'ok' });
+    const ix = readStudyIndex(csvBook(await fetchCSV(STUDY_INDEX))); const got = await Promise.all(ix.files.map(readStudyFile));
+    Object.assign(STUDY_DB, { version: ix.version, updated: ix.updated, listed: ix.files.length, error: null, status: 'ok' });
     relist(STUDY_RAW, [...got.map((g) => ({ ...g, src: 'db' })), ...STUDY_RAW.filter((r) => r.src === 'file')]); recheckStudies();
   } catch (e) {
     STUDY_DB.status = 'failed'; STUDY_DB.error = loadReason(e);
   }
 }
-// Every study read, field by field against the page and the workbook in use: those that pass are the ones you can load.
+// A study from its cells: as the page keeps it, with its fingerprint, or the reasons it is turned away.
+function takeStudy(r) {
+  const { o, bad } = readStudy(r.book); if (!o) return { ex: null, bad };
+  const sha = studyPrint(o); return { ex: Object.assign(studyFrom(o, r.id), { sha, was: r.was || [], src: r.src, edited: !!r.mark && r.mark !== sha }), bad };
+}
+// Every study read, row by row against the page and the workbook in use: those that pass are the ones you can load.
 function recheckStudies() {
-  const got = STUDY_RAW.map((r) => { if (!r.o) return r; const c = checkStudy(r.o); if (c.ex) Object.assign(c.ex, { sha: r.sha, src: r.src }); return { ...r, ...c }; });
+  const got = STUDY_RAW.map((r) => (r.book ? { id: r.id, ...takeStudy(r) } : r));
   STUDY_DB.rejected = got.filter((g) => !g.ex).map((g) => ({ id: g.id, bad: g.bad }));
   for (const id of STUDY_ASSETS) delete state.levels[id];   // a study's own asset starts its risks where its figures put them
   setStudies(got.filter((g) => g.ex).map((g) => g.ex));
@@ -2945,9 +2867,10 @@ function studyDbText() {
   const D = STUDY_DB;
   if (D.status === 'loading') return 'Studies database: loading';
   if (D.status !== 'ok') return `Studies database not read: ${D.error}`;
-  const n = EXAMPLES.filter((x) => x.src === 'db').length;
-  return `Studies database v${D.version}${D.updated ? ` of ${dateText(Date.parse(`${D.updated}T00:00:00Z`))}` : ''}: ${n} ${n === 1 ? 'study' : 'studies'}${D.rejected.length ? `, ${D.rejected.length} turned away` : ''}`;
+  const own = EXAMPLES.filter((x) => x.src === 'db'); const n = own.filter((x) => x.edited).length;
+  return `Studies database${D.version ? ` v${D.version}` : ''}${D.updated ? ` of ${isoText(D.updated)}` : ''}: ${nOf(own.length, 'study', 'studies')}${n ? `, ${n} edited since` : ''}${D.rejected.length ? `, ${D.rejected.length} turned away` : ''}`;
 }
+
 /* ---------- The reference data: one Excel workbook, kept apart from the engine ----------
    The page holds no market, study or law figure of its own. It reads them from reference/reference-data.xlsx beside it, or from a workbook
    you upload, which stays in this browser: a sheet to a table, a row to a record, the headings in the first row. REF_SHEETS, below, says
@@ -3706,8 +3629,8 @@ function fxDated(ccy, iso) {
 }
 const fxFor = (ccy, iso) => { const x = fxDated(ccy, iso); return x ? x.fx : FX_DEFAULT[ccy]; };
 const fxTodayText = () => andList(['AUD', 'CAD', 'GBP'].map((c) => `US$${+(FX_DEFAULT[c] || 0).toFixed(4)} per ${CCY_SYM[c]}1 (${dateText(isoDay(FX_DEFAULT_AT[c]))})`));
-const COST_KEYS = ['miningOp', 'miningUg', 'processing', 'ga', 'port', 'oreHaulRate', 'capex', 'infraCapex', 'sustaining', 'closure', 'otherPerT'];
-// A study whose own build is among the build outcomes (ownBuild in its file) leaves it out of its Capex and schedule risk, so the
+const COST_KEYS = ['miningOp', 'miningUg', 'processing', 'ga', 'port', 'oreHaulRate', 'capex', 'infraCapex', 'sustaining', 'closure', 'otherPerT', 'restartM'];
+// A study whose own build is among the build outcomes (Its own build in its file) leaves it out of its Capex and schedule risk, so the
 // project's own overrun or delay does not set its own risk; tick it under Build outcomes to count it.
 const MONEY_KEYS = ['freight', 'refining', 'tc', 'rc', 'byproduct'];   // the study's other money: charges and credits (until the rule of December 2026, left in the study's own money)
 const STUDY_RULE = 4;   // 2: a study's prices, credits and charges come to today's money with its costs; 3: its costs in A$ or C$ stay in that money; 4: those costs restated with Australian or Canadian CPI, and every figure in the money of the valuation date
@@ -3731,6 +3654,7 @@ function toMyDeposit(ex, name, usd = false, asAt = null, rule = STUDY_RULE) {
     for (const k of COST_KEYS) if (d[k] != null) d[k] = +(d[k] * g).toFixed(2);
     for (const k of MONEY_KEYS) if (d[k] != null) d[k] = toNow(d[k], f);
     for (const l of d.legs || []) if (l.rate != null) l.rate = +(l.rate * g).toFixed(4);
+    if (d.capexSched) d.capexSched = d.capexSched.map((r) => r.map((v) => (v == null ? v : +(v * g).toFixed(2))));
   }
   if (lc) { d.costCcy = lc; d.costFx = null; }
   const sd = ex.d.deckOverride;   // the study's own prices, in today's money, kept as a deck you can pick
@@ -3775,6 +3699,7 @@ function rebaseFrom(d, ex, prev) {
   const keep = (d.costCcy || null) === (prev.costCcy || null);   // costs still in the currency they were loaded in
   for (const k of [...(keep ? LOCAL_KEYS : []), ...MONEY_KEYS]) if (same(d[k], prev[k]) && typeof w[k] === 'number') d[k] = w[k];
   if (keep) (d.legs || []).forEach((l, i) => { const p = prev.legs && prev.legs[i]; const n = w.legs && w.legs[i]; if (l && p && n && same(l.rate, p.rate) && typeof n.rate === 'number') l.rate = n.rate; });
+  if (keep && prev.capexSched && sameIn(d.capexSched, prev.capexSched)) d.capexSched = w.capexSched;
   if (hasOwn(d, 'studyDeck')) d.studyDeck = w.studyDeck;
   if (hasOwn(d, 'capexStudy')) d.capexStudy = w.capexStudy;
   d.loaded = w.loaded;
@@ -3783,8 +3708,8 @@ function rebaseStudy(d) {
   const L = d && d.loaded; if (!L || !L.d || typeof L.d !== 'object' || L.rule !== STUDY_RULE) return;
   const ex = studyOf(d); if (!ex) return;
   if ((L.money ?? null) === moneyYearOf(d.asAt)) {   // the same money: restated only if the reference workbook has moved the figures of the same study
-    if (L.sha && ex.sha && L.sha !== ex.sha) return;   // the study itself was revised: the project keeps the figures it was loaded with
-    const w = withStudy(ex, d.name, !L.d.costCcy, d.asAt).loaded.d; const pick = (o) => JSON.stringify([[...LOCAL_KEYS, ...MONEY_KEYS, 'capexStudy'].map((k) => o[k] ?? null), (o.legs || []).map((l) => (l && l.rate) ?? null), o.studyDeck ?? null]);
+    if (L.sha && !sameStudy(ex, L.sha)) return;   // the study itself was revised: the project keeps the figures it was loaded with
+    const w = withStudy(ex, d.name, !L.d.costCcy, d.asAt).loaded.d; const pick = (o) => JSON.stringify([[...LOCAL_KEYS, ...MONEY_KEYS, 'capexStudy'].map((k) => o[k] ?? null), (o.legs || []).map((l) => (l && l.rate) ?? null), o.capexSched ?? null, o.studyDeck ?? null]);
     if (pick(w) === pick(L.d)) return;
   }
   rebaseFrom(d, ex, L.d);
@@ -4945,7 +4870,13 @@ const SENS_FIELD = { price: 'lt', drate: 'rateIn', carry: 'freeCarry', delay: 'd
 const KEY_N = 12;
 let sens10 = null;   // each input ±10% on its own, worked out once a redraw for the card and the DCF tab's chart
 const sensNow = () => sens10 || (sens10 = inputSens(0.1));
-const sameIn = (x, y) => (x == null && y == null) || (typeof x === 'number' && typeof y === 'number' ? Math.abs(x - y) < 1e-9 : JSON.stringify(x) === JSON.stringify(y));
+// A figure or a table without its blanks, for telling whether two say the same: no empty fields, and no empty cells at the end of a row.
+function tidy(v) {
+  if (v == null || v === '') return undefined; if (typeof v === 'number') return +v.toPrecision(12); if (typeof v !== 'object') return v;
+  if (Array.isArray(v)) { const a = v.map((x) => tidy(x) ?? null); while (a.length && a[a.length - 1] === null) a.pop(); return a.length ? a : undefined; }
+  const e = Object.keys(v).sort().map((k) => [k, tidy(v[k])]).filter(([, x]) => x !== undefined); return e.length ? Object.fromEntries(e) : undefined;
+}
+const sameIn = (x, y) => (typeof x === 'number' && typeof y === 'number' ? Math.abs(x - y) < 1e-9 : JSON.stringify(tidy(x)) === JSON.stringify(tidy(y)));
 // What a choice left blank means: what the model takes, and what its menu shows (a blank stage follows the capex estimate's basis, stageOf).
 const SEL_BLANK = { commodity: 'spodumene', method: 'op', includeInferred: false, plantMode: 'own', royaltyBase: 'gross', taxWriteOff: 'ore', buildYears: 2, ramp: 'study', unitCostBasis: 'gross', mustRun: false, costCcy: 'USD', dealCcy: 'USD', buyer: 'junior', offtakeTerms: 'floor' };
 const unitOf = (key, d) => { const u = (F[key] || {}).unit; return (typeof u === 'function' ? u(d) : u) || ''; };
@@ -5096,7 +5027,7 @@ const inputsFileHTML = () => `<div class="c-file"><p class="small muted c-file-n
   <p class="c-file-a"><button type="button" class="btn" data-inputs-save${canExport ? '' : ' hidden'}>Save inputs (Excel)</button><button type="button" class="btn" data-run-open>Open a file</button></p></div>`;
 // A study example is a snapshot of its study: its team, stage, permits and schedule as the study had them. Where the mine has since
 // been built, its build record (Build outcomes) says when it started and what it cost; for a mine with no record there, the study's
-// file says when ("built").
+// file says when (First production since).
 const builtSince = (d) => {
   const ex = d && d.loaded ? studyById(d.loaded.id) : null; if (!ex) return null;
   const b = ex.ownBuild ? BUILDS.find((x) => x.id === ex.ownBuild) : null;
@@ -5117,7 +5048,7 @@ function inputsBarHTML(d) {
   if (!L) return bar('<p class="small muted c-keys-src">Your own project: no study to compare with. One opened from New or open at the top shows its pages here, and your changes from it.</p>');
   const mn = studyMoneyNote(EXAMPLES.find((x) => x.id === L.id), d);
   const exL = studyById(L.id); const moved = STUDY_DB.status !== 'ok' ? '' : !exL ? ' This study is not in the studies database now: your inputs are as loaded.'
-    : L.sha && exL.sha !== L.sha ? ' The database’s copy of this study has changed since you loaded it: open it again from New or open to take its new figures.' : '';
+    : L.sha && !sameStudy(exL, L.sha) ? ' The database’s copy of this study has changed since you loaded it: open it again from New or open to take its new figures.' : '';
   const src = `<p class="small muted c-keys-src">Loaded from <b>${esc(L.label)}</b>${mn ? `, ${esc(mn)}` : ''}. Pages are the report’s own.${esc(moved)}</p><p class="small c-keys-src c-snap"><span class="pill flag-snap">Snapshot</span> ${esc(snapshotText(d))}</p>`;
   const list = ch.length ? `<details class="c-chg" id="ka-chg" data-open-id="ka-chg" ${state.open.has('ka-chg') ? 'open' : ''}><summary><span class="c-chg-c">${ch.length}</span> ${ch.length === 1 ? 'change' : 'changes'} from the study</summary>
     <ul class="c-chg-l">${ch.map((x) => `<li><span class="c-chg-k">${esc(x.label)}</span><span class="c-chg-v"><b>${esc(x.now)}</b> · study ${esc(x.was)}</span><button type="button" class="link-btn" data-ka-reset="${esc(x.path)}" aria-label="Reset ${esc(x.label)} to the study’s ${esc(x.was)}">Reset</button></li>`).join('')}</ul>
@@ -5268,17 +5199,18 @@ function setKpis(a, risk, base, be) {
 }
 // The menus beside the value: price deck, discount rate (real, in half points), case, and the exports.
 const RATE_STEPS = Array.from({ length: 31 }, (_, i) => i / 200);   // 0% to 15% real
-const EXPORT_MENU = `<p class="c-menu-h">Export this valuation</p><div class="c-menu">
+const exportMenu = () => `<p class="c-menu-h">Export this valuation</p><div class="c-menu">
   <button type="button" class="c-menu-b" data-export="xlsx"><b>Excel model</b><small>Every input, the yearly cash flow and the bridge, with live formulas</small></button>
   <button type="button" class="c-menu-b" data-export="pdf"><b>PDF memo</b><small>Deal price, key numbers, risks and the range of outcomes</small></button>
   <button type="button" class="c-menu-b" data-export="csv"><b>CSV</b><small>Every figure, then every input</small></button>
-  <button type="button" class="c-menu-b" data-export="inputs"><b>Inputs only (Excel)</b><small>One sheet to fill in or change</small></button></div>
-  <p class="c-menu-n small muted">The Excel and CSV files open again in this page, as this run.</p>`;
+  <button type="button" class="c-menu-b" data-export="inputs"><b>Inputs only (Excel)</b><small>One sheet to fill in or change</small></button>
+  <button type="button" class="c-menu-b" data-export="study"><b>Study file (CSV)</b><small>${state.dep.loaded && studyById(state.dep.loaded.id) ? 'The study this project came from, as published, without your changes' : 'Your inputs laid out as a study, with what it found left to fill in'}</small></button></div>
+  <p class="c-menu-n small muted">The Excel and CSV files open again in this page: a study file as a study, the others as this run.</p>`;
 function barControls(pending) {
   const cur = myDeck().id; const r = state.rateBy.custom; const on = (x) => Math.abs(x - r) < 5e-5;
   const steps = RATE_STEPS.some(on) ? RATE_STEPS : [...RATE_STEPS, r].sort((x, y) => x - y);
   const cn = caseNow(); const dk = myDeck(); const g = deckAge(dk); const warn = g && g.flag ? deckWarnText(dk, g) : '';
-  INFO.set('vb-export', EXPORT_MENU);
+  INFO.set('vb-export', exportMenu());
   return `<div class="c-ctl" role="group" aria-label="Price deck, discount rate, case and export">
     <label><span class="c-ctl-k">Deck${warn ? ` <span class="c-ctl-w">· ${esc(g.flag.toLowerCase())}</span>` : ''}</span><select class="c-pick${warn ? ' c-pick-w' : ''}" id="vb-deck" data-dep-deck="1"${warn ? ` title="${esc(warn)}" aria-describedby="vb-deck-w"` : ''}>${Object.values(myDecks()).map((k) => `<option value="${k.id}"${k.id === cur ? ' selected' : ''}>${esc(k.label)}</option>`).join('')}</select></label>${warn ? `<span class="sr-only" id="vb-deck-w">${esc(warn)}</span>` : ''}
     <label><span class="c-ctl-k">Rate, real</span><select class="c-pick" id="vb-rate" data-dep-rate="1">${steps.map((x) => `<option value="${+(x * 100).toFixed(3)}"${on(x) ? ' selected' : ''}>${pct(x, 1)}</option>`).join('')}</select></label>
@@ -6247,6 +6179,7 @@ async function submitCompForm() {
 
 /* CSV: a template, an export of every comparable, and an import with a row-by-row check. */
 function csvLine(cells) { return cells.map((v) => { const t = v == null ? '' : String(v); return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; }).join(','); }
+const csvOut = (cells) => csvLine(cells.map((v) => (typeof v === 'string' ? csvSafe(v) : v)));   // a line of an export: none of its cells is a formula
 function csvRows(text, sep = ',') {   // every row, blank ones too, so each keeps its number in the file
   const rows = []; let row = []; let cell = ''; let q = false; const s = text.replace(/^﻿/, '');
   for (let i = 0; i < s.length; i++) {
@@ -6525,11 +6458,13 @@ function mcBid(R, an) {
 }
 // Capex in the range: the builds' two groups, and the chance of a severe overrun at this project's setting.
 function capexTipText(plan) {
-  const M = buildQ().mix; const pl = plan && plan.find((x) => x.d.id === 'capex'); const q = pl && pl.keys.find((k) => k.k === 'capex');
-  if (!M) return 'Capex is drawn as a cost ratio that can fall below the estimate but never to nothing, so a build can come in under budget, as Motheo did in real terms.';
+  const B = buildQ(); const M = B.mix; const pl = plan && plan.find((x) => x.d.id === 'capex'); const q = pl && pl.keys.find((k) => k.k === 'capex');
+  const under = BUILDS.filter((b) => b.ratio != null && buildReal(b).ratio < 1).map((b) => b.mine); const as = under.length ? `, as ${andList(under)} did in real terms` : '';
+  if (!M) return `Capex is drawn as a cost ratio that can fall below the estimate but never to nothing, so a build can come in under budget${as}.`;
+  const low = capexMix(B.levels.L.fx.capex);
   const grp = (g) => `${g.n === 1 ? 'one build' : nBuilds(g.n)}, ${g.lo.toFixed(2)}${g.n > 1 ? `–${g.hi.toFixed(2)}` : ''}× the estimate in real terms`;
   const here = q && q.dist === 'mix' ? ` At this project’s setting a run has a ${pct(q.mix.p, 1)} chance of a severe overrun.` : '';
-  return `Capex is drawn differently, because the builds fall into two groups: near budget (${grp(M.body)}) and severe overruns (${grp(M.severe)}). Each run lands in one group or the other, at the chance of a severe overrun that makes the draws average the setting, so even Low keeps one.${here} A build can still come in under budget, as Motheo did in real terms.`;
+  return `Capex is drawn differently, because the builds fall into two groups: near budget (${grp(M.body)}) and severe overruns (${grp(M.severe)}). Each run lands in one group or the other, at the chance of a severe overrun that makes the draws average the setting${low && low.p > 0 ? ', so even Low keeps one' : ' (none at Low, which the near-budget builds average on their own)'}.${here} A build can still come in under budget${as}.`;
 }
 // What moves with the price in the runs, in words.
 const mcLinks = (pp) => (pp.rho || pp.eps ? [pp.rho ? `Capex and its delay move with the price in the build years, at a correlation of ${pp.rho < 0 ? MINUS : ''}${num1(Math.abs(pp.rho), 2)}.` : '',
@@ -6866,7 +6801,7 @@ function buildsHTML(a) {
   const Q = buildQ(); const you = capexVsBuilds(); const D = a.derived; buildsChart = rated.length > 0;
   const ownB = BUILDS.filter((b) => EXAMPLES.some((x) => x.ownBuild === b.id)).map((b) => b.mine);   // the builds of studies you can load
   const lv = DIALS.find((d) => d.id === 'capex').levels; const pctOf = (L) => signPct(lv[L].fx.capex); const moOf = (L) => num1(lv[L].fx.depositDelay * 12, 1);
-  const tip = `<p>How ${rated.length} builds came in: the final cost, or the latest estimate when the build was not finished or no final figure was published, ÷ the estimate at the decision to build (the study’s, where the documents give no FID figure). A company’s “on budget” counts as 1.0× as reported. First production, or commercial production where that is what the plan dated, against the plan.</p>
+  const tip = `<p>How ${rated.length} builds came in: the final cost, or the latest estimate when the build was not finished or no final figure was published, ÷ the estimate at the decision to build (the study’s, where the documents give no FID figure). ${rated.some((b) => b.final == null && b.finalLow == null) ? 'Where the source gives no cost but says how it compares, that counts: “on budget” is 1.0× as reported. ' : ''}First production, or commercial production where that is what the plan dated, against the plan.</p>
     <p>Each build is compared in its own currency and in real terms. The outcome is spent between the decision and the document that gives it, so it is restated from the money of the midpoint of those two dates to the money of the estimate’s date, with that currency’s CPI (Australian by quarter, US CPI-U by calendar year). The estimate is taken to be in the money of its date. The table gives each ratio as reported too, and the notes say where the two figures differ in basis or scope. CPI takes out general inflation only: mining costs rose faster in 2021–23, and that excess stays in the ratios. Every figure is from the company’s own announcements, with the page; hover a source for its title, or open it.</p>
     <p><b>Capex and schedule</b> takes its Low, Medium and High from these builds: their 25th, 50th and 75th percentiles, ${pctOf('L')}, ${pctOf('M')} and ${pctOf('H')} on capex (of ${nBuilds(Q.r.n)}), and ${moOf('L')}, ${moOf('M')} and ${moOf('H')} months on first production (of ${nBuilds(Q.s.n)})${esc(Q.tail)}. A feasibility estimate starts at Medium; a pre-feasibility one, anything earlier and your own number at High. ${buildSampleText(Q)}</p>
     <p>With a valuation date, a build counts only once the document giving its outcome was public by that date: its final cost and its first production each count from their own document. Untick a build to leave it out. A study whose own build is listed${ownB.length ? ` (${esc(ownB.join(', '))})` : ''} loads with it left out, so the project’s own overrun or delay does not set its own risk: tick it to count it.</p>`;
@@ -6976,7 +6911,7 @@ function exportFile(kind) {
   if (kind === 'xlsx') saveFile(`${fileBase()}-valuation.xlsx`, buildXLSX(), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
   else if (kind === 'pdf') saveFile(`${fileBase()}-memo.pdf`, buildPDF(), 'application/pdf');
   else if (kind === 'inputs') saveInputs();
-  else saveFile(`${fileBase()}-valuation.csv`, '﻿' + buildCSV(), 'text/csv;charset=utf-8');   // the byte-order mark tells Excel the file is UTF-8
+  else { const s = kind === 'study' ? studyFile() : { name: `${fileBase()}-valuation.csv`, text: buildCSV() }; saveFile(s.name, `\ufeff${s.text}`, 'text/csv;charset=utf-8'); }   // the byte-order mark tells Excel the file is UTF-8
 }
 
 // The inputs the model used, with the case moves applied: [label, value, unit].
@@ -7075,8 +7010,7 @@ function extraTables(a, an) {
 }
 function buildCSV() {
   const a = assetById('custom'); const an = ANALYSIS.custom; const D = a.derived; const d = state.dep;
-  const q = (v) => { const t = v == null ? '' : typeof v === 'string' ? csvSafe(v) : String(v); return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
-  const line = (...cells) => cells.map(q).join(',');
+  const line = (...cells) => csvOut(cells);
   const m2 = (x) => (x == null || !isFinite(x) ? '' : (x / 1e6).toFixed(2));
   const deck = myDeck();
   const out = [line('Mine Valuation Tool', projectName(d)), line(`Cash flows discounted to ${asAtText(true)}; years to ${yearEndText()}; market data and filings to ${dataToText()}; ${moneyLabel()}; owner’s share unless stated`), line('Basis', basisText()), '', ''];   // the fourth line is filled in at the end
@@ -8138,7 +8072,7 @@ function studyRowHTML(ex, cur) {
   const meta = [studyWhen(ex), STUDY_STAGE_NAME[ex.stage || 'fs'], j && j.label, ex.src === 'file' ? 'from your file, for this visit' : ''].filter(Boolean).join(' · ');
   const on = ex.id === cur;
   return `<li><button type="button" class="c-study${on ? ' c-study-on' : ''}" data-load-study="${esc(ex.id)}"${on ? ' aria-current="true"' : ''}>
-    <span class="c-study-n"><b>${esc(ex.label)}</b>${on ? ' <span class="pill flag-sourced">Open now</span>' : ''}${ex.src === 'file' ? ' <span class="pill flag-snap">Your file</span>' : ''}</span>
+    <span class="c-study-n"><b>${esc(ex.label)}</b>${on ? ' <span class="pill flag-sourced">Open now</span>' : ''}${ex.src === 'file' ? ' <span class="pill flag-snap">Your file</span>' : ex.edited ? ' <span class="pill flag-snap" title="Its file has changed since the database’s index was written">Edited</span>' : ''}</span>
     <span class="c-study-m">${esc(meta)}</span><span class="c-study-v">${esc(cap1(ex.study.npvText))}</span></button></li>`;
 }
 // The studies to choose from, by metal, then the database they were read from and any it turned away.
@@ -8146,12 +8080,12 @@ function studyListHTML() {
   const D = STUDY_DB; const cur = state.begun && state.dep.loaded && typeof state.dep.loaded.id === 'string' ? state.dep.loaded.id : null;
   const groups = Object.keys(CP).map((c) => [c, EXAMPLES.filter((x) => comOf(x.d) === c)]).filter(([, l]) => l.length);
   const list = groups.map(([c, l]) => `<section class="c-study-g" aria-labelledby="sg-${c}"><h3 id="sg-${c}">${esc(METAL_NAME[c])}</h3><ul class="c-studies">${l.map((ex) => studyRowHTML(ex, cur)).join('')}</ul></section>`).join('');
-  const stat = D.status === 'ok' ? `<p class="small muted c-db-say">${esc(studyDbText())}. The page checks every field of a study before it lists it. Opening one takes a copy, so your changes are yours alone.</p>`
+  const stat = D.status === 'ok' ? `<p class="small muted c-db-say">${esc(studyDbText())}. The page checks every cell of a study before it lists it. Opening one takes a copy, so your changes are yours alone.</p>`
     : `<p class="small c-db-stat c-db-bad" role="alert"><b>${esc(studyDbText())}.</b> The other two ways in still work.</p>`;
   const bad = D.rejected.length ? `<details class="c-db-rej" open><summary>${D.rejected.length} ${D.rejected.length === 1 ? 'study' : 'studies'} turned away</summary><ul class="small">${D.rejected.map((r) => `<li><b>${esc(r.id)}</b>: ${esc(r.bad.join('; '))}.</li>`).join('')}</ul></details>` : '';
   return `<section class="st-list${groups.length ? ' st-pick-on' : ''}" id="st-list" aria-labelledby="st-list-t"><h2 id="st-list-t">${groups.length ? 'Choose a study' : 'No study to choose from'}</h2>${startView.note ? `<div class="c-db-note small" id="st-note" role="status">${startView.note}</div>` : ''}
     ${D.status === 'ok' ? '' : stat}${list ? `<div class="st-groups">${list}</div>` : ''}${bad}${D.status === 'ok' ? stat : ''}
-    ${groups.length ? '<p class="small muted">You can also <button type="button" class="link-btn" data-study-open>open study files</button> of your own, in the database’s format, for this visit.</p>' : '<p class="small muted">A study file of your own, in the database’s format, opens for this visit.</p>'}</section>`;
+    <p class="small muted">${groups.length ? 'You can also <button type="button" class="link-btn" data-run-open>open study files</button> of your own for this visit.' : 'A study file of your own opens for this visit.'} A study is a CSV file, laid out like this page’s own export: to make one, choose Export in an open project, then Study file.</p></section>`;
 }
 // The project this browser kept, with what opening another does to it.
 function startGoHTML() {
@@ -8161,16 +8095,16 @@ function startGoHTML() {
     <p class="small">${startView.lost ? `${esc(startView.lost)} ` : ''}${state.dep.loaded ? (n ? `It has ${nOf(n, 'change')} from the study. ` : 'It is as the study has it. ') : ''}Opening another project replaces it, with one step back. <button type="button" class="link-btn" data-inputs-save${canExport ? '' : ' hidden'}>Save a copy first</button></p></section>`;
 }
 function startHTML() {
-  const S = startView; const ready = EXAMPLES.length > 0; const def = studyById(STUDY_DB.def); const go = startGoHTML(); const list = S.list || !ready;
+  const S = startView; const ready = EXAMPLES.length > 0; const def = EXAMPLES.find((x) => x.src === 'db'); const go = startGoHTML(); const list = S.list || !ready;
   const card = (k, title, text, act) => `<section class="st-card${k === 'file' ? ' st-drop' : ''}" aria-labelledby="st-${k}">${startIcon(k)}<h2 id="st-${k}">${title}</h2>${text}<div class="st-b">${act}</div></section>`;
   return `<div class="st-top${go ? ' st-two' : ''}"><div class="st-h"><h1 id="st-title" tabindex="-1">Start a valuation</h1><p>Choose where the inputs come from.</p></div>${go}</div>
     <div class="st-cards">
     ${card('blank', 'Blank slate', '<p>Nothing is filled in. Type in the resource, the country and your own figures; typical values show in grey as you go.</p>',
       BLANK_PRESETS.map(([id, l]) => `<button type="button" class="btn" data-load-study="${id}" aria-label="${esc(l)}">${esc(METAL_NAME[blankMetal(id)])}</button>`).join(''))}
     ${card('study', 'A previous study', `<p>${ready ? `${nOf(EXAMPLES.length, 'published study', 'published studies')}, with the report’s page beside each main input. Value one as it stands, or change it.` : 'The published studies could not be read: see below.'}</p>${def ? `<p>New here? Open <button type="button" class="link-btn" data-load-study="${esc(def.id)}">${esc(def.label)}</button> as a worked example.</p>` : ''}`,
-      ready ? `<button type="button" class="btn st-pick" id="st-pick" aria-expanded="${list}" aria-controls="st-list">Choose a study</button>` : '<button type="button" class="btn" data-study-open>Open study files</button>')}
+      ready ? `<button type="button" class="btn st-pick" id="st-pick" aria-expanded="${list}" aria-controls="st-list">Choose a study</button>` : '<button type="button" class="btn" data-run-open>Open study files</button>')}
     ${list ? studyListHTML() : ''}
-    ${card('file', 'A file you exported', `<p>A CSV or Excel file saved from this page opens as the same run, with any changes you made to it.</p><p class="st-drop-n">You can also drop it anywhere on this screen.</p><div id="st-said" role="status">${S.said ? `<div class="c-ref-said small">${S.said}</div>` : ''}</div>`,
+    ${card('file', 'A file you exported', `<p>A CSV or Excel file saved from this page opens as the same run, with any changes you made to it. A study file opens here too.</p><p class="st-drop-n">You can also drop it anywhere on this screen.</p><div id="st-said" role="status">${S.said ? `<div class="c-ref-said small">${S.said}</div>` : ''}</div>`,
       '<button type="button" class="btn" data-run-open>Choose a file</button>')}
     </div>
     <section class="panel st-ref" aria-labelledby="st-ref-t"><h2 id="st-ref-t">Reference data</h2>
@@ -8195,26 +8129,22 @@ function enterProject(fresh) {
   Object.assign(startView, { note: '', said: '', lost: '', tab: null }); REF.said = null; keepOpen(true);
   setView('app'); setTab(state.tab, { redraw: true, focus: from === 'start' });
 }
-// Study files from your own computer: read as text, checked like the database's, kept for this visit. One that passes alone is loaded.
-async function openStudyFiles(files) {
-  const out = [];
-  for (const f of [...files].slice(0, 20)) {
-    if (f.size > 2e6) { out.push({ name: f.name, bad: ['it is over 2 MB'] }); continue; }
-    try {
-      const b = await f.arrayBuffer(); let o = null;
-      try { o = JSON.parse(new TextDecoder().decode(b)); } catch (e) { out.push({ name: f.name, bad: ['it is not JSON'] }); continue; }
-      const r = checkStudy(o);
-      if (r.ex && EXAMPLES.some((x) => x.id === r.ex.id && x.src === 'db')) { out.push({ name: f.name, bad: [`the database already has a study with the id “${r.ex.id}”: give yours another id`] }); continue; }
-      out.push({ name: f.name, ...r, o, sha: r.ex ? await sha256Hex(b) : null });
-    } catch (e) { out.push({ name: f.name, bad: ['it could not be read'] }); }
+// Study files of your own, as fileHolds gives them: checked like the database's and kept for this visit. One that passes alone is loaded. One
+// the database already has opens that; another with the name of one of its studies goes by that name and a number.
+function openStudies(got) {
+  const taken = new Set(STUDY_RAW.filter((r) => r.src === 'db').map((r) => r.id)); const add = []; const ok = []; const no = []; const cited = (x) => JSON.stringify(Object.entries(x.pages).sort());
+  for (const g of got) {
+    if (!g.study) { no.push([g.name, g.why || 'it is a run, not a study. Open it by itself.']); continue; }
+    const raw = { id: studyIdOf(g.name), src: 'file', book: g.study }; const { ex, bad } = takeStudy(raw); if (!ex) { no.push([g.name, `${esc(bad.join('; '))}.`]); continue; }
+    const twin = EXAMPLES.find((x) => x.src === 'db' && x.sha === ex.sha && cited(x) === cited(ex)); if (twin) { ok.push(twin.id); continue; }
+    const base = raw.id; for (let n = 2; taken.has(raw.id); n++) raw.id = `${base}-${n}`;
+    taken.add(raw.id); add.push(raw); ok.push(raw.id);
   }
-  const okList = out.filter((x) => x.ex).map((x) => x.ex);
-  if (okList.length) { relist(STUDY_RAW, [...STUDY_RAW.filter((r) => !okList.some((y) => y.id === r.id)), ...out.filter((x) => x.ex).map((x) => ({ id: x.ex.id, src: 'file', sha: x.sha, o: x.o }))]); recheckStudies(); }
-  const no = out.filter((x) => !x.ex);
-  if (okList.length === 1 && !no.length) { loadPreset(okList[0].id); return; }
-  const note = `${okList.length ? `<p><b>Added for this visit:</b> ${okList.map((x) => `<button type="button" class="link-btn" data-load-study="${esc(x.id)}">${esc(x.label)}</button>`).join(', ')}. Press ${okList.length === 1 ? 'it' : 'one'} to open it.</p>` : ''}${no.length ? `<p><b>Turned away:</b></p><ul>${no.map((x) => `<li><b>${esc(x.name)}</b>: ${esc(x.bad.join('; '))}.</li>`).join('')}</ul>` : ''}`;
-  if (!onStart()) { openSheet('Study files', `<div class="c-db-note small">${note}</div>`); return; }
-  Object.assign(startView, { list: true, note, said: '' }); drawStart(); $('#st-note').scrollIntoView({ block: 'nearest' });
+  if (add.length) { relist(STUDY_RAW, [...STUDY_RAW.filter((r) => r.src === 'db' || !add.some((a) => a.id === r.id)), ...add]); recheckStudies(); }
+  if (ok.length === 1 && !no.length) { loadPreset(ok[0]); return true; }
+  const note = `${ok.length ? `<p><b>Here for this visit:</b> ${ok.map((id) => `<button type="button" class="link-btn" data-load-study="${esc(id)}">${esc(studyById(id).label)}</button>`).join(', ')}. Press ${ok.length === 1 ? 'it' : 'one'} to open it.</p>` : ''}${no.length ? `<p><b>${no.length === 1 ? 'Not opened' : `${no.length} not opened`}:</b></p><ul>${no.map(([name, why]) => `<li><b>${esc(name)}</b>: ${why}</li>`).join('')}</ul>` : ''}`;
+  if (!onStart()) { openSheet('Study files', `<div class="c-db-note small">${note}</div>`); return false; }
+  Object.assign(startView, { list: true, note, said: '' }); drawStart(); $('#st-note').scrollIntoView({ block: 'nearest' }); return false;
 }
 // A new project has nothing filled in, the country included: a blank takes the grey figure its box shows, or the page asks for it. Each
 // choice starts on its first option, and Inferred resource counts.
@@ -8371,7 +8301,7 @@ function openRun(o, name, odd = []) {
   if (Number(o.version) > INPUTS_VERSION) return no('it comes from a newer version of this page');
   const dep = cleanDeposit(o.deposit); if (!dep) return no('it holds no project');
   const rawL = plainObj(o.deposit) && plainObj(o.deposit.loaded) ? o.deposit.loaded : null; const exF = dep.loaded ? studyById(dep.loaded.id) : null;
-  const revised = !!(rawL && exF && typeof rawL.sha === 'string' && rawL.sha !== exF.sha);   // the study changed in the database after the file was saved
+  const revised = !!(rawL && exF && typeof rawL.sha === 'string' && !sameStudy(exF, rawL.sha));   // the study changed in the database after the file was saved
   const gone = !!(o.table && rawL && !studyById(rawL.id));   // its study is not here, so its notes are not either
   const raw = cleanJSON(o.deposit); const NAMES = { sched: 'Year-by-year plan', capexSched: 'Capex by year', legs: 'Haulage legs', mea: 'Measured resource', ind: 'Indicated resource', inf: 'Inferred resource', buildsOut: 'Builds left out' };
   const dropped = Object.keys(raw).filter((k) => raw[k] != null && hasOwn(dep, k) && dep[k] == null && !STUDY_META.includes(k) && k !== 'loaded').map((k) => (F[k] ? F[k].label : NAMES[k] || k));   // what the file held that the page could not use
@@ -8425,40 +8355,46 @@ function openInputs(txt, name) {
   if (!o || typeof o !== 'object' || o.format !== INPUTS_FORMAT) { openSay(`<b>${esc(name)}</b> was not opened: it is not an inputs file from this page.`); return false; }
   return openRun(o, name);
 }
-/* A file you exported from the page: the CSV, either Excel workbook, or an older inputs file (.json). What it is comes from what it holds,
-   not from its name. Nothing in it runs. */
+/* A file of yours: a run exported from the page (the CSV, either Excel workbook, or an older inputs file, .json) or a study file (the CSV, or
+   that saved from Excel). What it is comes from what it holds, not from its name: { run }, { old: its text }, { study: its cells }, or { why }
+   when it is none of them. Nothing in it runs. */
 const RUN_MAX = 8e6;
-async function openRunFile(file) {
-  const name = file.name.replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 120) || 'The file'; const no = (why) => { openSay(`<b>${esc(name)}</b> was not opened: ${why}`); return false; };
-  if (file.size > RUN_MAX) return no(`it is over ${RUN_MAX / 1e6} MB.`);
-  const old = 'it comes from an earlier version of this page, whose exports held the results and not the inputs behind them.'; const none = 'it holds no table of inputs. The page looks for the one its CSV and Excel exports carry, with the headings Input, Value and Key.';
+async function fileHolds(file) {
+  const no = (why) => ({ why }); if (file.size > RUN_MAX) return no(`it is over ${RUN_MAX / 1e6} MB.`);
+  const old = 'it comes from an earlier version of this page, whose exports held the results and not the inputs behind them.'; const none = 'it holds no table of inputs. The page looks for the one its exports and its study files carry, with the headings Input, Value and Key.';
   let b = null; try { b = new Uint8Array(await file.arrayBuffer()); } catch (e) { return no('it could not be read.'); }
   if (!b.length) return no('it is empty.');
-  const sig = Array.from(b.slice(0, 4), (x) => x.toString(16).padStart(2, '0')).join(''); let R = null;
+  const sig = Array.from(b.slice(0, 4), (x) => x.toString(16).padStart(2, '0')).join(''); let book = null;
   try {
     if (sig === '25504446') return no('it is the PDF memo, which holds the results alone. Open the CSV or the Excel export of the same run.');
     if (sig.startsWith('504b') || sig === 'd0cf11e0') {
-      let book = await readXlsx(b.buffer, (n) => plainKey(n) === plainKey(RUN_SHEET)); const tabs = new Set(book.sheets.map((s) => plainKey(s.name)));
+      book = await readXlsx(b.buffer, (n) => plainKey(n) === plainKey(RUN_SHEET)); const tabs = new Set(book.sheets.map((s) => plainKey(s.name)));
       if (!tabs.has(plainKey(RUN_SHEET))) {
         if ([...REF_TABS].filter((t) => tabs.has(t)).length > 2) return no('it is a reference workbook, with prices, tax terms and comparables in place of a project. Upload it under <button type="button" class="link-btn" data-open="data">Reference data</button>.');
         if (tabs.has('cash flow after risks')) return no(old);
         book = await readXlsx(b.buffer);
       }
-      R = readRun(book);
     } else {
-      let text = null; const as = (enc, o) => new TextDecoder(enc, o).decode(b);
-      if (sig.startsWith('fffe')) text = as('utf-16le'); else if (sig.startsWith('feff')) text = as('utf-16be'); else { try { text = as('utf-8', { fatal: true }); } catch (e) { text = as('windows-1252'); } }
-      if (/^\s*\{/.test(text)) { let o = null; try { o = JSON.parse(text); } catch (e) { return no('it is cut short or damaged.'); } if (o.format === 'mine-study') { await openStudyFiles([file]); return false; } return openInputs(text, name); }
-      const book = csvBook(text); R = readRun(book);
-      if (!R) {
-        if ([';', '\t'].some((s) => runHead(csvBook(text, s).sheets[0]))) return no('its columns are not separated by commas, so its decimals may not be points either. Save it as an Excel workbook (.xlsx) and open that.');
+      const text = fileText(b);
+      if (/^\s*\{/.test(text)) { let o = null; try { o = JSON.parse(text); } catch (e) { return no('it is cut short or damaged.'); } return o.format === 'mine-study' ? no('it is a study in the JSON form of early January 2027. Studies are CSV files now, laid out like this page’s own export.') : { old: text }; }
+      const t = csvTable(text); book = t.book;
+      if (t.split) return no(`${t.why}. Save it as an Excel workbook (.xlsx) and open that.`);
+      if (t.why) {
         const top = ((book.sheets[0].rows[0] || {}).cells || []).map((x) => (x ? plainKey(cellStr(x)) : ''));
         if (top.includes('kind') && top.includes('name')) return no(`it is a list of comparables. Import it on the ${state.begun ? '<button type="button" class="link-btn" data-go="comps">Comps tab</button>' : 'Comps tab, once a project is open'}.`);
-        if (top[0] === 'mine valuation tool') return no(old);
+        return no(top[0] === 'mine valuation tool' ? old : none);
       }
     }
+    const T = inputsIn(book); if (!T) return no(none); if (T.study) return { study: book };
+    const R = readRun(book); return R.why ? no(`${esc(R.why)}.`) : { run: R };
   } catch (e) { return no(`${esc(plainReason(e))}.`); }
-  return !R ? no(none) : R.why ? no(`${esc(R.why)}.`) : openRun(R.o, name, R.odd);
+}
+// Open what you chose or dropped: one run, or any number of study files. True when something opened.
+async function openFiles(files) {
+  const got = []; for (const f of [...files].slice(0, 20)) got.push({ name: f.name.replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 120) || 'The file', ...(await fileHolds(f)) });
+  if (got.length !== 1 || got[0].study) return openStudies(got);
+  const [g] = got; if (g.why) { openSay(`<b>${esc(g.name)}</b> was not opened: ${g.why}`); return false; }
+  return g.old ? openInputs(g.old, g.name) : openRun(g.run.o, g.name, g.run.odd);
 }
 function rebuildCustom() {
   const old = assetById('custom');
@@ -8643,32 +8579,33 @@ function runCell(f, v, d) {
   if (f.t === 'level') return runLevel(v);
   if (f.t === 'ramp' && Array.isArray(v)) return v.map((x) => `${+(x * 100).toPrecision(12)}%`).join('; ');
   if (f.t === 'year') return v + yearOffOf(d.asAt);
+  if (f.t === 'when') return v.length > 7 ? isoText(v) : monText(v);
   if (f.t === 'list') return Array.isArray(v) ? v.map((id) => (f.of.find((o) => o[0] === id) || [id, id])[1]).join('; ') || null : null;
   if (f.of) { const o = f.of.find((x) => x[0] === v); return o ? o[1] : f.f && f.f.type === 'sel' ? null : String(v); }   // another metal's route reads as this one's first
   return f.t === 'asat' ? (v === 'blank' ? v : isoText(v)) : v;
 }
+const runNote = (v) => ({ v, k: 'm' });
+// One of the tables with a row a year or a leg, as rows: its title, its headings, what it holds, and some rows to spare.
+function runPart(T, have, fill = (v) => v) {
+  const R = (Array.isArray(have) ? have : []).slice(0, T.max); const n = Math.min(T.max, R.length ? Math.max(T.legs ? 2 : 0, R.length + 3) : T.pad); const num = (v) => fill(finNum(v) ? v : null, {});
+  const cells = (r) => (T.legs ? [fill(r ? (OPT.mode.find(([m]) => m === r.mode) || [])[1] : null, { of: OPT.mode, list: 'mode', label: 'Haulage mode' }), num(r && r.km), num(r && r.rate)] : T.flat ? [num(r)] : T.cols.map((_, j) => num(Array.isArray(r) ? r[j] : null)));
+  return [[{ v: T.title, k: 't' }, runNote(T.note)], [T.first, ...T.cols.map(([t, u]) => (u ? `${t}, ${u}` : t))].map((v) => ({ v, k: 'h' })), ...Array.from({ length: n }, (_, i) => [T.from + i, ...cells(R[i])])];
+}
 /* The table as rows of cells. A cell is a text, a number or nothing, or { v, k } with its kind: t a title, h a heading, in one to fill in,
    day the same for a date, m a side note; list names its choices, and free says it takes others too. lists: the choices, by that name. */
 function runTable(run = runNow()) {
-  const d = run.deposit; const rows = []; const lists = new Map(); const row = (...cells) => rows.push(cells); const note = (v) => ({ v, k: 'm' });
+  const d = run.deposit; const rows = []; const lists = new Map(); const row = (...cells) => rows.push(cells);
   const fill = (v, f) => { if (f.list && !lists.has(f.list)) lists.set(f.list, { title: f.list === 'yes' ? 'Yes or No' : f.list === 'level' ? 'Risk settings' : f.label, items: f.of.map((x) => x[1]) }); return { v, k: f.t === 'date' && v != null ? 'day' : 'in', list: f.list, free: f.free || f.t === 'ramp' }; };
   row({ v: `Your inputs: ${projectName(d)}`, k: 't' });
-  row(note(`Every input and setting of this run. To change it, edit the Value column, save the file and give it back to the page: ${RUN_OPEN}. A blank cell takes what If blank says.`)); row();
+  row(runNote(`Every input and setting of this run. To change it, edit the Value column, save the file and give it back to the page: ${RUN_OPEN}. A blank cell takes what If blank says.`)); row();
   const head = rows.length; row(...RUN_COLS.map((v) => ({ v, k: 'h' })));
   for (const f of runFields(d, run)) {
     let v = f.key === 'commodity' ? comOf(d) : runGet(run, f.at); if (f.key.startsWith('case.') && !v) v = null;   // a project that names no metal is lithium
     if (f.key === 'otherPerT' && isAuD(d) && !(v > 0)) continue;
     if (f.t === 'level' && v != null && levelNum(v) === levelNum(((assetById('custom').dialDefaults || {})[f.at[2]] || {}).level)) v = null;   // where your inputs put it: it then moves with them
-    const x = runCell(f, v, d); row(f.sec, f.label, f.about ? x : fill(f.t === 'date' ? v : x, f), f.unit, runBlank(f, d), runTakes(f), note(f.key), f.help);
+    const x = runCell(f, v, d); row(f.sec, f.label, f.about ? x : fill(f.t === 'date' ? v : x, f), f.unit, runBlank(f, d), runTakes(f), runNote(f.key), f.help);
   }
-  for (const T of runTables(d)) {
-    const have = runGet(run, T.at); const R = (Array.isArray(have) ? have : []).slice(0, T.max); const n = Math.min(T.max, R.length ? Math.max(T.legs ? 2 : 0, R.length + 3) : T.pad);
-    row(); row({ v: T.title, k: 't' }, note(T.note)); row({ v: T.first, k: 'h' }, ...T.cols.map(([t, u]) => ({ v: u ? `${t}, ${u}` : t, k: 'h' })));
-    for (let i = 0; i < n; i++) {
-      const r = R[i]; const num = (v) => fill(finNum(v) ? v : null, {});
-      row(T.from + i, ...(T.legs ? [fill(r ? (OPT.mode.find(([m]) => m === r.mode) || [])[1] : null, { of: OPT.mode, list: 'mode', label: 'Haulage mode' }), num(r && r.km), num(r && r.rate)] : T.flat ? [num(r)] : T.cols.map((_, j) => num(Array.isArray(r) ? r[j] : null))));
-    }
-  }
+  for (const T of runTables(d)) rows.push([], ...runPart(T, runGet(run, T.at), fill));
   return { rows, lists, head };
 }
 // A spreadsheet takes text that starts with =, + , - or @ for a formula; an apostrophe in front keeps it text. Figures such as -5% and +10 pts stay.
@@ -8718,7 +8655,8 @@ function runRead(f, x) {
     case 'ramp': { const o = named([...f.of, ['study', 'As in the year-by-year plan'], ...OPT.ramp]); if (o) return o[0];
       const v = t.split(';').map((s) => s.trim()).filter(Boolean).map((s) => { const m = /^(.*?)\s*%$/.exec(s); const n = typedNum(m ? m[1] : s); return n == null ? NaN : m ? +(n / 100).toPrecision(12) : n; });
       return v.length && v.length <= 6 && v.every((n) => n >= 0 && n <= 1) ? v : no(`${orList(f.of.map((q) => q[1]))}, or up to six shares such as 50%; 75%`); }
-    case 'year': return /^\d{4}$/.test(t) ? +t : no('a year, such as 2034');
+    case 'year': case 'yr': return /^\d{4}$/.test(t) ? +t : no('a year, such as 2034');
+    case 'when': return CELL.date({ as: ['day', 'month'] }, x);
     case 'list': return t.split(';').map((s) => s.trim()).filter(Boolean).map((s) => (named(f.of, s) || cellNo(`“${cut40(s)}” is not one of the page’s build outcomes`))[0]);
     default: return null;
   }
@@ -8747,26 +8685,52 @@ function runReadTable(T, at, heads, rows, odd) {
 }
 // A CSV's text as the one sheet of a workbook.
 const csvBook = (text, sep) => ({ sheets: [{ name: '', rows: csvRows(text, sep).map((r, i) => ({ r: i + 1, cells: r.map((v) => (v.trim() === '' ? null : { t: 's', v })) })) }] });
-// A run from a file's sheets: { o: the run, odd: what could not be used }, { why } when it cannot be opened, or null when it holds no such table.
-function readRun(book) {
+// A CSV's text as cells, with why when it holds no table of inputs.
+function csvTable(text) {
+  const book = csvBook(text); if (inputsIn(book)) return { book };
+  const split = [';', '\t'].some((s) => runHead(csvBook(text, s).sheets[0])); return { book, split, why: split ? 'its columns are not separated by commas, so its decimals may not be points either' : 'it holds no table of inputs' };
+}
+// The table of inputs in a file's sheets, a run's or a study's: its rows, a row's cells by their headings, and the tables after it; null when
+// there is none. A table runs to the headings of the next one, whose title, on the row above them, is not one of its rows.
+function inputsIn(book) {
   let S = null; let H = null;
   for (const s of [...book.sheets].sort((a, b) => (plainKey(b.name) === plainKey(RUN_SHEET)) - (plainKey(a.name) === plainKey(RUN_SHEET)))) if ((H = runHead(s))) { S = s; break; }
   if (!S) return null;
   const cell = (row, name) => { const j = H.col.get(name); return j == null ? null : row.cells[j] || null; }; const str = (row, name) => { const x = cell(row, name); return x ? cellStr(x) : ''; };
-  const all = S.rows.slice(H.i + 1); const odd = []; const ALL = runTables({}).concat(runTables({ commodity: 'gold' })); const firsts = new Set(ALL.map((T) => plainKey(T.first))); const titles = new Set(ALL.map((T) => plainKey(T.title)));
-  // The inputs run to the first table; each table to the next one. A table's title row is not one of its rows.
-  const marks = []; all.forEach((row, i) => { const j = row.cells.findIndex((x) => x && x.t === 's' && firsts.has(plainKey(cellStr(x)))); if (j >= 0) marks.push({ i, j }); });
-  const list = all.slice(0, marks.length ? marks[0].i : all.length);
-  const cRow = list.find((row) => plainKey(str(row, 'key')) === 'commodity') || list.find((row) => plainKey(str(row, 'input')) === 'commodity'); let c = null;
-  try { const x = cRow && cell(cRow, 'value'); if (!x) return { why: 'its Commodity row is blank or missing, so the page cannot tell which metal it is' }; c = runRead({ t: 'pick', key: 'commodity', of: OPT.commodity }, x); } catch (e) { if (!e.cell) throw e; return { why: `its Commodity ${e.message}` }; }
-  const d = { commodity: c }; const FS = runFields(d); const byKey = new Map(FS.map((f) => [plainKey(f.key), f])); const byName = new Map(FS.map((f) => [`${plainKey(f.sec)}|${plainKey(f.label)}`, f]));
+  const titles = new Map([...runTables({}), ...studyTables({})].map((T) => [plainKey(T.first), T.title])); const parts = [{ rows: [] }];
+  for (const row of S.rows.slice(H.i + 1)) {
+    if (!row.cells.some(Boolean)) continue;
+    const j = row.cells.findIndex((x) => x && x.t === 's' && titles.has(plainKey(cellStr(x)))); const rows = parts[parts.length - 1].rows;
+    if (j < 0) { rows.push(row); continue; }
+    const k = plainKey(cellStr(row.cells[j])); const title = titles.get(k); const last = rows[rows.length - 1];
+    if (last && plainKey(cellStr(last.cells.find(Boolean))) === plainKey(title)) rows.pop();
+    parts.push({ r: row.r, j, k, title, heads: row.cells, rows: [] });
+  }
+  return { rows: parts[0].rows, tables: parts.slice(1), cell, str, study: parts[0].rows.some((row) => plainKey(str(row, 'key')).startsWith('study.') || plainKey(str(row, 'section')) === plainKey(STUDY_SEC)) };
+}
+// Which metal a table is for, or why the page cannot tell.
+function tableMetal(T) {
+  const row = T.rows.find((q) => plainKey(T.str(q, 'key')) === 'commodity') || T.rows.find((q) => plainKey(T.str(q, 'input')) === 'commodity'); const x = row && T.cell(row, 'value');
+  if (!x) return { why: 'its Commodity row is blank or missing, so the page cannot tell which metal it is' };
+  try { return { c: runRead({ t: 'pick', key: 'commodity', of: OPT.commodity }, x) }; } catch (e) { if (!e.cell) throw e; return { why: `its Commodity ${e.message}` }; }
+}
+// What a row is: by its key or, where that is blank, by its section and name.
+function rowField(T, FS) {
+  const byKey = new Map(FS.map((f) => [plainKey(f.key), f])); const byName = new Map(FS.map((f) => [`${plainKey(f.sec)}|${plainKey(f.label)}`, f]));
+  return (row) => { const key = T.str(row, 'key'); return (key ? byKey.get(plainKey(key)) : byName.get(`${plainKey(T.str(row, 'section'))}|${plainKey(T.str(row, 'input'))}`)) || null; };
+}
+// A run from a file's sheets: { o: the run, odd: what could not be used }, { why } when it cannot be opened, or null when it holds no such table.
+function readRun(book) {
+  const T = inputsIn(book); if (!T) return null;
+  const { c, why } = tableMetal(T); if (why) return { why };
+  const odd = []; const d = { commodity: c }; const FS = runFields(d); const fieldOfRow = rowField(T, FS);
   const o = { table: true, deposit: { mea: { mt: null, g: null }, ind: { mt: null, g: null }, inf: { mt: null, g: null }, deck: 'req', sched: null, capexSched: null, legs: null, buildsOut: null }, settings: { mc: {}, ret: {}, comps: {} }, file: {}, soft: {} };
   for (const f of FS) if (f.f && f.at[0] === 'deposit') o.deposit[f.key] = null;
   const seen = new Set(); let exit = null;
-  for (const row of list) {
-    const key = str(row, 'key'); const x = cell(row, 'value'); const label = str(row, 'input') || key;
-    const f = (key ? byKey.get(plainKey(key)) : byName.get(`${plainKey(str(row, 'section'))}|${plainKey(label)}`)) || (/^pick\.[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(key) ? runPick(key.slice(5)) : null);
-    if (f && f.t === 'level' && !x) { const s = plainKey(str(row, 'if blank').split(',')[0]); const l = LEVELS.find((q) => plainKey(LEVEL_NAME[q]) === s); if (l) o.soft[f.at[2]] = l; }   // where it stood when saved
+  for (const row of T.rows) {
+    const key = T.str(row, 'key'); const x = T.cell(row, 'value'); const label = T.str(row, 'input') || key;
+    const f = fieldOfRow(row) || (/^pick\.[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(key) ? runPick(key.slice(5)) : null);
+    if (f && f.t === 'level' && !x) { const s = plainKey(T.str(row, 'if blank').split(',')[0]); const l = LEVELS.find((q) => plainKey(LEVEL_NAME[q]) === s); if (l) o.soft[f.at[2]] = l; }   // where it stood when saved
     if (!x) continue;
     if (!f) { odd.push({ r: row.r, label: label || 'A row with no name', why: hasOwn(F, key) ? `it is not an input for ${METAL_NAME[c].toLowerCase()}` : 'the page has no such input' }); continue; }
     if (seen.has(f.key)) { odd.push({ r: row.r, label: f.label, why: 'it is there twice: the first one is used' }); continue; }
@@ -8775,14 +8739,13 @@ function readRun(book) {
   }
   d.asAt = o.deposit.asAt; d.costCcy = o.deposit.costCcy;   // the years below are named from the valuation date in the file
   if (exit) { const v = exit.v - yearOffOf(d.asAt); if (v >= MODEL.firstYear && v < MODEL.firstYear + MC.years) runSet(o, exit.f.at, v); else odd.push({ r: exit.r, label: exit.f.label, why: `${exit.v} is not a year from ${MODEL.firstYear + yearOffOf(d.asAt)}` }); }
-  const TS = runTables(d); const had = new Set();
-  marks.forEach(({ i, j }, n) => {
-    const heads = all[i].cells; const k = plainKey(cellStr(heads[j])); const rows = all.slice(i + 1, n + 1 < marks.length ? marks[n + 1].i : all.length).filter((row) => { const x = row.cells.find(Boolean); return x && !titles.has(plainKey(cellStr(x))); });
-    const T = TS.find((q) => plainKey(q.first) === k); const r = all[i].r;
-    if (!T) { if (rows.some((row) => row.cells.some((x, q) => x && x.t === 'n' && q > j + 1))) odd.push({ r, label: 'Haulage legs', why: `it is not an input for ${METAL_NAME[c].toLowerCase()}` }); return; }
-    if (had.has(k)) { odd.push({ r, label: T.title, why: 'it is there twice: the first one is used' }); return; }
-    had.add(k); const v = runReadTable(T, j, heads, rows, odd); if (v) runSet(o, T.at, v);
-  });
+  const TS = new Map(runTables(d).map((t) => [plainKey(t.first), t])); const had = new Set();
+  for (const P of T.tables) {
+    const t = TS.get(P.k);
+    if (!t) { if (P.rows.some((row) => row.cells.some((x, q) => x && x.t === 'n' && q > P.j + 1))) odd.push({ r: P.r, label: P.title, why: `it is not an input for ${METAL_NAME[c].toLowerCase()}` }); continue; }
+    if (had.has(P.k)) { odd.push({ r: P.r, label: t.title, why: 'it is there twice: the first one is used' }); continue; }
+    had.add(P.k); const v = runReadTable(t, P.j, P.heads, P.rows, odd); if (v) runSet(o, t.at, v);
+  }
   if (o.settings.deck === 'mydeck' && !(runGet(o, ['settings', 'myDeck', c, 'p']) || []).some((v) => v != null)) { odd.push({ r: null, label: 'Price deck', why: 'it is set to Your deck, and the table of your own deck is empty' }); delete o.settings.deck; }
   // The study it started from, by its id: the page takes the study's notes from its own copy. Its figures are in the money of the date when saved.
   const E = o.file; const had0 = E.asAt !== undefined; o.version = E.version ?? INPUTS_VERSION; o.saved = E.saved; o.result = finNum(E.equity) ? { equityUsdM: E.equity } : null; o.asAt = o.deposit.asAt; if (had0) o.deposit.asAt = E.asAt;
@@ -8801,6 +8764,176 @@ function snapToStudy(d) {
   for (const k of ['mea', 'ind', 'inf']) for (const q of ['mt', 'g']) if (d[k] && S[k] && finNum(d[k][q]) && near(d[k][q], S[k][q])) d[k][q] = S[k][q];
   for (const k of ['sched', 'capexSched']) if (grid(d[k], S[k])) d[k] = copy(S[k]);
   if (grid(legs(d.legs), legs(S.legs))) d.legs = copy(S.legs);
+}
+
+/* ---------- A study as a table ----------
+   A study file is laid out like the export above, so it opens in Excel and a run's rows can be copied into it: the same rows for the
+   project's inputs, here in the study's own money, and the same tables. It has two more columns. Page says where the study gives the figure.
+   Since changed to is what your project starts with instead, where something has changed since the study came out. Its first rows, Published
+   study, hold what the study is and what it found. What a run sets for itself, its date, price deck, discount rate and risks, has no place in
+   it. The cells are read by the run's own rules, and one the page cannot use turns the study away: a study that is half read would be valued
+   wrong with nothing to show for it. */
+const STUDY_SEC = 'Published study'; const STUDY_VERSION = 1;
+const STUDY_COLS = [...RUN_COLS.slice(0, 4), 'Page', 'Since changed to', ...RUN_COLS.slice(4)];
+// What the risks start from, each with the risk it sets, and the values as the page keeps them.
+const STUDY_FACTS = [
+  ['testwork', 'Test work', 'recovery', [['pilot', 'A pilot plant or a variability programme'], ['bench', 'Bench scale only'], ['none', 'None yet']]],
+  ['power', 'Power', 'infra', [['grid', 'Grid'], ['gas', 'Gas'], ['diesel', 'Diesel'], ['hybrid', 'Fuel oil and solar hybrid']]],
+  ['permits', 'Permits', 'community', [['granted', 'Granted'], ['progress', 'In progress'], ['none', 'Not yet applied for']]],
+  ['operator', 'Operating team', 'people', [['similar', 'Has built and run a similar mine'], ['other', 'Has built another kind of mine'], ['none', 'Has not built a mine']]]
+];
+// A run's inputs that are no part of a study, those it writes only when they are filled, and those your project starts with the page's own value for.
+const STUDY_OUT = new Set(['asAt', 'buyer', 'studyNpv', 'dealFx', 'otherM', 'unitCostRep', 'unitCostBasis', 'buildsOut', ...SECTIONS.filter((S) => S.id === 'offtake' || S.id === 'finance').flatMap((S) => S.keys)]);
+const STUDY_RARE = new Set(['firstProdIn', 'taxBaseM', 'rampFixed', 'mustRun', 'restartM']); const STUDY_OWN = { corporate: 0, wcDays: 0, realisation: 0 };
+// What a blank cell means in a study, in words: a file must not change with the workbook. A choice left blank is its usual one; a cost the page has a typical value for, that.
+const STUDY_BLANK = { ugShare: '30', planMt: 'the year-by-year plan’s: needed if there is none', planGrade: 'the year-by-year plan’s: needed if there is none', inferredShare: 'from the resource', earlyGrade: 'one grade for the whole life', earlyYears: '0',
+  rate: 'the year-by-year plan’s; without one, Taylor’s rule for its tonnes', concGrade: '6', byproduct: '0', oreHaulKm: '0', port: '0', otherPerT: '0', infraCapex: '0', royalty: 'the country’s terms', tax: 'the country’s terms', miningTax: 'the country’s terms', freeCarry: 'the country’s terms',
+  privateRoyalty: '0', wht: '0', openingLosses: '0', taxBaseM: '0', capex: 'needed, here or in Capex by year', firstProdIn: 'the year after the last development spend', invDays: '0 when receivables are 0, else 30', payDays: '0 when receivables are 0, else 45', decisionYears: '1', rampFixed: '0', restartM: '0',
+  corporate: '0 in the study’s own value; your project takes the typical value', wcDays: '0 in the study’s own value; your project takes 30', realisation: '0 in the study’s own value; your project takes the typical value', ownership: '100', sharePrice: 'none', sharesM: 'none', cashM: '0', debtM: '0' };
+const SWAP_BLANK = 'blank';   // in Since changed to: your project leaves the input blank, so it takes the page's own figure
+const SWAP_GOLD = /^gold\s*[÷/]\s*([\d.,]+)\s*[×x*]\s*([\d.,]+)(?:\s*\+\s*([\d.,]+))?$/i;   // a copper mine's gold credit that follows the gold price: gold ÷ 1750 × 1.905 + 0.042
+const goldText = (r) => `gold ÷ ${r.at} × ${r.per}${r.rest ? ` + ${r.rest}` : ''}`;
+/* A study's rows, each as a run's (runFields), and: need, it cannot be blank; swap, your project may start with something else; rare, it is
+   written only when it is filled. d gives the metal and the currency of the costs. */
+function studyFields(d) {
+  const c = comOf(d); const sym = costSym(d); const own = new Map(runFields(d).filter((f) => f.at[0] === 'deposit' && !STUDY_OUT.has(f.key)).map((f) => [f.key, f])); const out = []; let sec = STUDY_SEC;
+  const add = (key, label, t, o) => out.push({ sec, key, label, t, at: key.split('.'), unit: '', help: '', ...o }); const take = (key, o) => { out.push({ ...own.get(key), sec, ...o }); own.delete(key); };
+  take('name', { max: 60, need: true, help: 'What the page lists the study by, and the name of a project loaded from it.' });
+  take('commodity', { need: true, help: 'Sets the units and which rows there are: a study of another metal has other rows, so start a new one from a study of that metal.' });
+  take('stage', { of: own.get('stage').of.filter(([k]) => hasOwn(STUDY_STAGE_NAME, k)), blank: 'Feasibility', help: 'The kind of study. It sets the accuracy its capex is usually good to, and where the Capex risk starts.' });
+  add('study.label', 'Title and date', 'text', { max: 80, need: true, help: 'What the page cites it as, with its date in brackets at the end, such as Manna DFS (Dec 2025).' });
+  add('study.year', 'Year of its money', 'yr', { need: true, takes: 'a year, such as 2025', help: 'The year whose prices its costs are in. Your project takes them to the money of its valuation date.' });
+  take('costCcy', { of: OPT.ccy.filter(([k]) => hasOwn(PRICE_LEVEL, k)), blank: 'US$', help: 'The currency of the study’s costs, capital and NPV. Prices, sea freight, refining and treatment charges, by-product credits and opening tax losses are in US$.' });
+  take('costFx', { unit: localCcy(d) ? own.get('costFx').unit : 'US$ per unit of it', over: 0.05, hi: 20, blank: 'needed for costs in A$ or C$', help: 'The rate the study itself turns its money into US$ at. Your project takes the rate of its own valuation date.' });
+  add('study.npv', 'NPV', 'num', { unit: `${sym}M, 100%`, lo: null, need: true, help: 'After tax and for the whole project, as the study states it, at its own discount rate and prices.' });
+  add('study.irr', 'IRR', 'num', { unit: '%', mul: 100, lo: -99, hi: 999, blank: 'not given', help: 'After tax.' });
+  add('study.rate', 'Discount rate', 'num', { unit: '%', mul: 100, over: 0, hi: 30, need: true, help: 'The rate of the NPV above. Your project starts at the rate usual for its metal.' });
+  add('study.price', 'Long-term price', 'num', { unit: CP[c].price, over: 0, need: true, help: 'The study’s price. Where it changes from year to year, the price after the last year listed in The study’s prices, below.' });
+  add('study.basis', 'What the price is', 'text', { max: 200, blank: 'not given', help: 'The product, the forecaster or the exchange rate, in a few words, such as Roskill Apr 2021, SC6 CIF China, real.' });
+  add('study.accLo', 'Capex accuracy, below', 'num', { unit: '%', mul: 100, over: 0, hi: 50, blank: 'usual for the kind of study', help: 'How far below the estimate the study says its capex could come in: 15 for −15%.' });
+  add('study.accHi', 'Capex accuracy, above', 'num', { unit: '%', mul: 100, over: 0, hi: 100, blank: 'usual for the kind of study', help: 'How far above it. While your capex stays within the two, it counts as the study’s estimate.' });
+  add('study.ownBuild', 'Its own build', 'pick', { of: BUILDS.map((b) => [b.id, b.name]), blank: 'not among the build outcomes', takes: 'a name from Build outcomes (Comps tab)', what: 'a project in Build outcomes (Comps tab)', help: 'If the mine has been built and is among the build outcomes, its record there. The Capex and schedule risk then leaves it out, so a project is not judged by its own overrun.' });
+  add('study.built', 'First production since', 'when', { blank: 'not built, or given by its own build', takes: 'a month or a day, such as Jul 2018', help: 'If the mine has been built and is not among the build outcomes.' });
+  add('study.note', 'What has changed since', 'text', { max: 300, blank: 'the country’s terms, if anything has', help: 'The entries under Since changed to, in words. The page says it when the study is loaded.' });
+  add('study.checkNpv', 'NPV to check against', 'num', { unit: `${sym}M, 100%`, lo: null, rare: true, blank: 'the NPV above', help: 'Where the study’s own cash flows give another NPV than the one it headlines: the page’s check of its model uses this one.' });
+  add('study.checkIrr', 'IRR to check against', 'num', { unit: '%', mul: 100, lo: -99, hi: 999, rare: true, blank: 'the IRR above' });
+  add('study.checkText', 'Why that one', 'text', { max: 300, rare: true, blank: 'needed with an NPV to check against' });
+  sec = 'What its risks start from';
+  for (const [key, label, risk, of] of STUDY_FACTS) { const q = DIALS.find((x) => x.id === risk); add(key, label, 'pick', { at: ['facts', key], of, blank: 'not known: the risk starts at Medium', help: `As at the study. It sets where the ${q ? q.name : label} risk starts.` }); }
+  for (const f of own.values()) {
+    const k = f.key; const deal = COMPANY_FIELDS.includes(k); const res = f.at.length > 2;
+    const blank = res ? f.blank : hasOwn(STUDY_BLANK, k) ? STUDY_BLANK[k] : f.of ? (f.of.find((x) => x[0] === (k === 'route' ? CP[c].routes[0][0] : SEL_BLANK[k])) || ['', 'needed'])[1] : f.f.typical ? 'the typical value' : '';
+    out.push({ ...f, blank, need: k === 'juris', rare: STUDY_RARE.has(k), swap: !deal && !res && !hasOwn(STUDY_OWN, k) });
+    if (k === 'royaltyBase') out.push({ sec: f.sec, key: 'royaltyName', label: 'What the royalty is made of', t: 'text', at: ['deposit', 'royaltyName'], unit: '', max: 200, blank: 'not given', help: 'In a few words, such as WA 5% on lithium concentrate + native title 1%.' });
+  }
+  sec = 'About this file'; add('file.version', 'Version of this table', 'num', { at: ['version'], lo: 1, step: 1, takes: '', blank: '', help: 'Leave it as it is.' });
+  return out;
+}
+// The tables after a study's rows: the run's, with the study's prices in place of your own deck, years of capex counted from the first, and notes.
+function studyTables(d) {
+  const T = Object.fromEntries(runTables(d).map((t) => [t.at[1], t]));
+  return [T.sched,
+    { title: 'The study’s prices', first: 'Production year', at: ['prices'], from: 1, max: 100, pad: 5, one: 'year', flat: true, cols: [['Price', CP[comOf(d)].price, Infinity, 0]],
+      note: 'Only where its price changes from year to year: a price for each year of production, with none missing. After the last one the long-term price applies.' },
+    { ...T.capexSched, from: 1, note: 'Only for a study whose capital runs over several years: year 1 is the first year of the model, for 100% of the project. It replaces the initial and infrastructure capex, the years to construction and the build time above. Of it committed: the part of that development already under contract.' },
+    ...(T.legs ? [T.legs] : []),
+    { title: 'Notes', first: 'Note about', at: ['notes'], max: 100, pad: 5, words: true, note: 'How its figures were read, and what it leaves out. The page does not use them.' }];
+}
+/* A study's record: { study: what it is and found, facts, deposit: its inputs in its own money, prices: by year of production, mine: what has
+   changed since, by input, pages: by row, notes: [about, text], version }, each part with only what is filled in. studyTable lays it out as
+   rows of cells; readStudy reads it back from a file's. */
+function studyTable(o) {
+  const D = o.deposit; const d = { commodity: comOf(D), costCcy: D.costCcy, sched: D.sched }; const rows = []; const row = (...cells) => rows.push(cells);
+  row({ v: `Study: ${D.name || newName(comOf(D))}`, k: 't' });
+  row(runNote('A published study for the Mine Valuation Tool, laid out like the tool’s own export. Value: the study’s own figure, in its own money. Page: where the study gives it. Since changed to: what your project starts with instead, where something has changed since the study came out; a cost or price there is in today’s money, and the word blank leaves the input to the page. A blank Value takes what If blank says.')); row();
+  row(...STUDY_COLS.map((v) => ({ v, k: 'h' })));
+  for (const f of studyFields(d)) {
+    const v = f.key === 'commodity' ? comOf(D) : f.key === 'file.version' ? STUDY_VERSION : runGet(o, f.at); const [pg, w] = ['pages', 'mine'].map((k) => runGet(o, [k, f.key]));
+    if (f.rare && v == null && pg == null && w == null) continue;
+    row(f.sec, f.label, runCell(f, v, d), f.unit, pg && `p${pg}`, w === SWAP_BLANK ? w : plainObj(w) ? goldText(w) : runCell(f, w, d), f.blank ?? (f.need ? 'needed' : ''), runTakes(f), runNote(f.key), f.help);
+  }
+  for (const T of studyTables(d)) rows.push([], ...(T.words ? [[{ v: T.title, k: 't' }, runNote(T.note)], [T.first, 'Note'].map((v) => ({ v, k: 'h' })), ...(o.notes || [])] : runPart(T, runGet(o, T.at))));
+  return rows;
+}
+const studyCSV = (o) => `${studyTable(o).map((r) => csvOut(r.map(runCSV))).join('\r\n')}\r\n`;
+// A study from a file's sheets: { o: its record, bad: [] }, or { o: null, bad: why it is turned away }, each by its row in the file.
+function readStudy(book) {
+  const T = inputsIn(book); const M = T ? tableMetal(T) : { why: 'it holds no table of inputs' }; if (M.why) return { o: null, bad: [M.why] };
+  const bad = []; const no = (r, label, why) => bad.push(`${r == null ? '' : `row ${r}, `}${label}: ${why}`); const metal = METAL_NAME[M.c].toLowerCase(); const ours = 'it is set in your project, not in a study: leave it blank';
+  const o = { study: {}, facts: {}, deposit: {}, prices: null, mine: {}, pages: {}, notes: [], version: null }; const d = { commodity: M.c, costCcy: null };
+  const of0 = rowField(T, studyFields(d)); const cRow = T.rows.find((row) => (of0(row) || {}).key === 'costCcy'); const cx = cRow && T.cell(cRow, 'value');   // the currency first: the rows are in it
+  if (cx) try { d.costCcy = runRead({ t: 'pick', of: OPT.ccy }, cx); } catch (e) { if (!e.cell) throw e; }
+  const FS = studyFields(d); const fieldOfRow = rowField(T, FS); const runRow = rowField(T, runFields(d)); const seen = new Map(); const hurt = new Set();
+  for (const row of T.rows) {
+    const key = T.str(row, 'key'); const [x, pg, w] = ['value', 'page', 'since changed to'].map((h) => T.cell(row, h)); if (!(x || pg || w)) continue;
+    const f = fieldOfRow(row); const r = row.r; if (!f && /^file\./i.test(key)) continue;   // what a run's file says about itself
+    if (!f) { no(r, cut40(T.str(row, 'input') || key) || 'a row with no name', runRow(row) || /^pick\./.test(key) ? ours : hasOwn(F, key) ? `it is not an input for ${metal}` : 'the page has no such row'); continue; }
+    if (seen.has(f.key)) { no(r, f.label, `it is there twice, first on row ${seen.get(f.key)}`); continue; }
+    seen.set(f.key, r);
+    const read = (what, fn) => { try { fn(); } catch (e) { if (!e.cell) throw e; hurt.add(f.key); no(r, `${f.label}${what}`, e.message); } };
+    const value = (c) => { const v = runRead(f, c); return f.f && !fieldOk(f.key, v, d) ? cellNo(`${quoted(c)} is not something this input takes`) : v; };
+    if (x) read('', () => runSet(o, f.at, value(x)));
+    if (pg) read(', Page', () => { const t = cellStr(pg).replace(/^(pp?\.?|pages?)\s*/i, ''); if (!PAGE_REF.test(t)) cellNo(`${quoted(pg)} is not a page, such as p34, or p352, 365`); o.pages[f.key] = t; });
+    if (w) read(', Since changed to', () => {
+      if (!f.swap) cellNo('this row takes nothing here');
+      const t = cellStr(w); const g = f.key === 'byproduct' && M.c === 'copper' ? SWAP_GOLD.exec(t) : null; if (!g) { o.mine[f.key] = plainKey(t) === SWAP_BLANK ? SWAP_BLANK : value(w); return; }
+      const [at, per, rest] = g.slice(1).map((q) => (q == null ? 0 : typedNum(q))); o.mine[f.key] = at > 0 && per > 0 && per < 100 && rest != null ? { at, per, rest } : cellNo(`${quoted(w)} is not a gold credit, such as gold ÷ 1750 × 1.905 + 0.042`);
+    });
+  }
+  const TS = new Map(studyTables(d).map((t) => [plainKey(t.first), t])); const had = new Set();
+  for (const P of T.tables) {
+    const t = TS.get(P.k); if (!t) { if (P.rows.some((row) => row.cells.some((x, j) => x && j > P.j))) no(P.r, P.title, P.k === 'haulage leg' ? `it is not an input for ${metal}` : ours); continue; }
+    if (had.has(P.k)) { no(P.r, t.title, 'it is there twice'); continue; }
+    had.add(P.k);
+    if (!t.words) { const odd = []; const v = runReadTable(t, P.j, P.heads, P.rows, odd); for (const x of odd) no(x.r, x.label, x.why.replace(/: the first one is used$/, '')); if (v) runSet(o, t.at, v); continue; }
+    for (const row of P.rows) {
+      const about = row.cells[P.j] ? cellStr(row.cells[P.j]) : 'The study'; const text = row.cells.slice(P.j + 1).filter(Boolean).map(cellStr).join(', ').replace(/^'(?=[=@+-])/, ''); if (!text) continue;
+      if (about.length > 60 || text.length > 4000) no(row.r, t.title, `a note takes up to 4,000 characters, and what it is about up to 60`); else if (o.notes.length >= t.max) { no(row.r, t.title, `there are more than ${t.max}`); break; } else o.notes.push([about, text]);
+    }
+  }
+  const miss = FS.filter((f) => f.need && !hurt.has(f.key) && runGet(o, f.at) == null).map((f) => f.label); if (miss.length) bad.push(`it needs a value for ${andList(miss)}`);
+  const s = o.study; const D = o.deposit; const ccy = D.costCcy || 'USD'; const say = (k, why) => { if (!hurt.has(k)) no(seen.get(k), FS.find((f) => f.key === k).label, why); };
+  if (!hurt.has('costCcy') && (ccy !== 'USD' ? D.costFx == null : D.costFx != null && D.costFx !== 1)) say('costFx', ccy !== 'USD' ? `costs in ${CCY_SYM[ccy]} need the rate the study turns them into US$ at` : 'its costs are in US$: leave it blank');
+  if (s.year != null && !(s.year <= 2030 && levelOf(ccy, s.year) > 0)) say('study.year', `${s.year} is not a year the price indices in the reference data cover`);
+  if ((s.accLo == null) !== (s.accHi == null)) say(s.accLo == null ? 'study.accLo' : 'study.accHi', 'the accuracy needs both, how far below and how far above');
+  if (s.built != null && (s.ownBuild != null || +s.built.slice(0, 4) < s.year)) say('study.built', s.ownBuild != null ? 'its own build, above, gives this: leave one of the two blank' : `it is before the study’s own year, ${s.year}`);
+  if (s.checkNpv != null ? !s.checkText : s.checkIrr != null || s.checkText) say(s.checkNpv != null ? 'study.checkText' : 'study.checkNpv', 'an NPV to check against needs both the figure and why that one');
+  if (!(D.capex > 0) && !hasCapexD(D)) say('capex', 'it is needed, here or in Capex by year');
+  if (!hasSchedD(D) && !(D.planMt > 0 && D.planGrade > 0)) bad.push('it has no mine plan: fill in the year-by-year plan, or Plan tonnes and Plan grade');
+  const gap = (o.prices || []).findIndex((p) => p == null); if (gap >= 0) no(null, 'The study’s prices', `year ${gap + 1} has no price, and a later one has`);
+  if (o.version > STUDY_VERSION) no(seen.get('file.version'), 'Version of this table', `this page reads versions up to ${STUDY_VERSION}`);
+  return bad.length ? { o: null, bad: bad.length > 12 ? [...bad.slice(0, 11), `and ${bad.length - 11} more`] : bad } : { o, bad: [] };
+}
+// A study's fingerprint: the SHA-256 of what it says, whatever the layout of its file. Its notes and pages are left out, since they value nothing.
+function studyPrint(o) {
+  const { study, facts, deposit, prices, mine } = o; return sha256Js(new TextEncoder().encode(JSON.stringify(tidy({ study, facts, deposit, prices, mine }))));
+}
+/* A study's record as the page keeps it. d is what the study itself is valued with, its costs turned into US$ at its own rate, its own prices
+   as its deck; toMyDeposit turns that into your project. mine holds what has changed since: a blank is null, a gold credit is priced. */
+function studyFrom(o, id) {
+  const s = o.study; const D = JSON.parse(JSON.stringify(o.deposit)); const c = comOf(D); const ccy = D.costCcy || 'USD'; const fx = ccy === 'USD' ? 1 : D.costFx; const usd = (v) => (finNum(v) && fx !== 1 ? +(v * fx).toPrecision(12) : v);
+  const d = { ...STUDY_OWN, method: 'op', ramp: 'study', deck: 'req', ...D, ...o.facts, commodity: c, capexBasis: D.stage || 'fs' }; for (const k of ['costCcy', 'costFx', 'stage', ...COMPANY_FIELDS]) delete d[k];
+  for (const k of ['mea', 'ind', 'inf']) d[k] = { mt: null, g: null, ...d[k] };
+  for (const k of LOCAL_KEYS) if (finNum(d[k])) d[k] = usd(d[k]);
+  for (const l of d.legs || []) l.rate = usd(l.rate); if (d.capexSched) d.capexSched = d.capexSched.map((r) => r.map(usd));
+  const title = s.label.replace(/\s*\([^()]*\)$/, ''); const at = (k) => (hasOwn(o.pages, k) ? o.pages[k] : null); const P = (p) => fmtPrice(p, c); const M = (v, q = ccy) => `${v < 0 ? MINUS : ''}${CCY_SYM[q]}${num1(Math.abs(v), Math.abs(v) < 1000 ? 1 : 0)}M`;
+  d.deckOverride = { flat: s.price, ...(o.prices ? { byProdYear: o.prices } : {}), source: `${title}${at('study.price') ? `, p${at('study.price')}` : ''}`,
+    desc: `${o.prices ? `${P(o.prices[0])} in production year 1, ${P(s.price)} from year ${o.prices.length + 1}` : `${P(s.price)} flat`} (study${s.basis ? `: ${s.basis}` : ''})` };
+  const mine = Object.fromEntries(Object.entries(o.mine).map(([k, v]) => [k, v === SWAP_BLANK ? null : plainObj(v) ? +(v.per * PRICE_DECKS.req.flat / v.at + v.rest).toFixed(2) : v])); const some = (x) => (Object.keys(x).length ? x : null);
+  return { id, label: D.name, year: s.year, ccy, fx, stage: D.stage || 'fs', d, mine: some(mine), mineNote: s.note || null, company: some(Object.fromEntries(COMPANY_FIELDS.filter((k) => D[k] != null).map((k) => [k, D[k]]))),
+    study: { label: s.label, npv: usd(s.npv) * 1e6, irr: s.irr ?? null, rate: s.rate, check: s.checkNpv == null ? null : { npv: usd(s.checkNpv) * 1e6, irr: s.checkIrr ?? null, text: s.checkText },
+      npvText: `post-tax NPV${+(s.rate * 100).toFixed(2)} ${M(s.npv)}${ccy === 'USD' ? '' : ` = ${M(usd(s.npv), 'USD')} at ${fx.toFixed(Math.min(4, Math.max(2, String(fx).length - 2)))}`}${s.irr == null ? '' : `, IRR ${+(s.irr * 100).toFixed(1)}%`}${at('study.npv') ? ` (p${at('study.npv')})` : ''}` },
+    ownBuild: s.ownBuild || null, built: s.built || null, capexAccuracy: s.accLo == null ? null : [-s.accLo, s.accHi, at('study.accHi') || at('study.accLo')], pages: o.pages, notes: o.notes };
+}
+// The study file a project gives: the study it was loaded from, as published, without your changes; or, for your own project, its inputs with the published rows left to fill in.
+function studyDraft(d) {
+  const o = { study: { year: moneyYearOf(d.asAt) || MONEY_BASE.real, rate: state.rateBy.custom, price: state.lt.custom ?? null }, facts: {}, deposit: {}, mine: {}, pages: {} };
+  for (const f of [...studyFields(d), ...studyTables(d)]) if (f.at[0] === 'deposit') { const v = runGet({ deposit: d }, f.at); if (v != null) runSet(o, f.at, JSON.parse(JSON.stringify(v))); }
+  if (!hasOwn(STUDY_STAGE_NAME, o.deposit.stage)) delete o.deposit.stage; o.deposit.commodity = comOf(d); if (localCcy(d)) o.deposit.costFx = +costFxOf(d).toPrecision(6); return o;
+}
+function studyFile(d = state.dep) {
+  const r = d.loaded ? STUDY_RAW.find((x) => x.id === d.loaded.id && x.book) : null; const o = r ? readStudy(r.book).o : null;
+  return o ? { name: `${r.id}.csv`, text: studyCSV(o), own: false } : { name: `${fileBase()}-study.csv`, text: studyCSV(studyDraft(d)), own: true };
 }
 
 /* ---------- Kept helpers: value ladder (used by the checks), charts, cash-flow table ---------- */
@@ -8998,31 +9131,33 @@ function runChecks() {
   }
   group = 'Studies database: the studies kept apart from the engine';
   {
-    add('The database was read, and every study in its index matched its hash and passed the field checks', !STUDY_DB.rejected.length && CHECK_STUDIES.length === STUDY_DB.listed,
-      `${studyDbText()}; index SHA-256 ${String(STUDY_DB.hash).slice(0, 12)}…${STUDY_DB.rejected.length ? `; turned away: ${STUDY_DB.rejected.map((r) => `${r.id} (${r.bad[0]})`).join(', ')}` : ''}`);
-    const ex0 = studyById('ex-manna'); const raw = () => { const o = { format: 'mine-study', formatVersion: 1, ...JSON.parse(JSON.stringify(ex0)) }; delete o.sha; delete o.src; return o; };
-    const faults = [['a recovery over 100%', (o) => { o.d.recovery = 150; }], ['a field the page does not read', (o) => { o.run = 'x'; }], ['an id the page uses itself', (o) => { o.id = 'custom'; }],
-      ['a process route the page does not have', (o) => { o.d.route = 'magic'; }], ['words in the mine plan', (o) => { o.d.sched = [[1, 'x']]; }], ['a placeholder other than {goldLT}', (o) => { o.mineNote = 'see {price}'; }],
-      ['a deck the page does not have', (o) => { o.d.deck = 'mine'; }], ['a page reference that is not a page', (o) => { o.pages = { capex: 'p9' }; }],
-      ['a first production before the study', (o) => { o.built = '2019-05'; }]];
-    const passed = faults.filter(([, f]) => { const o = raw(); f(o); return !!checkStudy(o).ex; }).map(([t]) => t);
-    const back = checkStudy(raw()); const same = !!back.ex && JSON.stringify(toMyDeposit(back.ex, 'x')) === JSON.stringify(toMyDeposit(ex0, 'x'));
-    add('A study record is turned away for any field out of bounds, and passes unchanged when nothing is', !passed.length && same,
-      passed.length ? `passed despite ${andList(passed)}` : `${faults.length} faults turned away; the Manna record, as read, passes and loads as before`);
-    const evil = raw(); evil.id = 'check-markup'; evil.label = '<img src=x onerror=alert(1)>'; evil.study.npvText = '<b>x</b>'; evil.study.label = '<svg onload=alert(1)>';
-    const ev = checkStudy(evil).ex; const h = ev ? studyRowHTML(ev, null) : '';
-    add('A study’s own words are shown as text, never as markup', !!ev && !/<img|<b>x|<svg/i.test(h) && h.includes('&lt;img') && h.includes('&lt;svg'), ev ? 'its label and result in the list of studies are escaped' : 'the test record was turned away');
-    const ix = { format: 'mine-studies', formatVersion: 1, version: 1, updated: '', default: 'a', studies: [{ id: 'a', file: 'a.json', sha256: '0'.repeat(64) }] };
-    const ixFaults = [(x) => { x.studies[0].file = '../a.json'; }, (x) => { x.studies.push({ ...x.studies[0] }); }, (x) => { x.studies[0].sha256 = 'abc'; }, (x) => { x.default = 'b'; }, (x) => { x.studies[0].url = 'https://x'; }];
-    const ixPassed = ixFaults.filter((f) => { const x = JSON.parse(JSON.stringify(ix)); f(x); return !checkStudyIndex(x); }).length;
+    const DB = EXAMPLES.filter((x) => x.src === 'db'); const edited = DB.filter((x) => x.edited);
+    add('The database was read, every study in its index passed its checks, and none has been edited since the index was written', !STUDY_DB.rejected.length && !edited.length && DB.length === STUDY_DB.listed,
+      `${studyDbText()}${edited.length ? `; edited: ${edited.map((x) => x.id).join(', ')} (if you meant to, run tools/build-studies.js)` : ''}${STUDY_DB.rejected.length ? `; turned away: ${STUDY_DB.rejected.map((r) => `${r.id} (${r.bad[0]})`).join(', ')}` : ''}`);
+    const records = STUDY_RAW.filter((r) => r.src === 'db' && r.book).map((r) => [r.id, readStudy(r.book).o]).filter(([, o]) => o); const rec = (id) => (records.find(([k]) => k === id) || [])[1];
+    const again = (o) => readStudy(csvBook(studyCSV(o))).o; const lost = records.filter(([, o]) => { const b = again(o); return !b || JSON.stringify(b) !== JSON.stringify(o); }).map(([id]) => id);
+    add('Every study, written as a CSV in the page’s own layout and read back, is the same study', records.length === STUDY_DB.listed && !lost.length, lost.length ? `not the same: ${andList(lost)}` : `${records.length} studies, with their pages, their tables and ${sum(records, ([, o]) => o.notes.length)} notes`);
+    // Manna's table with one cell changed, each a way to get a study wrong. Each has to be turned away for that cell alone, named by its row.
+    const manna = rec('ex-manna'); const ex0 = studyById('ex-manna'); const grid = () => csvRows(studyCSV(manna)); const col = (h) => STUDY_COLS.indexOf(h); const KEY = col('Key'); const at = (g, key) => g.find((r) => r[KEY] === key);
+    const put = (key, v, h = 'Value') => (g) => { const r = at(g, key); r[col(h)] = v; return r; }; const extra = (label, v, key) => (g) => { const r = ['Deposit', label, v, '', '', '', '', '', key, '']; g.splice(g.indexOf(at(g, 'rate')), 0, r); return r; };
+    const faults = [['a recovery over 100%', put('recovery', '150')], ['a row the page does not have', extra('Ore colour', 'red', 'oreColour')], ['a process route the page does not have', put('route', 'magic')], ['words in the year-by-year plan', (g) => { const r = g[g.findIndex((q) => q[0] === 'Plan year') + 2]; r[1] = 'about 2'; return r; }],
+      ['a page that is not one', put('capex', 'the capital table', 'Page')], ['a first production before the study', put('study.built', 'May 2019')], ['a discount rate of 80%', put('study.rate', '80')], ['costs in pounds', put('costCcy', '£ sterling')], ['a price deck, which is your project’s to choose', extra('Price deck', 'Spot', 'deck')],
+      ['a gold credit in a lithium study', put('byproduct', 'gold ÷ 1750 × 1.905', 'Since changed to')], ['a change to a row that takes none', put('commodity', 'Gold', 'Since changed to')], ['a row that is there twice', extra('Recovery', '70', 'recovery')]];
+    const read = (g) => readStudy(csvBook(g.map(csvLine).join('\r\n'))); const passed = faults.filter(([, f]) => { const g = grid(); const r = f(g); const R = read(g); const n = g.indexOf(r) + 1; return R.o || R.bad.length !== 1 || !(R.bad[0].startsWith(`row ${n}, `) || /twice, first on row/.test(R.bad[0])); }).map(([t]) => t);
+    const none = grid(); for (const k of ['study.npv', 'study.price', 'juris']) at(none, k)[col('Value')] = ''; const needs = read(none).bad; const named = needs.length === 1 && ['NPV', 'Long-term price', 'Country or state'].every((t) => needs[0].includes(t));
+    const back = read(grid()).o; const same = !!back && JSON.stringify(toMyDeposit(studyFrom(back, 'ex-manna'), 'x')) === JSON.stringify(toMyDeposit(ex0, 'x'));
+    add('A study is turned away for any cell the page cannot use, by its row, and for any it needs that is blank; with none, it loads as it was', !passed.length && named && same, passed.length ? `not turned away as they should be: ${andList(passed)}` : !named ? `with three needed cells blank: ${needs.join('; ') || 'it passed'}` : `${faults.length} faults in Manna’s file turned away; ${needs[0]}`);
+    const evil = JSON.parse(JSON.stringify(manna)); evil.deposit.name = '<img src=x onerror=alert(1)>'; evil.study.label = '<svg onload=alert(1)>'; const ev = again(evil); const h = ev ? studyRowHTML(studyFrom(ev, 'check-markup'), null) : '';
+    add('A study’s own words are shown as text, never as markup', !!ev && !/<img|<svg/i.test(h) && h.includes('&lt;img') && h.includes('&lt;svg'), ev ? 'its name and title in the list of studies are escaped' : 'the test study was turned away');
+    const z = '0'.repeat(64); const ix = (...rows) => { const t = ['The studies,,,', 'Version,7,,', 'Updated,2 Jan 2027,,', ',,,', 'File,Study,Fingerprint,Earlier fingerprints', `a.csv,A,sha256 ${z},sha256 ${'1'.repeat(64)}`, ...rows].join('\n'); return readStudyIndex(csvBook(t)); };
+    const one = ix('New mine.csv'); const wrong = ix('../b.csv', 'b.json', 'A.csv').files; let blank = ''; try { readStudyIndex(csvBook('a,b\n1,2')); } catch (e) { blank = e.message; }
+    const okIx = one.version === 7 && one.updated === '2027-01-02' && one.files.length === 2 && one.files[0].mark === z && one.files[0].was.length === 1 && one.files[1].id === 'new-mine' && one.files[1].mark === null && !one.files[1].bad && wrong.filter((f) => f.bad).length === 3 && !wrong[0].bad && !!blank;
     const sums = [['', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'], ['abc', 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'],
       ['a'.repeat(55), '9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318'], ['a'.repeat(56), 'b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a']].every(([t, hx]) => sha256Js(new TextEncoder().encode(t)) === hx);
-    add('The index is read strictly, and the page’s own SHA-256 gives the standard digests', !checkStudyIndex(ix) && !ixPassed && sums,
-      `${ixFaults.length - ixPassed} of ${ixFaults.length} faulty indexes turned away (a path out of the folder, a repeated study, a bad hash, a missing default, an unknown field); digests ${sums ? 'match' : 'do not match'} the standard ones`);
+    add('The index takes a file by its name alone, turns away only the rows it cannot use, and the page’s own SHA-256 gives the standard digests', okIx && sums, `a path out of the folder, a file that is not a CSV and a file listed twice each turned away by row; a file added by hand needs no fingerprint; digests ${sums ? 'match' : 'do not match'} the standard ones`);
     const cb = studyById('ex-cascabel'); const lt = PRICE_DECKS.req.flat;
-    add('Cascabel’s gold credit is repriced by the rule in its file, not by code: US$1.905/lb at US$1,750/oz, to the gold Forecast deck’s long-term price',
-      cb.mine.byproduct === +(1.905 * lt / 1750 + 0.042).toFixed(2) && cb.mineNote.includes(`US$${lt.toLocaleString('en-US')}/oz`) && cb.d.byproduct === 1.95,
-      `US$${cb.mine.byproduct}/lb of payable copper at US$${lt.toLocaleString('en-US')}/oz, on your project; the study’s own US$${cb.d.byproduct}/lb in its example`);
+    add('Cascabel’s gold credit is repriced by the rule in its file, not by code: US$1.905/lb at US$1,750/oz, to the gold Forecast deck’s long-term price', !!cb && cb.mine.byproduct === +(1.905 * lt / 1750 + 0.042).toFixed(2) && /gold credit/.test(cb.mineNote) && cb.d.byproduct === 1.95,
+      cb ? `US$${cb.mine.byproduct}/lb of payable copper at US$${lt.toLocaleString('en-US')}/oz, on your project; the study’s own US$${cb.d.byproduct}/lb in its example` : 'Cascabel is not here');
   }
   group = 'The start screen and a blank slate';
   {
@@ -9421,10 +9556,11 @@ function runChecks() {
     const underC = vc.filter((v) => v < 0).length / N;
     add('A risk’s draws average its setting, and at Medium its middle four in five span the gap from Low to High', Math.abs(meanG - 0.05) < 0.001 && Math.abs(w80 - 0.15) < 0.002 && Math.abs(meanF - 0.10) < 0.002 && Math.min(...vf) >= 0,
       `mining cost at Medium: average ${pct(meanG, 2, true)}; 10th to 90th percentile ${pct(sg[Math.floor(0.1 * N)], 1, true)} to ${pct(sg[Math.floor(0.9 * N)], 1, true)}, as wide as Low (no change) to High (+15%). Financing costs at Medium average ${pct(meanF, 1, true)} of capex and never go below zero`);
-    // Capex: drawn from the builds' two groups at the chance of a severe overrun that averages the setting, so Low keeps one.
+    // Capex: drawn from the builds' two groups at the chance of a severe overrun that averages the setting. Low keeps one where its
+    // average is above what the near-budget builds average on their own.
     const planL = mcPlan({ stage: 'deposit' }, { ...state.levels.custom, capex: 0 }); const qL = planL.find((p) => p.d === capexDial).keys.find((q) => q.k === 'capex');
     const vL = zs.map((z) => mcValue(qL, z)); const meanL = sum(vL) / N; const capL = capexDial.levels.L.fx.capex; const sevL = vL.filter((v) => v > SEVERE_AT - 1).length / N;
-    const MX = buildQ().mix; const pOf = (x) => { const m = capexMix(dialNum(capexDial, 'capex', x)); return m ? m.p : null; }; const pL = pOf(0); const pM = pOf(1); const pH = pOf(2);
+    const MX = buildQ().mix; const nearB = MX ? Math.exp(MX.body.mu + MX.body.s ** 2 / 2) : null; const pOf = (x) => { const m = capexMix(dialNum(capexDial, 'capex', x)); return m ? m.p : null; }; const pL = pOf(0); const pM = pOf(1); const pH = pOf(2);
     const grp = (g) => `${g.n} (${g.lo.toFixed(2)}–${g.hi.toFixed(2)}×)`;
     // Each run's raises: the plan's shares now, any more in the year they are needed, at that year's share price.
     { const F1 = { have: 0, debt: 0, planEq: 100, mcap: 100, beta: 1.5, disc: 0.1 }; const yrs = (cf) => ({ years: cf.map((x, i) => ({ year: 2030 + i, attrFcf: x, headOffice: 0, df: 1 - 0.1 * i })) });
@@ -9439,9 +9575,9 @@ function runChecks() {
       add('Each run sells the plan’s shares now and any more in the year it needs them, at that year’s share price: a commodity price 50% down takes 75% off the shares', Math.abs(r1.pk - 150) < 1e-9 && Math.abs(r1.ra - 45) < 1e-9 && Math.abs(r1.sh - 50 / (100 * 0.25 * 0.9)) < 1e-12
         && Math.abs(r2.sh - 50 / (100 * 0.05 * 0.9)) < 1e-12 && Math.abs(r3.pk - 110) < 1e-9 && Math.abs(r3.ra - 10 * 0.8) < 1e-9 && okRun,
         `US$100M in hand, then US$50M more in a year the price is half the deck: ${num1(r1.sh, 2)} new shares for each share today, at a quarter of today’s price less 10%; at a fifth of the deck the shares keep 5% (${num1(r2.sh, 1)}); cash that comes back between is spent first. Three of this example’s runs match their lowest cash`); }
-    add('Capex is drawn from the builds’ two groups, near budget and severe overruns, at the chance of a severe overrun that averages the setting, so even Low keeps one', Math.abs(meanC - capM) < 0.004 && Math.abs(meanL - capL) < 0.004 && sc[0] > -1 && vL.every((v) => v > -1)
-      && (!MX || (pL > 0 && pL <= pM && pM <= pH && Math.abs(sevL - pL) < 0.01)),
-      MX ? `near budget ${grp(MX.body)}, severe ${grp(MX.severe)} in real terms; chance of a severe overrun: Low ${pct(pL, 1)}, Medium ${pct(pM, 1)}, High ${pct(pH, 1)}. At Low the draws average ${pct(meanL, 1, true)} and ${pct(sevL, 1)} overrun by more than ${num1((SEVERE_AT - 1) * 100, 0)}%, the worst ${pct(Math.max(...vL), 0, true)}; at Medium they average ${pct(meanC, 1, true)}, ${pct(underC, 0)} under budget, none costs nothing`
+    add('Capex is drawn from the builds’ two groups, near budget and severe overruns, at the chance of a severe overrun that averages the setting', Math.abs(meanC - capM) < 0.004 && Math.abs(meanL - capL) < 0.004 && sc[0] > -1 && vL.every((v) => v > -1)
+      && (!MX || ((pL > 0) === (1 + capL > nearB) && pL <= pM && pM <= pH && Math.abs(sevL - pL) < 0.01)),
+      MX ? `near budget ${grp(MX.body)}, severe ${grp(MX.severe)} in real terms; chance of a severe overrun: Low ${pL > 0 ? pct(pL, 1) : 'none (the near-budget builds average it on their own)'}, Medium ${pct(pM, 1)}, High ${pct(pH, 1)}. At Low the draws average ${pct(meanL, 1, true)} and ${pct(sevL, 1)} overrun by more than ${num1((SEVERE_AT - 1) * 100, 0)}%, the worst ${pct(Math.max(...vL), 0, true)}; at Medium they average ${pct(meanC, 1, true)}, ${pct(underC, 0)} under budget, none costs nothing`
         : `one group of builds only: capex at Medium averages ${pct(meanC, 1, true)}, 10th to 90th percentile ${pct(c10, 0, true)} to ${pct(c90, 0, true)}, none costs nothing`);
     const r = mulberry32(seedOf(MC.seed, 1, 2)); let hit = 0; const M2 = 200000; for (let i = 0; i < M2; i++) if (r() < 0.05) hit++;
     add('A 5% yearly chance of a stoppage happens in 5% of years', Math.abs(hit / M2 - 0.05) < 0.002, `${pct(hit / M2, 2)} of ${num1(M2, 0)} years`);
@@ -9714,7 +9850,7 @@ function runChecks() {
     state.dep.asAt = '2023-09-29'; const atOut = ids(buildQ()); state.dep.buildsOut = null; const at = ids(buildQ());
     state.dep.asAt = '2021-06-30'; const early = buildQ(); const none = early.r.n === 0 && Math.abs(capL().M.fx.capex - 0.15) < 1e-9 && /starting assumption/.test(capL().L.text);
     state.dep.asAt = keepB[0]; state.dep.buildsOut = keepB[1];
-    add('Builds left out, or not yet public at the valuation date, do not set the capex risk', kv.join() === '0,6,70' && at === 'O01,O08,O10 | O02,O10' && atOut === 'O08,O10 | O02,O10' && none,
+    add('Builds left out, or not yet public at the valuation date, do not set the capex risk', kv.join() === '6,11,70' && at === 'O01,O08,O10 | O02,O10' && atOut === 'O08,O10 | O02,O10' && none,
       `Kathleen Valley left out: ${kv.map((x) => `${x < 0 ? '−' : '+'}${Math.abs(x)}%`).join(', ')}; public by 29 Sep 2023, capex | schedule: ${at} (${atOut} without Kathleen Valley); none by mid-2021`);
     // A study whose own build is listed loads with it left out, and each level names the size of the samples it rests on.
     { const kvx = EXAMPLES.find((x) => x.id === 'ex-kathleen'); const fx = EXAMPLES.find((x) => x.id === 'ex-finniss');
@@ -10636,8 +10772,7 @@ document.addEventListener('change', (e) => {
   }
   if (role === 'cf-kind' || (t.closest && t.closest('#cf-form'))) { syncCompForm(); return; }
   if (t.id === 'ref-file' && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; uploadRefBook(f); return; }   // a reference workbook: unpacked and read; nothing in it runs
-  if (t.id === 'study-file' && t.files && t.files.length) { const fs = [...t.files]; t.value = ''; openStudyFiles(fs); return; }   // study files: read as JSON and checked; nothing in them runs
-  if (t.id === 'run-file' && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; openRunFile(f); return; }   // a file exported from the page: read and checked; nothing in it runs
+  if (t.id === 'run-file' && t.files && t.files.length) { const fs = [...t.files]; t.value = ''; openFiles(fs); return; }   // a file exported from the page, or study files: read and checked; nothing in them runs
   if (t.id === 'ci-file' && t.files && t.files[0]) {   // read the chosen file as text and check it; nothing in it runs
     const f = t.files[0]; if (f.size > 2e6) { $('#ci-out').innerHTML = '<p class="small"><b>That file is over 2 MB: split it.</b></p>'; return; }
     f.text().then((txt) => { $('#ci-text').value = txt; checkCompImport(); }, () => { $('#ci-out').innerHTML = '<p class="small"><b>The file could not be read.</b></p>'; });
@@ -10774,7 +10909,6 @@ document.addEventListener('click', (e) => {
   if (el.hasAttribute('data-ref-drop')) { forgetRefBook(); REF.ownBad = null; REF.said = `<p>${esc(REF.ownName)} has left this browser.</p>`; showRef(); return; }
   if (el.hasAttribute('data-ref-retry')) { location.reload(); return; }
   if (el.dataset.loadStudy) { const id = el.dataset.loadStudy; closeSheet(); loadPreset(id); return; }
-  if (el.hasAttribute('data-study-open')) { const f = $('#study-file'); if (f) f.click(); return; }
   if (el.dataset.open === 'checks') { openSheet('Checks', checksHTML()); return; }
   if (el.id === 'sheet-close') closeSheet();
 });
@@ -10806,7 +10940,7 @@ document.addEventListener('dragover', (e) => { if (!dropsHere(e)) return; e.prev
 document.addEventListener('dragleave', (e) => { if (!e.relatedTarget) dropMark(false); });
 document.addEventListener('drop', (e) => {
   dropMark(false); if (!dropsHere(e)) return; e.preventDefault();
-  const fs = [...e.dataTransfer.files]; if (fs.length === 1) openRunFile(fs[0]); else if (fs.length) openSay('<b>Nothing was opened:</b> drop one file at a time.');
+  if (e.dataTransfer.files.length) openFiles(e.dataTransfer.files);
 });
 document.addEventListener('pointerover', (e) => { const g = e.target.closest && e.target.closest('.c-pt'); if (g) showTip(g, e.clientX, e.clientY); });
 document.addEventListener('pointerout', (e) => { const g = e.target.closest && e.target.closest('.c-pt'); if (g && !g.contains(e.relatedTarget)) hideTip(); });

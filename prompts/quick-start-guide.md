@@ -49,7 +49,7 @@ How to move through the JavaScript:
     - `const INPUT_COLS` gives the columns and their headings;
     - `const SECTIONS` gives each group's title and fields;
     - the line that starts `const F = {` (search `^const F = {`) holds every field's label and help. Two other lines contain `const F =` inside functions; ignore them.
-  - The studies to choose from: the "studies database" section (`loadStudyDb`, `checkStudy`). The studies themselves are not in `index.html`: each is a JSON file in `studies/` beside it, listed in `studies/index.json`. For each, read its `label`, `stage`, `study.npvText` and the top of its `d`, not the whole file.
+  - The studies to choose from: the "studies database" section (`loadStudyDb`). The studies themselves are not in `index.html`: each is a CSV file in `studies/` beside it, listed in `studies/index.csv`. For each, read its first 30 or so lines (the study's name, stage, date and what it found), not the whole file. The "A study as a table" section says how a study file is laid out, and how a reader makes one.
   - Price decks: `const DECKS` and `myDecks` (the decks you can choose).
   - The DCF tab:
     - `function renderTinker` gives the order of its panels;
@@ -59,7 +59,7 @@ How to move through the JavaScript:
   - The Overview tab: `const overviewHTML` and the panels it names: `dealHTML` (which also holds `decksHTML`, the value on each price deck), `keyNumbersHTML`, `dilHTML`, `rangeHTML` and `retHTML`.
   - Downloads and files:
     - the "Downloads" section (`buildCSV`, `buildXLSX`, `buildPDF`);
-    - the "One run" and "The run as a table" sections: `buildRunXLSX` saves the inputs on their own, and `openRunFile` opens an exported file again as the same project;
+    - the "One run" and "The run as a table" sections: `buildRunXLSX` saves the inputs on their own, `studyFile` saves a project as a study file, and `openFiles` opens an exported file again as the same project, or study files of the reader's own;
     - the "Export one chart or table" section, and `xpMenuHTML` (each panel's own export menu).
   - The reference workbook: the "reference workbook in use" section. `refPanelHTML` and `refButtonsHTML` show how a reader downloads it and uploads their own, `refLineHTML` says who then sees it, and `uploadRefBook` says what happens to one the page can't use.
   - Trust: the footer's two sheets. `function checksHTML` and `function runChecks` make the **Checks** sheet; `function dataHTML` and `liAssumptions` make the Data sheet, which the footer's **reference data** opens, and the assumptions it lists; the reference workbook is at its top.

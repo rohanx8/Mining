@@ -3,7 +3,7 @@
 // temporary folder and are removed at the end.
 'use strict';
 const { chromium } = require('playwright');
-const fs = require('fs'); const os = require('os'); const path = require('path');
+const fs = require('fs'); const os = require('os'); const path = require('path'); const zlib = require('zlib');
 const { serve } = require('./serve');
 const ROOT = path.resolve(__dirname, '..');
 const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
@@ -37,6 +37,34 @@ const file = (name, buffer, mimeType = XLSX) => ({ name, mimeType, buffer: Buffe
 async function choose(p, button, files) { const [fc] = await Promise.all([p.waitForEvent('filechooser'), p.click(button)]); await fc.setFiles(files); }
 // Presses a button that saves a file, and returns its name and bytes.
 async function save(p, button) { const [d] = await Promise.all([p.waitForEvent('download'), p.click(button)]); return { name: d.suggestedFilename(), buffer: fs.readFileSync(await d.path()) }; }
+// A workbook of parts, [name, text] each, packed as Excel packs one.
+function pack(parts) {
+  const out = []; const dir = []; let at = 0;
+  for (const [name, text] of parts) {
+    const raw = Buffer.from(text, 'utf8'); const data = zlib.deflateRawSync(raw); const n = Buffer.from(name, 'utf8'); const crc = zlib.crc32(raw); const h = Buffer.alloc(30); const c = Buffer.alloc(46);
+    h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt16LE(8, 8); h.writeUInt32LE(crc, 14); h.writeUInt32LE(data.length, 18); h.writeUInt32LE(raw.length, 22); h.writeUInt16LE(n.length, 26);
+    c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); c.writeUInt16LE(20, 6); c.writeUInt16LE(8, 10); c.writeUInt32LE(crc, 16); c.writeUInt32LE(data.length, 20); c.writeUInt32LE(raw.length, 24); c.writeUInt16LE(n.length, 28); c.writeUInt32LE(at, 42);
+    out.push(h, n, data); dir.push(c, n); at += 30 + n.length + data.length;
+  }
+  const d = Buffer.concat(dir); const e = Buffer.alloc(22); e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(parts.length, 8); e.writeUInt16LE(parts.length, 10); e.writeUInt32LE(d.length, 12); e.writeUInt32LE(at, 16); return Buffer.concat([...out, d, e]);
+}
+// A line of a CSV as its cells, and back. A file from the page has no line breaks inside a cell.
+const cells = (l) => { const out = []; for (const m of l.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)) out.push(m[1] != null ? m[1].replace(/""/g, '"') : m[2]); return out; };
+const quote = (v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+// A CSV typed over in a spreadsheet: by a row's Key, its new Value, or what goes under each heading, { Page: 'p12' }; null takes the row out.
+function typeInCSV(csv, values) {
+  const lines = csv.split('\r\n'); const H = lines.map(cells).find((c) => c.includes('Input') && c.includes('Key')); const at = H.indexOf('Key');
+  return lines.flatMap((l) => {
+    const c = cells(l); if (c.length <= at || !Object.hasOwn(values, c[at])) return [l]; const v = values[c[at]]; if (v === null) return [];
+    for (const [h, x] of Object.entries(typeof v === 'object' ? v : { Value: v })) c[H.indexOf(h)] = String(x); return [c.map(quote).join(',')];
+  }).join('\r\n');
+}
+// The studies database as its files have it: a study's CSV by its id, and the index, its version and each study's id, name and fingerprints.
+const studyText = (id, dir = ROOT) => fs.readFileSync(path.join(dir, 'studies', `${id}.csv`), 'utf8');
+function studyIndex(dir = ROOT) {
+  const rows = studyText('index', dir).split('\r\n').map(cells); const at = rows.findIndex((c) => c[0] === 'File'); const hash = (t) => String(t || '').replace(/^sha256 /, '');
+  return { version: Number(rows.find((c) => c[0] === 'Version')[1]), studies: rows.slice(at + 1).filter((c) => c[0]).map((c) => ({ file: c[0], id: c[0].replace(/\.csv$/, ''), name: c[1], sha: hash(c[2]), was: hash(c[3]) })) };
+}
 const line = (t, n = 200) => String(t).replace(/\s+/g, ' ').trim().slice(0, n);
 
 // Runs every group, four at a time, then says what passed and ends the process.
@@ -49,4 +77,4 @@ async function run(setup) {
   await browser.close(); for (const s of servers.values()) await (await s).close(); for (const d of temps) fs.rmSync(d, { recursive: true, force: true });
   console.log(`\n${fails ? `${fails} failed` : 'all passed'} (${all.length} tests, ${Math.round((Date.now() - t0) / 1000)} s)`); process.exit(fails ? 1 : 0);
 }
-module.exports = { ROOT, XLSX, again, choose, damaged, file, group, line, open, run: (setup) => run(setup).catch((e) => { console.error(e); process.exit(1); }), save, site, start, tempDir };
+module.exports = { ROOT, XLSX, again, cells, choose, damaged, file, group, line, open, pack, run: (setup) => run(setup).catch((e) => { console.error(e); process.exit(1); }), save, site, start, studyIndex, studyText, tempDir, typeInCSV };

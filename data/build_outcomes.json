@@ -1,16 +1,16 @@
 {
- "about": "Compile the build outcomes: final or latest capex against the estimate at the decision to build, and first production\nagainst plan, from the page-cited records in data/research/build_outcomes/ (one object per mine; figures, documents, pages\nand quotes as extracted from the data pack's announcements). Writes data/build_outcomes.json, the working behind the Build outcomes\nsheet of reference/reference-data.xlsx. The page reads the workbook, not this file: a change here has to be made there too.\n\nWhich figures are compared is a choice, made here once per mine and stated in its flags: the estimate is the one at the\ndecision to build (FID) where the documents give it, else the study's; the outcome is the final cost, or the latest\nestimate when the build was not finished or no final figure was published. A company's \"on budget\" statement counts as 1.0.\nNo figure is converted between currencies or dollar bases; each ratio compares like with like as far as the documents allow,\nand the flags say where they do not.",
+ "about": "Compile the build outcomes: final or latest capex against the estimate at the decision to build, and first production\nagainst plan, from the page-cited records in data/research/build_outcomes/ (one object per mine; figures, documents, pages\nand quotes as extracted from the companies' announcements). Writes data/build_outcomes.json, the working behind the Build outcomes\nsheet of reference/reference-data.xlsx. The page reads the workbook, not this file: a change here has to be made there too.\n\nWhich figures are compared is a choice, made here once per mine and stated in its flags: the estimate is the one at the\ndecision to build (FID) where the documents give it, else the study's; the outcome is the final cost, or the latest\nestimate when the build was not finished or no final figure was published. A company's \"on budget\" is read against the\nbudget it means, which may have been raised since the decision; it counts as 1.0 only when no document gives a figure, and no\nmine here needs that now.\nNo figure is converted between currencies or dollar bases; each ratio compares like with like as far as the documents allow,\nand the flags say where they do not.",
  "documents": "data pack section A (Outcome_O01a ... O11b1); see manifest notes in the README",
  "summary": {
   "n_ratio": 6,
-  "ratio_q1": 1.0722,
-  "ratio_median": 1.5173,
+  "ratio_q1": 1.2125,
+  "ratio_median": 1.5446,
   "ratio_q3": 1.9669,
   "within_40pct": 3,
   "n_slip": 7,
   "slip_q1": 1.5,
   "slip_median": 2.0,
-  "slip_q3": 7.5
+  "slip_q3": 5.5
  },
  "builds": [
   {
@@ -279,13 +279,13 @@
    "commodity": "gold",
    "country": "Australia (Western Australia)",
    "ccy": "AUD",
-   "est": 269,
+   "est": 267,
    "estStage": "FS",
-   "estDate": "2021-02-18",
-   "estWhat": "Stage One FS pre-production capital including A$14M contingency (headline A$255M excludes contingency, p2); 100% owned project; December quarter 2020 A$ without escalation (p45); 750,000tpa gravity/CIL plant; includes A$14M capitalised operating costs net of A$33M capitalised revenue from a 3-month ramp-up; excludes rehabilitation of the existing decline, funded from cash (Table 15, p41-42).",
+   "estDate": "2021-09-02",
+   "estWhat": "Stage Two FS pre-production capital: A$252M and A$15M contingency (Table 16, p48); 100% owned project; June quarter 2021 A$ without escalation (p15); 1.0Mtpa plant; includes A$19M capitalised operating costs net of A$61M capitalised revenue from the ramp-up.",
    "estSrc": {
-    "doc": "O07a",
-    "page": 3
+    "doc": "O07a2",
+    "page": 19
    },
    "study": null,
    "final": null,
@@ -299,10 +299,10 @@
     "page": 2
    },
    "ratio": null,
-   "planned": "2022-Q4",
+   "planned": "2023-Q2",
    "plannedSrc": {
-    "doc": "O07a",
-    "page": 60
+    "doc": "O07a2",
+    "page": 66
    },
    "actual": "2023-10",
    "actualSrc": {
@@ -310,13 +310,14 @@
     "page": 1
    },
    "slipBasis": "first production",
-   "slip": 10,
+   "slip": 4,
    "flags": [
-    "the Stage One FS: the Stage Two FS that replaced it is not in the documents",
+    "against the Stage Two FS, the plan the mine was built on: the documents give no FID figure",
+    "by July 2022, before the plant was started, first gold had moved to the second half of 2023",
     "no final cost published"
    ],
-   "scope": "The Stage One FS (750,000tpa plant, 7.4-year life) was to be superseded by a Stage Two FS incorporating new discoveries (O07a p1, p4-5), and the plant was 'designed to be readily expandable' (O07a p1). The documents in the set do not describe the scope actually built (FS2/FID plant size, schedule, capex). O07b1 p1 describes post-build growth (underground run rate 1.35Mtpa by end FY25; 250koz/yr by FY28), not build scope.",
-   "missing": "FS2 (Sep 2021) capex and schedule, FID date and estimate, the June 2022 project update, the final build cost and any 'on time and within budget' statement: none appear in these documents (collector notes cite FS2 A$252M, first production targeted June quarter 2023, and press ~A$300M at FID, all unverified here). Exact first-production day not given (month only).",
+   "scope": "The Stage One FS (18 Feb 2021: 750,000tpa plant, A$269M, first gold in the December quarter 2022) was superseded by the Stage Two FS (2 Sep 2021: 1.0Mtpa, A$267M, first gold in the June quarter 2023), which is the plan the mine was built on. O07b1 p1 describes growth after the build (underground run rate 1.35Mtpa by end FY25; 250koz/yr by FY28), not build scope.",
+   "missing": "FID date and estimate; the final build cost and any \"on time and within budget\" statement at the end of the build. Exact first-production day not given (month only).",
    "finalKnown": null,
    "slipKnown": "2024-09-02"
   },
@@ -459,17 +460,17 @@
      "page": 14
     }
    },
-   "final": null,
+   "final": 325,
    "finalLow": null,
    "finalHigh": null,
-   "finalStatus": "on time and on budget, no figure",
+   "finalStatus": "final cost",
    "finalDate": null,
-   "finalWhat": "Annual Report 2023: MD/CEO report says 'the safe and successful completion of the Motheo Copper Mine, on time and on budget' (O10b2 p9); Chair's letter says 'the completion of the 3.2Mtpa Motheo Copper Mine in Botswana on time and on budget' (O10b2 p8). No cumulative build cost is given. The capex table gives annual spend only: 'Motheo development capital – T3 & 3.2Mtpa' US$167,036k in FY2023 and US$121,937k in FY2022, plus 'Motheo development – other' US$21,962k / US$8,849k (FY2023 items: pre-production operating costs US$14.0M and capitalised borrowing costs US$8.0M) (O10b2 p26).",
+   "finalWhat": "The initial 3.2Mtpa project, without the A4 pit and the 5.2Mtpa expansion (cumulative spend on the whole was US$350M by then, toward US$397M). \"On budget\" is against the US$325.5M budget of August 2022 (O10b3 p4), not the US$259.3M of the decision.",
    "finalSrc": {
-    "doc": "O10b2",
-    "page": 9
+    "doc": "O10b4",
+    "page": 13
    },
-   "ratio": 1.0,
+   "ratio": 1.2534,
    "planned": "2023-Q1",
    "plannedSrc": {
     "doc": "O10a",
@@ -483,11 +484,12 @@
    "slipBasis": "first production",
    "slip": 2,
    "flags": [
-    "“on time and on budget”, with no figure"
+    "the 3.2 Mtpa project alone, without the A4 pit and the expansion to 5.2 Mtpa",
+    "inflation had raised its budget to US$325.5M by August 2022, and the company’s “on budget” is against that"
    ],
    "scope": "At FID (O10a p1-2): US$20M (A$28M) approved on top of US$259M for 5.2Mtpa readiness (larger front-end crushing, extra flotation and thickening, expanded accommodation). During the build: a separate 5.2Mtpa expansion with the A4 open pit (expansion DFS Aug 2022, O10b2 p29; design and procurement complete, ball mill foundations done and SMP contract awarded by June 2023, O10b1 p7); FY2023 spend on the expansion and A4 US$9.2M (O10b2 p29). FY2023 spend also included pre-production operating costs US$14.0M and capitalised borrowing costs US$8.0M (O10b2 p26). Project finance US$140M fully drawn, with uplift to US$200M targeted for the expansion (O10b1 p11).",
-   "missing": "Final or cumulative construction cost (only 'on time and on budget'); FY2021 spend; exact first-concentrate day ('late May 2023'); exact commercial-production day (determined in July 2023, consolidated from 1 July 2023).",
-   "finalKnown": "2023-08-31",
+   "missing": "Exact first-concentrate day ('late May 2023'); exact commercial-production day (determined in July 2023, consolidated from 1 July 2023).",
+   "finalKnown": "2023-07-27",
    "slipKnown": "2023-07-27"
   },
   {

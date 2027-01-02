@@ -14,7 +14,7 @@ const { serve } = require('./serve');
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(srv.url + 'index.html');
   await page.evaluate(() => BOOT);   // the studies are read and the start screen drawn
-  const results = await page.evaluate(() => { loadPreset(STUDY_DB.def); hideToast(); return runChecks(); });   // with a project open: some checks look at its tabs
+  const results = await page.evaluate(() => { loadPreset(EXAMPLES[0].id); hideToast(); return runChecks(); });   // with a project open: some checks look at its tabs
   for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}  ->  ${r.detail}`);
   if (errors.length) console.log('Page errors:\n' + errors.join('\n'));
   await browser.close(); await srv.close();

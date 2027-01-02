@@ -1,11 +1,13 @@
 """Compile the build outcomes: final or latest capex against the estimate at the decision to build, and first production
 against plan, from the page-cited records in data/research/build_outcomes/ (one object per mine; figures, documents, pages
-and quotes as extracted from the data pack's announcements). Writes data/build_outcomes.json, the working behind the Build outcomes
+and quotes as extracted from the companies' announcements). Writes data/build_outcomes.json, the working behind the Build outcomes
 sheet of reference/reference-data.xlsx. The page reads the workbook, not this file: a change here has to be made there too.
 
 Which figures are compared is a choice, made here once per mine and stated in its flags: the estimate is the one at the
 decision to build (FID) where the documents give it, else the study's; the outcome is the final cost, or the latest
-estimate when the build was not finished or no final figure was published. A company's "on budget" statement counts as 1.0.
+estimate when the build was not finished or no final figure was published. A company's "on budget" is read against the
+budget it means, which may have been raised since the decision; it counts as 1.0 only when no document gives a figure, and no
+mine here needs that now.
 No figure is converted between currencies or dollar bases; each ratio compares like with like as far as the documents allow,
 and the flags say where they do not.
 
@@ -44,13 +46,13 @@ CHOICES = {
     'O06': {'base': 'fid', 'out': 'final', 'slip': ('planned', 'actual'),
             'flags': ['build not finished', 'an oxide circuit (about US$25M) added during the build']},
     'O07': {'base': 'estimate', 'out': None, 'slip': ('planned', 'actual'),
-            'flags': ['the Stage One FS: the Stage Two FS that replaced it is not in the documents', 'no final cost published']},
+            'flags': ['against the Stage Two FS, the plan the mine was built on: the documents give no FID figure', 'by July 2022, before the plant was started, first gold had moved to the second half of 2023', 'no final cost published']},
     'O08': {'base': 'fid', 'out': 'final', 'slip': ('planned', 'commercial'),
             'flags': ['revised budget mid-build (Aug 2022), with escalation and contingency', 'schedule: commercial production planned and announced']},
     'O09': {'base': 'fid', 'out': None, 'slip': None,
             'flags': ['no final cost published', 'first gold date not in the documents']},
-    'O10': {'base': 'fid', 'out': 1.0, 'slip': ('planned', 'actual'),
-            'flags': ['“on time and on budget”, with no figure']},
+    'O10': {'base': 'fid', 'out': 'final', 'slip': ('planned', 'actual'),
+            'flags': ['the 3.2 Mtpa project alone, without the A4 pit and the expansion to 5.2 Mtpa', 'inflation had raised its budget to US$325.5M by August 2022, and the company’s “on budget” is against that']},
     'O11': {'base': 'fid', 'out': 'range', 'slip': None,
             'flags': ['sanction estimate excludes escalation (US$300–470M)', 'later guidance states no dollar basis', 'first production date not in the documents']},
 }

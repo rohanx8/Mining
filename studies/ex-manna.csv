@@ -1,0 +1,137 @@
+﻿Study: Manna DFS (WA)
+"A published study for the Mine Valuation Tool, laid out like the tool’s own export. Value: the study’s own figure, in its own money. Page: where the study gives it. Since changed to: what your project starts with instead, where something has changed since the study came out; a cost or price there is in today’s money, and the word blank leaves the input to the page. A blank Value takes what If blank says."
+
+Section,Input,Value,Unit,Page,Since changed to,If blank,What it takes,Key,What it is
+Published study,Name,Manna DFS (WA),,,,needed,"words, up to 60 characters",name,"What the page lists the study by, and the name of a project loaded from it."
+Published study,Commodity,Lithium (spodumene),,,,needed,"Lithium (spodumene), Gold or Copper (concentrate)",commodity,"Sets the units and which rows there are: a study of another metal has other rows, so start a new one from a study of that metal."
+Published study,Stage,Feasibility,,,,Feasibility,"Scoping or PEA, Pre-feasibility or Feasibility",stage,"The kind of study. It sets the accuracy its capex is usually good to, and where the Capex risk starts."
+Published study,Title and date,Manna DFS (Dec 2025),,,,needed,"words, up to 80 characters",study.label,"What the page cites it as, with its date in brackets at the end, such as Manna DFS (Dec 2025)."
+Published study,Year of its money,2025,,,,needed,"a year, such as 2025",study.year,The year whose prices its costs are in. Your project takes them to the money of its valuation date.
+Published study,Costs in,A$,,,,US$,"US$, A$ or C$",costCcy,"The currency of the study’s costs, capital and NPV. Prices, sea freight, refining and treatment charges, by-product credits and opening tax losses are in US$."
+Published study,Exchange rate for costs,0.67,US$ per A$1,,,needed for costs in A$ or C$,"a number above 0.05, up to 20",costFx,The rate the study itself turns its money into US$ at. Your project takes the rate of its own valuation date.
+Published study,NPV,472.4,"A$M, 100%",p84,,needed,a number,study.npv,"After tax and for the whole project, as the study states it, at its own discount rate and prices."
+Published study,IRR,25.7,%,p84,,not given,a number from -99 to 999,study.irr,After tax.
+Published study,Discount rate,8,%,,,needed,"a number above 0, up to 30",study.rate,The rate of the NPV above. Your project starts at the rate usual for its metal.
+Published study,Long-term price,1400,US$/t SC6,p4,,needed,a number above 0,study.price,"The study’s price. Where it changes from year to year, the price after the last year listed in The study’s prices, below."
+Published study,What the price is,SC6 CIF,,,,not given,"words, up to 200 characters",study.basis,"The product, the forecaster or the exchange rate, in a few words, such as Roskill Apr 2021, SC6 CIF China, real."
+Published study,"Capex accuracy, below",15,%,p9,,usual for the kind of study,"a number above 0, up to 50",study.accLo,How far below the estimate the study says its capex could come in: 15 for −15%.
+Published study,"Capex accuracy, above",15,%,p9,,usual for the kind of study,"a number above 0, up to 100",study.accHi,"How far above it. While your capex stays within the two, it counts as the study’s estimate."
+Published study,Its own build,,,,,not among the build outcomes,a name from Build outcomes (Comps tab),study.ownBuild,"If the mine has been built and is among the build outcomes, its record there. The Capex and schedule risk then leaves it out, so a project is not judged by its own overrun."
+Published study,First production since,,,,,"not built, or given by its own build","a month or a day, such as Jul 2018",study.built,If the mine has been built and is not among the build outcomes.
+Published study,What has changed since,,,,,"the country’s terms, if anything has","words, up to 300 characters",study.note,"The entries under Since changed to, in words. The page says it when the study is loaded."
+What its risks start from,Test work,A pilot plant or a variability programme,,,,not known: the risk starts at Medium,"A pilot plant or a variability programme, Bench scale only or None yet",testwork,As at the study. It sets where the Recovery risk starts.
+What its risks start from,Power,Gas,,,,not known: the risk starts at Medium,"Grid, Gas, Diesel or Fuel oil and solar hybrid",power,As at the study. It sets where the Infrastructure risk starts.
+What its risks start from,Permits,In progress,,,,not known: the risk starts at Medium,"Granted, In progress or Not yet applied for",permits,As at the study. It sets where the Community and environment risk starts.
+What its risks start from,Operating team,Has not built a mine,,,,not known: the risk starts at Medium,"Has built and run a similar mine, Has built another kind of mine or Has not built a mine",operator,As at the study. It sets where the People and operator risk starts.
+Deposit,Measured tonnes,0,Mt,,,none,a number of 0 or more,mea.mt,
+Deposit,Measured grade,0,% Li₂O,,,none,a number of 0 or more,mea.g,
+Deposit,Indicated tonnes,32.9,Mt,,,none,a number of 0 or more,ind.mt,
+Deposit,Indicated grade,1.04,% Li₂O,,,none,a number of 0 or more,ind.g,
+Deposit,Inferred tonnes,18.7,Mt,,,none,a number of 0 or more,inf.mt,
+Deposit,Inferred grade,0.92,% Li₂O,,,none,a number of 0 or more,inf.g,
+Deposit,Count Inferred resource,Yes,,,,No,Yes or No,includeInferred,"Studies often do (Ewoyaa 6% of the plan, Manna 18%). It raises the resource risk."
+Deposit,Mining method,Open pit + underground,,,,Open pit,"Open pit, Underground or Open pit + underground",method,
+Deposit,Underground share,34.6,%,,,30,a number from 0 to 100,ugShare,Share of ore mined underground. Blank: 30%. Blank cells in a year-by-year plan use it.
+Deposit,Strip ratio,14.9,x,p63,,the typical value,a number of 0 or more,strip,Tonnes of waste mined per tonne of open-pit ore. Blank cells in a year-by-year plan use it.
+Mine plan,Plan tonnes,23.7,Mt,p68,,the year-by-year plan’s: needed if there is none,a number of 0 or more,planMt,"From a study, if there is one. Blank: worked out from the resource."
+Mine plan,Plan grade,0.88,% Li₂O,p68,,the year-by-year plan’s: needed if there is none,a number of 0 or more,planGrade,
+Mine plan,Inferred share of plan,18,%,,,from the resource,a number from 0 to 100,inferredShare,
+Mine plan,Share of resource mined,,%,,,the typical value,a number from 0 to 100,planShare,
+Mine plan,Dilution,,%,,,the typical value,a number from 0 to 100,dilution,"Waste mined with the ore, at zero grade."
+Mine plan,Early grade,,% Li₂O,,,one grade for the whole life,a number of 0 or more,earlyGrade,"Many mines start on higher-grade ore. The first years run at this grade and the later years at the grade that keeps the plan’s metal, so the total is unchanged. Blank: one grade for the whole life."
+Mine plan,Years at early grade,,yrs,,,0,a number of 0 or more,earlyYears,"Production years at the early grade, counted from first production."
+Mine plan,Ore per year,1.66,Mtpa,,,"the year-by-year plan’s; without one, Taylor’s rule for its tonnes",a number of 0 or more,rate,"Blank: Taylor’s rule (1977), which sets mine life from deposit size: life ≈ 0.2 × tonnes^0.25."
+Mine plan,Open-pit cost,4.59,A$/t moved,p9,,the typical value,a number of 0 or more,miningOp,Per tonne of ore and waste moved.
+Mine plan,Underground cost,84,A$/t ore,p9,,the typical value,a number of 0 or more,miningUg,
+Processing,Process route,DMS only,,,,DMS only,"DMS only, DMS + flotation or Whole-ore flotation",route,"For lithium, whole-ore flotation has no benchmarks of its own here: its typical recovery and processing cost are those of the DMS + flotation plants, so enter the study’s figures."
+Processing,Recovery,72.8,%,p44,,the typical value,a number from 0 to 100,recovery,Share of the metal in the ore that ends up in the product sold. Blank cells in a year-by-year plan use it.
+Processing,Concentrate grade,5.5,% Li₂O,,,6,"a number above 0, up to 10",concGrade,"The Li₂O grade of the concentrate you sell: 6 for SC6, or the grade your offtakes name, such as 5.2. It is priced pro rata to SC6 (the SC6 price × grade ÷ 6), before the discount to benchmark. Blank: 6."
+Processing,Processing cost,30,A$/t ore,p9,,the typical value,a number of 0 or more,processing,
+Processing,Site G&A,0,A$/t ore,p9,,the typical value,a number of 0 or more,ga,Use 0 if the processing cost includes it.
+Processing,By-product credit,0,US$/t conc,,,0,a number of 0 or more,byproduct,"Credits for other metals sold, per unit of the main product. Lithium example: tantalite at Rose, about US$66 per tonne of concentrate."
+Haulage and sales,Plant,Own plant on site,,,,Own plant on site,Own plant on site or Existing plant,plantMode,"Manna–Nova trucks ore 135 km to an existing plant: capex 59% lower, operating cost about 8% higher."
+Haulage and sales,Ore haul to plant,,km,,,0,a number of 0 or more,oreHaulKm,
+Haulage and sales,Ore haul rate,,A$/t-km,,,the typical value,a number of 0 or more,oreHaulRate,
+Haulage and sales,Port and loading,86.67,A$/t conc,,,0,a number of 0 or more,port,Leave blank if the haul rate includes port charges.
+Haulage and sales,Ocean freight,30,US$/t conc,p84,,the typical value,a number of 0 or more,freight,Use 0 if the price is FOB at your port.
+Haulage and sales,Other costs,,A$/t conc,,,0,a number of 0 or more,otherPerT,"Carbon costs, marketing fees and the like, per unit sold. For gold, put them in the selling cost above."
+Haulage and sales,Infrastructure capex,0,A$M,,,0,a number of 0 or more,infraCapex,"Roads, rail or port you must build. Added to capex. With capex by year, put it in that year’s development."
+Fiscal,Country or state,Australia: Western Australia,,,,needed,"a country or tax preset, by the name the page gives it",juris,"Sets royalty, tax and the country risk premium."
+Fiscal,Royalty,6.06,%,p83,,the country’s terms,a number from 0 to 100,royalty,Total rate. Blank: the preset for the country or state.
+Fiscal,Royalty on,Gross revenue,,,,Gross revenue,Gross revenue or FOB value,royaltyBase,
+Fiscal,What the royalty is made of,WA state and native-title royalties (derived from the study’s A$315M total),,,,not given,"words, up to 200 characters",royaltyName,"In a few words, such as WA 5% on lithium concentrate + native title 1%."
+Fiscal,Income tax,30,%,,,the country’s terms,a number from 0 to 100,tax,"Blank: the preset’s rate, or the country’s company tax rate. Entering a rate also drops a preset’s tax holiday."
+Fiscal,Mining tax on profit,,%,,,the country’s terms,a number from 0 to 100,miningTax,"A tax on mining profit (revenue less costs and tax depreciation), deductible for income tax, as Ontario charges 10%. Blank: the preset’s; 0 for none."
+Fiscal,Private royalty,,%,,,0,a number from 0 to 100,privateRoyalty,"On top of the state royalty, on gross revenue."
+Fiscal,Opening tax losses,,US$M,,,0,a number of 0 or more,openingLosses,"Past losses and spending you can deduct from future taxable profit, such as unused exploration and development pools or a tax credit entered at its value in deductions. In British Columbia they also open the mineral-tax account."
+Fiscal,Capital deducted for tax,,,,,As the ore is mined,As the ore is mined or As soon as profits allow,taxWriteOff,"When capital is taken off taxable profit: the initial and sustaining capex and any opening tax base. As the ore is mined (blank): each year takes the share of the capital left that its ore is of the ore left. As soon as profits allow: no tax on profit until the capital is written off, as where a new mine can deduct its build at once. Either way the same capital is deducted. With one tax rate the faster choice pays the same tax later, so it is worth more. It can be worth less in a tax holiday, when the deductions run on, and where the rate rises with the profit margin (Botswana, Chile, Peru and Quebec), as later years are then taxed at more."
+Free carry and withholding tax,State free carry,0,%,,,the country’s terms,a number from 0 to 100,freeCarry,Share the state holds without paying for it. Blank: the preset for the country or state.
+Free carry and withholding tax,Dividend withholding tax,,%,,,0,a number from 0 to 100,wht,For a foreign owner; depends on tax treaties.
+Capital,Initial capex,439.1,A$M,p81,,"needed, here or in Capex by year",a number of 0 or more,capex,
+Capital,Sustaining capex,24.9,A$/t conc,p83,,the typical value,a number of 0 or more,sustaining,
+Capital,Closure,10,A$M,p83,,the typical value,a number of 0 or more,closure,
+Capital,Receivables,,days,,,0 in the study’s own value; your project takes 30,a number from 0 to 365,wcDays,Days of revenue until buyers pay. Blank: 30. Use 0 for none.
+Capital,Inventory,,days,,,"0 when receivables are 0, else 30",a number from 0 to 365,invDays,"Days of site costs held as stores and product on hand. Blank: 30, or 0 when receivables are 0."
+Capital,Payables,,days,,,"0 when receivables are 0, else 45",a number from 0 to 365,payDays,"Days of site costs until the mine pays its suppliers. Blank: 45, or 0 when receivables are 0."
+Capital,Years to construction,0,yrs,,,1,a whole number from 0 to 30,decisionYears,"Whole years from the valuation date until construction starts. To start within a year, enter capex by year and set the first production in quarters."
+Capital,Build time,18 months,,,,2 years,"1 year, 18 months, 2 years, 30 months, 3 years or 4 years",buildYears,
+Capital,Ramp-up,As in the year-by-year plan,,,,As in the year-by-year plan,"As in the year-by-year plan or Slow: 50%, 75%, then full; or each year’s share of the full rate, such as 50%; 75%",ramp,
+Price and rate,Discount to benchmark,,%,,,0 in the study’s own value; your project takes the typical value,a number from 0 to 100,realisation,"Price received below SC6 for grade, impurities and contract terms."
+Price and rate,Ownership,100,%,,,100,a number from 0 to 100,ownership,
+Company and deal,Currency,A$,,,,US$,"US$, A$, C$ or £ sterling",dealCcy,"For the share price, cash, debt and other assets below."
+Company and deal,Share price,0.955,per share,,,none,a number of 0 or more,sharePrice,"With shares outstanding, gives market cap, price ÷ NAV and value a share."
+Company and deal,Shares outstanding,277.49,M,,,none,a number of 0 or more,sharesM,Fully diluted: add options and convertibles that are in the money.
+Company and deal,Cash,26.2,M,,,0,a number of 0 or more,cashM,"Latest reported, in the currency above."
+Company and deal,Debt,0,M,,,0,a number of 0 or more,debtM,"Borrowings and other claims ahead of shareholders, such as offtake prepayments."
+Company and deal,Head office,,US$M/yr,,,0 in the study’s own value; your project takes the typical value,a number of 0 or more,corporate,"The company’s overhead, from the valuation date until the mine stops. It is valued in the bridge from project NPV to equity value, not in the project NPV, and counts in AISC and in the decision to close a mine that loses cash, since it stops with the mine. Use 0 if an existing company would run the mine."
+About this file,Version of this table,1,,,,,,file.version,Leave it as it is.
+
+Year-by-year plan,"A row for each year from first production. With ore in any year, it replaces the plan tonnes and the ore per year above. A blank cell takes the input above."
+Plan year,"Ore, Mt","Grade, % Li₂O","Recovery, %","Strip ratio, x","Underground share, %","Plant capacity, Mt a year"
+1,1.28,1.16,,,0,
+2,1.8,0.83,,,0,
+3,1.8,0.97,,,0,
+4,1.8,0.97,,,0,
+5,1.8,0.9,,,0,
+6,1.8,0.98,,,0,
+7,1.8,0.98,,,0,
+8,1.8,0.95,,,32,
+9,1.8,0.8,,,91,
+10,1.8,0.71,,,57,
+11,1.8,0.78,,,86,
+12,1.8,0.79,,,85,
+13,1.35,0.66,,,49,
+14,0.92,0.87,,,100,
+15,0.31,0.87,,,100,
+16,,,,,,
+17,,,,,,
+18,,,,,,
+
+The study’s prices,"Only where its price changes from year to year: a price for each year of production, with none missing. After the last one the long-term price applies."
+Production year,"Price, US$/t SC6"
+1,
+2,
+3,
+4,
+5,
+
+Capex by year,"Only for a study whose capital runs over several years: year 1 is the first year of the model, for 100% of the project. It replaces the initial and infrastructure capex, the years to construction and the build time above. Of it committed: the part of that development already under contract."
+Capex year,"Development, A$M","Of it committed, A$M","Expansion, A$M","Sustaining, A$M"
+1,,,,
+2,,,,
+3,,,,
+4,,,,
+5,,,,
+6,,,,
+
+Haulage legs,"The concentrate’s way to port. A blank truck rate takes the typical road rate; rail, conveyor and barge need one."
+Haulage leg,Mode,"Distance, km","Rate, A$/t-km"
+1,Truck,0,
+2,,,
+
+Notes,"How its figures were read, and what it leaves out. The page does not use them."
+Note about,Note
+Company and deal,"Global Lithium (GL1) on 23 Nov 2026, via web search: A$0.955 a share (Yahoo Finance), 277.49M shares (Morningstar), A$26.2M cash and no debt at 30 Jun 2026 (annual report). GL1 is under a A$1.15 cash offer from Titan, and the market price reflects the Manna-Nova plan."
+Year-by-year plan,"Read from the crusher feed chart (Figure 3, p8) by measuring its bars and grade lines: 23.66 Mt at 0.88% Li2O, open pit 0.91% and underground 0.83%, underground 34.7% of feed (the study: 23.7 Mt, 0.91%, 0.83%, 34.6%)."
+Year-by-year plan,"The study gives no recovery or waste by year, so 72.8% and the 14.9 strip apply; the open-pit feed at about 0.54% in Years 9-13 is probably stockpiled low-grade ore, so mining cost there is likely overstated and earlier years’ understated."
+Research extract,"data/studies/S11.json, with the words each figure was taken from."
