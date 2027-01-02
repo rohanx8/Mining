@@ -1,0 +1,128 @@
+﻿"Research notes G09: Yaouré Gold Project, central Côte d’Ivoire (about 40 km from Yamoussoukro)"
+"What the study says, figure by figure, with the page of its PDF. Value: as the study gives it, in its own money; blank where it gives none. The study’s words: what it prints there. Worked out from: how a figure it does not print was reached. Key: the figure’s name in this file. The Mine Valuation Tool does not read these notes: studies/ex-yaoure.csv is the study file made from them."
+
+Section,Item,Value,Unit,Page,The study’s words,Worked out from,Note,Key
+The study,Notes number,G09,,,,,,id
+The study,Project,"Yaouré Gold Project, central Côte d’Ivoire (about 40 km from Yamoussoukro)",,,,,,project
+The study,Company,Perseus Mining Limited (through Amara Mining Côte d’Ivoire),,,,,,company
+The study,Study,"Definitive Feasibility Study, announced on 3 November 2017; figures here are from its NI 43-101 technical report of 18 December 2017",,,,,,study
+The study,Source,https://perseusmining.com/wp-content/uploads/2021/09/20171218_Yaoure_NI43-101.pdf,,,,,,source
+The study,Second source,Announcement of 3 November 2017: https://perseusmining.com/wp-content/uploads/2021/09/Yaoure-Definitive-Feasibility-Study-2017.pdf,,,,,,source_2
+The study,Effective date,2017-12-18 (report); resources and reserves 2017-11-03,,,,,,effective_date
+The study,Currency,USD,,,,,,currency
+The study,Basis,"100% project basis, all equity, no State stake deducted; real US$ of the third quarter of 2017; 5% discount rate; flat US$1,250/oz gold; year -1.5 (the first construction period) not discounted. Pages are those of the PDF.",,,,,,basis
+Resource,"Measured, tonnes",,Mt,25,“Indicated Resources”,,No Measured resource is reported,resource.measured_mt
+Resource,"Indicated, tonnes",43.1,Mt,25,“Total 43.1 1.39 1.93”,,,resource.indicated_mt
+Resource,"Indicated, grade",1.39,g/t Au,25,“Total 43.1 1.39 1.93”,,,resource.indicated_gpt
+Resource,"Indicated, contained metal",1.93,Moz Au,25,“Total 43.1 1.39 1.93”,,,resource.indicated_moz
+Resource,"Inferred, tonnes",46,Mt,25,“Total 46 1.0 1.5”,,,resource.inferred_mt
+Resource,"Inferred, grade",1,g/t Au,25,“Total 46 1.0 1.5”,,,resource.inferred_gpt
+Resource,"Inferred, contained metal",1.5,Moz Au,25,“Total 46 1.0 1.5”,,,resource.inferred_moz
+Resource,Gold price for the Resource,1800,US$/oz,24,"“$US1,800 per ounce. They are reported at a cut-off grade of 0.4 g/t reflecting the average cut-off”",,,resource.resource_gold_price
+Resource,Resource cut-off grade,0.4,g/t Au,24,"“$US1,800 per ounce. They are reported at a cut-off grade of 0.4 g/t reflecting the average cut-off”",,,resource.resource_cutoff_gpt
+Reserve,"Proven, tonnes",,Mt,26,“Total - - - 26.8 1.76 1.52 26.8 1.76 1.52”,,No Proved reserve is reported,reserve.proven_mt
+Reserve,"Probable, tonnes",26.8,Mt,26,“Total - - - 26.8 1.76 1.52 26.8 1.76 1.52”,,,reserve.probable_mt
+Reserve,"Probable, grade",1.76,g/t Au,26,“Total - - - 26.8 1.76 1.52 26.8 1.76 1.52”,,,reserve.probable_gpt
+Reserve,"Probable, contained metal",1.52,Moz Au,26,“Total - - - 26.8 1.76 1.52 26.8 1.76 1.52”,,,reserve.probable_moz
+Reserve,Gold price for the Reserve,1200,US$/oz,26,"“3. Gold price: 1,200 USD/troy ounce”",,,reserve.reserve_gold_price
+Mine plan,Ore processed,26.761,Mt,274,"“Ore processed '000 oz 26,761 26,761 26,761”",,The table labels this row “'000 oz”; the figures are thousands of tonnes,plan.ore_processed_mt
+Mine plan,Grade processed,1.76,g/t Au,274,“Head Grade g/t gold 1.76 1.76 1.76”,,,plan.grade_processed_gpt
+Mine plan,Recovered gold,1367.297,koz Au,274,"“Gold Produced Au Oz 1,367,297 1,367,297 1,367,297”",,,plan.recovered_koz
+Mine plan,Waste,133.7,Mt,273,“Waste Mined M - - 29.08 23.84 24.33 25.49 22.01 8.93 - - - 133.7”,,,plan.waste_mt
+Mine plan,Strip ratio,5.28,waste:ore (t/t),273,“Strip ratio t:t - - 10.56 5.45 5.56 7.61 3.31 2.33 - - - 5.28”,,"Of the ore mined from the pits, 25.3 Mt. Over the 26.8 Mt milled, which includes old heaps, it is 5.0",plan.strip_ratio
+Mine plan,"Strip ratio, as used",5,waste:ore milled (t/t),273,“Waste Mined M - - 29.08 23.84 24.33 25.49 22.01 8.93 - - - 133.7”,133.7 Mt of waste / 26.76 Mt of ore milled,,plan.strip_used
+Mine plan,Inferred share of the mine plan,0,%,26,“Total - - - 26.8 1.76 1.52 26.8 1.76 1.52”,the plan’s 26.8 Mt at 1.76 g/t is the Probable reserve,The plan is the Probable reserve,plan.inferred_share_pct
+Mine plan,Mining method,"open pit by contractor, excavators and trucks",,26,“The selected mining method is conventional open pit mining utilising hydraulic excavators and”,,,plan.mining_method
+Mine plan,Mine life,8.4,years,274,“Yaouré Gold Project is 2.67 years. The mine life is estimated at 8.4 years.”,,The announcement says 8.5 years,plan.mine_life_years
+Plant,Throughput,3.3,Mt/yr,26,“mine to deliver ore feed to support the target processing rate of 3.3 Mt/year. The operation is planned”,,The design criteria give a plant capacity of 3.0 Mt/yr (p28); the yearly plan mills 3.32 Mt in its full years (p273),plant.throughput_mtpa
+Plant,"Recovery, life of mine",90.1,%,274,“Weighted Average Recovery % 90.1 90.1 90.1”,,,plant.recovery_lom_pct
+Plant,Grind size,75,µm P80,28,“Milling grind size μm 75 Testwork”,,,plant.grind_um
+Plant,Leach tanks,1 leach and 6 CIL tanks,,28,“Number of CIL tanks 6 Lycopodium”,,,plant.leach_tanks
+Plant,Testwork,laboratory tests; no pilot plant,,269,“ Cyanide and lime consumption and gold recovery based on laboratory testwork results;”,,,plant.testwork
+Plant,Power,grid: new 6 km 225 kV line from the Kossou substation,,28,“Power for the site will be provided via a proposed new 6 km 225 kV overhead power line from the”,,,plant.power
+Plant,Average power demand,13.77,MW,28,“Site total 25.83 28.88 17.77 18.47 13.77 126”,,,plant.average_demand_mw
+Operating costs,Base date,"3Q17, US$, +/-15%",,270,"“The estimates are considered to have an accuracy of ±15%, are presented in US dollars (US$) and”",,,opex.base_date
+Operating costs,"Mining, life of mine",527.095,US$M,269,“Total 527.095 19.70 3.21”,,,opex.mining_lom_musd
+Operating costs,Mining per tonne of ore,19.7,US$/t ore,269,“Total 527.095 19.70 3.21”,,,opex.mining_per_t_ore
+Operating costs,Mining per tonne moved,3.21,US$/t mined,269,“Total 527.095 19.70 3.21”,,The yearly table gives US$3.31 (p273),opex.mining_per_t_moved
+Operating costs,"Mining per tonne moved, as used",3.28,US$/t moved,269,“Total 527.095 19.70 3.21”,527.095 / (26.76 Mt milled + 133.7 Mt of waste),,opex.mining_per_t_moved_used
+Operating costs,"Processing, life of mine",320.326,US$M,270,“Total Processing 320.326 11.97”,,,opex.processing_lom_musd
+Operating costs,Processing per tonne,11.97,US$/t ore,270,“Total Processing 320.326 11.97”,,,opex.processing_per_t
+Operating costs,Power per tonne,4.55,US$/t ore,270,“Power 121.725 4.55”,,,opex.power_per_t
+Operating costs,"G&A, life of mine",92.27,US$M,274,"“Administration Costs $’000 91,928 92,270 92,612”",,"At US$1,250/oz. The cost table gives US$91.928M (p270)",opex.ga_lom_musd
+Operating costs,G&A per tonne,3.45,US$/t ore,273,“G&A cost US$/t milled - - 3.60 3.49 3.45 3.41 3.53 3.57 3.23 3.23 3.69 3.45”,,US$3.44 in the cost table (p270),opex.ga_per_t
+Operating costs,Detox running cost per tonne,1.5,US$/t ore,270,“site estimated additional operating costs of $1.50 per tonne of ore.”,,Left out of the report’s operating costs,opex.detox_running_cost_per_t
+Sales,Payability,99.95,%,272,“99.95% of the gold contained in the bullion will be returned to Perseus for sale on the open”,,,sales.payability_pct
+Sales,Refining and transport per ounce,2.24,US$/oz,272,"“ Bullion transport, insurance and refining costs were assumed to be $2.24/oz.”",,,sales.refining_transport_per_oz
+Sales,"Refining and transport, life of mine",3.063,US$M,270,"“The LOM bullion transport and refining costs are $3.063 million dollars, or $0.11/t. The costs are”",,,sales.refining_transport_lom_musd
+Fiscal,Royalty,3.5,%,272,"“3.5% US$1,000 – US$1,300”",,"The State’s scale: 3% up to US$1,000/oz, 3.5% to US$1,300, 4% to US$1,600, 5% to US$2,000 and 6% above",fiscal.royalty_pct
+Fiscal,Royalty base,gross revenue less transport and refining,,272,“The royalty is based on gross revenue from gold sales after deduction of transportation and”,,,fiscal.royalty_base
+Fiscal,"Royalties, life of mine",59.682,US$M,274,"“Royalties paid (Govt) $’000 57,291 59,682 70,941”",,Page 271 gives US$57.426M,fiscal.royalties_lom_musd
+Fiscal,Community fund,0.5,% of revenue,43,“based royalties as set out in Table 4-7 and a further 0.5 per cent of revenue is required to be paid into”,,Not in the report’s cash flow,fiscal.community_fund_pct
+Fiscal,Income tax rate,25,%,272,“that period the corporate tax rate is 25%. Income tax losses may be carried forward for a”,,,fiscal.income_tax_pct
+Fiscal,Tax holiday,five years from first production,,272,“ Income Tax: There is a five-year tax holiday on revenue from the date of first production. After”,,,fiscal.tax_holiday
+Fiscal,Loss carry-forward,5,years,272,“Income tax losses may be carried forward for a maximum of five years.”,stated in words,,fiscal.loss_carry_forward_years
+Fiscal,"Tax, life of mine",27.284,US$M,274,"“Tax paid $’000 23,815 27,284 30,284”",,,fiscal.tax_lom_musd
+Fiscal,State free carried interest,10,%,43,"“At the time of grant, the Government of Côte d’Ivoire takes a 10 per cent non-contributing interest in a”",,Not deducted from the report’s values,fiscal.state_free_carried_interest_pct
+Capital,Initial capex,262.725,US$M,268,"“Project total 262,725”",,,capital.initial_capex_musd
+Capital,Initial capex before the detox plant,258.725,US$M,268,"“Estimated total 258,725”",,,capital.before_detox_plant_musd
+Capital,Contingency,23.865,US$M,268,"“Contingency 23,865”",,,capital.contingency_musd
+Capital,Treatment plant,65.67,US$M,268,"“Treatment plant costs 65,670”",,,capital.treatment_plant_musd
+Capital,Infrastructure,49.163,US$M,268,"“Infrastructure 49,163”",,,capital.infrastructure_musd
+Capital,Mining,17.88,US$M,268,"“Mining 17,880”",,,capital.mining_musd
+Capital,Owner’s costs,45.881,US$M,268,"“Owner’s project costs 45,881”",,,capital.owners_costs_musd
+Capital,Detox plant,4,US$M,268,"“Detoxification plant 4,000”",,,capital.detox_plant_musd
+Capital,Accuracy,±15%,,268,"“Table 21-1 Capital Estimate Summary (US$, 3Q17, ±15%)”",,,capital.accuracy
+Capital,"Sustaining capex, life of mine",34.675,US$M,274,"“Sustaining Capital $’000 34,675 34,675 34,675”",,Includes closure and rehabilitation (p272),capital.sustaining_capex_lom_musd
+Capital,Sustaining capex per ounce,25.4,US$/oz,274,"“Sustaining Capital $’000 34,675 34,675 34,675”","34.675 / 1,367.3 koz",,capital.sustaining_per_oz
+Capital,Closure,,US$M,272,“ Closure/Rehabilitation Costs: Both closure and rehabilitation costs have been included in the”,,Not given on its own: it is inside sustaining capital,capital.closure_musd
+Capital,Working capital,,,268,“Owner’s operation costs (working capital) Excl.”,,Left out of the estimate; no days are given,capital.working_capital
+Schedule,Construction period,1.5,years,272,“Construction capital is expended in 1.5 years with operations commencing thereafter.”,,,schedule.construction_years
+Schedule,Exploitation permit,application of August 2015 superseded; an updated one planned for early 2018,,43,“Perseus proposes to lodge an updated application for an exploitation permit in early 2018 to cover the”,,,schedule.exploitation_permit
+Schedule,Environmental assessment,submitted 28 July 2015; needs updating,,43,“was submitted on 28 July 2015. That assessment requires updating to incorporate the mine”,,,schedule.environmental_assessment
+Economics,Gold price,1250,US$/oz,273,"“US$1,250/oz gold price. The results, on a 100 per cent equity basis, are shown in Table 22-2.”",,,economics.gold_price
+Economics,Discount rate,5,%,274,"“NPV 5% $’000 209,793 259,158 301,849”",,,economics.discount_rate_pct
+Economics,"NPV at 5%, post-tax",259.158,US$M,274,"“NPV 5% $’000 209,793 259,158 301,849”",,,economics.npv5_post_tax_musd
+Economics,"NPV at 10%, post-tax",170.299,US$M,274,"“NPV 10% $’000 130,341 170,299 204,855”",,,economics.npv10_post_tax_musd
+Economics,"IRR, post-tax",26.9,%,274,“IRR % 23.3 26.9 29.9”,,,economics.irr_post_tax_pct
+Economics,"NPV at 5%, gold at US$1,200/oz",209.793,US$M,274,"“NPV 5% $’000 209,793 259,158 301,849”",,,economics.npv5_at_1200_musd
+Economics,"NPV at 5%, gold at US$1,300/oz",301.849,US$M,274,"“NPV 5% $’000 209,793 259,158 301,849”",,,economics.npv5_at_1300_musd
+Economics,Payback,32,months,274,“Payback period months 35 32 30”,,,economics.payback_months
+Economics,"Free cash flow, pre-tax",408.431,US$M,274,"“Free cash $’000 342,833 408,431 465,160”",,,economics.free_cash_pre_tax_musd
+Economics,Cash cost per ounce,690,US$/oz,274,“LOM Cash Operating Cost (C1) $/oz 690 690 690”,,,economics.cash_cost_per_oz
+Economics,All-in site cost per ounce,759,US$/oz,274,“All In Site Cost $/oz 757 759 767”,,,economics.all_in_site_cost_per_oz
+Year by year,Table,"Table 22-2, annual cash flow forecast and production schedule, 100% equity basis",,,,,,cashflow.table
+Year by year,Pages,273,,,,,,cashflow.pages
+Year by year,Check: sum of the years,381,US$M,,,,,cashflow.check.sum_of_years
+Year by year,"Check: NPV at 5%, first period not discounted",258,US$M,,,,,cashflow.check.npv5_first_period_undiscounted
+Year by year,"Check: NPV at 5%, every period discounted",245.7,US$M,,,,,cashflow.check.npv5_every_period_discounted
+Year by year,"Check: NPV at 5%, published",259.158,US$M,,,,,cashflow.check.published
+Year by year,Check: note,"The printed cash flows come within 0.5% of the published NPV when the first construction period is not discounted, and 5% under it when every period is.",,,,,,cashflow.check.note
+
+Year by year,"Project years; -1.5 and -1 are the construction periods. A dash in the table is 0 here, or null for a rate or a grade."
+Item,Unit,Page,Year −1.5,Year −1,Year 1,Year 2,Year 3,Year 4,Year 5,Year 6,Year 7,Year 8,Year 9,Life of mine,The study’s words,Key
+Ore mined,Mt,273,0,0,2.75,4.38,4.37,3.35,6.64,3.83,0,0,0,25.3,“Ore mined Mt - - 2.75 4.38 4.37 3.35 6.64 3.83 - - - 25.3”,cashflow.rows.ore_mined_mt
+Waste mined,Mt,273,0,0,29.08,23.84,24.33,25.49,22.01,8.93,0,0,0,133.7,“Waste Mined M - - 29.08 23.84 24.33 25.49 22.01 8.93 - - - 133.7”,cashflow.rows.waste_mined_mt
+Strip ratio,t/t of ore mined,273,,,10.56,5.45,5.56,7.61,3.31,2.33,,,,5.28,“Strip ratio t:t - - 10.56 5.45 5.56 7.61 3.31 2.33 - - - 5.28”,cashflow.rows.strip_ratio
+Mining cost per tonne,US$/t mined,273,,,2.65,3.13,3.3,3.3,3.81,3.86,,,,3.31,“Mining cost US$/t mined - - 2.65 3.13 3.30 3.30 3.81 3.86 - - - 3.31”,cashflow.rows.mining_cost_per_t
+Head grade,g/t Au,273,,,1.73,2.5,2.29,2.1,2.71,1.58,0.71,0.71,0.71,1.76,“Head grade g/t - - 1.73 2.50 2.29 2.10 2.71 1.58 0.71 0.71 0.71 1.76”,cashflow.rows.head_grade_gpt
+Ore milled,Mt,273,0,0,3.06,3.32,3.32,3.32,3.32,3.07,3.12,3.12,1.13,26.8,“Ore milled Mt - - 3.06 3.32 3.32 3.32 3.32 3.07 3.12 3.12 1.13 26.8”,cashflow.rows.ore_milled_mt
+Processing per tonne,US$/t milled,273,,,10.66,11.95,11.89,11.74,11.99,12.61,12.36,12.31,12.66,11.97,“Processing cost US$/t milled - - 10.66 11.95 11.89 11.74 11.99 12.61 12.36 12.31 12.66 11.97”,cashflow.rows.processing_per_t
+G&A per tonne,US$/t milled,273,,,3.6,3.49,3.45,3.41,3.53,3.57,3.23,3.23,3.69,3.45,“G&A cost US$/t milled - - 3.60 3.49 3.45 3.41 3.53 3.57 3.23 3.23 3.69 3.45”,cashflow.rows.ga_per_t
+Recovery,%,273,0,0,88.3,90.5,90.4,90.4,90.5,90.1,89.4,89.4,89.4,90.1,“Recovery % 0.0% 0.0% 88.3% 90.5% 90.4% 90.4% 90.5% 90.1% 89.4% 89.4% 89.4% 90.1%”,cashflow.rows.recovery_pct
+Gold,koz,273,0,0,150,241,220,202,262,140,64,64,23,1367,"“Gold produced koz - - 150 241 220 202 262 140 64 64 23 1,367”",cashflow.rows.gold_koz
+Royalties per ounce,US$/oz,273,,,44,44,44,44,44,44,44,44,44,44,“Royalties US$/oz - - 44 44 44 44 44 44 44 44 44 44”,cashflow.rows.royalties_per_oz
+Sustaining capex per ounce,US$/oz,273,,,11,19,29,21,16,31,83,14,125,25,“Sustaining Capital US$/oz - - 11 19 29 21 16 31 83 14 125 25”,cashflow.rows.sustaining_per_oz
+"Cash flow, after tax",US$M,273,-87.6,-175.2,50.7,146.5,113.2,94.1,150.2,49,15.3,19.5,5.3,381.1,“Cashflow after tax US$M - 87.6 - 175.2 50.7 146.5 113.2 94.1 150.2 49.0 15.3 19.5 5.3 381.1”,cashflow.rows.cashflow_after_tax_musd
+
+Flags,"Where the report does not agree with itself, and what it leaves out."
+No.,Flag
+1,The strip ratio is 5.28 in Table 22-2 (p273) and 5.1 in the announcement.
+2,Mining costs US$3.21 a tonne in Table 21-2 (p269) and US$3.31 in Table 22-2 (p273).
+3,Royalties are US$57.426M on p271 and US$59.682M in Table 22-3 (p274).
+4,"G&A is US$91.928M (US$3.44/t) in Table 21-3 (p270), and US$92.270M at US$1,250/oz (p274), US$3.45/t in Table 22-2 (p273)."
+5,Table 22-3 (p274) labels the ore processed “'000 oz”; the figures are thousands of tonnes.
+6,"The mine life is 8.4 years in the report (p272, p274) and 8.5 in the announcement."
+7,The 0.5% of revenue for a community development fund (p43) is not in the cash flow.
+8,"The plant capacity is 3.0 Mt/yr in the design criteria (p28), 3.3 Mt/yr in the mining summary (p26), and 3.32 Mt is milled in full years (p273)."
+9,The text below Table 22-3 (p274) quotes the NPV at a 10% discount rate (US$170.3M); the announcement leads with 5% (US$259.2M).

@@ -1,0 +1,215 @@
+﻿"Research notes S05b: Shaakichiuwaanaan Project, CV5 Spodumene Pegmatite (lithium-only Feasibility Study)"
+"What the study says, figure by figure, with the page of its PDF. Value: as the study gives it, in its own money; blank where it gives none. Key: the figure’s name in this file. The Mine Valuation Tool does not read these notes."
+
+Section,Item,Value,Unit,Page,Note,Key
+The study,Notes number,S05b,,,,id
+The study,Project,"Shaakichiuwaanaan Project, CV5 Spodumene Pegmatite (lithium-only Feasibility Study)",,,,project
+The study,Company,"PMET Resources Inc. (TSX: PMET, ASX: PMT, OTCQX: PMETF, FSE: R9GA). Same tickers as Patriot Battery Metals Inc. in the 2024 PEA (S05); the document does not describe the rename.",,,,company
+The study,Country,Canada,,,,country
+The study,Location,"Eeyou Istchee James Bay region, Québec. ~220 km east of Radisson and 240 km north-northeast of Nemaska; CV5 lies ~13 km south of KM-270 of the all-season Trans-Taiga Road (13.5 km on p.41), 14 km south of the powerline and ~50 km southwest of the LG-4 hydroelectric complex. Category III land under the JBNQA (Cree Nation of Chisasibi and Cree Nation of Mistissini) (pp.14-15, 41).",,,,location
+The study,Stage,"Feasibility Study (lithium-only, CV5 Pegmatite). Declares the maiden Probable Mineral Reserve and defines the scope (up to 5.1 Mtpa) for the ESIA filings (pp.1, 3-4, 55).",,,,stage
+The study,Study date,"2025-10-20 (released 20 Oct 2025 in Montreal and 21 Oct 2025 in Sydney, p.1). Mineral Reserve effective 11 Sep 2025 (p.14); MRE effective 20 Jun 2025 (p.11).",,,,study_date
+The study,Currency,CA$ (the document's '$' and 'CA$' mean Canadian dollars; US$ figures are converted at 1.34 CA$/US$) (p.4),,,,currency
+The study,Exchange rate assumption,1.34,CA$/US$,4,"Held constant over the LOM ('1.34 CA$/US$', p.4; 'CAD 1.34/USD', pp.64-65). About 0.746 US$/CA$ (derived), against 0.76 US$/CA$ (about 1.316 CA$/US$) in the PEA. Mineral Reserve cut-offs used 1.32 CAD/USD (pp.14, 55-56); MRE constraints used 0.70 USD/CAD (p.11). Exchange rate is the second-largest sensitivity: -/+20% gives a post-tax NPV8 of CA$393M to CA$2,689M (Fig 1, p.10).",fx_assumption
+The study,Real or nominal,"Real: 'The economic analysis is carried out in real terms (i.e., without inflation factors) in 2025 Canadian dollars' (p.65). Operating costs are 'adjusted for inflation' to the estimate base (p.8).",,,,real_or_nominal
+The study,Pages scanned,"All 67 pages read. Body pp.1-34: highlights, Tables 1-6, operations, logistics, approvals, tax incentives and QP statements. JORC Table 1 pp.35-67: Section 1 sampling skimmed; Section 2 tenure and royalties pp.41-42; Section 3 MRE pp.46-54; Section 4 reserves and modifying factors pp.54-67. Key tables: Table 1 economics and Table 2 production (p.6), Table 3 capex (p.7), Table 4 cash costs (p.8), Table 5 MRE (p.11), Table 6 reserve (p.14), cut-off parameters (pp.55-56), cost assumptions (pp.63-64), economic basis (p.65). Checked visually on the PDF: Table 3 (p.7), Fig 1 sensitivity (p.10) and Figs 4-6 schedules (pp.16-17).",,,,pages_scanned
+Ownership,"PMET Resources Inc., through its wholly owned subsidiary Lithium Innova Inc. (registered holder of all 463 CDC claims): share",100,%,41,'The Company holds 100% interest in the Property subject to various royalty obligations' (pp.41-42); 'wholly owned' (p.3) and '100%-owned' (p.28). Volkswagen's financing subsidiary invested ~C$69M at a 65% premium to PMET's share price (an investment in the company; the property stays 100% owned) and has a right to negotiate to be a cornerstone investor at FID in return for additional offtake (p.10).,ownership.1.share
+Deposit,"Resource, Consolidated MRE, CV5 + CV13 (effective 20 Jun 2025), Indicated: tonnes",108,Mt,11,"Also 0.11% Cs2O, 166 ppm Ta2O5, 66 ppm Ga; 3.75 Mt contained LCE (Table 5). Cut-offs: 0.40% Li2O open pit (CV5 and CV13), 0.60% underground CV5, 0.70% underground CV13; constraint price US$1,500/t SC6 FOB Bécancour at 0.70 USD/CAD. No Measured. Inclusive of reserves (pp.11-12).",deposit.resource.1.tonnes_Mt
+Deposit,"Resource, Consolidated MRE, CV5 + CV13 (effective 20 Jun 2025), Indicated: grade",1.4,% Li2O,11,,deposit.resource.1.grade_Li2O_pct
+Deposit,"Resource, Consolidated MRE, CV5 + CV13 (effective 20 Jun 2025), Inferred: tonnes",33.4,Mt,11,"Also 0.21% Cs2O, 155 ppm Ta2O5, 65 ppm Ga; 1.09 Mt contained LCE (Table 5).",deposit.resource.2.tonnes_Mt
+Deposit,"Resource, Consolidated MRE, CV5 + CV13 (effective 20 Jun 2025), Inferred: grade",1.33,% Li2O,11,,deposit.resource.2.grade_Li2O_pct
+Deposit,"Resource, CV5 component only (basis of the FS), Indicated: tonnes",101.8,Mt,12,'The FS ... has been completed for lithium only on the CV5 Pegmatite's Mineral Resource component' (p.12).,deposit.resource.3.tonnes_Mt
+Deposit,"Resource, CV5 component only (basis of the FS), Indicated: grade",1.38,% Li2O,12,,deposit.resource.3.grade_Li2O_pct
+Deposit,"Resource, CV5 component only (basis of the FS), Inferred: tonnes",13.9,Mt,12,Not used in the reserve or mine plan.,deposit.resource.4.tonnes_Mt
+Deposit,"Resource, CV5 component only (basis of the FS), Inferred: grade",1.21,% Li2O,12,,deposit.resource.4.grade_Li2O_pct
+Deposit,"Reserve, CV5 open pit, Probable: tonnes",49.2,Mt,14,"0.55 Mt contained Li2O and 1.36 Mt LCE (1,364.7 kt, p.54). Cut-off 0.40% Li2O; marginal material above 0.37% Li2O included. No Proven.",deposit.reserve.1.tonnes_Mt
+Deposit,"Reserve, CV5 open pit, Probable: grade",1.12,% Li2O,14,,deposit.reserve.1.grade_Li2O_pct
+Deposit,"Reserve, CV5 underground, Probable: tonnes",35.1,Mt,14,0.51 Mt contained Li2O and 1.26 Mt LCE. Stoping cut-off 0.70% Li2O; development tonnes above 0.37% included.,deposit.reserve.2.tonnes_Mt
+Deposit,"Reserve, CV5 underground, Probable: grade",1.45,% Li2O,14,,deposit.reserve.2.grade_Li2O_pct
+Deposit,"Reserve, CV5 total (maiden reserve), Probable: tonnes",84.3,Mt,14,"1.06 Mt contained Li2O and 2.62 Mt LCE. Effective 11 Sep 2025. Based on Indicated resources only; estimated at US$1,303/t SC5.5 and 1.32 CAD/USD (Table 6 notes).",deposit.reserve.3.tonnes_Mt
+Deposit,"Reserve, CV5 total (maiden reserve), Probable: grade",1.26,% Li2O,14,,deposit.reserve.3.grade_Li2O_pct
+Deposit,Inferred share of the mine plan,0,% of LOM plant feed,13,"Reserves and the mine plan use Indicated material only: 'Any Inferred Resources that fall within the mine design envelope have been treated as waste and assigned a grade of 0% Li2O' (p.13; also pp.14, 57-58, 66). Down from 25% in the 2024 PEA.",deposit.inferred_share_of_mine_plan
+Deposit,Mining method,"Hybrid, open pit first. Phase 1 is a conventional open pit: a two-stage single pit mined as six sub-pits with diesel 15 m3 hydraulic shovels and 140 t trucks, owner-operated except for contractor overburden removal and explosives. Pre-production mining takes ~24 months (10.5 Mt waste and 1.5 Mt ore); peak 23.0 Mtpa total material; 49.2 Mt of ore at 1.12% Li2O (p.17). Phase 2 is underground long-hole open stoping (transverse and longitudinal) with cemented paste backfill from a single decline near the ROM pad: 5,475 t/d of ore on average (5,200 t/d stopes plus 275 t/d development), 96.7 km lateral and 1.4 km vertical development, 18 t BEV loaders and 55 t BEV trucks, 35.1 Mt at 1.45% Li2O; UG life 21 years including construction, 16 at full production; development in years 1-2 by contractor (pp.8, 18). Lake 001 needs partial dewatering for the pit (p.15); crown-pillar stopes are not converted to reserves (p.13).",,,,deposit.mining_method
+Deposit,Strip ratio,3.4,"t waste : t ore (open pit, LOM)",6,"Table 2: 167.5 Mt waste including pre-strip against 49.2 Mt ore, 216.7 Mt total open-pit material (pp.6, 17). The reserve notes give 3.40 (p.14). PEA: 3.7.",deposit.strip_ratio
+Deposit,Ore type notes,"CV5 is a Li-Cs-Ta (LCT) pegmatite in the Guyer Greenstone Belt intruding amphibolite, metasediment and minor ultramafic rocks. Spodumene is the lithium mineral (decimetre- to metre-scale crystals), with no significant petalite, lepidolite or lithium phosphates; tantalite and pollucite are also present (pp.12, 43). The principal dyke is traced at least 4.6 km, ranges from <10 m to >125 m true width, is thickest above ~225 m depth and dips ~80° north; mineralization is modelled to 650 m depth (pp.12, 15). The high-grade Nova Zone is traced at least 1.1 km, with 2-25 m intersections above 5% Li2O inside a wider zone above 2% (p.12). A significant part of the orebody lies under Lake 001 (p.15). This FS credits lithium only. Bench tests made tantalite concentrates of 8.7% Ta2O5 at 45% and 6.6% at 49% global recovery from DMS tailings (p.45). The CV13 Rigel and Vega caesium zones hold 0.69 Mt at 4.40% Cs2O Indicated and 1.70 Mt at 2.40% Cs2O Inferred, outside this FS (p.28).",,,,deposit.ore_type_notes
+Mining,Ore mined,4.4,Mtpa (average process plant feed),6,"No annual ore-mining rate is tabulated; all reserve tonnes are mined and processed. Nominal plant feed is 5.1 Mtpa (Table 2). Underground averages 5,475 t/d of ore, about 2.0 Mtpa (derived) (p.18); open-pit peak total movement is 23.0 Mtpa (p.17). Fig 5 (p.16, read from the chart) shows about 4.9-5.1 Mt a year of feed from FY2033 to FY2046.",mining.ore_mined_Mtpa
+Mining,Total ore mined,84.3,Mt (diluted and recovered; Probable reserve),6,"Open pit 49.2 Mt at 1.12% plus underground 35.1 Mt at 1.45% (Table 2; Table 6, p.14). Total material mined: open pit 216.7 Mt, underground 40.3 Mt (including 5.2 Mt waste). Site storage: 155 Mt waste rock, 12 Mt overburden, 54 Mt tailings (p.19).",mining.total_ore_mined_Mt
+Mining,Life of mine,19,years,6,"Table 2; 'spanning ~20 years' (p.1). Processing runs FY2030 to FY2049, years ending 30 June (Figs 5-6, pp.16-17). Open pit 19 years including pre-production (p.17); underground 21 years including construction (p.18). PEA: 24 years.",mining.life_of_mine_years
+Mining,Dilution,2,% (open pit),14,"Open pit 2.0%, based on the smallest mining unit (p.14 note 7; p.57). Underground average external dilution 12.7%: 3.9% backfill plus 8.8% ELOS (p.14 note 8). No dilution on ore development (p.58).",mining.dilution_pct
+Mining,Mining recovery,97,% (open pit),14,Open pit 97%; underground stopes 90%; development 100% (p.14 notes 7 and 9; pp.57-58). Minimum underground mining width 5 m.,mining.mining_recovery_pct
+Mining,Mining cost,320.1,CA$/t concentrate (SC5.5),8,"LOM average, US$238.9/t (Table 4); CA$50.33/t processed (p.64). Cut-off inputs: open-pit ore and waste CA$6.81/t mined, overburden CA$5.00/t (p.55); underground mineralized material CA$68.66/t mined, all-in underground CA$103.87/t mined (p.56). Owner-operated except open-pit overburden and years 1-2 of underground development (p.8). PEA: CA$305/t.",mining.mining_cost
+Processing,Route,"DMS only, with no flotation or chemical reagents (p.1). ROM stockpiling, three-stage crushing, dense media separation, magnetic separation, dewatering, thickening, filtration, concentrate load-out and tailings handling, in two identical parallel trains (each 50% of capacity) housed in primary-crushing, secondary/tertiary-crushing and main process buildings; crushed ore stored under domes (pp.20-21). Phase 1 capex covers the first 2.5 Mtpa train plus early works on the second 2.5 Mtpa train (Table 3 note 600, p.7). Tailings are dry-stacked in stockpiles or used as paste backfill (pp.19, 61). Recovery curve: 75% x (1 - e^(-2 x Li2O feed %)) (p.21); the reserve and cut-off version uses -1.995 (pp.14, 59).",,,,processing.route
+Processing,Throughput,4.4,Mtpa (average plant feed),6,"Nominal 5.1 Mtpa (Table 2; 'up to 5.1 Mtpa', p.2), from two trains described as 2.5 Mtpa each (p.7 note 600). The cut-off calculation used 3.0 Mt/yr (p.55). PEA: 4.5 Mtpa average, 5.0 Mtpa design.",processing.throughput_Mtpa
+Processing,Head grade,1.26,% Li2O (LOM average feed),6,"Open pit 1.12%, underground 1.45% (p.14). PEA: 1.31%.",processing.head_grade_Li2O_pct
+Processing,Recovery,68.9,% Li2O (LOM average),6,Table 2; 'average Plant Recovery is at 68.9%' (p.59). Grade-dependent curve (p.21). Fig 6 (p.17) shows ~67-70% by year. PEA: 69.5%.,processing.recovery_pct
+Processing,Concentrate grade,5.5,% Li2O (SC5.5),6,Target 5.5% Li2O and <2.0% Fe2O3 (p.59).,processing.concentrate_grade_Li2O_pct
+Processing,Concentrate a year,801.6,ktpa SC5.5 (nominal),6,"Nominal 801.6 ktpa; LOM average 693.8 ktpa; LOM total 13.3 Mt (Table 2). Phase 1 (open pit) gives ~400 ktpa and Phase 2 (underground) adds ~400 ktpa (pp.6-7). Fig 6 (p.17, read from the chart): ~75 kt FY2030, ~365 kt FY2031, ~425 kt FY2032, ~725 kt FY2033, about 800 kt FY2034-FY2047 (dips in FY2040 and FY2042), ~315 kt FY2048, ~210 kt FY2049. Daily output at nominal capacity is 2,191 t (p.23).",processing.concentrate_output_ktpa
+Processing,By-products,"None in the base case (lithium-only). A tantalum 'bolt-on' recovery circuit, caesium (pollucite) at CV13 and CV5, and flotation of DMS middlings and undersize are listed only as opportunities (pp.4, 24-25).",,,,processing.by_products
+Processing,Processing cost,91.2,CA$/t concentrate,8,"US$68.0/t (Table 4); CA$14.33/t processed (p.64). Cut-off inputs: processing CA$14.91/t milled, tailings CA$1.91/t, power and energy CA$1.41/t (p.55). PEA: CA$99/t.",processing.processing_cost
+Site overheads,Site G&A,100.7,CA$/t concentrate,8,"Site administration, US$75.1/t (Table 4); CA$15.83/t processed (p.64). Cut-off input CA$17.47/t milled (p.55). PEA: CA$106/t.",overheads.site_GA
+Site overheads,Power source,"Hydro-Québec grid (hydroelectric). Supply from the 315 kV system at the Tilly substation near LG-4, through a new off-site 315/120 kV, 50 MVA substation ~2 km from the 735/315 kV Tilly substation and a new 54 km, 120 kV overhead line to site, routed along existing roads where feasible (pp.22-23). Access to power is subject to the Hydro-Québec and Québec Government application process (p.23). The PEA had a 69 kV line of ~55 km.",,,,overheads.power_source
+Site overheads,Power cost,1.41,CA$/t ore milled (cut-off input labelled 'Power and Energy'),55,No tariff (CA$/kWh) or MW demand is given. The 1.41 CA$/t figure appears in both the open-pit and underground cut-off tables (pp.55-56). The document says Québec electricity costs are 49% below the G7 average (p.61).,overheads.power_cost
+Site overheads,"Workforce, camp and FIFO","Remote camp-based operation with a permanent workers' camp for construction and operations (pp.22, 59); the cost estimate assumes personnel travel by chartered flights (pp.63-64). Roster: 7 days a week, 12 h a day, two shifts; labour at ACQ heavy-industry rates for remote or camp work, with the first 50 h a week at regular time and the remaining 34 h at double time (p.63). The existing exploration camp holds 88 people, with expansion to 150 planned (p.62). Headcount is not stated.",,,,overheads.workforce_camp_fifo
+Logistics,Product route,"Contracted road haulage ~844 km from the mine to the Matagami Transshipment Center: 290 km on the east-west Trans-Taiga Road and 554 km on the north-south Billy Diamond Highway. Trucks carry 75 t (four-axle tractor plus five-axle bi-train trailer, covered, side-discharge) and need special annual permits; about 30 trips a day from 2032 to 2048 (including a 5% margin), 24/7 year-round; fleet of 80 trucks (25% buffer); special conditions apply during the spring thaw. From Matagami, CN rail carries the concentrate 1,075 km to the maritime terminal at Grande-Anse (La Baie, Saguenay), Québec, for vessel loading: 93 t gondolas (52 ft, 31.4 t each including covers, maximum payload 98,430 kg); stated rail-corridor capacity 130 t; about 8,602 railcars a year (~172 a week over 50 weeks); 18-day round trip; 620 leased railcars (p.23).",,,,logistics.product_route
+Logistics,Mode,"Road (contracted bi-train trucks) to Matagami, then rail (CN) to the Grande-Anse port",,,,logistics.mode
+Logistics,Distance,844,"km by road, mine to Matagami Transshipment Center",23,"290 km Trans-Taiga Road plus 554 km Billy Diamond Highway. Rail from Matagami to Grande-Anse is 1,075 km (p.23), so about 1,919 km in all (derived). PEA: ~834 km by road; rail distance not given.",logistics.distance_km
+Logistics,Haulage cost,217.2,"CA$/t concentrate (dry), truck plus rail, mine to Grande-Anse",8,"US$162.1/t, LOM average, 'inclusive of trucking to Matagami and train to Grande-Anse port' (p.8); CA$217.19/t dry (p.64). No road/rail split. Based on quotations from road and rail transporters (p.64). About 30% of the total cash cost (217.2/729.1, derived). Cut-off calculations used CA$226.22/t ('Transportation & Insurance', C$/wmt) (pp.55-56); the MRE used CA$226.74/t from the mine site to Bécancour (p.51). PEA: CA$226/t to Bécancour.",logistics.haulage_cost
+Logistics,Port,"Grande-Anse maritime terminal, La Baie (Saguenay), Québec, used as the port of loading ('POL') for vessels (pp.1, 23). This replaces the PEA's rail delivery to Bécancour.",,,,logistics.port
+Logistics,Port cost,,,,,logistics.port_cost
+Logistics,Ocean freight,,,,,logistics.ocean_freight
+Logistics,Sale basis,"Costs are reported 'DAP Grande-Anse as POL' (Incoterms Delivered at Place, with Grande-Anse as the port of loading) (pp.1, 8, 26). The price 'reflects pricing for FOB Australia terms as a comparable price for the Company's product excluding shipping costs' (p.8; also p.64). No ocean freight, port loading, treatment charges or penalties are modelled (p.64).",,,,logistics.sale_basis
+Logistics,Infrastructure to build,"Funded by the project (Table 3, p.7): site main access road, bridges, truck shop, camp, and fuel and explosives storage (100 Infrastructure: CA$124.9M in Phase 1, CA$149.7M for total development); the 315/120 kV substation, 54 km 120 kV line and site distribution (200 Power and Electrical: CA$173.8M Phase 1, CA$220.0M total); Lake 001 diversion dams and channel and water treatment (300 Water Management: CA$128.2M Phase 1, CA$146.9M total); plus the paste backfill plant, permanent camp and First Nation cultural centre (pp.21-22). Logistics is contracted: trucking is a contracted service and the 620 railcars are leased (p.23). No capex is itemised for a Matagami transshipment facility, rail or port. Existing public infrastructure used: the Trans-Taiga Road, Billy Diamond Highway, CN rail and the Grande-Anse terminal; an existing ~10 m-wide exploration road links the site to the Trans-Taiga (p.61).",,,,logistics.infrastructure_built
+Logistics,Notes,"Logistics changes from the PEA: the port moved from Bécancour on the St Lawrence to Grande-Anse on the Saguenay; the road distance is 844 km (PEA ~834 km); and transport cost eased to CA$217.2/t from CA$226/t. Port handling and ocean freight are not given separately, and the FOB-Australia-equivalent price is applied without a freight deduction. The 75 t payload needs special annual permits and spring-thaw conditions apply (p.23).",,,,logistics.notes
+Operating costs,Breakdown: Mining,320.1,CA$/t concentrate,8,US$238.9/t; LOM average; SC5.5; CA$50.33/t processed (p.64),operating_costs.breakdown.1
+Operating costs,Breakdown: Processing,91.2,CA$/t concentrate,8,US$68.0/t; CA$14.33/t processed (p.64),operating_costs.breakdown.2
+Operating costs,Breakdown: Site administration,100.7,CA$/t concentrate,8,US$75.1/t; CA$15.83/t processed (p.64),operating_costs.breakdown.3
+Operating costs,Breakdown: Cash operating cost at site,511.9,CA$/t concentrate,8,US$382.0/t,operating_costs.breakdown.4
+Operating costs,"Breakdown: Transportation (truck to Matagami, rail to Grande-Anse)",217.2,CA$/t concentrate,8,US$162.1/t,operating_costs.breakdown.5
+Operating costs,Breakdown: Total cash operating cost (DAP Grande-Anse as POL),729.1,CA$/t concentrate,8,US$544.1/t; excludes royalties,operating_costs.breakdown.6
+Operating costs,Breakdown: Sustaining capital,70.7,CA$/t concentrate,8,US$52.7/t,operating_costs.breakdown.7
+Operating costs,Breakdown: All-in sustaining cost (DAP Grande-Anse as POL),799.8,CA$/t concentrate,8,US$596.8/t; excludes royalties (p.26),operating_costs.breakdown.8
+Operating costs,C1 or FOB cost,729.1,CA$/t SC5.5 concentrate,8,"Total cash operating cost on a DAP Grande-Anse (port of loading) basis: mining, processing, site administration and transport to Grande-Anse; US$544.1/t; LOM average; excludes royalties (the 2% royalty is applied separately in the model, p.64). Site cash cost is CA$511.9/t (US$382.0/t). PEA: CA$736/t FOB Bécancour.",operating_costs.C1_or_FOB_cost
+Operating costs,AISC,799.8,CA$/t SC5.5 concentrate,8,"US$596.8/t, DAP Grande-Anse as POL; includes sustaining capital of CA$70.7/t and excludes royalties (p.26). PEA: CA$780/t.",operating_costs.AISC
+Fiscal,"Royalties, Royalty applied in the economic model: rate",2,%,64,"'A 2% royalty is applicable in the economic model' (p.64). A 2.00% royalty is also used in the open-pit and underground cut-off tables (pp.55-56) and in the MRE (p.51). Operating costs and AISC exclude royalties (pp.26, 64).",fiscal.royalties.1.rate
+Fiscal,"Royalties, Royalty applied in the economic model: base",Not specified for the model; the underlying claim royalties below are NSRs,,,,fiscal.royalties.1.base
+Fiscal,"Royalties, DG Resources Management NSR (76 claims): rate",2,% NSR,42,No buyback.,fiscal.royalties.2.rate
+Fiscal,"Royalties, DG Resources Management NSR (76 claims): base",Net smelter return on 76 claims,,,,fiscal.royalties.2.base
+Fiscal,"Royalties, D.B.A. Canadian Mining House NSR (50 claims): rate",2,% NSR,42,Half can be bought back for $2M.,fiscal.royalties.3.rate
+Fiscal,"Royalties, D.B.A. Canadian Mining House NSR (50 claims): base",Net smelter return on 50 claims,,,,fiscal.royalties.3.base
+Fiscal,"Royalties, OR Royalties NSR (111 claims): rate",2,% NSR on all products other than precious metals,42,Sliding-scale 1.5-3.5% NSR on precious metals.,fiscal.royalties.4.rate
+Fiscal,"Royalties, OR Royalties NSR (111 claims): base",Net smelter return on 111 claims,,,,fiscal.royalties.4.base
+Fiscal,"Royalties, Azimut Exploration NSR (39 claims): rate",2,% NSR,42,,fiscal.royalties.5.rate
+Fiscal,"Royalties, Azimut Exploration NSR (39 claims): base",Net smelter return on 39 claims,,,,fiscal.royalties.5.base
+Fiscal,Income tax,,,,,fiscal.income_tax
+Fiscal,State participation,,,,,fiscal.state_participation
+Fiscal,Other levies,"No rate is stated for the Québec mining tax or for federal or provincial income tax; only pre- and after-tax results are given (post-tax NPV8 CA$1,594M against pre-tax CA$2,514M, about 37% lower, derived) (p.6). Incentives in the model: the federal CTM-ITC, a refundable credit of up to 30% on eligible property, for which up to CA$1.2B of costs may qualify, worth about CA$360M (Table 3: CA$210.1M Phase 1, CA$113.2M Phase 2 expansion, CA$36.5M sustaining, CA$359.8M in total) (pp.2, 7, 25); Québec's Tax Credit Relating to Resources (TCRR), refundable at up to 45% of eligible exploration and development expenses for critical and strategic minerals and capped at CA$100M of expenses per five-year period, worth about CA$57M (Table 3: CA$29.0M + CA$14.3M + CA$13.8M) (pp.2, 7, 25); and Québec's tax holiday for large investment projects, about CA$200M of income-tax savings over the first 4 years of production, included in the tax model (p.25). All are subject to eligibility and government approval, with no guarantee (p.25). GST and PST are excluded from the capex estimate (p.64).",,,,fiscal.other_levies
+Capital,Initial capex,1349.4,"CA$M (Phase 1 open-pit initial capital, gross)",7,"Table 3: Phase 1 open-pit initial capital including CA$130.7M contingency and CA$73.3M of pre-production, start-up and commissioning costs, before the CA$101.7M pre-production revenue credit and the tax credits. Net of the pre-production credit it is CA$1,247.7M, and net of all credits CA$1,008.6M. 'Total Initial Capital', which adds CA$148.3M of Phase 2 underground pre-investment, is CA$1,497.7M (CA$1,396.0M net of the pre-production credit, CA$1,142.6M net of all credits). Total development capital for both phases is CA$1,978.2M gross, CA$1,876.5M net of the pre-production credit and CA$1,509.9M net of all credits (pp.2, 5, 7). Initial capital includes early engineering and procurement in 2027 before FID (p.7). The study acknowledges 'higher capital intensity than outlined in the PEA' (p.5).",capital.initial_capex
+Capital,Breakdown: Phase 1 OP initial - 100 Infrastructure,124.9,CA$M,7,,capital.breakdown.1
+Capital,Breakdown: Phase 1 OP initial - 200 Power and Electrical,173.8,CA$M,7,,capital.breakdown.2
+Capital,Breakdown: Phase 1 OP initial - 300 Water Management,128.2,CA$M,7,,capital.breakdown.3
+Capital,Breakdown: Phase 1 OP initial - 400 Surface Operations,18.6,CA$M,7,,capital.breakdown.4
+Capital,Breakdown: Phase 1 OP initial - 500 Mining,120,CA$M,7,,capital.breakdown.5
+Capital,Breakdown: Phase 1 OP initial - 600 Process Plant,217.3,CA$M,7,,capital.breakdown.6
+Capital,Breakdown: Phase 1 OP initial - 700 Construction Indirects,262.8,CA$M,7,,capital.breakdown.7
+Capital,Breakdown: Phase 1 OP initial - 800 General Services / Owner's Cost,99.8,CA$M,7,,capital.breakdown.8
+Capital,"Breakdown: Phase 1 OP initial - 900 Pre-production, Start-up, Commissioning",73.3,CA$M,7,,capital.breakdown.9
+Capital,Breakdown: Phase 1 OP initial - Total excl. contingency,1218.7,CA$M,7,,capital.breakdown.10
+Capital,Breakdown: Phase 1 OP initial - 990 Contingency,130.7,CA$M,7,,capital.breakdown.11
+Capital,Breakdown: Phase 1 OP initial - Total capital expenditures,1349.4,CA$M,7,,capital.breakdown.12
+Capital,Breakdown: Phase 1 OP initial - Less pre-production revenue credit (net of TC/RC and royalties),-101.7,CA$M,7,,capital.breakdown.13
+Capital,Breakdown: Phase 1 OP initial - Total net of pre-production credit,1247.7,CA$M,7,,capital.breakdown.14
+Capital,Breakdown: Phase 1 OP initial - Less CTM-ITC tax credit,-210.1,CA$M,7,,capital.breakdown.15
+Capital,Breakdown: Phase 1 OP initial - Less TCRR tax credit,-29,CA$M,7,,capital.breakdown.16
+Capital,"Breakdown: Phase 1 OP initial - Total net of pre-production credit, CTM-ITC and TCRR",1008.6,CA$M,7,,capital.breakdown.17
+Capital,Breakdown: Phase 2 UG initial (pre-investment before commercial production) - 500 Mining,99.1,CA$M,7,,capital.breakdown.18
+Capital,Breakdown: Phase 2 UG initial (pre-investment before commercial production) - 600 Process Plant,20.1,CA$M,7,,capital.breakdown.19
+Capital,Breakdown: Phase 2 UG initial (pre-investment before commercial production) - 700 Construction Indirects,0.1,CA$M,7,,capital.breakdown.20
+Capital,Breakdown: Phase 2 UG initial (pre-investment before commercial production) - 800 General Services / Owner's Cost,4.7,CA$M,7,,capital.breakdown.21
+Capital,"Breakdown: Phase 2 UG initial (pre-investment before commercial production) - 900 Pre-production, Start-up, Commissioning",9.3,CA$M,7,,capital.breakdown.22
+Capital,Breakdown: Phase 2 UG initial (pre-investment before commercial production) - Total excl. contingency,133.3,CA$M,7,,capital.breakdown.23
+Capital,Breakdown: Phase 2 UG initial (pre-investment before commercial production) - 990 Contingency,15,CA$M,7,,capital.breakdown.24
+Capital,Breakdown: Phase 2 UG initial (pre-investment before commercial production) - Total capital expenditures,148.3,CA$M,7,,capital.breakdown.25
+Capital,Breakdown: Phase 2 UG initial (pre-investment before commercial production) - Total net of pre-production credit,148.3,CA$M,7,,capital.breakdown.26
+Capital,Breakdown: Phase 2 UG initial (pre-investment before commercial production) - Less TCRR tax credit,-14.3,CA$M,7,,capital.breakdown.27
+Capital,"Breakdown: Phase 2 UG initial (pre-investment before commercial production) - Total net of pre-production credit, CTM-ITC and TCRR",134,CA$M,7,,capital.breakdown.28
+Capital,Breakdown: Total initial capital (Phase 1 OP + Phase 2 UG initial) - Total excl. contingency,1352,CA$M,7,,capital.breakdown.29
+Capital,Breakdown: Total initial capital (Phase 1 OP + Phase 2 UG initial) - 990 Contingency,145.7,CA$M,7,,capital.breakdown.30
+Capital,Breakdown: Total initial capital (Phase 1 OP + Phase 2 UG initial) - Total capital expenditures,1497.7,CA$M,7,,capital.breakdown.31
+Capital,Breakdown: 32,-101.7,CA$M,7,,capital.breakdown.32
+Capital,"Breakdown, 32: item",Total initial capital (Phase 1 OP + Phase 2 UG initial) - Less pre-production revenue credit (net of TC/RC and royalties),,7,,capital.breakdown.32.item
+Capital,Breakdown: Total initial capital (Phase 1 OP + Phase 2 UG initial) - Total net of pre-production credit,1396,CA$M,7,,capital.breakdown.33
+Capital,Breakdown: Total initial capital (Phase 1 OP + Phase 2 UG initial) - Less CTM-ITC tax credit,-210.1,CA$M,7,,capital.breakdown.34
+Capital,Breakdown: Total initial capital (Phase 1 OP + Phase 2 UG initial) - Less TCRR tax credit,-43.3,CA$M,7,,capital.breakdown.35
+Capital,"Breakdown: Total initial capital (Phase 1 OP + Phase 2 UG initial) - Total net of pre-production credit, CTM-ITC and TCRR",1142.6,CA$M,7,,capital.breakdown.36
+Capital,Breakdown: Phase 2 UG expansion - 100 Infrastructure,24.8,CA$M,7,,capital.breakdown.37
+Capital,Breakdown: Phase 2 UG expansion - 200 Power and Electrical,46.2,CA$M,7,,capital.breakdown.38
+Capital,Breakdown: Phase 2 UG expansion - 300 Water Management,18.7,CA$M,7,,capital.breakdown.39
+Capital,Breakdown: Phase 2 UG expansion - 500 Mining,36.4,CA$M,7,,capital.breakdown.40
+Capital,Breakdown: Phase 2 UG expansion - 600 Process Plant,167,CA$M,7,,capital.breakdown.41
+Capital,Breakdown: Phase 2 UG expansion - 700 Construction Indirects,123.8,CA$M,7,,capital.breakdown.42
+Capital,Breakdown: Phase 2 UG expansion - 800 General Services / Owner's Cost,13.4,CA$M,7,,capital.breakdown.43
+Capital,"Breakdown: Phase 2 UG expansion - 900 Pre-production, Start-up, Commissioning",1.5,CA$M,7,,capital.breakdown.44
+Capital,Breakdown: Phase 2 UG expansion - Total excl. contingency,431.8,CA$M,7,,capital.breakdown.45
+Capital,Breakdown: Phase 2 UG expansion - 990 Contingency,48.7,CA$M,7,,capital.breakdown.46
+Capital,Breakdown: Phase 2 UG expansion - Total capital expenditures,480.5,CA$M,7,,capital.breakdown.47
+Capital,Breakdown: Phase 2 UG expansion - Total net of pre-production credit,480.5,CA$M,7,,capital.breakdown.48
+Capital,Breakdown: Phase 2 UG expansion - Less CTM-ITC tax credit,-113.2,CA$M,7,,capital.breakdown.49
+Capital,"Breakdown: Phase 2 UG expansion - Total net of pre-production credit, CTM-ITC and TCRR",367.3,CA$M,7,,capital.breakdown.50
+Capital,Breakdown: Total development capital - 100 Infrastructure,149.7,CA$M,7,,capital.breakdown.51
+Capital,Breakdown: Total development capital - 200 Power and Electrical,220,CA$M,7,,capital.breakdown.52
+Capital,Breakdown: Total development capital - 300 Water Management,146.9,CA$M,7,,capital.breakdown.53
+Capital,Breakdown: Total development capital - 400 Surface Operations,18.6,CA$M,7,,capital.breakdown.54
+Capital,Breakdown: Total development capital - 500 Mining,255.5,CA$M,7,,capital.breakdown.55
+Capital,Breakdown: Total development capital - 600 Process Plant,404.4,CA$M,7,,capital.breakdown.56
+Capital,Breakdown: Total development capital - 700 Construction Indirects,386.7,CA$M,7,,capital.breakdown.57
+Capital,Breakdown: Total development capital - 800 General Services / Owner's Cost,117.9,CA$M,7,,capital.breakdown.58
+Capital,"Breakdown: Total development capital - 900 Pre-production, Start-up, Commissioning",84.1,CA$M,7,,capital.breakdown.59
+Capital,Breakdown: Total development capital - Total excl. contingency,1783.8,CA$M,7,,capital.breakdown.60
+Capital,Breakdown: Total development capital - 990 Contingency,194.4,CA$M,7,,capital.breakdown.61
+Capital,Breakdown: Total development capital - Total capital expenditures,1978.2,CA$M,7,,capital.breakdown.62
+Capital,Breakdown: Total development capital - Less pre-production revenue credit (net of TC/RC and royalties),-101.7,CA$M,7,,capital.breakdown.63
+Capital,Breakdown: Total development capital - Total net of pre-production credit,1876.5,CA$M,7,,capital.breakdown.64
+Capital,Breakdown: Total development capital - Less CTM-ITC tax credit,-323.3,CA$M,7,,capital.breakdown.65
+Capital,Breakdown: Total development capital - Less TCRR tax credit,-43.3,CA$M,7,,capital.breakdown.66
+Capital,"Breakdown: Total development capital - Total net of pre-production credit, CTM-ITC and TCRR",1509.9,CA$M,7,,capital.breakdown.67
+Capital,Breakdown: LOM sustaining capital - 100 Infrastructure,30.8,CA$M,7,,capital.breakdown.68
+Capital,Breakdown: LOM sustaining capital - 200 Power and Electrical,25,CA$M,7,,capital.breakdown.69
+Capital,Breakdown: LOM sustaining capital - 300 Water Management,100.5,CA$M,7,,capital.breakdown.70
+Capital,Breakdown: LOM sustaining capital - 400 Surface Operations,11.9,CA$M,7,,capital.breakdown.71
+Capital,Breakdown: LOM sustaining capital - 500 Mining,550.5,CA$M,7,,capital.breakdown.72
+Capital,Breakdown: LOM sustaining capital - 800 General Services / Owner's Cost,31.6,CA$M,7,,capital.breakdown.73
+Capital,"Breakdown: LOM sustaining capital - 900 Pre-production, Start-up, Commissioning",186.1,CA$M,7,,capital.breakdown.74
+Capital,Breakdown: LOM sustaining capital - Total excl. contingency,936.4,CA$M,7,,capital.breakdown.75
+Capital,Breakdown: LOM sustaining capital - Total capital expenditures,936.4,CA$M,7,,capital.breakdown.76
+Capital,Breakdown: LOM sustaining capital - Total net of pre-production credit,936.4,CA$M,7,,capital.breakdown.77
+Capital,Breakdown: LOM sustaining capital - Less CTM-ITC tax credit,-36.5,CA$M,7,,capital.breakdown.78
+Capital,Breakdown: LOM sustaining capital - Less TCRR tax credit,-13.8,CA$M,7,,capital.breakdown.79
+Capital,"Breakdown: LOM sustaining capital - Total net of pre-production credit, CTM-ITC and TCRR",886.1,CA$M,7,,capital.breakdown.80
+Capital,Breakdown: Total capital cost (development + sustaining) - Total excl. contingency,2720.3,CA$M,7,,capital.breakdown.81
+Capital,Breakdown: Total capital cost (development + sustaining) - 990 Contingency,194.4,CA$M,7,,capital.breakdown.82
+Capital,Breakdown: Total capital cost (development + sustaining) - Total capital expenditures,2914.7,CA$M,7,,capital.breakdown.83
+Capital,Breakdown: Total capital cost (development + sustaining) - Less pre-production revenue credit (net of TC/RC and royalties),-101.7,CA$M,7,,capital.breakdown.84
+Capital,Breakdown: Total capital cost (development + sustaining) - Total net of pre-production credit,2813,CA$M,7,,capital.breakdown.85
+Capital,Breakdown: Total capital cost (development + sustaining) - Less CTM-ITC tax credit,-359.8,CA$M,7,,capital.breakdown.86
+Capital,Breakdown: Total capital cost (development + sustaining) - Less TCRR tax credit,-57.1,CA$M,7,,capital.breakdown.87
+Capital,"Breakdown: Total capital cost (development + sustaining) - Total net of pre-production credit, CTM-ITC and TCRR",2396,CA$M,7,,capital.breakdown.88
+Capital,Contingency,194.4,CA$M (total development capital),7,"An '11% Project contingency' applied to direct and indirect costs (pp.5, 64). By phase: Phase 1 open pit CA$130.7M (10.7% of CA$1,218.7M, derived), Phase 2 underground initial CA$15.0M, Phase 2 expansion CA$48.7M; the total is 10.9% of CA$1,783.8M (derived). No contingency is carried on the CA$936.4M sustaining capital. Excluded from the estimate: a risk provision (mitigation plans), delays from permitting or financing and schedule deviations, labour or community stoppages, and skilled-trade shortages or wage increases (pp.63-64). PEA: CA$242.9M of development contingency, about 27% for Stage 1 and 24% combined (derived).",capital.contingency
+Capital,Sustaining capex,936.4,CA$M (LOM),7,"Table 3: mainly 500 Mining CA$550.5M, 900 'Pre-production, Start-up, Comm.' CA$186.1M and 300 Water Management CA$100.5M. CA$886.1M net of CTM-ITC and TCRR. Equal to CA$70.7/t (US$52.7/t) in AISC (p.8). PEA: CA$651.4M (CA$44/t).",capital.sustaining_capex
+Capital,Closure cost,,,,,capital.closure_cost
+Capital,Construction period,30,"months (Phase 1 open-pit construction and ramp-up, from breaking ground)",6,"Table 2 gives 2.5 years from breaking ground (converted to months here) and 3.4 years (about 41 months) including detailed engineering and procurement; the Phase 2 underground expansion construction and ramp-up takes 3.6 years. Open-pit pre-production mining takes about 24 months (p.17) and underground pre-production about 2 years (p.18). Overburden mining starts in the year ending June 2029 (4 months) and processing in the year ending June 2030 (Figs 4-5, p.16). FID targeted for H2 2027 (pp.2, 5; 'end 2027', p.26). PEA: 2 years for Stage 1 construction and ramp-up.",capital.construction_period_months
+Capital,Ramp-up,"Phase 1 is the open pit with the first 2.5 Mtpa DMS train (~400 ktpa); Phase 2 adds the underground mine and second train for another ~400 ktpa, giving ~800 ktpa nameplate (pp.6-7). Processing schedule (Fig 5, p.16, read from the chart): ~0.5 Mt in FY2030, ~2.6 Mt FY2031, ~3.15 Mt FY2032, ~4.95 Mt FY2033, ~5.1 Mt a year FY2034-FY2045, ~4.9 Mt FY2046, then ~3.6, ~1.95 and ~1.45 Mt in FY2047-FY2049 (underground only at the end). Concentrate (Fig 6, p.17): ~75, ~365, ~425 and ~725 kt in FY2030-FY2033, then about 800 kt a year in FY2034-FY2047 (dips to ~780 kt in FY2040 and ~745 kt in FY2042). The CA$101.7M pre-production credit is revenue earned during ramp-up before commercial production (p.7). Trucking reaches ~30 trips a day from 2032 (p.23).",,,,capital.ramp_up
+Economics,"Price deck, LOM flat long-term price (base case): price",1221,US$/t SC5.5,6,"CA$1,636/t (Table 1); equivalent to US$1,332/t SC6 (p.64), with a pro-rata grade reduction of US$111/t (p.65). An FOB-Australia-equivalent price excluding shipping (p.8), in real terms. Drawn from Benchmark, broker consensus and NI 43-101 reports, which cluster at US$1,100-1,350/t SC5.5 (pp.5, 9).",economics.price_deck.1.price
+Economics,"Price deck, Mineral Reserve estimation price: price",1303,US$/t SC5.5,14,"At 1.32 CAD/USD; used for reserve cut-offs only (pp.14, 55-56).",economics.price_deck.2.price
+Economics,"Price deck, Spot reference at study date (not used in the model): price",830,US$/t SC6,9,"FOB Australia, 19 Sep 2025 (pp.9-10).",economics.price_deck.3.price
+Economics,"Price deck, MRE constraint price: price",1500,US$/t SC6,11,FOB Bécancour at 0.70 USD/CAD; resource pit and stope constraints only.,economics.price_deck.4.price
+Economics,Discount rate,8,%,6,"Real, applied to pre- and after-tax cash flows (p.65). NPV0 is also reported (Table 1).",economics.discount_rate
+Economics,"NPV at 8%, pre-tax, in CA$",2514,CA$M,6,"NPV8%; US$1,876M",economics.npv.1
+Economics,"NPV at 8%, post-tax, in CA$",1594,CA$M,6,"NPV8%; US$1,190M",economics.npv.2
+Economics,"NPV at 8%, pre-tax, in US$",1876,US$M,6,NPV8% at 1.34 CA$/US$,economics.npv.3
+Economics,"NPV at 8%, post-tax, in US$",1190,US$M,6,NPV8% at 1.34 CA$/US$,economics.npv.4
+Economics,"NPV at 0%, pre-tax, in CA$",8358,CA$M,6,"NPV0% (undiscounted); US$6,237M",economics.npv.5
+Economics,"NPV at 0%, post-tax, in CA$",5418,CA$M,6,"NPV0% (undiscounted); US$4,043M",economics.npv.6
+Economics,IRR: pre-tax,19.87,%,6,,economics.irr.1
+Economics,IRR: post-tax,18.06,%,6,'~18.1%' in the highlights (p.2),economics.irr.2
+Economics,Payback,4.7,years (after-tax),6,Pre-tax 4.9 years (Table 1). The start point is not stated. PEA: 3.6 years.,economics.payback_years
+Economics,"Revenue, life of mine",18371,"CA$M (total net revenue from spodumene concentrate, LOM)",65,"'The total net revenue derived from the sale of spodumene concentrate at 5.5% Li2O was estimated at CAD 18,371 million, which includes a pro rata reduction in price for actual lithia content of USD 111/t' (p.65). Other deductions are not specified. Gross revenue would be about CA$21.8B (13.3 Mt x US$1,221 x 1.34, derived), so the figure appears to be net of transport and royalties as well (a derived check, not stated).",economics.lom_revenue
+Economics,Annual EBITDA,,,,,economics.annual_ebitda
+Economics,Sensitivities,"Post-tax NPV8 in CA$M at -/+20% (Fig 1, p.10; low and high bar ends, base 1,594): Li2O grade 310 / 2,748; exchange rate 393 / 2,689; price (SC5.5) 399 / 2,686; recovery 570 / 2,546; operating cost 1,228 / 1,948; capital cost 1,320 / 1,868; sustaining capital 1,416 / 1,773. Capital cost -/+20% moves NPV8 by about CA$274M either way (derived). The project is most sensitive to grade, then price and exchange rate (pp.9, 65). No price-step chart or EBITDA break-even is given.",,,,economics.sensitivities
+
+Risks,"What the study itself says could go wrong, or is not settled yet."
+No.,Risk
+1,"Capital intensity is higher than in the PEA: total development capital is CA$1,978M against CA$1,373.5M gross in the PEA, which the study attributes to seasonal and construction realities in northern Québec (p.5)."
+2,"Capex estimate exclusions: risk provision, delays from permitting or financing and schedule deviations, labour or community stoppages, and skilled-trade shortages or wage escalation; concrete work is assumed only from June to October; contingency is 11% (pp.63-64)."
+3,"Price: the base case of US$1,221/t SC5.5 compares with spot of US$830/t SC6 FOB Australia (19 Sep 2025); a 20% lower price cuts post-tax NPV8 to about CA$399M (pp.9-10)."
+4,Grade and exchange rate are the largest sensitivities: 20% lower grade cuts post-tax NPV8 to CA$310M (p.10).
+5,"Tax support of about CA$617M in total (derived sum of CTM-ITC ~CA$360M, TCRR ~CA$57M and the Québec tax holiday ~CA$200M) depends on eligibility and approval, with no guarantee (p.25). The CA$101.7M pre-production credit depends on ramp-up sales (p.7)."
+6,"Permitting: the ESIAs were still to be filed; COMEX review takes 6-9 months per submission, with a decision about 18-24 months after the official submission; the federal IAAC process runs in parallel (pp.23-24, 60)."
+7,Power access depends on Hydro-Québec and Québec Government approval (p.23).
+8,"Logistics: the 75 t trucks need special annual permits and spring-thaw restrictions apply; about 30 truck trips a day on the Trans-Taiga Road and Billy Diamond Highway; 620 leased railcars; costs rest on quotations, not contracts (pp.23, 64)."
+9,Social licence: there is no Impact Benefit Agreement yet; an agreement with the Cree Nation Government and the Cree Nation of Chisasibi is expected before operations (p.65).
+10,"Lake 001 must be partly dewatered for the pit, and stopes in the crown pillar are excluded from reserves (pp.13, 15)."
+11,"Natural hazards: forest fires and bad weather affecting the access road and flights; communities ask that helicopters not fly during the goose harvest (pp.42, 65)."
+12,"The PowerCo offtake (binding term sheet, 100 ktpa SC5.5 for 10 years) is conditional on commissioning by 30 Jun 2031 (pp.9, 65)."
+13,Funding: FID is targeted for H2 2027 and no financing package is yet arranged (pp.10-11).
+14,"Closure: a closure plan under the MRNF (2024) guide was being prepared by GCM; closure and reclamation are said to be included in the FS outcomes, but no cost is disclosed (pp.24, 59)."
+15,Tenure: claim expiry dates run from January 2026 (renewals pending) to November 2027 (p.42).

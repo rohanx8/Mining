@@ -1,0 +1,138 @@
+﻿Research notes S02: Ewoyaa Lithium Project
+"What the study says, figure by figure, with the page of its PDF. Value: as the study gives it, in its own money; blank where it gives none. Key: the figure’s name in this file. The Mine Valuation Tool does not read these notes: studies/ex-ewoyaa.csv is the study file made from them."
+
+Section,Item,Value,Unit,Page,Note,Key
+The study,Notes number,S02,,,,id
+The study,Project,Ewoyaa Lithium Project,,,,project
+The study,Company,"Atlantic Lithium Limited (AIM: ALL, ASX: A11, OTCQX: ALLIF)",,,,company
+The study,Country,Ghana,,,,country
+The study,Location,"Immediately north of Saltpond, Mfantseman Municipality, Central Region, Ghana; ~100km SW of Accra; on the N1 Accra-Cape Coast-Takoradi highway, ~110km east of Takoradi port (p5)",,,,location
+The study,Stage,DFS,,,,stage
+The study,Study date,2023-06-29,,,,study_date
+The study,Currency,US$,,,,currency
+The study,Exchange rate assumption,,,41,"Not disclosed. All figures in US$; capex prices quoted in other currencies were converted at unstated 'agreed Project exchange rates' (p41). Opex and capex exclude exchange-rate variations (p40, p42).",fx_assumption
+The study,Real or nominal,"Not stated explicitly. Capex and opex are Q2 2023 US$ estimates that exclude escalation and inflation (p38, p40, p42), i.e. a constant-dollar cost basis; the document does not say whether the year-by-year price deck (Table 24, p44) or the 8% discount rate is real or nominal.",,,,real_or_nominal
+The study,Pages scanned,"All 72 pages read as text. Key tables: p1 highlights; p4 Table 1 key metrics; p5 and p28 location, transport and port; p7-8 ownership and tenure; p12-13 MRE; p15 Table 7 pit-optimisation inputs (land freight); p17-18 mine schedule and Inferred share; p21 Table 12 modifying factors (transport cost); p22 Ore Reserve; p24 recoveries; p29 power; p35-36 schedule; p38-40 opex Tables 17-19 and logistics basis; p41-42 capex Tables 20-22; p43 Table 23 fiscal inputs; p44 Table 24 price deck; p45 Table 25 results and Piedmont funding; p47 sensitivities; p48-49 risks and opportunities; p66-70 JORC Section 4. PDF pages 4, 5, 6, 38, 44 and 47 checked visually.",,,,pages_scanned
+Ownership,Atlantic Lithium Ltd (current owner): share,100,%,4,"Table 1 footnote 2: asset currently wholly owned by Atlantic Lithium. Held via IronRidge Resources Singapore (100%), which owns Green Metals Resources Ltd 100% (PL3/109) and Barari DV Ghana Ltd 90% (operating company and holder of the Mankessim licence, described as a joint venture) (p7, p59). Results are on a 100% Project basis.",ownership.1.share
+Ownership,Piedmont Lithium Inc. (earn-in partner): share,50,"% (up to, at Project level)",45,"Earns up to 50% of the Project and 50% of SC6 offtake at market rates by funding US$17m of studies/exploration and US$70m of development; cost overruns or savings shared equally with Atlantic (p4 fn 2, p45).",ownership.2.share
+Ownership,Government of Ghana (free carry): share,10,% free-carried interest,43,Right to a 10% free carry once in production (p4 fn 2; Table 23 p43).,ownership.3.share
+Deposit,"Resource, Measured: tonnes",3.5,Mt,12,,deposit.resource.1.tonnes_Mt
+Deposit,"Resource, Measured: grade",1.37,% Li2O,12,,deposit.resource.1.grade_Li2O_pct
+Deposit,"Resource, Indicated: tonnes",24.5,Mt,12,,deposit.resource.2.tonnes_Mt
+Deposit,"Resource, Indicated: grade",1.25,% Li2O,12,,deposit.resource.2.grade_Li2O_pct
+Deposit,"Resource, Inferred: tonnes",7.4,Mt,12,,deposit.resource.3.tonnes_Mt
+Deposit,"Resource, Inferred: grade",1.16,% Li2O,12,,deposit.resource.3.grade_Li2O_pct
+Deposit,"Resource, Total: tonnes",35.3,Mt,13,"JORC 2012 MRE by Ashmore Advisory, estimate at January 2023 (announced 1 Feb 2023); 0.5% Li2O cut-off, above -190mRL; inclusive of Ore Reserves; 440kt contained Li2O (p11-13). Table 1 (p4) mislabels the 3.5Mt Measured row as 'Measured Indicated'.",deposit.resource.4.tonnes_Mt
+Deposit,"Resource, Total: grade",1.25,% Li2O,13,,deposit.resource.4.grade_Li2O_pct
+Deposit,"Reserve, Probable: tonnes",25.6,Mt,22,"As of 16 June 2023 (Mining Focus Consultants, H. Warries); dry tonnes; from Measured + Indicated Resources inside the pit designs; 5% dilution, 95% mining recovery; 0.5% Li2O cut-off; US$1,587/t concentrate price (p21-22, p66-67).",deposit.reserve.1.tonnes_Mt
+Deposit,"Reserve, Probable: grade",1.22,% Li2O,22,,deposit.reserve.1.grade_Li2O_pct
+Deposit,"Reserve, Total: tonnes",25.6,Mt,22,"No Proved Reserve declared; total = Probable (p22, p71).",deposit.reserve.2.tonnes_Mt
+Deposit,"Reserve, Total: grade",1.22,% Li2O,22,,deposit.reserve.2.grade_Li2O_pct
+Deposit,Inferred share of the mine plan,6,% of plant feed,18,"1.7Mt @ 1.19% Li2O of Inferred in the 27.3Mt processed (Table 10: 1,676kt of 27,321kt). Inferred feed is stockpiled for the first 5 years, then capped at 10% of plant feed; pits with 100% Inferred feed were removed. Case with all Inferred treated as waste: post-tax NPV8 US$1,404.8M, IRR 104.5% (p17-18, p22, p67).",deposit.inferred_share_of_mine_plan
+Deposit,Mining method,"Conventional open pit: drill and blast on 5-10m benches, load and haul with 100-200t excavators and 90-150t trucks; contract mining under an Atlantic Lithium management team; eight deposits ~4km apart over ~8km2 (p14).",,,,deposit.mining_method
+Deposit,Strip ratio,12.3,t waste : t ore,4,"375.4Mt waste / 30.6Mt ore, 406Mt total movement (Table 1; Table 10 p18). Text on p17 says 375.0Mt waste and 12.2:1.",deposit.strip_ratio
+Deposit,Ore type notes,"Spodumene-bearing pegmatite dykes (no petalite or lepidolite observed). Two geometallurgical types: P1 coarse spodumene (>20mm), 31.3Mt @ 1.27% Li2O, over 80% of the MRE, HLS recovery ~70-74%; P2 medium-fine (<20mm), 4.0Mt @ 1.06%, poor DMS response (7.0% to SC6, 14.9% to SC5.5), limited to 10% of the blend. Ewoyaa Main 30-60m thick (up to 100m at surface); Abonko/Kaampakrom 4-12m. Low sulphur (mean 845ppm); inert tailings; concentrates Fe2O3 <1% (p10, p13, p23-24, p68).",,,,deposit.ore_type_notes
+Mining,Ore mined,,Mtpa,18,"No annual mined-ore rate stated. Plant feed 2.7Mtpa (2.0Mt in first full year); total material movement 18-49Mt/yr (Table 10). Ore mined per year is only derivable (total minus waste, ~2.5-3.4Mt in full years).",mining.ore_mined_Mtpa
+Mining,Total ore mined,30.6,Mt,4,LOM ore mined at 1.21% Li2O (p17). Processed ore LOM is 27.3Mt @ 1.22% Li2O (25.6Mt Probable + 1.7Mt Inferred; Table 10 p18).,mining.total_ore_mined_Mt
+Mining,Life of mine,12,years,4,"Includes Year 1 early-production phase (modular DMS from Q2 2025: ~9 months per p3/p27, '14 months' per Table 10 footnote) then ~11 years of the main 2.7Mtpa plant from Q1 2026 (p3).",mining.life_of_mine_years
+Mining,Dilution,5,%,21,,mining.dilution_pct
+Mining,Mining recovery,95,%,21,,mining.mining_recovery_pct
+Mining,Mining cost,3.82,US$/t mined,38,"LOM contract-mining average incl. mobilisation, establishment, pre-production mining and demobilisation (so pre-strip sits in opex, not capex). RFQ range from 8 contractors US$3.21-4.60/t (first 7 years, excl. establishment). Plus owner's mine management US$0.10/t mined. Equals US$432/dmt concentrate (Table 17). Pit optimisation used US$3.61/t (p15).",mining.mining_cost
+Processing,Route,"Three-stage crushing to 10mm top size, then conventional two-stage dense media separation (DMS) on three size fractions (-10+5.6, -5.6+2.8, -2.8+0.85mm) with a -4mm recrush DMS circuit on coarse floats; -0.85mm fines dewatered and sold as secondary product; no flotation and no chemicals in the base case. Early production from a modular DMS plant with contract crushing from Q2 2025, ahead of the main plant (p1, p26-27).",,,,processing.route
+Processing,Throughput,2.7,Mtpa ROM feed,4,"Main DMS plant; first full year (2026) 2.0Mt then 2.7Mtpa; crushing at 70% utilisation, DMS at 85% (p18, p25). Early-production modular DMS: 600ktpa ore (375ktpa DMS feed, 50tph) (p27). Raised from 2.0Mtpa in the PFS (p1).",processing.throughput_Mtpa
+Processing,Head grade,1.22,% Li2O,4,LOM average processed grade (Table 1; Table 10).,processing.head_grade_Li2O_pct
+Processing,Recovery,62.1 (to SC6) / 67.2 (to SC5.5),"% Li2O, DMS",4,"Table 1 labels these 'average whole of ore recovery'; Tables 12 and 23 give them as P1 ore recoveries. P2 ore: 7.0% to SC6, 14.9% to SC5.5 (p24); modular DMS: 34.0% to SC5.5 (p43). Secondary product mass yield 17% of ROM feed (p4).",processing.recovery_pct
+Processing,Concentrate grade,6.0 (SC6) / 5.5 (SC5.5),% Li2O,4,"Two products ~50:50 by tonnage: SC6 1,792,222t and SC5.5 1,792,195t over LOM (~3.58Mt total) (p3-4).",processing.concentrate_grade_Li2O_pct
+Processing,Concentrate a year,,ktpa,44,"No annual figure stated. LOM total 3,584kt SC6+SC5.5 over 12 years (p4). Figure 12 (p44) shows annual output only as unlabelled bars (by eye ~330-400kt in full-production years; Year 2 at 75% of nominal capacity; Year 4 low on higher P2 ore).",processing.concentrate_output_ktpa
+Processing,By-products,"Secondary product: DMS fines (-0.85+0.053mm), 4.73Mt LOM at ~1.16% Li2O (17% mass yield of ROM feed), sold FOB at a LOM average US$186/t (45% discount to the SC6 Li2O unit price, based on preliminary off-taker talks); credits US$878M LOM (US$245/t concentrate) inside C1 (p1, p4, p20, p38, p44). Future options, not in the base case: feldspar 500-1,000ktpa and flotation of fines/middlings for ~80ktpa of >5% Li2O concentrate (p49).",,,,processing.by_products
+Processing,Processing cost,7.77,US$/t processed,38,"US$59/dmt concentrate; LOM US$212.2M (Table 17). Table 18 (p39, US$M/yr): processing and maintenance labour 6.8, reagents and consumables 2.4, maintenance materials 4.0, power 3.4, Atlantic labour 3.4, material handling 2.0. JORC table (p69) gives process opex incl. G&A as US$15.36/t plant feed. Early modular plant (Table 19 p39): contract crushing US$6.2M/yr (US$10.31/t), diesel US$2.0M/yr.",processing.processing_cost
+Site overheads,Site G&A,47.08,US$/dmt concentrate,38,"LOM US$168.8M (Table 17). Ore Reserve inputs give G&A incl. marketing and insurance as US$6.18/t processed (p21). Table 18 (p39): G&A labour US$5.4M/yr, G&A expenses US$9.3M/yr, G&A power US$0.3M/yr.",overheads.site_GA
+Site overheads,Power source,"Ghana national grid (GRIDCo transmission; VRA main generator; national capacity ~56% hydro, 44% thermal). New ~3km 34.5kV line from the Saltpond 161/34.5kV substation to a new site substation. Diesel power for the early-production modular plant before grid connection (p29, p39).",,,,overheads.power_source
+Site overheads,Power cost,0.14,US$/kWh,29,"Average grid operating cost; installed 8,500kW, average continuous load 4,270kW; DMS power US$3.4M/yr = US$1.25/t crusher feed (Table 18 p39); unit rates advised by ECG (p39).",overheads.power_cost
+Site overheads,"Workforce, camp and FIFO","No camp: workforce housed in existing regional accommodation and hotels; senior management and visitors at a nearby resort (in care and maintenance; minor upgrade; contractor-operated) (p30, p68). >800 direct jobs; >400 on site at peak construction; hire-local policy, expatriates for 1-3 years then 100% Ghanaian staff targeted (p34, p37). Mine roster: two 12-hour shifts, three panels, 7 days a week (p14). No FIFO mentioned.",,,,overheads.workforce_camp_fifo
+Logistics,Product route,"Concentrate and secondary product are stockpiled at site, loaded by front-end loader onto contracted 35t tipper trucks and hauled by road ~110km west on the existing sealed N1 Accra-Cape Coast-Takoradi highway to the deep-sea port of Takoradi (under 4 hours, even at peak), held in warehousing and outdoor storage near the port, then loaded onto ships; sold FOB Ghana port (p28, p39).",,,,logistics.product_route
+Logistics,Mode,Road (truck),,,,logistics.mode
+Logistics,Distance,110,km (site to Takoradi port),28,"Approximate. Tema port is 140km east and is used, with Takoradi, to import construction equipment (p5, p28, p34).",logistics.distance_km
+Logistics,Haulage cost,29.81,US$/dmt concentrate,21,"Combined figure for the whole transport and logistics chain from site to loading onto ships at Takoradi (p39), so it also covers port handling and storage; the document does not split road haulage from port costs. Secondary product: US$32.65/dmt. LOM: US$106.9M concentrate + US$154.5M secondary product (Table 17 p38, 'selling' costs; p69 'selling and transport'). Pit optimisation earlier assumed 'land freight' of US$25.00/t concentrate (p15).",logistics.haulage_cost
+Logistics,Port,"Takoradi (existing deep-sea port, ~110km west); Tema (140km east) also used for construction imports",,,,logistics.port
+Logistics,Port cost,,US$/t,39,Not stated separately; included in the US$29.81/t site-to-ship logistics cost.,logistics.port_cost
+Logistics,Ocean freight,,US$/t,44,"Not given: all prices and costs are FOB Ghana port, so ocean freight is outside the model.",logistics.ocean_freight
+Logistics,Sale basis,FOB,,,,logistics.sale_basis
+Logistics,Infrastructure to build,"No rail, port or airstrip needed. The Project funds: a new plant-site access road joining existing roads and the N1 highway (p5, p28); internal haul roads (six major segments) and an alternative ROM haul road by end of Year 10 (p17); a ~3km 34.5kV line from the Saltpond 161/34.5kV substation plus a new site substation (p29); diversion of two HV transmission lines crossing the pits (~15km route, ~30km of new line) (p29); a water storage dam and a pump and pipeline from Lake Agege, 7km north (p28); tailings facilities, buildings and a communications tower (p29-31); minor upgrade of a nearby resort for senior staff (p30). Product trucking, port-side storage, fuel storage and mining services come from contractors (p28, p30-31).",,,,logistics.infrastructure_built
+Logistics,Notes,"Haulage and port costs are not split: US$29.81/dmt (concentrate) and US$32.65/dmt (secondary product) cover the full chain from site to ship loading at Takoradi (p39). Trucking: fifty 35t tipper trucks and two front-end loaders, day-shift loading only, average 15-minute cycle times, supplied under contract by port-based transport companies, so no Project-owned fleet (p28). ACC Logistics and Bollore Africa contributed to the opex estimate (p53). A Traffic Impact Assessment is in preparation (p68). Transport is a small NPV sensitivity next to mining costs (Figure 14, p47). No ocean freight, CIF price or shipment size given.",,,,logistics.notes
+Operating costs,Breakdown: Mining contractor,432,US$/dmt concentrate,38,"US$3.82/t mined; LOM 1,550,248 (US$'000)",operating_costs.breakdown.1
+Operating costs,Breakdown: Atlantic mine management,11,US$/dmt concentrate,38,"US$0.10/t mined; LOM 38,785 (US$'000)",operating_costs.breakdown.2
+Operating costs,Breakdown: Processing,59,US$/dmt concentrate,38,"US$7.77/t processed; LOM 212,155 (US$'000)",operating_costs.breakdown.3
+Operating costs,Breakdown: General and administration,47,US$/dmt concentrate,38,"US$47.08/dmt; LOM 168,758 (US$'000)",operating_costs.breakdown.4
+Operating costs,Breakdown: Spodumene selling (site-to-ship transport and logistics),30,US$/dmt concentrate,38,"US$29.81/dmt concentrate; LOM 106,850 (US$'000)",operating_costs.breakdown.5
+Operating costs,Breakdown: Secondary product selling (transport and logistics),43,US$/dmt concentrate,38,"US$32.65/dmt secondary product; LOM 154,534 (US$'000)",operating_costs.breakdown.6
+Operating costs,Breakdown: Secondary product credits,-245,US$/dmt concentrate,38,"LOM -878,424 (US$'000); excludes feldspar",operating_costs.breakdown.7
+Operating costs,C1 or FOB cost,377,US$/dmt concentrate,4,"C1 cash cost FOB Ghana port after secondary-product credits of US$245/t (~US$622/t before credits, derived). Covers mining, processing, transport and G&A; excludes royalties and VAT (p38, p40). Table 17 total 1,351,217 sits under a '$ M (LOM)' header but the figures are evidently US$ thousands (US$1.35bn).",operating_costs.C1_or_FOB_cost
+Operating costs,AISC,610,US$/dmt concentrate,4,"Operating costs plus third-party and government royalties plus sustaining capital, from start of commercial production; excludes non-sustaining capital (p45).",operating_costs.AISC
+Fiscal,"Royalties, Government of Ghana mineral royalty: rate",5,%,43,Ore Reserve inputs used 6.0% total royalty (p21); pit optimisation 6.2% (p15).,fiscal.royalties.1.rate
+Fiscal,"Royalties, Government of Ghana mineral royalty: base","Not stated (modelled as a % rate, Table 23)",,,,fiscal.royalties.1.base
+Fiscal,"Royalties, Third-party royalty: rate",1,%,43,,fiscal.royalties.2.rate
+Fiscal,"Royalties, Third-party royalty: base",Not stated,,,,fiscal.royalties.2.base
+Fiscal,"Royalties, Third-party royalty, capped at US$2m total: rate",1,%,43,Capped at US$2m in total,fiscal.royalties.3.rate
+Fiscal,"Royalties, Third-party royalty, capped at US$2m total: base",Not stated,,,,fiscal.royalties.3.base
+Fiscal,"Royalties, Growth and Sustainability levy (listed under royalties): rate",1,%,43,,fiscal.royalties.4.rate
+Fiscal,"Royalties, Growth and Sustainability levy (listed under royalties): base",Not stated,,,,fiscal.royalties.4.base
+Fiscal,Income tax,35,% corporate tax,43,Losses carried forward 4 years (Table 23).,fiscal.income_tax
+Fiscal,State participation,10,% free carry,43,Government of Ghana right to a 10% free carry once in production (p4 fn 2).,fiscal.state_participation
+Fiscal,Other levies,"GETFund levy 2.5% and NHIL 2.5% of goods and services costs, paid the year after cost incurred; COVID-19 HRL levy 1% on non-exempt goods and services; VAT 15% on goods and services (returns every 2 quarters post-construction; goods and services taken as 17% of opex); import duty 5% on operating consumables; withholding tax 20% on non-resident services and 8% on interest and dividends; CDA (community development) fund 1% of NPAT; marketing costs 3%; environmental bond first-year payment US$4,575,905; refining costs 0%; base case 100% equity (Table 23, p43). No fiscal stability agreement mentioned.",,,,fiscal.other_levies
+Capital,Initial capex,185.2,US$M,41,"Upfront capex, Q2 2023 US$, +/-15% accuracy (Primero procedures), incl. US$12.2M contingency; US$173.0M before contingency; Table 1 rounds to US$185M. Includes the US$15.3M early-production modular DMS. Excludes sunk, corporate, exploration, financing, taxes, duties, working capital, FX and escalation (p42); mining mobilisation and pre-production mining are in mining opex (p38, p41). Capital intensity US$64/t of annualised throughput (p1).",capital.initial_capex
+Capital,Breakdown: Site general and infrastructure,23.5,US$M,41,12.7% of total,capital.breakdown.1
+Capital,Breakdown: Process plant - DMS,73.2,US$M,41,39.5% of total,capital.breakdown.2
+Capital,Breakdown: Project indirects,27.6,US$M,41,14.9% of total; JORC table (p69) calls it 'Indirects - EPCM and working capex',capital.breakdown.3
+Capital,Breakdown: Owners costs,33.4,US$M,41,18.0% of total,capital.breakdown.4
+Capital,Breakdown: Modular plant - DMS (early production),15.3,US$M,41,8.3% of total,capital.breakdown.5
+Capital,Breakdown: Contingency,12.2,US$M,41,6.6% of total,capital.breakdown.6
+Capital,Contingency,12.2,US$M,41,"6.6% of total capex (~7.1% of the US$173.0M pre-contingency subtotal, derived); JORC table (p69) says US$12.1M. Pricing basis of the US$173.0M: 79.0% priced, 15.8% estimated, 5.2% allowance (Table 21 p42).",capital.contingency
+Capital,Sustaining capex,112.2,US$M LOM,21,"Table 22 (p42) totals US$158.0M including US$45.8M closure. Sustaining part is dominated by land access and resettlement US$98.9M; others: plant and buildings 7.0, infrastructure and equipment 2.9, vehicles 1.1, tailings line 0.9, TSF stages 2-3 0.8, water line 0.5, sediment control 0.1 (US$M).",capital.sustaining_capex
+Capital,Closure cost,45.8,US$M,42,"Rehabilitation and closure, LOM (Table 22); JORC table (p69) says US$45.7M. Environmental bond first-year payment US$4,575,905 (p43).",capital.closure_cost
+Capital,Construction period,30,"months, DFS completion (Jun-2023) to first ore in main plant (Jan-2026)",35,"Zero-float schedule; critical path is ESIA/RAP and the environmental permit. Table 16 (p36): break ground Sep-2024, early-plant first product Apr-2025, power on Sep-2025, main plant construction complete Nov-2025, first ore Jan-2026, first SC6 shipment Feb-2026.",capital.construction_period_months
+Capital,Ramp-up,"Early production: modular DMS with contract crushing from Q2 2025 (first product Apr-2025), ~450kt ore over ~9 months (Table 10 footnote says the early-production phase covers 14 months) (p3, p18, p27, p36). Main 2.7Mtpa plant: first ore Jan-2026; 2026 feed 2.0Mt, running at 75% of nominal capacity on an annualised basis; 2.7Mtpa from 2027 (p18, p44). Mine plan has a 3-5 month mining ramp-up (p67). Year 4 output dips on higher P2 ore (p44).",,,,capital.ramp_up
+Economics,"Price deck, 2025: price",3000,"US$/t SC6, FOB Ghana",44,"SC5.5 US$2,613/t; secondary product US$375/t. SC6 = median consensus forecast; SC5.5 = (5.5/6) x SC6 x 0.95; secondary product = 45% discount to SC6 Li2O unit price x grade ratio (p44). Real vs nominal basis not stated.",economics.price_deck.1.price
+Economics,"Price deck, 2026: price",2557,"US$/t SC6, FOB Ghana",44,"SC5.5 US$2,227/t; secondary product US$286/t.",economics.price_deck.2.price
+Economics,"Price deck, 2027: price",2000,"US$/t SC6, FOB Ghana",44,"SC5.5 US$1,742/t; secondary product US$222/t.",economics.price_deck.3.price
+Economics,"Price deck, 2028: price",1841,"US$/t SC6, FOB Ghana",44,"SC5.5 US$1,603/t; secondary product US$176/t.",economics.price_deck.4.price
+Economics,"Price deck, 2029: price",1770,"US$/t SC6, FOB Ghana",44,"SC5.5 US$1,541/t; secondary product US$191/t.",economics.price_deck.5.price
+Economics,"Price deck, 2030: price",1666,"US$/t SC6, FOB Ghana",44,"SC5.5 US$1,451/t; secondary product US$189/t.",economics.price_deck.6.price
+Economics,"Price deck, 2031: price",1560,"US$/t SC6, FOB Ghana",44,"SC5.5 US$1,359/t; secondary product US$163/t.",economics.price_deck.7.price
+Economics,"Price deck, 2032: price",1452,"US$/t SC6, FOB Ghana",44,"SC5.5 US$1,264/t; secondary product US$155/t.",economics.price_deck.8.price
+Economics,"Price deck, 2033: price",1410,"US$/t SC6, FOB Ghana",44,"SC5.5 US$1,228/t; secondary product US$144/t.",economics.price_deck.9.price
+Economics,"Price deck, 2034: price",1410,"US$/t SC6, FOB Ghana",44,"SC5.5 US$1,228/t; secondary product US$139/t.",economics.price_deck.10.price
+Economics,"Price deck, 2035: price",1410,"US$/t SC6, FOB Ghana",44,"SC5.5 US$1,228/t; secondary product US$154/t.",economics.price_deck.11.price
+Economics,"Price deck, 2036: price",1410,"US$/t SC6, FOB Ghana",44,"SC5.5 US$1,228/t; secondary product US$152/t.",economics.price_deck.12.price
+Economics,"Price deck, LOM average SC6: price",1695,"US$/t SC6, FOB Ghana",4,,economics.price_deck.13.price
+Economics,"Price deck, LOM average SC5.5: price",1478,"US$/t SC5.5, FOB Ghana",4,,economics.price_deck.14.price
+Economics,"Price deck, LOM average spodumene concentrate (SC6/SC5.5 ~50:50 mix): price",1587,"US$/t concentrate, FOB Ghana port",21,"Headline 'conservative LOM concentrate pricing' (p1); also the Ore Reserve price (p21, p70).",economics.price_deck.15.price
+Economics,"Price deck, LOM average secondary product: price",186,"US$/t secondary product (~1.16% Li2O), FOB Ghana",4,JORC table (p70) says US$187/t.,economics.price_deck.16.price
+Economics,Discount rate,8,% per annum,43,Real/nominal not stated; base case 100% equity funded.,economics.discount_rate
+Economics,NPV: post-tax,1498,US$M,4,"NPV8, 100% Project basis, ungeared (100% equity), FOB Ghana pricing per Table 24.",economics.npv.1
+Economics,"NPV: post-tax, Inferred excluded (sensitivity)",1404.8,US$M,67,"Printed as 'US$1,404,840' (evidently US$'000); all Inferred plant feed treated as waste.",economics.npv.2
+Economics,NPV: pre-tax,,US$M,,Not stated in the document.,economics.npv.3
+Economics,IRR: post-tax,105,%,4,,economics.irr.1
+Economics,"IRR: post-tax, Inferred excluded (sensitivity)",104.5,%,67,,economics.irr.2
+Economics,IRR: pre-tax,,%,,Not stated in the document.,economics.irr.3
+Economics,Payback,19,months,4,~1.6 years; start point (first production or start of construction) not stated.,economics.payback_years
+Economics,"Revenue, life of mine",6566,US$M,4,"All products, FOB: spodumene concentrate US$5,687M + secondary product US$878M (Table 25 p45).",economics.lom_revenue
+Economics,Annual EBITDA,316,US$M per year (LOM average),1,"LOM EBITDA US$3,798M, EBIT US$3,527M, NPAT US$2,284M (p45). Post-tax surplus cash flow is US$2,438M in Table 1 (p4; 'US$2.4bn' in highlights) but US$2,253M in Table 25 (p45).",economics.annual_ebitda
+Economics,Sensitivities,"Figure 14 (p47): tornado of post-tax NPV8 for +/-25% changes in Li price, head grade, Li recovery, all opex, mining costs, transport, processing costs and capex (no data labels; by eye, price -25%/+25% moves NPV8 from ~US$1.5bn to ~US$0.9bn/~US$2.1bn). Text: a 10% price change moves post-tax NPV8 by 17.0%, head grade 16.5%, recovery 13.8%; among costs, mining matters most, then concentrate transport, then processing; insensitive to capex (p47). JORC table (p70): NPV8 stays positive under -25% price, an FX change, +25% opex or +25% capex. Inferred-excluded case: NPV8 US$1,404.8M, IRR 104.5% (p67).",,,,economics.sensitivities
+
+Risks,"What the study itself says could go wrong, or is not settled yet."
+No.,Risk
+1,Environmental permit: the only EXTREME (uncontrolled) project risk is obtaining and keeping the EP; residual MEDIUM after ESIA/RAP readiness works (p48).
+2,Schedule has zero float; critical path is the ESIA and RAP needed for the environmental permit (p35).
+3,"Mining Lease not yet granted: needs a Minerals Commission application and parliamentary ratification (targeted Jul-2024) plus transfer of part of PL3/109 to Barari; several licence renewals in process (p7-8, p35-36)."
+4,Ghana presidential and parliamentary elections (Dec-2024) fall inside the build schedule (p36).
+5,"Land access and resettlement: US$98.9M LOM cost and a RAP required; >3,562 people within 2km of mineralisation (2020 survey); impacts on homes, crops and land (p33, p42, p70)."
+6,"Cultural heritage: 33 shrines/heritage sites, some may need relocation in consultation with Deity-Heads (p33)."
+7,"Inferred Resource is 6% of plant feed (1.7Mt), with low geological confidence (p18, p22)."
+8,"Metallurgy: P2 ore recovers poorly in DMS (7.0% to SC6, 14.9% to SC5.5) and is capped at 10% of the blend; recoveries rely on a 0.85mm DMS bottom size and lab-to-plant factors (p23-24)."
+9,"Secondary-product market: priced from preliminary off-taker discussions at a 45% discount; risk if the low-grade lithium product market weakens (p44, p49)."
+10,"HV powerline relocation (two lines, ~30km of new line, major shutdown) must precede mining of Ewoyaa Main (p18, p29)."
+11,Groundwater drawdown may lower water levels in nearby settlements (rated low) (p29).
+12,No lithium mining or processing experience in Ghana; expatriates needed for start-up and training (p37).
+13,"Risk register also covers infrastructure, logistics, electrical supply, water modelling, tailings and security; HAZID high hazards are personnel-vehicle interactions (p48)."
+14,NPV is most sensitive to lithium price: a 10% price change moves post-tax NPV8 by 17% (p47).

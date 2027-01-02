@@ -149,4 +149,4 @@ Receivables,Receivables 45 days (p447).
 NPV,"The study’s headline is its “with equity” cash flow, US$56M above the rows printed above it and not explained (p453)."
 Year-by-year plan,"Ore milled and head grade, 2026-2036 (p443), with the 85 kt milled in 2025 added to the first year; recovery 86% in every year (the table’s copper recovered gives 85.6-86.3%)."
 NPV to check against,"The checks test the engine against the study’s own after-tax rows (p453) at its 8% and mid-year timing: the headline adds a “with equity” line, US$56M above them, that the report does not explain."
-Research extract,"data/studies/C03.json, with the words each figure was taken from."
+Research extract,"data/studies/C03.csv, with the page and words each figure was taken from."

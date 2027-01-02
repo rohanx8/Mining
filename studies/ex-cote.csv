@@ -133,4 +133,4 @@ Receivables,"Receivables 30 days and payables 45 days; the US$18.9M of inventory
 Closure,Closure is net of salvage (p352).
 Build time,"The project takes 30 months to build (p348), but the cash flow spends all the capital in two years (p365), so the build is two years. The report does not discount the first of them (p365). The calculator discounts every year from its end, which takes 5% off and is most of the gap."
 Year-by-year plan,"Year-by-year plan, Years 1-16: mill feed, direct and from stockpiles, and the waste mined in the year per tonne milled (Table 22-2, p365). The report prints no grade by year. Each one is the year’s recovered gold over its feed at the plan’s 91.8% recovery (p250); together they average 0.98 g/t, as in the reserve (p48)."
-Research extract,"data/studies/G10.json, with the words each figure was taken from."
+Research extract,"data/studies/G10.csv, with the page and words each figure was taken from."

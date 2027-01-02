@@ -1,0 +1,159 @@
+﻿Research notes S06b: Finniss Lithium Project (Stage 1)
+"What the study says, figure by figure, with the page of its PDF. Value: as the study gives it, in its own money; blank where it gives none. Key: the figure’s name in this file. The Mine Valuation Tool does not read these notes: studies/ex-finniss.csv is the study file made from them."
+
+Section,Item,Value,Unit,Page,Note,Key
+The study,Notes number,S06b,,,,id
+The study,Project,Finniss Lithium Project (Stage 1),,,,project
+The study,Company,Core Lithium Ltd (ASX: CXO),,,,company
+The study,Country,Australia,,,,country
+The study,Location,"Bynoe Pegmatite Field near Darwin, Northern Territory. The Grants deposit (plant site, ML31726) has BP33, Carlton and Hang Gong nearby: p4 says all are within a 3 km radius of the plant, while p11 puts BP33 ~6 km south of Grants. 25 km from Port Darwin (88 km by road); about 1 h drive from Darwin airport and city (p4, p11, p27)",,,,location
+The study,Stage,DFS,,,,stage
+The study,Study date,"2021-07-26 (ASX announcement; the key assumptions table is headed 'DFS June 2021'; Ore Reserve effective 2021-07-26). Updates the April 2019 DFS and the June 2020 PFS (p1, p4, p39, p87)",,,,study_date
+The study,Currency,"A$ for cash flows, capex and NPV; US$ for concentrate prices and unit operating costs (p34, p57)",,,,currency
+The study,Exchange rate assumption,0.7,US$ per A$,2,"AUD:USD 0.70 (p2, p34, p37). The Ore Reserve cut-off text cites US$0.65 (p59) and US$0.70 (p79)",fx_assumption
+The study,Real or nominal,real,,,,real_or_nominal
+The study,Pages scanned,"1-89 (all; JORC Table 1 on pp62-89 read for modifying factors). PDF pages 2, 23, 33-35, 37-38 and 40 checked visually",,,,pages_scanned
+Ownership,"Core Lithium Ltd, through its 100%-owned subsidiary Lithium Developments (Grants NT) Pty Ltd: share",100,%,16,"'Core's 100% owned Finnis Lithium Project' (p16); 'wholly owned' (p2); EL29698 is 100% owned via Lithium Developments Pty Ltd (p69). Lithium Royalty Corporation holds a 2.5% gross revenue royalty, not equity (p36)",ownership.1.share
+Deposit,"Resource, Measured: tonnes",4.09,Mt,20,"Grants 1.96 Mt @ 1.50%, BP33 1.50 Mt @ 1.52%, Carlton 0.63 Mt @ 1.31%; 60.5 kt Li2O contained",deposit.resource.1.tonnes_Mt
+Deposit,"Resource, Measured: grade",1.48,% Li2O,20,,deposit.resource.1.grade_Li2O_pct
+Deposit,"Resource, Indicated: tonnes",4.18,Mt,20,56.3 kt Li2O contained,deposit.resource.2.tonnes_Mt
+Deposit,"Resource, Indicated: grade",1.36,% Li2O,20,,deposit.resource.2.grade_Li2O_pct
+Deposit,"Resource, Inferred: tonnes",6.45,Mt,20,76.7 kt Li2O contained,deposit.resource.3.tonnes_Mt
+Deposit,"Resource, Inferred: grade",1.19,% Li2O,20,,deposit.resource.3.grade_Li2O_pct
+Deposit,"Resource, Total: tonnes",14.72,Mt,20,"193.5 kt Li2O. Cut-off 0.75% Li2O (Sandras 0.6%; Hang Gong and Booths/Lees 0.7%). Reported inclusive of Ore Reserves (p58, p78). Quoted as '15Mt @ 1.3%' (p16). Grants was updated in this release; the other deposits are from the 15 June 2020 MRE",deposit.resource.4.tonnes_Mt
+Deposit,"Resource, Total: grade",1.32,% Li2O,20,,deposit.resource.4.grade_Li2O_pct
+Deposit,"Reserve, Proved: tonnes",3.8,Mt,6,52.1 kt Li2O,deposit.reserve.1.tonnes_Mt
+Deposit,"Reserve, Proved: grade",1.4,% Li2O,6,,deposit.reserve.1.grade_Li2O_pct
+Deposit,"Reserve, Probable: tonnes",3.7,Mt,6,45.8 kt Li2O,deposit.reserve.2.tonnes_Mt
+Deposit,"Reserve, Probable: grade",1.2,% Li2O,6,,deposit.reserve.2.grade_Li2O_pct
+Deposit,"Reserve, Total: tonnes",7.4,Mt,6,"97.9 kt Li2O. Open pit 3.2 Mt @ 1.4% (Grants 2.1, Hang Gong 1.1); underground 4.2 Mt @ 1.3% (Grants UG 0.3, BP33 2.3, Carlton 1.6). Cut-off 0.75% Li2O for open pit and 0.61% Li2O (A$75/t NSR) for underground (p22, p79). Reserve price basis US$744/t at US$0.65/A$ (p59), or US$687/t at US$0.70/A$ (p79). Effective 2021-07-26; not audited (p88)",deposit.reserve.3.tonnes_Mt
+Deposit,"Reserve, Total: grade",1.3,% Li2O,6,,deposit.reserve.3.grade_Li2O_pct
+Deposit,Inferred share of the mine plan,2,% of production target,2,"The production target is 98% Proved+Probable and 2% Inferred. The open pits are 5% Inferred (Grants schedule 3% of 2.14 Mt; Hang Gong 8% of 1.09 Mt) (p7-8). Within the Ore Reserve itself, Inferred material is treated as waste (p80)",deposit.inferred_share_of_mine_plan
+Deposit,Mining method,"Open pit then underground, all by contractors. The Grants open pit is mined in two stages, with 40-70 m of weathered/transitional pre-strip; drill and blast except free-dig oxide. Next come Grants underground (up-hole retreat, no backfill) and the BP33 and Carlton underground mines (sublevel open stoping with 15 m x 15 m pillars, no backfill). The Hang Gong open pit (single phase) comes last (p5, p7-14, p58)",,,,deposit.mining_method
+Deposit,Strip ratio,21.6,"waste:ore (bcm basis), open pits",23,25.81 Mbcm waste vs 1.19 Mbcm ore; 27.0 Mbcm total open-pit material,deposit.strip_ratio
+Deposit,Ore type notes,"Fresh, very coarse-grained spodumene-alpha in LCT pegmatites of the Bynoe Pegmatite Field. Subvertical bodies 5-25 m wide (Carlton 5-15 m). The Grants pegmatite is weakly zoned with very consistent lithium grade. Ore lies ~50 m (Grants) and ~70 m (Hang Gong) below surface, under weathered cover. Fe is treated as a deleterious element, partly from steel contamination during drilling. SG = 0.0666 x Li2O% + 2.613 (p17-18, p74, p79)",,,,deposit.ore_type_notes
+Mining,Ore mined,0.51–1.33,Mt/y ore (range FY22-FY29),23,"Plant feed is about 1.08-1.14 Mt/y in FY23-FY28 (p24). The open-pit fleet's capacity is 16 Mtpa total material (p58). Underground was costed at 1.0 Mtpa (BP33, Carlton) and 0.5 Mtpa (Grants UG)",mining.ore_mined_Mtpa
+Mining,Total ore mined,7.442,Mt,23,"7,442,151 t @ 1.31% Li2O: open pit 3.23 Mt @ 1.36%; underground development 0.29 Mt @ 1.32%; stoping 3.92 Mt @ 1.27%",mining.total_ore_mined_Mt
+Mining,Life of mine,8,years,2,Processing ends Feb-2029 (p39); open pits active about 5 years including pre-strip (p5),mining.life_of_mine_years
+Mining,Dilution,Grants OP 6.5; Hang Gong OP 12.4; underground 10,% of ore tonnes,80,"Open-pit figures come from regularised models (SMU 5 x 5 x 2.5 m) (p60, p80); underground from p81",mining.dilution_pct
+Mining,Mining recovery,Grants OP ore loss 8.5; Hang Gong OP ore loss 18.9; underground stoping recovery 95,%,80,"Open-pit ore loss (p60, p80); underground stoping recovery (p81). The Hang Gong undiluted and ore-loss grades differ between p60 and p80",mining.mining_recovery_pct
+Mining,Mining cost,10.79,"A$/bcm material mined (open pit, LOM average)",83,"Underground A$53.16/t mined (p84). Per tonne of concentrate: OP US$106/t, UG US$133/t (p34)",mining.mining_cost
+Processing,Route,"Gravity-only dense media separation (DMS). Four-stage crushing to P100 6.3 mm, then screening into -6.3+2 mm coarse and -2+0.5 mm fines. Primary and secondary coarse DMS, with re-crush of middlings/secondary floats; separate fines DMS; reflux classifier and mica removal. The -0.5 mm fines go to the TSF; DMS rejects are stockpiled with nil revenue. Primero is EPC and O&M contractor; Nagrom ran four generations of testwork (p25-26, p59)",,,,processing.route
+Processing,Throughput,1,Mtpa (design),2,1.0-1.1 Mtpa in the key assumptions table (p39); 1.08-1.14 Mt crushed per year in FY23-FY28 (p24),processing.throughput_Mtpa
+Processing,Head grade,1.31,% Li2O,2,LOM average grade mined and processed; the plant is designed for a 1.4-1.5% Li2O head grade (p25),processing.head_grade_Li2O_pct
+Processing,Recovery,71.7,% Li2O,2,"Held constant at all feed grades (p84). Testwork gave 69.8% at 6.07% grade, interpolated to 70.0% at 6.0%, 71.7% at 5.5% and 73.7% at 5.0% (p25, p60); the plan pairs 71.7% with a 5.8% concentrate",processing.recovery_pct
+Processing,Concentrate grade,5.8,% Li2O,2,"Priced pro rata to SC6 (factor 96.67%, p84); 100% payable",processing.concentrate_grade_Li2O_pct
+Processing,Concentrate a year,175,kt/y,2,"LOM average after start of commercial production. Up to 197 kt/y (p2; 197.0 kt in FY26, p24); LOM total 1,206.6 kt (1.21 Mt)",processing.concentrate_output_ktpa
+Processing,By-products,"None. No by-product recovery is assumed in the resource (p74). DMS rejects are stockpiled for possible future use with nil revenue, and -0.5 mm fines are discarded to the TSF (p59, p81). Spodumene DSO is treated as the first saleable product only for the NT royalty calculation (p36); the port agreement also contemplates DSO exports (p30)",,,,processing.by_products
+Processing,Processing cost,103,US$/t concentrate,34,"A$24.38/t ore treated, from the crushing & screening tender and Primero's O&M proposal (p83)",processing.processing_cost
+Site overheads,Site G&A,11,US$/t concentrate,34,A$16.15/t concentrate produced (p83),overheads.site_GA
+Site overheads,Power source,Not specified in the release. The site is 10 km from an NT electricity grid connection and 15 km from a 310 MW gas-fired power station (p27). Core ran a pre-qualification tender for power supply and a commercial evaluation of natural gas and diesel options (p54). Initial capex includes A$7.5M for power & water supply (p32),,,,overheads.power_source
+Site overheads,Power cost,,,,,overheads.power_cost
+Site overheads,"Workforce, camp and FIFO","Residential workforce with no camp or FIFO: the workforce will be engaged on a residential basis (p83), less than a 1 h commute from Darwin (p3). About 48 people at the processing plant at full capacity (p25). Contract mining: Lucas Total Contract Solutions for the open pit and an underground contractor chosen from tendered quotes. Primero operates the plant (p9, p11, p25, p32)",,,,overheads.workforce_camp_fifo
+Logistics,Product route,"Concentrate is loaded into road trains at the Grants plant and hauled 88.31 km on sealed public roads (Cox Peninsula Road, Stuart Highway, Tiger Brennan Drive, Berrimah Road) to East Arm Wharf, Darwin Port, then ship-loaded for export to Asia (p30)",,,,logistics.product_route
+Logistics,Mode,"Road train to port (95 t payload, about 10 movements/day at nameplate), then bulk ship",,,,logistics.mode
+Logistics,Distance,88.31,km by road,30,Also '88 km by an entirely sealed road' (p82); 25 km straight-line from Port Darwin (p27),logistics.distance_km
+Logistics,Haulage cost,8.62,A$/t product,83,Accepted tender rate from preferred contractor Qube Bulk. The C1 line 'Haulage & Logistics' is US$12/t concentrate (p34),logistics.haulage_cost
+Logistics,Port,Darwin Port - East Arm Wharf (EAW): Berth 2 bulk berth with rail-mounted dry bulk ship loader; vessels up to Panamax (p30-31),,,,logistics.port
+Logistics,Port cost,,,,,logistics.port_cost
+Logistics,Ocean freight,20,US$/t concentrate,38,"Long-term average Darwin-Asia freight, used to convert Roskill CIF China prices to FOB (also p2, p34)",logistics.ocean_freight
+Logistics,Sale basis,FOB Darwin (Roskill CIF China less US$20/t freight),,,,logistics.sale_basis
+Logistics,Infrastructure to build,"No rail or port construction. Product moves on existing sealed public roads and through existing Darwin Port (DPO) facilities under a 5-year Port Operating Agreement; Core's subsidiary supplies all labour to operate the DPO facilities when handling its product (p30-31). Project-funded items in initial capex: roads A$0.6M, power & water supply A$7.5M, TSF & water management A$6.4M (p32). Also a second (western) water dam (p28), and GHD pavement designs for the main access road and an airstrip (p53). The Cox Peninsula Road must be realigned for the Hang Gong pit, which still needs approval (p82)",,,,logistics.infrastructure_built
+Logistics,Notes,"Port and ship-loading costs are not disclosed separately. C1 includes transport, port and ship-loading (p2), and the only logistics line is Haulage & Logistics at US$12/t (p34); Darwin Port supplied the handling cost estimates (p36). A formal port access application has been lodged and Darwin Port is studying the project's access requirements (p82). The site is within 0.5 km of a sealed road to the port; rail is nearby but not used (p3, p27). ERM found the lowest projected Scope 3 emissions among Australian peer projects because of port proximity (p41)",,,,logistics.notes
+Operating costs,Breakdown: Open pit mining,106,US$/t concentrate,34,LOM averages per tonne of total concentrate; components sum to C1,operating_costs.breakdown.1
+Operating costs,Breakdown: Underground mining,133,US$/t concentrate,34,,operating_costs.breakdown.2
+Operating costs,Breakdown: Processing,103,US$/t concentrate,34,,operating_costs.breakdown.3
+Operating costs,Breakdown: Haulage & logistics,12,US$/t concentrate,34,,operating_costs.breakdown.4
+Operating costs,Breakdown: Site G&A,11,US$/t concentrate,34,,operating_costs.breakdown.5
+Operating costs,Breakdown: C1 operating cost,364,US$/t concentrate,34,,operating_costs.breakdown.6
+Operating costs,Breakdown: Royalties,36,US$/t concentrate,34,,operating_costs.breakdown.7
+Operating costs,Breakdown: Sustaining & UG development capex,41,US$/t concentrate,34,,operating_costs.breakdown.8
+Operating costs,Breakdown: AISC (FOB),441,US$/t concentrate,34,,operating_costs.breakdown.9
+Operating costs,Breakdown: Open pit mining unit rate,10.79,A$/bcm mined,83,,operating_costs.breakdown.10
+Operating costs,Breakdown: Underground mining unit rate,53.16,A$/t mined,84,,operating_costs.breakdown.11
+Operating costs,Breakdown: Processing unit rate,24.38,A$/t ore treated,83,,operating_costs.breakdown.12
+Operating costs,Breakdown: G&A unit rate,16.15,A$/t concentrate,83,,operating_costs.breakdown.13
+Operating costs,Breakdown: Road transport (Qube Bulk tender),8.62,A$/t product,83,,operating_costs.breakdown.14
+Operating costs,Breakdown: Total operating cost excl. pre-strip,520,A$/t concentrate,83,,operating_costs.breakdown.15
+Operating costs,C1 or FOB cost,364,US$/t concentrate,2,"FOB: mining, processing, transport, port, ship-loading and G&A; excludes royalties and sustaining capital. LOM average from commercial production at 0.70 US$/A$. By year (Fig. 20, p35): FY23 422, FY24 300, FY25 351, FY26 405, FY27 374, FY28 453, FY29 203",operating_costs.C1_or_FOB_cost
+Operating costs,AISC,441,US$/t concentrate,2,"C1 plus royalties (US$36/t) plus sustaining capital (US$41/t); excludes non-sustaining capex. By year (Fig. 21, p35): FY23 467, FY24 397, FY25 476, FY26 502, FY27 424, FY28 494, FY29 271",operating_costs.AISC
+Fiscal,"Royalties, Lithium Royalty Corporation (private) production royalty: rate",2.5,% of gross revenue,36,"2.115% after the Stage 1 payment (A$6.875M received in 2019). It rises by 0.385% to 2.5% when LRC pays the A$1.25M balance, due once the project has a 15 Mt JORC resource and the plant has run continuously for more than 14 days",fiscal.royalties.1.rate
+Fiscal,"Royalties, Lithium Royalty Corporation (private) production royalty: base",Gross revenue from sale of Finniss products,,,,fiscal.royalties.1.base
+Fiscal,"Royalties, Northern Territory government royalty (Mineral Royalty Act, hybrid regime): rate","Greater of 20% of net value less A$10,000, or 1% / 2% / 2.5% of gross production revenue (royalty year 1 / 2 / 3 onward)",rate rule,36,"Payable only where annual gross production revenue exceeds A$500,000. Core assumes spodumene DSO is the first saleable product, priced from the 2017 Yahua offtake terms",fiscal.royalties.2.rate
+Fiscal,"Royalties, Northern Territory government royalty (Mineral Royalty Act, hybrid regime): base","Net value (gross realisation less operating costs, capital recognition deduction, eligible exploration and s4CA deductions), or gross production revenue",,,,fiscal.royalties.2.base
+Fiscal,"Royalties, Total royalties (LOM average): rate",36,US$/t concentrate,34,,fiscal.royalties.3.rate
+Fiscal,"Royalties, Total royalties (LOM average): base",Both royalties combined,,,,fiscal.royalties.3.base
+Fiscal,Income tax,30,% corporate tax rate,36,Gross tax losses of A$75.3M (A$22.6M tax effect) applied,fiscal.income_tax
+Fiscal,State participation,,,,,fiscal.state_participation
+Fiscal,Other levies,None stated beyond royalties and income tax. NPV8 is A$221M pre-tax and A$170M post-tax; free cash flow is A$344M pre-tax and A$267M post-tax (p3),,,,fiscal.other_levies
+Capital,Initial capex,88.9,A$M,32,"Headline A$89M, including A$33.9M of Grants pre-strip up to the month before first revenue. The JORC table (p83) cites 'A$128 million ... pre-production capital component $89 million'",capital.initial_capex
+Capital,Breakdown: DMS plant (Primero EPC estimate),37.9,A$M,32,,capital.breakdown.1
+Capital,Breakdown: Power & water supply,7.5,A$M,32,,capital.breakdown.2
+Capital,Breakdown: Site establishment & setup,1.1,A$M,32,,capital.breakdown.3
+Capital,Breakdown: TSF and water management,6.4,A$M,32,,capital.breakdown.4
+Capital,"Breakdown: Mobilisation, utilities and services",1.7,A$M,32,,capital.breakdown.5
+Capital,Breakdown: Roads,0.6,A$M,32,,capital.breakdown.6
+Capital,Breakdown: Start-up and construction subtotal,55,A$M,32,,capital.breakdown.7
+Capital,"Breakdown: Pre-strip, Grants open pit",33.9,A$M,32,,capital.breakdown.8
+Capital,Breakdown: Total initial capital,88.9,A$M,32,,capital.breakdown.9
+Capital,Breakdown: Production capital: Grants underground (sustaining 11.9 + non-sustaining 2.0),13.9,A$M,33,,capital.breakdown.10
+Capital,Breakdown: Production capital: BP33 underground (26.5 + 11.7),38.2,A$M,33,,capital.breakdown.11
+Capital,Breakdown: Production capital: Carlton underground (29.8 + 5.1),34.9,A$M,33,,capital.breakdown.12
+Capital,Breakdown: Production capital: Hang Gong open pit (non-sustaining),47,A$M,33,,capital.breakdown.13
+Capital,Breakdown: Production capital: other (sustaining),1.6,A$M,33,,capital.breakdown.14
+Capital,"Breakdown: Closure, clean-up & decommissioning",8,A$M,33,,capital.breakdown.15
+Capital,Breakdown: Capital recovery / equipment disposal,-15.8,A$M,33,,capital.breakdown.16
+Capital,Breakdown: Total production capital (excluding initial),127.8,A$M,33,Sustaining A$69.8M plus non-sustaining A$58.0M,capital.breakdown.17
+Capital,Contingency,10-12.5% of infrastructure direct costs; open pit 2.5% of load & haul costs (dayworks); underground 7.5% of capital plus a 5% unplanned-work factor on development unit costs,framework,32,"Total contingency amount not disclosed. Underground pre-production capital including 7.5% contingency: Grants A$11.08M, BP33 A$18.40M, Carlton A$24.11M (p11-14)",capital.contingency
+Capital,Sustaining capex,69.8,A$M,33,"Table 14 rounds this to A$69M (p39). Non-sustaining capital adds A$65.8M excluding closure (A$66M, p39), or A$58.0M after net closure. The AISC component is US$41/t (p34)",capital.sustaining_capex
+Capital,Closure cost,8,A$M,33,"Offset by A$15.8M of capital recovery and equipment disposal, giving a net A$7.8M inflow",capital.closure_cost
+Capital,Construction period,,,,,capital.construction_period_months
+Capital,Ramp-up,"No construction duration is given. FID targeted for 2021, with construction to start before end-2021 (p1, p3); first concentrate sale expected before end-2022 (p3); construction and ramp-up assumed to begin in FY2022 (p34). First ore is mined in Month 6 of the mine schedule (p7). Concentrate output is 15.5 kt in FY22, then 190.5 kt in FY23 (p24). Payback from first sale is 2.0 years, or 25 months (p39, p45)",,,,capital.ramp_up
+Economics,"Price deck, LOM average (received price, 5.8% concentrate): price",743,US$/t FOB,2,"Roskill April 2021 forecast: CIF China less US$20/t freight, with a pro-rata grade adjustment to 5.8% Li2O; real. Labelled 'SC 6.0% Price (LOM)' in Table 14 (p39)",economics.price_deck.1.price
+Economics,"Price deck, 2021 (Roskill Apr-21 SC6, CIF China, real): price",700,US$/t,38,p84 lists the same yearly deck (real) under a mention of a Benchmark Mineral Intelligence study,economics.price_deck.2.price
+Economics,"Price deck, 2022 (Roskill Apr-21 SC6, CIF China, real): price",761,US$/t,38,,economics.price_deck.3.price
+Economics,"Price deck, 2023 (Roskill Apr-21 SC6, CIF China, real): price",708,US$/t,38,,economics.price_deck.4.price
+Economics,"Price deck, 2024 (Roskill Apr-21 SC6, CIF China, real): price",806,US$/t,38,805 in the JORC table (p84),economics.price_deck.5.price
+Economics,"Price deck, 2025 (Roskill Apr-21 SC6, CIF China, real): price",872,US$/t,38,,economics.price_deck.6.price
+Economics,"Price deck, 2026 (Roskill Apr-21 SC6, CIF China, real): price",811,US$/t,38,,economics.price_deck.7.price
+Economics,"Price deck, 2027 (Roskill Apr-21 SC6, CIF China, real): price",787,US$/t,38,,economics.price_deck.8.price
+Economics,"Price deck, 2028 (Roskill Apr-21 SC6, CIF China, real): price",771,US$/t,38,,economics.price_deck.9.price
+Economics,"Price deck, 2029 (Roskill Apr-21 SC6, CIF China, real): price",723,US$/t,38,,economics.price_deck.10.price
+Economics,"Price deck, 2030 (Roskill Apr-21 SC6, CIF China, real): price",726,US$/t,38,,economics.price_deck.11.price
+Economics,"Price deck, 2022 (SC6 FOB real, modifying-factors table): price",737,US$/t,60,A separate FOB deck in the ASX Listing Rule 5.9.1 material assumptions table; it does not equal the CIF deck less US$20,economics.price_deck.12.price
+Economics,"Price deck, 2023 (SC6 FOB real, modifying-factors table): price",734,US$/t,60,,economics.price_deck.13.price
+Economics,"Price deck, 2024 (SC6 FOB real, modifying-factors table): price",757,US$/t,60,,economics.price_deck.14.price
+Economics,"Price deck, 2025 (SC6 FOB real, modifying-factors table): price",839,US$/t,60,,economics.price_deck.15.price
+Economics,"Price deck, 2026 (SC6 FOB real, modifying-factors table): price",841,US$/t,60,,economics.price_deck.16.price
+Economics,"Price deck, 2027 (SC6 FOB real, modifying-factors table): price",799,US$/t,60,,economics.price_deck.17.price
+Economics,"Price deck, 2028 (SC6 FOB real, modifying-factors table): price",779,US$/t,60,,economics.price_deck.18.price
+Economics,"Price deck, 2029 (SC6 FOB real, modifying-factors table): price",747,US$/t,60,,economics.price_deck.19.price
+Economics,"Price deck, 2030 (SC6 FOB real, modifying-factors table): price",724,US$/t,60,,economics.price_deck.20.price
+Economics,"Price deck, 2031 (SC6 FOB real, modifying-factors table): price",748,US$/t,60,,economics.price_deck.21.price
+Economics,"Price deck, Spot case (SC6 FOB, mid-2021): price",850,US$/t,3,Gives pre-tax NPV8 A$315M and IRR 76%,economics.price_deck.22.price
+Economics,Discount rate,8,% (real),45,Cash flows are in real A$ (p57). Pit optimisation used 10% (p85),economics.discount_rate
+Economics,NPV: pre-tax,221,A$M @8% real,2,Also on p1 and p39,economics.npv.1
+Economics,NPV: post-tax,170,A$M @8% real,2,"Also on p39, p45 and p86",economics.npv.2
+Economics,"NPV: pre-tax (spot case, US$850/t SC6 FOB)",315,A$M @8%,3,,economics.npv.3
+Economics,IRR: pre-tax,52.7,%,39,Rounded to 53% on p1-2,economics.irr.1
+Economics,IRR: post-tax,47.1,%,39,Rounded to 47% on p1-2,economics.irr.2
+Economics,"IRR: pre-tax (spot case, US$850/t SC6 FOB)",76,%,3,,economics.irr.3
+Economics,Payback,2,years from first concentrate sale,39,25 months from first shipment (p45),economics.payback_years
+Economics,"Revenue, life of mine",1281,A$M,39,'A$1.3 billion' on p1,economics.lom_revenue
+Economics,Annual EBITDA,73,A$M/y (LOM average after commercial production),39,LOM EBITDA A$561M (p1). Average annual FCF A$48M (p39); LOM FCF A$344M pre-tax and A$267M post-tax (p3),economics.annual_ebitda
+Economics,Sensitivities,"Post-tax NPV8 (base A$170M), Table 15 (p40): SC6 price -10%/+10% gives A$105M/A$233M; FX +5c/-5c gives A$127M/A$217M; opex +10%/-10% gives A$134M/A$204M; Li recovery -5%/+5% gives A$138M/A$204M; discount rate +2%/-2% gives A$152M/A$190M; growth capex +10%/-10% gives A$161M/A$179M; initial capex +10%/-10% gives A$166M/A$174M. NPV is most sensitive to concentrate price, then AUD:USD and costs, then recoveries; no tested combination gave a zero or negative NPV (p45). At a spot price of US$850/t SC6 FOB, pre-tax NPV8 is A$315M and IRR 76% (p3). The JORC table gives underground-only NPV8 sensitivities (p85-86)",,,,economics.sensitivities
+
+Risks,"What the study itself says could go wrong, or is not settled yet."
+No.,Risk
+1,2% of the production target is Inferred material with low geological confidence (p2)
+2,"Funding is not yet in place: debt, offtake/customer finance and equity are still to be finalised before FID (p1, p3, p46)"
+3,The Hang Gong open pit needs primary environmental approval (a Supplementary Environmental Report) and approval to realign the Cox Peninsula Road (p82)
+4,"Approvals are secured for 7 years through the Notice of Alteration (p19, p43); the remaining underground and open-pit approvals are still expected, not received (p82)"
+5,"Port access: a formal application has been lodged and Darwin Port is still assessing access requirements; the Port Operating Agreement runs 5 years (p31, p82)"
+6,"Water supply depends on adding a second dam to Observation Hill Dam; an ancillary Mineral Lease is under application (p28, p82-83)"
+7,"Grants underground geotechnics (no pillars, breaking into the pit floor) to be further assessed (p11)"
+8,Cyclone season runs December to April; production estimates allow for it (p86)
+9,"The Yahua offtake covers only 300,000 dmt or runs to 30 Nov 2023; further offtake is still under discussion (p44)"
+10,"Concentrate price is the largest sensitivity, followed by AUD:USD and costs (p45)"
+11,"General risks: lithium prices, grade and recovery variation, plant failure, labour disputes, and delays to approvals, financing or construction (p57)"
+12,The Ore Reserve has not been audited (p88)

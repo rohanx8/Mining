@@ -141,4 +141,4 @@ Note about,Note
 Year-by-year plan,"From Table 10 (p18): ore processed and grade, and the strip as waste per tonne processed (the table’s own ratio divides by ore mined, which includes Inferred ore stockpiled). Year 1 is the 14-month early production phase, 453 kt through modular DMS."
 Open-pit cost,Mining US$3.82/t mined by the contractor and US$0.10 for the owner’s management (p38).
 Build time,"One year to the plan’s first year: the early production plant makes product seven months after ground-break (Sep-24 to Apr-25, Table 16 p36) while the main plant is built (first ore Jan-26); all capex then falls in the build year, a little earlier than the study spends it."
-Research extract,"data/studies/S02.json, with the words each figure was taken from."
+Research extract,"data/studies/S02.csv, with the page each figure was taken from."

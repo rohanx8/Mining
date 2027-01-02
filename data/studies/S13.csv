@@ -1,0 +1,121 @@
+﻿"Research notes S13: Pilgangoora Lithium-Tantalum Project (Pilbara Minerals), Pilbara, Western Australia"
+"What the study says, figure by figure, with the page of its PDF. Value: as the study gives it, in its own money; blank where it gives none. The study’s words: what it prints there. Worked out from: how a figure it does not print was reached. Key: the figure’s name in this file. The Mine Valuation Tool does not read these notes: studies/ex-pilgangoora.csv is the study file made from them."
+
+Section,Item,Value,Unit,Page,The study’s words,Worked out from,Note,Key
+The study,Notes number,S13,,,,,,id
+The study,Project,"Pilgangoora Lithium-Tantalum Project (Pilbara Minerals), Pilbara, Western Australia",,,,,,project
+The study,Company,Pilbara Minerals Limited (100%),,,,,,company
+The study,Study,"Definitive Feasibility Study for 2 Mt a year, announced on 20 September 2016",,,,,,study
+The study,Source,https://announcements.asx.com.au/asxpdf/20160920/pdf/43b9hfcnxw18g6.pdf,,,,,,source
+The study,Effective date,2016-09-20; reserve of August 2016,,,,,,effective_date
+The study,Currency,AUD,,,,,,currency
+The study,Basis,"100% project basis; post-tax, real A$ at US$0.75 per A$; 10% discount rate. Not the 4 Mt a year expansion published the same day, nor the investment decision of June 2017. Pages are those of the PDF.",,,,,,basis
+Resource,"Measured, tonnes",18,Mt,27,"“Measured 18.0 1.36 150 245,000 5.9”",,,resource.measured_mt
+Resource,"Measured, grade",1.36,% Li2O,27,"“Measured 18.0 1.36 150 245,000 5.9”",,,resource.measured_pct
+Resource,"Indicated, tonnes",65.6,Mt,27,"“Indicated 65.6 1.24 131 812,000 19.0”",,,resource.indicated_mt
+Resource,"Indicated, grade",1.24,% Li2O,27,"“Indicated 65.6 1.24 131 812,000 19.0”",,,resource.indicated_pct
+Resource,"Inferred, tonnes",45,Mt,27,"“Inferred 45.0 1.15 144 515,000 14.2”",,,resource.inferred_mt
+Resource,"Inferred, grade",1.15,% Li2O,27,"“Inferred 45.0 1.15 144 515,000 14.2”",,,resource.inferred_pct
+Resource,"Total, tonnes",128.6,Mt,27,"“TOTAL 128.6 1.22 138 1,572,000 39.2”",,,resource.total_mt
+Reserve,"Proven, tonnes",17.5,Mt,5,"“Proved 17.5 1.31 143 0.94 230,000 5.55”",,,reserve.proven_mt
+Reserve,"Proven, grade",1.31,% Li2O,5,"“Proved 17.5 1.31 143 0.94 230,000 5.55”",,,reserve.proven_pct
+Reserve,"Probable, tonnes",52.3,Mt,5,"“Probable 52.3 1.25 128 1.07 653,000 14.8”",,,reserve.probable_mt
+Reserve,"Probable, grade",1.25,% Li2O,5,"“Probable 52.3 1.25 128 1.07 653,000 14.8”",,,reserve.probable_pct
+Reserve,"Total, tonnes",69.8,Mt,5,"“TOTAL 69.8 1.26 132 1.04 883,000 20.3”",,,reserve.total_mt
+Reserve,"Total, grade",1.26,% Li2O,5,"“TOTAL 69.8 1.26 132 1.04 883,000 20.3”",,,reserve.total_pct
+Reserve,Ta2O5 grade,132,ppm Ta2O5,5,"“TOTAL 69.8 1.26 132 1.04 883,000 20.3”",,,reserve.ta2o5_ppm
+Mine plan,Ore processed,69.8,Mt,11,“LOM Ore Mined Mt 69.8”,,,plan.ore_processed_mt
+Mine plan,Waste,284.3,Mt,11,“LOM Waste Mined Mt 284.3”,,,plan.waste_mt
+Mine plan,Strip ratio,4.07,waste:ore (t/t),11,“LOM Strip Ratio (waste:ore) 4.07”,,,plan.strip_ratio
+Mine plan,Grade processed,1.26,% Li2O,11,“Average Lithium Head Grade % 1.26”,,,plan.grade_processed_pct
+Mine plan,Concentrate a year,314,kt/yr at 6% Li2O,11,“Average Spodumene Concentrate Production ktpa 314”,,,plan.concentrate_ktpa
+Mine plan,"Concentrate, life of mine",11.4,Mt at 6% Li2O,11,“Average Lithium Recovery % 77.5”,69.8 Mt at 1.26% and 77.5% recovery / 6%,,plan.concentrate_lom_mt
+Mine plan,Tantalite a year,321,klb/yr,11,“Average Tantalite Production k lbs pa 321”,,,plan.tantalite_klb_pa
+Mine plan,Mine life,36,years,11,“Life of Mine (LOM) Years 36”,,,plan.mine_life_years
+Mine plan,Inferred share of the mine plan,0,%,5,“only JORC Mineral Resources in the Measured and Indicated categories.”,the plan is the Proved and Probable reserve,,plan.inferred_share_pct
+Mine plan,Mining method,"open pit, trucks and excavators",,5,"“The mining method is based on conventional open pit mining, and was evaluated for truck and hydraulic”",,,plan.mining_method
+Plant,Throughput,2,Mt/yr,11,“Plant Feed Rate Mtpa 2.0”,,,plant.throughput_mtpa
+Plant,Recovery,77.5,%,11,“Average Lithium Recovery % 77.5”,,,plant.recovery_pct
+Plant,"Flotation recovery, eastern zone",70,%,8,“Eastern 70.0 6.0”,,,plant.flotation_recovery_eastern_pct
+Plant,"Flotation recovery, western zone",73.3,%,8,“Western 73.3 5.5”,,,plant.flotation_recovery_western_pct
+Plant,"Flotation recovery, central zone",71.6,%,8,“Central 71.6 6.0”,,,plant.flotation_recovery_central_pct
+Plant,Process route,"crushing, dense media separation, gravity, grinding, flotation and magnetic separation",,7,"“The concentrator has six key areas including; crushing, feed preparation, dense media separation, gravity”",,,plant.process_route
+Plant,Testwork,about 150 batch flotation tests; bulk pilot samples still to come,,8,“Some 150 batch flotation tests have been conducted to date under various conditions. The flotation”,,,plant.testwork
+Plant,Pilot samples,not yet available,,14,“interest to enter into exclusive agency agreements once bulk pilot plant samples are available for testing.”,,,plant.pilot_samples
+Plant,Power,power station run by a contractor; the fuel is not stated,,21,“• Power Station – Contractor Operated;”,,,plant.power
+Operating costs,Mining per tonne of concentrate,115,A$/t concentrate,12,“Mining 115 87”,,,opex.mining_per_t_conc
+Operating costs,Processing per tonne of concentrate,154,A$/t concentrate,12,“Processing 154 115”,,,opex.processing_per_t_conc
+Operating costs,Transport and loading per tonne of concentrate,48,A$/t concentrate,12,“Transport and Loading 48 36”,,,opex.transport_loading_per_t_conc
+Operating costs,G&A and selling per tonne of concentrate,35,A$/t concentrate,12,"“G&A, and selling costs (incl corporate allocation) 35 26”",,,opex.ga_selling_per_t_conc
+Operating costs,Ocean freight per tonne of concentrate,24,A$/t concentrate,12,“Ocean Frieght 24 18”,,,opex.ocean_freight_per_t_conc
+Operating costs,Total before credit per tonne of concentrate,376,A$/t concentrate,12,“Total Cash Operating Costs (before tantalite credit) CFR 376 282”,,,opex.total_before_credit_per_t_conc
+Operating costs,Tantalite credit per tonne of concentrate,-100,A$/t concentrate,12,“Less: Tantalite Credit (100) (75)”,,,opex.tantalite_credit_per_t_conc
+Operating costs,Total after credit per tonne of concentrate,276,A$/t concentrate,12,“Total Cash Operating Costs (after tantalite credit) CFR 276 207”,,,opex.total_after_credit_per_t_conc
+Operating costs,Royalties and native title payments per tonne of concentrate,68,A$/t concentrate,12,“Royalties (gov’t and private royalty; native title) 68 51”,,,opex.royalties_native_title_per_t_conc
+Operating costs,Total with royalties per tonne of concentrate,344,A$/t concentrate,12,“Total Cash Operating Costs adj. for Royalties CFR 344 258”,,,opex.total_with_royalties_per_t_conc
+Operating costs,Transport and loading,36,US$/t concentrate,12,“Transport and Loading 48 36”,,,opex.transport_loading_usd
+Operating costs,Ocean freight,18,US$/t concentrate,12,“Ocean Frieght 24 18”,,,opex.ocean_freight_usd
+Operating costs,Tantalite credit,-75,US$/t concentrate,12,“Less: Tantalite Credit (100) (75)”,,,opex.tantalite_credit_usd
+Operating costs,Royalties and native title payments,51,US$/t concentrate,12,“Royalties (gov’t and private royalty; native title) 68 51”,,,opex.royalties_native_title_usd
+Operating costs,"Cash operating cost, first 5 years",189,US$/t concentrate,12,"“Importantly, the average LOM cash operating costs for the first 5 years is expected to be a lower US$189/t”",,,opex.first_5_years_usd
+Operating costs,"Cash operating cost, first 15 years",196,US$/t concentrate,12,"“For the first 15 years the cash operating cost is US$196/t (CFR, after tantalite credits) of concentrate”",,,opex.first_15_years_usd
+Operating costs,Pre-production,10,A$M,12,"“In addition to these costs, it is expected that pre-production operating costs in the order of $10 million”",,On top of the capital estimate,opex.pre_production_maud
+Sales,Price basis,cost and freight (CFR),,2,“3. CFR (“Cost and Freight”) is a trade term requiring the seller to arrange transport.”,,,sales.basis
+Sales,Average price,537,"US$/t CFR, real",11,“Average Realised Lithium Price US$/t CFR Real 537”,,,sales.average_price
+Sales,Tantalite price,73,"US$/lb FOB, real",11,“Average Tantalite Forecast Price US$/lb FOB Real 73”,,,sales.tantalite_price
+Sales,Price source,"average of Roskill, Deutsche Bank, Canaccord and Benchmark Minerals",,3,"“forecasters and leading investment banks and brokers including: Roskill, Deutsche Bank, Canaccord and”",,,sales.price_source
+Sales,Offtake,"General Lithium: at least 140,000 t a year, priced from lithium carbonate",,13,"“• Minimum quantities of chemical grade spodumene, 140,000tpa (~40% of total nominal”",,,sales.offtake
+Sales,Port,"Port Hedland, about 120 km",,23,“The Pilgangoora Lithium-Tantalum Project is located approximately 120km south of Port Hedland in”,,,sales.port
+Sales,Price by year: 2018,553,"US$/t CFR at 6% Li2O, real",16,“Figure 7: SC6.0 Spodumene Concentrate Price forecast – Consensus Model”,,Measured from the printed chart; flat at US$542 after 2025,sales.price_by_year.2018
+Sales,Price by year: 2019,531,"US$/t CFR at 6% Li2O, real",16,“Figure 7: SC6.0 Spodumene Concentrate Price forecast – Consensus Model”,,Measured from the printed chart; flat at US$542 after 2025,sales.price_by_year.2019
+Sales,Price by year: 2020,515,"US$/t CFR at 6% Li2O, real",16,“Figure 7: SC6.0 Spodumene Concentrate Price forecast – Consensus Model”,,Measured from the printed chart; flat at US$542 after 2025,sales.price_by_year.2020
+Sales,Price by year: 2021,513,"US$/t CFR at 6% Li2O, real",16,“Figure 7: SC6.0 Spodumene Concentrate Price forecast – Consensus Model”,,Measured from the printed chart; flat at US$542 after 2025,sales.price_by_year.2021
+Sales,Price by year: 2022,506,"US$/t CFR at 6% Li2O, real",16,“Figure 7: SC6.0 Spodumene Concentrate Price forecast – Consensus Model”,,Measured from the printed chart; flat at US$542 after 2025,sales.price_by_year.2022
+Sales,Price by year: 2023,497,"US$/t CFR at 6% Li2O, real",16,“Figure 7: SC6.0 Spodumene Concentrate Price forecast – Consensus Model”,,Measured from the printed chart; flat at US$542 after 2025,sales.price_by_year.2023
+Sales,Price by year: 2024,511,"US$/t CFR at 6% Li2O, real",16,“Figure 7: SC6.0 Spodumene Concentrate Price forecast – Consensus Model”,,Measured from the printed chart; flat at US$542 after 2025,sales.price_by_year.2024
+Sales,Price by year: 2025,536,"US$/t CFR at 6% Li2O, real",16,“Figure 7: SC6.0 Spodumene Concentrate Price forecast – Consensus Model”,,Measured from the printed chart; flat at US$542 after 2025,sales.price_by_year.2025
+Sales,Price by year: 2026,542,"US$/t CFR at 6% Li2O, real",16,“Figure 7: SC6.0 Spodumene Concentrate Price forecast – Consensus Model”,,Measured from the printed chart; flat at US$542 after 2025,sales.price_by_year.2026
+Fiscal,Royalties and native title payments,8.33,% of price and tantalite credit,12,“Royalties (gov’t and private royalty; native title) 68 51”,51 / (537 + 75),,fiscal.royalties_and_native_title_pct
+Fiscal,Income tax rate,,%,11,"“NPV (10% Discount Rate, Post Tax) A$M 709”",,The study gives post-tax values but prints no tax rate or basis,fiscal.income_tax_pct
+Capital,Initial capex,213.9,A$M,12,“TOTAL $213.9”,,,capital.initial_capex_maud
+Capital,Plant and infrastructure,171.3,A$M,12,"“Process Plant and Infrastructure $171.3 Como Engineers – Includes Crushing, HPGR, HMS, Milling,”",,,capital.plant_infrastructure_maud
+Capital,Owner’s costs,21.5,A$M,12,"“Owners Costs $21.5 Includes Project Management Costs; Warehouse, Critical”",,,capital.owners_maud
+Capital,Other,2.8,A$M,12,“Other Costs $2.8”,,,capital.other_maud
+Capital,Contingency,18.3,A$M,12,"“Contingency $18.3 10% of Plant, Infrastructure and Owners costs.”",,,capital.contingency_maud
+Capital,Accuracy,±15%,,11,"“The costs presented have been estimated to an overall accuracy of ± 15%, which is commensurate with”",,,capital.accuracy
+Capital,Sustaining capex,,A$M,11,“Initial Capital Costs2 (including 10% contingency) A$M 214”,,No sustaining capital is printed,capital.sustaining_maud
+Capital,Closure,,A$M,18,"“• Mining Proposal, including associated Mine Closure Plan”",,"A closure plan is in the applications, but no cost is printed",capital.closure_maud
+Schedule,Construction start,fourth quarter of 2016 (target),,2,“financing and commence construction – which is targeted to commence in the fourth quarter of CY2016”,,,schedule.construction_start
+Schedule,Commissioning,fourth quarter of 2017 (target),,2,“with commissioning targeted during Q4 CY2017.”,,,schedule.commissioning
+Schedule,Approvals,"Mining Proposal, clearing permit and works approvals being completed",,18,"“environmental front to date, with the following environmental approval and licensing applications in the”",,,schedule.approvals
+Economics,"NPV at 10%, post-tax",709,A$M,11,"“NPV (10% Discount Rate, Post Tax) A$M 709”",,,economics.npv10_post_tax_maud
+Economics,"IRR, post-tax",38.1,%,11,“IRR % 38.1%”,,,economics.irr_post_tax_pct
+Economics,Discount rate,10,%,11,"“NPV (10% Discount Rate, Post Tax) A$M 709”",,,economics.discount_rate_pct
+Economics,Discount basis,the study says its discount factors are nominal,,2,“1. NPV discount factors are presented on a nominal basis.”,,,economics.discount_basis
+Economics,Exchange rate,0.75,US$ per A$,11,“Forecast FX Rate AUD:USD 0.75”,,,economics.fx
+Economics,Payback,2.72,years,11,“Payback Years 2.72”,,,economics.payback_years
+Economics,"Revenue, first 15 years",4.11,A$ billion,2,"“For the first 15 years of operations, revenues are expected to be A$4.11 billion generating Project EBITDA”",,,economics.revenue_first_15_years
+Economics,"EBITDA, first 15 years",1.99,A$ billion,2,“of A$1.99 billion (real).”,,,economics.ebitda_first_15_years
+Economics,NPV at US$500/t,632,A$M,13,"“0.75 Flat 398 632 709 865 1,099”",,,economics.npv_at_usd500_maud
+Economics,NPV at US$600/t,865,A$M,13,"“0.75 Flat 398 632 709 865 1,099”",,,economics.npv_at_usd600_maud
+Economics,NPV for each US$100/t of price,233,A$M per US$100/t,13,"“0.75 Flat 398 632 709 865 1,099”",865 less 632,,economics.npv_per_usd100_maud
+Economics,"Revenue, life of mine",9.23,A$ billion,2,“LOM Project revenue (real) A$9.23 billion”,,,economics.revenue_lom_baud
+Economics,"EBITDA, life of mine",4.22,A$ billion,2,“LOM Project EBITDA (pre-tax; real) A$4.22 billion”,,,economics.ebitda_lom_baud
+Year by year,Table,,,,,,,cashflow.table
+Year by year,Why there is no yearly table,The study prints no yearly plan or cash flow,,,,,,cashflow.reason
+Year by year,"Check: revenue, rebuilt",9.27,A$B,,,,,cashflow.check.revenue_rebuilt_baud
+Year by year,"Check: revenue, published",9.23,A$B,,,,,cashflow.check.revenue_published_baud
+Year by year,"Check: EBITDA, rebuilt",4.23,A$B,,,,,cashflow.check.ebitda_rebuilt_baud
+Year by year,"Check: EBITDA, published",4.22,A$B,,,,,cashflow.check.ebitda_published_baud
+Year by year,Check: note,"Concentrate of 11.36 Mt at US$537/0.75 a tonne, with the tantalite credit; costs of A$344 a tonne",,,,,,cashflow.check.note
+
+Flags,"Where the report does not agree with itself, and what it leaves out."
+No.,Flag
+1,"The study says its NPV discount factors are “on a nominal basis” (p2), but its prices, costs and revenue are real. Its price table (p13) moves the NPV by A$233M for each US$100 a tonne, as 10% on real cash flows does."
+2,"Flotation tests recovered 70.0% to 73.3% (p8); the plan uses 77.5% overall (p11), with the dense media plant."
+3,Page 12 compares US$196 a tonne for the first 15 years with “US$207/t derived from the March 2016 PFS”; US$207 is also this study’s own figure for the life of the mine.
+4,69.8 Mt at 2 Mt a year is 35 years; the study says 36 (p11).
+5,"The capital of A$213.9M leaves out about A$10M of operating costs before production (p11, p12)."
+6,"The resource table on p27 is introduced as “Indicated and Inferred”, but lists Measured tonnes too."
+7,"Some of the output is sold to General Lithium at a price tied to lithium carbonate (p3, p13); that price path is not printed for spodumene."
+8,"The study prints no tax rate, closure or sustaining cost, working-capital days or yearly cash flow."

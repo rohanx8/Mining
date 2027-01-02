@@ -1,0 +1,122 @@
+﻿"Research notes G11: Bellevue Gold Project, 40 km north of Leinster, Western Australia"
+"What the study says, figure by figure, with the page of its PDF. Value: as the study gives it, in its own money; blank where it gives none. The study’s words: what it prints there. Worked out from: how a figure it does not print was reached. Key: the figure’s name in this file. The Mine Valuation Tool does not read these notes: studies/ex-bellevue.csv is the study file made from them."
+
+Section,Item,Value,Unit,Page,The study’s words,Worked out from,Note,Key
+The study,Notes number,G11,,,,,,id
+The study,Project,"Bellevue Gold Project, 40 km north of Leinster, Western Australia",,,,,,project
+The study,Company,Bellevue Gold Limited,,,,,,company
+The study,Study,"Stage Two Feasibility Study (the study calls itself FS2), announced on 2 September 2021",,,,,,study
+The study,Source,https://company-announcements.afr.com/asx/bgl/0c2e5874-0b7e-11ec-8c97-96cc4725f6a1.pdf,,,,,,source
+The study,Effective date,2021-09-02; Mineral Resources of July 2021,,,,,,effective_date
+The study,Currency,AUD,,,,,,currency
+The study,Basis,"100% project basis, ungeared; real A$ of the second quarter of 2021; 5% discount rate; flat A$2,400/oz gold; discounted from the first cash drawdown, February 2022. Pages are those of the PDF.",,,,,,basis
+Resource,"Measured, tonnes",,Mt,11,“Indicated Mineral Resources 3.9 11.0 1.4”,,No Measured resource is reported,resource.measured_mt
+Resource,"Indicated, tonnes",3.9,Mt,11,“Indicated Mineral Resources 3.9 11.0 1.4”,,,resource.indicated_mt
+Resource,"Indicated, grade",11,g/t Au,11,“Indicated Mineral Resources 3.9 11.0 1.4”,,,resource.indicated_gpt
+Resource,"Indicated, contained metal",1.4,Moz Au,11,“Indicated Mineral Resources 3.9 11.0 1.4”,,,resource.indicated_moz
+Resource,"Inferred, tonnes",5.6,Mt,11,“Inferred Mineral Resources 5.6 9.0 1.6”,,,resource.inferred_mt
+Resource,"Inferred, grade",9,g/t Au,11,“Inferred Mineral Resources 5.6 9.0 1.6”,,,resource.inferred_gpt
+Resource,"Inferred, contained metal",1.6,Moz Au,11,“Inferred Mineral Resources 5.6 9.0 1.6”,,,resource.inferred_moz
+Resource,Cut-off grade,3.5,g/t Au,11,“Mineral Resources are reported at a 3.5g/t lower cut-off and inclusive of Ore Reserves.”,,,resource.cutoff_gpt
+Resource,Resource includes the Reserve,inclusive,,11,“Mineral Resources are reported at a 3.5g/t lower cut-off and inclusive of Ore Reserves.”,,,resource.inclusive_of_reserves
+Reserve,"Proven, tonnes",,Mt,11,“Total Ore Reserve 5.3 6.1 1.04”,,All of the reserve is Probable,reserve.proven_mt
+Reserve,"Probable, tonnes",5.3,Mt,11,“Total Ore Reserve 5.3 6.1 1.04”,,,reserve.probable_mt
+Reserve,"Probable, grade",6.1,g/t Au,11,“Total Ore Reserve 5.3 6.1 1.04”,,,reserve.probable_gpt
+Reserve,"Probable, contained metal",1.04,Moz Au,11,“Total Ore Reserve 5.3 6.1 1.04”,,,reserve.probable_moz
+Reserve,"Probable, open pit, tonnes",0.15,Mt,11,“Probable Open Pit Ore Reserve 0.15 4.3 0.02”,,,reserve.open_pit_mt
+Reserve,Gold price for the Reserve,1750,A$/oz,11,"“Ore Reserves are reported using a $1,750 AUD gold price basis for cut-off grade calculations.”",,,reserve.reserve_gold_price
+Mine plan,"Inventory, tonnes",8.1,Mt,11,“Total LOM Resources and Reserves Inventory (MII) 8.1 6.0 1.56”,,,plan.inventory_mt
+Mine plan,"Inventory, grade",6,g/t Au,11,“Total LOM Resources and Reserves Inventory (MII) 8.1 6.0 1.56”,,,plan.inventory_gpt
+Mine plan,"Inventory, contained metal",1.56,Moz Au,11,“Total LOM Resources and Reserves Inventory (MII) 8.1 6.0 1.56”,,,plan.inventory_moz
+Mine plan,Inferred share of the mine plan,29.8,% of ounces,11,"“The total LOM production includes 29.8% Inferred Resources ounces, 3.8% Indicated Resource ounces outside of Reserve and”",,,plan.inferred_share_pct
+Mine plan,Milled after ramp-up,7.92,Mt,49,"“Total 1,185 149.57 799”","A$1,185M / A$149.57 a tonne milled",,plan.milled_after_ramp_up_mt
+Mine plan,Recovered gold,1481,koz Au,50,"“Gross Revenue $M 3,554 3,554 3,406 3,406”","A$3,554M / A$2,400/oz; the study rounds this to 1.5 Moz",,plan.recovered_koz
+Mine plan,Mining method,"underground, mechanised; about 50 km of capital and 77 km of operating development",,17,“o Conventional mechanised underground mining methods”,,,plan.mining_method
+Mine plan,Open-pit ore,0.3,Mt,27,“Total Open Pit Ore Tonnes Mt 0.3”,,,plan.open_pit_ore_mt
+Mine plan,Mine life,8.1,years,50,“Life of Mine years 8.1 8.1 8.1 8.1”,,,plan.mine_life_years
+Mine plan,"Average gold a year, years 1 to 5",200,koz/yr,50,“Year 1 to 5 average gold production koz 200 200 200 200”,,,plan.average_koz_years_1_5
+Plant,Throughput,1,Mt/yr,17,"“o Nameplate capacity of 1,000,000 tonnes per annum on-site conventional gravity and CIL processing”",,,plant.throughput_mtpa
+Plant,Process route,gravity and CIL,,18,“o Conventional gravity and CIL processing facility with LOM average recovery of 97%”,,,plant.process_route
+Plant,Recovery,97,%,18,“o Conventional gravity and CIL processing facility with LOM average recovery of 97%”,,,plant.recovery_pct
+Plant,"Recovery, for the Reserve",97.3,%,68,“Overall Ore Reserve – 97.3%”,,,plant.recovery_reserve_pct
+Plant,Testwork,laboratory tests on core and assay rejects,,41,“gold project. The tests were completed using a combination of core and photon assay reject samples that”,,,plant.testwork
+Plant,Ramp-up,3,months,50,“Process plant ramp-up2 months 3”,,,plant.ramp_up_months
+Plant,Power,"gas-fired power station, built and run by others, with renewables",,39,“5.7 Power A contract with an established Independent Power Producer (IPP) will be sought to construct a predominantly gas- fired island power station with a material renewables contribution.”,,,plant.power
+Plant,Last operated,1986 to 1997,,22,"“The project was last operated between 1986 and 1997 producing ~800,000 ounces at ~15g/t gold head grade”",,,plant.last_operated
+Operating costs,Base date,"second quarter of 2021, A$, not inflated",,15,“escalated to Q2 CY21 Australian dollars and not inflated. Cashflow discounting begins in the period of first”,,,opex.base_date
+Operating costs,Mining per tonne,81.99,A$/t milled,49,“Underground & Open Pit Mining 649 81.99 438”,,,opex.mining_per_t
+Operating costs,"Mining, life of mine",649,A$M,49,“Underground & Open Pit Mining 649 81.99 438”,,,opex.mining_lom_maud
+Operating costs,Grade control per tonne,7.29,A$/t milled,49,“Grade Control 58 7.29 39”,,,opex.grade_control_per_t
+Operating costs,Processing per tonne,30.4,A$/t milled,49,“Processing 241 30.40 162”,,,opex.processing_per_t
+Operating costs,"Processing, life of mine",241,A$M,49,“Processing 241 30.40 162”,,,opex.processing_lom_maud
+Operating costs,G&A per tonne,9.05,A$/t milled,49,“G&A 72 9.05 48”,,,opex.ga_per_t
+Operating costs,"G&A, life of mine",72,A$M,49,“G&A 72 9.05 48”,,,opex.ga_lom_maud
+Operating costs,Royalties per tonne,20.84,A$/t milled,49,“Royalties 165 20.84 111”,,,opex.royalties_per_t
+Operating costs,Total per tonne,149.57,A$/t milled,49,"“Total 1,185 149.57 799”",,,opex.total_per_t
+Operating costs,"Total, life of mine",1185,A$M,49,"“Total 1,185 149.57 799”",,,opex.total_lom_maud
+Sales,Refining,,A$/oz,99,"“The basis for forecasting or source of treatment and refining Typical Western Australian gold doré treatment and refining charges, and payabilities have been allowed.”",,"Allowed for, but no figure is given",sales.refining
+Fiscal,State royalty,2.5,%,68,“WA state royalties % 2.5”,,,fiscal.state_royalty_pct
+Fiscal,Other royalty,2,%,68,"“Other royalties % 2.0 (plus A$25/oz for the first 100,000 ounces)”",,"Plus A$25/oz on the first 100,000 oz",fiscal.other_royalty_pct
+Fiscal,"Royalties, life of mine",165,A$M,49,“Royalties 165 20.84 111”,,,fiscal.royalties_lom_maud
+Fiscal,"Other royalties, as used",2.14,% of revenue,49,“Royalties 165 20.84 111”,"165 / 3,554 less the State’s 2.5%",,fiscal.other_royalty_pct_used
+Fiscal,Income tax rate,30,%,50,“Corporate tax rate % 30”,,,fiscal.income_tax_pct
+Fiscal,Tax losses,192,A$M,50,“Accumulated Tax losses1 A$M 192”,,,fiscal.tax_losses_maud
+Fiscal,Capital deduction,"at once, under temporary full expensing",,83,“Temporary full expensing measure (TFE)”,,,fiscal.capital_deduction
+Capital,Initial capex,267,A$M,48,“Total 267 217”,,,capital.initial_capex_maud
+Capital,Initial capex before contingency,252,A$M,48,“Sub Total 252 217”,,,capital.before_contingency_maud
+Capital,Contingency,15,A$M,48,“Contingency2 15 -”,,,capital.contingency_maud
+Capital,Site,66,A$M,48,“Site Capital 66 22”,,,capital.site_maud
+Capital,Processing plant,82,A$M,48,“Processing Plant 82 -”,,,capital.processing_plant_maud
+Capital,Open pit,14,A$M,48,“Open Pit 14 3”,,,capital.open_pit_maud
+Capital,Underground,132,A$M,48,“Underground1 132 192”,,,capital.underground_maud
+Capital,Capitalised operating costs,19,A$M,48,“Capitalised operating costs 19 -”,,,capital.capitalised_operating_costs_maud
+Capital,Capitalised revenue,-61,A$M,48,“Capitalised revenue (61) -”,,,capital.capitalised_revenue_maud
+Capital,Accuracy,,,70,“• Other costs have been provided by independent engineering firms at a feasibility study level of accuracy”,,"No range is stated, only “a feasibility study level of accuracy”",capital.accuracy
+Capital,Sustaining capex per ounce,217,A$/oz,48,“Total 267 217”,,,capital.sustaining_per_oz
+Capital,"Sustaining capex, life of mine",316,A$M,49,“Sustaining Capital (shown in Table 16) 316 40.56 217”,,,capital.sustaining_lom_maud
+Capital,Closure,,A$M,48,“Post-production site capital is comprised of periodic staged tailings storage expansions and mine closure costs.”,,Not given on its own: it is inside sustaining capital,capital.closure_maud
+Capital,Decline repair,,A$M,48,"“pumping reticulation, and provision for emergency egress. The current rehabilitation of the existing decline to”",,Left out of the capital: paid for from existing cash,capital.decline_repair
+Schedule,Plant construction period,13,months,50,“On-ground EPC process plant construction period months 13”,,,schedule.plant_construction_months
+Schedule,First drawdown,2022-02,,51,"“5. Discounting commences when the project expects first cash drawdown, being February 2022.”",,,schedule.first_drawdown
+Schedule,Approvals,process started; Mining Proposal and Closure Plan in preparation,,54,"“As the FS2 is finalised, the Project has commenced the approvals and permitting process. The project is wholly”",,,schedule.approvals
+Economics,Gold price,2400,A$/oz,50,"“Gold Price A$ 2,400”",,,economics.gold_price
+Economics,Exchange rate,0.77,US$ per A$,98,"“were $AUD1.00:USD0.77 (for approximately A$0.2m), $AUD1.00:CNY4.98 (approximately A$3.6m) and $AUD1.00:EUR0.63”",,The rate used for the purchases in US dollars; the study gives no other,economics.fx
+Economics,Discount rate,5,%,50,"“Discounted cashflow (5%)5 $M 1,311 943 1,199 864”",,,economics.discount_rate_pct
+Economics,"NPV at 5%, post-tax",943,A$M,50,"“Discounted cashflow (5%)5 $M 1,311 943 1,199 864”",,,economics.npv5_post_tax_maud
+Economics,"NPV at 5%, pre-tax",1311,A$M,50,"“Discounted cashflow (5%)5 $M 1,311 943 1,199 864”",,,economics.npv5_pre_tax_maud
+Economics,"IRR, post-tax",62,%,50,“Internal Rate of Return (IRR) % 72 62 67 57”,,,economics.irr_post_tax_pct
+Economics,"IRR, pre-tax",72,%,50,“Internal Rate of Return (IRR) % 72 62 67 57”,,,economics.irr_pre_tax_pct
+Economics,Revenue,3554,A$M,50,"“Gross Revenue $M 3,554 3,554 3,406 3,406”",,,economics.revenue_maud
+Economics,"Free cash flow, post-tax",1289,A$M,50,"“Free cashflow $M 1,782 1,289 1,638 1,188”",,,economics.free_cash_post_tax_maud
+Economics,"Free cash flow, pre-tax",1782,A$M,50,"“Free cashflow $M 1,782 1,289 1,638 1,188”",,,economics.free_cash_pre_tax_maud
+Economics,EBITDA,2412,A$M,50,"“EBITDA3 $M 2,412 N/A 2,268 N/A”",,,economics.ebitda_maud
+Economics,Payback,1.4,years,50,“Payback period (after ramp-up) years 1.4 1.4 1.5 1.5”,,,economics.payback_years
+Economics,C1 cost per ounce,709,A$/oz,50,“C1 costs1 $/oz 709 N/A 709 N/A”,,,economics.c1_per_oz
+Economics,AISC per ounce,1014,A$/oz,50,"“AISC2 $/oz 1,014 N/A 1,009 N/A”",,,economics.aisc_per_oz
+Economics,"NPV at 5%, gold at A$2,300/oz",864,A$M,50,"“Discounted cashflow (5%)5 $M 1,311 943 1,199 864”",,,economics.npv5_at_2300_maud
+Economics,"NPV at 5%, gold at A$2,000/oz",628,A$M,51,"“NPV5%1 $M 628 864 943 1,021 1,413”",,,economics.npv5_at_2000_maud
+Year by year,Table,"Figures 26 and 27, annual gold production with AISC and EBITDA; the study prints no yearly table",,,,,,cashflow.table
+Year by year,Pages,52,,,,,,cashflow.pages
+Year by year,"Check: gold, measured",1474,koz,,,,,cashflow.check.gold_koz_measured
+Year by year,"Check: gold, worked back from revenue",1481,koz,,,,,cashflow.check.gold_koz_from_revenue
+Year by year,"Check: EBITDA, measured",2396,A$M,,,,,cashflow.check.ebitda_measured_maud
+Year by year,"Check: EBITDA, published",2412,A$M,,,,,cashflow.check.ebitda_published_maud
+Year by year,"Check: average gold a year, years 1 to 5, measured",199.6,koz/yr,,,,,cashflow.check.average_koz_years_1_5_measured
+Year by year,"Check: average gold a year, years 1 to 5, published",200,koz/yr,,,,,cashflow.check.average_koz_years_1_5_published
+
+Year by year,Years after ramp-up
+Item,Unit,Page,Year 1,Year 2,Year 3,Year 4,Year 5,Year 6,Year 7,Year 8,Life of mine,The study’s words,Note,Key
+Gold,koz,52,167.9,211.2,214.2,195.4,209.5,170.6,174.2,131,1474,“Figure 26: Annual Gold Production and AISC”,"Measured from the printed chart, so good to about 1%",cashflow.rows.gold_koz
+AISC per ounce,A$/oz,52,969,827,857,977,984,1183,1204,1230,,“Figure 26: Annual Gold Production and AISC”,"Measured from the printed chart, so good to about 1%",cashflow.rows.aisc_per_oz
+EBITDA,A$M,52,239,315,379,318,366,240,259,280,2396,“Figure 27: Annual Gold Production and EBITDA”,"Measured from the printed chart, so good to about 1%; the last bar is read to the nearest A$10M",cashflow.rows.ebitda_maud
+
+Flags,"Where the report does not agree with itself, and what it leaves out."
+No.,Flag
+1,"The headline capital of A$252M (p17) leaves out the A$15M contingency; the capital table’s total is A$267M (p48), the figure in the cash flow (p50)."
+2,"All-in sustaining cost is A$1,014/oz and total site cost A$1,016/oz; the study puts the difference down to stockpile movements and closure (p49)."
+3,Average recovery is 97% for the plan (p18) and 97.3% for the reserve (p68).
+4,"The shares of ounces on p11 (29.8%, 3.8% and 66.7%) add to 100.3%."
+5,Page 17 calls the whole 5.3 Mt reserve underground; 0.15 Mt of it is open pit (p11).
+6,Table 26 (p68) gives a head grade of 6.0 g/t “Reserve only”; the reserve is 6.1 g/t (p11) and the whole plan 6.0 g/t.
+7,The plan relies on Inferred resources for 29.8% of its ounces (p11).
+8,The study gives no accuracy range for its capital estimate.

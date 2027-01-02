@@ -1,0 +1,284 @@
+﻿"Research notes C07: Cascabel copper-gold project (Alpala deposit), Imbabura Province, Ecuador"
+"What the study says, figure by figure, with the page of its PDF. Value: as the study gives it, in its own money; blank where it gives none. The study’s words: what it prints there. Worked out from: how a figure it does not print was reached. Key: the figure’s name in this file. The Mine Valuation Tool does not read these notes: studies/ex-cascabel.csv is the study file made from them."
+
+Section,Item,Value,Unit,Page,The study’s words,Worked out from,Note,Key
+The study,Notes number,C07,,,,,,id
+The study,Project,"Cascabel copper-gold project (Alpala deposit), Imbabura Province, Ecuador",,,,,,project
+The study,Company,"SolGold plc (100% through Exploraciones Novomining S.A., ENSA)",,,,,,company
+The study,Study,"NI 43-101 Technical Report on Pre-Feasibility Study (PFS), SRK Consulting (Canada) Inc., report dated 8 March 2024",,,,,,study
+The study,Effective date,2023-12-31 (reserves and economics; Alpala resource 2023-11-11; report 2024-03-08),,,,,,effective_date
+The study,Currency,USD (constant Q4 2023),,,,,,currency
+The study,Basis,"100% project basis (SolGold 100% via ENSA; no State equity); real constant Q4 2023 US$, no inflation; 8% base discount rate; mid-year cash flows discounted to the start of Year -4 (start of construction); flat Cu $3.85/lb, Au $1,750/oz, Ag $22.50/oz; revenue FOB port of Esmeraldas (no ocean freight); unlevered, 100% equity. Pages are PDF pages (= printed page + 24).",,,,,,basis
+Resource,Category basis,"Alpala MRE#4 inside a block-cave shape; Measured, Indicated and Inferred reported",,173,“Table 14-6: Alpala Mineral Resource Statement (effective date: 11 November 2023)”,,,resource.category_basis
+Resource,Resource effective date,2023-11-11,date,173,“Table 14-6: Alpala Mineral Resource Statement (effective date: 11 November 2023)”,,,resource.resource_effective_date
+Resource,Cut-off grade,"0.21% CuEq, CuEq = Cu% + 0.683 x Au g/t",,173,“The cut-off grade of 0.21% CuEq was calculated using (copper grade (%)) + (gold grade (g/t) x 0.683).”,,,resource.cutoff
+Resource,Prices for the Resource,"Cu $3.60/lb, Au $1,700/oz; recoveries 93% Cu, 83% Au",,173,"“a) Metal prices of $3.60/lb Cu and $1,700/oz Au”",,,resource.resource_prices
+Resource,"Measured, tonnes",1576,Mt,173,"“Measured 1,576 0.64 0.43 0.35 1.16 10.0 6.7 17.5 58.6”",,,resource.measured_mt
+Resource,"Measured, copper grade",0.43,% Cu,173,"“Measured 1,576 0.64 0.43 0.35 1.16 10.0 6.7 17.5 58.6”",,,resource.measured_cu_pct
+Resource,"Measured, gold grade",0.35,g/t Au,173,"“Measured 1,576 0.64 0.43 0.35 1.16 10.0 6.7 17.5 58.6”",,,resource.measured_au_gpt
+Resource,"Measured, silver grade",1.16,g/t Ag,173,"“Measured 1,576 0.64 0.43 0.35 1.16 10.0 6.7 17.5 58.6”",,,resource.measured_ag_gpt
+Resource,"Indicated, tonnes",1437,Mt,173,"“Indicated 1,437 0.39 0.28 0.20 0.71 5.6 4.0 9.3 32.7”",,,resource.indicated_mt
+Resource,"Indicated, copper grade",0.28,% Cu,173,"“Indicated 1,437 0.39 0.28 0.20 0.71 5.6 4.0 9.3 32.7”",,,resource.indicated_cu_pct
+Resource,"Indicated, gold grade",0.2,g/t Au,173,"“Indicated 1,437 0.39 0.28 0.20 0.71 5.6 4.0 9.3 32.7”",,,resource.indicated_au_gpt
+Resource,"Indicated, silver grade",0.71,g/t Ag,173,"“Indicated 1,437 0.39 0.28 0.20 0.71 5.6 4.0 9.3 32.7”",,,resource.indicated_ag_gpt
+Resource,"Measured and indicated, tonnes",3013,Mt,173,"“3,013 0.52 0.35 0.28 0.94 15.6 10.7 26.8 91.3”",,,resource.mi_mt
+Resource,"Measured and indicated, copper grade",0.35,% Cu,173,"“3,013 0.52 0.35 0.28 0.94 15.6 10.7 26.8 91.3”",,,resource.mi_cu_pct
+Resource,"Measured and indicated, gold grade",0.28,g/t Au,173,"“3,013 0.52 0.35 0.28 0.94 15.6 10.7 26.8 91.3”",,,resource.mi_au_gpt
+Resource,"Measured and indicated, silver grade",0.94,g/t Ag,173,"“3,013 0.52 0.35 0.28 0.94 15.6 10.7 26.8 91.3”",,,resource.mi_ag_gpt
+Resource,"Measured and indicated, contained metal",10.7 Mt Cu; 26.8 Moz Au; 91.3 Moz Ag,,173,"“3,013 0.52 0.35 0.28 0.94 15.6 10.7 26.8 91.3”",,,resource.mi_contained
+Resource,"Inferred, tonnes",607,Mt,173,“Inferred 607 0.36 0.26 0.19 0.56 2.2 1.5 3.7 11.0”,,,resource.inferred_mt
+Resource,"Inferred, copper grade",0.26,% Cu,173,“Inferred 607 0.36 0.26 0.19 0.56 2.2 1.5 3.7 11.0”,,,resource.inferred_cu_pct
+Resource,"Inferred, gold grade",0.19,g/t Au,173,“Inferred 607 0.36 0.26 0.19 0.56 2.2 1.5 3.7 11.0”,,,resource.inferred_au_gpt
+Resource,"Inferred, silver grade",0.56,g/t Ag,173,“Inferred 607 0.36 0.26 0.19 0.56 2.2 1.5 3.7 11.0”,,,resource.inferred_ag_gpt
+Resource,"Inferred, contained metal",1.5 Mt Cu; 3.7 Moz Au; 11.0 Moz Ag,,173,“Inferred 607 0.36 0.26 0.19 0.56 2.2 1.5 3.7 11.0”,,,resource.inferred_contained
+Resource,Resource includes the Reserve,yes,,173,“Mineral Resources are reported inclusive of those Mineral Resources that were converted to Mineral Reserves.”,,,resource.inclusive_of_reserves
+Resource,Other deposit TAM,"Tandayama-America (not in the mine plan): Indicated 722 Mt @ 0.23% Cu, 0.19 g/t Au; Inferred 247 Mt @ 0.21% Cu, 0.21 g/t Au; no Ag",,174,“Total Indicated 722 0.23 0.19 0.36 1.7 4.5 2.6”,,,resource.other_deposit_tam
+Resource,Reserve effective date,2023-12-31,date,176,“Table 15-2: Alpala Mineral Reserve Estimate (effective date 31 December 2023)”,,,resource.reserve_effective_date
+Resource,"Proven, tonnes",457.5,Mt,176,"“Proven 457.5 0.64 0.60 1.7 6,475 8,854.5 24,942”",,,resource.proven_mt
+Resource,"Proven, copper grade",0.64,% Cu,176,"“Proven 457.5 0.64 0.60 1.7 6,475 8,854.5 24,942”",,,resource.proven_cu_pct
+Resource,"Proven, gold grade",0.6,g/t Au,176,"“Proven 457.5 0.64 0.60 1.7 6,475 8,854.5 24,942”",,,resource.proven_au_gpt
+Resource,"Proven, silver grade",1.7,g/t Ag,176,"“Proven 457.5 0.64 0.60 1.7 6,475 8,854.5 24,942”",,,resource.proven_ag_gpt
+Resource,"Probable, tonnes",82.2,Mt,176,"“Probable 82.2 0.36 0.22 1.2 653 578.7 3,093”",,,resource.probable_mt
+Resource,"Probable, copper grade",0.36,% Cu,176,"“Probable 82.2 0.36 0.22 1.2 653 578.7 3,093”",,,resource.probable_cu_pct
+Resource,"Probable, gold grade",0.22,g/t Au,176,"“Probable 82.2 0.36 0.22 1.2 653 578.7 3,093”",,,resource.probable_au_gpt
+Resource,"Probable, silver grade",1.2,g/t Ag,176,"“Probable 82.2 0.36 0.22 1.2 653 578.7 3,093”",,,resource.probable_ag_gpt
+Resource,"Reserve, tonnes",539.7,Mt,176,"“Total 539.7 0.60 0.54 1.6 7,128 9,433.2 28,034”",,,resource.reserve_mt
+Resource,"Reserve, copper grade",0.6,% Cu,176,"“Total 539.7 0.60 0.54 1.6 7,128 9,433.2 28,034”",,,resource.reserve_cu_pct
+Resource,"Reserve, gold grade",0.54,g/t Au,176,"“Total 539.7 0.60 0.54 1.6 7,128 9,433.2 28,034”",,,resource.reserve_au_gpt
+Resource,"Reserve, silver grade",1.6,g/t Ag,176,"“Total 539.7 0.60 0.54 1.6 7,128 9,433.2 28,034”",,,resource.reserve_ag_gpt
+Resource,"Reserve, contained metal","7,128 Mlb Cu; 9,433.2 koz Au; 28,034 koz Ag (in situ)",,176,"“Total 539.7 0.60 0.54 1.6 7,128 9,433.2 28,034”",,,resource.reserve_contained
+Resource,Prices for the Reserve,"Cu $3.60/lb, Au $1,700/oz, Ag $19.90/oz; cut-off value $15.00/t; HOD 400 m; footprint cost $1,750/m2",,176,"“Mineral Reserves are reported using long-term metal prices of $1,700/oz Au, $3.60/lb Cu, $19.90/oz Ag.”",,,resource.reserve_prices
+Mine plan,Ore processed,539.7,Mt,214,“A total of 539.7 Mt of ore is mined from the production shapes and development with an average grade of 0.60% Cu and 0.54 g/t Au.”,,"Plan = Mineral Reserve; Table 22-12 (p.311) ore mined 539,724 kt",plan.ore_processed_mt
+Mine plan,Copper grade,0.6,% Cu,214,“with an average grade of 0.60% Cu and 0.54 g/t Au.”,,,plan.cu_grade_pct
+Mine plan,Gold grade,0.54,g/t Au,214,“with an average grade of 0.60% Cu and 0.54 g/t Au.”,,,plan.au_grade_gpt
+Mine plan,Silver grade,1.62,g/t Ag,311,“Ag Grade (g/t) 1.62”,,Reserve table rounds to 1.6 g/t,plan.ag_grade_gpt
+Mine plan,Contained metal to the plant,"7,121 Mlb Cu; 9,426 koz Au",,215,"“Over the course of the mine life, 7,121 Mlbs of copper and 9,426 koz of gold are mined from the production shapes and sent to the processing plant.”",,,plan.contained_to_plant
+Mine plan,Inferred share of the mine plan,0,% of plan,175,"“Only Measured and Indicated categories have been converted to Mineral Reserves, with Inferred categories considered as waste and grades set to zero.”",,,plan.inferred_share_pct
+Mine plan,Dilution,15,"% at 350 m column height (Laubscher mixing: mixing horizon 350 m, first dilution entry 60%, height of draw 400 m)",184,“These settings correspond to 15% dilution for an ore column 350 m in height.”,,Not a fixed rate (shorter columns dilute more); Inferred and unclassified material enters as zero-grade dilution,plan.dilution_pct
+Mine plan,Mining method,"Underground block caving: four footprints (BC_01-BC_04), twin declines, underground jaw crushers and conveyor to surface",,33,“The mining method selected for maximum extraction of the Alpala deposit is the block caving method.”,,,plan.mining_method
+Mine plan,Footprints,"BC_01 107.6 Mt @ 0.74% Cu, 0.87 g/t Au; BC_02 111.3 Mt @ 0.76%, 0.77; BC_03 142.3 Mt @ 0.56%, 0.43; BC_04 156.4 Mt @ 0.44%, 0.28 (517.6 Mt; the rest of the 539.7 Mt comes from development)",,187,"“Extracted Tonnes t 107,590,056 111,295,704 142,344,432 156,391,440”",,,plan.footprints
+Mine plan,Footprint sequence,"BC_01 first ore Year 4, BC_02 Year 8, BC_03 Year 15, BC_04 Year 18 (counted from start of access development)",,213,“BC_01 is the first production area (first ore starts in Year 4 from start of access development).”,,,plan.footprint_sequence
+Mine plan,Pre-production ore,1152,kt mined in Years -3 to -1 (processed in Year 1),311,"“Ore mined (000s Tonnes) 539,724 0 4 377 771”",4 + 377 + 771,,plan.pre_production_ore_kt
+Mine plan,Mine life,28,years,214,"“Pre-production development mining is expected to last four years, followed by 28 years of ore production in the presented designed mine.”",,,plan.mine_life_years
+Plant,"Throughput, nameplate",24,Mtpa (two 12 Mtpa lines; Phase 1 one line at 12 Mtpa),220,“Ore Throughput (total) MTPA 12 24”,,,plant.throughput_nameplate_mtpa
+Plant,"Throughput, phase 1",12,Mtpa,220,“Ore Throughput (total) MTPA 12 24”,,,plant.throughput_phase1_mtpa
+Plant,"Throughput, average",19.3,Mtpa (LOM average),214,“A total of 539.7 Mt of ore is mined”,539.7 Mt / 28 production years,,plant.throughput_average_mtpa
+Plant,Process route,"SABC grinding to P80 200 um, rougher flotation, regrind to P80 25 um, three cleaner stages plus scavenger; Cu-Au-Ag concentrate thickened and pressure-filtered; no cyanidation",,221,“The Cascabel project process flowsheet (Figure 17-1) is a conventional copper-gold flotation flowsheet.”,,,plant.process_route
+Plant,Ramp-up,"12 Mtpa for about six years, then 24 Mtpa. Ore mined (Table 22-12): Y1 3.4 Mt, Y2 9.3, Y3-Y5 12.1-12.4, Y6-Y23 22.4-24.0, Y24 17.7, Y25-Y27 11.9, Y28 7.8 Mt. Second-module capex $114M + $113M in Years 4-5",,232,"“starting at 12 Mtpa for six years, followed by an expansion to 24 Mtpa thereafter”",,,plant.ramp_up
+Plant,Module 2 timing,second module online six years after the first starts,,325,“with the second module online six years after the first module commences operation.”,,,plant.module2_timing
+Plant,Copper recovery,88.4,% to concentrate (LOM average),221,"“with 88.4% of the contained copper recovered, and 70.8% of the gold recovered at a grade of 15.9 g/t Au.”",,"Section 13.7 (p.159) gives 88.5%; metal-weighted from Table 22-12 = 88.6% (2,864 kt / 3,233 kt)",plant.recovery_cu_pct
+Plant,Gold recovery,70.8,% to concentrate (LOM average),221,"“with 88.4% of the contained copper recovered, and 70.8% of the gold recovered at a grade of 15.9 g/t Au.”",,"Section 13.7 gives 70%; metal-weighted from Table 22-12 = 72.9% (6,875 / 9,433 koz)",plant.recovery_au_pct
+Plant,Silver recovery,65.7,% (implied),311,"“Silver (000s oz) 18,418”","recovered Ag 18,418 koz (Table 22-12) / reserve Ag 28,034 koz (Table 15-2)",No silver recovery is stated in the report,plant.recovery_ag_pct
+Plant,"Recovery, first ten years","Cu 90.8%, Au 76.9%; later years Cu 86.8%, Au 67.0%",,32,"“In the first 10 years, when head grades are highest, recoveries are expected to average 90.8% for copper and 76.9% for gold.”",,,plant.recovery_first10_years
+Plant,"Concentrate grade, copper",22,% Cu (fixed target),220,“Concentrate Grade - Cu % 22.0% Target”,,,plant.conc_grade_cu_pct
+Plant,"Concentrate grade, gold",15.9,g/t Au (LOM average),220,“Concentrate Grade – Au g/t 9.9 g/t – 28.4 g/t (LOM Average 15.9 g/t)”,,Section 13.7 gives 15.7 g/t; first ten years 21.4 g/t,plant.conc_grade_au_gpt
+Plant,"Concentrate grade, silver",44,g/t Ag (implied LOM),311,"“Silver (000s oz) 18,418”","18,418 koz x 31.1035 g/oz / 13,018 kdmt (2,864 kt Cu / 22%)","LCT concentrate average was 66 g/t Ag (Table 13-6, p.160)",plant.conc_grade_ag_gpt
+Plant,Mass yield,2.41,% of plant feed (LOM),220,“Mass yield to final concentrate % plant feed 1.55 – 4.16% (LOM Average: 2.41%)”,,,plant.mass_yield_pct
+Plant,Concentrate production a year,465,kdmt/yr LOM average (126-505 ktpa in the first five years),325,"“Over the Project life, concentrate production is estimated to average 465 ktpa.”",,,plant.conc_production_ktpa
+Plant,Concentrate moisture,11,% (filter cake),225,“Filter Cake Moisture % 11”,,"Reserve NSR used 8% shipping moisture (p.175); the model's US$1,055M transport at US$75/wmt implies ~7.5%",plant.conc_moisture_pct
+Plant,Availability,crusher 70%; grinding/flotation 92%; filter 80%,%,224,“Grinding / Flotation % 92”,,,plant.availability
+Operating costs,Base date,Q4 2023,,291,“The operating cost estimate was compiled in United States dollars (USD) based on Q4 2023 prices and”,,,opex.base_date
+Operating costs,Underground mining per tonne of ore,6.15,US$/t processed,299,"“Mine 3,319 6.15”",,"Includes underground crushing, conveying and dewatering",opex.ug_mining_per_t_ore
+Operating costs,Underground mining direct per tonne,3.81,US$/t,293,"“Total Mining Operating Costs $2,058.8 $3.81”",,"Table 21-4 leaves crushing, conveying and dewatering blank; the model uses US$6.15/t",opex.ug_mining_direct_per_t
+Operating costs,"Mining, life of mine",3319,US$M,299,"“Mine 3,319 6.15”",,,opex.mining_lom_musd
+Operating costs,Processing per tonne,7.4,US$/t processed,299,"“Processing 3,993 7.40”",,,opex.processing_per_t
+Operating costs,"Processing, life of mine",3993,US$M,299,"“Processing 3,993 7.40”",,,opex.processing_lom_musd
+Operating costs,G&A per tonne,1.02,US$/t processed,299,“G&A 551 1.02”,,Build-up: US$0.80/t milled plus camp at US$16.75/man-day (p.292),opex.ga_per_t
+Operating costs,G&A a year,24,"US$M/yr at steady state (Years 6-23, 23-25 each year)",312,“G&A US$M (551)”,,,opex.ga_per_year
+Operating costs,"G&A a year, average over the life of mine",19.7,US$M/yr,299,“G&A 551 1.02”,551 / 28 years,,opex.ga_lom_avg_per_year
+Operating costs,"G&A, life of mine",551,US$M,299,“G&A 551 1.02”,,,opex.ga_lom_musd
+Operating costs,Other site costs,"TSF US$0.15/t (US$79M); port US$0.19/t (US$103M, ~US$7.9/dmt conc); surface infrastructure US$0.34/t (US$182M)",US$/t processed,299,“Surface infrastructure 182 0.34”,,,opex.other_site_costs
+Operating costs,Concentrate trucking per wet tonne,75,"US$/wmt, mine to Port of Esmeraldas (~208 km by road)",301,“Transportation costs to the port are estimated at $75.00 /wmt and the analysis was performed assuming FOB Port.”,,,opex.conc_trucking_per_wmt
+Operating costs,"Concentrate transport, life of mine",1055,US$M,312,"“Transport US$M (1,055)”",,,opex.conc_transport_lom_musd
+Operating costs,Ocean freight,,US$/t,257,“Concentrate shipping costs from 2030 are estimated at between $25 /t for a 30 kt parcel to $63 /t for a 10 kt parcel on a long-term basis.”,,Not in the model (sales FOB port). Market study estimate US$25/t (30 kt parcel) to US$63/t (10 kt parcel); wet or dry basis not stated,opex.ocean_freight
+Operating costs,"Site operating cost, life of mine",8227,US$M,299,"“Total 8,227 15.24”",,"Table 22-13 total 8,226",opex.lom_site_opex_musd
+Operating costs,"Site operating cost per tonne, life of mine",15.24,US$/t processed,299,"“Total 8,227 15.24”",,,opex.lom_site_opex_per_t
+Operating costs,"Total operating cost without royalties, life of mine",10821,US$M (site + TC/RC + transport),312,"“Total Operating Costs US$M (8,226)”","8,226 + TC/RC 1,540 + transport 1,055",,opex.lom_total_opex_excl_royalties_musd
+Operating costs,"Total operating cost with royalties, life of mine",13178,US$M,312,"“Total NSR royalty US$M (2,357)”","10,821 + royalties 2,357 (local tax/patent US$102M extra)",,opex.lom_total_opex_incl_royalties_musd
+Operating costs,Power cost,0.065,US$/kWh (hydro grid supply),286,“Electrical power price of $0.065/kWh as per all-in electricity cost on site”,,,opex.power_cost
+Operating costs,Fuel prices,0.85,US$/L diesel delivered,286,“Diesel fuel price of $0.85/litre for fuel delivered to the mine site”,,,opex.fuel_prices
+Sales,Product and contracts,Cu-Au-Ag flotation concentrate; 50% to European and 50% to Asian smelters; Wood Mackenzie indicative terms; no offtake agreements,,301,“it is expected that 50% of the concentrate will be shipped to Europe while the remaining 50% will be shipped to certain parts of Asia.”,,,sales.product_and_contracts
+Sales,"Copper payable, Europe",96.6,% (1.0 unit minimum deduction),302,“Cu pay factor % 96.6%”,,,sales.cu_payable_europe_pct
+Sales,"Copper payable, Asia",96.5,% for 20-30% Cu concentrate (1.0 unit minimum deduction),303,“% 96.50% 20.00% 30.00%”,,,sales.cu_payable_asia_pct
+Sales,"Copper payable, overall",95.26,% of recovered Cu,311,"“Copper (000s lbs) 6,015,363”","payable 6,015,363 klb / recovered 6,314,438 klb; the 1-unit minimum deduction governs at 22% Cu (21/22 = 95.45%)",,sales.cu_payable_effective_pct
+Sales,"Gold payable, Europe",98,% (1.00 g/dmt minimum deduction),302,“Au pay factor % 98.0%”,,,sales.au_payable_europe_pct
+Sales,"Gold payable, Asia","sliding: 90% (1-3 g/dmt), 95% (3-5), 96% (5-10), 96.5% (10-15), 97% (15-20), 97.5% (20-40), 98% (40-60), 98.3% (>60); nil below 1 g/dmt",%,303,“97.00% 15 20”,,,sales.au_payable_asia
+Sales,"Gold payable, overall",95.27,% of recovered Au,311,"“Gold (000s oz) 6,550”","payable 6,550 koz / recovered 6,875 koz",,sales.au_payable_effective_pct
+Sales,"Silver payable, Europe",97,% (30 g/dmt minimum deduction),302,“Ag pay factor % 97.0%”,,,sales.ag_payable_europe_pct
+Sales,"Silver payable, Asia",90,% above 30 g/dmt (nil below),303,“90.00% 30”,,,sales.ag_payable_asia_pct
+Sales,"Silver payable, overall",60.8,% of recovered Ag,311,"“Silver (000s oz) 11,196”","payable 11,196 koz / recovered 18,418 koz",,sales.ag_payable_effective_pct
+Sales,Treatment charge per dry tonne,79,US$/dmt (both regions),302,“Concentrate treatment charge rate US$/dmt 79.0”,,,sales.tc_per_dmt
+Sales,Copper refining charge per pound,0.079,US$/lb,302,“Cu refining charge US$/lb 0.079”,,,sales.rc_cu_per_lb
+Sales,Gold refining charge per ounce,5,US$/oz,302,“Au refining charge US$/oz 5.00”,,,sales.rc_au_per_oz
+Sales,Silver refining charge per ounce,0.5,US$/oz,302,“Ag refining charge US$/oz 0.50”,,,sales.rc_ag_per_oz
+Sales,Penalties,none assumed (clean concentrate),,257,“it is expected that Cascabel project concentrate will not incur any penalties”,,,sales.penalties
+Sales,"Treatment and refining charges, life of mine",1540,US$M,312,"“TC/RCs US$M (1,540)”",,,sales.tcrc_lom_musd
+Sales,Terms basis,long-term TC US$79/t and RC US$0.079/lb applied,,258,“a long-term treatment cost of $79.00 /t and refining cost of $0.079 /lb were applied in the financial model.”,,,sales.terms_basis
+By-products,"Gross revenue, life of mine",34874,US$M,312,"“Metal Payable - Europe US$M 17,284”","Metal Payable Europe 17,284 + Asia 17,590",,byproducts.gross_revenue_lom_musd
+By-products,"NSR, life of mine",32279,US$M (after TC/RC and transport),312,"“Total NSR US$M 32,279”",,,byproducts.nsr_lom_musd
+By-products,Copper revenue,23159,US$M,311,"“Copper (000s lbs) 6,015,363”","6,015.363 Mlb payable x US$3.85/lb",,byproducts.revenue_cu_musd
+By-products,Gold revenue,11462,US$M,311,"“Gold (000s oz) 6,550”","6,550 koz payable x US$1,750/oz",,byproducts.revenue_au_musd
+By-products,Silver revenue,252,US$M,311,"“Silver (000s oz) 11,196”","11,196 koz payable x US$22.50/oz; Cu + Au + Ag = 34,874 = Table 22-13 gross",,byproducts.revenue_ag_musd
+By-products,Copper share of revenue,66.4,% of gross revenue,312,"“Metal Payable - Asia US$M 17,590”","23,159 ÷ 34,874",,byproducts.share_cu_pct
+By-products,Gold share of revenue,32.9,% of gross revenue,312,"“Metal Payable - Asia US$M 17,590”","11,462 ÷ 34,874",,byproducts.share_au_pct
+By-products,Silver share of revenue,0.7,% of gross revenue,312,"“Metal Payable - Asia US$M 17,590”","252 ÷ 34,874",,byproducts.share_ag_pct
+By-products,Credit per pound of copper,"Au US$1.91/lb, Ag US$0.04/lb payable Cu",US$/lb,306,“Au premium (1.91)”,,,byproducts.credit_per_lb_cu
+Fiscal,Royalties: Government royalty - copper,5,% of copper NSR revenue at US$3.85/lb,304,“$3.50 < Copper Price ≤ $4.00 5.0%”,,"LOM US$1,064M",fiscal.royalties.1
+Fiscal,"Royalties, Government royalty - copper: base",copper net smelter revenue; sliding 3% (<=$3.00/lb) to 8% (>$5.00/lb) by realised price,,304,,,,fiscal.royalties.1.base
+Fiscal,Royalties: Government royalty - gold,5,"% of gold NSR revenue at US$1,750/oz",304,"“$1,600 < Gold Price ≤ $1,800 5.0%”",,LOM US$538M,fiscal.royalties.2
+Fiscal,"Royalties, Government royalty - gold: base","gold net smelter revenue; sliding 3% (<=$1,400/oz) to 8% (>$2,200/oz)",,304,,,,fiscal.royalties.2.base
+Fiscal,Royalties: Government royalty - silver,4,% of silver NSR revenue at US$22.50/oz,304,“$20.00 < Silver Price ≤ $22.50 4.0%”,,LOM US$9M; base case sits at the top of the 4% band,fiscal.royalties.3
+Fiscal,"Royalties, Government royalty - silver: base",silver net smelter revenue; sliding 3% (<=$20/oz) to 8% (>$30/oz),,304,,,,fiscal.royalties.3.base
+Fiscal,Royalties: Franco-Nevada NSR,1.71,% NSR (1.0% contractual; top-up triggered),305,"“the “top-up” is triggered, and the LOM NSR increases from 1.0% to 1.71%.”",,LOM US$552M; 50% buy-back option not modelled,fiscal.royalties.4
+Fiscal,"Royalties, Franco-Nevada NSR: base","net smelter return, perpetual",,305,,,,fiscal.royalties.4.base
+Fiscal,Royalties: Osisko Gold Royalties NSR,0.6,% NSR,305,“A perpetual 0.6% NSR against metal production within the “Concesion Minera”,,LOM US$194M,fiscal.royalties.5
+Fiscal,"Royalties, Osisko Gold Royalties NSR: base","net smelter return, perpetual",,305,,,,fiscal.royalties.5.base
+Fiscal,Royalties: Santa Barbara Resources NSR,2,% NSR,304,“It is assumed that the Santa Barbara royalty will be bought out for $4 million ahead”,,Assumed bought out for US$4M before construction; excluded from the model as a sunk cost,fiscal.royalties.6
+Fiscal,"Royalties, Santa Barbara Resources NSR: base",net smelter return,,304,,,,fiscal.royalties.6.base
+Fiscal,Advance royalty,75,US$M (3 x $25M from concentrator construction start; credited against the Government royalty),304,"“SolGold and the Government of Ecuador have agreed to an advance royalty payment totaling $75 million,”",,"Cash flow: (25) Y-2, (25) Y-1, net (17) Y1, credits +15 in Y2-Y5 and +7 in Y6",fiscal.advance_royalty_musd
+Fiscal,Total royalties,2357,"US$M LOM (Government 1,611; Franco-Nevada 552; Osisko 194)",305,"“Total Royalty Payments 2,357”",,,fiscal.royalty_total_musd
+Fiscal,Income tax rate,20,% corporate income tax,306,“The Corporate Income Tax (CIT) is calculated using the expected rate of 20% that will be in effect once the Government of Ecuador approves the new Investment Protection Agreement.”,,"Statutory 25% less 5% under the Investment Protection Agreement (p.53); LOM CIT US$2,920M",fiscal.income_tax_pct
+Fiscal,Profit sharing,15,"% of pre-income-tax profit (12% State/GAD, 3% employees); deductible for CIT",307,“Profit sharing is calculated and deducted for CIT purposes using the current applicable rate of 15% over pre-income tax annual profits.”,,"LOM: State US$2,061M, employees US$515M",fiscal.profit_sharing_pct
+Fiscal,Sovereign adjustment,State share of cumulative discounted benefits must be at least 50%; not triggered in the base case (US$0),,307,“the State participation rate of cumulative discounted benefits will not be less than 50%.”,,,fiscal.sovereign_adjustment
+Fiscal,State free carried interest,,,25,“SolGold holds a 100% legal and beneficial interest in ENSA.”,,No State equity or free-carried interest; the State's share is protected through the Sovereign Adjustment floor,fiscal.state_free_carried_interest
+Fiscal,VAT,12% VAT on part of capex and opex; input VAT mostly refundable once exports start; US$52M non-recoverable (G&A),,307,“The $52 million paid in VAT is for the non-recoverable VAT charges on G&A costs”,,,fiscal.vat
+Fiscal,Other levies,Conservation patent fee US$7M LOM; local taxes US$95M LOM,US$M,308,“$7 million is paid for the Conservation Patent Fee and $95 million is paid in various local taxes.”,,,fiscal.other_levies
+Fiscal,Depreciation and losses,"capex in tax pools amortised at prescribed Ecuadorian rates; losses carried forward 5 years, capped at 25% of annual taxable profit; closure deducted only at closure",,307,“Tax losses are calculated and amortised considering the 5-year carry forward rule and 25% limitation”,,,fiscal.depreciation_and_losses
+Fiscal,Currency outflow tax,,,338,"“currency outflow tax, sovereign adjustment tax, and other negotiable taxes.”",,Not included in the Section 22 tax model; listed only as still to be negotiated,fiscal.currency_outflow_tax
+Fiscal,Stability terms,"Exploitation contract term sheet agreed 19 July 2023 (33-year term, renewable); Investment Protection Agreement pending (20% CIT assumes approval)",,49,"“contract area for 33 years, which may be renewed.”",,,fiscal.stability_terms
+Fiscal,"Total taxes, life of mine",5549,"US$M (profit share 2,576 + CIT 2,920 + VAT 52)",307,"“Total tax 5,549”",,,fiscal.total_taxes_lom_musd
+Capital,Initial capex,1554,US$M incl. contingency (spent Years -4 to -1),290,"“Initial capital costs are estimated to be US$1,554 million as summarised in Table 21-2 below.”",,,capital.initial_capex_musd
+Capital,"Initial capex, breakdown",mine 403; process plant 262; TSF 267; port 17; surface infrastructure 293; owners 92; contingency 221,US$M,290,“Contingency 221”,,,capital.initial_breakdown_musd
+Capital,Contingency,221,US$M (16.6% of base),290,“Contingency 221”,,,capital.contingency_musd
+Capital,Initial capex without contingency,1333,US$M,290,"“Total 1,554”","1,554 - 221 (components sum to 1,334)",,capital.initial_capex_excl_contingency_musd
+Capital,"Sustaining capex, life of mine",2573,"US$M (sustaining + expansion: second 12 Mtpa module, TSF raises, equipment replacement)",291,"“Sustaining/Expansion Capital Cost 2,573”",,,capital.sustaining_capex_lom_musd
+Capital,Expansion module 2,227,US$M (Mineral Processing capex in Years 4-5),312,“Mineral Processing US$M (528)”,114 + 113 in Years 4-5 of Table 22-13,,capital.expansion_module2_musd
+Capital,Closure,82,US$M (Year 28),308,“Only LOM closure costs of $82 million are included in the model.”,,Closure guarantee/bond excluded,capital.closure_musd
+Capital,Total capex,4209,US$M,291,"“Total Capital Cost 4,209”",,,capital.total_capex_musd
+Capital,Salvage,0,US$M,308,“No salvage value is included within the financial model.”,,,capital.salvage
+Capital,Working capital,45 days of revenue less 30 days of direct operating costs; nets to zero over the LOM,,308,“The financial model estimates working capital by subtracting 30 days of direct operating costs from 45 days of revenue.”,,,capital.working_capital
+Capital,Estimate basis,"AACE Class 4, +/-25%, Q4 2023 US$; excludes sunk costs, escalation and financing",,283,“The estimate accuracy range of ± 25%”,,,capital.estimate_basis
+Schedule,Construction start,Start of Year -4 (no calendar date given); also the NPV valuation date,,300,"“discounted to the start of Year -4, the start of construction.”",,,schedule.construction_start
+Schedule,Construction period,4,years (Years -4 to -1),214,“Pre-production development mining is expected to last four years”,,,schedule.construction_period_years
+Schedule,First production,Year 1 (first concentrate); recovered metal starts in Year 1 of Table 22-12,,311,"“Copper (000s lbs) 6,314,438 -- -- -- -- 61,126”",,,schedule.first_production
+Schedule,Mine life,28,years,214,“followed by 28 years of ore production”,,,schedule.mine_life_years
+Schedule,"Payable copper, life of mine",6015.4,"Mlb (2,729 kt)",311,"“Copper (000s lbs) 6,015,363”",,,schedule.lom_payable_cu_mlb
+Schedule,"Payable gold, life of mine",6550,koz,311,"“Gold (000s oz) 6,550”",,,schedule.lom_payable_au_koz
+Schedule,"Payable silver, life of mine",11196,koz,311,"“Silver (000s oz) 11,196”",,,schedule.lom_payable_ag_koz
+Schedule,"Recovered metal, life of mine","Cu 6,314 Mlb (2,864 kt); Au 6,875 koz; Ag 18,418 koz",,311,"“Copper (000s lbs) 6,314,438”",,"Table 17-1 (p.220): 2,859 kt Cu, 6,876 koz Au",schedule.lom_recovered
+Schedule,"Payable copper a year, average",214.8,Mlb/yr (28-year average; ~97 kt/yr),311,"“Copper (000s lbs) 6,015,363”","6,015.4 / 28; Years 6-23 average 258 Mlb/yr; Years 1-10 average 266 Mlb/yr; peak 452.9 Mlb in Year 6",,schedule.avg_annual_payable_cu_mlb
+Schedule,"Payable gold a year, average",234,koz/yr (28-year average),311,"“Gold (000s oz) 6,550”","6,550 ÷ 28",,schedule.avg_annual_payable_au_koz
+Economics,Copper price,3.85,"US$/lb, flat",301,“Copper US$/lb 3.85”,,,economics.cu_price
+Economics,Gold price,1750,"US$/oz, flat",301,"“Gold US$/oz 1,750”",,,economics.au_price
+Economics,Silver price,22.5,"US$/oz, flat",301,“Silver US$/oz 22.50”,,,economics.ag_price
+Economics,Price deck type,flat long-term street consensus (February 2024),,301,“Metal pricing is based on street consensus analyst long-term price projections effective February 2024.”,,,economics.price_deck_type
+Economics,Discount rate,8,% (5% and 10% also reported),309,"“NPV @ 8% US$M 3,221”",,,economics.discount_rate_pct
+Economics,Real or nominal,real,constant Q4 2023 US$,300,“All pricing and financial amount are stated in constant (real) Q4 2023 United States dollars (US$).”,,,economics.real_or_nominal
+Economics,Valuation date,start of Year -4 (start of construction); mid-year discounting,,300,"“cash flows are assumed to occur in the middle of the year and are discounted to the start of Year -4, the start of construction.”",,,economics.valuation_date
+Economics,"NPV, post-tax",3221,"US$M, NPV8, 100% basis",309,"“NPV @ 8% US$M 3,221”",,,economics.npv_post_tax_musd
+Economics,"IRR, post-tax",24,%,309,“IRR % 24%”,,,economics.irr_post_tax_pct
+Economics,"NPV, pre-tax",5372,"US$M, NPV8, 100% basis",309,"“NPV @ 8% US$M 5,372”",,,economics.npv_pre_tax_musd
+Economics,"IRR, pre-tax",33,%,309,“IRR % 33%”,,,economics.irr_pre_tax_pct
+Economics,"NPV by discount rate, post-tax: 5%",5159,US$M,309,"“NPV @ 5% US$M 5,159”",,,economics.npv_by_discount_rate_musd.post_tax.5
+Economics,"NPV by discount rate, post-tax: 8%",3221,US$M,309,"“NPV @ 5% US$M 5,159”",,,economics.npv_by_discount_rate_musd.post_tax.8
+Economics,"NPV by discount rate, post-tax: 10%",2354,US$M,309,"“NPV @ 5% US$M 5,159”",,,economics.npv_by_discount_rate_musd.post_tax.10
+Economics,"NPV by discount rate, pre-tax: 5%",8139,US$M,309,"“NPV @ 5% US$M 5,159”",,,economics.npv_by_discount_rate_musd.pre_tax.5
+Economics,"NPV by discount rate, pre-tax: 8%",5372,US$M,309,"“NPV @ 5% US$M 5,159”",,,economics.npv_by_discount_rate_musd.pre_tax.8
+Economics,"NPV by discount rate, pre-tax: 10%",4115,US$M,309,"“NPV @ 5% US$M 5,159”",,,economics.npv_by_discount_rate_musd.pre_tax.10
+Economics,Undiscounted cash flow: post-tax,11835,US$M,309,"“Cash flow US$M 11,835”",,,economics.undiscounted_cf_musd.post_tax
+Economics,Undiscounted cash flow: pre-tax,17384,US$M,309,"“Cash flow US$M 11,835”",,,economics.undiscounted_cf_musd.pre_tax
+Economics,Payback,4.1,years from start of production (post-tax; pre-tax 3.1),309,“Payback period years 4.1”,,,economics.payback_years
+Economics,Cash cost per pound,-0.15,"US$/lb payable Cu, C1-style by-product basis (excludes royalties)",306,“Net direct cash cost (TCC) 0.26”,"(site opex 8,226 + TC/RC 1,540 + transport 1,055 - Au 11,463 - Ag 252) / 6,015.4 Mlb",,economics.cash_cost_per_lb
+Economics,"Total cash cost per pound, as reported",0.26,US$/lb payable Cu (net of by-products; includes royalties 0.39 and local tax 0.02),306,“The Total Cash Costs (TCC) average $0.26 per lb payable copper”,,,economics.tcc_reported_per_lb
+Economics,AISC per pound,0.69,US$/lb payable Cu,306,“all-in sustaining costs (AISC) average $0.69 per lb payable copper”,,Equal to TCC 0.26 + sustaining/expansion 0.43; AIC 0.96 adds initial capital 0.26 and closure 0.01,economics.aisc_per_lb
+Economics,AIC per pound,0.96,US$/lb payable Cu,306,“all in costs (AIC) average $0.96 per lb payable copper”,,,economics.aic_per_lb
+Economics,"NPV at 8%, post-tax, by copper price: −30%",1.9,US$B,313,“8% $1.9 $2.3 $2.8 $3.2 $3.6 $4.0 $4.4”,,,economics.npv8_post_tax_by_cu_price_busd.-30%
+Economics,"NPV at 8%, post-tax, by copper price: −20%",2.3,US$B,313,“8% $1.9 $2.3 $2.8 $3.2 $3.6 $4.0 $4.4”,,,economics.npv8_post_tax_by_cu_price_busd.-20%
+Economics,"NPV at 8%, post-tax, by copper price: −10%",2.8,US$B,313,“8% $1.9 $2.3 $2.8 $3.2 $3.6 $4.0 $4.4”,,,economics.npv8_post_tax_by_cu_price_busd.-10%
+Economics,"NPV at 8%, post-tax, by copper price: 0%",3.2,US$B,313,“8% $1.9 $2.3 $2.8 $3.2 $3.6 $4.0 $4.4”,,,economics.npv8_post_tax_by_cu_price_busd.0%
+Economics,"NPV at 8%, post-tax, by copper price: +10%",3.6,US$B,313,“8% $1.9 $2.3 $2.8 $3.2 $3.6 $4.0 $4.4”,,,economics.npv8_post_tax_by_cu_price_busd.+10%
+Economics,"NPV at 8%, post-tax, by copper price: +20%",4,US$B,313,“8% $1.9 $2.3 $2.8 $3.2 $3.6 $4.0 $4.4”,,,economics.npv8_post_tax_by_cu_price_busd.+20%
+Economics,"NPV at 8%, post-tax, by copper price: +30%",4.4,US$B,313,“8% $1.9 $2.3 $2.8 $3.2 $3.6 $4.0 $4.4”,,,economics.npv8_post_tax_by_cu_price_busd.+30%
+Economics,"NPV at 8%, post-tax, by gold price: −30%",2.4,US$B,313,“8% $2.4 $2.7 $3.0 $3.2 $3.5 $3.7 $3.9”,,,economics.npv8_post_tax_by_au_price_busd.-30%
+Economics,"NPV at 8%, post-tax, by gold price: −20%",2.7,US$B,313,“8% $2.4 $2.7 $3.0 $3.2 $3.5 $3.7 $3.9”,,,economics.npv8_post_tax_by_au_price_busd.-20%
+Economics,"NPV at 8%, post-tax, by gold price: −10%",3,US$B,313,“8% $2.4 $2.7 $3.0 $3.2 $3.5 $3.7 $3.9”,,,economics.npv8_post_tax_by_au_price_busd.-10%
+Economics,"NPV at 8%, post-tax, by gold price: 0%",3.2,US$B,313,“8% $2.4 $2.7 $3.0 $3.2 $3.5 $3.7 $3.9”,,,economics.npv8_post_tax_by_au_price_busd.0%
+Economics,"NPV at 8%, post-tax, by gold price: +10%",3.5,US$B,313,“8% $2.4 $2.7 $3.0 $3.2 $3.5 $3.7 $3.9”,,,economics.npv8_post_tax_by_au_price_busd.+10%
+Economics,"NPV at 8%, post-tax, by gold price: +20%",3.7,US$B,313,“8% $2.4 $2.7 $3.0 $3.2 $3.5 $3.7 $3.9”,,,economics.npv8_post_tax_by_au_price_busd.+20%
+Economics,"NPV at 8%, post-tax, by gold price: +30%",3.9,US$B,313,“8% $2.4 $2.7 $3.0 $3.2 $3.5 $3.7 $3.9”,,,economics.npv8_post_tax_by_au_price_busd.+30%
+Economics,Currency,USD,,40,“All cost estimates are reported in US$.”,,,economics.currency
+Economics,Financing,"100% equity, no debt",,308,“The Project is 100% equity financed.”,,,economics.financing
+Year by year,Table,"Table 22-12 Project production (p.311) and Table 22-13 Project cash flow (p.312), annual Years -4 to 29, US$M",,312,“Table 22-13: Project cash flow”,,Both tables are images with no text layer; transcribed from the rendered PDF and checked row by row against printed totals and table identities,cashflow.table
+Year by year,Pages,311 and 312,,,,,,cashflow.pages
+Year by year,Supplementary pages: chart of cumulative after-tax cash flow,310,,,,,,cashflow.supplementary_pages.cumulative_after_tax_cf_chart
+Year by year,Supplementary pages: sensitivities,313,,,,,,cashflow.supplementary_pages.sensitivities
+Year by year,Check,"Recomputed from the annual rows with mid-year discounting to the start of Y-4: after-tax NPV8 3,220 (reported 3,221), pre-tax NPV8 5,373 (5,372); IRR 24.4% after-tax (24%), 32.8% pre-tax (33%); cumulative after-tax cash flow turns positive 4.1 years after the start of production (4.1). Payable metal x prices reproduces Europe + Asia revenue each year.",,312,"“NPV 8.00% US$M 3,221”",recomputed from Table 22-13 rows,,cashflow.check
+
+Year by year,"33 columns Y-4..Y29. Production rows (Table 22-12) stop at Y28, so Y29 is null; pre-production years are null where the table shows '--'. Cash-flow signs as printed (costs negative). Y29 holds only working-capital release. Rows sum to their printed totals within source rounding (e.g. payable Cu cells sum to 6,015,366 klb vs 6,015,363 printed)."
+Item,Unit,Page,Year −4,Year −3,Year −2,Year −1,Year 1,Year 2,Year 3,Year 4,Year 5,Year 6,Year 7,Year 8,Year 9,Year 10,Year 11,Year 12,Year 13,Year 14,Year 15,Year 16,Year 17,Year 18,Year 19,Year 20,Year 21,Year 22,Year 23,Year 24,Year 25,Year 26,Year 27,Year 28,Year 29,Life of mine,The study’s words,Key
+Ore mined,kt mined (the Y-3..Y-1 development ore is processed in Y1),311,0,4,377,771,3370,9266,12441,12119,12115,24031,23969,23958,23953,23922,23899,23233,23862,23956,22366,23939,23914,23851,23824,23814,23825,23843,23845,17722,11918,11918,11900,7797,,539724,"“Ore mined (000s Tonnes) 539,724”",cashflow.rows.ore_mined_kt
+Copper grade,% Cu,311,0,0.21,0.36,0.68,0.73,0.83,0.96,0.94,0.99,0.97,0.89,0.76,0.66,0.59,0.54,0.48,0.47,0.53,0.55,0.52,0.49,0.5,0.5,0.52,0.52,0.51,0.5,0.46,0.44,0.43,0.42,0.41,,0.6,“Cu Grade (%) 0.60%”,cashflow.rows.cu_grade_pct
+Gold grade,g/t Au,311,0,0.14,0.29,0.69,0.75,1.05,1.43,1.26,1.18,1.18,0.95,0.74,0.62,0.55,0.48,0.4,0.39,0.45,0.46,0.4,0.36,0.35,0.36,0.36,0.35,0.34,0.33,0.29,0.26,0.27,0.26,0.26,,0.54,“Au Grade (g/t) 0.54”,cashflow.rows.au_grade_gpt
+Silver grade,g/t Ag,311,0,0.29,1.12,1.52,1.55,1.65,2.14,2.35,2.18,2.28,2.1,1.85,1.71,1.6,1.49,1.29,1.24,1.59,1.69,1.59,1.39,1.41,1.44,1.48,1.47,1.43,1.4,1.38,1.48,1.55,1.58,1.57,,1.62,“Ag Grade (g/t) 1.62”,cashflow.rows.ag_grade_gpt
+Recovered copper,klb,311,,,,,61126,154262,242999,232301,244785,475467,429028,361851,312727,275992,248510,213738,214276,245792,236355,240246,226122,227560,229809,236150,237029,233054,228016,156626,98785,97656,94486,59688,,6314438,"“Copper (000s lbs) 6,314,438”",cashflow.rows.recovered_cu_klb
+Recovered gold,koz,311,,,,,75,242,458,391,373,734,576,431,348,298,255,201,200,237,229,211,183,183,185,189,185,177,168,109,66,66,65,42,,6875,"“Gold (000s oz) 6,875”",cashflow.rows.recovered_au_koz
+Recovered silver,koz,311,,,,,144,324,562,601,558,1159,1065,938,864,808,752,632,627,802,800,805,704,708,725,743,738,719,707,515,373,390,397,258,,18418,"“Silver (000s oz) 18,418”",cashflow.rows.recovered_ag_koz
+Payable copper,klb,311,,,,,58231,146956,231490,221298,233192,452947,408708,344712,297915,262920,236740,203615,204127,234150,225161,228868,215412,216782,218925,224965,225802,222016,217216,149208,94107,93031,90011,56861,,6015363,"“Copper (000s lbs) 6,015,363”",cashflow.rows.payable_cu_klb
+Payable gold,koz,311,,,,,71,234,443,378,359,707,553,412,331,284,243,190,189,224,217,199,172,172,174,177,173,166,157,102,61,61,60,39,,6550,"“Gold (000s oz) 6,550”",cashflow.rows.payable_au_koz
+Payable silver,koz,311,,,,,76,154,292,339,287,627,584,530,508,492,467,387,382,517,524,524,443,445,459,470,464,450,444,333,256,273,283,186,,11196,"“Silver (000s oz) 11,196”",cashflow.rows.payable_ag_koz
+"Revenue, Europe",US$M gross payable metal value,312,0,0,0,0,174,486,832,756,761,1487,1267,1022,862,753,667,557,557,647,623,614,564,567,573,587,585,571,555,376,235,233,227,144,0,17284,"“Metal Payable - Europe US$M 17,284”",cashflow.rows.revenue_europe
+"Revenue, Asia",US$M gross payable metal value,312,0,0,0,0,177,493,841,765,772,1508,1288,1038,877,766,680,568,568,659,634,626,576,579,585,600,598,584,567,385,240,239,232,147,0,17590,"“Metal Payable - Asia US$M 17,590”",cashflow.rows.revenue_asia
+Treatment and refining charges,US$M,312,0,0,0,0,-15,-38,-60,-57,-60,-117,-105,-88,-76,-67,-61,-52,-52,-60,-58,-58,-55,-55,-56,-57,-57,-56,-55,-38,-24,-24,-23,-14,0,-1540,"“TC/RCs US$M (1,540)”",cashflow.rows.tcrc
+Transport,US$M,312,0,0,0,0,-10,-26,-41,-39,-41,-79,-72,-60,-52,-46,-42,-36,-36,-41,-39,-40,-38,-38,-38,-39,-40,-39,-38,-26,-16,-16,-16,-10,0,-1055,"“Transport US$M (1,055)”",cashflow.rows.transport
+NSR,US$M,312,0,0,0,0,325,915,1573,1425,1432,2799,2378,1911,1610,1406,1245,1037,1037,1205,1161,1142,1048,1052,1063,1090,1086,1060,1028,697,435,432,420,267,0,32279,"“Total NSR US$M 32,279”",cashflow.rows.nsr
+Franco-Nevada royalty,US$M,312,0,0,0,-10,-10,-25,-33,-37,-31,-35,-36,-30,-25,-22,-19,-16,-16,-19,-18,-18,-16,-16,-17,-17,-17,-17,-16,-11,-7,-7,-7,-4,0,-552,“Franco-Nevada NSR Royalty US$M (552)”,cashflow.rows.royalty_franco_nevada
+Osisko royalty,US$M,312,0,0,0,0,-2,-5,-9,-9,-9,-17,-14,-11,-10,-8,-7,-6,-6,-7,-7,-7,-6,-6,-6,-7,-7,-6,-6,-4,-3,-3,-3,-2,0,-194,“Osisko NSR Royalty US$M (194)”,cashflow.rows.royalty_osisko
+"Government royalty, copper",US$M,312,0,0,0,0,-10,-26,-42,-40,-42,-81,-73,-61,-53,-47,-42,-36,-36,-41,-40,-40,-38,-38,-39,-40,-40,-39,-38,-26,-17,-16,-16,-10,0,-1064,"“Government Royalty Copper US$M (1,064)”",cashflow.rows.royalty_gov_cu
+"Government royalty, gold",US$M,312,0,0,0,0,-6,-19,-37,-31,-30,-58,-46,-34,-27,-23,-20,-16,-15,-18,-18,-16,-14,-14,-14,-14,-14,-14,-13,-8,-5,-5,-5,-3,0,-538,“Government Royalty Gold US$M (538)”,cashflow.rows.royalty_gov_au
+Royalty advance,US$M (paid) / credit,312,0,0,-25,-25,-17,15,15,15,15,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,“Advanced Royalty (Paid) / Credit”,cashflow.rows.royalty_advance
+Royalties,"US$M total (includes Government silver royalty, US$9M LOM)",312,0,0,-25,-35,-45,-61,-106,-101,-96,-185,-169,-137,-115,-101,-89,-74,-74,-86,-83,-82,-75,-75,-76,-78,-78,-76,-74,-50,-31,-31,-30,-19,0,-2357,"“Total NSR royalty US$M (2,357)”",cashflow.rows.royalties
+"Operating cost, G&A",US$M,312,0,0,0,0,-5,-9,-13,-12,-12,-25,-24,-24,-24,-24,-24,-24,-24,-24,-23,-24,-24,-24,-24,-24,-24,-24,-24,-18,-12,-12,-12,-8,0,-551,“G&A US$M (551)”,cashflow.rows.opex_ga
+"Operating cost, mining",US$M,312,0,0,0,0,-37,-63,-94,-99,-101,-141,-132,-133,-132,-142,-149,-150,-150,-149,-143,-148,-145,-134,-134,-134,-134,-134,-133,-107,-84,-82,-76,-60,0,-3319,"“Mine US$M (3,319)”",cashflow.rows.opex_mining
+"Operating cost, processing",US$M,312,0,0,0,0,-34,-70,-94,-92,-92,-177,-177,-177,-177,-177,-176,-171,-176,-177,-165,-177,-176,-176,-176,-176,-176,-176,-176,-131,-88,-88,-88,-58,0,-3993,"“Process Plant US$M (3,993)”",cashflow.rows.opex_processing
+"Operating cost, tailings storage",US$M,312,0,0,0,0,-1,-1,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-2,-1,-1,0,-78,“TSF Processing US$M (78)”,cashflow.rows.opex_tsf
+"Operating cost, port",US$M,312,0,0,0,0,-1,-3,-3,-3,-3,-4,-4,-4,-4,-4,-4,-4,-4,-4,-4,-4,-4,-4,-4,-4,-4,-4,-4,-4,-3,-3,-3,-2,0,-103,“Port US$M (103)”,cashflow.rows.opex_port
+"Operating cost, surface infrastructure",US$M,312,0,0,0,0,-15,-4,-5,-5,-5,-7,-7,-7,-7,-7,-7,-7,-7,-7,-7,-7,-7,-7,-7,-7,-7,-7,-7,-6,-5,-5,-5,-4,0,-182,“Surface Infrastructure US$M (182)”,cashflow.rows.opex_surface_infra
+"Operating cost, total",US$M,312,0,0,0,0,-93,-151,-212,-214,-216,-357,-348,-349,-348,-358,-364,-360,-364,-365,-344,-364,-360,-349,-348,-348,-348,-348,-348,-269,-195,-191,-185,-132,0,-8226,"“Total Operating Costs US$M (8,226)”",cashflow.rows.opex_total
+Local tax,"US$M (conservation patent, US$7M LOM, rounds to 0 each year)",312,0,-1,-3,-4,-4,-4,-4,-4,-5,-5,-4,-5,-4,-4,-4,-4,-4,-4,-4,-4,-4,-3,-3,-3,-2,-2,-1,-1,0,0,0,0,0,-95,“Local Tax US$M (95)”,cashflow.rows.local_tax
+Net operating earnings,US$M,312,-1,-1,-28,-39,183,698,1250,1105,1115,2252,1856,1421,1142,943,787,599,594,749,729,692,609,625,636,661,658,634,606,377,208,209,205,115,0,21593,"“Net Operating Earnings US$M 21,593”",cashflow.rows.net_operating_earnings
+"Profit share, State",US$M,312,0,0,0,0,-15,-71,-136,-118,-119,-256,-209,-157,-122,-98,-78,-55,-52,-70,-67,-60,-49,-49,-50,-52,-50,-46,-41,-21,-7,-6,-5,-1,0,-2061,"“Profit Share - Government US$M (2,061)”",cashflow.rows.profit_share_state
+"Profit share, employees",US$M,312,0,0,0,0,-4,-18,-34,-30,-30,-64,-52,-39,-31,-24,-19,-14,-13,-17,-17,-15,-12,-12,-12,-13,-13,-11,-10,-5,-2,-1,-1,0,0,-515,“Profit Share - Employees US$M (515)”,cashflow.rows.profit_share_employees
+Corporate tax,US$M,312,0,0,0,0,-21,-101,-192,-167,-168,-363,-296,-222,-173,-138,-110,-77,-74,-99,-96,-85,-69,-70,-71,-73,-71,-65,-59,-30,-10,-8,-7,-2,0,-2920,"“Corporate Tax US$M (2,920)”",cashflow.rows.corporate_tax
+Tax,US$M (profit share + CIT; sovereign adjustment nil),312,0,0,0,0,-40,-189,-362,-315,-317,-684,-558,-418,-326,-260,-208,-146,-139,-186,-180,-161,-130,-132,-133,-138,-134,-122,-110,-56,-20,-15,-14,-3,0,-5497,"“Total Taxes US$M (5,497)”",cashflow.rows.tax
+Net income,US$M,312,-1,-1,-28,-39,143,508,888,790,798,1568,1298,1004,816,683,579,453,454,563,549,532,479,493,502,523,525,512,496,322,189,194,191,112,0,16096,"“Net Income US$M 16,096”",cashflow.rows.net_income
+"Capex, underground mine",US$M,312,-61,-67,-86,-88,-140,-98,-55,-80,-88,-40,-11,-19,-20,-74,-95,-109,-76,-84,-81,-63,-41,-15,-21,-21,-12,-6,-5,-9,-6,0,0,0,0,-1571,"“Mine Underground US$M (1,571)”",cashflow.rows.capex_mine_underground
+"Capex, underground mine infrastructure",US$M,312,0,-48,-125,-8,0,-57,-8,0,0,0,0,-25,0,-3,-1,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-278,“Infrastructure - Mine Underground US$M (278)”,cashflow.rows.capex_infra_mine_underground
+"Capex, processing",US$M,312,0,0,-151,-151,0,0,0,-114,-113,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-528,“Mineral Processing US$M (528)”,cashflow.rows.capex_processing
+"Capex, tailings",US$M,312,-1,-63,-112,-131,0,0,-15,-15,-28,-45,-57,-54,-75,-39,-46,-34,-40,-38,-43,-47,-53,-41,-46,-38,-42,-27,-27,-27,-32,0,0,0,0,-1214,"“Tailings Storage US$M (1,214)”",cashflow.rows.capex_tailings
+"Capex, port",US$M,312,0,0,-4,-15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-20,“Port Facility US$M (20)”,cashflow.rows.capex_port
+"Capex, surface infrastructure",US$M,312,-73,-66,-91,-107,-8,0,0,0,0,-2,-11,-21,-26,0,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-409,“Surface Infrastructure US$M (409)”,cashflow.rows.capex_surface_infra
+"Capex, owner’s costs",US$M,312,-20,-21,-33,-32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-106,“Owners Costs US$M (106)”,cashflow.rows.capex_owners
+"Capex, total","US$M (Y-4..Y-1 = 1,554 initial; Y1..Y28 = 2,571 sustaining/expansion; contingency spread by area)",312,-155,-265,-602,-532,-147,-155,-77,-209,-229,-87,-78,-119,-121,-116,-143,-145,-117,-123,-125,-111,-95,-56,-67,-58,-54,-33,-32,-36,-38,0,0,0,0,-4127,"“Total Capital Costs US$M (4,127)”",cashflow.rows.capex_total
+Closure,US$M,312,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-82,0,-82,“Closure Costs US$M (82)”,cashflow.rows.closure
+Net VAT,US$M,312,-9,-16,-36,-32,21,71,-1,-1,-1,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-1,-1,-1,-1,0,-52,“VAT Paid US$M (52)”,cashflow.rows.net_vat
+Working capital,US$M change,312,0,0,0,0,-32,-68,-76,19,-1,-157,51,58,37,26,20,26,0,-21,4,4,11,-1,-1,-3,0,3,4,35,26,0,1,15,22,0,“Change in Working Capital US$M -”,cashflow.rows.working_capital
+Pre-tax free cash flow,US$M,312,-155,-266,-630,-571,3,475,1097,915,885,2009,1829,1360,1058,853,665,479,477,606,608,586,525,567,567,600,604,604,578,376,196,209,206,48,22,17384,"“Cash Flow US$M 17,384”",cashflow.rows.pretax_fcf
+After-tax free cash flow,US$M,312,-165,-282,-666,-603,-16,356,734,598,567,1322,1268,940,729,591,455,331,336,418,426,423,393,433,432,459,468,480,465,318,175,193,190,44,22,11835,"“Cash Flow US$M 11,835”",cashflow.rows.aftertax_fcf
+Discount factor at 8%,"factor (mid-year, from start of Y-4)",312,0.96,0.89,0.82,0.76,0.71,0.65,0.61,0.56,0.52,0.48,0.45,0.41,0.38,0.35,0.33,0.3,0.28,0.26,0.24,0.22,0.21,0.19,0.18,0.16,0.15,0.14,0.13,0.12,0.11,0.1,0.1,0.09,0.08,,“Discount Factor - 0.96 0.89 0.82 0.76 0.71”,cashflow.rows.discount_factor_8pct
+"After-tax cash flow, PV at 8%",US$M,312,-158,-251,-550,-461,-11,233,445,336,295,637,565,388,279,209,149,100,94,109,103,94,81,83,76,75,71,67,61,38,20,20,18,4,2,3221,"“NPV 8.00% US$M 3,221”",cashflow.rows.aftertax_pv8
+
+Flags,"Where the report does not agree with itself, and what it leaves out."
+No.,Flag
+1,Tables 22-12 and 22-13 (PDF p.311-312) are images with no text layer; values were transcribed from the rendered PDF and every row checked against its printed total and the table identities.
+2,"Reserve note 5 (p.33, p.176) quotes recoveries of '68-81% for copper and 85-92% for gold'; Cu and Au look swapped (Section 17: Cu 85.3-92.4%, Au 63.6-80.9%)."
+3,"Stated LOM gold recovery 70.8% (Section 13.7: 70%) is below the metal-weighted 72.9% implied by Table 22-12 (6,875 / 9,433 koz); Table 17-1's Au range of 70.5-80.9% conflicts with the 67.0% said to apply after Year 10."
+4,"No silver recovery is stated; the implied figure is ~66% (18,418 koz recovered / 28,034 koz in reserve), and effective silver payability is only ~61%."
+5,"Mining opex: Table 21-4 totals US$2,058.8M (US$3.81/t) with crushing, conveying and dewatering left blank; Tables 1-8/21-9 and the cash flow use US$3,319M (US$6.15/t)."
+6,"The reported 'TCC' of US$0.26/lb includes royalties (0.39) and local tax (0.02); a C1-style figure without royalties is about -US$0.15/lb. In Table 22-8, 'Capital Cost 0.26' and 'Post-production 0.01' are listed above the AISC line but only enter AIC (AISC 0.69 = 0.26 + 0.43)."
+7,"Franco-Nevada top-up is triggered because the plan misses its minimum production in Years 5-7, lifting the NSR from 1.0% to 1.71% (US$552M LOM). Franco-Nevada is also paid US$10M in Year -1, before production starts."
+8,Fiscal terms are not final: the 20% CIT depends on approval of the Investment Protection Agreement (statutory 25%). Currency outflow tax and the closure guarantee are not modelled. The Sovereign Adjustment (State at least 50% of cumulative discounted benefits) is not triggered at base prices but could be at higher prices.
+9,"Concentrate moisture is 11% for filter cake (Table 17-3) but 8% in the reserve NSR (Table 15-1); the US$1,055M transport cost at US$75/wmt implies ~7.5%."
+10,"The reserve criteria (Table 15-1) list an 8% gold Government royalty, versus 5% in the resource inputs and the financial model; the silver royalty table is headed '% of Gold NSR Revenue' (typo)."
+11,"Table 22-13 total taxes are US$5,497M (profit share + CIT); Table 22-9's US$5,549M adds US$52M of non-recoverable VAT."
+12,"The 'Ore mined' row is mine output, not plant feed: 1.15 Mt of development ore mined in Years -3 to -1 is processed in Year 1. Recovered Cu is 2,864 kt in Table 22-12 but 2,859 kt in Table 17-1."
+13,"Revenue is FOB Esmeraldas, so the market study's US$25-63/t ocean freight is not applied. The 2% Santa Barbara NSR is assumed bought out for US$4M and excluded. Section 22.4 text gives payback as 'four years' against 4.1 in the tables."

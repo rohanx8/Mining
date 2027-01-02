@@ -1,0 +1,83 @@
+﻿Research notes S01: Kathleen Valley Lithium Project
+"What the study says, figure by figure, with the page of its PDF. Value: as the study gives it, in its own money; blank where it gives none. Key: the figure’s name in this file. The Mine Valuation Tool does not read these notes."
+
+Section,Item,Value,Unit,Page,Note,Key
+The study,Notes number,S01,,,,id
+The study,Project,Kathleen Valley Lithium Project,,,,project
+The study,Company,Liontown Resources Limited (ASX: LTR),,,,company
+The study,Country,Australia,,,,country
+The study,Location,Western Australia (no finer location given),,,,location
+The study,Stage,Project update,,,,stage
+The study,Study date,2023-01-20,,,,study_date
+The study,Currency,"A$ assumed: the document writes '$' with no currency code (ASX-listed company, WA project)",,,,currency
+The study,Exchange rate assumption,,,,,fx_assumption
+The study,Real or nominal,,,,,real_or_nominal
+The study,Pages scanned,"1-5 of 5 (all pages; p1 checked visually against the PDF). Pages 4-5 are CEO quote, webcast details, disclaimers and company profile.",,,,pages_scanned
+Ownership,Liontown Resources Limited: share,100,%,1,'100%-owned Kathleen Valley Lithium Project',ownership.1.share
+Deposit,Resource,,,,,deposit.resource
+Deposit,Reserve,,,,,deposit.reserve
+Deposit,Inferred share of the mine plan,,,,,deposit.inferred_share_of_mine_plan
+Deposit,Mining method,"Open pit followed by underground. Kathleen's Corner open pit expanded to produce more ore than in the DFS; Mount Mann pit reduced to a large box-cut, completed before the underground portal and decline. Underground stoping starts in the Mount Mann orebody, then increasing production from the North West Flats (p2). Detailed open pit plan complete; underground plan for the first five years being finalised; underground development targeted to start Q4 2023 (p2).",,,,deposit.mining_method
+Deposit,Strip ratio,,,,,deposit.strip_ratio
+Deposit,Ore type notes,"Hard-rock spodumene; product is SC6.0 (p1). Mount Mann orebody is steep to moderately dipping, up to 180 kt per vertical metre (p2). No Mineral Resource or Ore Reserve figures are restated: the company relies on the existing Ore Reserves in the 11 Nov 2021 DFS announcement to support the 3Mtpa rate (p2). The revised mine plan frees material that would have been stockpiled, which may be sold as Direct Shipping Ore (p2).",,,,deposit.ore_type_notes
+Mining,Ore mined,,,,,mining.ore_mined_Mtpa
+Mining,Total ore mined,,,,,mining.total_ore_mined_Mt
+Mining,Life of mine,,,,,mining.life_of_mine_years
+Mining,Dilution,,,,,mining.dilution_pct
+Mining,Mining recovery,,,,,mining.mining_recovery_pct
+Mining,Mining cost,,,,,mining.mining_cost
+Processing,Route,Process plant producing SC6.0 spodumene concentrate; flowsheet not described in this update (p1),,,,processing.route
+Processing,Throughput,3,Mtpa,1,"Revised initial plant capacity, up 20% from 2.5Mtpa in the Nov 2021 DFS. The DFS had throughput rising to 4Mtpa in year six of operations (p2).",processing.throughput_Mtpa
+Processing,Head grade,,,,,processing.head_grade_Li2O_pct
+Processing,Recovery,,,,,processing.recovery_pct
+Processing,Concentrate grade,6,% Li2O,1,SC6.0 product,processing.concentrate_grade_Li2O_pct
+Processing,Concentrate a year,,,,,processing.concentrate_output_ktpa
+Processing,By-products,"None stated. Possible Direct Shipping Ore (DSO) product from material not previously expected to be processed, for early revenue in the pre- and post-commissioning phase; suitability still being assessed with customers (p1, p2).",,,,processing.by_products
+Processing,Processing cost,,,,,processing.processing_cost
+Site overheads,Site G&A,,,,,overheads.site_GA
+Site overheads,Power source,"Power Purchase Agreement awarded (p2). Renewables mix including wind: more wind turbines, in a changed location, requiring extra site works (p3).",,,,overheads.power_source
+Site overheads,Power cost,,,,,overheads.power_cost
+Site overheads,"Workforce, camp and FIFO","On-site accommodation village (contract awarded, installation under way), with capacity increased by ~60% to support increased labour resources and de-risk the schedule (p2, p3). FIFO arrangements not described.",,,,overheads.workforce_camp_fifo
+Logistics,Product route,,,,,logistics.product_route
+Logistics,Mode,,,,,logistics.mode
+Logistics,Distance,,,,,logistics.distance_km
+Logistics,Haulage cost,,,,,logistics.haulage_cost
+Logistics,Port,,,,,logistics.port
+Logistics,Port cost,,,,,logistics.port_cost
+Logistics,Ocean freight,,,,,logistics.ocean_freight
+Logistics,Sale basis,,,,,logistics.sale_basis
+Logistics,Infrastructure to build,"No road, rail or port works mentioned. Site scope named: accommodation village, tailings storage facility, wind turbines (renewables under the PPA), water exploration and piping for plant water, in-house mine workshops, changerooms and administration facilities, and a Mine Services Area (design and construct contract) (p2, p3).",,,,logistics.infrastructure_built
+Logistics,Notes,"Concentrate transport package put to tender; proposals received and under assessment (p2). No route, port, distance, mode or freight cost is given. Sales: three Tier-1 foundation customers (p1); extra early SC6.0 for the spot market or incremental offtake (p2); binding offtake agreement with Ford referenced (p3); possible DSO sales (p2).",,,,logistics.notes
+Operating costs,Breakdown,,,,,operating_costs.breakdown
+Operating costs,C1 or FOB cost,,,,,operating_costs.C1_or_FOB_cost
+Operating costs,AISC,,,,,operating_costs.AISC
+Fiscal,Royalties,,,,,fiscal.royalties
+Fiscal,Income tax,,,,,fiscal.income_tax
+Fiscal,State participation,,,,,fiscal.state_participation
+Fiscal,Other levies,,,,,fiscal.other_levies
+Capital,Initial capex,895,$M (A$ assumed),1,"Revised capital estimate to first production from the process plant, including $40m contingency (p1, p3). Current as at 20 Jan 2023 and subject to further refinement (p3). Drivers: 3Mtpa capacity increase, ~60% more accommodation, critical infrastructure brought in house, more and relocated wind turbines, extra water exploration and piping, plus industry-wide escalation (some labour-intensive tenders up >30%) (p3). More than 80% of long-lead equipment by value ordered on a fixed-cost basis (p3). Funding: ~$73m spent to date; ~$685m remaining funds = ~$385m cash + $300m debt facility (p1, p3); additional funding not expected to be needed until end-2023 (p1). 895 - 73 - 685 = ~137 unfunded (arithmetic, not stated). The prior DFS capex is not quoted in this document.",capital.initial_capex
+Capital,Breakdown,,,,,capital.breakdown
+Capital,Contingency,40,$M (A$ assumed),1,Included in the $895m; about 4.5% of the total (arithmetic),capital.contingency
+Capital,Sustaining capex,,,,,capital.sustaining_capex
+Capital,Closure cost,,,,,capital.closure_cost
+Capital,Construction period,Oct 2022 to mid-2024,dates,1,FID Jun 2022; on-site construction started Oct 2022; first production from the process plant targeted mid-2024 (p1). About 20 months by arithmetic; no duration is stated.,capital.construction_period_months
+Capital,Ramp-up,First production from the process plant mid-2024 at an initial 3Mtpa capacity (p1). Underground development to start Q4 2023 (p2). DSO could bring early revenue during pre- and post-commissioning (p2). The Nov 2021 DFS contemplated 2.5Mtpa rising to 4Mtpa in year six (p2); no updated ramp-up schedule is given.,,,,capital.ramp_up
+Economics,Price deck,,,,,economics.price_deck
+Economics,Discount rate,,,,,economics.discount_rate
+Economics,NPV,,,,,economics.npv
+Economics,IRR,,,,,economics.irr
+Economics,Payback,,,,,economics.payback_years
+Economics,"Revenue, life of mine",,,,,economics.lom_revenue
+Economics,Annual EBITDA,,,,,economics.annual_ebitda
+Economics,Sensitivities,,,,,economics.sensitivities
+
+Risks,"What the study itself says could go wrong, or is not settled yet."
+No.,Risk
+1,"Industry-wide cost escalation: some site-based, labour-intensive tenders rose more than 30% (p3)"
+2,Lower contractor productivity and fewer contractors willing to bid (p3)
+3,"Capex is indicative; material contracts still to award (SMP, site facilities, underground mining, Mine Services Area) (p2, p3, p5)"
+4,"Further funding needed, though not expected until end-2023; funding options being progressed (p1, p3)"
+5,"Larger Kathleen's Corner pit moves more material, raising early costs (p2)"
+6,DSO opportunity unconfirmed; material suitability still being assessed (p2)
+7,"Schedule pressure in a competitive construction market against the mid-2024 first-production target (p1, p3)"
+8,"COVID-19 risks, supply chain disruption, inflation, foreign exchange and labour constraints (p5)"

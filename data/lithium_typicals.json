@@ -1,5 +1,5 @@
 {
- "about": "Typical values for the lithium deposit screener, compiled from data/studies/*.json by tools/compile_typicals.py. Medians across studies; each point keeps its study and page. Converted to US$ at each study's own FX assumption. Costs from studies dated 2025 or earlier are escalated to November 2026 prices with US CPI-U, the money of the price decks (real 2026 US$).",
+ "about": "Typical values for the lithium deposit screener, compiled from data/studies/*.csv by tools/compile_typicals.py. Medians across studies; each point keeps its study and page. Converted to US$ at each study's own FX assumption. Costs from studies dated 2025 or earlier are escalated to November 2026 prices with US CPI-U, the money of the price decks (real 2026 US$).",
  "fx_used": {
   "S02": 1.0,
   "S03": 1.0,

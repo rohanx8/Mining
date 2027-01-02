@@ -1,0 +1,340 @@
+﻿"Research notes G07: Cariboo Gold Project, District of Wells, British Columbia, Canada (underground)"
+"What the study says, figure by figure, with the page of its PDF. Value: as the study gives it, in its own money; blank where it gives none. The study’s words: what it prints there. Worked out from: how a figure it does not print was reached. Key: the figure’s name in this file. The Mine Valuation Tool does not read these notes: studies/ex-cariboo.csv is the study file made from them."
+
+Section,Item,Value,Unit,Currency,Page,The study’s words,Worked out from,Note,Key
+The study,Notes number,G07,,,,,,,id
+The study,Project,"Cariboo Gold Project, District of Wells, British Columbia, Canada (underground)",,,,,,,project
+The study,Company,"Osisko Development Corp. (ODV), via 100%-owned Barkerville Gold Mines Ltd.",,,,,,,company
+The study,Study,"NI 43-101 Technical Report - Feasibility Study (2025 updated/optimised FS, supersedes 2023 FS; BBA lead; signed 2025-06-11)",,,,,,,study
+The study,Effective date,2025-04-25,,,2,“This technical report is effective as of the 25th day of April 2025.”,,,effective_date
+The study,Resource effective date,2025-04-22,,,2,,,,effective_date.resource_effective
+The study,Reserve effective date,2025-04-10,,,2,,,,effective_date.reserve_effective
+The study,Signature date,2025-06-11,,,2,,,,effective_date.signature_date
+The study,Currency,CAD,,CAD,62,"“All monetary units in the Report are in Canadian dollars (“CAD” or “$”), unless otherwise specified.”",,"Gold price, AISC/TCC and sales terms in USD; capex, opex, taxes and cash flow in C$ (Q2 2025)",currency
+The study,Exchange rate,1.35,C$ per US$,,600,“USD 0.74: CAD 1.00 over the life of mine (CAD:USD exchange rate of 1.35)”,,1/0.74 = 1.3514; cash-flow table applies 1.35 every year,fx
+The study,Exchange rate: stated as,USD 0.74 per CAD 1.00,,,600,,,,fx.stated_as
+The study,Basis,"100% project basis; unlevered, 100% equity; real constant Q2 2025 C$, no inflation/escalation; pre- and after-tax; 5% discount rate; cash flows discounted to the middle of Year -3 (start of construction)",,,600,“All cost estimates are in constant Q2 2025 Canadian dollars with no inflation or escalation factors taken into account”,,,basis
+Resource,Category basis,"Measured (Bonanza Ledge only), Indicated and Inferred; reported exclusive of Mineral Reserves",,,72,"“Table 1-3 displays the results from the 2025 FS MRE, exclusive of the reserves”",,,resource.category_basis
+Resource,Resource includes the Reserve,no,,,72,"“Table 1-3 displays the results from the 2025 FS MRE, exclusive of the reserves”",,Also p364: 'Measured and Indicated Mineral Resources are exclusive of proven and probable reserves.',resource.inclusive_of_reserves
+Resource,"Measured, tonnes",0.047,Mt,,72,“Measured Bonanza Ledge 47 5.06 8”,47 kt ('000 t) = 0.047 Mt,Bonanza Ledge only; not converted to reserve,resource.measured_mt
+Resource,"Measured, grade",5.06,g/t Au,,72,“Measured Bonanza Ledge 47 5.06 8”,,,resource.measured_gpt
+Resource,"Measured, contained metal",8,koz Au,,72,“Measured Bonanza Ledge 47 5.06 8”,,,resource.measured_koz
+Resource,"Indicated, tonnes",17.332,Mt,,72,"“Total Indicated Mineral Resources 17,332 2.88 1,604”","17,332 kt = 17.332 Mt",,resource.indicated_mt
+Resource,"Indicated, grade",2.88,g/t Au,,72,"“Total Indicated Mineral Resources 17,332 2.88 1,604”",,,resource.indicated_gpt
+Resource,"Indicated, contained metal",1604,koz Au,,72,"“Total Indicated Mineral Resources 17,332 2.88 1,604”",,,resource.indicated_koz
+Resource,"Measured and indicated, tonnes",17.38,Mt,,64,“17.38 million tonnes (“Mt”) at 2.88 grams per tonne (“g/t”) gold (“Au”) (Measured and Indicated)”,,,resource.mi_mt
+Resource,"Measured and indicated, grade",2.88,g/t Au,,72,"“Total Measured & Indicated 17,380 2.88 1,612”",,,resource.mi_gpt
+Resource,"Measured and indicated, contained metal",1612,koz Au,,72,"“Total Measured & Indicated 17,380 2.88 1,612”",,,resource.mi_koz
+Resource,"Inferred, tonnes",18.774,Mt,,72,"“Total Inferred Mineral Resources 18,774 3.09 1,864”","18,774 kt = 18.774 Mt",,resource.inferred_mt
+Resource,"Inferred, grade",3.09,g/t Au,,72,"“Total Inferred Mineral Resources 18,774 3.09 1,864”",,,resource.inferred_gpt
+Resource,"Inferred, contained metal",1864,koz Au,,72,"“Total Inferred Mineral Resources 18,774 3.09 1,864”",,,resource.inferred_koz
+Resource,Cut-off grade,1.8 g/t Au (3.5 g/t Au at Bonanza Ledge),g/t Au,,72,“Cariboo Gold Project 2025 FS MRE reported at a 1.8 g/t Au cut-off grade”,,,resource.cutoff
+Resource,Gold price for the Resource,2400,US$/oz (FX 1.35),USD,73,"“a gold price of USD 2,400/oz; a USD:CAD exchange rate of 1.35”",,"Bonanza Ledge: USD 1,700/oz at 1.27",resource.resource_gold_price
+Resource,Resource effective date,2025-04-22,,,72,"“The effective date of the 2025 FS MRE is April 22, 2025.”",,,resource.resource_effective_date
+Resource,"Proven, tonnes",0,Mt,,74,“Proven - - - - Probable”,,No Proven reserve,resource.proven_mt
+Resource,"Proven, grade",,g/t Au,,74,“Proven - - - - Probable”,,No Proven reserve,resource.proven_gpt
+Resource,"Proven, contained metal",0,Moz Au,,74,“Proven - - - - Probable”,,,resource.proven_moz
+Resource,"Probable, tonnes",17.815,Mt,,74,"“Total Proven & Probable 17,815,435 3.62 2,070,798”","17,815,435 t = 17.815 Mt",,resource.probable_mt
+Resource,"Probable, grade",3.62,g/t Au,,74,"“Total Proven & Probable 17,815,435 3.62 2,070,798”",,,resource.probable_gpt
+Resource,"Probable, contained metal",2.071,Moz Au,,65,“increasing slightly to 2.071 Moz Au (17.8 Mt grading 3.62 g/t Au)”,,,resource.probable_moz
+Resource,"Probable, contained gold, exact ounces",2070798,oz,,65,,,,resource.probable_moz.exact_oz
+Resource,"Reserve by zone, Cow: tonnes",3.999971,Mt Probable,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Cow.1
+Resource,"Reserve by zone, Cow: grade",3.35,g/t Au,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Cow.2
+Resource,"Reserve by zone, Cow: contained gold",430548,oz,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Cow.3
+Resource,"Reserve by zone, Valley: tonnes",3.238636,Mt Probable,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Valley.1
+Resource,"Reserve by zone, Valley: grade",3.59,g/t Au,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Valley.2
+Resource,"Reserve by zone, Valley: contained gold",374058,oz,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Valley.3
+Resource,"Reserve by zone, Shaft: tonnes",8.548295,Mt Probable,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Shaft.1
+Resource,"Reserve by zone, Shaft: grade",3.72,g/t Au,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Shaft.2
+Resource,"Reserve by zone, Shaft: contained gold",1021599,oz,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Shaft.3
+Resource,"Reserve by zone, Mosquito: tonnes",1.10537,Mt Probable,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Mosquito.1
+Resource,"Reserve by zone, Mosquito: grade",3.94,g/t Au,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Mosquito.2
+Resource,"Reserve by zone, Mosquito: contained gold",140102,oz,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Mosquito.3
+Resource,"Reserve by zone, Lowhee: tonnes",0.923162,Mt Probable,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Lowhee.1
+Resource,"Reserve by zone, Lowhee: grade",3.52,g/t Au,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Lowhee.2
+Resource,"Reserve by zone, Lowhee: contained gold",104491,oz,,74,"“Shaft 8,548,295 3.72 1,021,599”",,,resource.reserve_by_zone.Lowhee.3
+Resource,Gold price for the Reserve,1915,US$/oz (FX 1.32 C$/US$),USD,74,"“Estimated at USD 1,915/oz Au using an exchange rate of USD 1.32:CAD 1.00, variable cut-off value from 1.70 g/t to 2.0 g/t Au.”",,"Cut-off 2.0 g/t stopes, 1.7 g/t mineralized development; 'USD 1.32:CAD 1.00' is written inverted",resource.reserve_gold_price
+Resource,Reserve effective date,2025-04-10,,,74,"“The Mineral Reserve Estimate has an effective date of April 10, 2025.”",,,resource.reserve_effective_date
+Resource,Reserve point of reference,"Diluted, recovered ore mined = mill feed (reserve equals mine plan)",,,441,“All scheduled physicals and summary data presented in this section represent the mined and recovered values.”,,,resource.reserve_point_of_reference
+Mine plan,Ore processed,17.815,Mt,,605,"“Total Tonnes Processed kt ... 17,815.4”","17,815.4 kt; includes 464.7 kt mined in Years -3 to -1",,plan.ore_processed_mt
+Mine plan,Grade processed,3.62,g/t Au,,600,“Average Gold Grade g/t 3.62”,,,plan.grade_processed_gpt
+Mine plan,Contained gold,2070.8,koz Au,,446,"“Ounces oz. 2,070,799”",,,plan.contained_koz
+Mine plan,Recovered gold,1917.5,koz Au,,600,“Gold Recovered in Doré koz 884.0”,"884.0 koz doré + 1,033.5 koz flotation concentrate (Table 22-1)",,plan.recovered_koz
+Mine plan,Inferred share of the mine plan,0,%,,64,"“Only Measured and Indicated Mineral Resources are used as the basis for estimating Proven and Probable Reserves, and have been used in the economic analysis”",,,plan.inferred_share_pct
+Mine plan,Strip ratio,,t:t,,78,“The mine will produce 8.0 Mt of waste from the development over LOM.”,,"Underground mine; no strip ratio (8.0 Mt development waste = 0.45 t waste per t ore, derived)",plan.strip_ratio
+Mine plan,Waste,8,Mt,,78,“The mine will produce 8.0 Mt of waste from the development over LOM.”,,,plan.waste_mt
+Mine plan,Dilution,10.1,% by weight,,367,"“When considering the backfill dilution, the average dilution of the Project is estimated to be 10.1% by weight.”",,9.0% external waste dilution plus 0 g/t backfill dilution; reserve note labels 10.1% 'external dilution'; cut-off calc assumed 5%,plan.dilution_pct
+Mine plan,Mining recovery,91.3,%,,367,“The average mining recovery for the Project is 91.3%.”,,Two-pass (Doyon) Class 4 stopes limited to 85%; cut-off calc assumed 94%,plan.mining_recovery_pct
+Mine plan,Mining method,"Long-hole stoping with paste backfill: longitudinal longhole retreat 88% of stope tonnage, two-pass 'Doyon' variant of longitudinal longhole in Class 4 ground 7%, transverse longhole in very wide zones 5%; 30 m sublevels, 3.7 m minimum width; 10 t LHDs (part teleoperated), 51 t trucks; UG crusher + conveyor to surface",,,386,"“The primary mining method selected is longitudinal longhole stoping with paste backfill, representing 88% of the total stopes tonnage.” (p387: “Transverse longhole stoping will be applied to stopes located in very wide mineralized zones (5% of the total stopes tonnage)”; p389: “this modified approach is applied to 7% of the total tonnage for stoping”)",,,plan.mining_method
+Mine plan,Methods by zone: Shaft,longitudinal longhole; two-pass variant in Class 4 ground; 8.55 Mt @ 3.72 g/t,,,388,"“These stopes are primarily found in the Shaft, Cow, and Mosquito zones.”",,"Three sectors each ~1/3 of production: South (Valley Upper, Cow, Lowhee), North (Mosquito, Upper Shaft), Deep (Lower Shaft, Valley) (p78)",plan.methods_by_zone.Shaft
+Mine plan,Methods by zone: Valley (Upper/Lower),longitudinal longhole; 3.24 Mt @ 3.59 g/t,,,388,"“These stopes are primarily found in the Shaft, Cow, and Mosquito zones.”",,"Three sectors each ~1/3 of production: South (Valley Upper, Cow, Lowhee), North (Mosquito, Upper Shaft), Deep (Lower Shaft, Valley) (p78)",plan.methods_by_zone.Valley (Upper/Lower)
+Mine plan,Methods by zone: Cow,longitudinal longhole; two-pass variant in Class 4 ground; 4.00 Mt @ 3.35 g/t,,,388,"“These stopes are primarily found in the Shaft, Cow, and Mosquito zones.”",,"Three sectors each ~1/3 of production: South (Valley Upper, Cow, Lowhee), North (Mosquito, Upper Shaft), Deep (Lower Shaft, Valley) (p78)",plan.methods_by_zone.Cow
+Mine plan,Methods by zone: Lowhee,longitudinal longhole; 0.92 Mt @ 3.52 g/t,,,388,"“These stopes are primarily found in the Shaft, Cow, and Mosquito zones.”",,"Three sectors each ~1/3 of production: South (Valley Upper, Cow, Lowhee), North (Mosquito, Upper Shaft), Deep (Lower Shaft, Valley) (p78)",plan.methods_by_zone.Lowhee
+Mine plan,Methods by zone: Mosquito,longitudinal longhole; two-pass variant in Class 4 ground; 1.11 Mt @ 3.94 g/t,,,388,"“These stopes are primarily found in the Shaft, Cow, and Mosquito zones.”",,"Three sectors each ~1/3 of production: South (Valley Upper, Cow, Lowhee), North (Mosquito, Upper Shaft), Deep (Lower Shaft, Valley) (p78)",plan.methods_by_zone.Mosquito
+Mine plan,Methods by zone: transverse,very wide stopes (5% of stope tonnage); zones not specified,,,388,"“These stopes are primarily found in the Shaft, Cow, and Mosquito zones.”",,"Three sectors each ~1/3 of production: South (Valley Upper, Cow, Lowhee), North (Mosquito, Upper Shaft), Deep (Lower Shaft, Valley) (p78)",plan.methods_by_zone.transverse
+Mine plan,Underground share,100,%,,60,“developing the Cariboo Gold deposit as an underground mine”,,,plan.underground_share_pct
+Mine plan,Ore source split: ore from stopes,15.6,Mt,,444,"“Approximately 15.6 Mt of ore is derived from the stoping activity, with the remaining 2.2 Mt is derived from the development activity (12% of material generated).”",,,plan.ore_source_split.stoping_mt
+Mine plan,Ore source split: ore from development,2.2,Mt,,444,"“Approximately 15.6 Mt of ore is derived from the stoping activity, with the remaining 2.2 Mt is derived from the development activity (12% of material generated).”",,,plan.ore_source_split.development_ore_mt
+Mine plan,Pre-production ore,464676,t,,446,"“Tonnes t 17,815,435 1,662 43,216 419,798”","1,662 + 43,216 + 419,798 (Years -3 to -1)",,plan.pre_production_ore_t
+Mine plan,Peak mining rate,"4,900 tpd ore (~1.79 Mt/a); lateral development 1,230 m/month LOM average, peak 1,790 m/month in Year -1",,,444,"“Lateral development averages 1,230 m per month mine wide for the LOM with peak development in Year -1 with an average of 1,790 m.”",,,plan.peak_mining_rate
+Plant,"Throughput, nameplate (tpd)",4900,tpd,,81,"“The Project will ramp up to a processing capacity of 4,900 tpd.”",,,plant.throughput_nameplate_tpd
+Plant,"Throughput, nameplate (Mt/a)",1.79,Mt/a,,605,"“Total Tonnes Processed kt ... 1,788.6 1,789.0 1,786.9”","4,900 tpd x 365 = 1.79 Mt/a; Years 2-9 process 1,783-1,793 kt/a",,plant.throughput_nameplate_mtpa
+Plant,Process route,"Underground jaw-jaw crushing, conveyor to surface, screening (30% fines bypass), XRT/laser ore sorting of the coarse 70%, tertiary crushing, ball mill to P80 190 um with primary + secondary gravity (doré poured on site), rougher flotation, regrind to 25 um, two-stage cleaner flotation giving ~133 g/t Au concentrate (~66 tpd) trucked to Port of Vancouver and shipped to an Asian smelter; flotation tailings and sorter rejects returned underground (paste backfill/WRSF); no leaching",,,81,"“The process includes underground crushing and conveyance to surface for ore sorting, grinding, gravity concentration, flotation, and tailings dewatering, with all mill tailings returned underground as paste backfill.” (p65: “averaging ~133 grams per tonne”; p81: “Gravity concentrate is refined on-site into doré bars, while flotation concentrate is shipped offsite.”)",,,plant.process_route
+Plant,"Recovery, life of mine",92.6,%,,81,“Overall gold recovery over the LOM is expected to be 92.6%.”,,"Split: gravity/doré 42.7%, flotation concentrate 49.9% (Table 25-3, p631); design criteria 93.0% (p467); reserve cut-off used 92.1%; annual 90.7-97.0% with zone mix",plant.recovery_lom_pct
+Plant,"Recovery, by product: gravity doré",42.7,% of contained Au,,631,“Gravity Au Recovery - LOM 42.7”,,,plant.recovery_split_pct.gravity_dore
+Plant,"Recovery, by product: flotation concentrate",49.9,% of contained Au,,631,“Gravity Au Recovery - LOM 42.7”,,,plant.recovery_split_pct.flotation_concentrate
+Plant,"Recovery by zone, Lowhee: ore sorting",99,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Lowhee.ore_sorting
+Plant,"Recovery by zone, Lowhee: gravity",55,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Lowhee.gravity
+Plant,"Recovery by zone, Lowhee: flotation",90.7,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Lowhee.flotation
+Plant,"Recovery by zone, Shaft: ore sorting",90.1,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Shaft.ore_sorting
+Plant,"Recovery by zone, Shaft: gravity",45,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Shaft.gravity
+Plant,"Recovery by zone, Shaft: flotation",92.6,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Shaft.flotation
+Plant,"Recovery by zone, Mosquito: ore sorting",90.1,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Mosquito.ore_sorting
+Plant,"Recovery by zone, Mosquito: gravity",45,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Mosquito.gravity
+Plant,"Recovery by zone, Mosquito: flotation",92.6,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Mosquito.flotation
+Plant,"Recovery by zone, Cow: ore sorting",84.5,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Cow.ore_sorting
+Plant,"Recovery by zone, Cow: gravity",50,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Cow.gravity
+Plant,"Recovery by zone, Cow: flotation",88.1,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Cow.flotation
+Plant,"Recovery by zone, Valley: ore sorting",95.9,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Valley.ore_sorting
+Plant,"Recovery by zone, Valley: gravity",35,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Valley.gravity
+Plant,"Recovery by zone, Valley: flotation",92.9,% (unit-operation model inputs; ore sorting = 'intermediate' setting),,329,“Au Recovery to Flotation 90.7% 92.6% 92.6% 88.1% 92.9%”,,"Gravity p328 (Table 13-74), ore sorting p328 (Table 13-73); Mosquito assumed equal to Shaft",plant.recovery_by_zone_pct.Valley.flotation
+Plant,Products: gold in doré,884,koz,,600,“Flotation Concentrate Produced kt 240.8”,,,plant.products.dore_koz
+Plant,Products: gold in concentrate,1033.5,koz,,600,“Flotation Concentrate Produced kt 240.8”,,,plant.products.concentrate_koz
+Plant,Products: concentrate,240.8,kt,,600,“Flotation Concentrate Produced kt 240.8”,,,plant.products.concentrate_kt
+Plant,"Products: concentrate grade, gold",~133 (110-150),g/t,,600,“Flotation Concentrate Produced kt 240.8”,,,plant.products.concentrate_grade_gpt
+Plant,Ramp-up,"Direct single-phase ramp-up to 4,900 tpd: first ore/plant C3 at month 24 (H2 Year -1, avg 1,150 tpd), commercial production month 30, full production month 34 (Q2 Year 1); Year 1 averages 4,631 tpd, 4,900 tpd from Year 2",,,446,"“Daily Tonnage tpd 9 118 1,150 4,631 4,900” (p75: “progressively ramp up until full production of 4,900 tpd is achieved in Q2 Year 1”; p616: “with a 10-month ramp up period to follow completion of construction to achieve full production rates”; p64: “30 consecutive days of operations during which the mill operated at an average of 60% of nameplate throughput of 4,900 tpd”)",,,plant.ramp_up
+Plant,"Ramp-up, throughput profile: year −3",9,t/day,,446,,,,plant.ramp_up.profile_tpd.Y-3
+Plant,"Ramp-up, throughput profile: year −2",118,t/day,,446,,,,plant.ramp_up.profile_tpd.Y-2
+Plant,"Ramp-up, throughput profile: year −1",1150,t/day,,446,,,,plant.ramp_up.profile_tpd.Y-1
+Plant,"Ramp-up, throughput profile: year 1",4631,t/day,,446,,,,plant.ramp_up.profile_tpd.Y1
+Plant,"Ramp-up, throughput profile: year 2",4900,t/day,,446,,,,plant.ramp_up.profile_tpd.Y2
+Plant,"Ramp-up, throughput profile: year 3",4901,t/day,,446,,,,plant.ramp_up.profile_tpd.Y3
+Plant,"Ramp-up, throughput profile: year 4",4896,t/day,,446,,,,plant.ramp_up.profile_tpd.Y4
+Plant,"Ramp-up, throughput profile: year 5",4900,t/day,,446,,,,plant.ramp_up.profile_tpd.Y5
+Plant,"Ramp-up, throughput profile: year 6",4885,t/day,,446,,,,plant.ramp_up.profile_tpd.Y6
+Plant,"Ramp-up, throughput profile: year 7",4900,t/day,,446,,,,plant.ramp_up.profile_tpd.Y7
+Plant,"Ramp-up, throughput profile: year 8",4900,t/day,,446,,,,plant.ramp_up.profile_tpd.Y8
+Plant,"Ramp-up, throughput profile: year 9",4900,t/day,,446,,,,plant.ramp_up.profile_tpd.Y9
+Plant,"Ramp-up, throughput profile: year 10",3487,t/day,,446,,,,plant.ramp_up.profile_tpd.Y10
+Plant,"Ramp-up, throughput profile: year 11",795,t/day,,446,,,,plant.ramp_up.profile_tpd.Y11
+Plant,Availability,UG crushing 65%; crushed ore reclaim and ore sorting 73%; grinding to paste plant 92%,%,,466,“Grinding to paste plant % 92.0”,,,plant.availability
+Plant,"Grind size, P80",190,um,,82,"“Grinding is performed in a ball mill, reducing the ore to a P80 of 190 microns”",,,plant.grind_p80_um
+Plant,Power cost,0.067,C$/kWh (BC Hydro grid),CAD,583,“BC Hydro Grid Power Unit Cost (MSC) $/kWh 0.067”,,,plant.power_cost
+Plant,Power demand,8.2,MW (concentrator),,82,“the plant’s power demand is 8.2 megawatts”,,,plant.power_demand_mw
+Operating costs,Base date,Q2 2025 C$; no contingency or escalation; unit costs per tonne processed in commercial production (17.35 Mt),,CAD,583,“The operating unit costs were calculated over the total ore mined from development and from production”,,,opex.base_date
+Operating costs,Open-pit mining per tonne moved,,C$/t,,,,,No open pit; underground mine,opex.op_mining_per_t_moved
+Operating costs,Open-pit mining per tonne of ore,,C$/t,,,,,No open pit; underground mine,opex.op_mining_per_t_ore
+Operating costs,Underground mining per tonne of ore,62.25,C$/t ore processed,CAD,600,“Underground Mining Operating Cost $/t 62.25”,,"Includes definition drilling $4.99/t, stope-access development, paste-fill binder, UG materials handling/crushing $2.29/t; 1,080.2/17.35 Mt",opex.ug_mining_per_t_ore
+Operating costs,"Underground mining, life of mine",1080.2,C$M,CAD,605,"“Mining $M ... 1,080.2”",,,opex.ug_mining_lom
+Operating costs,Processing per tonne,23.21,C$/t processed,CAD,601,“Processing Operating Cost $/t 23.21”,,Mill $13.53/t + surface paste plant $9.63/t; Table 21-26 total shows $23.16/t (p590),opex.processing_per_t
+Operating costs,"Processing, life of mine",402.8,C$M,CAD,605,“Processing $M ... 402.8”,,,opex.processing_lom
+Operating costs,G&A per tonne,15.36,C$/t processed,CAD,601,“General and Administrative Operating Cost $/t 15.36”,,,opex.ga_per_t
+Operating costs,G&A a year,24,C$M/yr,CAD,581,“General and Administration 15.4 266 24 141 14”,,Text p596 says '$23M/year'; C$328.9M gross less C$62.5M capitalized,opex.ga_per_year
+Operating costs,"G&A, life of mine",266.5,C$M,CAD,596,“Total 266.5 15.4”,,"Includes property taxes, mineral lease rental, closure bonding, permitting, IBA payments, camp, transport",opex.ga_lom
+Operating costs,Water and waste management per tonne,4.97,C$/t processed,CAD,601,“Waste and Water Management Operating Cost $/t 4.97”,,,opex.water_and_waste_mgmt_per_t
+Operating costs,"Water and waste management, life of mine",86.3,C$M,,601,,,,opex.water_and_waste_mgmt_per_t.lom_c_m
+Operating costs,Water and waste management a year,8,C$M,,601,,,,opex.water_and_waste_mgmt_per_t.per_year_c_m
+Operating costs,Water treatment: Bonanza Ledge water treatment plant,5.14,C$M/yr,CAD,593,“Total 6.35 100”,,Bonanza Ledge WTP during construction/early development; MSC WTP from Stage 2 through closure; inside the $4.97/t category,opex.water_treatment.bonanza_ledge_wtp_c_m_per_yr
+Operating costs,Water treatment: MSC water treatment plant,6.35,C$M/yr,CAD,593,“Total 6.35 100”,,Bonanza Ledge WTP during construction/early development; MSC WTP from Stage 2 through closure; inside the $4.97/t category,opex.water_treatment.msc_wtp_c_m_per_yr
+Operating costs,Water treatment: other waste and water management,2.28,C$M/yr,CAD,593,“Total 6.35 100”,,Bonanza Ledge WTP during construction/early development; MSC WTP from Stage 2 through closure; inside the $4.97/t category,opex.water_treatment.other_waste_water_mgmt_c_m_per_yr
+Operating costs,Electrical transmission line per tonne,4.93,C$/t processed,CAD,601,“Electrical Transmission Line Operating Cost $/t 4.93”,,Third-party line usage fee C$9.4M/yr for 10 years then C$1M/yr (p589),opex.electrical_transmission_line_per_t
+Operating costs,"Electrical transmission line, life of mine",85.6,C$M,,601,,,,opex.electrical_transmission_line_per_t.lom_c_m
+Operating costs,Concentrate transport: truck to port,93.1,C$ per t concentrate,CAD/USD,526,“A local transport provider has provided a transport cost of $93.10/t.”,,"Offsite charge deducted in NSR revenue, not in site opex; 750 km truck to Vancouver, ocean to Qingdao",opex.concentrate_transport.truck_to_port_c_per_t
+Operating costs,Concentrate transport: port and ocean freight,125,US$ per t concentrate,CAD/USD,526,“A local transport provider has provided a transport cost of $93.10/t.”,,"Offsite charge deducted in NSR revenue, not in site opex; 750 km truck to Vancouver, ocean to Qingdao",opex.concentrate_transport.port_and_ocean_us_per_t
+Operating costs,"Concentrate transport, life of mine",61.5,C$M,CAD/USD,526,“A local transport provider has provided a transport cost of $93.10/t.”,,"Offsite charge deducted in NSR revenue, not in site opex; 750 km truck to Vancouver, ocean to Qingdao",opex.concentrate_transport.lom_c_m
+Operating costs,Ore transport between sites,0,C$/t,CAD,65,“A single milling facility at the Mine Site reduces the need (as had been previously contemplated) to transport flotation concentrate 116 kilometres”,,No inter-site ore haulage; ore conveyed from UG crusher to MSC plant; waste hauled UG to Bonanza Ledge WRSF within mining cost,opex.ore_transport_between_sites
+Operating costs,Other site costs,"Water & waste management C$4.97/t (C$86.3M LOM; WTPs C$5.14M/yr Bonanza Ledge, C$6.35M/yr MSC); electrical transmission line fee C$4.93/t (C$85.6M LOM)",C$/t processed,CAD,601,“Waste and Water Management Operating Cost $/t 4.97”,,,opex.other_site_costs
+Operating costs,"Total operating cost, life of mine",1921.3,C$M,CAD,605,"“Total Operating Expenses $M ... 1,921.3”",,"Excl. royalties, offsite charges and C$211.8M capitalized pre-production opex",opex.lom_total_opex
+Operating costs,"Total operating cost per tonne, life of mine",110.73,C$/t processed,CAD,601,“Total Operating Cost $/t 110.73”,,,opex.lom_total_opex_per_t
+Operating costs,"Total operating cost per ounce, life of mine",1014,C$/oz,,601,,,,opex.lom_total_opex_per_t.per_oz_c
+Operating costs,"Total operating cost a year, average",175,C$M,,601,,,,opex.lom_total_opex_per_t.annual_avg_c_m
+Operating costs,"Total operating cost with royalties, life of mine",2213,C$M,CAD,605,“Royalty Payments $M ... 291.7”,"1,921.3 opex + 291.7 royalties",,opex.lom_total_opex_incl_royalties
+Operating costs,"Pre-production operating costs, capitalised",211.8,C$M,CAD,575,“Total 211.80”,,"Mining 99.81, G&A 62.49, W&W 25.05, processing 15.06, transmission line 9.40; inside initial capex",opex.capitalized_preproduction_opex
+Operating costs,Fuel prices,Diesel C$1.37/L; propane C$0.65/L (excl. carbon tax); generator power C$0.32/kWh,C$,CAD,583,“Diesel Unit Cost $/litre 1.37”,,,opex.fuel_prices
+Sales,Payability,98.77,% of recovered Au (blended),,605,"“Payable Gold koz ... 1,894.0”","884.0 x 99.97% + 1,033.5 x 97.75% = 1,894.0 koz; / 1,917.5 koz recovered",,sales.payability_pct
+Sales,Doré payable,99.97,%,,526,“Payable Gold: 99.97% of contained gold;”,,,sales.dore_payable_pct
+Sales,Refining and transport per ounce,2.56,US$/oz doré,USD,526,“Transport and Refining Charges: USD 2.56 per ounce of gold;”,,,sales.refining_transport_per_oz
+Sales,Concentrate payable,97.75,%,,527,“Gold payable is equal to the lower of 97.75% or a 2 g/t deduction;”,,,sales.concentrate_payable_pct
+Sales,Concentrate treatment charge,195,US$/dmt concentrate,USD,527,“Treatment Charges (TCs): USD 195.00 per dry tonne of concentrate;”,,,sales.concentrate_tc
+Sales,Concentrate refining charge,10,US$/payable oz,USD,527,“Refining Charges (RCs): USD 10.00 per payable ounce;”,,,sales.concentrate_rc
+Sales,Concentrate freight: truck to port,93.1,C$ per t concentrate,CAD/USD,526,"“Storage, handling, loading and ocean shipping costs from the port of Vancouver to Qingdao, China, have been estimated to total USD 125.00/t.”",,,sales.concentrate_freight.truck_to_port_c_per_t
+Sales,Concentrate freight: port and ocean freight,125,US$ per t concentrate,CAD/USD,526,"“Storage, handling, loading and ocean shipping costs from the port of Vancouver to Qingdao, China, have been estimated to total USD 125.00/t.”",,,sales.concentrate_freight.port_and_ocean_us_per_t
+Sales,Concentrate penalties,Arsenic US$2.00 per 0.1% over 0.2%; not expected to apply,,USD,527,“Penalty Elements: Arsenic USD 2.00 for each 0.1% over 0.2%.”,,,sales.concentrate_penalties
+Sales,"Off-site charges, life of mine: doré refining",3,C$M,CAD,605,“Flotation Concentrate Refining Charge $M ... 13.3”,"total 139.6 = C$75.7/oz payable (US$56/oz) on 1,843.9 koz",,sales.offsite_charges_lom.dore_refining
+Sales,"Off-site charges, life of mine: concentrate transport",61.5,C$M,CAD,605,“Flotation Concentrate Refining Charge $M ... 13.3”,"total 139.6 = C$75.7/oz payable (US$56/oz) on 1,843.9 koz",,sales.offsite_charges_lom.concentrate_transport
+Sales,"Off-site charges, life of mine: concentrate treatment charge",61.8,C$M,CAD,605,“Flotation Concentrate Refining Charge $M ... 13.3”,"total 139.6 = C$75.7/oz payable (US$56/oz) on 1,843.9 koz",,sales.offsite_charges_lom.concentrate_tc
+Sales,"Off-site charges, life of mine: concentrate refining charge",13.3,C$M,CAD,605,“Flotation Concentrate Refining Charge $M ... 13.3”,"total 139.6 = C$75.7/oz payable (US$56/oz) on 1,843.9 koz",,sales.offsite_charges_lom.concentrate_rc
+Sales,"Off-site charges, life of mine: total",139.6,C$M,CAD,605,“Flotation Concentrate Refining Charge $M ... 13.3”,"total 139.6 = C$75.7/oz payable (US$56/oz) on 1,843.9 koz",,sales.offsite_charges_lom.total
+Sales,By-product credits,,,,70,“The silver (“Ag”) has been removed from the 2025 MRE due to limited supporting data and the estimated ounces were not material.”,,None modelled: silver removed from the MRE and no silver revenue in the cash flow,sales.byproduct_credits
+Sales,Product and contracts,"Two products: doré (~46% of recovered Au; no contract, North American refinery) and high-grade flotation concentrate (preliminary purchase offer from an international trader; Asian smelter); no hedging, streaming or fixed pricing",,,524,"“No material long-term contracts (e.g., hedging, streaming, or fixed pricing) are currently in place for either doré or concentrate sales.”",,,sales.product_and_contracts
+Fiscal,Royalties: Osisko Gold Royalties Ltd. (OGR) NSR royalty,5,% of NSR,,601,“Royalties % NSR 5.0”,,Only royalty on the resource area (p68); Table 22-3 royalty = 5% x NSR revenue,fiscal.royalties.1
+Fiscal,"Royalties, Osisko Gold Royalties Ltd. (OGR) NSR royalty: base","NSR revenue (gross revenue less doré refining, concentrate transport, TC and RC)",,,601,,,,fiscal.royalties.1.base
+Fiscal,"Royalties, Osisko Gold Royalties Ltd. (OGR) NSR royalty: life of mine",291.7,C$M,,601,,,,fiscal.royalties.1.lom_c_m
+Fiscal,Total royalty,291.7,C$M,CAD,602,“It is estimated that approximately $291.7M in royalties is to be paid”,,,fiscal.royalty_total
+Fiscal,Streams,,,,524,"“No material long-term contracts (e.g., hedging, streaming, or fixed pricing) are currently in place”",,No stream in place; OGR holds a right of first refusal on any gold stream offer (p118),fiscal.streams
+Fiscal,Mineral tax,BC Mineral Tax: 2% net current proceeds tax + 13% net revenue tax; NSR royalties added back (not deductible) for mineral tax; carbon tax deductible; mineral tax deductible for income tax,,,603,"“The British Columbia Mineral Tax, which was modelled using a net current proceeds rate of 2% and a net revenue tax rate of 13%.” (p603: “Payments projected relating to NSR royalties are allowed as a deduction for federal and provincial income tax purposes, but are added back for BC mineral tax purposes;”; p603: “The BC mineral and carbon taxes are deductible for federal and provincial income tax purposes;”)",,,fiscal.mineral_tax
+Fiscal,Mineral tax rate on net current proceeds,2,% of net current proceeds,,603,“a net current proceeds rate of 2%”,,,fiscal.mineral_tax_ncp_rate_pct
+Fiscal,Mineral tax rate on net revenue,13,% of net revenue,,603,“a net revenue tax rate of 13%”,,,fiscal.mineral_tax_net_revenue_rate_pct
+Fiscal,"Mineral tax, life of mine",233.3,C$M,CAD,603,“$233.3M in British Columbia mineral tax over the life of the Project”,,,fiscal.mineral_tax_lom
+Fiscal,Income tax rate,27,% (federal 15% + BC 12%),,603,“the federal income tax (modelled at a rate of 15%) and the provincial (British Columbia) income tax (modelled at a rate of 12%);”,15 + 12,,fiscal.income_tax_pct
+Fiscal,Federal income tax rate,15,%,,603,“the federal income tax (modelled at a rate of 15%)”,,Table 22-3 total 214.1,fiscal.federal_income_tax_pct
+Fiscal,"Federal income tax, life of mine",213.3,C$M,,603,,,,fiscal.federal_income_tax_pct.lom_c_m
+Fiscal,Provincial income tax rate,12,%,,603,“the provincial (British Columbia) income tax (modelled at a rate of 12%);”,,Table 22-3 total 171.3,fiscal.provincial_income_tax_pct
+Fiscal,"Provincial income tax, life of mine",170.7,C$M,,603,,,,fiscal.provincial_income_tax_pct.lom_c_m
+Fiscal,Effective tax rate,29,% of EBIT (mining + income taxes),,603,“an approximate cumulative effective tax rate of 29%”,,,fiscal.effective_tax_rate_pct
+Fiscal,Carbon tax,"C$95/t CO2e in 2025, +C$15/yr to C$170/t max, on Scope 1 fuel emissions; deductible for mineral and income tax; LOM C$21.4M",C$/t CO2e,CAD,603,“The carbon tax rate is $95/t CO2eq in 2025”,,,fiscal.carbon_tax
+Fiscal,"Carbon tax, life of mine",21.4,C$M,,603,,,,fiscal.carbon_tax.lom_c_m
+Fiscal,Total taxes and duties,640.1,C$M,CAD,65,“LOM taxes and duties of $640.1M and royalties of $292M;”,,,fiscal.total_taxes_and_duties
+Fiscal,Depreciation,Class-specific Capital Cost Allowance rates; opening tax pools include C$38.6M sunk and pre-permit costs,,,600,“Class specific Capital Cost Allowance rates are used for the purpose of determining the allowable taxable income;”,,,fiscal.depreciation
+Fiscal,Tax holiday,,,,603,“Calculations are based on the tax regimes valid at the date of the FS.”,,None (Canadian federal/BC regimes at FS date),fiscal.tax_holiday
+Fiscal,State free carried interest,,,,603,“The Project is held 100% by a corporate entity”,,Not applicable (Canada); project held 100% by a corporate entity,fiscal.state_free_carried_interest
+Fiscal,Other levies,"Property taxes, mineral lease rental, closure bonding, permitting and IBA payments carried in G&A opex; BC carbon tax separate",,,594,“Property taxes;”,,,fiscal.other_levies
+Fiscal,Stability terms,,,,,,,No fiscal stability agreement mentioned,fiscal.stability_terms
+Capital,Initial capex,880.8,C$M,CAD,601,“Initial Capital Cost $M 880.8”,,"Equal to 652 direct + 95 indirect + 72 contingency (819) + 212 capitalized pre-production opex - 150 capitalized pre-production revenue; by year Y-3 168.2, Y-2 487.3, Y-1 225.3",capital.initial_capex
+Capital,Contingency,72,C$M,CAD,575,"“ODV selected a contingency of $72M, which is the P50 of the Monte Carlo simulation. This represents approximately 16.5% of the initial capital costs.”",,Mining capex excluded from the contingency calculation because it already carries its own contingency,capital.contingency
+Capital,Initial capex without contingency,808.8,C$M,CAD,561,“Contingency (16.5%) 72 4 76”,880.8 - 72,,capital.initial_capex_ex_contingency
+Capital,Direct capital,652,C$M,CAD,567,“Subtotal – Direct Costs 652 79”,,"UG mine 313, water & waste 98, electrical & comms 19, surface infrastructure 42, process plant 180",capital.direct_capital
+Capital,Indirect capital,95,C$M,CAD,567,“700 Construction Indirects(1) 95 12”,,,capital.indirect_capital
+Capital,"Pre-production operating costs, capitalised",211.8,C$M,CAD,575,“Total 211.80”,,,capital.capitalized_preproduction_opex
+Capital,"Pre-production revenue, capitalised",-150,C$M,CAD,561,“Capitalized Revenue -150 0 -150”,,,capital.capitalized_preproduction_revenue
+Capital,Pre-FID costs,38.6,C$M,CAD,561,“Does not include pre-final investment decision capital costs total $38.6M.”,,Excluded from capex and NPV; included in opening tax pools,capital.pre_fid_costs
+Capital,"Sustaining capex, life of mine",426.1,C$M,CAD,601,“Sustaining Capital Cost $M 426.1”,,Includes C$4.14M contingency; headline C$525M adds closure 134.8 less salvage 36.0 (p576),capital.sustaining_capex_lom
+Capital,Closure cost,134.81,C$M,CAD,580,“Total rehabilitation and closure costs over the LOM amount to $134.81M.”,,"C$123M over the 6 years after production, rest is 30 years of monitoring (to Year 44); starts Year 11",capital.closure_cost
+Capital,Salvage,36,C$M,CAD,600,“An overall salvage value of $36.0M”,,,capital.salvage
+Capital,Working capital,"No stated assumptions; Table 22-3 builds C$41.4M in Year 1, small changes after, fully released by Year 12 (net zero)",C$M,CAD,605,“Changes in Working Capital $M - - - 41.4 3.5 -2.0”,,,capital.working_capital
+Capital,Transmission line off balance sheet,61.85,C$M,CAD,589,"“A contingency of 15% has been added to the costs, giving a total of $61.85M.”",,Built and operated by a third party; paid via opex usage fee; not in capex,capital.transmission_line_off_balance_sheet
+Capital,"Total capex, life of mine",1406,C$M,CAD,560,"“including initial and sustaining capital is estimated to be $1,406M”",,,capital.lom_capex_total
+Capital,Estimate basis,"AACE Class 3, -20%/+30%; constant Q2 2025 C$; USD items at 0.74 USD/CAD",,,562,“International Class 3 requirements and has an accuracy range of between -20% and +30%.”,,,capital.estimate_basis
+Schedule,Construction start,"Q3 2025, subject to financing (month 0 = Q3 Year -3)",,,616,"“engineering and construction activities set to commence Q3 2025, subject to available financing.” (p92: “commencing Q3 Year -3 with completion expected to be achieved Q2 Year -1”)",,,schedule.construction_start
+Schedule,Construction period,24,months,,64,“Improved single-phase build over 24 months”,,Construction + pre-production = 30 months (p92),schedule.construction_period
+Schedule,Pre-production mining start,Year -3 (development from existing Cow portal; 1.7 kt ore),,,78,“Project development will begin in Year -3”,,,schedule.pre_production_mining_start
+Schedule,First gold,H2 Year -1 (first ore at month 24),,,64,“First gold anticipated in the second half of Year -1”,,,schedule.first_gold
+Schedule,Commercial production,Month 30,,,599,“Commercial production is scheduled to be achieved 30 months after the start of construction”,,,schedule.commercial_production
+Schedule,Full production,Month 34 (Q2 Year 1),,,92,“Full Production Reached 34 months”,,,schedule.full_production
+Schedule,Mine life,10,years,,600,“Mine Life year 10”,,Ore processed Y-1 (H2) to Y11 (71.5 kt tail),schedule.mine_life_years
+Schedule,Last production year,Y11,,,605,"“Total Tonnes Processed kt ... 1,272.7 71.5 -”",,,schedule.last_production_year
+Schedule,"Payable gold, life of mine",1894,koz Au,,605,"“Payable Gold koz ... 1,894.0”",,"Includes 50.0 koz in Year -1 (revenue capitalized); AISC/TCC use 1,843.9 koz (p608)",schedule.lom_payable_koz
+Schedule,"Payable gold, life of mine, from commercial production",1843.9,koz,,605,,,,schedule.lom_payable_koz.commercial_basis_koz
+Schedule,"Recovered gold, life of mine",1918,koz Au,,64,“totalling 1.918 million ounces (“Moz”) of gold over life of mine”,,,schedule.lom_recovered_koz
+Schedule,"Gold a year, average",190,koz Au/yr (recovered),,64,"“Average annual production of ~190,000 ounces (“oz”) of gold over a 10-year mine life (202,000 oz in the first 5 years)”",,,schedule.avg_annual_koz
+Schedule,"Payable gold a year, average of years 1 to 10",183.7,koz,,64,,,,schedule.avg_annual_koz.payable_avg_y1_y10_koz
+Schedule,"Gold a year, average of the first five years",202,koz Au/yr,,64,"“(202,000 oz in the first 5 years)”",,,schedule.avg_annual_koz_first5
+Economics,Gold price,2400,US$/oz flat (real),USD,599,"“The base case gold price is USD 2,400/oz;”",,,economics.gold_price
+Economics,Price deck type,flat,,,600,“No price inflation or escalation factors were taken into account.”,,,economics.price_deck_type
+Economics,Spot case,"US$3,300/oz: after-tax NPV5 C$2,066M, IRR 38.0%, payback 1.6 years",,,64,"“Using spot gold price of $3,300/oz, NPV5% improves to $2,066M, IRR 38.0%, and payback1 of 1.6 years;”",,,economics.spot_case
+Economics,Exchange rate,1.35,C$ per US$,,600,“CAD:USD exchange rate of 1.35”,,,economics.fx
+Economics,Exchange rate: stated as,USD 0.74 per CAD 1.00,,,600,,,,economics.fx.stated_as
+Economics,Currency,CAD,,CAD,600,“All cost estimates are in constant Q2 2025 Canadian dollars”,,,economics.currency
+Economics,Discount rate,5,%,,600,“Discount Rate % 5.0”,,,economics.discount_rate
+Economics,Real or nominal,real (constant Q2 2025 C$),,,600,“All cost estimates are in constant Q2 2025 Canadian dollars with no inflation or escalation factors taken into account”,,,economics.real_or_nominal
+Economics,Valuation date,Middle of Year -3 (start of construction),,,604,“Cash flows have been discounted to the middle of Year -3”,,,economics.valuation_date
+Economics,"NPV, post-tax",943.5,"C$M, NPV5, 100%",CAD,604,“Net Present Value (5% discount rate) $M 943.5”,,,economics.npv_post_tax
+Economics,"IRR, post-tax",22.1,%,,604,“After-tax Internal Rate of Return % 22.1”,,,economics.irr_post_tax
+Economics,"NPV at 0%, post-tax",1577.4,C$M,CAD,604,"“Net Present Value (0% discount rate) $M 1,577.4”",,,economics.npv0_post_tax
+Economics,"NPV, pre-tax",1371.4,"C$M, NPV5, 100%",CAD,604,"“Net Present Value (5% discount rate) $M 1,371.4”",,,economics.npv_pre_tax
+Economics,"IRR, pre-tax",26.5,%,,604,“Pre-tax Internal Rate of Return % 26.5”,,,economics.irr_pre_tax
+Economics,"NPV at 0%, pre-tax",2216.1,C$M,CAD,604,"“Net Present Value (0% discount rate) $M 2,216.1”",,,economics.npv0_pre_tax
+Economics,AISC per ounce,1157,US$/oz payable,USD,608,"“AISC USD/oz 1,157.4”",,"WGC definition less corporate G&A; includes royalties, offsite charges, sustaining capex and closure net of salvage",economics.aisc_per_oz
+Economics,Cash cost per ounce,947,US$/oz payable,USD,607,“The LOM operating cash cost per ounce is USD 947/oz gold.”,,946.5 in Table 22-4; includes offsite charges and royalties,economics.cash_cost_per_oz
+Economics,Payback,2.8,years after start of operations (after-tax),,604,“Payback Period (after start of operations) year 2.8”,,Pre-tax 2.6 years; simple payback 5.8 (after-tax) / 5.6 (pre-tax) years from construction start; measured from commercial production,economics.payback
+Economics,"Free cash flow, average a year",158,C$M/yr,CAD,64,“Average base case LOM annual Free Cash Flow (“FCF”) of $158M ($296M per year in the first 5 years);”,,,economics.avg_annual_fcf
+Economics,Operating margin per ounce,1242.6,US$/oz,USD,608,"“Operating Margin USD/oz 1,242.6”",,,economics.operating_margin_per_oz
+Economics,Funding,100% equity (unlevered); no financing costs,,,599,“The IRR on total investment was calculated based on 100% equity financing”,,,economics.funding
+Economics,"NPV at 5%, post-tax, by gold price: US$1,800/oz",251,C$M by US$/oz at 0.74 USD/CAD,CAD,610,"“0.74 251.0 498.2 721.8 943.5 1,164.6 1,384.3 1,604.1”",,,economics.npv5_post_tax_by_gold_price.1800
+Economics,"NPV at 5%, post-tax, by gold price: US$2,000/oz",498.2,C$M by US$/oz at 0.74 USD/CAD,CAD,610,"“0.74 251.0 498.2 721.8 943.5 1,164.6 1,384.3 1,604.1”",,,economics.npv5_post_tax_by_gold_price.2000
+Economics,"NPV at 5%, post-tax, by gold price: US$2,200/oz",721.8,C$M by US$/oz at 0.74 USD/CAD,CAD,610,"“0.74 251.0 498.2 721.8 943.5 1,164.6 1,384.3 1,604.1”",,,economics.npv5_post_tax_by_gold_price.2200
+Economics,"NPV at 5%, post-tax, by gold price: US$2,400/oz",943.5,C$M by US$/oz at 0.74 USD/CAD,CAD,610,"“0.74 251.0 498.2 721.8 943.5 1,164.6 1,384.3 1,604.1”",,,economics.npv5_post_tax_by_gold_price.2400
+Economics,"NPV at 5%, post-tax, by gold price: US$2,600/oz",1164.6,C$M by US$/oz at 0.74 USD/CAD,CAD,610,"“0.74 251.0 498.2 721.8 943.5 1,164.6 1,384.3 1,604.1”",,,economics.npv5_post_tax_by_gold_price.2600
+Economics,"NPV at 5%, post-tax, by gold price: US$2,800/oz",1384.3,C$M by US$/oz at 0.74 USD/CAD,CAD,610,"“0.74 251.0 498.2 721.8 943.5 1,164.6 1,384.3 1,604.1”",,,economics.npv5_post_tax_by_gold_price.2800
+Economics,"NPV at 5%, post-tax, by gold price: US$3,000/oz",1604.1,C$M by US$/oz at 0.74 USD/CAD,CAD,610,"“0.74 251.0 498.2 721.8 943.5 1,164.6 1,384.3 1,604.1”",,,economics.npv5_post_tax_by_gold_price.3000
+Economics,"IRR, post-tax, by gold price: US$1,800/oz",9.9,% by US$/oz at 0.74 USD/CAD,,610,“0.74 9.9% 14.5% 18.4% 22.1% 25.6% 28.8% 31.9%”,,,economics.irr_post_tax_by_gold_price_pct.1800
+Economics,"IRR, post-tax, by gold price: US$2,000/oz",14.5,% by US$/oz at 0.74 USD/CAD,,610,“0.74 9.9% 14.5% 18.4% 22.1% 25.6% 28.8% 31.9%”,,,economics.irr_post_tax_by_gold_price_pct.2000
+Economics,"IRR, post-tax, by gold price: US$2,200/oz",18.4,% by US$/oz at 0.74 USD/CAD,,610,“0.74 9.9% 14.5% 18.4% 22.1% 25.6% 28.8% 31.9%”,,,economics.irr_post_tax_by_gold_price_pct.2200
+Economics,"IRR, post-tax, by gold price: US$2,400/oz",22.1,% by US$/oz at 0.74 USD/CAD,,610,“0.74 9.9% 14.5% 18.4% 22.1% 25.6% 28.8% 31.9%”,,,economics.irr_post_tax_by_gold_price_pct.2400
+Economics,"IRR, post-tax, by gold price: US$2,600/oz",25.6,% by US$/oz at 0.74 USD/CAD,,610,“0.74 9.9% 14.5% 18.4% 22.1% 25.6% 28.8% 31.9%”,,,economics.irr_post_tax_by_gold_price_pct.2600
+Economics,"IRR, post-tax, by gold price: US$2,800/oz",28.8,% by US$/oz at 0.74 USD/CAD,,610,“0.74 9.9% 14.5% 18.4% 22.1% 25.6% 28.8% 31.9%”,,,economics.irr_post_tax_by_gold_price_pct.2800
+Economics,"IRR, post-tax, by gold price: US$3,000/oz",31.9,% by US$/oz at 0.74 USD/CAD,,610,“0.74 9.9% 14.5% 18.4% 22.1% 25.6% 28.8% 31.9%”,,,economics.irr_post_tax_by_gold_price_pct.3000
+Economics,"NPV, post-tax, by discount rate: 0%",1577.4,C$M,CAD,611,"“NPV (M$) 1,577.4 1,226.3 943.5 714.7 528.6”",,,economics.npv_post_tax_by_discount_rate.0.0
+Economics,"NPV, post-tax, by discount rate: 2.5%",1226.3,C$M,CAD,611,"“NPV (M$) 1,577.4 1,226.3 943.5 714.7 528.6”",,,economics.npv_post_tax_by_discount_rate.2.5
+Economics,"NPV, post-tax, by discount rate: 5%",943.5,C$M,CAD,611,"“NPV (M$) 1,577.4 1,226.3 943.5 714.7 528.6”",,,economics.npv_post_tax_by_discount_rate.5.0
+Economics,"NPV, post-tax, by discount rate: 7.5%",714.7,C$M,CAD,611,"“NPV (M$) 1,577.4 1,226.3 943.5 714.7 528.6”",,,economics.npv_post_tax_by_discount_rate.7.5
+Economics,"NPV, post-tax, by discount rate: 10%",528.6,C$M,CAD,611,"“NPV (M$) 1,577.4 1,226.3 943.5 714.7 528.6”",,,economics.npv_post_tax_by_discount_rate.10.0
+Year by year,Table,Table 22-3: Summary of the Project cash flow financial model,,,605,“Table 22-3: Summary of the Project cash flow financial model”,,,cashflow.table
+Year by year,Pages,605 and 606,,,,,,,cashflow.pages
+Year by year,"Supplementary pages: mine plan by year, Table 16.26",446,,,,,,,cashflow.supplementary_pages.mine_plan_by_year_table_16_26
+Year by year,"Supplementary pages: ore by zone by year, Table 16.24",443,,,,,,,cashflow.supplementary_pages.ore_by_zone_by_year_table_16_24
+Year by year,"Supplementary pages: sustaining capex by year, Table 21.16",577,,,,,,,cashflow.supplementary_pages.sustaining_capex_by_year_table_21_16
+Year by year,"Supplementary pages: financial summary, Table 22.2",604,,,,,,,cashflow.supplementary_pages.financial_summary_table_22_2
+Year by year,"Supplementary pages: production costs, Table 22.4",608,,,,,,,cashflow.supplementary_pages.production_cost_table_22_4
+Year by year,Check,"Recomputed from Table 22-3 rows with t=0 at mid-Year -3: after-tax NPV5 C$953.3M, IRR 22.1%; pre-tax NPV5 C$1382.1M, IRR 26.6% (stated 943.5 / 22.1% and 1,371.4 / 26.5%). The ~C$10M NPV gap matches the PV of the ~C$29.3M closure spend after Year 12 that the table omits. After-tax payback from start of Year 1 = 2 + 240.4/314.8 = 2.8 years.",,,606,"“After-Tax Cash Flow $M ... 1,605.3”",recomputed from Table 22-3 rows,,cashflow.check
+
+Annual mining,
+Item,Unit,Page,Year −3,Year −2,Year −1,Year 1,Year 2,Year 3,Year 4,Year 5,Year 6,Year 7,Year 8,Year 9,Year 10,Year 11,Life of mine,The study’s words,Note,Key
+Ore mined,t,446,1662,43216,419798,1695065,1788605,1788999,1786926,1793375,1783128,1788480,1788572,1793387,1272706,71515,17815435,"“Tonnes t 17,815,435 1,662 43,216 419,798 1,695,065”",,plan.annual_mining.ore_mined_t
+Grade,g/t Au,446,1.86,3.92,3.9,3.8,4.16,3.91,3.96,3.36,3.52,3.5,3.4,3.29,3,3.55,3.62,“Grade g/tm 3.62 1.86 3.92 3.90 3.80”,,plan.annual_mining.grade_gpt
+Ore from stopes,t,446,0,0,207600,1408953,1506844,1509190,1553767,1651736,1609602,1589302,1654238,1626981,1243206,71515,15632933,"“Tonnes Stopes t 15,632,933 0 0 207,600 1,408,953”",,plan.annual_mining.stope_ore_t
+Ore from development,t,446,1662,43216,212198,286112,281761,279809,233160,141639,173527,199178,134334,166406,29500,0,2182502,"“Tonnes t 2,182,502 1,662 43,216 212,198 286,112”",,plan.annual_mining.development_ore_t
+Waste from development,t,446,397782,1296073,1164112,796662,791454,776233,631938,594020,483929,432940,344753,278810,25903,0,8014607,"“Tonnes t 8,014,607 397,782 1,296,073 1,164,112”","Source row values sum to 8,014,609 (2 t rounding in the table)",plan.annual_mining.development_waste_t
+Total development,m,446,4507,15937,21966,20325,19858,19650,16615,13137,13411,13281,9842,9640,1259,0,179428,"“Total Development m 179,428 4,507 15,937 21,966”",,plan.annual_mining.total_development_m
+Contained gold,oz Au,446,100,5443,52701,207330,239492,224644,227605,193788,201846,201481,195680,189754,122773,8163,2070799,"“Ounces oz. 2,070,799 100 5,443 52,701 207,330”",,plan.annual_mining.contained_oz
+
+Sustaining capex by production year,
+Item,Unit,Page,Year 1,Year 2,Year 3,Year 4,Year 5,Year 6,Year 7,Year 8,Year 9,Year 10,Currency,The study’s words,Key
+Sustaining capex by production year,"C$M, Years 1-10",577,91.19,64.34,65.49,54.06,50.75,36.65,26.41,18.38,17.59,1.23,CAD,“Subtotal 91.19 64.34 65.49 54.06 50.75”,capital.sustaining_by_production_year
+
+Year by year,Money rows in C$M (Q2 2025 real); TCC/AISC in US$/oz; '-' recorded as 0 (null for grade and unit costs). 'lom' = table 'Total (to Year 12)'. Year 1 = first year after commercial production; no calendar years assigned.
+Item,Unit,Page,Year −3,Year −2,Year −1,Year 1,Year 2,Year 3,Year 4,Year 5,Year 6,Year 7,Year 8,Year 9,Year 10,Year 11,Year 12,Life of mine,Currency,The study’s words,Worked out from,Note,Key
+Ore processed,kt,605,1.7,43.2,419.8,1695.1,1788.6,1789,1786.9,1793.4,1783.1,1788.5,1788.6,1793.4,1272.7,71.5,0,17815.4,,"“Total Tonnes Processed kt 1.7 43.2 419.8 1,695.1”",,,cashflow.rows.ore_processed_kt
+Grade,g/t Au,605,1.86,3.92,3.9,3.8,4.16,3.91,3.96,3.36,3.52,3.5,3.4,3.29,3,3.55,,3.62,,“Head Grade Au g/t 1.86 3.92 3.90 3.80 4.16”,,,cashflow.rows.grade_gpt
+Contained gold,koz Au,446,0.1,5.443,52.701,207.33,239.492,224.644,227.605,193.788,201.846,201.481,195.68,189.754,122.773,8.163,0,2070.8,,"“Ounces oz. 2,070,799 100 5,443 52,701 207,330”",,"From Table 16-26 (mine plan), Y-3..Y11",cashflow.rows.contained_koz
+Recovery,%,605,,,96,97,94.2,93.1,92.3,92.1,91,92.1,91.6,91.3,92.3,90.7,,92.6,,“Gold Recovered in Doré koz - - 25.01 99.66 106.61”,(doré + concentrate koz) / contained koz (Table 16-26),,cashflow.rows.recovery_pct
+Recovered gold,koz Au,605,0,0,50.6,201.16,225.68,209.16,210.13,178.4,183.63,185.59,179.17,173.22,113.36,7.4,0,1917.5,,“Gold Recovered in Doré koz - - 25.01 99.66 106.61”,doré + flotation concentrate rows,,cashflow.rows.recovered_koz
+Gold recovered to doré,koz Au,605,0,0,25.01,99.66,106.61,96.1,93.51,79.85,79.64,84.1,83.92,77.99,54.02,3.59,0,884,,“Gold Recovered in Doré koz - - 25.01 99.66 106.61”,,,cashflow.rows.recovered_dore_koz
+Gold recovered to concentrate,koz Au,605,0,0,25.59,101.5,119.07,113.06,116.62,98.55,103.99,101.49,95.25,95.23,59.34,3.81,0,1033.5,,“Gold Recovered in Flotation koz - - 25.59 101.50 119.07”,,,cashflow.rows.recovered_concentrate_koz
+Concentrate,kt,605,0,0,6.17,25.04,24.72,24.31,23.82,24.14,23.58,23.68,23.85,23.81,16.78,0.91,0,240.8,,“Flotation Concentrate Tonnage kt - - 6.17 25.04 24.72”,,,cashflow.rows.concentrate_kt
+Payable gold,koz Au,605,0,0,50,198.8,223,206.6,207.5,176.2,181.3,183.3,177,171.1,112,7.3,0,1894,,“Payable Gold koz - - 50.0 198.8 223.0”,,Year -1 ounces sold but revenue capitalized,cashflow.rows.payable_koz
+Gold price,US$/oz,600,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,USD,"“Long Term Gold Price USD/oz 2,400”",,,cashflow.rows.gold_price
+Exchange rate,C$ per US$,605,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35,,“Exchange Rate USD:CAD 1.35 1.35 1.35”,,,cashflow.rows.fx
+Revenue,C$M gross,605,0,0,0,644.2,722.4,669.3,672.2,570.7,587.3,593.8,573.5,554.2,362.9,23.7,0,5974.4,CAD,“Gross Revenue $M - - - 644.2 722.4”,,,cashflow.rows.revenue
+Off-site charges,C$M,605,0,0,0,14.8,15,14.6,14.3,14.3,14.1,14,14.1,14.1,9.8,0.5,0,139.6,CAD,“Flotation Concentrate Refining Charge $M - - - 1.3 1.6”,doré refining + concentrate transport + TC + RC rows,,cashflow.rows.offsite_charges
+NSR revenue,C$M,605,0,0,0,629.4,707.5,654.7,657.9,556.5,573.3,579.8,559.4,540.2,353.1,23.2,0,5834.9,CAD,“Net Smelter Return (NSR) Revenue $M - - - 629.4 707.5”,,,cashflow.rows.nsr_revenue
+"Operating cost, mining",C$M,605,0,0,0,113.3,118.9,119.6,114.1,106.8,111.1,111.8,104.1,106.8,68.8,4.9,0,1080.2,CAD,“Mining $M - - - 113.3 118.9”,,,cashflow.rows.opex_mining
+"Operating cost, processing",C$M,605,0,0,0,40.1,42,41.2,39.9,39.9,38.8,40.2,40.3,39.1,35.4,6,0,402.8,CAD,“Processing $M - - - 40.1 42.0”,,,cashflow.rows.opex_processing
+"Operating cost, water and waste",C$M,605,0,0,0,8.5,8.1,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.5,0.7,0,86.3,CAD,“Waste and Water Management $M - - - 8.5 8.1”,,,cashflow.rows.opex_water_waste
+"Operating cost, transmission line",C$M,605,0,0,0,9.4,9.4,9.4,9.4,9.4,9.4,9.4,9.4,9.4,0.5,0.5,0,85.6,CAD,“Electrical Transmission Line $M - - - 9.4 9.4”,,,cashflow.rows.opex_transmission_line
+"Operating cost, G&A",C$M,605,0,0,0,28.2,25.6,26.8,26.6,26.4,26.4,26.3,26.1,26.1,24.7,3.3,0,266.5,CAD,“General and Administration $M - - - 28.2 25.6”,,,cashflow.rows.opex_ga
+"Operating cost, total",C$M,605,0,0,0,199.4,204.1,205.6,198.6,191.2,194.3,196.3,188.5,189.9,137.9,15.3,0,1921.3,CAD,“Total Operating Expenses $M - - - 199.4 204.1”,,,cashflow.rows.opex_total
+Royalties,C$M,605,0,0,0,31.5,35.4,32.7,32.9,27.8,28.7,29,28,27,17.7,1.2,0,291.7,CAD,“Royalty Payments $M - - - 31.5 35.4”,,,cashflow.rows.royalties
+Total cash cost per ounce,US$/oz,605,,,,1070,857,900,876,961,972,969,959,997,1016,-621,,947,USD,"“Total Cash Costs USD/oz - - - 1,070 857”",,,cashflow.rows.tcc_per_oz
+AISC per ounce,US$/oz,605,,,,1409,1071,1135,1069,1175,1122,1076,1036,1073,1024,5840,,1157,USD,"“All-in Sustaining Costs USD/oz - - - 1,409 1,071”",,,cashflow.rows.aisc_per_oz
+"Capex, initial",C$M,605,168.2,487.3,225.3,0,0,0,0,0,0,0,0,0,0,0,0,880.8,CAD,“Initial $M 168.2 487.3 225.3”,,,cashflow.rows.capex_initial
+"Capex, sustaining",C$M,605,0,0,0,91.2,64.3,65.5,54.1,50.8,36.6,26.4,18.4,17.6,1.2,0,0,426.1,CAD,“Sustaining $M - - - 91.2 64.3”,,,cashflow.rows.capex_sustaining
+"Capex, closure",C$M,605,0,0,0,0,0,0,0,0,0,0,0,0,0,99.8,5.7,105.5,CAD,“Reclamation $M ... 99.8 5.7 105.5”,,C$29.3M of the C$134.8M closure falls after Year 12 and is not shown,cashflow.rows.capex_closure
+Salvage,C$M,605,0,0,0,0,0,0,0,0,0,0,0,0,0,-36,0,-36,CAD,“Salvage Value $M ... -36.0 - -36.0”,,,cashflow.rows.salvage
+"Capex, total",C$M,605,168.2,487.3,225.3,91.2,64.3,65.5,54.1,50.8,36.6,26.4,18.4,17.6,1.2,63.9,5.7,1376.5,CAD,“Total Capital Expenditures $M 168.2 487.3 225.3 91.2”,,,cashflow.rows.capex_total
+Working capital,C$M (positive = cash outflow),605,0,0,0,41.4,3.5,-2,-0.5,-4.6,0.9,0.4,-1.5,-0.6,-11.7,-23.2,-2.2,0,CAD,“Changes in Working Capital $M - - - 41.4 3.5”,,,cashflow.rows.working_capital
+Pre-tax cash flow,C$M,606,-168.2,-487.3,-225.3,265.9,400.1,352.9,372.8,291.4,312.7,327.6,326,306.3,208,-34,-3.5,2245.4,CAD,“Pre-Tax Cash Flow $M -168.2 -487.3 -225.3 265.9”,,,cashflow.rows.pre_tax_cf
+Mining tax,C$M,606,0,0,0.4,8.6,10,8.9,9.2,7.3,26.6,46.1,45.6,43,27.6,0,0,233.3,CAD,“British Columbia Mining Duties $M - - 0.4 8.6 10.0”,,,cashflow.rows.mining_tax
+Federal income tax,C$M,606,0,0,0,0,0,15.2,39.6,30.3,32.7,33.3,34.1,33.6,19.1,-18.6,-5.2,214.1,CAD,“Federal Corporate Income Tax $M - - - - - 15.2 39.6”,,,cashflow.rows.income_tax_federal
+Provincial income tax,C$M,606,0,0,0,0,0,12.2,31.7,24.3,26.1,26.7,27.3,26.9,15.2,-14.9,-4.2,171.3,CAD,“Provincial (BC) Corporate Income Tax $M - - - - - 12.2 31.7”,,,cashflow.rows.income_tax_provincial
+Income tax,C$M,606,0,0,0,0,0,27.4,71.3,54.6,58.8,60,61.4,60.5,34.3,-33.5,-9.4,385.4,CAD,“Federal Corporate Income Tax $M - - - - - 15.2 39.6”,federal + provincial rows,,cashflow.rows.income_tax
+Carbon tax,C$M,606,0.5,1.6,1.9,1.1,1.4,1.7,1.5,2,2,1.9,1.8,1.9,1.5,0.3,0,21.4,CAD,“Carbon Tax $M 0.5 1.6 1.9 1.1 1.4”,,,cashflow.rows.carbon_tax
+Total tax,C$M,606,0.5,1.6,2.3,9.7,11.4,38.1,81.9,63.9,87.5,108,108.8,105.4,63.4,-33.1,-9.4,640.1,CAD,“Total Taxes and Duties $M 0.5 1.6 2.3 9.7 11.4”,,,cashflow.rows.tax_total
+After-tax cash flow,C$M,606,-168.8,-488.9,-227.7,256.2,388.7,314.8,290.8,227.5,225.3,219.6,217.1,200.9,144.6,-0.9,6,1605.3,CAD,“After-Tax Cash Flow $M -168.8 -488.9 -227.7 256.2”,,,cashflow.rows.after_tax_cf
+Cumulative after-tax cash flow,C$M,606,-168.8,-657.7,-885.3,-629.1,-240.4,74.4,365.2,592.7,818,1037.6,1254.7,1455.6,1600.2,1599.3,1605.3,1605.3,CAD,“Cumulative After-Tax Cash Flow $M -168.8 -657.7 -885.3”,,,cashflow.rows.cumulative_after_tax_cf
+
+Flags,"Where the report does not agree with itself, and what it leaves out."
+No.,Flag
+1,"FX is quoted as 'USD 0.74 per CAD 1.00' (1/0.74 = 1.351) but the model and Table 22-3 use 1.35, labelled 'USD:CAD 1.35'. The reserve note writes 'USD 1.32:CAD 1.00', which is inverted and means C$1.32 per US$."
+2,"Table 22-3 payable gold of 1,894.0 koz includes 50.0 koz from Year -1. Their net revenue (C$150M) is credited to initial capex. AISC and TCC use 1,843.9 koz. Table 21-22 calls 1,894 koz 'recovered', but recovered gold is 1,917.5 koz."
+3,"Unit opex labelled '$/t mined' is per tonne processed in commercial production (17.35 Mt, excluding 464.7 kt of pre-production ore). C$1,014/oz is divided by 1,894 koz."
+4,The headline 'sustaining capital C$525M' is 426.1 sustaining + 134.8 closure - 36.0 salvage. Table 22-1 shows sustaining capital as C$426.1M.
+5,"Table 22-3 stops at Year 12 and shows only C$105.5M of the C$134.8M closure cost. The remainder, through Year 44, is in the stated NPV. Rebuilding from the table rows gives an after-tax NPV5 of ~C$953M vs 943.5 stated; the IRRs reproduce."
+6,Small internal mismatches: income tax is C$213.3M federal / C$170.7M BC in the text vs 214.1 / 171.3 in Table 22-3; processing is C$23.21/t (Table 22-1) vs 23.16/t (Table 21-26); G&A is C$24M/yr (Table 21-20) vs '$23M/year' in the text.
+7,"Ramp-up timing is stated three ways: 4,900 tpd in the 'first half of Year 1', in 'Q2 Year 1', and by the 'second half of Year 1'. Year 1 averages 4,631 tpd. '30 months commencing Q3 Year -3 with completion Q2 Year -1' does not add up arithmetically."
+8,Pre-production ore of 1.7 kt (Y-3) and 43.2 kt (Y-2) is shown as 'processed' even though the plant first receives ore at month 24. No gold is recovered before Y-1.
+9,"The 69 kV transmission line (C$61.85M including 15% contingency) is third-party owned and excluded from capex. It is paid through a C$9.4M/yr opex fee for 10 years, then C$1M/yr."
+10,"The explicit contingency (C$72M, 16.5%) excludes mining capex, which carries its own embedded contingency. Capitalized G&A (C$62.5M) is described as sitting within sustaining capital (p595) but is part of initial capex (Table 21-14)."
+11,"Resource and reserve use different pricing: the resource uses US$2,400/oz at 1.35, the reserve US$1,915/oz at 1.32. The reserve cut-off assumed 5% dilution and 94% mining recovery vs 10.1% and 91.3% in the final reserve."
+12,The Measured resource (47 kt @ 5.06 g/t) is only at Bonanza Ledge and is not in the reserve. There is no Proven reserve and no Inferred material in the plan.
+13,"Year 11 shows TCC of -621 and AISC of 5,840 US$/oz. These are tail-year artifacts of the working-capital release and closure."

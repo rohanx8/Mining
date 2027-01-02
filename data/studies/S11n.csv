@@ -1,0 +1,206 @@
+﻿Research notes S11n: Manna Lithium Project – Manna–Nova Operation Integration Study
+"What the study says, figure by figure, with the page of its PDF. Value: as the study gives it, in its own money; blank where it gives none. Key: the figure’s name in this file. The Mine Valuation Tool does not read these notes."
+
+Section,Item,Value,Unit,Page,Document,Note,Key
+The study,Notes number,S11n,,,,,id
+The study,Project,Manna Lithium Project – Manna–Nova Operation Integration Study,,,,,project
+The study,Company,Global Lithium Resources Limited (ASX: GL1),,,,,company
+The study,Country,Australia,,,,,country
+The study,Location,"Manna is in the Eastern Goldfields of Western Australia, ~110 km by road east of Kalgoorlie-Boulder (M28/414). Ore is processed at Nova, IGO's former nickel-copper operation (M28/376; 'Fraser Range' per map label, full p81), 135 km south of Manna after the road upgrade. Product is trucked ~370 km from Nova to the Port of Esperance.",,,,,location
+The study,Stage,"Integration Study: an alternative development case to the December 2025 standalone DFS. Class 3 capital estimate, ±20% (full p3); JORC Table 1 says ±15% (full p40, p43). It underpins an FID targeted for December Quarter 2026.",,,,,stage
+The study,Study date,September 2026 (ASX release 16 September 2026; valuation date 1 September 2026),,,,,study_date
+The study,Currency,A$ (real 2026); US$ prices converted at 0.69 AUD/USD,,,,,currency
+The study,Exchange rate assumption,0.69,AUD/USD,17,full,Flat across every year (full p88). DFS used 0.67 (full p5). Sits at the 18th percentile of a 35-analyst panel (full p89).,fx_assumption
+The study,Real or nominal,"Real 2026 A$; pre- and post-tax; ungeared, no financing (full p17, p88)",,,,,real_or_nominal
+The study,What the integration is,"GL1 has signed a binding Share Purchase Agreement (announced 15 July 2026) with IGO Limited to buy 100% of IGO Nova Pty Ltd, owner of the Nova Operation. This is an outright acquisition, not toll treatment or a joint venture, and the purchase price is not disclosed in these documents (full p2, p49, p51-52). Manna ore is trucked 135 km south to Nova, where IGO's 1.8 Mtpa nickel-copper concentrator is converted to spodumene: the C120 jaw, SAG/ball mills and flotation cells are retained, and two HP300 secondary crushers, two-size TOMRA ore sorting, an HP200 pebble crusher, magnetic separation, desliming and a lined brine pond are added (full p2, p50, p75). GL1 also inherits Nova's tailings cell, power station, bore-field, water treatment, laboratory, 500-bed camp, aerodrome and haul-road/corridor licences, which replaces the DFS greenfield concentrator at Manna (full p6, p47, p52, p81). Manna still needs its own mine services area, a 203-room camp, Zenith-supplied power and the haul corridor, and export runs through the third-party Port of Esperance (Southern Ports) with no new port infrastructure (full p14, p80-83).",,,,,what_the_integration_is
+The study,Pages scanned,"full: all 99 PDF pages. PDF pp. 1-43 are the ASX announcement of 16 Sep 2026 (printed 'x of 43'), including JORC Table 1 on pp. 24-43. PDF pp. 44-99 are the Integration Study Executive Summary, printed pp. 1-56 of 63 (PDF p75 has no printed label and is ES p32). summary: all 6 PDF pages, which are ES printed pp. 58-63. ES printed p57 (start of 1.18 Marketing/Offtake) is in neither file. Page citations are PDF page numbers (form-feed count) within the named doc. Figures on full pp. 3, 5, 81, 83 and 87 were rendered to read map, tornado, logistics-chain and NPV-waterfall labels; the 'line by line' deferred-capex table promised on full p85 does not exist in the PDF.",,,,,pages_scanned
+Ore haulage,From,"Manna ROM pad (M28/414); ROM load-out with no rehandle (Figure 21, full p83)",,,,,ore_haulage.from
+Ore haulage,To,"Nova plant ROM/crusher (M28/376); crushing and ore sorting happen at Nova, after the haul",,,,,ore_haulage.to
+Ore haulage,Distance,135,km,80,full,"135 km after upgrade on the dedicated private haul corridor 'for the life of mine'. The model applies 135 km to all 23.67 Mt (Table 20, full p83). During build-up the haul uses a 190 km interim public route (summary p3). The map label is ~135 km (full p3).",ore_haulage.distance_km
+Ore haulage,Mode,"Road haulage on a dedicated private corridor by 140 t PBS quad road trains (Figure 21, full p83; JORC calls them 'road train', full p39). The haul is charged on delivered ROM tonnes under a single logistics-consortium contract still in negotiation: indication issued 6 Sep 2026, 45-day exclusivity, then LOI and contract (full p97).",,,,,ore_haulage.mode
+Ore haulage,Haul cost,17.01,A$/t ROM ore,83,full,"Real 2026 A$. Composite of haul 15.2 + road maintenance 1.2 + owner fuel 1.4, less an unquantified 'integration discount' (Figure 21 graphic, full p83). Table 1 rounds it to A$17.0/t (full p4). LOM cost A$402.6M over 23.67 Mt. My arithmetic: ~A$0.126/t-km and ~A$150/t SC5.5 (8.8 t ore per t concentrate). Rate card is an Australis benchmark net of an integrated supply-chain discount and is not yet contracted (summary p4).",ore_haulage.haul_cost
+Ore haulage,Tonnes hauled,2.1,"Mtpa ROM (dry, per full p36)",77,full,"Steady-state crusher feed at Nova of 175,000 t/month (2.10 Mtpa); 23.67 Mt hauled over LOM (full p83). All ROM is hauled before sorting, so ~30% of it (7.1 Mt LOM) is hauled 135 km and then rejected to waste by the Nova sorters (full p11, p77). DFS crusher feed was 1.8 Mtpa with no haul.",ore_haulage.tonnes_hauled_Mtpa
+Ore haulage,Road upgrades or capex,9.45,A$M pre-production capital,80,full,"Stage 1 'make-safe' of 162 km is in pre-production capital at A$9.45M; Table 8 (full p16) labels the same A$9.45M as 'corridor, haul road, rail crossing, communications'. Stage 2 (50 km) and the final 160 km RAV7 upgrade are in deferred capital funded from cash flow, with no separate amount given; they sit inside ~A$59.8M of deferred scope that also covers power conversion, tailings lift and the mica pre-float (full p6). The eastern haul road and ARTC rail crossing complete the corridor. Road maintenance (A$1.2/t) is inside the haul rate.",ore_haulage.road_upgrades_or_capex
+Processing,Where,"Nova (IGO's former nickel-copper concentrator, converted to spodumene duty), 135 km south of Manna",,,,,processing.where
+Processing,Throughput,2.1,Mtpa ROM crushed,77,full,"2.10 Mtpa crushed (342.5 t/h at 70% utilisation; crushing design 2.20 Mtpa). After 30% sorter mass rejection, 1.47 Mtpa goes to the mill (mill design 184 t/h, 1.50 Mtpa). Nova's design basis is 1.8 Mtpa, but the retained circuit alone handles only 1.51 Mtpa (full p77-78). DFS: 1.8 Mtpa (full p4).",processing.throughput_Mtpa
+Processing,Head grade,0.88,% Li2O,9,full,"LOM ROM/crusher feed: 23.67 Mt mining inventory (OP 0.91%, UG 0.83%). Mill head grade after sorting is not stated. Ore Reserve grade is 0.89%.",processing.head_grade_Li2O_pct
+Processing,Recovery,72.85,"% Li2O, ROM to product",13,full,"Overall and fixed, same as the DFS. Includes sorter losses (94.4% lithia retained at sorting, full p79). Wet plant recovery is 78.0% (full p15) or 77.36% (full p91); spodumene flotation 78.4% (full p91). No new testwork since the DFS (full p3).",processing.recovery_pct
+Processing,Concentrate grade,5.5,% Li2O (SC5.5),7,full,"Also a DSO product at 1.5% Li2O (336.9 kt, March 2027 to early 2028)",processing.concentrate_grade_Li2O_pct
+Processing,Concentrate a year,257,"ktpa SC5.5, average of first 7 years",4,full,"LOM 2,684.3 kt SC5.5 (2,684,259 t, full p17) plus 336.9 kt DSO. DFS: 236 ktpa over the first 7 years and 2,763.5 kt LOM.",processing.concentrate_output_ktpa
+Processing,Processing cost,28.4,A$/t crushed,16,full,"'Processing and Infrastructure' line: A$671M LOM, A$250/t SC5.5. Power is charged as energy x tariff on its own line and is in neither the mining nor the processing rate (full p82). Which opex line carries power is not stated. Nova power runs on a Zenith pass-through to Year 3, then self-operated at 14.66 c/kWh.",processing.processing_cost
+Processing,Toll or access fee,,,2,full,"Not applicable. GL1 is buying 100% of IGO Nova Pty Ltd and will own and operate the plant, so there is no toll, access fee or JV. The acquisition consideration is not disclosed in either document, and no acquisition line appears in the capex tables or the NPV waterfall.",processing.toll_or_access_fee
+Processing,Plant modification capex,31.169,A$M,16,full,"'Nova, the plant' (Table 8; A$31.2M in Table 21, full p84). Excludes deferred Nova power capital (A$20.334M, full p82) and the deferred mica pre-float circuit. Process plant and infrastructure directs total A$62.9M vs A$142.9M in the DFS (full p84).",processing.plant_modification_capex
+Concentrate logistics,Route,"Nova, then road ~370 km to Esperance (via Norseman per the map, full p3), then a storage hub ~20 km from the berth (60 kt covered facility: igloo cell for concentrate, open yard for DSO; 'Campbell's yard' per the Figure 19 label). Shuttle trucks back-tip into the ship-loader hopper at 1,500 t/h at the Port of Esperance, and 25 kt parcels ship to China (full p82-83).",,,,,concentrate_logistics.route
+Concentrate logistics,Mode,Road: 140 t PBS quads for concentrate and 90 t road trains for DSO; then bulk ocean freight in 25 kt parcels (full p83),,,,,concentrate_logistics.mode
+Concentrate logistics,Distance,370,km,83,full,Nova to Esperance by road. The map shows Manna–Esperance ~500 km for comparison (full p3).,concentrate_logistics.distance_km
+Concentrate logistics,Cost,37.59,A$/t concentrate,83,full,"Road haul Nova to Esperance, LOM A$100.9M. DSO costs A$46.8/t (A$15.8M). Road + port is A$57.8/t vs A$78.0/t in the DFS (Table 1, full p4).",concentrate_logistics.cost
+Concentrate logistics,Port,"Port of Esperance (Southern Ports); no new port infrastructure. Berth allocation, ship-loader method and any Southern Ports capital are conditions precedent still to be confirmed (full p83, p97).",,,,,concentrate_logistics.port
+Concentrate logistics,Port cost,20.2,A$/t concentrate,83,full,"Dome storage, shiploader and wharfage; wharfage alone is A$4.16/t (Figure 21). DSO A$11.7/t open pad. LOM A$58.1M.",concentrate_logistics.port_cost
+Concentrate logistics,Ocean freight,37.6,A$/t concentrate,83,full,"CIF China in 25 kt parcels; DSO A$27.7/t; LOM A$110.2M. Coordination, forwarding and survey add A$29.6M (A$3.0M/yr). Shipping and port total A$198.0M = A$73.8/t SC5.5. Total logistics including the ROM haul is A$724.2M = A$269.8/t SC5.5 = A$30.6/t ore.",concentrate_logistics.ocean_freight
+Concentrate logistics,Sale basis,"CIF China, SC5.5, priced at 5.5/6 (0.9167) x the SC6 CIF deck. DSO sold at A$506/t for 1.5% Li2O.",,,,,concentrate_logistics.sale_basis
+Mining,Method,"Conventional open pit: Manna Main in 3 stages plus Manna North and South satellites; 100 t excavators and trucks on ore, 400 t excavators and 240 t trucks on waste; 5 m ore benches, 10 m waste benches. Followed by underground top-down long-hole open stoping beneath the pits with no backfill (PFS-level design). Contractor schedule of rates, described elsewhere as an owner fleet with an operator (full p7, p84, p94).",,,,,mining.method
+Mining,Strip ratio,15.28,t waste : t ore (open pit),10,full,236.2 Mt waste (including 12.23 Mt subgrade at 0.33% Li2O) over 15.48 Mt OP inventory. Shown as 15.3 in Table 9 (full p66). Total OP movement 251.7 Mt.,mining.strip_ratio
+Mining,Ore mined,2.1,Mtpa ore (plant feed basis),36,full,"Schedule based on 2.1 Mtpa (dry) ROM feed. Peak total material movement ~48 Mtpa (full p7); fleet averages 50 Mtpa (full p36). LOM 23.67 Mt at 0.88% Li2O, of which 88-89% is Probable Reserve and 11-12% Inferred.",mining.ore_mined_Mtpa
+Mining,Life of mine,13,years,71,full,"Combined mine and processing life. ES Table 1 gives producing life 12.5 yrs (full p48); section 1.8 gives a 12.8-year mine life (full p61). OP 85 months (7.1 yrs); UG ore 103 months, starting 51 months after the OP. DFS: 14.33 yrs.",mining.life_of_mine_years
+Mining,Mining cost,77.2,A$/t ore mined (open pit),74,full,"OP is A$4.74/t total material moved (LOM A$1,194M including A$39.8M capitalised; A$1,155M cash). UG is A$77.5/t ore and A$55.0/t total moved (A$635.8M; A$596.0M in the opex table). Per tonne crushed: OP 48.8 + UG 25.2 (full p16). Mining is 62.6% of opex.",mining.mining_cost
+Operating costs,Breakdown: Mining – open pit,430,A$/t SC5.5,16,full,"A$1,155.1M LOM; A$48.8/t crushed; 41.3%",operating_costs.breakdown.1
+Operating costs,Breakdown: Mining – underground,222,A$/t SC5.5,16,full,A$596.0M LOM; A$25.2/t crushed; 21.3%,operating_costs.breakdown.2
+Operating costs,Breakdown: Processing and infrastructure,250,A$/t SC5.5,16,full,A$671M LOM; A$28.4/t crushed; 24%,operating_costs.breakdown.3
+Operating costs,Breakdown: Transport (ROM haul Manna–Nova + road haul Nova–Esperance),196,A$/t SC5.5,16,full,A$526M LOM; A$22.2/t crushed; 18.8%. Table 20 (full p83): ROM haul 402.6 + concentrate haul 100.9 + DSO haul 15.8 + other 7.0 = 526.2,operating_costs.breakdown.4
+Operating costs,"Breakdown: of which ROM haul Manna–Nova, 135 km",402.6,A$M LOM,83,full,A$17.01/t ore; ~A$150/t SC5.5 (my arithmetic),operating_costs.breakdown.5
+Operating costs,Breakdown: Rehabilitation,9.6,A$/t SC5.5,16,full,A$19.1M LOM; A$0.8/t crushed,operating_costs.breakdown.6
+Operating costs,Breakdown: DSO revenue treated as by-product credit,-63,A$/t SC5.5,16,full,"(A$170.4M); (A$7.2/t crushed). Table 3 (full p7) shows (0.81), probably a typo",operating_costs.breakdown.7
+Operating costs,Breakdown: Total cash opex (C1),1042.2,A$/t SC5.5,16,full,"A$2,797.5M LOM; A$118.2/t crushed",operating_costs.breakdown.8
+Operating costs,"Breakdown: Shipping and port: port handling, ocean freight, coordination (not among the C1 table lines)",73.8,A$/t SC5.5,83,full,A$198.0M LOM; PV8 A$130.9M,operating_costs.breakdown.9
+Operating costs,Breakdown: Royalties: WA State + NTMA (not among the C1 table lines),128,A$/t SC5.5,83,full,"A$343.5M LOM, shown only in the Figure 21 graphic; PV8 A$223.9M",operating_costs.breakdown.10
+Operating costs,C1 or FOB cost,1042.2,A$/t SC5.5,4,full,"C1 cash cost, real A$, net of the DSO by-product credit. It includes the ROM haul and the road haul to Esperance, but the A$73.8/t shipping and port and the royalties are not among its table lines (my reconciliation of Tables 20 and 23), so the basis is neither strictly FOB nor CIF. ~US$719/t at 0.69 (my arithmetic). DFS A$965.0 (full p4) or A$964.6 (full p48). The study attributes the increase mainly to the Manna–Nova haul (full p86).",operating_costs.C1_or_FOB_cost
+Operating costs,AISC,1185,A$/t SC5.5,4,full,"US$818/t at 0.69, giving a 46% LOM operating margin (full p47). Only the renewal cycle sits inside AISC; deferred scope and the UG decline are excluded (full p85). Full composition is not tabulated. DFS A$1,101 (full p4) or A$1,104.5 (full p48).",operating_costs.AISC
+Fiscal,"Royalties, WA State royalty – spodumene concentrate (SC5.5): rate",5,%,17,full,,fiscal.royalties.1.rate
+Fiscal,"Royalties, WA State royalty – spodumene concentrate (SC5.5): base","Revenue (Figure 21, full p83: 'WA State 5% and NTMA on revenue'); deductions not specified",,,,,fiscal.royalties.1.base
+Fiscal,"Royalties, WA State royalty – DSO: rate",7.5,%,17,full,,fiscal.royalties.2.rate
+Fiscal,"Royalties, WA State royalty – DSO: base",DSO revenue,,,,,fiscal.royalties.2.base
+Fiscal,"Royalties, Native Title Mining Agreement (NTMA) royalty: rate",,,,,,fiscal.royalties.3.rate
+Fiscal,"Royalties, Native Title Mining Agreement (NTMA) royalty: base","Revenue; rate not disclosed (full p40, p83)",,,,,fiscal.royalties.3.base
+Fiscal,"Royalties, Total royalties, LOM (WA State + NTMA): rate",,,,,,fiscal.royalties.4.rate
+Fiscal,"Royalties, Total royalties, LOM (WA State + NTMA): base","A$343.5M LOM = A$128.0/t SC5.5; PV8 A$223.9M (Figure 21, full p83; Figure 23, full p87)",,,,,fiscal.royalties.4.base
+Fiscal,Income tax,30,%,17,full,"Tax PV8 A$415.6M (Figure 23, full p87)",fiscal.income_tax
+Capital,Initial capex,180.1,A$M,6,full,"Funded pre-production capital = A$163.7M installed + A$16.4M 10% owner's contingency, which is not drawn in the cash flow (full p16, p84). Excludes working capital. Nova acquisition price not disclosed or shown. Class 3, ±20%. DFS A$439.1M (−A$259.0M, −59%).",capital.initial_capex
+Capital,"Breakdown: Manna, the mine (by location)",76.069,A$M,16,full,42.2%,capital.breakdown.1
+Capital,"Breakdown: Nova, the plant (by location)",31.169,A$M,16,full,17.3%,capital.breakdown.2
+Capital,"Breakdown: Corridor, haul road, rail crossing, communications (by location)",9.45,A$M,16,full,5.2%; equals the Stage 1 162 km road make-safe (full p80),capital.breakdown.3
+Capital,"Breakdown: Owner, construction management and flights (by location)",3.67,A$M,16,full,2.0%,capital.breakdown.4
+Capital,Breakdown: Other (by location; not explained),59.769,A$M,16,full,"33.2%. ES Table 21 shows 69.2, which folds in the corridor (full p84). Coincides with the ~A$59.8M deferred-scope figure (full p6).",capital.breakdown.5
+Capital,Breakdown: Total initial (funded) capital,180.128,A$M,16,full,,capital.breakdown.6
+Capital,"Breakdown: Process plant and infrastructure, directs",62.9,A$M,84,full,DFS 142.9,capital.breakdown.7
+Capital,"Breakdown: Indirects, EPCM, supervision, commissioning",6.9,A$M,84,full,DFS 44.8,capital.breakdown.8
+Capital,Breakdown: Owner's costs,93.9,A$M,84,full,DFS 211.4,capital.breakdown.9
+Capital,"Breakdown: of which pre-strip, including A$3.925M grade control",19.6,A$M,84,full,DFS 81.9,capital.breakdown.10
+Capital,Breakdown: of which accommodation village,17,A$M,84,full,DFS 20.6. Manna 203-room camp + fuel farm A$16.991M (full p81),capital.breakdown.11
+Capital,Breakdown: of which power station and overhead power,6.7,A$M,84,full,DFS 22.9,capital.breakdown.12
+Capital,Breakdown: of which earthworks and civil,16.2,A$M,84,full,DFS 25.7,capital.breakdown.13
+Capital,Breakdown: of which other owner's costs,34.4,A$M,84,full,DFS 60.3,capital.breakdown.14
+Capital,Breakdown: Owner's contingency (10%),16.4,A$M,84,full,DFS 40.0 (design growth),capital.breakdown.15
+Capital,Breakdown: Site-wide EIC and communications,13.52,A$M,81,full,,capital.breakdown.16
+Capital,Breakdown: Fuel farms,2.52,A$M,81,full,,capital.breakdown.17
+Capital,"Breakdown: Deferred capital scope: power conversion, haul-road upgrades (Stage 2 + RAV7), tailings lift, mica pre-float",59.8,A$M (approx.),6,full,"After first production, funded from cash flow",capital.breakdown.18
+Capital,Breakdown: of which Nova power capital (deferred),20.334,A$M,82,full,,capital.breakdown.19
+Capital,Breakdown: Tailings embankment raise,1.7,A$M per metre,82,full,Order of magnitude; first raise ~mid-2028. A$4.36M per raise at Class 5 (summary p4),capital.breakdown.20
+Capital,"Breakdown: Development capital drawn, including the pre-production build",194.17,A$M LOM,85,full,,capital.breakdown.21
+Capital,Breakdown: Total LOM capital outlay,379.13,A$M,85,full,194.17 development + 184.96 sustaining/deferred/progressive rehabilitation,capital.breakdown.22
+Capital,Contingency,16.4,A$M,6,full,"10% owner's contingency on the A$163.7M direct build, held as a funding allowance and not drawn in the cash flow. No class-of-estimate contingency (full p84).",capital.contingency
+Capital,Sustaining capex,184.96,A$M LOM,85,full,"Sustaining, deferred and progressive rehabilitation capital combined. Includes ~A$59.8M deferred scope (full p6) and A$28.0M progressive rehabilitation (full p98).",capital.sustaining_capex
+Capital,Closure cost,53,A$M,98,full,"A$28.0M progressive over FY27-FY40 (rising from A$1.0M to A$3.0M pa) + A$25.0M residual from FY42, all in the cash flow. A$13.242M salvage on mills and power station is not credited (summary p5).",capital.closure_cost
+Capital,Construction period,8,months,15,full,"FID (Dec Q 2026) to Nova practical completion (June 2027). Ore sorters operational at 5 months, first DSO cargo (May 2027) at 7 months, first SC5.5 (mid/July 2027) at 9 months. Nova handover November 2026.",capital.construction_period_months
+Economics,"Price deck, 2026: price",2167,"US$/t SC6 CIF China, real",6,summary,"SC5.5 US$1,986 / A$2,879. Consensus 'last-3-months average' of forecasts published May-Jul 2026",economics.price_deck.1.price
+Economics,"Price deck, 2027: price",2110,"US$/t SC6 CIF China, real",6,summary,"SC5.5 US$1,934 / A$2,804. JORC table gives US$2,111 (full p41)",economics.price_deck.2.price
+Economics,"Price deck, 2028: price",1911,"US$/t SC6 CIF China, real",6,summary,"SC5.5 US$1,752 / A$2,539",economics.price_deck.3.price
+Economics,"Price deck, 2029: price",1720,"US$/t SC6 CIF China, real",6,summary,"SC5.5 US$1,576 / A$2,284",economics.price_deck.4.price
+Economics,"Price deck, 2030: price",1822,"US$/t SC6 CIF China, real",6,summary,"SC5.5 US$1,670 / A$2,420",economics.price_deck.5.price
+Economics,"Price deck, Long term (2031 onward): price",1553,"US$/t SC6 CIF China, real",6,summary,"SC5.5 US$1,423 / A$2,063",economics.price_deck.6.price
+Economics,"Price deck, LOM weighted average, SC6: price",1647,"US$/t SC6 CIF, real",6,summary,"The Figure 21 graphic shows US$1,638 (full p83). DFS used a flat US$1,400.",economics.price_deck.7.price
+Economics,"Price deck, LOM weighted average, SC5.5: price",1510,"US$/t SC5.5 CIF, real",6,summary,"A$2,188/t at 0.69. The Figure 21 graphic shows US$1,502. DFS US$1,253.",economics.price_deck.8.price
+Economics,"Price deck, DSO, LOM: price",506,A$/t DSO at 1.5% Li2O,6,summary,,economics.price_deck.9.price
+Economics,"Price deck, Ore Reserve price (not the economics deck): price",1400,US$/t SC6 CIF,9,full,"Same flat price as the DFS, at 0.69 (full p36)",economics.price_deck.10.price
+Economics,Discount rate,8,% real,17,full,,economics.discount_rate
+Economics,"NPV: Post-tax NPV8, real, ungeared",945.7,A$M,4,full,A$946M headline (full p1). DFS 472.4,economics.npv.1
+Economics,"NPV: Pre-tax NPV8, real",1361.3,A$M,4,full,DFS 724.8,economics.npv.2
+Economics,NPV: Post-tax NPV4,1203.1,A$M,90,full,,economics.npv.3
+Economics,NPV: Post-tax NPV6,1064.1,A$M,90,full,,economics.npv.4
+Economics,NPV: Post-tax NPV10,844.3,A$M,90,full,,economics.npv.5
+Economics,NPV: Post-tax NPV12,757,A$M,90,full,,economics.npv.6
+Economics,NPV: Post-tax NPV14,681.4,A$M,90,full,,economics.npv.7
+Economics,"IRR: Post-tax IRR, ungeared",119.6,,4,full,"Shown as 120% on full p1, p48, p86. DFS 25.7%. Pre-tax IRR not given.",economics.irr.1
+Economics,Payback,0.9,years from production start,4,full,'11 months' (full p1). DFS 3.5 years,economics.payback_years
+Economics,Sensitivities,"Post-tax NPV8 tornado (full p5 and p90; base A$945.7M), shown as the adverse/favourable NPV in A$M. AUD:USD +10%/−10%: 717/1,225 (−228/+279). Concentrate price −10%/+10%: 697/1,197 (−249/+251). Li2O recovery −5%/+5% relative (69.2%/76.5%): 826/1,065 (−120/+120). All mining opex ±10%: 863/1,028 (−82/+82). OP mining opex ±10%: 884/1,007 (−62/+62). Discount rate 9%/7%: 893/1,003 (−53/+57). All processing opex ±10%: 916/975 (−30/+30). UG mining opex ±10%: 925/967 (−21/+21). Fixed processing opex ±10%: 929/962 (−16/+16). All capital ±10%: 932/960 (−14/+14). Variable processing opex ±10%: 933/958 (−12/+12). Price ±20% gives ~A$1.6B/~A$0.5B (full p90). Break-even at a 32.6% price fall (summary p3). Each recovery point is worth ~A$29.6M of NPV (summary p4-5). The tornado has no haulage or transport bar, although the text says transport sensitivity keeps NPV within ~A$0.9-1.2B (full p90).",,,,,economics.sensitivities
+Economics,"NPV waterfall, PV at 8%: Revenue, SC5.5 concentrate",3769.7,A$M PV8,87,full,"Read from the Figure 23 chart graphic (not in the text layer); Undiscounted A$5,873.6M (full p83)",economics.npv_waterfall_pv8.1
+Economics,"NPV waterfall, PV at 8%: Revenue, DSO",159.7,A$M PV8,87,full,Read from the Figure 23 chart graphic (not in the text layer); Undiscounted A$170.4M,economics.npv_waterfall_pv8.2
+Economics,"NPV waterfall, PV at 8%: Royalties",-223.9,A$M PV8,87,full,Read from the Figure 23 chart graphic (not in the text layer),economics.npv_waterfall_pv8.3
+Economics,"NPV waterfall, PV at 8%: Shipping and port",-130.9,A$M PV8,87,full,Read from the Figure 23 chart graphic (not in the text layer),economics.npv_waterfall_pv8.4
+Economics,"NPV waterfall, PV at 8%: Open pit mining opex",-867.6,A$M PV8,87,full,Read from the Figure 23 chart graphic (not in the text layer),economics.npv_waterfall_pv8.5
+Economics,"NPV waterfall, PV at 8%: Underground mining opex",-293.5,A$M PV8,87,full,Read from the Figure 23 chart graphic (not in the text layer),economics.npv_waterfall_pv8.6
+Economics,"NPV waterfall, PV at 8%: Processing and infrastructure opex",-414.4,A$M PV8,87,full,Read from the Figure 23 chart graphic (not in the text layer),economics.npv_waterfall_pv8.7
+Economics,"NPV waterfall, PV at 8%: Transport and other opex (ROM haul, product haul, road maintenance, coordination)",-360.3,A$M PV8,87,full,Read from the Figure 23 chart graphic (not in the text layer); Undiscounted A$545.4M per Figure 21 (vs A$526.2M Transport in Table 20),economics.npv_waterfall_pv8.8
+Economics,"NPV waterfall, PV at 8%: Initial capital",-174.7,A$M PV8,87,full,Read from the Figure 23 chart graphic (not in the text layer),economics.npv_waterfall_pv8.9
+Economics,"NPV waterfall, PV at 8%: Other capital (UG, deferred, closure)",-84.4,A$M PV8,87,full,Read from the Figure 23 chart graphic (not in the text layer),economics.npv_waterfall_pv8.10
+Economics,"NPV waterfall, PV at 8%: Working capital",-18.5,A$M PV8,87,full,Read from the Figure 23 chart graphic (not in the text layer),economics.npv_waterfall_pv8.11
+Economics,"NPV waterfall, PV at 8%: Tax",-415.6,A$M PV8,87,full,Read from the Figure 23 chart graphic (not in the text layer),economics.npv_waterfall_pv8.12
+Economics,"NPV waterfall, PV at 8%: Post-tax NPV8",945.7,A$M,87,full,"Read from the Figure 23 chart graphic (not in the text layer); Pre-tax lines sum to 1,361.2",economics.npv_waterfall_pv8.13
+
+Against the standalone DFS,What the integration study changes from the DFS of a plant at Manna.
+Measure,Integration study,Standalone DFS,Page,Document
+Comparability caveat,"Capital and physical outcomes are directly comparable; financial outcomes also reflect the different price deck (consensus declining, LOM SC6 US$1,647) and FX (0.69)","Flat SC6 US$1,400 CIF at 0.67 AUD/USD",5,full
+Development concept,"Haul ROM 135 km to the acquired Nova concentrator, converted from Ni-Cu (A$31.2M plant capex)",Standalone greenfield on-site concentrator at Manna,50,full
+"Post-tax NPV8, real (A$M)",945.7,472.4,4,full
+"Pre-tax NPV8, real (A$M)","1,361.3",724.8,4,full
+"Post-tax IRR, ungeared (%)",119.6 (120 elsewhere),25.7,4,full
+Payback from production start (years),0.9,3.50,4,full
+Funded pre-production capital (A$M),180.1,439.1,4,full
+Peak funding requirement (A$M),177.3,478.3,4,full
+Value-to-capital ratio (NPV8 : funded capital),5.25,1.08,4,full
+Pre-production capital excluding contingency (A$M),163.7,399.1,84,full
+"Process plant and infrastructure, directs (A$M)",62.9,142.9,84,full
+"Indirects, EPCM, supervision, commissioning (A$M)",6.9,44.8,84,full
+Owner's costs (A$M),93.9,211.4,84,full
+Pre-strip incl. grade control (A$M),19.6,81.9,84,full
+Accommodation village (A$M),17.0,20.6,84,full
+Power station and overhead power (A$M),6.7,22.9,84,full
+Earthworks and civil (A$M),16.2,25.7,84,full
+Other owner's costs (A$M),34.4,60.3,84,full
+Contingency (A$M),"16.4 (10% owner's, not drawn)",40.0 (design growth),84,full
+C1 cash cost (A$/t SC5.5),"1,042.2","965.0 (964.6 in ES Table 1, full p48)",4,full
+AISC (A$/t SC5.5),"1,185","1,101 (1,104.5 in ES Table 1, full p48)",4,full
+"ROM haulage Manna–Nova, 135 km (A$/t ore)",17.0,— (no haul),4,full
+"Concentrate logistics, road + port Esperance (A$/t conc)",57.8,78.0,4,full
+Concentrate road distance to Esperance (km),~370 (from Nova),~500 (Manna–Esperance map label; DFS route not stated explicitly),3,full
+Total revenue (A$M),"6,044.0","5,169.5",4,full
+EBITDA (A$M),"2,534.6","2,195.9",4,full
+Post-tax free cash flow (A$M),"1,563.1","1,152.6",4,full
+"Concentrate produced, LOM (kt SC5.5)","2,684.3","2,763.5",4,full
+"Annual SC5.5, first 7 years (kt)",257,236,4,full
+DSO shipped (kt),336.9,nil,15,full
+"Plant feed, crusher, steady state (Mtpa)",2.1,1.8,4,full
+"Crusher feed, LOM (Mt)",23.7,23.7,4,full
+"Sorter rejects to waste, LOM (Mt)",7.1,3.5,4,full
+LOM mill feed (Mt),16.1 after DSO and sorting (16.6 on full p11/p75),20.2,15,full
+"Overall recovery, ROM to product (%)",72.85,72.85,5,full
+Wet plant recovery (%),78.0,78.0,15,full
+Producing life (years),13 (12.5 in ES Table 1),14.3 (14.33),5,full
+Probable Ore Reserve,20.96 Mt @ 0.89% Li2O,19.4 Mt @ 0.91% Li2O,1,full
+"LOM SC6 / SC5.5 price, CIF (US$/t)","1,647 / 1,510","1,400 / 1,253",5,full
+Exchange rate (AUD/USD),0.69,0.67,5,full
+
+Risks,"What the study itself says could go wrong, or is not settled yet."
+No.,Risk
+1,"Haul route: build-up uses a 190 km interim public route with multi-contractor and haul-road traffic risk, but the model costs all 23.67 Mt at 135 km on the upgraded corridor (summary p3; full p80, p83)."
+2,"Logistics rates not contracted: product logistics (A$724.2M LOM, A$269.8/t) is the largest operating cost outside mining; haulage LOI due December 2026 (summary p4; full p97)."
+3,"Port: berth allocation, ship-loader method and any Southern Ports capital are unconfirmed conditions precedent (full p83)."
+4,Schedule: ore sorters must be operational by March 2027 with zero float; a late start at Manna or Nova delays first DSO revenue (summary p4; full p15).
+5,Capacity relies on the new front end: the retained Nova crush/SAG/ball circuit handles only 1.51 Mtpa vs the 2.10 Mtpa schedule (full p77-78).
+6,"Metallurgy: no new testwork since the DFS. WHIMS is the largest single loss (12.1%), HIC feed density is unverified, and sorter performance still needs TOMRA tests on Manna ore (full p3, p79; summary p4)."
+7,"Tailings: ~12 months of storage at handover, first raise needed ~mid-2028; underground tailings placement is not approved and not in the model (full p82)."
+8,"Approvals: the Works Approval, NVCP Stage 2 and the L28/96 southern corridor survey gap gate Manna early works; 13 Nova approvals are still in programme (summary p4; full p97-98)."
+9,Acquisition and transition: depends on Nova SPA completion and handover (Nov 2026) and transfer of 18 licence groups and 15 mining proposals. The DSO fallback of processing at Nova also needs completion (full p97; summary p1).
+10,Native title and land access: the Ngadju NTMA at Nova may need amending because Nova mining ceases in Dec Q 2026; no Pastoral Access Agreement has been negotiated (full p41-42).
+11,"Price and FX: NPV is most sensitive to these, with break-even at a 32.6% price fall. Part of the uplift over the DFS comes from the higher price deck, not the integration (full p5; summary p3)."
+12,"Geological confidence: 11-12% of the production target is Inferred (74% of it underground); underground design is PFS-level only (full p4, p9, p22)."
+13,Funding not secured: the Lopal US$75M prepayment is conditional on FID and documentation; Canmax and DSO prepayments are unagreed; DSO offtake is non-binding; equity dilution is possible (summary p1-2; full p17-18).
+14,"Estimate basis: no class-of-estimate contingency, a 10% owner's contingency not drawn in the cash flow, and working capital excluded from capex (full p84)."
+15,"Power: Nova runs on a Zenith pass-through only to Year 3, then self-operates; A$20.334M of Nova power capital is deferred (full p82; summary p3)."
+
+Notes on the documents,"How the documents fit together, and what to watch for in them."
+No.,Note
+1,"The file labelled 'summary' is not the announcement. It is Executive Summary printed pp. 58-63 (funding, risks, opportunities, price-deck appendix). The ASX announcement is full pp. 1-43, and ES printed p. 57 is in neither file."
+2,"Nova acquisition price is not disclosed and does not appear in capex, the NPV waterfall or funding."
+3,"Producing life: 13 yrs (full p4, p15, p17, p88) vs 12.5 (full p48); mine life 12.8 yrs (full p61)."
+4,"Post-tax IRR 119.6% (full p4) vs 120% (full p1, p48, p86). DFS C1 965.0 vs 964.6 and DFS AISC 1,101 vs 1,104.5 (full p4 vs p48/p86)."
+5,DSO credit (0.81) A$/t crushed in Table 3 (full p7) vs (7.2) in Table 9 (full p16).
+6,Capex 'Other' A$59.769M (full p16) is unexplained and equals the ~A$59.8M deferred-capex figure (full p6). Pre-production build is written A$163.076M (full p85) vs A$163.7M. 'A$9.9M under the A$188M target' does not compute (full p84).
+7,"Estimate accuracy: Class 3 ±20% (full p3) vs ±15% (JORC, full p40, p43)."
+8,"Wet plant recovery 78.0% (full p15) vs 77.36% (full p91). Mill feed 16.1 Mt (full p15) vs 16.6 Mt (full p11, p75). Inferred share 11% (full p9) vs 12% (full p22, p61)."
+9,"LOM price US$1,510 SC5.5 / US$1,647 SC6 (tables) vs US$1,502 / US$1,638 (Figure 21, full p83). Transport A$526.2M (Table 20) vs 'transport and other opex' A$545.4M (Figure 21)."
+10,"Road works: Stage 1 162 km make-safe, Stage 2 50 km and a final 160 km RAV7 upgrade do not reconcile with the 135 km haul, and the deferred road capex amount is not given (full p80)."
+11,"The tenure table lists M28/414 (Manna) as 'mine and sorting circuit' (full p52), but the process sections and figures put crushing and sorting at Nova (full p75, p77, p81, p83). The haul tonnage (23.67 Mt = all ROM) is consistent with sorting at Nova."
+12,"Mining basis is described as contractor schedule of rates (full p7, p40), 'owner fleet basis' (full p84) and 'GLR owner fleet with an operator' (full p94)."
+13,JORC Table 1 Infrastructure (full p39) still carries DFS wording: an owner-operated gas-fired power station and a process plant on M28/414.
+14,"Strip-ratio inputs: waste is 211.8 Mt (full p10, p63) vs 236.2 Mt (full p66, p72); 15.28 uses 236.2 including subgrade."
+15,"DSO start: March 2027 (full p14, p91) vs crushing and sorting starting April 2027 on DSO (full p78)."

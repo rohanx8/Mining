@@ -1,0 +1,142 @@
+﻿Research notes S07: Rose Lithium-Tantalum Project
+"What the study says, figure by figure, with the page of its PDF. Value: as the study gives it, in its own money; blank where it gives none. Key: the figure’s name in this file. The Mine Valuation Tool does not read these notes."
+
+Section,Item,Value,Unit,Page,Note,Key
+The study,Notes number,S07,,,,id
+The study,Project,Rose Lithium-Tantalum Project,,,,project
+The study,Company,Critical Elements Lithium Corporation (TSX-V: CRE),,,,company
+The study,Country,Canada,,,,country
+The study,Location,"Eeyou Istchee James Bay, northern Québec. Category III land on Eastmain Cree traditional lands, ~40 km north of the Cree village of Nemaska (Nemaska is ~300 km NW of Chibougamau); 20 km south of Hydro-Québec's Eastmain-1 plant; 50 km by road from Nemiscau airport; 473 claims over 24,654 ha (p3)",,,,location
+The study,Stage,FS,,,,stage
+The study,Study date,"2023-08-29 (press release; reserve and resource effective date 2023-08-01). Replaces the FS of June 13, 2022 (p1, p4)",,,,study_date
+The study,Currency,"US$ headline. Capital and operating costs were estimated in C$, and results are reported in both C$ and US$ (p3, p11)",,,,currency
+The study,Exchange rate assumption,1.3,C$ per US$,2,Stated as 1.00 US$ : 1.30 CAN$ and as 0.77 US$ : 1.00 CAN$,fx_assumption
+The study,Real or nominal,,,,,real_or_nominal
+The study,Pages scanned,"1-21 (all). PDF pages 3, 12-17 checked visually; Figure 9 price lines measured from a page render",,,,pages_scanned
+Ownership,Critical Elements Lithium Corporation: share,100,%,1,"Described as 100%-owned / wholly-owned (p1, p2)",ownership.1.share
+Deposit,"Resource, Measured: tonnes",0,Mt,5,No Measured category: the QP classified the MRE as Indicated and Inferred only,deposit.resource.1.tonnes_Mt
+Deposit,"Resource, Measured: grade",,,,,deposit.resource.1.grade_Li2O_pct
+Deposit,"Resource, Indicated: tonnes",30.561,Mt,5,"Pit 29.922 Mt @ 0.93% Li2O / 145 ppm Ta2O5, plus underground 0.624 Mt @ 0.91% / 82 ppm; total Ta2O5 printed as 118 ppm. Cut-offs: C$31.40 NSR/t open pit and C$121.12 NSR/t underground (a footnote says US$121.12). Effective 2023-08-01. The release does not say whether resources include reserves",deposit.resource.2.tonnes_Mt
+Deposit,"Resource, Indicated: grade",0.93,% Li2O,5,Li2O_eq 1.03%; NSR C$185/t,deposit.resource.2.grade_Li2O_pct
+Deposit,"Resource, Inferred: tonnes",2.384,Mt,5,Pit 1.787 Mt @ 0.77% plus underground 0.597 Mt @ 0.80%; 129 ppm Ta2O5,deposit.resource.3.tonnes_Mt
+Deposit,"Resource, Inferred: grade",0.78,% Li2O,5,,deposit.resource.3.grade_Li2O_pct
+Deposit,"Reserve, Proven: tonnes",0,Mt,4,No Proven reserve. The whole reserve is Probable,deposit.reserve.1.tonnes_Mt
+Deposit,"Reserve, Proven: grade",,,,,deposit.reserve.1.grade_Li2O_pct
+Deposit,"Reserve, Probable: tonnes",26.3,Mt,4,"17 zones. Cut-off C$44.80 NSR/t (open pit); NSR C$165/t; Li2O_eq 0.92%; 138 ppm Ta2O5. Basis: chemical-grade concentrate only, US$20/kg Li2O and US$130/kg Ta2O5, recoveries 85% Li and 64% Ta. Contained metal printed as 193.8 kt Li2O and 2.3 kt Ta2O5. In situ, 26.3 Mt x 0.87% = 228.8 kt, so the printed figure appears to be after the 85% recovery (extractor's check)",deposit.reserve.2.tonnes_Mt
+Deposit,"Reserve, Probable: grade",0.87,% Li2O,4,,deposit.reserve.2.grade_Li2O_pct
+Deposit,"Reserve, Total: tonnes",26.3,Mt,4,Effective 2023-08-01; NI 43-101 / CIM,deposit.reserve.3.tonnes_Mt
+Deposit,"Reserve, Total: grade",0.87,% Li2O,4,,deposit.reserve.3.grade_Li2O_pct
+Deposit,Inferred share of the mine plan,0,%,6,"Implied, not stated explicitly. The LOM plan mines 26.3 Mt of ore, equal to the Probable Reserve, and the pit is described as mining the Probable Mineral Reserves (p4, p6)",deposit.inferred_share_of_mine_plan
+Deposit,Mining method,"Conventional truck-and-shovel open pit, about 1,620 m long x 900 m wide x 220 m deep, with 10 m benches and a 55° overall slope. Overburden removal is contracted; an owner-operated fleet mines all hard rock (p6)",,,,deposit.mining_method
+Deposit,Strip ratio,7.3,t waste per t ore,6,"182.4 Mt waste rock plus 10.9 Mt overburden vs 26.3 Mt ore; 219.6 Mt total material, ~15 Mt/y moved (p2, p6)",deposit.strip_ratio
+Deposit,Ore type notes,"Spodumene-bearing LCT-type pegmatites: several parallel, continuous, shallow-dipping (relatively flat) stacked dykes that outcrop at surface. 17 mineralized zones in the reserve and 24 in the resource. Ore zones are open at depth, so a future underground operation is possible. Tantalum by-product (138 ppm Ta2O5 in the reserve). Waste rock and tailings are non-potentially acid generating (p2, p4-6, p10)",,,,deposit.ore_type_notes
+Mining,Ore mined,1.61,Mt/y ore,6,"Nominal 4,600 t/d over 350 operating days/y; ~15 Mt/y total material",mining.ore_mined_Mtpa
+Mining,Total ore mined,26.3,Mt,6,0.87% Li2O and 138 ppm Ta2O5 after dilution (p2),mining.total_ore_mined_Mt
+Mining,Life of mine,17,years,2,Project life from start of construction to closure is 19 years,mining.life_of_mine_years
+Mining,Dilution,,,,,mining.dilution_pct
+Mining,Mining recovery,,,,,mining.mining_recovery_pct
+Mining,Mining cost,27.05,US$/t milled,3,C$35.13/t milled; US$205/t concentrate (C$266) (p14),mining.mining_cost
+Processing,Route,"Conventional flotation; flowsheet by Bumigeme based on SGS 2013-2015 testwork and a 2017 pilot plant. Three-stage crushing (jaw plus secondary and tertiary cones) to P80 13 mm, with a 24 h dome stockpile. Single ball mill in closed circuit with cyclones. High-intensity magnetic separation recovers tantalum at 2% Ta2O5, upgraded by gravity to 20% Ta2O5, then dried and bagged. Lithium circuit: desliming (<20 um), mica flotation, scrubbing and spodumene flotation to technical grade (6.16%) and chemical grade (5.56%). Concentrate is thickened and pressure-filtered to 5% moisture. Tailings are vacuum-filtered to <=15% moisture and dry-stacked with waste rock (p7-8)",,,,processing.route
+Processing,Throughput,1.61,Mt/y,8,"4,900 dry t/d including availability (p8); p6 states a 4,600 t/d plant capacity. Plant availability 90%, crushing 50%; operates 24/7, 52 weeks/y",processing.throughput_Mtpa
+Processing,Head grade,0.87,% Li2O,2,LOM average mill feed; 138 ppm Ta2O5,processing.head_grade_Li2O_pct
+Processing,Recovery,87.4,% Li2O,2,"Chemical grade 87.4%; technical grade 84.8%; Ta2O5 54.4% (minimum, p9). The reserve estimate used 85% Li and 64% Ta (p4)",processing.recovery_pct
+Processing,Concentrate grade,5.56,% Li2O,2,Chemical grade 5.56% (priced as SC5.5); technical grade 6.16% (priced as 6.0%); tantalum concentrate 20% Ta2O5. Production split 75% chemical / 25% technical,processing.concentrate_grade_Li2O_pct
+Processing,Concentrate a year,203.765,kt/y,2,"Average over Years 2-17: 157,706 t chemical grade 5.56% plus 46,059 t technical grade 6.16% (p1). LOM payable: 2,681 kt chemical plus 783 kt technical (p2)",processing.concentrate_output_ktpa
+Processing,By-products,"Tantalum concentrate (20% Ta2O5): average 580 t/y over Years 2-17 (p1). LOM payable Ta2O5 contained is 1,971,000 kg (Table 1, p2); the p11 text instead says '1,971 tonnes of 20% Ta2O5 concentrate', which conflicts. Priced at US$150/kg Ta2O5 contained, FOB mine site (p15). Tantalite credit is US$66/t of lithium concentrate (C$85/t) (p14). Technical-grade spodumene for glass and ceramics is a second lithium product (p2)",,,,processing.by_products
+Processing,Processing cost,20.79,US$/t milled,3,C$27.00/t milled; US$158/t concentrate (C$205) (p14),processing.processing_cost
+Site overheads,Site G&A,15.94,US$/t milled,3,C$20.70/t milled; US$121/t concentrate (C$157) (p14),overheads.site_GA
+Site overheads,Power source,"Electricity through an on-site main electrical substation (p9). A Hydro-Québec 315 kV line (L3176) crosses the property, and the 4.2 km section over the pit will be rerouted (p11). The release cites Québec's grid as 94% hydroelectric (p20). Diesel is used for mobile equipment (p14)",,,,overheads.power_source
+Site overheads,Power cost,0.055,C$/kWh,14,Diesel C$1.35/L,overheads.power_cost
+Site overheads,"Workforce, camp and FIFO","Company-built 500-room camp (about 250 temporary and 250 permanent rooms) about 4 km from the mine (p1; p9 says ~4 km south, near the junction of the site access and the Eastmain-1 road). It replaces a camp previously planned 25 km north, and the scope change added about US$43M to capex (Fig. 7, p13). Workforce size and rotation/FIFO arrangements are not stated; Nemiscau airport is 50 km by road (p3)",,,,overheads.workforce_camp_fifo
+Logistics,Product route,"Spodumene concentrate (5% moisture) is stored in a 24-hour dome at site, then 'transported by trucks and trains to the port' (p8). The release does not name the port or railhead and gives no truck/rail split or distances. Site access is by the all-season Route du Nord from Chibougamau, or from Matagami via Route 109 and the Route du Nord (p3)",,,,logistics.product_route
+Logistics,Mode,Truck and rail ('trucks and trains'),,,,logistics.mode
+Logistics,Distance,,,,,logistics.distance_km
+Logistics,Haulage cost,133,US$/t concentrate,14,"'Transportation Concentrate' C$173/t; equivalent to US$17.52/t milled (C$22.76) (p3, p13). Concentrate transport (truck plus rail) to port; no split given",logistics.haulage_cost
+Logistics,Port,,,,,logistics.port
+Logistics,Port cost,,,,,logistics.port_cost
+Logistics,Ocean freight,,,,,logistics.ocean_freight
+Logistics,Sale basis,FOB port for lithium concentrates; FOB mine site for tantalum concentrate (p15),,,,logistics.sale_basis
+Logistics,Infrastructure to build,"Site infrastructure only: 2.7 km main access road from the Eastmain-1 road to the industrial pad, and 16 km of roads in total including service roads (p10). Camp complex near the junction of the site access and the Eastmain-1 road (p9). Main electrical substation and distribution (p9). Rerouting of 4.2 km of the Hydro-Québec 315 kV line over the pit (p11; Fig. 7 shows 'HQ Powerline Relocation' at +US$5M vs the 2022 estimate). Dewatering wells, effluent treatment and a dry-stack co-disposal facility (p9-10). The initial capex 'Infrastructure' line is US$83.8M (C$108.9M) (p12). No off-site road, rail or port construction is described",,,,logistics.infrastructure_built
+Logistics,Notes,"Port not named; the text says only 'the port'. No railway line, railhead, distances or freight rates are given. Total selling cost estimate is US$124M LOM (C$161M) (p3); SG&A is US$8/t concentrate (p14). Tantalum concentrate is bagged and sold FOB mine site (p7, p15)",,,,logistics.notes
+Operating costs,Breakdown: Mining (US$/t milled),27.05,US$/t milled,13,C$35.13 (p3),operating_costs.breakdown.1
+Operating costs,Breakdown: Processing (US$/t milled),20.79,US$/t milled,13,C$27.00 (p3),operating_costs.breakdown.2
+Operating costs,Breakdown: G&A,15.94,US$/t milled,13,C$20.70 (p3),operating_costs.breakdown.3
+Operating costs,Breakdown: Concentrate transportation,17.52,US$/t milled,13,C$22.76 (p3),operating_costs.breakdown.4
+Operating costs,Breakdown: Total operating cost,81.3,US$/t milled,13,,operating_costs.breakdown.5
+Operating costs,Breakdown: Mining (US$/t concentrate),205,US$/t concentrate,14,C$266; all concentrate combined,operating_costs.breakdown.6
+Operating costs,Breakdown: Processing (US$/t concentrate),158,US$/t concentrate,14,C$205,operating_costs.breakdown.7
+Operating costs,Breakdown: General and administrative,121,US$/t concentrate,14,C$157,operating_costs.breakdown.8
+Operating costs,Breakdown: Transportation of concentrate,133,US$/t concentrate,14,C$173,operating_costs.breakdown.9
+Operating costs,Breakdown: Total operating costs,617,US$/t concentrate,14,C$801,operating_costs.breakdown.10
+Operating costs,Breakdown: SG&A,8,US$/t concentrate,14,C$10,operating_costs.breakdown.11
+Operating costs,Breakdown: Royalties,28,US$/t concentrate,14,C$37,operating_costs.breakdown.12
+Operating costs,Breakdown: Total incl. SG&A and royalties,652,US$/t concentrate,14,C$847,operating_costs.breakdown.13
+Operating costs,Breakdown: Less tantalite credit,-66,US$/t concentrate,14,C$85,operating_costs.breakdown.14
+Operating costs,Breakdown: Total after tantalite credit,587,US$/t concentrate,14,C$762,operating_costs.breakdown.15
+Operating costs,Breakdown: LOM total operating cost,2137,US$M,3,"C$2,776M",operating_costs.breakdown.16
+Operating costs,Breakdown: LOM total selling cost,124,US$M,3,C$161M,operating_costs.breakdown.17
+Operating costs,C1 or FOB cost,587,US$/t concentrate,14,"The release's headline 'total operating cost after tantalite credit', all concentrate combined; includes mining, processing, G&A, transport to port, SG&A and royalties. Not labelled C1. Before the credit it is US$652/t; before SG&A and royalties, US$617/t",operating_costs.C1_or_FOB_cost
+Operating costs,AISC,,,,,operating_costs.AISC
+Fiscal,"Royalties, Royalties (holder and type not specified): rate",28,US$/t concentrate (LOM average),14,C$37/t. Rate and base not disclosed,fiscal.royalties.1.rate
+Fiscal,"Royalties, Royalties (holder and type not specified): base",,,,,fiscal.royalties.1.base
+Fiscal,Income tax,41.7,% effective tax rate,3,"Duties and taxes US$2,840M (C$3,688M) over LOM; pre-tax cash flow US$6,803M becomes US$3,963M after tax. Statutory income and mining tax rates not given",fiscal.income_tax
+Fiscal,State participation,,,,,fiscal.state_participation
+Fiscal,Other levies,"Duties and taxes total US$2,840M (C$3,688M) over LOM and are not itemised (p3). An impact and benefits agreement (Pihkuutaau Agreement, 2019) is in place with the Cree Nation of Eastmain, the Grand Council of the Cree (Eeyou Istchee) and the Cree Nation Government; its financial terms are not disclosed (p9)",,,,fiscal.other_levies
+Capital,Initial capex,470.6,US$M,12,C$611.2M; headline US$471M before working capital (p1). Includes 10% contingency and the company-built camp,capital.initial_capex
+Capital,Breakdown: Mine open pit,5.8,US$M,12,C$7.6M,capital.breakdown.1
+Capital,Breakdown: Stockpiles,5.4,US$M,12,C$7.0M,capital.breakdown.2
+Capital,Breakdown: Infrastructure,83.8,US$M,12,C$108.9M,capital.breakdown.3
+Capital,Breakdown: Process plant,128.4,US$M,12,C$166.8M,capital.breakdown.4
+Capital,Breakdown: Auxiliary buildings & equipment,57.9,US$M,12,C$75.2M,capital.breakdown.5
+Capital,Breakdown: Direct capital subtotal,281.4,US$M,12,C$365.4M,capital.breakdown.6
+Capital,Breakdown: Owner's costs,59.9,US$M,12,C$77.7M,capital.breakdown.7
+Capital,Breakdown: Indirect costs,85.8,US$M,12,C$111.4M,capital.breakdown.8
+Capital,Breakdown: Indirect capital subtotal,145.6,US$M,12,C$189.1M,capital.breakdown.9
+Capital,Breakdown: Contingency,42.7,US$M,12,C$55.5M,capital.breakdown.10
+Capital,Breakdown: Mine rehabilitation bond & costs,0.9,US$M,12,C$1.2M,capital.breakdown.11
+Capital,Breakdown: Total initial capital,470.6,US$M,12,C$611.2M,capital.breakdown.12
+Capital,Breakdown: Camp scope change (already included above; change vs 2022 FS),43,US$M,13,"Figure 7 waterfall: 2022 FS US$357M, US$427M before the camp, US$470M with it",capital.breakdown.13
+Capital,Contingency,42.7,US$M,12,"C$55.5M, described as 10% (p11), about 10% of direct plus indirect capital. Sustaining contingency is US$19.6M (C$25.4M)",capital.contingency
+Capital,Sustaining capex,237.8,US$M,12,"C$308.9M over LOM, including US$159.8M for the open pit, US$19.6M contingency, US$16.7M rehabilitation and US$5.6M rehabilitation bond & costs. p3 gives US$239M (C$310M) and the p11 text US$238M",capital.sustaining_capex
+Capital,Closure cost,16.7,US$M,12,"Mine rehabilitation incl. contingency (C$21.7M), carried in sustaining capital. Rehabilitation bond & costs add US$0.9M initial and US$5.6M sustaining (C$1.2M + C$7.2M). MERN accepted the closure plan in April 2022 (p9)",capital.closure_cost
+Capital,Construction period,21,months,1,To start of production,capital.construction_period_months
+Capital,Ramp-up,Not described. Headline production averages are quoted for Years 2-17 (p1),,,,capital.ramp_up
+Economics,"Price deck, LOM average - chemical grade SC5.5: price",2162,US$/t concentrate,15,"FOB port. The release says this is 65% below the trailing-12-month average of US$6,107/t; the 2022 FS used US$1,852/t",economics.price_deck.1.price
+Economics,"Price deck, LOM average - technical grade 6.0%: price",4699,US$/t concentrate,15,FOB port,economics.price_deck.2.price
+Economics,"Price deck, LOM average - Ta2O5 contained in tantalum concentrate: price",150,US$/kg Ta2O5,15,FOB mine site,economics.price_deck.3.price
+Economics,"Price deck, 2023-2032 - technical grade 6.0% (Figure 9): price",5300,US$/t concentrate,15,"Approximate, read from the chart (flat over the period); no yearly table is given",economics.price_deck.4.price
+Economics,"Price deck, 2023-2032 - chemical grade 5.5% (Figure 9): price",2550,US$/t concentrate,15,"Approximate, read from the chart",economics.price_deck.5.price
+Economics,"Price deck, 2034-2043 - technical grade 6.0% (Figure 9): price",3800,US$/t concentrate,15,"Approximate, read from the chart; declines linearly through 2033",economics.price_deck.6.price
+Economics,"Price deck, 2034-2043 - chemical grade 5.5% (Figure 9): price",1700,US$/t concentrate,15,"Approximate, read from the chart",economics.price_deck.7.price
+Economics,"Price deck, Mineral Reserve basis: price",US$20/kg Li2O (chemical-grade concentrate); US$130/kg Ta2O5,US$/kg,4,Used for the reserve estimate only,economics.price_deck.8.price
+Economics,Discount rate,8,%,3,,economics.discount_rate
+Economics,"NPV at 8%, post-tax",2195,US$M @8%,3,"C$2,851M; also on p1 and p15",economics.npv.1
+Economics,"NPV at 8%, pre-tax, as printed on p3",3847,US$M @8%,3,"Table 1. Table 6 (p15) gives US$3,887M, and C$5,048M x 0.77 = US$3,887M, so the p3 figure looks like a typo",economics.npv.2
+Economics,"NPV at 8%, pre-tax, as printed on p15",3887,US$M @8%,15,"Table 6; C$5,048M",economics.npv.3
+Economics,"NPV at 0%, post-tax",3963,US$M @0% (undiscounted),15,"C$5,147M",economics.npv.4
+Economics,"NPV at 5%, post-tax",2704,US$M @5%,15,"C$3,511M",economics.npv.5
+Economics,"NPV at 10%, post-tax",1924,US$M @10%,15,"C$2,499M",economics.npv.6
+Economics,"NPV at 12%, post-tax",1695,US$M @12%,15,"C$2,201M",economics.npv.7
+Economics,"NPV at 0%, pre-tax",6803,US$M @0% (undiscounted),15,"C$8,835M",economics.npv.8
+Economics,"NPV at 5%, pre-tax",4726,US$M @5%,15,"C$6,137M",economics.npv.9
+Economics,"NPV at 10%, pre-tax",3439,US$M @10%,15,"C$4,467M",economics.npv.10
+Economics,"NPV at 12%, pre-tax",3061,US$M @12%,15,"C$3,975M",economics.npv.11
+Economics,IRR: post-tax,65.7,%,3,Also on p1 and p16; the p20 company boilerplate says 64.8%,economics.irr.1
+Economics,IRR: pre-tax,95.9,%,3,,economics.irr.2
+Economics,Payback,1.8,years (after tax),3,Pre-tax payback 1.3 years,economics.payback_years
+Economics,"Revenue, life of mine",9772,US$M,3,"Gross revenue; C$12,692M",economics.lom_revenue
+Economics,Annual EBITDA,461,US$M/y (average),3,C$599M/y; average gross margin 78.8%,economics.annual_ebitda
+Economics,Sensitivities,"Economics are most sensitive to Li2O price, exchange rate and Li2O recovery (p16). Table 7 (p16) gives after-tax NPV8 in C$M against chemical-grade price at base FX: -40% 1,144; -20% 1,978; base 2,806 (Table 1 gives 2,851); +5% 3,012; +10% 3,218. At base price, the FX -10% and +10% rows give 2,105 and 2,892. Approximate chart readings: NPV8 about C$2.0B at -20% Li2O price (Fig. 10, p16); after-tax IRR about 51% at -20% Li2O price and about 57% at +20% capex (Fig. 11, p17). Post-tax NPV8 rose from US$1,915M (2022 FS) to US$2,195M, driven by chemical-grade (+US$873M) and technical-grade (+US$435M) revenue and partly offset by taxes (-US$454M) and discounting (-US$330M) (Fig. 12, p17)",,,,economics.sensitivities
+
+Risks,"What the study itself says could go wrong, or is not settled yet."
+No.,Risk
+1,Ability to secure financing to advance and complete the Project (p20)
+2,Uncertainty in resource and reserve estimates (p20); the reserve is all Probable and assumes chemical-grade concentrate only (p4)
+3,"Lithium and tantalum supply, demand and price uncertainty; NPV is most sensitive to Li2O price, FX and Li recovery (p16, p20)"
+4,"Inflation effect on capital and operating costs (p21); initial capex rose from US$357M (2022 FS) to US$470M because of construction price indexation, added process equipment and the company-built camp (p1, p13)"
+5,Securing offtake agreements and customer contracts (p21)
+6,"Social, community and environmental impacts (p21); construction and operating permits still to be obtained after the federal and Québec approvals (p9)"
+7,Worker accommodation must be ready on time; the company-built camp was added to cut execution and schedule risk (p1)
+8,Hydro-Québec 315 kV line L3176 runs over the planned pit and 4.2 km must be rerouted (p11)
+9,Water inflow to the open pit is expected and requires perimeter dewatering wells (p10)
+10,Uncertainty over project optimization opportunities (p21)

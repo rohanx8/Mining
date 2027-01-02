@@ -1,0 +1,110 @@
+﻿"Research notes S12: Pilgangoora Lithium Project (Altura), Pilbara, Western Australia"
+"What the study says, figure by figure, with the page of its PDF. Value: as the study gives it, in its own money; blank where it gives none. The study’s words: what it prints there. Worked out from: how a figure it does not print was reached. Key: the figure’s name in this file. The Mine Valuation Tool does not read these notes: studies/ex-altura.csv is the study file made from them."
+
+Section,Item,Value,Unit,Page,The study’s words,Worked out from,Note,Key
+The study,Notes number,S12,,,,,,id
+The study,Project,"Pilgangoora Lithium Project (Altura), Pilbara, Western Australia",,,,,,project
+The study,Company,Altura Mining Limited (100%),,,,,,company
+The study,Study,"Definitive Feasibility Study, announced on 26 September 2016",,,,,,study
+The study,Source,https://announcements.asx.com.au/asxpdf/20160926/pdf/43bg6jj308nnk5.pdf,,,,,,source
+The study,Effective date,2016-09-26; reserve and resource of 22 September 2016,,,,,,effective_date
+The study,Currency,AUD,,,,,,currency
+The study,Basis,"100% project basis; the real, post-tax case in A$ of the third quarter of 2016, at US$0.75 per A$; 10% discount rate; valuation date September 2016. The headline A$411M is before tax. Pages are those of the PDF.",,,,,,basis
+Resource,"Measured, tonnes",,Mt,11,“Measured 0.4% - - - -”,,No Measured resource is reported,resource.measured_mt
+Resource,"Indicated, tonnes",30.56,Mt,11,"“Indicated 0.4% 30.56 1.04 2.00 318,000”",,,resource.indicated_mt
+Resource,"Indicated, grade",1.04,% Li2O,11,"“Indicated 0.4% 30.56 1.04 2.00 318,000”",,,resource.indicated_pct
+Resource,"Inferred, tonnes",8.6,Mt,11,"“Inferred 0.4% 8.60 0.95 2.05 82,000”",,,resource.inferred_mt
+Resource,"Inferred, grade",0.95,% Li2O,11,"“Inferred 0.4% 8.60 0.95 2.05 82,000”",,,resource.inferred_pct
+Resource,"Total, tonnes",39.16,Mt,11,"“Total 0.4% 39.16 1.02 2.01 400,000”",,,resource.total_mt
+Resource,Cut-off grade,0.4,% Li2O,11,"“Indicated 0.4% 30.56 1.04 2.00 318,000”",,,resource.cutoff_pct
+Reserve,"Proven, tonnes",,Mt,10,“Proven 0.4% - - - -”,,No Proved reserve is reported,reserve.proven_mt
+Reserve,"Probable, tonnes",20.3,Mt,10,"“Probable 0.4% 20.3 1.06 1.96 215,000”",,,reserve.probable_mt
+Reserve,"Probable, grade",1.06,% Li2O,10,"“Probable 0.4% 20.3 1.06 1.96 215,000”",,,reserve.probable_pct
+Reserve,Contained Li2O,215000,t Li2O,10,"“Probable 0.4% 20.3 1.06 1.96 215,000”",,,reserve.contained_li2o_t
+Mine plan,Ore processed,20.33,Mt,2,“Total Ore Mined Mt 20.33”,,,plan.ore_processed_mt
+Mine plan,Schedule grade,1.09,% Li2O,11,“The mine schedule delivered an average grade of 1.09% Li2O over the Life of Mine (LOM). A total of 0.98Mt of”,,,plan.schedule_grade_pct
+Mine plan,"Concentrate, life of mine",2.89,Mt at 6% Li2O,2,“Total Spodumene Concentrate Produced Mt 2.89”,,,plan.concentrate_lom_mt
+Mine plan,Concentrate a year,219000,t/yr,2,"“Annual Spodumene Concentrate Production (6% Li2O) tonnes 219,000”",,,plan.concentrate_tpa
+Mine plan,Strip ratio,2.9,waste:ore (t/t),2,“LOM Strip Ratio waste:ore 2.9:1”,,,plan.strip_ratio
+Mine plan,"Strip ratio, first year",4.1,waste:ore (t/t),11,"“2.9:1, with a peak of 4.1:1 occurring in the first year, primarily driven by requirement for development of”",,,plan.strip_first_year
+Mine plan,Stockpile,"0.98 Mt at 0.61% Li2O set aside in the first four years, milled from Year 5",,11,“low grade material at 0.61% Li2O was stockpiled during the first four years and reclaimed from Year 5 onwards”,,,plan.stockpile
+Mine plan,Inferred share of the mine plan,0,%,5,“comprised entirely of Probable Ore Reserves (see Ore Reserve Estimate section).”,all of the plan is the Probable reserve,,plan.inferred_share_pct
+Mine plan,Mine life,13.2,years,2,“Life of Mine (LOM) years 13.2”,,,plan.mine_life_years
+Mine plan,Mining method,"single open pit, by contractor",,5,"“consist of a single open pit mine, on site processing plant and site facilities. Processed ore will be trucked to”",,,plan.mining_method
+Plant,Throughput,1.54,Mt/yr,2,“Average Annual Ore Feed to Plant (LOM) (2) Mtpa 1.54”,,"The nominal capacity is 1.4 Mt/yr (p2, p18)",plant.throughput_mtpa
+Plant,"Capacity, nominal",1.4,Mt/yr,18,“ De-risk and optimise the design of the processing plant with a nominal capacity of 1.4Mtpa”,,,plant.nominal_capacity_mtpa
+Plant,Recovery,80,%,18,“process (DMS and flotation combined). The final stated 80% recovery represents the 75th percentile of true”,,The 75th percentile of nine diamond core samples,plant.recovery_pct
+Plant,Process route,"crushing, high-pressure grinding rolls, dense media separation and flotation",,18,“The level of testwork was adequate to confirm accurate practical and achievable recoveries for the overall process (DMS and flotation combined).”,,,plant.process_route
+Plant,Testwork,nine core samples through the flowsheet; pilot-plant work on the dense media,,19,"“achieve desired product grade. HLS, and pilot plant testwork has proven that 6% Li₂O product grade can be”",,,plant.testwork
+Plant,Product grade,6,% Li2O,2,"“Annual Spodumene Concentrate Production (6% Li2O) tonnes 219,000”",,,plant.product_grade_pct
+Operating costs,Base date,"third quarter of 2016, A$, +/-10%",,1,"“cost estimates and operating cost estimates are presented in Australian dollars, are on a third quarter 2016”",,,opex.base_date
+Operating costs,Mining per wet tonne,96.92,A$/wmt,24,“Mining 30.68% 96.92”,,,opex.mining_per_wmt
+Operating costs,Processing per wet tonne,128.86,A$/wmt,24,“Processing 40.79% 128.86”,,,opex.processing_per_wmt
+Operating costs,Haulage and port per wet tonne,38.74,A$/wmt,24,“Haulage and Port 12.26% 38.74”,,,opex.haulage_port_per_wmt
+Operating costs,C1 cost per wet tonne,264.52,A$/wmt,24,“TOTAL C1 Cash Costs 264.52”,,,opex.c1_per_wmt
+Operating costs,Other minesite per wet tonne,21.89,A$/wmt,24,“Other Minesite costs 6.93% 21.89”,,,opex.other_minesite_per_wmt
+Operating costs,Marketing per wet tonne,13.59,A$/wmt,24,“Marketing & Selling Expenses 4.30% 13.59”,,,opex.marketing_per_wmt
+Operating costs,Owner’s management per wet tonne,9.15,A$/wmt,24,“Owners Management Cost 2.90% 9.15”,,,opex.owners_management_per_wmt
+Operating costs,Native title payments per wet tonne,6.8,A$/wmt,24,“Native Title 2.15% 6.80”,,,opex.native_title_per_wmt
+Operating costs,Total per wet tonne,315.94,A$/wmt,24,“TOTAL 100.00% 315.94”,,,opex.total_per_wmt
+Sales,Price basis,free on board at Port Hedland; the study’s price is its FOB equivalent,,2,“4. Price based on FOB forecast equivalent - refer to Market and Pricing section”,,,sales.basis
+Sales,Average price,538.8,US$/wmt at 6% Li2O,2,“Spodumene Concentrate Average Market Price (4) US$/wmt 538.80”,,,sales.average_price
+Sales,Price source,"Deutsche Bank Markets Research, Lithium Report, 9 May 2016",,25,“6% Li2O concentrate based on the recent Deutsche Bank Markets Research Lithium Report – 9 May 2016.”,,,sales.price_source
+Sales,Haulage distance,254,"km, round trip",21,“at the multiuser port facility in Port Hedland – a round trip of 254kms.”,,,sales.haulage_km
+Sales,Price by year: 2018,567,"US$/t at 6% Li2O, real",25,“Table 11 – Deutsche Bank Lithium Products 2016 – 2025 Price Forecast”,,Read from the image of Table 11; the study expects a steady US$550 or so after that,sales.price_by_year.2018
+Sales,Price by year: 2019,549,"US$/t at 6% Li2O, real",25,“Table 11 – Deutsche Bank Lithium Products 2016 – 2025 Price Forecast”,,Read from the image of Table 11; the study expects a steady US$550 or so after that,sales.price_by_year.2019
+Sales,Price by year: 2020,531,"US$/t at 6% Li2O, real",25,“Table 11 – Deutsche Bank Lithium Products 2016 – 2025 Price Forecast”,,Read from the image of Table 11; the study expects a steady US$550 or so after that,sales.price_by_year.2020
+Sales,Price by year: 2021,512,"US$/t at 6% Li2O, real",25,“Table 11 – Deutsche Bank Lithium Products 2016 – 2025 Price Forecast”,,Read from the image of Table 11; the study expects a steady US$550 or so after that,sales.price_by_year.2021
+Sales,Price by year: 2022,492,"US$/t at 6% Li2O, real",25,“Table 11 – Deutsche Bank Lithium Products 2016 – 2025 Price Forecast”,,Read from the image of Table 11; the study expects a steady US$550 or so after that,sales.price_by_year.2022
+Sales,Price by year: 2023,499,"US$/t at 6% Li2O, real",25,“Table 11 – Deutsche Bank Lithium Products 2016 – 2025 Price Forecast”,,Read from the image of Table 11; the study expects a steady US$550 or so after that,sales.price_by_year.2023
+Sales,Price by year: 2024,563,"US$/t at 6% Li2O, real",25,“Table 11 – Deutsche Bank Lithium Products 2016 – 2025 Price Forecast”,,Read from the image of Table 11; the study expects a steady US$550 or so after that,sales.price_by_year.2024
+Sales,Price by year: 2025,550,"US$/t at 6% Li2O, real",25,“Table 11 – Deutsche Bank Lithium Products 2016 – 2025 Price Forecast”,,Read from the image of Table 11; the study expects a steady US$550 or so after that,sales.price_by_year.2025
+Fiscal,Royalties and native title payments,5.62,% of revenue,2,"“Project EBITDA (3) A$M 1,064”","(revenue 2,074 less cash costs of 309.14 x 2.89 less EBITDA 1,064) / 2,074, leaving native title out of the cash costs",,fiscal.royalties_and_native_title_pct
+Fiscal,Income tax rate,,%,8,“Net Present Value (NPV) A$M 411 280 500 344”,,The study gives post-tax values but prints no tax rate or basis,fiscal.income_tax_pct
+Capital,Capital with sustaining capex,139.7,A$M,23,“TOTAL $139.70”,,,capital.capital_with_sustaining_maud
+Capital,Sustaining capex,7.64,A$M,23,“Sustaining Capital (escalated) $7.64”,,,capital.sustaining_maud
+Capital,Initial capex,132.06,A$M,23,“TOTAL $139.70”,139.70 less 7.64,,capital.initial_capex_maud
+Capital,Process plant,89.1,A$M,23,“Process Plant Supply and Install $89.10”,,,capital.process_plant_maud
+Capital,Mine development,11.89,A$M,23,“Mine Development $11.89”,,,capital.mine_development_maud
+Capital,Non-process infrastructure,8.74,A$M,23,“Non Process Infrastructure $8.74”,,,capital.non_process_infrastructure_maud
+Capital,Road,7.94,A$M,23,“Road Upgrade* $7.94”,,,capital.road_maud
+Capital,Camp,3.78,A$M,23,“Camp $3.78”,,,capital.camp_maud
+Capital,Owner’s costs,10,A$M,23,“Owners Cost $10.00”,,,capital.owners_cost_maud
+Capital,Contingency,,A$M,23,“million of sustaining capital. These capital cost estimates exclude any contingencies on all items. The”,,Left out; the study’s reviewer thought 9.5% reasonable,capital.contingency_maud
+Capital,Accuracy,±10%,,23,“The estimate presents costs based on project scope to an accuracy of ± 10%.”,,,capital.accuracy
+Capital,Closure,,A$M,22,“ Mine closure planning.”,,Closure is planned for but no cost is given,capital.closure_maud
+Schedule,Construction period,9,months,2,“port and Asian markets. Production is planned for fourth quarter 2017 after a nine month construction period”,stated in words,,schedule.construction_months
+Schedule,Production start,fourth quarter of 2017,,2,“port and Asian markets. Production is planned for fourth quarter 2017 after a nine month construction period”,,,schedule.production_start
+Schedule,Mining leases,granted,,2,“Altura has previously confirmed that its Mining Leases (M45/1230 and M45/1231) have been granted by the”,,,schedule.mining_leases
+Schedule,Mining proposal,lodged in September 2016,,22,“Altura Mining submitted its Mining Proposal for the Pilgangoora Project to the WA Department of Mines and”,,,schedule.mining_proposal
+Schedule,Water licence,lodged; due in November 2016,,22,“A 5C water extraction licence was submitted to the Department of Water in August 2016 with an expected”,,,schedule.water_licence
+Economics,"NPV at 10%, post-tax, real",280,A$M,8,“Net Present Value (NPV) A$M 411 280 500 344”,,,economics.npv10_post_tax_real_maud
+Economics,"IRR, post-tax, real",46.7,%,8,“Internal Rate of Return (IRR) % 58.1 46.7 62.1 50.3”,,,economics.irr_post_tax_real_pct
+Economics,"NPV at 10%, pre-tax, real",411,A$M,8,“Net Present Value (NPV) A$M 411 280 500 344”,,,economics.npv10_pre_tax_real_maud
+Economics,"IRR, pre-tax, real",58.1,%,8,“Internal Rate of Return (IRR) % 58.1 46.7 62.1 50.3”,,,economics.irr_pre_tax_real_pct
+Economics,"NPV at 10%, post-tax, nominal",344,A$M,8,“Net Present Value (NPV) A$M 411 280 500 344”,,,economics.npv10_post_tax_nominal_maud
+Economics,Discount rate,10,%,2,“Discount Rate % 10”,,,economics.discount_rate_pct
+Economics,Exchange rate,0.75,US$ per A$,2,“Exchange Rate AUD:USD 0.7500”,,,economics.fx
+Economics,Revenue,2074,A$M,2,"“Total Revenue A$M 2,074”",,,economics.revenue_maud
+Economics,EBITDA,1064,A$M,2,"“Project EBITDA (3) A$M 1,064”",,,economics.ebitda_maud
+Economics,"Payback, post-tax",2.1,years,8,“Project payback period years 1.8 2.1 1.8 2.1”,,,economics.payback_post_tax_years
+Year by year,Table,"Figure 2, mill feed per period by source; the study prints no yearly table",,,,,,cashflow.table
+Year by year,Pages,5,,,,,,cashflow.pages
+Year by year,"Check: concentrate, from the grades measured",2.887,Mt,,,,,cashflow.check.concentrate_from_measured_grades_mt
+Year by year,"Check: concentrate, published",2.89,Mt,,,,,cashflow.check.concentrate_published_mt
+
+Year by year,"Bars by month, then by quarter, then by year, at the nominal 1.4 Mt a year"
+Item,Unit,Page,month 1,month 2,month 3,month 4,month 5,month 6,month 7,month 8,month 9,month 10,month 11,month 12,month 13,month 14,month 15,month 16,month 17,month 18,month 19,month 20,month 21,month 22,month 23,quarter 1,quarter 2,quarter 3,quarter 4,quarter 5,quarter 6,quarter 7,quarter 8,quarter 9,quarter 10,quarter 11,quarter 12,year 1 of the last ten,year 2 of the last ten,year 3 of the last ten,year 4 of the last ten,year 5 of the last ten,year 6 of the last ten,year 7 of the last ten,year 8 of the last ten,year 9 of the last ten,year 10 of the last ten,Life of mine,The study’s words,Note,Key
+Mill feed,Mt,5,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.117,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,0.847,20.33,“Figure 2 – Altura Pilgangoora Lithium Project Mill Feed per Period by Source”,Tonnes from the 1.4 Mt a year the bars show; the last bar is what is left of 20.33 Mt,cashflow.rows.mill_feed_mt
+Feed grade,% Li2O,5,1.1,1.15,1.16,1.19,1.13,1.09,1.15,1.07,1.08,1.18,1.09,1.02,1.16,1.08,1.14,1.14,1.09,1.05,1.15,0.99,1.15,1.09,1.12,1.09,1.12,1.11,1.15,1.11,1.17,1.15,1.12,1.2,1.16,1.08,1.09,1.05,1.05,1.02,1.01,1.02,1.05,1.04,1,1.01,1.15,1.065,“Figure 2 – Altura Pilgangoora Lithium Project Mill Feed per Period by Source”,Measured from the printed chart,cashflow.rows.feed_grade_pct
+
+Flags,"Where the report does not agree with itself, and what it leaves out."
+No.,Flag
+1,The average grade is 1.06% Li2O for the reserve (p10) and 1.09% for the mining schedule (p11). The concentrate total (2.89 Mt at 6% and 80% recovery) needs 1.07%.
+2,The resource is “39.4 million tonnes” on p1 and 39.16 Mt in the resource table (p11).
+3,"The cash cost is A$315.90 a tonne in Table 1 (p2) and A$315.94 in Table 10 (p24). Table 1 says it leaves out royalties, but Table 10 includes native title (A$6.80)."
+4,Page 18 writes the sustained capacity as “1.45Mtph” where p2 has 1.45Mtpa.
+5,"The plant’s nominal capacity is 1.4 Mt a year, but the economics run at 1.54 Mt a year, its stated peak (p2)."
+6,The capital has no contingency (p23).
+7,Sustaining capital is labelled “escalated” in a table otherwise in real terms (p23).
+8,"The study prints no tax rate, closure cost, working-capital days or yearly cash flow, and does not say what fuels the power plant."

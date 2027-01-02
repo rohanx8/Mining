@@ -132,4 +132,4 @@ Haulage leg,Mode,"Distance, km","Rate, A$/t-km"
 Notes,"How its figures were read, and what it leaves out. The page does not use them."
 Note about,Note
 Year-by-year plan,"From Table 7 (p24): ore crushed and grade by financial year, FY22 to FY29; recovery 71.7% in every year. Mining moves between the pits and underground with stockpiles in between (Table 6, p23), so the life-of-mine strip and underground share apply."
-Research extract,"data/studies/S06b.json, with the words each figure was taken from."
+Research extract,"data/studies/S06b.csv, with the page each figure was taken from."

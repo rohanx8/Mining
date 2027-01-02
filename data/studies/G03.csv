@@ -1,0 +1,207 @@
+﻿"Research notes G03: Diamba Sud Gold Project, Kédougou Region, Senegal"
+"What the study says, figure by figure, with the page of its PDF. Value: as the study gives it, in its own money; blank where it gives none. The study’s words: what it prints there. Worked out from: how a figure it does not print was reached. Key: the figure’s name in this file. The Mine Valuation Tool does not read these notes: studies/ex-diamba.csv is the study file made from them."
+
+Section,Item,Value,Unit,Page,The study’s words,Worked out from,Note,Key
+The study,Notes number,G03,,,,,,id
+The study,Project,"Diamba Sud Gold Project, Kédougou Region, Senegal",,,,,,project
+The study,Company,"Fortuna Mining Corp. (operated by Boya S.A., 100% indirect subsidiary)",,,,,,company
+The study,Study,NI 43-101 Technical Report - Feasibility Study (FS),,,,,,study
+The study,Effective date,2026-06-30 (economic analysis 2026-06-29; resources/reserves 2026-04-10),,,,,,effective_date
+The study,Currency,USD,,,,,,currency
+The study,Basis,"100% project basis (State 10% free carry not deducted from headline NPV); real, constant 2026 US$, no inflation or escalation; 5% discount rate; valuation date = start of construction; flat $3,500/oz gold",,,,,,basis
+Resource,Category basis,Indicated and Inferred only (no Measured),,29,“Mineral Resources are categorized as Indicated or Inferred.”,,,resource.category_basis
+Resource,"Measured, tonnes",,Mt,29,“Mineral Resources are categorized as Indicated or Inferred.”,,No Measured category is reported,resource.measured_mt
+Resource,"Measured, grade",,g/t Au,29,“Mineral Resources are categorized as Indicated or Inferred.”,,No Measured category is reported,resource.measured_gpt
+Resource,"Indicated, tonnes",3.364,Mt,164,"“Total 3,364 1.12 121”",,,resource.indicated_mt
+Resource,"Indicated, grade",1.12,g/t Au,164,"“Total 3,364 1.12 121”",,,resource.indicated_gpt
+Resource,"Indicated, contained metal",121,koz Au,164,"“Total 3,364 1.12 121”",,,resource.indicated_koz
+Resource,"Inferred, tonnes",1.632,Mt,164,"“Total 1,632 1.30 68”",,,resource.inferred_mt
+Resource,"Inferred, grade",1.3,g/t Au,164,"“Total 1,632 1.30 68”",,Summary Table 1.1 (p.29) shows 1.31 g/t for the same total,resource.inferred_gpt
+Resource,"Inferred, contained metal",68,koz Au,164,"“Total 1,632 1.30 68”",,,resource.inferred_koz
+Resource,Resource includes the Reserve,exclusive,,163,“Mineral Resources exclusive of Mineral Reserves are summarized in Table 14.7.”,,,resource.inclusive_of_reserves
+Resource,Gold price for the Resource,3300,US$/oz,163,"“Mineral Resources are reported within an optimized pit shell using a gold price of $3,300/oz.”",,,resource.resource_gold_price
+Resource,Resource effective date,2026-04-10,,163,"“Mineral Resources are reported insitu and have an effective date as at April 10, 2026.”",,,resource.resource_effective_date
+Resource,"Proven, tonnes",,Mt,166,"“The Mineral Reserves are all classified as Probable Mineral Reserves, there are no Proven Mineral Reserves.”",,No Proven Mineral Reserves,resource.proven_mt
+Resource,"Proven, grade",,g/t Au,166,“there are no Proven Mineral Reserves.”,,No Proven Mineral Reserves,resource.proven_gpt
+Resource,"Proven, contained metal",,Moz Au,166,“there are no Proven Mineral Reserves.”,,No Proven Mineral Reserves,resource.proven_moz
+Resource,"Probable, tonnes",20.5,Mt,167,"“Total 20,500 1.75 1,151”",,,resource.probable_mt
+Resource,"Probable, grade",1.75,g/t Au,167,"“Total 20,500 1.75 1,151”",,,resource.probable_gpt
+Resource,"Probable, contained metal",1.151,Moz Au,167,"“Total 20,500 1.75 1,151”",,,resource.probable_moz
+Resource,"Reserve, oxide and transitional ore","4.179 Mt @ 1.81 g/t, 243 koz",Mt; g/t; koz,167,"“Oxide / Transitional 4,179 1.81 243”",,,resource.reserve_oxide_transitional
+Resource,"Reserve, fresh ore","16.321 Mt @ 1.73 g/t, 909 koz",Mt; g/t; koz,167,"“Fresh 16,321 1.73 909”",,,resource.reserve_fresh
+Resource,Gold price for the Reserve,2900,US$/oz,168,"“Gold Price $/ oz 2,900”",,,resource.reserve_gold_price
+Resource,Reserve point of reference,"delivered to process plant, 100% basis",,166,"“Mineral Reserves are reported at the point of delivery to the process plant using the 2014 CIM Definition Standards, on a 100% basis.”",,,resource.reserve_point_of_reference
+Mine plan,Ore processed,20.5,Mt,260,“LOM mill feed will total 20.5 Mt ore at an average gold grade of 1.75 g/t Au.”,,,plan.ore_processed_mt
+Mine plan,Grade processed,1.75,g/t Au,260,“LOM mill feed will total 20.5 Mt ore at an average gold grade of 1.75 g/t Au.”,,,plan.grade_processed_gpt
+Mine plan,Contained gold,1151,koz Au,179,"“Total 61.4 150.1 53.0 129.6 6.3 8.4 20.5 1.75 1,151 91.5 1,053”",,,plan.contained_koz
+Mine plan,Recovered gold,1053,koz Au,179,"“Total 61.4 150.1 53.0 129.6 6.3 8.4 20.5 1.75 1,151 91.5 1,053”",,,plan.recovered_koz
+Mine plan,Inferred share of the mine plan,0,%,31,“Inferred Mineral Resources contained within the open pits have been treated as waste.”,,,plan.inferred_share_pct
+Mine plan,Strip ratio,6.3,waste:ore (t/t),32,“The ratio of waste to ore over the LOM is 6.3 to 1.”,,,plan.strip_ratio
+Mine plan,Total material moved,150.1,Mt,179,"“Total 61.4 150.1 53.0 129.6 6.3 8.4 20.5 1.75 1,151 91.5 1,053”",,,plan.total_material_moved_mt
+Mine plan,Waste,129.6,Mt,179,"“Total 61.4 150.1 53.0 129.6 6.3 8.4 20.5 1.75 1,151 91.5 1,053”",,,plan.waste_mt
+Mine plan,Dilution,0,% (no explicit factor; dilution embedded in SMU regularization),168,“Mining Dilution % 0*”,,"p.169: '* The Mineral Reserves are reported inclusive of mining dilution and mining recovery represented by regularizing the block models to an appropriate SMU size.' SMU 5x5x5 m (10x10x5 m Moungoundi), p.174",plan.dilution_pct
+Mine plan,Mining recovery,100,% (embedded in SMU),168,“Mining Recovery % 100*”,,,plan.mining_recovery_pct
+Mine plan,Mining method,"open pit only, contractor mining, 7 deposits (Area A-D combined pit, Karakara, Kassassoko, Moungoundi, Southern Arc, Western Splay)",,31,"“Mining is proposed by conventional open pit mining methods and equipment, using the services of a mining contractor.”",,,plan.mining_method
+Mine plan,Underground share,0,% of ore,170,“Mineral Reserves assume open pit mining methods for all deposits.”,,,plan.underground_share_pct
+Mine plan,Pre-production ore,314840,t,251,"“**Mining $/t milled includes pre-production ore tonnes mined (314,840 tonnes)”",,,plan.pre_production_ore_t
+Mine plan,Peak mining rate,"8.5-9 Mbcm/yr (inconsistent: 9 on p.32, 8.5 on p.171)",Mbcm/yr,32,“The annual rate of mining movement will peak at 9 million bank cubic meters.”,,,plan.peak_mining_rate
+Mine plan,Mining schedule note,"Year 0 = 120 mine days (pre-strip, 4.0 Mt moved, 0.3 Mt ore); see cashflow.production_year_tables",,188,“Mine days 120 365 365”,,,plan.mining_schedule_note
+Plant,"Throughput, nameplate",2,Mtpa (fresh); 2.5 Mtpa on a blend with >=37% oxide,33,“The treatment plant is designed to process 2.0 Mt/a of fresh ore or 2.5 Mt/a based on a blend of at least 63% fresh and 37% oxide ore.”,,,plant.throughput_nameplate_mtpa
+Plant,"Throughput, blended ore",2.5,Mtpa,33,“2.5 Mt/a based on a blend of at least 63% fresh and 37% oxide ore.”,,,plant.throughput_blend_mtpa
+Plant,"Throughput, average",2.25,Mtpa,274,“rate from 2.0–2.5 Mt/a (averaging 2.25 Mt/a) depending on the proportion of oxide ore”,,,plant.throughput_average_mtpa
+Plant,Process route,"CIL with gravity recovery (single-stage SAG + pebble crusher, gravity/intensive leach, CIL, split AARL elution, EW, smelt to doré)",,32,"“The flowsheet comprises a conventional crushing, milling, gravity recovery, a CIL, carbon elution and gold recovery circuit.”",,,plant.process_route
+Plant,Comminution,SS-SAC (single-stage SAG with pebble crushing); ball mill provision for future SABC,,191,“a single-stage crush and SAG milling circuit with pebble crushing (SS-SAC) was adopted”,,,plant.comminution
+Plant,"Recovery, life of mine",91.5,%,141,“All Deposits 91.5”,,"Economic model uses 91% (Table 22.1, p.258: 'Mill Recovery % 91')",plant.recovery_lom_pct
+Plant,Recovery by deposit,Area A 92.9; Area D 88.8; Karakara 94.7; Kassassoko 89.1; Moungoundi 84.6; Southern Arc 93.9; Western Splay 84.5,%,141,“Table 13.25 Average Metallurgical Gold Recovery Forecast By Deposit”,,,plant.recovery_by_deposit_pct
+Plant,Ramp-up,throughput ramps up over 4 months at commissioning; first calendar year 2028 (from June first gold) mills 1.118 Mt; production Year 1 mills 2.166 Mt (65% oxide),,187,“The processing throughput will ramp up over four months at commissioning.”,,,plant.ramp_up
+Plant,Availability,crushing 75%; grinding/leach/gold recovery 91.3%,%,33,"“Plant availability of 91.3% for grinding, gravity concentration, leach plant and gold recovery operations.”",,,plant.availability
+Plant,"Grind size, P80",106,µm,193,“It will achieve a design grind product size of 80% passing (P80) 106 µm”,,,plant.grind_p80_um
+Plant,Power cost,0.133,US$/kWh (hybrid HFO + solar PV/BESS),253,“The cost of power ($0.133/kWh) was taken from the Diamba Sud Power optimization study”,,,plant.power_cost
+Plant,Power demand,11,MW average,275,“Power demand on the operations will average of 11.0 MW”,,,plant.power_demand_mw
+Operating costs,Open-pit mining per tonne moved,4.79,US$/t material mined (operating; excludes capitalized mobilization/pre-strip),255,“resulting in an overall mining operating cost estimate of $4.79/t mined.”,,Incl. capitalized items: $733.4M / 150.1 Mt = $4.89/t (Table 21.10). Table 22.2 shows 4.78; Table 1.7 shows 4.8,opex.op_mining_per_t_moved
+Operating costs,Open-pit mining per tonne of ore,34.12,US$/t milled,251,“Mining** 699 34.12 664”,,,opex.op_mining_per_t_ore
+Operating costs,Underground mining per tonne of ore,,US$/t ore,170,“Mineral Reserves assume open pit mining methods for all deposits.”,,No underground mining,opex.ug_mining_per_t_ore
+Operating costs,Processing per tonne,16.09,US$/t milled (LOM),251,“Processing 330 16.09 313”,,Design-basis unit costs are higher: $16.37/t oxide at 2.5 Mtpa and $19.76/t fresh at 2.0 Mtpa (p.252),opex.processing_per_t
+Operating costs,"Processing per tonne, oxide ore, pit design",16.37,US$/t processed,252,“The calculated operating cost for the processing plant at a design oxide throughput of 2.5 Mt/a was $16.37/t processed excluding G&A costs.”,,,opex.processing_design_oxide_per_t
+Operating costs,"Processing per tonne, fresh ore, pit design",19.76,US$/t processed,252,“The calculated operating cost for the process plant at a design fresh throughput of 2.0 Mt/a was $19.76/t processed excluding G&A costs.”,,,opex.processing_design_fresh_per_t
+Operating costs,G&A per tonne,8.65,US$/t milled,262,“G&A 177 8.65 168”,,,opex.ga_per_t
+Operating costs,G&A a year,20,US$M/yr (full production years),265,“G&A $M (177) - - (12) (20) (20)”,,"Design tables: $18.65M/yr fresh, $19.09M/yr oxide (p.252); LOM average 177/9.1 = 19.5 (derived)",opex.ga_per_year
+Operating costs,"G&A a year, average over the life of mine",19.5,US$M/yr,262,“G&A 177 8.65 168”,$177M / 9.1 processing years,,opex.ga_lom_avg_per_year
+Operating costs,"Mining, life of mine",699,US$M,251,“Mining** 699 34.12 664”,,,opex.mining_lom_musd
+Operating costs,"Processing, life of mine",330,US$M,251,“Processing 330 16.09 313”,,,opex.processing_lom_musd
+Operating costs,"G&A, life of mine",177,US$M,262,“G&A 177 8.65 168”,,,opex.ga_lom_musd
+Operating costs,Other site costs,"refining $3M ($0.15/t, $3/oz); royalties $111M ($5.39/t); social fund $18M ($0.90/t)",US$M LOM,251,“Refining 3 0.15 3”,,,opex.other_site_costs
+Operating costs,"Total operating cost without royalties, life of mine",1207,US$M (mining+processing+G&A; excludes refining),251,"“Total operating costs excluding Royalties and Social Fund 1,207 58.86 1,146”",,"Table 22.5 shows 1,210 for this subtotal because it includes the $3M refining",opex.lom_total_opex_excl_royalties_musd
+Operating costs,"Total operating cost without royalties per tonne, life of mine",58.86,US$/t milled,251,"“Total operating costs excluding Royalties and Social Fund 1,207 58.86 1,146”",,Text on p.36 and p.277 says $59.4/t,opex.lom_total_opex_excl_royalties_per_t
+Operating costs,"Total operating cost with royalties, life of mine",1339,US$M,251,"“Total Operating costs including Royalties and Social Fund 1,339 65.30 1,272”",,,opex.lom_total_opex_incl_royalties_musd
+Operating costs,"Total operating cost with royalties per tonne, life of mine",65.3,US$/t milled,261,“LOM total operating costs average $65.30/t milled.”,,,opex.lom_total_opex_incl_royalties_per_t
+Sales,Payability,100,%,265,"“Gold sales koz 1,053”","Not stated explicitly; model sells all recovered gold: gold sales 1,053 koz = gold recovered 1,053 koz, revenue $3,684M = 1,053 koz x $3,500/oz",,sales.payability_pct
+Sales,Refining cost per ounce,3,US$/payable oz (LOM $3M; ~$2.85/oz exact),251,“Refining 3 0.15 3”,,,sales.refining_cost_per_oz
+Sales,"Refining and selling per ounce, in the cut-off",5.5,US$/oz (used for cut-off grade and pit optimization only),175,“Refining and selling costs $/oz 5.50”,,,sales.refining_and_selling_cutoff_per_oz
+Sales,Transport cost per ounce,,US$/oz,254,“Bullion transport costs including security staff for the transport of bullion.”,,Not separately stated for the economic model; $5.50/oz 'sales and transportation' used only for cut-off (p.30); processing cost excludes bullion transport and insurance (p.254),sales.transport_cost_per_oz
+Sales,Silver credits,,,221,"“The Project will produce gold doré, which is readily marketable”",,No silver or other by-product credits; gold doré only,sales.silver_credits
+Sales,Product and contracts,"gold doré sold ex-works or delivered to refineries in Europe/Africa; no sales, refining or hedging contracts executed",,221,"“No sales or material contracts have been executed in relation to the development, construction, or operation of the Project”",,,sales.product_and_contracts
+Fiscal,State royalty,3,% of carreau-mine value (sale price less transport/refining to delivery point),54,“the State of Senegal is entitled to a 3% royalty on the “carreau-mine value” of gold produced.”,,"p.22: 'on the gross revenue from gold production, with deductions allowed for transportation and refining costs'; modeled $111M = 3.0% of revenue",fiscal.royalty_state
+Fiscal,Social fund royalty,0.5,% of annual turnover excl. taxes (modeled as gross revenue royalty),55,“holders of exploitation permits are required to contribute 0.5% of their annual turnover (excluding taxes) to a local development fund”,,"Base described inconsistently: 'gross revenue royalty' (p.262), 'after-tax sales revenue' (p.243), after transport/refining deductions (p.22); 2016 Mining Code provision; modeled $18M",fiscal.royalty_social_fund
+Fiscal,Royalty in the cut-off grade,3.5,"% (combined, cut-off/pit optimization)",168,“Royalty and community tax % 3.5”,,,fiscal.royalty_for_cutoff_pct
+Fiscal,Income tax rate,30,%,263,“A federal tax rate of 30% is applicable on income after deductions for gold mining projects in Senegal.”,,,fiscal.income_tax_pct
+Fiscal,Investment tax credit,40% of upfront capital; usable for 5 years after start of operations; capped at 50% of taxable income per year,,263,“An Investment Tax Credit amounting to 40% of upfront capital has also been assumed”,,,fiscal.investment_tax_credit
+Fiscal,Depreciation and losses,unit-of-production depreciation; sunk costs and operating losses carried forward,,263,“development and facilities are depreciated using a unit of production method.”,,,fiscal.depreciation_and_losses
+Fiscal,State free carried interest,10,%,263,"“The State of Senegal is entitled to a 10% free carried ownership interest in the operating entity, and Fortuna will indirectly hold the remaining 90% interest.”",,,fiscal.state_free_carried_interest_pct
+Fiscal,State additional participation,option to acquire up to a further 25% contributory interest at fair price (independent valuation); not modeled,%,263,“the State has the right to acquire up to an additional 25% contributory interest in the operating entity at a “fair price””,,,fiscal.state_additional_participation
+Fiscal,How the State’s interest is modelled,"shareholder loans repaid first, then 10% of dividends to State; headline NPV/IRR on 100% basis",,264,“with 10% of the dividends going to the State of Senegal and 90% to Fortuna.”,,,fiscal.state_interest_modelling
+Fiscal,Withholding taxes,16% on interest; 10% on dividends,%,263,“The government of Senegal assesses withholding taxes of 16% on interest income and 10% on dividends.”,,,fiscal.withholding_taxes
+Fiscal,Customs duties and levies,"customs duties 10% + other levies 5% on imports; capex includes $7.0M withholding taxes, duties, levies",%,262,“The Government of Senegal assesses customs duties (10%) and other levies (totaling 5%) on imported goods.”,,,fiscal.customs_duties_levies
+Fiscal,VAT,"18%; modeled on 2% of sustaining capital/costs and 1% of G&A, refunded after 2 months",%,263,“Senegal has a VAT rate currently set at 18%.”,,,fiscal.vat
+Fiscal,Exemptions and holidays,customs duty exemption 7 years; 2-year VAT suspension; no corporate income tax holiday stated,,262,"“Under Boya’s current Mining Convention, the Project is exempt from customs duties for seven years and benefits from a two-year suspension of VAT.”",,,fiscal.exemptions_holidays
+Fiscal,Income tax holiday,,,263,“An Investment Tax Credit amounting to 40% of upfront capital has also been assumed”,,"No income tax holiday stated; incentives modeled are the 40% investment tax credit, customs exemption and VAT suspension",fiscal.income_tax_holiday
+Fiscal,Stability terms,"Mining Convention of 8 Apr 2015 under 2003 Mining Code gives stable legal/fiscal framework, but State may revisit fiscal terms during exploitation permit approval",,262,“Based on the tax stability provisions in Boya’s current Mining Convention signed with the State in 2015”,,,fiscal.stability_terms
+Fiscal,Surface fee,8000,XOF per km2 per year (exploration permit),55,"“Boya is currently paying a surface fee of 8,000 West African CFA francs per km2 per year”",,,fiscal.surface_fee
+Fiscal,State’s total take,969,US$M undiscounted,264,“The State of Senegal is estimated to receive an undiscounted $969 million”,,,fiscal.state_total_take_musd
+Capital,Initial capex,397.5,US$M (incl. contingency),246,“The total initial capital cost for the Diamba Sud Project was estimated at $397.5 million”,,,capital.initial_capex_musd
+Capital,Contingency,33.7,US$M (8%),246,“Contingency (8%) 33.7”,,,capital.contingency_musd
+Capital,Initial capex without contingency,363.8,US$M,246,“Contingency (8%) 33.7”,397.5 - 33.7,,capital.initial_capex_excl_contingency_musd
+Capital,Construction costs,284.6,US$M,246,“Construction costs 284.6”,,,capital.construction_costs_musd
+Capital,Pre-production costs without mining,37.7,US$M,246,“Pre-production costs (excluding mining) 37.7”,,,capital.pre_production_costs_excl_mining_musd
+Capital,"Mining, pre-strip",34.4,US$M,246,“Mining pre-stripping 34.4”,,,capital.mining_prestrip_musd
+Capital,"Withholding tax, duties and levies in capex",7,US$M,246,"“Withholding taxes, duties, levies 7.0”",,,capital.withholding_duties_levies_in_capex_musd
+Capital,Process plant,181.7,US$M (incl. $17.7M contingency),248,“Sub Total 139.4 9.1 15.4 17.7 181.7”,,,capital.process_plant_musd
+Capital,Owner’s capital,215.8,US$M (net of $20.1M sunk capital),249,“Sub-Total Owners Costs 219.9 7% 20.1 215.8”,,,capital.owners_capital_musd
+Capital,Sunk capital excluded,20.1,US$M,249,“Sub-Total Owners Costs 219.9 7% 20.1 215.8”,,,capital.sunk_capital_excluded_musd
+Capital,"Sustaining capex, life of mine",64,US$M,256,“Total ($M) 32.9 2.9 10.2 0.8 11.2 0.8 5.1 - - - 64.0”,,Y1 $32.9M includes PV+BESS $16.4M and aerodrome $5.0M; summary 'sustaining + closure' = $79M (p.259),capital.sustaining_capex_lom_musd
+Capital,Closure,14.5,US$M,261,"“Total mine closure cost is estimated at $14.5 million, including $5.1 million for progressive rehabilitation, $8.7 million for active closure, and $0.7 million for passive closure.”",,,capital.closure_musd
+Capital,Salvage,0,US$M,261,“No allowances for salvage value of process plant equipment or other equipment and facilities are included in the economic evaluation.”,,,capital.salvage
+Capital,Working capital,effectively nil: receivables 100% on shipment in month of production; costs paid when incurred; VAT refunded after 2 months,,261,"“Assumptions on all receivables are 100% of funds received on shipment, with shipment assumed to occur in the month of production. All costs are assumed to be paid in the period incurred.”",,,capital.working_capital
+Capital,Estimate basis,"EPCM; AACE Class 3, +/-15%; base date Q2 2026; excludes escalation, financing/IDC, sunk costs",,246,"“with an expected accuracy range of -15% to +15%, consistent with an AACE Class 3 estimate.”",,,capital.estimate_basis
+Schedule,Construction start,"2026 (valuation date = start of construction; development capex starts in calendar 2026, the study year); final investment decision still pending",,258,“discounted back to the date of valuation (start of construction)”,,p.43: 'while the Project awaits a final investment decision'; camp construction already commenced (p.248),schedule.construction_start
+Schedule,Construction period,2,years (approx.),265,“Development capital $M (398) (95) (189) (113)”,"Development capex 2026 $95M, 2027 $189M, 2028 $113M; first gold June 2028 -> ~2 years. No construction period stated explicitly",,schedule.construction_period_years
+Schedule,Pre-production mining start,Q4 2027,,172,"“mining is projected to commence at the Southern Arc, Area A and Area D deposits in the fourth quarter of 2027”",,,schedule.pre_production_mining_start
+Schedule,First gold,June 2028,,264,“reported by calendar year based on first gold pour in June 2028”,,,schedule.first_gold
+Schedule,Mine life,9.4,years (incl. ~4 months pre-production mining),259,“Life of mine years 9.4”,,,schedule.mine_life_years
+Schedule,Processing life,9.1,years,259,“Processing duration years 9.1”,,,schedule.processing_life_years
+Schedule,"Payable gold, life of mine",1053,koz Au,265,"“Gold sales koz 1,053”",,,schedule.lom_payable_koz
+Schedule,"Gold a year, average",116,koz/yr (LOM),259,“Average annual production over LOM koz 116”,,,schedule.avg_annual_koz
+Schedule,"Gold a year, average of the first four years",158,koz/yr (first 4 years),259,“Average annual production over first 4 years koz 158”,,,schedule.avg_annual_koz_first4
+Schedule,Last production year,2037,calendar year,172,“with mining finishing at Moungoundi in 2037.”,,,schedule.last_production_year
+Economics,Gold price,3500,"US$/oz, flat all years",258,"“Gold Price $/oz 3,500”",,,economics.gold_price
+Economics,Price deck type,flat,,265,"“Gold price $/oz 3,500 - - 3,500 3,500”",,,economics.price_deck_type
+Economics,Discount rate,5,%,258,“The Project was valued using a discounted cash flow (DCF) approach with a 5% discount rate”,,,economics.discount_rate_pct
+Economics,Real or nominal,real,constant 2026 US$,260,“The cashflow analysis was prepared on a constant 2026 US dollars basis. No inflation or escalation of revenue or costs were incorporated.”,,,economics.real_or_nominal
+Economics,"NPV, post-tax",1009,"US$M, NPV5%, 100% basis",259,"“NPV5%, after-tax (100% Project basis) $M 1,009”",,,economics.npv_post_tax_musd
+Economics,"IRR, post-tax",60,%,259,“After-tax IRR % 60”,,,economics.irr_post_tax_pct
+Economics,"NPV, pre-tax",1379,"US$M, NPV5%, 100% basis",259,"“NPV5%, pre-tax (100% Project basis) $M 1,379”",,,economics.npv_pre_tax_musd
+Economics,"IRR, pre-tax",70,%,259,“Pre-tax IRR % 70”,,,economics.irr_pre_tax_pct
+Economics,AISC per ounce,1332,US$/payable oz (LOM),262,"“All-in sustaining cost1 1,403 68.42 1,332”",,"Text on p.36 and p.277 says $1,322/oz; Table 22.4 AISC ($1,403M = opex incl. royalties + $64M sustaining) excludes the $14.5M closure despite text saying closure is included; with closure ~$1,346/oz (derived)",economics.aisc_per_oz
+Economics,"AISC per ounce, first four years",1056,US$/oz,259,"“Average AISC over first 4 years $/oz 1,056”",,,economics.aisc_first4_per_oz
+Economics,Cash cost per ounce,1146,US$/payable oz (mining+processing+G&A only),259,"“Average operating cash costs over LOM $/oz 1,146”",,,economics.cash_cost_per_oz
+Economics,"Cash cost per ounce, first four years",856,US$/oz,259,“Average operating cash costs over first 4 years $/oz 856”,,,economics.cash_cost_first4_per_oz
+Economics,Payback,1,years after plant start-up (after-tax),259,“After Tax Payback Period years 1.0”,,,economics.payback_years
+Economics,Exchange rate,0.0018,US$ per XOF (~556 XOF/US$),258,“West African Franc to US dollar x 0.0018”,,,economics.fx
+Economics,Currency,USD,,20,“Costs are in US dollars (US$) unless otherwise indicated.”,,,economics.currency
+Economics,Valuation date,start of construction (2026); NPVs reproduce with the 2026 flow undiscounted,,258,“discounted back to the date of valuation (start of construction)”,,,economics.valuation_date
+Economics,"EBITDA, average a year",258,US$M/yr LOM (398 first 4 years),259,“Average EBITDA over LOM $M 258”,,,economics.ebitda_avg_musd
+Economics,Financing,"100% equity-style; Fortuna funds via intercompany/shareholder loans, no project debt modeled",,260,“Fortuna will provide all development funding via inter-company and shareholder loans”,,,economics.financing
+Economics,"NPV at 5%, post-tax, by gold price: US$2,750/oz",587,US$M,266,"“5% 587 731 870 1,009 1,148 1,287 1,426”",,,economics.npv5_post_tax_by_gold_price_musd.2750
+Economics,"NPV at 5%, post-tax, by gold price: US$3,000/oz",731,US$M,266,"“5% 587 731 870 1,009 1,148 1,287 1,426”",,,economics.npv5_post_tax_by_gold_price_musd.3000
+Economics,"NPV at 5%, post-tax, by gold price: US$3,250/oz",870,US$M,266,"“5% 587 731 870 1,009 1,148 1,287 1,426”",,,economics.npv5_post_tax_by_gold_price_musd.3250
+Economics,"NPV at 5%, post-tax, by gold price: US$3,500/oz",1009,US$M,266,"“5% 587 731 870 1,009 1,148 1,287 1,426”",,,economics.npv5_post_tax_by_gold_price_musd.3500
+Economics,"NPV at 5%, post-tax, by gold price: US$3,750/oz",1148,US$M,266,"“5% 587 731 870 1,009 1,148 1,287 1,426”",,,economics.npv5_post_tax_by_gold_price_musd.3750
+Economics,"NPV at 5%, post-tax, by gold price: US$4,000/oz",1287,US$M,266,"“5% 587 731 870 1,009 1,148 1,287 1,426”",,,economics.npv5_post_tax_by_gold_price_musd.4000
+Economics,"NPV at 5%, post-tax, by gold price: US$4,250/oz",1426,US$M,266,"“5% 587 731 870 1,009 1,148 1,287 1,426”",,,economics.npv5_post_tax_by_gold_price_musd.4250
+Economics,"IRR, post-tax, by gold price: US$2,750/oz",40,%,266,“IRR 40% 47% 54% 60% 66% 72% 78%”,,,economics.irr_post_tax_by_gold_price_pct.2750
+Economics,"IRR, post-tax, by gold price: US$3,000/oz",47,%,266,“IRR 40% 47% 54% 60% 66% 72% 78%”,,,economics.irr_post_tax_by_gold_price_pct.3000
+Economics,"IRR, post-tax, by gold price: US$3,250/oz",54,%,266,“IRR 40% 47% 54% 60% 66% 72% 78%”,,,economics.irr_post_tax_by_gold_price_pct.3250
+Economics,"IRR, post-tax, by gold price: US$3,500/oz",60,%,266,“IRR 40% 47% 54% 60% 66% 72% 78%”,,,economics.irr_post_tax_by_gold_price_pct.3500
+Economics,"IRR, post-tax, by gold price: US$3,750/oz",66,%,266,“IRR 40% 47% 54% 60% 66% 72% 78%”,,,economics.irr_post_tax_by_gold_price_pct.3750
+Economics,"IRR, post-tax, by gold price: US$4,000/oz",72,%,266,“IRR 40% 47% 54% 60% 66% 72% 78%”,,,economics.irr_post_tax_by_gold_price_pct.4000
+Economics,"IRR, post-tax, by gold price: US$4,250/oz",78,%,266,“IRR 40% 47% 54% 60% 66% 72% 78%”,,,economics.irr_post_tax_by_gold_price_pct.4250
+Year by year,Table,"Table 22.5 Cash Flow Forecast (calendar years 2026-2037, US$M)",,265,“Table 22.5 Cash Flow Forecast”,,,cashflow.table
+Year by year,Pages,265,,,,,,cashflow.pages
+Year by year,Supplementary pages: production year schedule,188,,,,,,cashflow.supplementary_pages.production_year_schedule
+Year by year,Supplementary pages: feed composition,193,,,,,,cashflow.supplementary_pages.feed_composition
+Year by year,Supplementary pages: sustaining capex by year,256,,,,,,cashflow.supplementary_pages.sustaining_capex_by_year
+Year by year,Supplementary pages: recovered gold by production year,261,,,,,,cashflow.supplementary_pages.recovered_gold_by_production_year
+Year by year,Check,"NPV5% recomputed from annual flows (2026 undiscounted): pre-tax 1,380, after-tax 1,013; IRR 70.0% / 60.6% - consistent with stated 1,379 / 1,009 / 70% / 60%",,265,"“NPV5% $M 1,009”",recomputed from Table 22.5 rows,,cashflow.check
+
+Sustaining capex by production year,
+Item,Unit,Page,Year 1,Year 2,Year 3,Year 4,Year 5,Year 6,Year 7,Year 8,Year 9,Year 10,The study’s words,Key
+Sustaining capex by production year,"US$M, Years 1-10",256,32.9,2.9,10.2,0.8,11.2,0.8,5.1,0,0,0,“Total ($M) 32.9 2.9 10.2 0.8 11.2 0.8 5.1 - - - 64.0”,capital.sustaining_by_production_year_musd
+
+Year by year,
+Item,Unit,Page,2026,2027,2028,2029,2030,2031,2032,2033,2034,2035,2036,2037,Life of mine,The study’s words,Worked out from,Key
+Ore mined,kt,265,0,0,2358,1842,2713,2032,3162,1368,3040,1562,1512,912,20500,"“Tonnes mined kt 20,500”",,cashflow.rows.ore_mined_kt
+Ore processed,kt,265,0,0,1118,2479,2250,2271,2500,2271,2250,2250,2117,994,20500,"“Tonnes milled kt 20,500”",,cashflow.rows.ore_processed_kt
+Grade,g/t Au,265,,,2.67,2.42,2.6,1.83,1.72,1.12,1.84,1.05,1.14,1.05,1.75,“Gold mill feed grade g/t 1.75”,,cashflow.rows.grade_gpt
+Recovery,%,265,,,92,93,94,94,90,89,93,86,87,87,91,“Gold recovery % 91”,,cashflow.rows.recovery_pct
+Recovered gold,koz,265,0,0,88,179,177,125,125,73,123,66,68,29,1053,"“Gold recovered koz 1,053”",,cashflow.rows.recovered_koz
+Gold sold,koz,265,0,0,88,179,177,125,125,73,123,65,68,30,1053,"“Gold sales koz 1,053”",,cashflow.rows.gold_sold_koz
+Gold price,US$/oz,265,,,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,"“Gold price $/oz 3,500”",,cashflow.rows.gold_price
+Revenue,US$M,265,0,0,308,627,620,438,438,256,431,228,238,104,3684,"“Gold Sales Revenue $M 3,684”",,cashflow.rows.revenue_musd
+Mining,US$M,265,0,0,-54,-85,-90,-86,-92,-81,-94,-51,-47,-19,-699,“Mining $M (699)”,,cashflow.rows.mining_musd
+Processing,US$M,265,0,0,-20,-37,-36,-36,-37,-37,-37,-37,-36,-17,-330,“Processing $M (330)”,,cashflow.rows.processing_musd
+G&A,US$M,265,0,0,-12,-20,-20,-20,-20,-20,-20,-20,-17,-7,-177,“G&A $M (177)”,,cashflow.rows.ga_musd
+Refining,US$M (shown as (0)/(1)),265,0,0,0,-1,-1,0,0,0,0,0,0,0,-3,“Gold refining $M (3)”,,cashflow.rows.refining_musd
+Operating cost without royalties,US$M (incl. refining),265,0,0,-86,-142,-147,-142,-149,-138,-152,-108,-100,-44,-1210,"“$M (1,210) - - and social fund”",,cashflow.rows.opex_excl_royalties_musd
+Royalties,US$M (3% State),265,0,0,-9,-19,-19,-13,-13,-8,-13,-7,-7,-3,-111,“Royalties $M (111)”,,cashflow.rows.royalties_musd
+Social fund,US$M (0.5%),265,0,0,-2,-3,-3,-2,-2,-1,-2,-1,-1,-1,-18,“Social fund $M (18)”,,cashflow.rows.social_fund_musd
+Operating cost with royalties,US$M,265,0,0,-97,-164,-169,-158,-165,-147,-167,-116,-108,-47,-1339,"“$M (1,339) - - and social fund”",,cashflow.rows.opex_incl_royalties_musd
+Development capex,US$M,265,-95,-189,-113,0,0,0,0,0,0,0,0,0,-398,“Development capital $M (398) (95) (189) (113)”,,cashflow.rows.development_capex_musd
+Sustaining capex,US$M,265,0,0,-19,-15,-7,-5,-7,-5,-3,-2,0,0,-64,“Sustaining capital $M (64)”,,cashflow.rows.sustaining_capex_musd
+Closure fund,US$M,265,0,0,-9,0,-1,-1,-1,-1,-1,-1,-1,0,-15,“Closure Fund $M (15)”,,cashflow.rows.closure_fund_musd
+Total capital,US$M,265,-95,-189,-141,-16,-8,-5,-8,-6,-4,-3,-1,0,-476,“Total Capital and Closure Costs $M (476)”,,cashflow.rows.total_capital_musd
+Pre-tax cash flow,US$M,265,-95,-189,70,446,442,274,265,102,260,108,129,56,1870,"“Project net cash flow, pre-tax $M 1,870”",,cashflow.rows.pre_tax_cf_musd
+Tax,"US$M (income and withholding taxes, by difference)",265,0,0,0,-32,-103,-119,-67,-68,-12,-64,-9,-13,-491,"“Project net cash flow, after-tax $M 1,379”","pre-tax minus after-tax net cash flow per year (sums to 487 vs 1,870 - 1,379 = 491 LOM, rounding); no tax row in table",cashflow.rows.tax_musd
+After-tax cash flow,US$M,265,-95,-189,70,414,339,155,198,34,248,44,120,43,1379,"“Project net cash flow, after-tax $M 1,379”",,cashflow.rows.after_tax_cf_musd
+
+Production year tables,
+Item,Unit,Page,Year 0,Year 1,Year 2,Year 3,Year 4,Year 5,Year 6,Year 7,Year 8,Year 9,Year 10,Life of mine,The study’s words,Key
+Total moved,Mt,188,4,18.6,18.2,18.7,19,19,19,15.6,9.2,8.6,0.1,150.1,“Mining total Mt 4.0 18.6 18.2”,cashflow.production_year_tables.total_moved_mt
+Waste,Mt,188,3.6,15.4,16.6,16.3,16,16.6,17.4,12.7,8.1,6.8,0.1,129.6,“Waste to WRSF Mt 3.6 15.4 16.6”,cashflow.production_year_tables.waste_mt
+Strip ratio,w:o,188,11.6,4.9,10.2,6.8,5.3,6.8,10.9,4.3,7.3,3.7,1.1,6.3,“Strip ratio w/o 11.6 4.9 10.2”,cashflow.production_year_tables.strip_ratio
+Ore mined,kt,261,315,3173,1635,2396,3006,2430,1599,2939,1112,1845,49,20500,"“Tonnes mined kt 20,500 315 3,173”",cashflow.production_year_tables.ore_mined_kt
+Ore milled,kt,261,0,2166,2374,2250,2376,2416,2250,2250,2231,2031,155,20500,"“Tonnes milled kt 20,500 - 2,166”",cashflow.production_year_tables.ore_milled_kt
+Oxide ore milled,Mt,193,0,1.41,0.56,0.25,0.53,0.62,0.25,0.25,0.23,0.09,0.09,,“Oxide (Mt) 1.41 0.56 0.25”,cashflow.production_year_tables.oxide_milled_mt
+Fresh ore milled,Mt,193,0,0.76,1.81,2,1.85,1.8,2,2,2,1.94,0.16,,“Fresh (Mt) 0.76 1.81 2.00”,cashflow.production_year_tables.fresh_milled_mt
+Grade,g/t Au,261,,2.85,2.09,2.49,1.84,1.38,1.51,1.51,1.07,1.01,0.86,1.75,“Gold mill feed g/t 1.75 - 2.85”,cashflow.production_year_tables.grade_gpt
+Recovery,%,261,,93,93,94,93,87,93,90,86,87,86,91,“Gold recovery % 91 - 93”,cashflow.production_year_tables.recovery_pct
+Recovered gold,koz,261,0,184,149,169,131,93,101,98,67,57,4,1053,"“Gold koz 1,053 - 184”",cashflow.production_year_tables.recovered_koz

@@ -130,4 +130,4 @@ Receivables,No working-capital days are given.
 Income tax,"Tax 30%, with A$192M of losses to January 2022 (p50). The study deducts its capital at once, under the temporary full expensing of the time (p83-84), so here capital is deducted as fast as profits allow."
 IRR,"The calculator’s IRR is 79% against the study’s 62%, mostly because a yearly model nets the last of the building against the first half-year of output: with a two-year build it is 67%. The study’s EBITDA also starts lower, at A$239M and A$315M in its first two years (measured from Figure 27, p52) against A$255M and A$354M at even costs per tonne."
 Year-by-year plan,"Year-by-year plan, Years 1-8 after ramp-up: payable gold measured from Figure 26 (p52), turned into a grade at 1.0 Mt a year (0.92 Mt in Year 8) and 97% recovery (p18). The bars add up to 1,474 koz. The study’s A$3,554M of revenue at A$2,400/oz is 1,481 koz (p50)."
-Research extract,"data/studies/G11.json, with the words each figure was taken from."
+Research extract,"data/studies/G11.csv, with the page and words each figure was taken from."

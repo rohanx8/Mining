@@ -1,5 +1,5 @@
 """Compile lithium (spodumene) typical values from the study extractions in data/studies.
-Every number below is copied from a study JSON (with its page) or derived from them with the working shown.
+Every number below is copied from a study's notes (with its page) or derived from them with the working shown.
 FX: each study's own assumption (US$ per local unit). It is the working behind the lithium rows of the Typical values sheet of
 reference/reference-data.xlsx: the page reads the workbook, so a change here has to be made there too.
 Run: python3 -I tools/compile_typicals.py"""
@@ -107,7 +107,7 @@ T["realisation_discount_pct"] = summarise("Price received below the SC6 benchmar
 T["corporate_overhead_usd_m"] = summarise("Head-office overhead, per year", "US$M", [
     pt("LTR", 5.557 * 4 * 0.67, 18, "Appendix 5B item 1.2(e) administration and corporate costs A$5.557M in the quarter × 4 × 0.67")],
     "One producer's figure; a junior holding one project spends less, a multi-asset producer more.")
-out = {"about": "Typical values for the lithium deposit screener, compiled from data/studies/*.json by tools/compile_typicals.py. Medians across studies; each point keeps its study and page. Converted to US$ at each study's own FX assumption. Costs from studies dated 2025 or earlier are escalated to November 2026 prices with US CPI-U, the money of the price decks (real 2026 US$).",
+out = {"about": "Typical values for the lithium deposit screener, compiled from data/studies/*.csv by tools/compile_typicals.py. Medians across studies; each point keeps its study and page. Converted to US$ at each study's own FX assumption. Costs from studies dated 2025 or earlier are escalated to November 2026 prices with US CPI-U, the money of the price decks (real 2026 US$).",
        "fx_used": FX, "typicals": T,
        "fiscal_presets": {
           "Australia (WA)": {"royalty": "5% of revenue on spodumene concentrate (Manna-Nova p83)", "income_tax": "30%", "studies": ["S11", "S11n"]},

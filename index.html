@@ -1114,8 +1114,9 @@ function buildReal(b) {
   buildRealMemo.set(b.id, out); return out;
 }
 // The builds fall into two groups: near budget, and a severe overrun (a real ratio above 1.4). Each group's log ratios give a
-// lognormal: its sample spread, at least 0.05, or 0.10 for a group of one (starting assumptions).
-const SEVERE_AT = 1.4; const MIX_S0 = 0.05; const MIX_S1 = 0.10;
+// lognormal: its sample spread, at least 0.05, or 0.10 for a group of one. No setting has a smaller chance of a severe overrun
+// than SEVERE_MIN, about what Low has with every build counted. All three are starting assumptions.
+const SEVERE_AT = 1.4; const MIX_S0 = 0.05; const MIX_S1 = 0.10; const SEVERE_MIN = 0.015;
 function logGroup(xs) {
   const L = xs.map(Math.log); const mu = L.reduce((a, x) => a + x, 0) / L.length;
   const v = L.length > 1 ? L.reduce((a, x) => a + (x - mu) ** 2, 0) / (L.length - 1) : null;
@@ -1799,14 +1800,14 @@ function normInv(p) {
   return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
 }
 // Capex at a setting whose level is a mean ratio R: near budget with chance 1 − p, a severe overrun with chance p, where p makes
-// the draws average R. So Low keeps a chance of a severe overrun too, unless its R is no higher than what the near-budget group
-// averages on its own. A level beyond a group's average moves that group to it.
+// the draws average R. p is never below SEVERE_MIN: where the near-budget group averages about R on its own, its draws come down
+// instead, so they still average R with the severe ones. A level above the severe group's average moves that group up to it.
 function capexMix(mean) {
   const M = buildQ().mix; if (!M) return null;
   const R = 1 + mean; const eB = Math.exp(M.body.mu + M.body.s ** 2 / 2); const eS = Math.exp(M.severe.mu + M.severe.s ** 2 / 2);
   if (!(eS > eB) || !(R > 0)) return null;
-  const p = Math.max(0, Math.min(1, (R - eB) / (eS - eB)));
-  return { p, muB: p === 0 ? M.body.mu + Math.log(R / eB) : M.body.mu, sB: M.body.s, muS: p === 1 ? M.severe.mu + Math.log(R / eS) : M.severe.mu, sS: M.severe.s };
+  const own = (R - eB) / (eS - eB); const min = Math.min(SEVERE_MIN, R / eS / 2); const least = own < min; const p = least ? min : Math.min(1, own);   // R ÷ eS ÷ 2: a level near nothing leaves the near-budget group something to average
+  return { p, least, muB: least ? M.body.mu + Math.log((R - p * eS) / (1 - p) / eB) : M.body.mu, sB: M.body.s, muS: p === 1 ? M.severe.mu + Math.log(R / eS) : M.severe.mu, sS: M.severe.s };
 }
 // One capex draw from the two groups at normal score z: the lowest 1 − p of scores land near budget, the rest in the severe
 // group, each spread over its own lognormal, so a higher score is always a worse outcome and the delay drawn with it keeps pace.
@@ -6458,13 +6459,12 @@ function mcBid(R, an) {
 }
 // Capex in the range: the builds' two groups, and the chance of a severe overrun at this project's setting.
 function capexTipText(plan) {
-  const B = buildQ(); const M = B.mix; const pl = plan && plan.find((x) => x.d.id === 'capex'); const q = pl && pl.keys.find((k) => k.k === 'capex');
+  const M = capexMix(0) ? buildQ().mix : null; const pl = plan && plan.find((x) => x.d.id === 'capex'); const q = pl && pl.keys.find((k) => k.k === 'capex');
   const under = BUILDS.filter((b) => b.ratio != null && buildReal(b).ratio < 1).map((b) => b.mine); const as = under.length ? `, as ${andList(under)} did in real terms` : '';
   if (!M) return `Capex is drawn as a cost ratio that can fall below the estimate but never to nothing, so a build can come in under budget${as}.`;
-  const low = capexMix(B.levels.L.fx.capex);
   const grp = (g) => `${g.n === 1 ? 'one build' : nBuilds(g.n)}, ${g.lo.toFixed(2)}${g.n > 1 ? `–${g.hi.toFixed(2)}` : ''}× the estimate in real terms`;
-  const here = q && q.dist === 'mix' ? ` At this project’s setting a run has a ${pct(q.mix.p, 1)} chance of a severe overrun.` : '';
-  return `Capex is drawn differently, because the builds fall into two groups: near budget (${grp(M.body)}) and severe overruns (${grp(M.severe)}). Each run lands in one group or the other, at the chance of a severe overrun that makes the draws average the setting${low && low.p > 0 ? ', so even Low keeps one' : ' (none at Low, which the near-budget builds average on their own)'}.${here} A build can still come in under budget${as}.`;
+  const here = q && q.dist === 'mix' ? ` At this project’s setting a run has a ${pct(q.mix.p, 1)} chance of a severe overrun${q.mix.least ? ', the least any setting has, and the near-budget draws come down a little so the runs still average the setting' : ''}.` : '';
+  return `Capex is drawn differently, because the builds fall into two groups: near budget (${grp(M.body)}) and severe overruns (${grp(M.severe)}). Each run lands in one group or the other, at the chance of a severe overrun that makes the draws average the setting, and at least ${pct(SEVERE_MIN, 1)} at any setting.${here} A build can still come in under budget${as}.`;
 }
 // What moves with the price in the runs, in words.
 const mcLinks = (pp) => (pp.rho || pp.eps ? [pp.rho ? `Capex and its delay move with the price in the build years, at a correlation of ${pp.rho < 0 ? MINUS : ''}${num1(Math.abs(pp.rho), 2)}.` : '',
@@ -9556,11 +9556,12 @@ function runChecks() {
     const underC = vc.filter((v) => v < 0).length / N;
     add('A risk’s draws average its setting, and at Medium its middle four in five span the gap from Low to High', Math.abs(meanG - 0.05) < 0.001 && Math.abs(w80 - 0.15) < 0.002 && Math.abs(meanF - 0.10) < 0.002 && Math.min(...vf) >= 0,
       `mining cost at Medium: average ${pct(meanG, 2, true)}; 10th to 90th percentile ${pct(sg[Math.floor(0.1 * N)], 1, true)} to ${pct(sg[Math.floor(0.9 * N)], 1, true)}, as wide as Low (no change) to High (+15%). Financing costs at Medium average ${pct(meanF, 1, true)} of capex and never go below zero`);
-    // Capex: drawn from the builds' two groups at the chance of a severe overrun that averages the setting. Low keeps one where its
-    // average is above what the near-budget builds average on their own.
+    // Capex: drawn from the builds' two groups at the chance of a severe overrun that averages the setting, and never below
+    // SEVERE_MIN: not at Low, and not at a setting 3 points under what the near-budget builds average on their own.
     const planL = mcPlan({ stage: 'deposit' }, { ...state.levels.custom, capex: 0 }); const qL = planL.find((p) => p.d === capexDial).keys.find((q) => q.k === 'capex');
     const vL = zs.map((z) => mcValue(qL, z)); const meanL = sum(vL) / N; const capL = capexDial.levels.L.fx.capex; const sevL = vL.filter((v) => v > SEVERE_AT - 1).length / N;
-    const MX = buildQ().mix; const nearB = MX ? Math.exp(MX.body.mu + MX.body.s ** 2 / 2) : null; const pOf = (x) => { const m = capexMix(dialNum(capexDial, 'capex', x)); return m ? m.p : null; }; const pL = pOf(0); const pM = pOf(1); const pH = pOf(2);
+    const MX = capexMix(0) ? buildQ().mix : null; const nearB = MX ? Math.exp(MX.body.mu + MX.body.s ** 2 / 2) : null; const farB = MX ? Math.exp(MX.severe.mu + MX.severe.s ** 2 / 2) : null; const pOf = (x) => { const m = capexMix(dialNum(capexDial, 'capex', x)); return m ? m.p : null; }; const pL = pOf(0); const pM = pOf(1); const pH = pOf(2);
+    const setU = MX ? nearB - 1.03 : 0; const mU = MX ? capexMix(setU) : null; const vU = mU ? zs.map((z) => mixValue(mU, z)) : []; const sevU = vU.filter((v) => v > SEVERE_AT - 1).length / N;
     const grp = (g) => `${g.n} (${g.lo.toFixed(2)}–${g.hi.toFixed(2)}×)`;
     // Each run's raises: the plan's shares now, any more in the year they are needed, at that year's share price.
     { const F1 = { have: 0, debt: 0, planEq: 100, mcap: 100, beta: 1.5, disc: 0.1 }; const yrs = (cf) => ({ years: cf.map((x, i) => ({ year: 2030 + i, attrFcf: x, headOffice: 0, df: 1 - 0.1 * i })) });
@@ -9575,9 +9576,10 @@ function runChecks() {
       add('Each run sells the plan’s shares now and any more in the year it needs them, at that year’s share price: a commodity price 50% down takes 75% off the shares', Math.abs(r1.pk - 150) < 1e-9 && Math.abs(r1.ra - 45) < 1e-9 && Math.abs(r1.sh - 50 / (100 * 0.25 * 0.9)) < 1e-12
         && Math.abs(r2.sh - 50 / (100 * 0.05 * 0.9)) < 1e-12 && Math.abs(r3.pk - 110) < 1e-9 && Math.abs(r3.ra - 10 * 0.8) < 1e-9 && okRun,
         `US$100M in hand, then US$50M more in a year the price is half the deck: ${num1(r1.sh, 2)} new shares for each share today, at a quarter of today’s price less 10%; at a fifth of the deck the shares keep 5% (${num1(r2.sh, 1)}); cash that comes back between is spent first. Three of this example’s runs match their lowest cash`); }
-    add('Capex is drawn from the builds’ two groups, near budget and severe overruns, at the chance of a severe overrun that averages the setting', Math.abs(meanC - capM) < 0.004 && Math.abs(meanL - capL) < 0.004 && sc[0] > -1 && vL.every((v) => v > -1)
-      && (!MX || ((pL > 0) === (1 + capL > nearB) && pL <= pM && pM <= pH && Math.abs(sevL - pL) < 0.01)),
-      MX ? `near budget ${grp(MX.body)}, severe ${grp(MX.severe)} in real terms; chance of a severe overrun: Low ${pL > 0 ? pct(pL, 1) : 'none (the near-budget builds average it on their own)'}, Medium ${pct(pM, 1)}, High ${pct(pH, 1)}. At Low the draws average ${pct(meanL, 1, true)} and ${pct(sevL, 1)} overrun by more than ${num1((SEVERE_AT - 1) * 100, 0)}%, the worst ${pct(Math.max(...vL), 0, true)}; at Medium they average ${pct(meanC, 1, true)}, ${pct(underC, 0)} under budget, none costs nothing`
+    add('Capex is drawn from the builds’ two groups, near budget and severe overruns, at the chance of a severe overrun that averages the setting and never below the least', Math.abs(meanC - capM) < 0.004 && Math.abs(meanL - capL) < 0.004 && sc[0] > -1 && vL.every((v) => v > -1)
+      && (!MX || (Math.abs(pL - Math.max(SEVERE_MIN, (1 + capL - nearB) / (farB - nearB))) < 1e-9 && pL <= pM && pM <= pH && Math.abs(sevL - pL) < 0.01
+        && mU.least && mU.p === SEVERE_MIN && Math.abs(sum(vU) / N - setU) < 0.004 && Math.abs(sevU - SEVERE_MIN) < 0.01 && vU.every((v) => v > -1))),
+      MX ? `near budget ${grp(MX.body)}, severe ${grp(MX.severe)} in real terms; chance of a severe overrun: Low ${pct(pL, 1)}, Medium ${pct(pM, 1)}, High ${pct(pH, 1)}. At Low the draws average ${pct(meanL, 1, true)} and ${pct(sevL, 1)} overrun by more than ${num1((SEVERE_AT - 1) * 100, 0)}%, the worst ${pct(Math.max(...vL), 0, true)}; at Medium they average ${pct(meanC, 1, true)}, ${pct(underC, 0)} under budget, none costs nothing. At a setting of ${pct(setU, 1, true)}, 3 points under the near-budget builds’ own average, the draws still average ${pct(sum(vU) / N, 1, true)} and ${pct(sevU, 1)} overrun by more than ${num1((SEVERE_AT - 1) * 100, 0)}%`
         : `one group of builds only: capex at Medium averages ${pct(meanC, 1, true)}, 10th to 90th percentile ${pct(c10, 0, true)} to ${pct(c90, 0, true)}, none costs nothing`);
     const r = mulberry32(seedOf(MC.seed, 1, 2)); let hit = 0; const M2 = 200000; for (let i = 0; i < M2; i++) if (r() < 0.05) hit++;
     add('A 5% yearly chance of a stoppage happens in 5% of years', Math.abs(hit / M2 - 0.05) < 0.002, `${pct(hit / M2, 2)} of ${num1(M2, 0)} years`);
